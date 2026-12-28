@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
  * Reader packets for the recorded criteria 1 and 3 of M9 (docs/concept/curriculum-quality-and-human-trial.en.md,
- * section 1.6): one pair of files per building block of the Linear Algebra course, for a reader who did not build it.
+ * section 1.6): one pair of files per building block of a unit course, for a reader who did not build it.
  *
- *   tsx scripts/buildingBlockPacket.ts --out <directory outside the repository> [--lang de|en] [--block <label or unitId>]...
+ *   tsx scripts/buildingBlockPacket.ts --out <directory outside the repository> [--course key|landscapeId] [--lang de|en] [--block <label or unitId>]...
  *
  * Part A is what a learner has: the block's title and big question, its goals in learning order with their texts,
  * goal images, idea comics, lecture segments and the prior knowledge that the knowledge context secures, and the
@@ -23,13 +23,12 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { ResourceLink } from '../src/landscapeTypes'
 import { buildingBlockComics, comicLines, linkText } from './lib/buildingBlockResources'
-import { courses, generateBuildingBlockQualityStatus, performancesFile } from './generateBuildingBlockQualityStatus'
+import { unitCourse } from './lib/unitCourses'
+import { reviewCourseBuildingBlocks, performancesFile } from './generateBuildingBlockQualityStatus'
 import { buildingBlockPriorKnowledge, type IndispensablePerformances } from './lib/buildingBlockQuality'
 import { KnowledgeContextIndex, type ContextLandscape } from './lib/knowledgeContext'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
-/** The Linear Algebra course, the one course of the report today. */
-const packetCourse = courses[0]
 
 type Language = 'de' | 'en'
 interface Step { id: string; points: number; description?: string; descriptionEn?: string }
@@ -45,8 +44,9 @@ interface Goal {
 interface Card { id: string; front?: unknown; back?: unknown; originGoalIds?: string[] }
 
 /** The label of a block: the short key of its closing task without the course prefix and "-closing-task". */
-export const blockLabel = (shortKey: string | undefined) =>
-  (shortKey ?? '').replace(/^linear-algebra-/, '').replace('-closing-task', '').toLowerCase()
+export function blockLabel(shortKey = '', prefix = unitCourse().shortKeyPrefix) {
+  return (shortKey.startsWith(prefix) ? shortKey.slice(prefix.length) : shortKey).replace('-closing-task', '').toLowerCase()
+}
 
 const readJson = <T>(path: string): T => JSON.parse(readFileSync(join(root, path), 'utf8')) as T
 
@@ -78,11 +78,9 @@ export interface PacketBlock {
 }
 
 /** The two packets of every building block, in course order. */
-export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]; landscapeId: string; notes: string[] } {
-  const course = readJson<{ landscapeId: string; goals: Goal[] }>(`${packetCourse.directory}/${packetCourse.catalog}`)
-  const status = generateBuildingBlockQualityStatus()
-  const row = status.courses.find(entry => entry.landscapeId === course.landscapeId)
-  assert.ok(row, `The building-block report has no row for ${course.landscapeId}`)
+export function buildPackets(language: Language = 'de', packetCourse = unitCourse()): { blocks: PacketBlock[]; landscapeId: string; notes: string[] } {
+  const course = readJson<{ landscapeId: string; title: string; titleEn?: string; goals: Goal[] }>(`${packetCourse.directory}/${packetCourse.catalog}`)
+  const row = reviewCourseBuildingBlocks(packetCourse)
   const goals = new Map(course.goals.map(goal => [goal.id, goal]))
   const named = readJson<IndispensablePerformances>(`${packetCourse.directory}/${performancesFile}`).assessments
   const deckDirectory = `${packetCourse.directory}/json`
@@ -94,7 +92,7 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
   const blocks = row.buildingBlocks.map((block, index): PacketBlock => {
     const task = goals.get(block.taskId ?? '')
     assert.ok(task?.examData?.scoring, `Block ${block.unitId} has no scored closing task`)
-    const label = blockLabel(task.shortKey)
+    const label = blockLabel(task.shortKey, packetCourse.shortKeyPrefix)
     const { priorGoalIds: priorIds, assessmentOnlyGoalIds, priorKnowledgeSha256 } =
       buildingBlockPriorKnowledge(knowledge, block.goalIds, task.id)
     const prior = new Set(priorIds)
@@ -113,7 +111,7 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
     const a: string[] = [
       `# Part A · What the learner has · ${field(cluster, 'title', language)}`,
       '',
-      `Course: Linear Algebra (SkillPilot), aligned with MIT 18.06 (MIT OpenCourseWare).`
+      `Course: ${packetCourse.packetTitle ?? (language === 'en' ? course.titleEn ?? course.title : course.title)}.`
         + ` Building block ${index + 1} of ${row.buildingBlocks.length}${part ? `, in “${part}”` : ''}.`,
       `Language of the course texts below: ${language === 'de' ? 'German (the course\'s first language)' : 'English'}.`,
       '',
@@ -124,8 +122,7 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
       `## Learning goals in learning order`,
       '',
       'Each goal text is what the learner reads in the goal card and what the coach teaches from. Images and comics',
-      'are given by their titles and descriptions. Lecture segments of MIT 18.06 are linked from the goal; their',
-      'content is not part of this packet.',
+      'are given by their titles and descriptions.' + (packetCourse.lectureNote ? ' ' + packetCourse.lectureNote : ''),
     ]
     ordered.forEach((goalId, position) => {
       const goal = goals.get(goalId)!
@@ -208,8 +205,9 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
     }
     const performances = named[task.id]?.performances ?? []
     b.push('', '## Indispensable performances', '',
-      'A script that leaves out one performance entirely and earns every other step must stay below the pass mark.',
-      '`partialPoints` is what the steps of the performance still give without it; the ceiling is the highest total then.', '')
+      'A script that lacks one performance and earns everything else must stay below the pass mark.',
+      '`partialPoints` is the most that the steps of the performance can still give to a script that lacks its core;'
+        + ' the ceiling is the highest total then. Both are upper bounds, so a script that omits more of these steps gets less.', '')
     if (!performances.length) b.push('None named.')
     for (const performance of performances) {
       const computed = block.performances.find(entry => entry.id === performance.id)
@@ -258,7 +256,7 @@ export function buildPackets(language: Language = 'de'): { blocks: PacketBlock[]
 }
 
 function parseArgs(args: string[]) {
-  const options: { out?: string; language: Language; blocks: string[] } = { language: 'de', blocks: [] }
+  const options: { out?: string; course?: string; language: Language; blocks: string[] } = { language: 'de', blocks: [] }
   for (let index = 0; index < args.length; index++) {
     const flag = args[index]
     const value = () => {
@@ -267,6 +265,7 @@ function parseArgs(args: string[]) {
       return next
     }
     if (flag === '--out') options.out = value()
+    else if (flag === '--course') options.course = value()
     else if (flag === '--lang') {
       const language = value()
       if (language !== 'de' && language !== 'en') throw new Error('--lang must be de or en')
@@ -283,7 +282,7 @@ function main() {
   const out = resolve(options.out)
   const inside = relative(root, out)
   if (!inside.startsWith('..') && !inside.startsWith('/')) throw new Error(`Refusing to write packets inside the repository: ${out}`)
-  const { blocks, landscapeId, notes } = buildPackets(options.language)
+  const { blocks, landscapeId, notes } = buildPackets(options.language, unitCourse(options.course))
   const wanted = options.blocks.length
     ? blocks.filter(block => options.blocks.includes(block.label) || options.blocks.includes(block.unitId)) : blocks
   const unknown = options.blocks.filter(key => !blocks.some(block => block.label === key || block.unitId === key))

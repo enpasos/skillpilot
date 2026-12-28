@@ -22,12 +22,13 @@ class RoutingTests(unittest.TestCase):
         self.assertNotIn("frontend-ci", ci_route.select(["docs/whitepaper/whitepaper.en.md"]))
         self.assertIn("openai-mcp-app-ci", ci_route.select(["docs/whitepaper/openai.png"]))
 
-    def test_hessian_subjects_and_linear_algebra(self):
+    def test_hessian_subjects_and_unit_courses(self):
         for subject in ("physik", "mathematik"):
             for profile in ("gk", "lk", "gk-g8", "gk-g9", "lk-g8", "lk-g9", "seki-g8", "seki-g9", "sekii-gk", "sekii-lk"):
                 with self.subTest(subject=subject, profile=profile):
                     self.assertEqual(ci_route.select([f"{VIEWS}{subject}/de-he-{profile}.view.json"]), {"legacy-ci"})
         self.assertEqual(ci_route.select(["curricula/US/MIT_OCW/18.06-aligned/json/course.json"]), {"legacy-ci"})
+        self.assertEqual(ci_route.select(["curricula/DE/SkillPilot/Strahlungsgesetz/json/course.json"]), {"legacy-ci"})
 
     def test_focus_platform_changes_keep_provider_changes_additive(self):
         for path in ci_route.FOCUS_PLATFORM:
@@ -116,7 +117,7 @@ class RoutingTests(unittest.TestCase):
             git("switch", "main")
             git("merge", "--no-ff", "topic", "-m", "integration")
             merge = git("rev-parse", "HEAD")
-            # The real route checkout contains only ci_route.py. The register must come from the Git object.
+            # The sparse route checkout omits status reports. Their inputs must come from the Git object.
             status.unlink()
             self.assertEqual(classify(base, head, merge), ci_route.select([a, b], {b}))
             git("switch", "-c", "broken-register", head)
@@ -145,6 +146,10 @@ class RoutingTests(unittest.TestCase):
             named = "curricula/US/MIT_OCW/18.06-aligned/indispensable-performances.json"
             (root / named).parent.mkdir(parents=True)
             (root / named).write_text("{}\n")
+            registry = root / "scripts/config/unit-courses.json"
+            registry.parent.mkdir(parents=True)
+            planck = {"directory": "curricula/DE/SkillPilot/Strahlungsgesetz", "catalog": "json/course.json"}
+            registry.write_text(json.dumps([planck]))
             report = root / ci_route.BLOCK_STATUS
             report.parent.mkdir(parents=True)
             report.write_text(json.dumps({"schemaVersion": 1, "courses": [{"inputs": {named: "sha256:" + "b" * 64}}]}))
@@ -158,6 +163,18 @@ class RoutingTests(unittest.TestCase):
             git("switch", "main")
             git("merge", "--no-ff", "topic", "-m", "integration")
             # Without a learning-unit report, the building-block report alone registers the input.
+            self.assertIn(ci_route.AWARD_PROOF, classify(base, head, git("rev-parse", "HEAD")))
+            # The first catalog triggers the proof even before either published report names its path.
+            base = git("rev-parse", "HEAD")
+            git("switch", "-c", "second-course")
+            catalog = root / planck["directory"] / planck["catalog"]
+            catalog.parent.mkdir(parents=True)
+            catalog.write_text("{}")
+            git("add", str(catalog))
+            git("commit", "-m", "add catalog")
+            head = git("rev-parse", "HEAD")
+            git("switch", "main")
+            git("merge", "--no-ff", "second-course", "-m", "integration")
             self.assertIn(ci_route.AWARD_PROOF, classify(base, head, git("rev-parse", "HEAD")))
 
 

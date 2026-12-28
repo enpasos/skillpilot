@@ -443,6 +443,13 @@ index.books.push({
     renderManifestUrl: `/lernzielbuch/${GERMAN_COURSE_BOOK_ID}.pdf.render-manifest.json`,
     renderManifestSha256: `sha256:${'f'.repeat(64)}` },
 })
+for (const [bookId, locale] of [['planck-radiation-law-de', 'de-DE'], ['planck-radiation-law', 'en-US']]) {
+  const entry = structuredClone(index.books.at(-1)!)
+  const path = `/lernzielbuch/${bookId}`
+  index.books.push({ ...entry, bookId, locale, title: 'Planck',
+    model: { ...entry.model, url: path + '.book-model.json' },
+    pdf: { ...entry.pdf, url: path + '.pdf', renderManifestUrl: path + '.pdf.render-manifest.json' } })
+}
 const indexFixture = JSON.stringify(index)
 const server = await startViteTestServer(
   appRoot,

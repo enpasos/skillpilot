@@ -168,6 +168,25 @@ In this subject a judgement is scored by its reasons and criteria, never by the 
 date, invented ones are called Modelldaten, law and policy name their date. A task never asks about the learner's own
 money, family or employer, and no lesson recommends a real product.
 
+## Work order of 28 December 2026 · A course on Planck's radiation law, up to M9
+
+The Product Owner had a course made from his own lecture notes on the physics of radiation. It follows directly on school
+physics and is complete in itself, like Linear Algebra. His words on the aim: "Letztlich ist das Ziel, das Plancksche
+Strahlungsgesetz vollständig zu verstehen. Der Boltzmann-Faktor ist quasi eine Voraussetzung, die vorher absolviert werden
+muss." The course lies in `curricula/DE/SkillPilot/Strahlungsgesetz` ([README](curricula/DE/SkillPilot/Strahlungsgesetz/README.md)).
+Part I leads to the Boltzmann factor and Part II to the law. Both languages are bound by `bilingualCheck: "gate"`.
+
+- **The lecture notes are not public.** Name them as unpublished lecture notes of the Product Owner, and never copy a
+  passage, a picture or a file from them into the repository.
+- **No integrals.** Scaling gives the growth with the fourth power of the temperature and the displacement of the peak.
+- **Every picture is computed.** `render_figures.py` in the course folder draws them from the formulas of the course. A
+  changed picture needs a new visual review.
+- **Scoring.** Each indispensable performance has one core step without points for less than the whole. It is worth more than
+  the points a passing paper may lose.
+- **Tools.** Standalone courses are registered in `scripts/config/unit-courses.json`. The packet, evidence, understanding
+  and walk scripts take the course with `--course planck`; without the option they work on Linear Algebra. A third course of
+  this kind is one more entry there.
+
 ## Product decision of 17 December 2026 · M8 for the map, M9 for the learning
 
 M0 to M7 check the parts of a subject. M8 and M9 check the whole. The
@@ -6822,7 +6841,8 @@ with units whose landscape states `learningUnitCoverage: "complete"`: that
 statement puts it under the unit gates of CI, so it is machine-checked, and a
 Champion's progress in it is a running human trial as it is from M5 (a
 confirmed completion needs recorded findings, which such a course does not have
-yet). Today that is the Linear Algebra course; his words: of the university
+yet). These are the Linear Algebra course and, since 28 December 2026, the course
+on Planck's radiation law. His words of 3 December 2026: of the university
 offers only Linear Algebra is good so far, and the preset must offer only it
 there. Compatibility and legacy views get no judgement, and no curriculum does
 while no quality status can be read at all (`CurriculaService.qualityStatus`,

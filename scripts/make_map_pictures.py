@@ -96,12 +96,23 @@ def vivid_part(image):
     return image.crop(tuple(round(edge * scale) for edge in (left, top, left + window_width, top + window_height)))
 
 
+def on_white(image):
+    """A transparent ground becomes white, as the goal card shows it. Its stored colour is mostly a dark smear."""
+    from PIL import Image
+
+    if not image.has_transparency_data:
+        return image.convert("RGB")
+    white = Image.new("RGBA", image.size, "white")
+    white.alpha_composite(image.convert("RGBA"))
+    return white.convert("RGB")
+
+
 def make(name: str, source: Path) -> None:
     from PIL import Image
 
     with Image.open(source) as image:
         image.draft("RGB", (1000, 560))
-        small = vivid_part(image.convert("RGB")).resize((WIDTH, HEIGHT), Image.LANCZOS)
+        small = vivid_part(on_white(image)).resize((WIDTH, HEIGHT), Image.LANCZOS)
     target = PICTURES / small_name(name)
     target.parent.mkdir(parents=True, exist_ok=True)
     small.save(target, "WEBP", quality=66, method=5)

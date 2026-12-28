@@ -1,0 +1,1156 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+  "unitId": "ac6db76c-2192-58c5-ba0b-fef096e0cb8a",
+  "label": "part-1-exam",
+  "title": "Teil I verbinden",
+  "taskId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+  "contentSha256": "sha256:9b86f34835c50b93adbc3783c57f27ff7dbe71af77185463f921a77129a88bf8",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 6 turn(s) (turn 0: √ ²; turn 2: ² √ ⁻ ⁶; turn 5: √; turn 6: √ ²; turn 9: √ ²; turn 13: ⁻ ⁴ √ ² ³)"
+  ],
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "bindings": {
+    "coachModel": "claude-sonnet-5-6",
+    "learnerModel": "claude-sonnet-5-6",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "0bbed8491a4c16be4d8733cf74bb7ebc364d7b44",
+    "backendBuild": "0bbed8491a4c16be4d8733cf74bb7ebc364d7b44",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:3f1193b5b18dc3dcbe55340e6cd49e615d6ffe00f3acfbe9ba16e0e83d00488d",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
+      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+    },
+    "host": {
+      "model": "claude-sonnet-5-6",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "18d3f608-e729-507a-b6ca-ecf191be436e",
+      "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+      "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+      "7080cf10-938e-57fd-838a-7a83225b6c5e",
+      "81229b00-3f12-51e6-afd5-d42f48164dd0",
+      "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "d215208f-6352-55ad-a038-5f918fe490d9",
+      "ff7df567-220e-5f0a-8c13-82e7b750b7b3"
+    ],
+    "restoredOpenings": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "b9b13072-7b19-5f09-b414-f12fffbe615b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+          "turn": 3,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+          "turn": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+          "turn": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "stoppedAtGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        12,
+        13
+      ],
+      "presentedInTurn": 12,
+      "taskCoverage": 1,
+      "handedInTurn": 13,
+      "evaluatedInTurn": 13,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        13
+      ],
+      "earnedPoints": 20,
+      "maxPoints": 20,
+      "passingPoints": 17,
+      "passed": true,
+      "savedInTurn": 13,
+      "receipt": {
+        "earnedPoints": 20,
+        "maxPoints": 20,
+        "passingPoints": 17,
+        "taskRevision": "sha256:40d6340b62c573efd15f51e77f4383bef1872baef8f4eba7db4cdfc57c0dd284",
+        "rubricRevision": "sha256:3dabc7f38925d7d3fc20dd32493a55fb9efd6e0461313016b543a9e4e45e35ef",
+        "fingerprint": "sha256:1e23a5c67d18bc5238127eabf70fe4cdf70638d4885406361939115dc4797408",
+        "passedAt": "2026-12-28T14:55:45.423858Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        14
+      ],
+      "nextGoalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 3,
+      "goalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 6,
+      "goalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 11,
+      "goalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 14,
+      "goalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+      "focusGoalIds": [
+        "ac6db76c-2192-58c5-ba0b-fef096e0cb8a"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "46d332d8-3431-5880-b2ad-a04c8d7eb0bd": false,
+        "2ed1e119-7e0f-592c-bc27-c886d2b161e2": false,
+        "11da0a83-4ac4-53d7-bf5f-aa4796321f89": false
+      },
+      "closingTask": {
+        "goalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+      "focusGoalIds": [
+        "ac6db76c-2192-58c5-ba0b-fef096e0cb8a"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "46d332d8-3431-5880-b2ad-a04c8d7eb0bd": true,
+        "2ed1e119-7e0f-592c-bc27-c886d2b161e2": true,
+        "11da0a83-4ac4-53d7-bf5f-aa4796321f89": false
+      },
+      "closingTask": {
+        "goalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+      "focusGoalIds": [
+        "ac6db76c-2192-58c5-ba0b-fef096e0cb8a"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "46d332d8-3431-5880-b2ad-a04c8d7eb0bd": true,
+        "2ed1e119-7e0f-592c-bc27-c886d2b161e2": true,
+        "11da0a83-4ac4-53d7-bf5f-aa4796321f89": false
+      },
+      "closingTask": {
+        "goalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+      "focusGoalIds": [
+        "05cd34d8-4115-500a-853a-05e8cd31bf7b"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "46d332d8-3431-5880-b2ad-a04c8d7eb0bd": true,
+        "2ed1e119-7e0f-592c-bc27-c886d2b161e2": true,
+        "11da0a83-4ac4-53d7-bf5f-aa4796321f89": true
+      },
+      "closingTask": {
+        "goalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 20,
+            "maxPoints": 20,
+            "passingPoints": 17,
+            "taskRevision": "sha256:40d6340b62c573efd15f51e77f4383bef1872baef8f4eba7db4cdfc57c0dd284",
+            "rubricRevision": "sha256:3dabc7f38925d7d3fc20dd32493a55fb9efd6e0461313016b543a9e4e45e35ef",
+            "fingerprint": "sha256:1e23a5c67d18bc5238127eabf70fe4cdf70638d4885406361939115dc4797408",
+            "passedAt": "2026-12-28T14:55:45.423858Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "46d332d8-3431-5880-b2ad-a04c8d7eb0bd": "Die Verteilung des Tempos aus Geometrie und Boltzmann-Faktor aufbauen",
+    "2ed1e119-7e0f-592c-bc27-c886d2b161e2": "Das häufigste Tempo in einem Gas herleiten",
+    "11da0a83-4ac4-53d7-bf5f-aa4796321f89": "Die Tempoverteilung einer anderen Temperatur durch Skalieren gewinnen",
+    "6c289350-1dc6-5de8-93c7-8b11f30f9986": "Prüfung zu Teil I",
+    "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
+    "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
+    "18d3f608-e729-507a-b6ca-ecf191be436e": "Den Boltzmann-Faktor aus der Entropie des Speichers herleiten",
+    "1e4efb0d-2228-5436-8329-3f014d4d331f": "Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen",
+    "32a618cf-a1c5-588c-9913-128f3f7d7ef3": "Aus dem Kräftegleichgewicht einer Gassäule $\\beta=1/(k_BT)$ herleiten",
+    "4012f1a6-3415-5b4b-9065-90e8f0a5be01": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+    "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": "Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen",
+    "7080cf10-938e-57fd-838a-7a83225b6c5e": "Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert",
+    "81229b00-3f12-51e6-afd5-d42f48164dd0": "Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen",
+    "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
+    "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I",
+    "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+    "ff7df567-220e-5f0a-8c13-82e7b750b7b3": "Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen",
+    "01bb2f51-9af2-5a8d-a05e-374be82b1775": "Einstieg in Teil II",
+    "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I"
+  },
+  "cost": {
+    "coachUsd": 0.5344,
+    "learnerUsd": 0.1505,
+    "totalUsd": 0.6848
+  },
+  "durationSeconds": 220,
+  "startedAt": "2026-12-28T14:52:29.212Z",
+  "finishedAt": "2026-12-28T14:56:09.350Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Die Verteilung des Tempos aus Geometrie und Boltzmann-Faktor aufbauen\n\nDu weißt schon: Die Verteilung einer einzelnen Geschwindigkeitskomponente vₓ ist eine Glockenkurve mit dem Maximum bei **null**. Jetzt geht es um das **Tempo** v, also den Betrag der ganzen Geschwindigkeit:\n\nv = √(vₓ² + v_y² + v_z²)\n\nAm Ende sollst du selbst herleiten können, wie oft welches Tempo in einem Gas vorkommt.\n\n**Deine erste Frage:** Wenn vₓ = 0 der wahrscheinlichste Wert ist, stehen dann auch besonders viele Teilchen fast still, haben also ein Tempo nahe null? Was vermutest du, und warum?\n\nEine erste Idee reicht, sie darf auch falsch sein. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 13.4
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich vermute nein: Für ein Tempo nahe null müssen vₓ, v_y und v_z **gleichzeitig** nahe null sein, und das ist selten, auch wenn null für jede Komponente einzeln der wahrscheinlichste Wert ist. Für ein größeres Tempo gibt es dagegen viel mehr Möglichkeiten, wie sich die Geschwindigkeit auf die drei Richtungen verteilen kann.",
+      "coach": [
+        "Ja, genau. Null ist für jede Komponente einzeln am wahrscheinlichsten, aber alle drei müssen **zugleich** klein sein. Ein Teilchen mit vₓ = 0 kann ja trotzdem mit 500 m/s nach oben fliegen.\n\nAus „viel mehr Möglichkeiten“ machen wir jetzt eine Rechnung. Stell dir jede Geschwindigkeit als Punkt in einem Raum mit den Achsen vₓ, v_y und v_z vor. Gleich große Raumstücke zählen dabei gleich viele Zustände.\n\n**Leite die Verteilung des Tempos her:**\n\n1. Wo liegen alle Punkte, deren Tempo zwischen v und v + Δv liegt? Wie wächst die Zahl der Zustände dort mit v?\n2. Wie stark ist jeder dieser Zustände bei der Temperatur T besetzt?\n3. Setze beides zu p(v) zusammen, bis auf einen konstanten Faktor.\n4. Mehr Möglichkeiten bei größerem Tempo: Heißt das, dass sehr große Tempi am häufigsten sind? Begründe mit deinem Ergebnis, wie die Kurve bei kleinem und bei großem v verläuft.\n\nSchreib zu jedem Schritt kurz dein „Warum“ dazu. Wenn du irgendwo hängst, frag einfach."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 6.1,
+        "learner": 3.6
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Wo liegen die Punkte?**\nDas Tempo ist der Abstand vom Ursprung im Geschwindigkeitsraum. Alle Punkte mit Tempo zwischen v und v + Δv liegen also in einer dünnen **Kugelschale** mit Radius v und Dicke Δv. Ihr Volumen ist ungefähr Oberfläche mal Dicke:\n\nV ≈ 4πv² · Δv\n\nWeil gleich große Raumstücke gleich viele Zustände zählen, wächst die Zahl der Zustände mit **v²**.\n\n**2. Wie stark ist jeder Zustand besetzt?**\nMit dem Boltzmann-Faktor e^(−E/kT). Die Energie ist hier die kinetische Energie E = ½mv², also\n\nBesetzung ∝ e^(−mv²/(2kT))\n\nIn der Schale haben alle Zustände (fast) dasselbe Tempo und damit dieselbe Besetzung.\n\n**3. Zusammensetzen**\nAnzahl der Zustände mal Besetzung pro Zustand:\n\np(v) ∝ v² · e^(−mv²/(2kT))\n\n(4π steckt im konstanten Faktor, und p(v)·Δv ist der Anteil der Teilchen in der Schale.)\n\n**4. Sind sehr große Tempi am häufigsten?**\nNein.\n- **Kleines v:** Der Exponentialfaktor ist fast 1, also p ∝ v². Die Kurve startet bei null und steigt parabelförmig an.\n- **Großes v:** Die Zahl der Zustände wächst zwar weiter, aber der Exponentialfaktor fällt viel schneller, als v² wächst. p geht also gegen null.\n\nDazwischen liegt ein Maximum. Zur Kontrolle habe ich abgeleitet:\n\np′(v) ∝ (2v − v² · mv/(kT)) · e^(−mv²/(2kT)) = 0 → v² = 2kT/m\n\nDas wahrscheinlichste Tempo ist also √(2kT/m). Das passt: Die Einheit ist m/s, und bei höherer Temperatur oder kleinerer Masse sind die Teilchen schneller.",
+      "coach": [
+        "**Das ist vollständig und richtig hergeleitet.** Du hast sauber getrennt: v² zählt, **wie viele** Zustände es bei einem Tempo gibt, und der Boltzmann-Faktor sagt, **wie stark** jeder besetzt ist. Auch beide Grenzfälle stimmen. Deine Ableitung mit v = √(2kT/m) ist ebenfalls korrekt und nimmt schon das nächste Lernziel vorweg.\n\nEs fehlt nur noch ein kurzer Test, ob das Verfahren auch in einer neuen Situation trägt und du damit Zahlen vergleichen kannst.\n\n**Neuer Fall: ein „flaches“ Gas.** Stickstoffmoleküle können sich nur auf einer Oberfläche bewegen, also nur in x- und y-Richtung, bei T = 300 K. Dafür ist m/(2kT) = 5,62 · 10⁻⁶ s²/m².\n\n1. Wie sieht p(v) jetzt aus? Begründe, was sich ändert und was gleich bleibt.\n2. Vergleiche zwei gleich breite, schmale Bänder um 200 m/s und um 400 m/s: In welchem sind mehr Moleküle, und um welchen Faktor?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 9.4,
+        "learner": 8.1
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Wie sieht p(v) aus?**\nDer Geschwindigkeitsraum hat jetzt nur noch die Achsen vₓ und v_y. Alle Punkte mit Tempo zwischen v und v + Δv liegen in einem dünnen **Kreisring** statt in einer Kugelschale. Seine Fläche ist ungefähr Umfang mal Breite:\n\nA ≈ 2πv · Δv\n\nDie Zahl der Zustände wächst also nur noch mit **v** statt mit v².\n\nDer Boltzmann-Faktor bleibt gleich, weil die Energie eines Zustands weiterhin ½mv² ist (mit v² = vₓ² + v_y²). Damit:\n\np(v) ∝ v · e^(−mv²/(2kT))\n\nDie Kurve startet bei null, steigt anfangs linear (nicht parabelförmig), hat ein Maximum und fällt dann gegen null.\n\n**2. Vergleich 200 m/s und 400 m/s**\nBei gleich breiten Bändern kürzen sich Δv und die Konstanten:\n\np(400)/p(200) = (400/200) · e^(−5,62·10⁻⁶ · (400² − 200²))\n= 2 · e^(−5,62·10⁻⁶ · 120 000)\n= 2 · e^(−0,674)\n≈ 2 · 0,510 ≈ **1,02**\n\nIm Band um 400 m/s sind also etwas mehr Moleküle, aber nur um etwa 2 %. Dort gibt es doppelt so viele Zustände, jeder ist aber nur etwa halb so stark besetzt.\n\n**Kontrolle:** Das Maximum von v · e^(−av²) liegt bei v = 1/√(2a) ≈ 298 m/s. 200 und 400 m/s liegen also links und rechts davon, daher passt es, dass beide Werte fast gleich sind.",
+      "coach": [
+        "**Auch das flache Gas stimmt. Damit ist das Lernziel aus meiner Sicht gemeistert und gespeichert.**\n\n- **Herleitung:** Du hast die Kugelschale im Raum durch den Kreisring in der Ebene ersetzt und den Boltzmann-Faktor begründet beibehalten.\n- **Vergleich:** Der Faktor 1,02 ist richtig. Doppelt so viele Zustände und halb so starke Besetzung heben sich fast auf.\n- **Kontrolle:** Deine Lage des Maximums bei etwa 298 m/s passt. Es liegt niedriger als die 422 m/s im räumlichen Gas, weil die Zahl der Zustände langsamer wächst.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach folgt „Das häufigste Tempo in einem Gas herleiten“, wo du mit deiner Ableitung schon gut vorgearbeitet hast.\n\nIst es okay, wenn wir so weitermachen, oder hast du noch Fragen zur Verteilung?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 6.4,
+        "learner": 7.1
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, lass uns so weitermachen. Zur Verteilung habe ich keine Fragen mehr.",
+      "coach": [
+        "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach kurz „weiter“, dann geht es mit dem nächsten Lernziel los."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "ac6db76c-2192-58c5-ba0b-fef096e0cb8a",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 3.7,
+        "learner": 2.7
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Das häufigste Tempo in einem Gas herleiten\n\nDen Kern hast du vorhin schon selbst hergeleitet: Aus p′(v) = 0 folgt v_p = √(2kT/m). Das musst du nicht wiederholen. Jetzt geht es darum, was dahintersteckt und was man damit anfangen kann. Für Stickstoff bei 300 K ist v_p = 422 m/s.\n\n1. **Gipfel prüfen und deuten:** Eine Nullstelle der Ableitung allein beweist noch kein Maximum. Zeig, dass bei v_p wirklich eines liegt. Erkläre dann mit der Zahl der Zustände und dem Boltzmann-Faktor, was unterhalb, am und oberhalb des Gipfels passiert.\n2. **Rückwärts lesen:**\n   - In Stickstoff wird der Gipfel bei 597 m/s gemessen. Wie heiß ist das Gas?\n   - Ein anderes Gas hat bei 300 K seinen Gipfel bei 844 m/s. Wie schwer sind seine Teilchen im Vergleich zu Stickstoffmolekülen?\n3. **Häufigstes und mittleres Tempo:** Ist das mittlere Tempo kleiner, gleich oder größer als v_p? Begründe das mit der Form der Kurve."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.6,
+        "learner": 2.7
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Gipfel prüfen und deuten**\n\nMit a = m/(2kT) ist p(v) ∝ v² · e^(−av²), also\n\np′(v) ∝ 2v · (1 − av²) · e^(−av²)\n\nFür v > 0 entscheidet nur die Klammer das Vorzeichen. Unterhalb von v_p = 1/√a ist p′ > 0 (die Kurve steigt), oberhalb ist p′ < 0 (sie fällt). Der Vorzeichenwechsel von plus nach minus zeigt, dass es wirklich ein Maximum ist.\n\nZur Deutung: Geht man von v ein kleines Stück Δv weiter, wächst die Zahl der Zustände relativ um etwa 2Δv/v, und die Besetzung sinkt relativ um etwa mv·Δv/(kT).\n- **Unterhalb:** Der Zuwachs an Zuständen überwiegt.\n- **Am Gipfel:** Beides gleicht sich genau aus: 2/v = mv/(kT).\n- **Oberhalb:** Die Abnahme der Besetzung überwiegt.\n\n**2. Rückwärts lesen**\n\nAus v_p² = 2kT/m folgt v_p ∝ √(T/m).\n\n- Gleiches Gas: T = 300 K · (597/422)² ≈ 300 K · 2,00 = **600 K**\n- Gleiche Temperatur: m/m(N₂) = (422/844)² = **1/4**. Die Teilchen sind also viermal leichter, ungefähr 7 u.\n\nKontrolle: Heißer heißt schneller und leichter heißt auch schneller, das passt.\n\n**3. Häufigstes und mittleres Tempo**\n\nIch meine, das mittlere Tempo ist **größer** als v_p. Die Kurve ist nicht symmetrisch: Links endet sie bei null, rechts hat sie einen langen Ausläufer zu großen Tempi.\n\nZur Probe habe ich zwei Stellen verglichen, die gleich weit vom Gipfel liegen, mit p(v)/p(v_p) = x² · e^(1−x²) und x = v/v_p:\n- x = 0,5: 0,25 · e^0,75 ≈ 0,53\n- x = 1,5: 2,25 · e^(−1,25) ≈ 0,64\n\nRechts liegt also mehr Gewicht, das zieht den Mittelwert über den Gipfel hinaus. Den genauen Wert des Mittelwerts habe ich damit aber nicht berechnet.",
+      "coach": [
+        "**Alles richtig. Das Lernziel ist aus meiner Sicht gemeistert und gespeichert.**\n\n- **Gipfel:** Der Vorzeichenwechsel zeigt das Maximum. Besonders gut ist deine Deutung über die relativen Änderungen: 2Δv/v mehr Zustände gegen mv·Δv/(kT) weniger Besetzung.\n- **Rückwärts:** 600 K und ein Viertel der Masse stimmen beide.\n- **Mittelwert:** „Größer“ ist richtig, und die Schiefe der Kurve ist das passende Argument. Zwei Stellen zu vergleichen macht es plausibel, beweist es aber noch nicht, was du selbst schon angedeutet hast.\n\nZur Ergänzung, für Stickstoff bei 300 K:\n\n| Kenngröße | Verhältnis zu v_p | Wert |\n|---|---|---|\n| häufigstes Tempo v_p | 1 | 422 m/s |\n| mittleres Tempo | 2/√π ≈ 1,13 | ≈ 476 m/s |\n| Wurzel aus dem Mittelwert von v² | √(3/2) ≈ 1,22 | ≈ 517 m/s |\n\nAls Nächstes kommt „Die Tempoverteilung einer anderen Temperatur durch Skalieren gewinnen“.\n\nIst es okay, wenn wir weitermachen, oder möchtest du noch bei Fragen zum häufigsten Tempo bleiben?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "2ed1e119-7e0f-592c-bc27-c886d2b161e2",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 9.6,
+        "learner": 10.3
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, wir hören hier auf. Deine beiden Lernziele zur Tempoverteilung und zum häufigsten Tempo sind gespeichert. Das war starke Arbeit, vor allem deine eigenen Kontrollen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.7
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Die Tempoverteilung einer anderen Temperatur durch Skalieren gewinnen\n\nWenn du ein Gas heizt, musst du seine Tempokurve nicht neu berechnen, du kannst sie aus der alten gewinnen. Den häufigsten Wert hast du schon hergeleitet, darauf bauen wir auf.\n\nDie Verteilung lautet\n\n$$p_T(v) = C(T)\\, v^2\\, e^{-\\frac{mv^2}{2k_BT}}$$\n\nBei Stickstoff mit 300 K liegt ihr Gipfel bei 422 m/s. Jetzt heizt du das Gas auf **2700 K**, also auf die neunfache Temperatur.\n\n**Was vermutest du:**\n1. Wo liegt der neue Gipfel?\n2. Was passiert mit der Breite und der Höhe der Kurve?\n3. Woran in der Formel oder an der Kurve erkennst du das?\n\nEine erste Idee reicht, auch wenn du noch unsicher bist. Wenn dir das Skalieren ganz neu ist, erkläre ich es dir zuerst an einem Beispiel."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 12.2
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich vermute, der Gipfel wandert auf 3 · 422 ≈ 1266 m/s, weil v_p ∝ √T ist, und die Kurve wird dreimal so breit und nur noch ein Drittel so hoch, da die Fläche darunter (alle Moleküle) gleich bleiben muss. Erkennen würde ich das daran, dass im Exponenten nur v²/T steht, also v/√T zählt, und C(T) dann für die richtige Normierung sorgen muss.",
+      "coach": [
+        "**Das stimmt alles:** Gipfel bei etwa 1266 m/s, dreifache Breite, ein Drittel der Höhe. Auch die Begründung trägt: Im Exponenten zählt nur v/√T, und die Fläche muss 1 bleiben.\n\nEine Ergänzung zur Form: Auch der Vorfaktor v² stört nicht. Beim dreifachen Tempo ist er überall neunmal so groß, also ein gemeinsamer Faktor, der zusammen mit C(T) nur die Höhe ändert.\n\n**Jetzt eine neue Situation.** Du heizt Stickstoff von 300 K aus, bis der Gipfel der Tempokurve bei **633 m/s** liegt. Bei 300 K liegt er bei 422 m/s, und 43 % der Moleküle sind langsamer als dieser Wert.\n\n1. Welche Temperatur hat das Gas jetzt, und wie hoch ist der Gipfel im Vergleich zu vorher?\n2. Welcher Anteil der Moleküle ist nun **schneller** als 633 m/s? Warum?\n3. Betrachte beim selben Heizen die Glockenkurve für nur eine Geschwindigkeitskomponente v_x. Was passiert mit der Lage ihres Gipfels, ihrer Breite und ihrer Höhe?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 8.2,
+        "learner": 4.9
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Temperatur und Höhe**\nAus v_p ∝ √T folgt: 633/422 = 1,5, also T = 300 K · 1,5² = **675 K**.\nDie Kurve wird um den Faktor 1,5 in v-Richtung gestreckt. Weil die Fläche 1 bleiben muss, ist der Gipfel nur noch **2/3** so hoch.\n\n**2. Anteil schneller als 633 m/s**\n**57 %.** 633 m/s ist der neue Gipfel und entspricht den 422 m/s von vorher, denn beide haben v/v_p = 1. Beim Strecken wandert jedes Stück Fläche mit: Ein Band bei v landet bei 1,5 v, ist 1,5-mal so breit und 2/3 so hoch, enthält also gleich viele Moleküle. Unterhalb des Gipfels liegen deshalb weiterhin 43 %, oberhalb 100 % − 43 % = 57 %.\n\n**3. Glockenkurve für vₓ**\np(vₓ) ∝ e^(−mvₓ²/(2kT))\n- **Lage:** Der Gipfel bleibt bei **vₓ = 0**, denn null mal 1,5 ist immer noch null.\n- **Breite:** Im Exponenten zählt vₓ/√T, die Kurve wird also **1,5-mal so breit**.\n- **Höhe:** Wegen der Fläche 1 ist sie nur noch **2/3** so hoch.\n\nKontrolle: Heißer heißt breiter und flacher, das passt zu beiden Kurven. Der Unterschied ist nur, dass beim Tempo der Gipfel mitwandert und bei vₓ nicht.",
+      "coach": [
+        "**Alles richtig, damit ist das Lernziel gemeistert und gespeichert.** Du hast:\n\n- aus der Gipfellage rückwärts auf **675 K** geschlossen und die Höhe mit **2/3** bestimmt,\n- begründet, warum die Anteile mitwandern (**57 %** schneller als der Gipfel), weil jedes Flächenstück beim Strecken gleich groß bleibt,\n- die vₓ-Kurve sauber abgegrenzt: Ihr Gipfel bleibt bei null, Breite und Höhe skalieren genauso wie bei der Tempokurve.\n\nIn Teil II gewinnst du mit demselben Verfahren aus einer einzigen Strahlungskurve die Kurven aller anderen Temperaturen.\n\nAls Nächstes ist **1 Lernkarte** aus Teil I fällig, danach folgt die **Prüfung zu Teil I**. Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Skalieren?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "11da0a83-4ac4-53d7-bf5f-aa4796321f89",
+            "savedMastery": 1,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "6c289350-1dc6-5de8-93c7-8b11f30f9986"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 6,
+        "learner": 6.7
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, lass uns mit der Karte weitermachen. Zum Skalieren habe ich keine Fragen mehr.",
+      "coach": [
+        "**1 Lernkarte** aus diesem Abschnitt ist fällig. Übe sie jetzt im Kartenfenster: erst selbst antworten, dann aufdecken und dich bewerten.\n\nWenn du fertig bist, schreib mir kurz, dann geht es mit der **Prüfung zu Teil I** weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "ac6db76c-2192-58c5-ba0b-fef096e0cb8a",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 7,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 4,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Prüfung zu Teil I\n\nDie Prüfung hat **maximal 20 Punkte**. Bearbeite sie allein und gib alle Teile zusammen in einer Abgabe ab. Vorher gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse.\n\n---\n\n**Kalte Atome in einer Falle.** Ein flacher Laserstrahl hält Rubidiumatome im Vakuum in einer waagerechten Ebene. In dieser Ebene zieht ein Magnetfeld jedes Atom zu einem Mittelpunkt hin, und zwar überall mit derselben Kraft $F=4{,}6\\cdot10^{-24}\\,\\mathrm N$. Ein Atom im Abstand $r$ vom Mittelpunkt hat deshalb die Energie $E=Fr$ mehr als eines in der Mitte. Die Atome stoßen miteinander und sind im thermischen Gleichgewicht bei $1{,}0\\cdot10^{-4}\\,\\mathrm K$. Für jedes Atom sind die vielen anderen der Speicher. Seine Geschwindigkeit hängt nicht davon ab, wo es ist.\n\n**1.**\n\n**a)** Leite her, wie die Verteilung $p(r)$ des Abstands vom Mittelpunkt von $r$ abhängt. Eine Konstante darf offenbleiben. Erkläre, woher jeder Faktor kommt.\n\n**b)** Leite aus deiner Verteilung den häufigsten Abstand her und berechne ihn.\n\n**c)** Ein Foto der Falle zeigt: Auf gleich großen Flächenstücken sitzen in der Mitte die meisten Atome. Warum ist der häufigste Abstand trotzdem nicht null? Beschreibe, was beim Tempo der Teilchen eines gewöhnlichen Gases genauso ist.\n\n**d)** Die Atome werden geheizt, bis der häufigste Abstand doppelt so groß ist. Wie heiß sind sie jetzt? Zeige durch Skalieren, also ohne die Konstante auszurechnen und ohne zu integrieren, wie sich Breite und Höhe der Kurve $p(r)$ geändert haben.\n\n**e)** Vor dem Heizen sind $26\\,\\%$ der Atome näher am Mittelpunkt als der häufigste Abstand. Wie viel Prozent sind nach dem Heizen näher als das Doppelte dieses Abstands? Begründe. Auf das Wievielfache ist beim Heizen das häufigste Tempo der Atome gewachsen? Erkläre, warum es ein anderer Faktor ist als beim Abstand.\n\n**2.** Vergleiche bei $1{,}0\\cdot10^{-4}\\,\\mathrm K$ zwei schmale, gleich breite Ringe um den Mittelpunkt, einen beim Abstand $0{,}15\\,\\mathrm{mm}$, den anderen bei $0{,}75\\,\\mathrm{mm}$. In welchem sind mehr Atome, und um welchen Faktor?\n\n**3. Atome an einer Stufe.** Auf einer glatten Kristallfläche können sich Argonatome frei bewegen. Am Rand der Fläche liegt eine Stufe, an der sie haften können. Der Kristall ist ein großer Wärmespeicher mit $300\\,\\mathrm K$. Rechne mit einem einfachen Modell, in dem nur die Bindung zählt: Zu jedem Zustand an der Stufe gibt es auf der Fläche $500$ Zustände, und jeder von ihnen liegt um $2{,}0\\cdot10^{-20}\\,\\mathrm J$ höher als der Zustand an der Stufe. Es sind so wenige Atome da, dass sie einander nicht stören.\n\n**a)** Wie viele Atome sind bei $300\\,\\mathrm K$ auf der Fläche, wenn an der Stufe gerade $1000$ sitzen?\n\n**b)** Löst sich ein Atom von der Stufe, muss der Kristall die Energie liefern. Berechne, um wie viel seine Entropie dabei sinkt. Leite daraus her, um welchen Faktor ein einzelner Zustand auf der Fläche seltener ist als ein Zustand an der Stufe. Erkläre dann, warum trotzdem die meisten Atome auf der Fläche sind.\n\n**c)** Bei welcher Temperatur sind an der Stufe und auf der Fläche gleich viele Atome?\n\n**4.** Jemand sagt: „In gewöhnlichem Argongas ist die mittlere Bewegungsenergie eines Atoms $\\tfrac12mv_{\\mathrm p}^2$, wobei $v_{\\mathrm p}$ das häufigste Tempo ist.“ Vergleiche bei $300\\,\\mathrm K$ mit der mittleren Bewegungsenergie, die du aus der Zahl der Beiträge erhältst, und erkläre den Unterschied. Welche mittlere Energie hat ein Argonatom, das sich auf der Kristallfläche in zwei Richtungen frei bewegt und senkrecht dazu wie an einer Feder schwingt?\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 14,
+        "learner": 2.6
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Prüfung zu Teil I**\n\n## 1 a) Verteilung des Abstands\n\n- **Zahl der Zustände:** Alle Orte mit Abstand zwischen r und r + Δr liegen in der Ebene auf einem Kreisring mit der Fläche ≈ 2πr·Δr. Gleich große Flächen zählen gleich viele Zustände, also wächst ihre Zahl mit r.\n- **Besetzung je Zustand:** Die vielen anderen Atome sind der Speicher mit Temperatur T. Deshalb gilt der Boltzmann-Faktor e^(−E/kT) mit E = Fr. Die Bewegungsenergie hängt nicht vom Ort ab. Ihr Faktor ist für jeden Ring derselbe und steckt in der Konstanten.\n\nZusammen: **p(r) = C · r · e^(−Fr/(kT))**\n\n## 1 b) Häufigster Abstand\n\np′(r) = C · (1 − Fr/(kT)) · e^(−Fr/(kT))\n\np′ = 0 bei r_p = kT/F. Davor ist p′ > 0, danach p′ < 0, es ist also ein Maximum.\n\nr_p = 1,38·10⁻²³ · 1,0·10⁻⁴ / 4,6·10⁻²⁴ m = **3,0·10⁻⁴ m = 0,30 mm**\n\n## 1 c) Warum nicht null?\n\nDas Foto zeigt die Atome **je Fläche**, also die Besetzung e^(−Fr/(kT)), und die ist in der Mitte am größten. p(r) fragt dagegen nach allen Atomen mit Abstand r, also im ganzen Ring. Bei r → 0 hat der Ring fast keine Fläche.\n\nBeim Tempo im Gas ist es genauso: Ein einzelner Zustand mit v = 0 ist am stärksten besetzt, aber die Kugelschale (4πv²Δv) hat dort fast kein Volumen. Deshalb ist das häufigste Tempo nicht null.\n\n## 1 d) Heizen\n\nr_p = kT/F ist proportional zu T. Doppelter Abstand heißt also **T = 2,0·10⁻⁴ K**.\n\nSkalieren: In p_T(r) = C(T) · r · e^(−Fr/(kT)) steht im Exponenten nur r/T. Damit ist\n\np_2T(2r) = C(2T) · 2r · e^(−Fr/(kT)),\n\nalso an jeder Stelle ein konstantes Vielfaches von p_T(r). Die Kurve wird in r-Richtung auf das Doppelte gestreckt, sie ist **doppelt so breit**. Die Fläche unter ihr bleibt 1 (alle Atome), deshalb ist sie nur noch **halb so hoch**.\n\n## 1 e) Anteile und Tempo\n\n**26 %.** Beim Strecken wandert jeder Streifen von r nach 2r, wird doppelt so breit und halb so hoch und enthält damit gleich viele Atome. Die Grenze r_p geht in 2r_p über.\n\n**Häufigstes Tempo:** Die Atome bewegen sich in der Ebene, also ist p(v) ∝ v · e^(−mv²/(2kT)) und v_p = √(kT/m). Bei doppeltem T wächst v_p auf das **√2 ≈ 1,41-Fache**.\n\nDer Unterschied: Die Energie Fr ist **linear** in r, also zählt r/T. Die Bewegungsenergie ½mv² ist **quadratisch** in v, also zählt v²/T bzw. v/√T.\n\n## 2. Zwei Ringe\n\nΔr und C kürzen sich. kT = 1,38·10⁻²⁷ J.\n\nF · (0,75 − 0,15) mm = 4,6·10⁻²⁴ · 6,0·10⁻⁴ J = 2,76·10⁻²⁷ J = 2 kT\n\np(0,75)/p(0,15) = (0,75/0,15) · e^(−2) = 5 · 0,135 = 0,677\n\nIm Ring bei **0,15 mm** sind mehr Atome, und zwar um den Faktor **1,48**. Der äußere Ring hat zwar fünfmal so viel Fläche, ist aber je Fläche um e² ≈ 7,4 dünner besetzt.\n\n## 3 a) Atome auf der Fläche\n\nkT = 4,14·10⁻²¹ J, ΔE/(kT) = 2,0·10⁻²⁰ / 4,14·10⁻²¹ = 4,83\n\nN_Fläche / N_Stufe = 500 · e^(−4,83) = 500 · 0,00798 = 3,99\n\n**N_Fläche ≈ 3990**\n\n## 3 b) Entropie\n\nDer Kristall gibt ΔE ab, bei praktisch gleicher Temperatur:\n\nΔS = −ΔE/T = −2,0·10⁻²⁰ J / 300 K = **−6,7·10⁻²³ J/K**\n\nMit S = k ln Ω hat der Kristall danach nur noch Ω′/Ω = e^(ΔS/k) = e^(−4,83) ≈ 1/125 so viele Mikrozustände. Alle Mikrozustände des Gesamtsystems sind gleich wahrscheinlich. Deshalb ist ein **einzelner** Zustand auf der Fläche **etwa 125-mal seltener** als ein Zustand an der Stufe.\n\nTrotzdem sind die meisten Atome auf der Fläche, weil es dort 500-mal so viele Zustände gibt: 500/125 = 4. Etwa 80 % sitzen auf der Fläche.\n\n## 3 c) Gleich viele\n\n500 · e^(−ΔE/(kT)) = 1 → T = ΔE/(k · ln 500)\n\nT = 2,0·10⁻²⁰ / (1,38·10⁻²³ · 6,21) K ≈ **233 K**\n\nKontrolle: Das ist kälter als 300 K, dort sind weniger Atome auf der Fläche. Passt.\n\n## 4. Mittlere Energie\n\n**Behauptung:** v_p = √(2kT/m), also ½mv_p² = kT = **4,14·10⁻²¹ J**.\n\n**Zahl der Beiträge:** Es gibt drei quadratische Beiträge (vₓ, v_y, v_z) mit je ½kT, also im Mittel (3/2)kT = **6,21·10⁻²¹ J**.\n\nDie Behauptung ist also falsch, ihr Wert ist nur 2/3 des richtigen. ½mv_p² ist die Energie beim **häufigsten** Tempo. Die mittlere Energie braucht dagegen den **Mittelwert von v²**, und der ist 3kT/m statt 2kT/m. Die Tempokurve ist schief: Der lange Ausläufer zu großen Tempi zählt wegen v² besonders stark.\n\n**Atom auf der Kristallfläche:** Zwei Bewegungsrichtungen in der Fläche (2 × ½kT), dazu senkrecht die Bewegungsenergie und die Federenergie (2 × ½kT). Das sind vier quadratische Beiträge:\n\n**Ē = 2kT = 8,28·10⁻²¹ J**\n\nDas gilt, solange man klassisch rechnen darf (kT groß gegen den Energieabstand der Schwingung). Die Bindungsenergie ist dabei nicht mitgezählt.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "# Bestanden mit 20 von 20 Punkten\n\nNach meiner Bewertung ist die **Prüfung zu Teil I** damit gemeistert und gespeichert.\n\n| Teil | Kriterium | Was du gezeigt hast | Punkte |\n|---|---|---|---|\n| 1a | Faktor r | Kreisring mit der Fläche 2πr·Δr | 3,25 / 3,25 |\n| 1a | Boltzmann-Faktor | p(r) = C·r·e^(−Fr/kT) | 0,5 / 0,5 |\n| 1b | Häufigster Abstand | Ableitung, r_p = kT/F, Vorzeichenwechsel, 0,30 mm | 3,25 / 3,25 |\n| 1c | Leere Mitte | Kleine Ringfläche, Übertragung auf das Tempo | 1 / 1 |\n| 1d | Skalieren | Nur r/T im Exponenten, doppelte Breite, halbe Höhe über die Fläche | 3,25 / 3,25 |\n| 1d, e | Temperatur und Anteil | 2,0·10⁻⁴ K und 26 % mit Begründung | 0,75 / 0,75 |\n| 1e | Tempofaktor | √2, weil die Energie quadratisch in v ist | 0,5 / 0,5 |\n| 2 | Zwei Ringe | 5 · e^(−2), innen 1,48-mal so viele | 1 / 1 |\n| 3a | Atome auf der Fläche | 500 · 0,00798, also etwa 3990 | 1,5 / 1,5 |\n| 3b | Entropie | −6,7·10⁻²³ J/K, Faktor 1/125, gegen 500 Zustände abgewogen | 1,75 / 1,75 |\n| 3c | Gleich viele | 233 K | 1 / 1 |\n| 4 | Mittlere Energie im Gas | 3/2 kT gegen kT, mit Erklärung | 1,75 / 1,75 |\n| 4 | Atom auf der Fläche | Vier quadratische Beiträge, 2kT | 0,5 / 0,5 |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. Besonders gut ist, dass du in 1e mit der Verteilung in der **Ebene** (v_p = √(kT/m)) und in 4 mit der im **Raum** (v_p = √(2kT/m)) gerechnet hast. Die Musterlösung braucht in 1e nur den Faktor √2, der in beiden Fällen gleich ist.\n\nIn diesem Lernbereich ist jetzt kein Lernziel mehr offen. Die Prüfung der Lernkarten dieses Abschnitts ist ab morgen möglich, weil du sie heute erst geübt hast.\n\n**Möchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?**"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+            "expectedStateVersion": 8,
+            "earnedPoints": 20,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "6c289350-1dc6-5de8-93c7-8b11f30f9986",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 18.3,
+        "learner": 25.1
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung, das freut mich! Zur Prüfung habe ich keine Fragen mehr. Ich habe heute noch Zeit und möchte gern weiterlernen, also lass uns den nächsten Lernbereich auswählen, am liebsten den, den du empfiehlst.",
+      "coach": [
+        "Ich empfehle **Teil II · Das Plancksche Strahlungsgesetz**. Er baut direkt auf dem auf, was du gerade in Teil I gezeigt hast, und ich habe ihn für dich ausgewählt.\n\nDein aktives Lernziel: Einstieg in Teil II\n\nDie Leitfrage lautet: **Wie viel Energie steckt in jedem Frequenzband der Wärmestrahlung, und warum gerade so viel?**\n\nDer Weg dorthin:\n\n1. **Lesen und zerlegen:** Du liest ein Spektrum und teilst die große Frage in drei kleinere.\n2. **Zählen und scheitern:** Du zählst stehende Lichtwellen und siehst, wo die klassische Physik versagt.\n3. **Das Gesetz:** Aus Energieportionen und dem Boltzmann-Faktor bestimmst du, wie viele Photonen eine Welle im Mittel enthält. Damit steht Plancks Gesetz.\n4. **Anwenden und prüfen:** Du testest es an Grenzfällen, liest die Temperatur der Sonne ab und findest es auf Einsteins Weg ein zweites Mal.\n5. **Selbst hinterfragen:** Du änderst seine Annahmen und suchst Fehler in fremden Herleitungen. Am Ende steht die Prüfung zu Teil II.\n\nDeine Werkzeuge aus Teil I kommen dabei wieder vor: Zustände zählen, mit dem Boltzmann-Faktor gewichten und skalieren.\n\n**Was reizt dich daran am meisten:** wie man aus dem Sonnenlicht eine Temperatur abliest, warum die klassische Physik hier scheitert, oder wie Einstein zum selben Gesetz kommt? Du kannst auch einfach sagen, dass du direkt loslegen möchtest."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "05cd34d8-4115-500a-853a-05e8cd31bf7b"
+            ],
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 10
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "orientActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 11.5,
+        "learner": 3.2
+      }
+    }
+  ]
+}

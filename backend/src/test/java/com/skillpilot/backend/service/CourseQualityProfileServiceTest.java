@@ -20,9 +20,12 @@ import com.skillpilot.backend.repository.MasteryRepository;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.core.io.DefaultResourceLoader;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
@@ -131,15 +134,26 @@ class CourseQualityProfileServiceTest {
         verifyNoInteractions(unused);
     }
 
-    @Test
-    void actualLinearAlgebraProfileBindsTheServedEditionAndItsRuntimeResources() throws Exception {
+    static Stream<Path> publishedUnitCatalogs() throws Exception {
         Path root = Path.of("..").toAbsolutePath().normalize();
-        Path courseDirectory = root.resolve("curricula/US/MIT_OCW/18.06-aligned");
+        return new ObjectMapper().readTree(root.resolve("scripts/config/unit-courses.json").toFile()).valueStream()
+                .map(course -> root.resolve(course.path("directory").asText()).resolve(course.path("catalog").asText()))
+                .filter(Files::isRegularFile);
+    }
+
+    @ParameterizedTest
+    @MethodSource("publishedUnitCatalogs")
+    void actualUnitCourseProfileBindsTheServedEditionAndItsRuntimeResources(Path catalog) throws Exception {
+        Path root = Path.of("..").toAbsolutePath().normalize();
+        Path courseDirectory = catalog.getParent().getParent();
         LandscapeProperties properties = new LandscapeProperties();
         properties.setDirectory(courseDirectory.resolve("json").toString());
         LandscapeService live = new LandscapeService(properties, mapper);
-        assertThat(live.getAll()).hasSize(1);
-        SkillLandscape actual = live.getAll().getFirst();
+        SkillLandscape actual = live.getById(mapper.readTree(catalog.toFile()).path("landscapeId").asText());
+        assertThat(actual).isNotNull();
+        boolean linearAlgebra = "3bdc6a37-9468-50ab-aee4-0a6180db477b".equals(actual.getLandscapeId());
+        if (linearAlgebra) assertThat(actual.getCourseQualityProfile()).isNotNull();
+        if (actual.getCourseQualityProfile() == null) return;
         DeckResourceService actualDecks = new DeckResourceService(properties);
         var resources = new DefaultResourceLoader() {
             @Override public Resource getResource(String location) {
@@ -156,6 +170,11 @@ class CourseQualityProfileServiceTest {
                 .as("Reviewed course changed: independently review the changed materials/evidence before updating "
                         + "courseQualityProfile.contentSha256; measured live digest is %s", current)
                 .isEqualTo(current);
+        var reports = mapper.readTree(root.resolve("docs/qa-ci/status/building-block-quality-status.json").toFile());
+        var report = reports.path("courses").valueStream()
+                .filter(row -> actual.getLandscapeId().equals(row.path("landscapeId").asText())).findFirst();
+        // Keep the existing M9 regression for Linear Algebra. Other courses may still be gathering evidence.
+        if (!linearAlgebra && report.filter(row -> row.path("awardedM9").asBoolean()).isEmpty()) return;
         assertThat(actualService.project(actual).highestVerifiedLevel()).isEqualTo("M7");
         assertThat(actualService.project(actual).levels()).extracting(level -> level.status())
                 .endsWith("verified", "planned", "planned");
@@ -172,8 +191,7 @@ class CourseQualityProfileServiceTest {
         int units = Math.toIntExact(goals.stream().filter(g -> g.getLearningUnit() != null).count());
         int understanding = Math.toIntExact(goals.stream().filter(g -> "curricularAtomic".equals(g.getSemanticKind())).count());
         int assessments = Math.toIntExact(goals.stream().filter(g -> g.getExamData() != null).count());
-        int blocks = mapper.readTree(root.resolve("docs/qa-ci/status/building-block-quality-status.json").toFile())
-                .path("courses").path(0).path("buildingBlocks").size();
+        int blocks = report.orElseThrow().path("buildingBlocks").size();
         var observed = new java.util.ArrayList<com.fasterxml.jackson.databind.JsonNode>();
         for (String endpoint : List.of("/api/ui/curricula", "/api/ui/hall-of-fame")) {
             var result = mvc.perform(get(endpoint))
