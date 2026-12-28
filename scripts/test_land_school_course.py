@@ -97,7 +97,8 @@ class LandSchoolCourseTest(unittest.TestCase):
             targets = {g for g, (row, _) in rows.items() if row.get('projectionRole') != 'prerequisiteOnly'}
             for task in targets & set(source.earlier_tasks):
                 goal = source.goals[task]
-                self.assertIn(scope.get('courseProfile'), goal['tags'])
+                # A task without a course tag fits the basic and the advanced course.
+                self.assertTrue(scope.get('courseProfile') in goal['tags'] or not {'GK', 'LK'} & set(goal['tags']))
                 self.assertIn(scope['jurisdiction'], goal['applicability']['jurisdiction'])
                 self.assertTrue(targets & set(goal['examData'].get('coveredGoalIds') or goal['requires']) - {task})
 
