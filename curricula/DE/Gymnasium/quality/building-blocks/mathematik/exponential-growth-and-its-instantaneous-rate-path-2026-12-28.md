@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:d11fb860382d9475263cc01a1682526d61f81c5f45ea37b38c4197628cd16605
+Closing task: How much sound gets through the fleece? (e44319d8-c8f9-5903-bb39-e68e18e84361)
+Read with its idea comics: q1-ana-01-e-funktion-steigung, q1-ana-02-basiswechsel-e-schreibweise
+The texts of the block are unchanged since the former reading (exponential-growth-and-its-instantaneous-rate-path-2026-12-25.md); the comics are new or changed.
+
+Idea comics: Comic 1: the starting slopes are $\ln 2\approx0.693$, $1$ and $\ln 3\approx1.099$. In the German panel 1 the curves end near $(2.33\mid5.02)$ for $2^x$, $(1.74\mid5.65)$ for $e^x$ and $(1.59\mid5.65)$ for $3^x$, which fits the terms within drawing accuracy; the line through $(-1\mid0)$ and $(0\mid1)$ has slope $1$ on equally scaled axes, so the label 45° is right. In panel 3 of both languages the points measure about $(0\mid1)$, $(1\mid2.72)$ and $(2\mid7.39)$, the tangents meet the axis at $-1$ and $0$, and both shaded triangles have base $1$ and heights $1$ and $e$. The page answers $f(x_0)=5$ and $t(x)=e^2(x-1)$ with zero $x=1$ are correct. Comic 2: $e^{0.25}\approx1.2840$, $\ln(1.25)\approx0.2231$, $\ln(0.80)\approx-0.2231$, $\ln 2\approx0.6931$ and $e^{-0.5}\approx0.6065$ (loss about $39.3\,\%$) agree with pictures and sheet texts. The plotted points measure about $128.4$ and $125$ at $t=1$ and about $165$ and $156.25$ at $t=2$ in both languages, matching $100e^{0.5}\approx164.9$ and $100\cdot1.25^2=156.25$.
+
+Path: Comic 1 stands at goal 2, after $e$ has been found as the base with slope $1$ at zero, and uses the same factorisation $e^x\cdot\frac{e^h-1}{h}$ that the lesson carries out with $5^x$. Comic 2 stands at goal 4 and uses $a=e^k$, $k=\ln(a)$ and $(e^k)^t=e^{kt}$ exactly as the lesson beside it; its contrast of $25\,\%$ with $k\approx0.223$ prepares the contrast of $8\,\%$ with $k\approx0.077$ in lesson 5. Part A needs the bracketing of slopes from lesson 1 and the constant ratio of slope to height from lesson 2. Part B needs slope equal to height and the division of a height difference by the slope, both in lesson 2. Part C needs the reciprocal relation, the behaviour at both ends and the intermediate heights from lesson 3. Parts D and E need the factor from several sections, the loss fraction $1-a$ and the logarithm from lesson 4, and $N'=kN$, the division of the absolute rate by $k$ and the limits of two readings from lesson 5.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic q1-ana-01, en, sheet text of panel 3: The text says that every tangent triangle has base $1$. This states for $e^x$ the general distance that part B asks the learner to explain for $11e^x$; the German text only describes the drawn triangles. Part B still requires the reason and the scaled curve.
+- Comic q1-ana-01, de, panel 2, speech bubble: 'bei x = 1, 2 Steigung gleich Höhe' can be read as the decimal number $1{,}2$, because the comma is the German decimal sign.
+- Comic q1-ana-02, de, whiteboards in panels 1 and 4: The small multiplication dot in the exponent of $e^{k\cdot t}$ looks like a short dash, so the exponent can be misread as $k-t$. The lesson writes $e^{kt}$.
+- Comic q1-ana-01, de and en, sheet text coreIdea: The symbol $\lim_{h\to0}$ appears, while the lessons of this block and the listed prior goals describe the approach only in words.
+- Comic q1-ana-01, en, pictures and sheet texts: Points are written $P(0, 1)$ and $Q(2, e^2)$, while the English lessons and goal images beside them write $(0\mid1)$.

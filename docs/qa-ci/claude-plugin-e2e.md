@@ -619,7 +619,8 @@ names the tokens of the learner's message (`learnerTokens`) and those of the
 coach's conversation so far (`coachTokensSoFar`): `fresh`, `read` from the
 cache, `written` to it, and `output`.
 
-The evidence goes to `curricula/US/MIT_OCW/18.06-aligned/reviews/building-blocks/`
+Both walkthroughs default to Linear Algebra. Pass `--course planck` for the radiation law course.
+The full walk takes both parts in course order. Each standalone course writes evidence in its own `reviews/building-blocks/`
 as `<label>-chat-manual.json`, `<label>-chat-autopilot.json`,
 `walk-manual.json` and `walk-autopilot.json`, each below 1 MB, with learning
 sessions, tokens and IDs replaced. The walk keeps its full transcript beside

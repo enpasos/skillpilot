@@ -31,7 +31,8 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import { projectCatalogLearningUnits } from '../src/utils/catalogLearningUnits'
-import { courses, evidenceDirectory, generateBuildingBlockQualityStatus } from './generateBuildingBlockQualityStatus'
+import { unitCourse, unitCourses } from './lib/unitCourses'
+import { evidenceDirectory, reviewCourseBuildingBlocks } from './generateBuildingBlockQualityStatus'
 import { evaluateSchoolCourses, schoolCourses } from './generateSchoolBuildingBlockStatus'
 import { wholeCourseReadings, type BuildingBlockResult, type EvidenceRecord, type EvidenceRegister } from './lib/buildingBlockQuality'
 import type { WholeCourseResult } from './lib/schoolCourseQuality'
@@ -203,9 +204,10 @@ interface CourseTarget {
     & { metPerCriterion: Record<string, number>; buildingBlocks: BuildingBlockResult[] }
 }
 
-/** The course a record belongs to. Without `--course` it is the only course built with units of its own. */
+/** The course a record belongs to. Linear Algebra is the default for existing callers. */
 function courseTarget(wanted: string | undefined): CourseTarget {
-  const schools = wanted ? evaluateSchoolCourses() : []
+  const standalone = wanted ? unitCourses.find(course => [course.key, course.landscapeId].includes(wanted)) : unitCourse()
+  const schools = wanted && !standalone ? evaluateSchoolCourses() : []
   const school = schools.findIndex(row => row.landscapeId === wanted)
   if (school >= 0) {
     // The walk of a school course belongs to its lower stage, GK or LK and is recorded there, part by part.
@@ -213,11 +215,9 @@ function courseTarget(wanted: string | undefined): CourseTarget {
     return { directory: schoolCourses[school].directory, rootUnitId: '',
       row: { ...row, rootUnitId: '', courseSha256: '', walk: { met: false, findings: [] } } }
   }
-  const status = generateBuildingBlockQualityStatus()
-  const rows = status.courses.filter(row => !wanted || row.landscapeId === wanted)
-  if (rows.length !== 1) throw new Error(wanted ? `No course ${wanted} in the report` : 'Several courses: give --course <landscapeId>')
-  const row = rows[0]
-  const source = courses[status.courses.indexOf(row)]
+  if (!standalone) throw new Error(`Unknown course ${wanted}`)
+  const source = standalone
+  const row = reviewCourseBuildingBlocks(source)
   const catalog = JSON.parse(readFileSync(join(root, source.directory, source.catalog), 'utf8')) as SkillLandscape
   assert.equal(catalog.landscapeId, row.landscapeId)
   const roots = projectCatalogLearningUnits(catalog as never).units.filter(unit => !unit.parentUnitId)

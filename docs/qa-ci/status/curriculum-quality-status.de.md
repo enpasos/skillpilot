@@ -18,11 +18,11 @@ Review-Bindung: frozen-goal-scoped-prerequisite-reduction-v9; current-or-certifi
 | M0 | 11 |
 | M1 | 0 |
 | M2 | 0 |
-| M3 | 1 |
+| M3 | 0 |
 | M4 | 0 |
 | M5 | 0 |
 | M6 | 5 |
-| M7 | 4 |
+| M7 | 5 |
 
 ## Didaktisch geprüfte Einheiten
 
@@ -55,7 +55,7 @@ Die Erfassung der Kursangebote läuft. M8 bleibt offen.
 | Russisch (Gymnasium, DE) | M0 | 8 | 7 | 0/1 | 0/16 | 0 | 1 | 1 |
 | Spanisch (Gymnasium, DE) | M0 | 83 | 59 | 2/2 | 2/16 | 0 | 2 | 0 |
 | Tschechisch (Gymnasium, DE) | M0 | 5 | 4 | 0/1 | 0/16 | 0 | 1 | 1 |
-| Wirtschaftswissenschaften (Gymnasium, DE) | M3 | 1014 | 962 | 30/30 | 16/16 | 1 | 0 | 2 |
+| Wirtschaftswissenschaften (Gymnasium, DE) | M7 | 1014 | 962 | 30/30 | 16/16 | 1 | 0 | 0 |
 
 ## Kurse ohne Land
 
@@ -65,7 +65,7 @@ Die Erfassung der Kursangebote läuft. M8 bleibt offen.
 | Chemie | M9 | M9 | M9 |
 | Mathematik | M9 | M9 | M9 |
 | Physik | M9 | M9 | M9 |
-| Wirtschaftswissenschaften | M3 | M3 | M3 |
+| Wirtschaftswissenschaften | M7 | M7 | M7 |
 
 ## Mapping-Pipeline
 

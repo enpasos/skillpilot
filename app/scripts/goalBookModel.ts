@@ -3826,13 +3826,28 @@ export const loadGoalBookUnitChaptersBuildInputs = async (
   prerequisiteReductionContext?: VerifiedPrerequisiteReductionContext,
 ): Promise<LoadedGoalBookUnitChaptersBuildInputs> => {
   const absoluteConfigPath = resolveRepositoryPath(repositoryRoot, configPath, 'configPath')
-  const config = parseGoalBookUnitChaptersConfig(parseJson(await readFile(absoluteConfigPath, 'utf8'), absoluteConfigPath))
   const read = async (path: string, label: string) => readFile(resolveRepositoryPath(repositoryRoot, path, label), 'utf8')
+  const raw = asRecord(parseJson(await readFile(absoluteConfigPath, 'utf8'), absoluteConfigPath), 'config')
+  const landscapePath = nonEmptyString(raw.landscapePath, 'config.landscapePath')
+  const landscape = asRecord(parseJson(await read(landscapePath, 'config.landscapePath'), landscapePath), 'landscape')
+  if (raw.evidenceReviewIndexPath !== undefined) {
+    if (raw.evidenceReviewPaths !== undefined) fail('Configure either the review index or explicit review paths.')
+    const path = nonEmptyString(raw.evidenceReviewIndexPath, 'config.evidenceReviewIndexPath')
+    const index = asRecord(parseJson(await read(path, 'review index'), path), 'review index')
+    if (index.landscapeId !== landscape.landscapeId) fail('Understanding review index belongs to another landscape.')
+    if (index.schemaVersion !== 2 || !Array.isArray(index.reviews)) return fail('Invalid understanding review index.')
+    raw.evidenceReviewPaths = index.reviews.map(review => {
+      const file = asRecord(asRecord(review, 'review').profiles, 'profiles').file
+      if (typeof file !== 'string' || !/^[a-z0-9][a-z0-9.-]*\.jsonl$/u.test(file)) return fail('Invalid review profile file.')
+      return dirname(path) + '/' + file
+    })
+  }
+  const config = parseGoalBookUnitChaptersConfig(raw)
   const goalVisualizationQa = parseJson(await read(config.goalVisualizationQaPath, 'config.goalVisualizationQaPath'),
     config.goalVisualizationQaPath)
   const model = buildGoalBookUnitChaptersModel({
     prerequisiteReductionContext,
-    landscape: parseJson(await read(config.landscapePath, 'config.landscapePath'), config.landscapePath),
+    landscape,
     ...(config.externalLandscapePaths ? {
       externalLandscapeSources: await Promise.all(config.externalLandscapePaths.map(async (path, index) => ({
         path, landscape: parseJson(await read(path, `config.externalLandscapePaths[${index}]`), path),

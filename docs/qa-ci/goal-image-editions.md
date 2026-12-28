@@ -49,7 +49,9 @@ subject gets this mark with its last package.
    division, points as (2 | 4). Where German separates numbers with a semicolon, English takes a comma: [−2, 2]. Place-value
    charts read Th, H, T, O. Prompts contain no IDs and not the name SkillPilot.
    In the texts of the link a formula stands between `$…$` exactly where the German text sets it.
-4. Save a JPEG of quality 90 in the size of the original, or a PNG where JPEG visibly harms fine lines.
+4. Save a JPEG of quality 90 in the size of the original, or a PNG where JPEG visibly harms fine lines. A transparent ground
+   becomes white before the text is replaced: the goal card shows every image on white, and a JPEG keeps no transparency.
+   Fifteen German images have such areas (counted on 28 December 2026).
 5. Another run, which did not make the image and does not know the maker's notes, compares both images: every number, sign,
    arrow, axis, label and unit, German remains, the look at phone size, and the English alt text. Every image gets a verdict
    of its own.
@@ -74,7 +76,7 @@ Its steps:
 
 1. `goal_image_editions.mjs add` writes the record, the file to both places and the link. It writes nothing unless every image
    of the list passes the check. An image outside the list that no longer holds does not stop it.
-2. `make_map_pictures.py` makes the small versions for the boxes of the learning map.
+2. `make_map_pictures.py` makes the small versions for the boxes of the learning map, a transparent ground in white as well.
 3. The receipt of the Physics arrow check, which names the bytes of the Physics catalog, and the source inputs of the goal
    books of Chemistry and Biology, which name those of their catalogs.
 4. The copies of the images that the backend serves, which are generated and lie outside Git, and the transparency inventory
@@ -132,6 +134,11 @@ what stands below its own text there. So write these lines into the file first a
 reads it without the register. The package with its English edition therefore adds a short review note beside
 `curricula/DE/Gymnasium/quality/assessment-completion/math-dot-product-projection-2026-12-25.md` and gives the profile a new
 revision with this note and the new `scopeRevision`. `CompletionCatalogTest` checks it.
+
+**The film in the README.** `docs/readme/learning-path.en.webp` walks along the path to `00245a43` and shows the small pictures
+of its boxes and the image of `af3d6bff`. When one of them changes, `npm --prefix app run render:goal-path-previews` draws the
+film anew. The command needs ffmpeg and a running backend, whose address it takes as its argument. It also writes the previews
+under `app/public/path-previews/`. Commit those only when they look different.
 
 **Origin beside the image.** For Mathematics the entry tool writes `<goal-id>.en.prompt.md` beside the image. The package reads
 the goal, the file, the address and the provider of the original there.

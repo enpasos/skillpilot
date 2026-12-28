@@ -128,7 +128,11 @@ jobs:
         run: |
           npm run check:transitive-minimality -- --root 68a8ac50-f5f5-4e24-8aa9-5e408ca01ced --root 7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a
           npm run validate:learning-units -- --root 68a8ac50-f5f5-4e24-8aa9-5e408ca01ced --root 7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a
-          npm run validate:learning-units -- --canonical curricula/US/MIT_OCW/18.06-aligned/json
+          while read -r catalog; do
+            if [[ -f "../$catalog" ]]; then
+              npm run validate:learning-units -- --canonical "$(dirname "$catalog")"
+            fi
+          done < <(jq -r '.[] | .directory + "/" + .catalog' ../scripts/config/unit-courses.json)
           python3 -B ../scripts/check_course_formulas.py
           python3 -B ../scripts/test_ci_route.py
           npm run test:math-q25-central-dilation-scope

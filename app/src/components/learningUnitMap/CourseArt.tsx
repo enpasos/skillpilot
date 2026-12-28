@@ -12,6 +12,8 @@ const orbit = ({ rx, ry }: { rx: number; ry: number }) => `M${-rx} 0a${rx} ${ry}
 const hexagon = (cx: number, cy: number, r: number) => range(0, 5, 1).map(corner => ({
   x: round(cx + r * Math.sin(corner * Math.PI / 3)), y: round(cy - r * Math.cos(corner * Math.PI / 3)) }))
 const RINGS = [hexagon(82, 62, 21), hexagon(82 + 21 * Math.sqrt(3), 62, 21)]
+/** The Planck curve with its peak at 44 to the right and 36 up. Hotter by the factor a it is a times as wide and a³ times as high. */
+const PLANCK = range(0, 132, 3).map((x, index) => `${index ? 'L' : 'M'}${x} ${round(-36 / 1.4214 * (x / 15.595) ** 3 / (Math.expm1(x / 15.595) || 1))}`).join('')
 const closed = (points: { x: number; y: number }[]) => `M${points.map(({ x, y }) => `${x} ${y}`).join('L')}Z`
 
 const PICTURES: Readonly<Record<CourseLook, () => React.ReactNode>> = {
@@ -55,6 +57,15 @@ const PICTURES: Readonly<Record<CourseLook, () => React.ReactNode>> = {
     <path d="M0 0H57M0 0V-37" strokeWidth="3.6" /><path d="M49 -6L61 0L49 6ZM-6 -29L0 -41L6 -29Z" className="lum-art-solid" strokeWidth="1" />
     <circle r="4" className="lum-art-solid" />
   </g>,
+  radiation: () => <>
+    <path d={`${range(42, 142, 20).map(x => `M${x} 0V104`).join('')}${range(24, 84, 20).map(y => `M22 ${y}H170`).join('')}`} strokeWidth="1" opacity=".28" />
+    <path d="M22 108V8M17 15l5-8 5 8M18 104H164M157 99l8 5-8 5" strokeWidth="1.8" opacity=".6" />
+    <g transform="translate(22 104)">
+      <path d={PLANCK} strokeWidth="2" opacity=".5" />
+      <g className="lum-art-planck"><path d={`${PLANCK}V0Z`} className="lum-art-solid" opacity=".16" /><path d={PLANCK} strokeWidth="3.4" vectorEffect="non-scaling-stroke" /></g>
+      <circle r="5.4" className="lum-art-solid lum-art-peak" />
+    </g>
+  </>,
 }
 
 /** The picture of a subject behind the box. It moves while the box is pointed at, and shows no information of its own. */
