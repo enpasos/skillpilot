@@ -119,17 +119,6 @@ export const PublicLandingPanels = ({
               <GraduationCap size={14} aria-hidden="true" />
               <span>{copy.learning.primaryAction}</span>
             </button>
-            {import.meta.env.MODE !== 'package-consumer' && (
-              <Link
-                to={`/coaching/${language}`}
-                {...filmLinkProps}
-                data-testid="public-landing-action-coaching-video"
-                className={`public-landing-hero-film ${learningActionClassName}`}
-              >
-                <Play size={16} className="shrink-0 text-amber-600 dark:text-amber-300" aria-hidden="true" />
-                <span>{copy.learning.coachingVideoAction}</span>
-              </Link>
-            )}
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Link

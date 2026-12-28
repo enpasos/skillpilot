@@ -18,7 +18,6 @@ export interface PublicLandingCopy {
       scenes: readonly { name: string; title: string; description: string; action?: string }[]
     }
     primaryAction: string
-    coachingVideoAction: string
     quickstartAction: string
     faqAction: string
     accessSummary: string
@@ -77,7 +76,6 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
         ],
       },
       primaryAction: 'Jetzt lernen',
-      coachingVideoAction: 'So lernst du mit dem Coach · 7 Min.',
       quickstartAction: '5-Minuten-Quickstart',
       faqAction: 'FAQ',
       accessSummary: 'Mit Claude lernen – auch in der App und mit Voice-Mode. ChatGPT Desktop ist als Beta verfügbar. Gemini wird in einem kontrollierten Betatest erprobt; ein öffentlicher Zugang ist noch nicht eingerichtet.',
@@ -135,7 +133,6 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
         ],
       },
       primaryAction: 'Learn now',
-      coachingVideoAction: 'Watch a coaching session · 6 min',
       quickstartAction: '5-minute quickstart',
       faqAction: 'FAQ',
       accessSummary: 'Learn with Claude – including the app and voice mode. ChatGPT Desktop is available as a beta. Gemini is being tried in a controlled beta test; public access is not yet set up.',
