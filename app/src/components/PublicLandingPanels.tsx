@@ -106,7 +106,7 @@ export const PublicLandingPanels = ({
         className={`public-landing-hero ${panelClassName} p-5 ${learningPanelClassName}`}
       >
         <LandingStoryStage story={story} stage={stage} copy={copy.learning.story} language={language} imageCaption={copy.learning.imageCaption} onWatchFilm={publicEdition ? openFilm : undefined} />
-        {filmSound && <Suspense fallback={null}><CoachFilm language={language} nextStep={copy.learning.story.nextStep} sound={filmSound} onClose={closeFilm} onStart={() => { closeFilm(); onStartLearning() }} /></Suspense>}
+        {filmSound && <Suspense fallback={null}><CoachFilm language={language} sound={filmSound} onClose={closeFilm} onStart={() => { closeFilm(); onStartLearning() }} /></Suspense>}
         <div className="public-landing-hero-veil" aria-hidden="true" />
         <LandingStoryTrack story={story} track={track} copy={copy.learning.story} />
         <p className="public-landing-eyebrow">{copy.learning.eyebrow}</p>

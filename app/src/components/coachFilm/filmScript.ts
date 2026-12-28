@@ -9,7 +9,7 @@ interface ScriptLine {
 }
 
 /**
- * The film shows a real conversation with the coach, shortened. The voices were recorded line by line, and every
+ * The film shows a conversation with the real coach, shortened; the words of the learner were written for it. The voices were recorded line by line, and every
  * picture takes its moment from the line that is spoken with it. So each language runs at its own pace.
  */
 const SCRIPT = {
@@ -75,14 +75,14 @@ interface FilmCopy {
 }
 export const FILM_COPY: Readonly<Record<LabelLanguage, FilmCopy>> = {
   de: {
-    open: 'Echte Lernszene ansehen · 70 Sek.',
-    title: 'Ach so!', origin: 'Nach einem echten Gespräch, gekürzt · KI-generierte Stimmen',
+    open: 'Lernszene ansehen · 70 Sek.',
+    title: 'Ach so!', origin: 'Nach einem Testgespräch mit dem echten Coach, gekürzt · KI-generierte Stimmen',
     scenes: ['Mia rechnet los', 'Ein Foto genügt', 'Ach so!', 'Mia rechnet noch einmal', 'Alinas Fehler', 'Geschafft, und weiter'],
     play: 'Film abspielen', pause: 'Film anhalten', close: 'Film schließen', soundOn: 'Ton einschalten', soundOff: 'Ton ausschalten', again: 'Noch einmal', start: 'Jetzt lernen', path: 'Diesen Weg ansehen', coach: 'Coach',
   },
   en: {
-    open: 'Watch a real learning scene · 70 sec',
-    title: 'Oh, I see!', origin: 'After a real conversation, abridged · AI-generated voices',
+    open: 'Watch a learning scene · 70 sec',
+    title: 'Oh, I see!', origin: 'After a test conversation with the real coach, abridged · AI-generated voices',
     scenes: ['Mia gets going', 'A photo is enough', 'Oh, I see!', 'Mia tries again', 'Alina’s mistake', 'Done, and on we go'],
     play: 'Play the film', pause: 'Pause the film', close: 'Close the film', soundOn: 'Turn the sound on', soundOff: 'Turn the sound off', again: 'Watch again', start: 'Learn now', path: 'See this path', coach: 'Coach',
   },

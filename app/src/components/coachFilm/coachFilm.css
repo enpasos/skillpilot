@@ -1,10 +1,17 @@
-/* The film fills the window. Its pictures are drawn in filmFlight.ts, the words stand above them. */
+/* The film fills the window, above the start page and on its own page. Its pictures are drawn in filmFlight.ts, the words stand above them. */
 .film { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; color: #26323d; background: #f4f1e9; }
 .film::backdrop { background: rgb(29 40 45 / 70%); }
 .film[open] { animation: film-in .45s ease-out; }
+.film-body { position: absolute; inset: 0; }
 .film-stage { position: absolute; inset: 0; display: block; width: 100%; height: 100%; background: radial-gradient(90% 90% at 50% 40%, #fffdf8, #f4f1e9 70%); }
 .dark .film-stage { background: radial-gradient(90% 90% at 50% 40%, #26343c, #1a2429 72%); }
-.film-title { position: absolute; left: 18px; top: 14px; display: flex; align-items: baseline; gap: 12px; max-width: calc(100% - 96px); margin: 0; padding: 3px 16px 4px; border-radius: 22px; background: rgb(255 255 255 / 84%); font-size: 12.5px; }
+.film-top { position: absolute; z-index: 1; inset: 12px 14px auto 18px; display: flex; align-items: center; gap: 10px; pointer-events: none; }
+.film-top > * { flex: none; pointer-events: auto; }
+.film-top > .film-title { flex: 0 1 auto; min-width: 0; }
+.film-top > :last-child:not(.film-title) { margin-left: auto; }
+.film-link { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 22px; background: rgb(255 255 255 / 88%); box-shadow: 0 6px 20px -8px rgb(38 50 61 / 45%); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.film-link:hover { color: #92400e; background: #fff; }
+.film-title { display: flex; align-items: baseline; gap: 12px; margin: 0; padding: 3px 16px 4px; border-radius: 22px; background: rgb(255 255 255 / 84%); font-size: 12.5px; }
 .film-title > strong { font: 700 24px/1.2 'Caveat', 'Segoe Print', cursive; white-space: nowrap; color: #92400e; }
 
 .film-words { position: absolute; inset: auto 0 78px; display: grid; justify-items: center; padding: 0 20px; pointer-events: none; }
@@ -23,7 +30,7 @@
 .film-sound:hover { color: #92400e; }
 .film-sound[data-on="false"] { color: #92400e; background: #ffe3a3; }
 .film-toggle { flex: none; color: #3b2500; background: linear-gradient(180deg, #ffd45e, #f5a30b); }
-.film-close { position: absolute; right: 14px; top: 12px; background: rgb(255 255 255 / 88%); box-shadow: 0 6px 20px -8px rgb(38 50 61 / 45%); }
+.film-close { background: rgb(255 255 255 / 88%); box-shadow: 0 6px 20px -8px rgb(38 50 61 / 45%); }
 .film-close:hover { color: #92400e; background: #fff; }
 .film-track { flex: 1; display: flex; gap: 5px; }
 .film-track > button { position: relative; flex-basis: 0; min-width: 0; height: 36px; cursor: pointer; }
@@ -34,6 +41,11 @@
 .film-track > button:hover::before, .film-track > button:hover::after { top: 13px; height: 10px; }
 .film :is(button, a):focus-visible { outline: 3px solid #1f6fb2; outline-offset: 2px; border-radius: 22px; }
 
+.film-invitation { position: absolute; inset: auto 0 max(6vh, 20px); display: grid; justify-items: center; gap: 18px; padding: 0 20px; pointer-events: none; }
+.film-invitation > button { pointer-events: auto; cursor: pointer; }
+.film-invitation > p { max-width: 43em; margin: 0; padding: 12px 26px; border-radius: 26px; background: rgb(255 255 255 / 92%); box-shadow: 0 10px 30px -10px rgb(38 50 61 / 45%); font-size: clamp(15px, 1.25vw, 20px); font-weight: 550; line-height: 1.45; text-align: center; text-wrap: balance; }
+.film-play { display: grid; place-items: center; width: 104px; height: 104px; padding-left: 8px; border-radius: 50%; color: #3b2500; background: linear-gradient(180deg, #ffd45e, #f5a30b); box-shadow: 0 14px 34px -10px rgb(180 83 9 / 70%); transition: transform .2s; }
+.film-invitation > button:hover > .film-play { transform: scale(1.06); }
 .film-end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 26px; padding: 20px 20px 90px; background: radial-gradient(60% 55% at 50% 46%, rgb(255 253 248 / 94%), rgb(255 253 248 / 55%) 60%, transparent); animation: film-in .6s ease-out; }
 .film-end > h2 { margin: 0; font: 700 clamp(40px, 5vw, 76px)/1.05 'Caveat', 'Segoe Print', cursive; text-align: center; color: #26323d; }
 .film-end > div { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
@@ -42,7 +54,7 @@
 .film-start:hover { background: linear-gradient(180deg, #ffd45e, #f7ae24); }
 
 .dark .film { color: #eef2f6; background: #1d282d; }
-.dark .film-title, .dark .film-controls, .dark .film-close, .dark .film-line[data-who="narrator"] .film-says { color: #eef2f6; background: rgb(35 46 53 / 90%); }
+.dark :is(.film-title, .film-controls, .film-close, .film-link, .film-invitation > p), .dark .film-line[data-who="narrator"] .film-says { color: #eef2f6; background: rgb(35 46 53 / 90%); }
 .dark .film-sound { color: #eef2f6; }
 .dark .film-sound[data-on="false"] { color: #3b2500; }
 .dark .film-title > strong { color: #fde08a; }
@@ -53,7 +65,11 @@
 @keyframes film-line { from { opacity: 0; transform: translateY(14px) scale(.97); } }
 
 @media (max-width: 640px) {
-  .film-title { left: 10px; top: 10px; gap: 8px; padding: 2px 12px 3px; font-size: 10.5px; }
+  .film-top { inset: 10px 10px auto; gap: 6px; }
+  .film-top:has(.film-link) { flex-wrap: wrap; }
+  .film-link { padding: 0 12px; font-size: 13px; }
+  .film-link ~ .film-title { order: 1; }
+  .film-title { gap: 8px; padding: 2px 12px 3px; font-size: 10.5px; }
   .film-title > strong { font-size: 20px; }
   .film-words { bottom: 76px; padding: 0 12px; }
   .film-line { gap: 8px; }
@@ -61,4 +77,4 @@
   .film-line[data-who="coach"] .film-says { border-radius: 18px 18px 5px 18px; }
   .film-face { width: 36px; height: 36px; border-width: 2px; font-size: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .film, .film-line, .film-end { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .film-play { transition: none; } .film, .film-line, .film-end { animation: none !important; } }

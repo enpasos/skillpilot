@@ -13,6 +13,9 @@ export interface FilmSound {
   close: () => void
 }
 
+/** The sound of a film that only shows a picture. */
+export const SILENCE: FilmSound = { heard: () => null, play: () => undefined, pause: () => undefined, turn: () => undefined, listen: () => undefined, close: () => undefined }
+
 /** Is called by the click that opens the film, because a browser only lets a page speak after a click. */
 export function openFilmSound(language: LabelLanguage): FilmSound {
   const audio = new Audio()
