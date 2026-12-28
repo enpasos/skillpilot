@@ -232,7 +232,9 @@ class LandCourses:
             groups = {}
             for task in self.earlier_tasks:
                 goal = self.goals[task]
-                if (land in ((goal.get('applicability') or {}).get('jurisdiction') or ()) and track in goal['tags']
+                # A task without a course tag fits the basic and the advanced course.
+                fits = track in goal['tags'] or not {'GK', 'LK'} & set(goal['tags'])
+                if (fits and land in ((goal.get('applicability') or {}).get('jurisdiction') or ())
                         and requires[task] <= visible and targeted & set(goal['examData'].get('coveredGoalIds') or requires[task])):
                     groups.setdefault(max(rank[g] for g in requires[task]), []).append(task)
             for (i, j), tasks in groups.items():

@@ -1805,6 +1805,8 @@ function isCanonicalGymBiologySek2Goal(goal: LearningGoal): boolean {
 }
 
 function isCanonicalGymEconomicsGoal(goal: LearningGoal): boolean {
+  // A resting goal keeps its identity, but it stands in no course, so no route has to reach it.
+  if (goal.extendedData?.applicabilityProjection === 'excluded') return false
   if (goal.id === CANONICAL_GYM_ECONOMICS_MOTIVATION_GOAL_ID) return true
   if (goal.dimensionTags?.framework === 'canonical-gymnasium-economics') return true
   if (goal.tags?.includes('subject:economics')) return true
