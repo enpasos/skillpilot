@@ -1,0 +1,978 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "386f249a-74ca-5589-b39d-8175b87fdf75",
+ "label": "refraction-of-light-and-apparent-depth",
+ "title": "Lichtbrechung und scheinbare Tiefe",
+ "taskId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+ "contentSha256": "sha256:b63bf93f8b11aec3300b99335fffceb95e8ebbcffdf9608f7075cc19daddebe8",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment refraction-of-light-and-apparent-depth: 2 learner message(s) before the hand-in",
+  "pause Lichtbrechung und scheinbare Tiefe: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cb1c1fac07423ec3a39ef235e27c121376517e4688d943aaa58757df06c8b42f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-661f0e2e",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "the-law-of-reflection-and-images-in-mirrors",
+   "hearing-and-hearing-protection",
+   "finding-the-density-of-a-sample",
+   "refraction-of-light-and-apparent-depth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 42,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-661f0e2e/autopilot/walk-autopilot-transcript-42.json",
+   "finalSha256": "sha256:d5db9f6d3b460c83e7363093b6d384dfc6c502983b3e4ade4bbd6c537cea796d",
+   "sha256": "sha256:fa3e31766180cf78d19c4b32720a211e13a555e90ea0ae528c456e2beebfe653",
+   "bytes": 130708,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 49,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 32,
+   "firstGoalId": "6a4c6042-052b-502b-a39a-0ed8941247ac",
+   "chosenBy": "backend",
+   "startedInTurn": 31
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6a4c6042-052b-502b-a39a-0ed8941247ac",
+     "completed": true,
+     "turn": 34,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 37,
+   "conversation": 7,
+   "stoppedAtGoalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 38,
+   "newLearningSession": true,
+   "resumedAtGoalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:19116ce3280abe840ae7cbb5d85366be2716af6a4b8509c9325d7f5fd535b88c",
+    "rubricRevision": "sha256:b41f095723f5c91d1aa86e1454cf096f3772745285781117e38c7d6adebd9af4",
+    "fingerprint": "sha256:5a420bd341348bcd650989befdfc2f1010086b680c88bf78a7fc6e92036d0ab8",
+    "passedAt": "2026-12-27T17:12:33.784656Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 36,
+   "taskCoverage": 1,
+   "handedInTurn": 39,
+   "evaluatedInTurn": 39,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 39,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 39,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:19116ce3280abe840ae7cbb5d85366be2716af6a4b8509c9325d7f5fd535b88c",
+    "rubricRevision": "sha256:b41f095723f5c91d1aa86e1454cf096f3772745285781117e38c7d6adebd9af4",
+    "fingerprint": "sha256:5a420bd341348bcd650989befdfc2f1010086b680c88bf78a7fc6e92036d0ab8",
+    "passedAt": "2026-12-27T17:12:33.784656Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1ab5f599-0927-579d-94cc-feecdf3b5603",
+   "toTitle": "Bildentstehung bei der Lochkamera qualitativ beschreiben",
+   "to": {
+    "outside": true
+   },
+   "turn": 41,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 31,
+   "goalId": "6a4c6042-052b-502b-a39a-0ed8941247ac",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 36,
+   "goalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 41,
+   "goalId": "1ab5f599-0927-579d-94cc-feecdf3b5603",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:10:58.361Z",
+   "endedAt": "2026-12-27T17:12:01.697Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-27T17:12:02.193Z",
+   "endedAt": "2026-12-27T17:12:59.606Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6a4c6042-052b-502b-a39a-0ed8941247ac": "Brechung und optische Hebung qualitativ beschreiben",
+  "aedc1fe8-9ccf-5755-99d6-f3621613cb38": "Lichtwege am Badesee",
+  "1ab5f599-0927-579d-94cc-feecdf3b5603": "Bildentstehung bei der Lochkamera qualitativ beschreiben",
+  "ad75302a-ab92-50b4-9558-29e6b80ca509": "Zwei Metallstücke aus dem Bach",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I",
+  "a5f652cc-e091-4c90-bec2-c357ae54fcf1": "Wirkungen des elektrischen Stroms qualitativ beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.5524,
+  "learnerUsd": 0.0699,
+  "totalUsd": 0.6223
+ },
+ "startedAt": "2026-12-27T17:10:58.361Z",
+ "finishedAt": "2026-12-27T17:12:59.606Z",
+ "transcript": [
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Quellen**\n- **Physikbuch: hilft.** Es nennt Dichten mit Einheit bei 20 °C für die möglichen Metalle, damit kann man den gemessenen Wert vergleichen.\n- **Zinngießerei: hilft kaum.** Die 250 °C sagen, wie heiß das Zinn beim Gießen ist, und das nützt für ein festes Fundstück nichts. Bei den 7,0 g/cm³ fehlt die Temperatur. Vermutlich ist flüssiges, heißes Zinn gemeint, deshalb nehme ich lieber den Buchwert 7,3 g/cm³ bei 20 °C.\n- **Forum: hilft nicht und ist falsch.** Die Dichte hängt vom Stoff ab, nicht von der Größe. Ein doppelt so großes Stück aus demselben Stoff hat doppelte Masse und doppeltes Volumen, also bleibt m : V gleich.\n\n**B. Erstes Stück**\n- Volumen: V = 88 ml − 70 ml = 18 ml = 18 cm³\n- Dichte: ρ = 135 g : 18 cm³ = **7,5 g/cm³**\n- Das Volumen kann 17 bis 19 cm³ sein:\n  - 135 g : 19 cm³ ≈ 7,1 g/cm³\n  - 135 g : 17 cm³ ≈ 7,9 g/cm³\n- Möglich ist also alles zwischen etwa 7,1 und 7,9 g/cm³. Darin liegen **Zinn (7,3) und Stahl (7,8)**. Aluminium (2,7) und Blei (11,3) sind ausgeschlossen.\n- **Milos Vorschlag** reicht nicht. Zinn liegt zwar am nächsten (Abstand 0,2 gegenüber 0,3 bei Stahl), aber beide Werte passen zur Messung mit ihrer Ungenauigkeit. Es steht also nicht fest. Man müsste das Volumen genauer messen oder noch eine andere Eigenschaft prüfen, z. B. ob ein Magnet das Stück anzieht.\n\n**C. Zweites Stück (Aluminium)**\n- V = m : ρ = 135 g : 2,7 g/cm³ = 50 cm³ = 50 ml\n- Wasserstand: 70 ml + 50 ml = **120 ml**\n- Probe: 50 cm³ · 2,7 g/cm³ = 135 g, passt.\n- Das **Aluminiumstück ist größer** (50 cm³ statt 18 cm³), obwohl beide dieselbe Masse haben.\n\n**D. Janas Antwort**\n„Du hast recht, beide Stücke wiegen 135 g. Ich meinte, dass Aluminium eine kleinere **Dichte** hat, das heißt, in einem Würfel so groß wie ein Spielwürfel (1 cm³) steckt weniger Masse. Bei Aluminium sind es nur 2,7 g, beim anderen Stück etwa 7,5 g. Deshalb muss das Aluminiumstück viel größer sein, damit es genauso viel wiegt.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, damit hast du bestanden.** Nach meiner Einschätzung beherrschst du auch dieses Lernziel, und es ist so gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Quellen | 3 / 3 | Du hast alle drei Quellen begründet bewertet: Buchwerte bei 20 °C, Gießereiwert wohl für heißes, flüssiges Zinn, und die Forumsaussage widerlegt. |\n| **B** Dichte und Unsicherheit | 3 / 3 | 7,5 g/cm³, Bereich von etwa 7,1 bis 7,9 g/cm³, Zinn und Stahl möglich, Milos „steht fest“ zurückgewiesen. |\n| **C** Wasserstand | 3 / 3 | 50 cm³, Marke 120 ml, Aluminiumstück als das größere erkannt. |\n| **D** Erklärung | 3 / 3 | In vier Sätzen, mit dem Würfelvergleich, dem Fachwort Dichte und Zahlen mit Einheit. |\n\n**Zum Vergleich mit der Musterlösung:**\n- Bei B rechnet sie andersherum und prüft, welche Masse Zinn oder Stahl bei 17 bis 19 cm³ hätten. Die 135 g passen zu beiden. Dein Weg über den Dichtebereich ist genauso gut.\n- Ein kleiner Hinweis zu deinem Magnettest, ohne Einfluss auf die Punkte: Zieht der Magnet an, spricht das für Stahl. Zieht er nicht an, ist es nicht automatisch Zinn, denn manche Edelstähle sind kaum magnetisch.\n\nAls Nächstes käme **„Brechung und optische Hebung qualitativ beschreiben“**. Da geht es darum, warum ein Gegenstand unter Wasser höher zu liegen scheint, als er wirklich liegt.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ad75302a-ab92-50b4-9558-29e6b80ca509",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ad75302a-ab92-50b4-9558-29e6b80ca509",
+      "expectedStateVersion": 23,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ad75302a-ab92-50b4-9558-29e6b80ca509",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6a4c6042-052b-502b-a39a-0ed8941247ac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a4c6042-052b-502b-a39a-0ed8941247ac",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Brechung und optische Hebung qualitativ beschreiben**\n\nEs geht darum, warum Dinge unter Wasser woanders zu liegen scheinen, als sie wirklich sind. Dass Licht sich im Strahlenmodell geradlinig ausbreitet, kannst du schon. Neu ist, was an der Grenze zwischen Wasser und Luft passiert.\n\n**Ein Versuch im Kopf:** Du legst eine Münze in eine leere Tasse. Dann schaust du so schräg hinein, dass der Tassenrand die Münze gerade verdeckt. Ohne deinen Kopf zu bewegen, lässt du jemanden Wasser eingießen. Plötzlich siehst du die Münze.\n\n**Was meinst du: Wie kommt das Licht von der Münze jetzt in dein Auge?**\n\nEine Vermutung reicht, sie muss noch nicht stimmen. Wenn dir das Thema ganz neu ist, sag einfach „Erklär es mir“, dann gehen wir es gemeinsam an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6a4c6042-052b-502b-a39a-0ed8941247ac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6a4c6042-052b-502b-a39a-0ed8941247ac",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a4c6042-052b-502b-a39a-0ed8941247ac",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Das Licht von der Münze läuft im Wasser geradlinig nach oben und knickt an der Wasseroberfläche ab, sodass es flacher weiterläuft und über den Tassenrand in mein Auge kommt. Mein Auge denkt aber, es käme geradeaus, deshalb sieht die Münze höher aus, als sie ist.",
+   "coach": [
+    "**Deine Vermutung stimmt.** Du hast beides erklärt: den Knick an der Wasseroberfläche und warum dein Auge sich täuscht. Die Münze bleibt dabei am Boden, sie *erscheint* nur höher.\n\nIn der Fachsprache heißt der Knick **Brechung**. Dein „flacher“ beschreibt man mit dem **Lot**, einer gedachten Linie senkrecht zur Wasseroberfläche: Beim Austritt aus dem Wasser knickt das Licht **vom Lot weg**.\n\n**Jetzt eine neue Situation:** Du stehst am Ufer und siehst schräg vor dir einen Fisch im klaren Wasser. Du leuchtest mit einem Laserpointer schräg von oben ins Wasser und zielst genau auf die Stelle, an der du den Fisch **siehst**.\n\n1. Wie verläuft der Laserstrahl beim Eintritt ins Wasser, bezogen auf das Lot?\n2. Trifft er den Fisch, geht er darüber hinweg oder darunter durch? Begründe.\n3. Was ändert sich, wenn der Fisch genau senkrecht unter dem Laser ist und du senkrecht nach unten leuchtest?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6a4c6042-052b-502b-a39a-0ed8941247ac",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Beim Eintritt ins Wasser wird der Laserstrahl **zum Lot hin** gebrochen. Er läuft im Wasser also steiler nach unten als vorher.\n\n2. Ich glaube, er **trifft den Fisch**, wenn ich den Laser dicht neben mein Auge halte.\n   - Das Licht vom Fisch läuft im Wasser nach oben, knickt an der Oberfläche vom Lot weg und kommt in mein Auge.\n   - Der Laser läuft denselben Weg rückwärts: In der Luft zielt er auf den scheinbaren Fisch, an der Oberfläche knickt er zum Lot hin und läuft dann zum echten Fisch.\n   - Kurz geprüft: Der echte Fisch liegt tiefer als der scheinbare. Der Knick lenkt den Strahl auch nach unten, das passt zusammen.\n\n   Mit einem Speer wäre das anders: Er knickt nicht ab und würde über den Fisch hinweggehen, deshalb müsste man tiefer zielen.\n\n3. Wenn ich senkrecht nach unten leuchte, läuft der Strahl entlang des Lots und wird **nicht gebrochen**. Er trifft den Fisch direkt. Ich glaube, der Fisch sieht trotzdem weniger tief aus, als er ist, aber er ist nicht zur Seite verschoben.",
+   "coach": [
+    "**Alles richtig, und gut begründet.**\n\n- **Eintritt ins Wasser:** Der Strahl knickt zum Lot hin und läuft steiler nach unten.\n- **Laser:** Er trifft den Fisch, weil Licht denselben Weg auch rückwärts läuft. Deine Bedingung, den Laser dicht neben das Auge zu halten, ist genau wichtig.\n- **Speer:** Er folgt dem Knick des Lichts nicht, deshalb muss man tiefer zielen als auf das scheinbare Bild.\n- **Senkrecht:** Entlang des Lots gibt es keinen Knick. Der Fisch erscheint trotzdem weniger tief, aber nicht seitlich verschoben.\n\nNach meiner Einschätzung beherrschst du **„Brechung und optische Hebung qualitativ beschreiben“**, und das ist jetzt gespeichert. 🎉\n\nAls Nächstes ist **1 Karteikarte** aus dieser Einheit fällig. Danach kannst du die Prüfung **„Lichtwege am Badesee“** angehen.\n\n**Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zur Brechung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6a4c6042-052b-502b-a39a-0ed8941247ac",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6a4c6042-052b-502b-a39a-0ed8941247ac",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "aedc1fe8-9ccf-5755-99d6-f3621613cb38"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Karteikarte** aus dieser Einheit ist fällig. Übe sie in der Kartenansicht und schreib mir danach kurz, dass du fertig bist, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "386f249a-74ca-5589-b39d-8175b87fdf75",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 25,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin fertig mit der Karte.",
+   "coach": [
+    "Die Karte ist erledigt, und ich habe dir die nächste Aufgabe geöffnet. Es ist eine Prüfung.\n\n**Dein aktives Lernziel: Lichtwege am Badesee**\n\nDu bearbeitest alle Teile allein und gibst sie **einmal gemeinsam** ab. Vorher gibt es keine Hinweise oder Zwischenkontrollen. Maximal sind **12 Punkte** möglich.\n\n---\n\nAuf einer Tafel am Badesee ist ein Lichtstrahl gezeichnet, der schräg durch die Grenzfläche zwischen Wasser und Luft geht. Die Beschriftung fehlt, und vielleicht hängt die Tafel verkehrt herum.\n\n**A.** Auf der Seite $P$ bildet der Strahl mit der Grenzfläche einen Winkel von $40^\\circ$, auf der Seite $Q$ einen Winkel von $55^\\circ$. Auf welcher Seite ist das Wasser? Begründe. Ein zweiter Strahl auf der Tafel hat gar keinen Knick. Wie trifft er auf die Grenzfläche?\n\n**B.** Eine Muschel liegt in einem leeren Eimer. Ida geht so weit zurück, bis der Rand des Eimers die Muschel gerade verdeckt. Dann bleibt sie stehen, und Ben gießt Wasser in den Eimer. Die Muschel bewegt sich nicht, trotzdem sieht Ida sie jetzt. Erkläre mit dem Weg des Lichts, warum Ida die Muschel ohne Wasser nicht sieht und mit Wasser doch. Wo scheint die Muschel zu liegen?\n\n**C.** Vom Steg aus sieht Ben schräg unter sich einen Schlüssel auf dem Seegrund. Er hält eine Lampe mit schmalem Strahl direkt neben sein Auge und zielt genau dorthin, wo er den Schlüssel sieht. Ida sagt: „Der Strahl knickt an der Wasseroberfläche. Also geht er am Schlüssel vorbei.“ Was ist daran richtig, was falsch? Begründe.\n\n**D.** Ida taucht und schaut aus dem Wasser schräg nach oben zu einer Laterne am Steg. Ben sagt danach: „Für dich sah die Laterne tiefer aus, als sie wirklich hängt.“ Hat er recht? Begründe mit dem Weg des Lichts.\n\n---\n\nStichworte genügen. Skizzen können dir helfen, abgeben musst du nur Text."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "aedc1fe8-9ccf-5755-99d6-f3621613cb38"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "aedc1fe8-9ccf-5755-99d6-f3621613cb38"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Die Prüfung **„Lichtwege am Badesee“** wurde nicht bewertet, du kannst sie später in Ruhe bearbeiten. Dein Erfolg bei der Brechung und optischen Hebung bleibt gespeichert.\n\nWenn du weitermachen möchtest, starte am besten auf [skillpilot.com](https://skillpilot.com/) über **„Lernen starten“** neu, denn die jetzige Lernsitzung gilt nur 24 Stunden.\n\nBis zum nächsten Mal! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lichtwege am Badesee\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab. Stichworte genügen. Skizzen können dir helfen, abgeben musst du nur Text.\n\n---\n\nAuf einer Tafel am Badesee ist ein Lichtstrahl gezeichnet, der schräg durch die Grenzfläche zwischen Wasser und Luft geht. Die Beschriftung fehlt, und vielleicht hängt die Tafel verkehrt herum.\n\n**A.** Auf der Seite *P* bildet der Strahl mit der Grenzfläche einen Winkel von 40°, auf der Seite *Q* einen Winkel von 55°. Auf welcher Seite ist das Wasser? Begründe. Ein zweiter Strahl auf der Tafel hat gar keinen Knick. Wie trifft er auf die Grenzfläche?\n\n**B.** Eine Muschel liegt in einem leeren Eimer. Ida geht so weit zurück, bis der Rand des Eimers die Muschel gerade verdeckt. Dann bleibt sie stehen, und Ben gießt Wasser in den Eimer. Die Muschel bewegt sich nicht, trotzdem sieht Ida sie jetzt. Erkläre mit dem Weg des Lichts, warum Ida die Muschel ohne Wasser nicht sieht und mit Wasser doch. Wo scheint die Muschel zu liegen?\n\n**C.** Vom Steg aus sieht Ben schräg unter sich einen Schlüssel auf dem Seegrund. Er hält eine Lampe mit schmalem Strahl direkt neben sein Auge und zielt genau dorthin, wo er den Schlüssel sieht. Ida sagt: „Der Strahl knickt an der Wasseroberfläche. Also geht er am Schlüssel vorbei.“ Was ist daran richtig, was falsch? Begründe.\n\n**D.** Ida taucht und schaut aus dem Wasser schräg nach oben zu einer Laterne am Steg. Ben sagt danach: „Für dich sah die Laterne tiefer aus, als sie wirklich hängt.“ Hat er recht? Begründe mit dem Weg des Lichts."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Ich muss die Winkel zum Lot nehmen, nicht zur Grenzfläche:\n- Seite P: 90° − 40° = 50° zum Lot\n- Seite Q: 90° − 55° = 35° zum Lot\n\nIm Wasser ist der Winkel zum Lot kleiner als in der Luft, weil Wasser optisch dichter ist. Also ist **Q das Wasser** und P die Luft. Das gilt auch, wenn die Tafel verkehrt herum hängt, weil es nur auf die Winkel ankommt.\n\nDer Strahl ohne Knick trifft **senkrecht** auf die Grenzfläche, also entlang des Lots (90° zur Fläche, Einfallswinkel 0°).\n\n**B.** Ohne Wasser: Licht läuft geradlinig. Von der Muschel geht zwar Licht aus, aber der gerade Weg zu Idas Auge wird vom Eimerrand blockiert. Die Strahlen, die am Rand vorbeikommen, gehen über ihr Auge hinweg.\n\nMit Wasser: Ein Lichtstrahl von der Muschel läuft schräg nach oben und wird beim Übergang von Wasser in Luft **vom Lot weg** gebrochen. Danach läuft er flacher, kommt über den Rand und trifft Idas Auge.\n\nIdas Auge (bzw. Gehirn) verlängert den ankommenden Strahl geradlinig nach hinten. Deshalb scheint die Muschel **höher** zu liegen als in Wirklichkeit, der Eimer wirkt also flacher.\n\n**C.** Richtig ist, dass der Lampenstrahl an der Wasseroberfläche knickt. Falsch ist, dass er deshalb am Schlüssel vorbeigeht.\n\nDer Lichtweg ist umkehrbar. Das Licht vom Schlüssel zu Bens Auge knickt an einer bestimmten Stelle der Oberfläche. Die Lampe direkt neben dem Auge zielt auf genau diese Stelle, weil Ben den Schlüssel in dieser Richtung sieht. Dort wird der Strahl zum Lot hin gebrochen und läuft denselben Weg zurück, also zum Schlüssel. Er trifft ihn (fast genau, weil die Lampe ein kleines Stück neben dem Auge ist).\n\nBen zielt zwar auf den scheinbaren Ort, der höher liegt als der echte, aber der Knick gleicht das aus.\n\n**D.** Ben hat **nicht** recht. Das Licht der Laterne geht von Luft in Wasser und wird **zum Lot hin** gebrochen. Unter Wasser läuft es also steiler nach unten als vorher in der Luft. Ida verlängert diesen steileren Strahl geradlinig zurück nach oben, und diese Verlängerung verläuft über der echten Laterne. Die Laterne sieht für sie deshalb **höher** aus, als sie wirklich hängt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Nach meiner Bewertung beherrschst du „Lichtwege am Badesee“, und das ist gespeichert.\n\n| Teil | Punkte | Das hast du gezeigt |\n|---|---|---|\n| **A** | 3 / 3 | Du hast auf die Winkel zum Lot umgerechnet (50° und 35°) und Q richtig als Wasserseite erkannt. Auch der senkrechte Einfall beim ungeknickten Strahl stimmt. |\n| **B** | 3 / 3 | Du hast erklärt, dass der Rand den geraden Weg blockiert, das Licht beim Austritt vom Lot weg knickt und die Muschel höher zu liegen scheint. |\n| **C** | 3 / 3 | Du hast Idas richtige Beobachtung (Knick) von ihrem falschen Schluss getrennt und mit der Umkehrbarkeit des Lichtwegs begründet. |\n| **D** | 3 / 3 | Du hast Ben richtig widersprochen: Knick zum Lot hin, steilerer Verlauf, und die gerade Rückverlängerung führt über die echte Laterne. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen damit überein. Gut war in C dein Zusatz, dass die Lampe ein kleines Stück neben dem Auge sitzt und der Strahl den Schlüssel deshalb nur *fast* genau auf demselben Weg erreicht.\n\nHinter B, C und D steckt dieselbe Idee: Man sieht einen Gegenstand in der Richtung, aus der das Licht zuletzt ins Auge kommt. Ob er höher erscheint, hängt davon ab, wie das Licht vorher geknickt ist.\n\nIn deinem aktuellen Lernbereich sind damit alle 16 von 16 Lernzielen geschafft. Als Nächstes könnten wir einen neuen Bereich auswählen. **Ist es okay weiterzugehen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+      "expectedStateVersion": 27,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "aedc1fe8-9ccf-5755-99d6-f3621613cb38",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung, das hat gut geklappt. Fragen zur Prüfung habe ich keine, ich würde gern weitermachen und einen neuen Bereich auswählen.",
+   "coach": [
+    "Gern. Diese Bereiche stehen zur Wahl:\n\n1. **Klasse 7**: der Stoff dieser Jahrgangsstufe\n2. **Gehörschutz bei der Bandprobe**: ein kleiner, eng umgrenzter Bereich\n3. **Sekundarstufe I**: deine ganze Mittelstufenphysik\n4. **Physik**: das gesamte Fach, am breitesten gefasst\n\nWenn du überschaubar weitermachen willst, passt **Klasse 7** gut. **Welchen Bereich möchtest du?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme **Klasse 7**, weil du sagst, dass das gut passt, wenn ich überschaubar weitermachen will.",
+   "coach": [
+    "Klasse 7 ist jetzt ausgewählt. Zuerst ist **1 Lernkarte** dieses Bereichs fällig. Bearbeite sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-seki-physics:structure:physics-j7"
+      ],
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1ab5f599-0927-579d-94cc-feecdf3b5603",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a5f652cc-e091-4c90-bec2-c357ae54fcf1"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j7",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 29,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "1ab5f599-0927-579d-94cc-feecdf3b5603",
+    "completed": true
+   },
+   "escalated": true,
+   "state": {
+    "activeGoalId": "1ab5f599-0927-579d-94cc-feecdf3b5603",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.1
+   }
+  }
+ ]
+}

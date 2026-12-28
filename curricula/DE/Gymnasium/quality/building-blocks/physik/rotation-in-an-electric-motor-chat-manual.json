@@ -1,0 +1,951 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "8cb4c405-66a3-561c-b855-ada2b12d6b77",
+ "label": "rotation-in-an-electric-motor",
+ "title": "Die Drehbewegung im Elektromotor",
+ "taskId": "16b54e58-89ab-5393-ac11-75fab373afb2",
+ "contentSha256": "sha256:e446d3c2b7fc22641ad0cde38e982e8b8ec82abd195ff2526dbc2062a97cbb84",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:03e2a4a33f13cc4eaed114ff6d311c98fdc1da1c1c43d10c40c091fdb44676cd"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:dd43bed9dab401a9241da5167f3588db4ff222c1cb21be479407fd3619b711a7",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-b6d43786",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "investigating-a-transistor-yourself",
+   "rotation-in-an-electric-motor",
+   "voltage-from-motion"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 41,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-b6d43786/manual/walk-manual-transcript-41.json",
+   "finalSha256": "sha256:3b37a0777e579513ebef60d4c9ca158c8c4f51ecbf655619b96aac56127ca10d",
+   "sha256": "sha256:44811844d69763fb695e79ff115aff1d4496c5d0f62215a8e965187d7c9a01c6",
+   "bytes": 136377,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 56,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 14,
+   "firstGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 13
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+     "completed": true,
+     "turn": 21,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 16,
+   "conversation": 3,
+   "stoppedAtGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 17,
+   "newLearningSession": true,
+   "resumedAtGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "16b54e58-89ab-5393-ac11-75fab373afb2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fc299acf9ebfb2cc5809386487e2c20226c5a8fc024763585fd0c6441d643875",
+    "rubricRevision": "sha256:a2b17f5860c14c156dea9e40c9b48589a5ca216604346043539fa8765e0150c2",
+    "fingerprint": "sha256:1e69910001b3a7967c2b51e12b2c2b18aa4535f10b8222481c1545ef2dbccb17",
+    "passedAt": "2026-12-28T00:44:15.704903Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 23,
+   "taskCoverage": 1,
+   "handedInTurn": 24,
+   "evaluatedInTurn": 24,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 24,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 24,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fc299acf9ebfb2cc5809386487e2c20226c5a8fc024763585fd0c6441d643875",
+    "rubricRevision": "sha256:a2b17f5860c14c156dea9e40c9b48589a5ca216604346043539fa8765e0150c2",
+    "fingerprint": "sha256:1e69910001b3a7967c2b51e12b2c2b18aa4535f10b8222481c1545ef2dbccb17",
+    "passedAt": "2026-12-28T00:44:15.704903Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "42328777-a024-5979-9c84-b2a378dd891e",
+   "toTitle": "Elektromagnetische Induktion qualitativ beschreiben",
+   "to": {
+    "block": "voltage-from-motion",
+    "unitId": "0d454ae3-0c18-5892-92e2-5e26451d8026"
+   },
+   "turn": 25,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 13,
+   "goalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "16b54e58-89ab-5393-ac11-75fab373afb2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 25,
+   "goalId": "42328777-a024-5979-9c84-b2a378dd891e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:41:39.358Z",
+   "endedAt": "2026-12-28T00:42:03.125Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T00:42:03.634Z",
+   "endedAt": "2026-12-28T00:44:32.927Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "eb30189c-27c6-510b-b235-6543afa18b90": "Einfachen Elektromotor bauen und qualitativ erklären",
+  "16b54e58-89ab-5393-ac11-75fab373afb2": "Ein Motor aus Draht und Büroklammern",
+  "42328777-a024-5979-9c84-b2a378dd891e": "Elektromagnetische Induktion qualitativ beschreiben",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.55,
+  "learnerUsd": 0.1465,
+  "totalUsd": 0.6965
+ },
+ "startedAt": "2026-12-28T00:41:39.358Z",
+ "finishedAt": "2026-12-28T00:44:32.927Z",
+ "transcript": [
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Einfachen Elektromotor bauen und qualitativ erklären**\n\nAm Transistor hast du gesehen, wie Strom gesteuert wird. Jetzt bringt Strom etwas in Bewegung.\n\n**Die Grundidee:** Fließt Strom quer zu einem Magnetfeld, wirkt auf den Draht eine Kraft, senkrecht zu Strom und Feld. Ihre Richtung findest du mit der **rechten Hand**, die drei Finger jeweils im rechten Winkel:\n- Daumen: Strom (von Plus nach Minus)\n- Zeigefinger: Magnetfeld (von Nord nach Süd)\n- Mittelfinger: Kraft\n\n**Stell dir vor:** Auf einer drehbaren Achse sitzt eine Drahtspule. Du schaust von vorn auf die Achse. Links ist ein Nordpol, rechts ein Südpol. In der linken Drahtseite fließt der Strom **nach hinten**, in der rechten **nach vorn**. Der Strom kommt zunächst über zwei biegsame Kabel, die fest mit der Batterie verbunden sind.\n\n**Deine erste Idee:**\n1. In welche Richtung wird jede der beiden Drahtseiten gedrückt, und wie herum dreht sich die Spule?\n2. Was passiert, nachdem sie sich ein Stück weitergedreht hat: Läuft sie immer weiter? Warum oder warum nicht? Die Kabel sollen sich dabei nicht verdrillen oder stören.\n\nEine Vermutung reicht. Danach bauen wir den Motor. Wenn du die nötigen Teile im Physikraum bekommst (Korken, Spieß, lackierten Kupferdraht, zwei Magnete, Metallstreifen, eine 1,5-V-Batterie), kannst du sie schon bereitlegen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "42328777-a024-5979-9c84-b2a378dd891e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfachen Elektromotor bauen und qualitativ erklären\n\nFalls du daran schon gearbeitet hast: Was hast du bereits gebaut oder erklärt? Dann machen wir dort weiter. Sonst starten wir mit dieser Frage.\n\n**Dein Modellmotor:** Ein Korken steckt auf einem Spieß, der sich frei drehen kann. Längs um den Korken ist lackierter Kupferdraht gewickelt, das ist die Spule. Links steht ein magnetischer Nordpol, rechts ein Südpol. Du schaust von vorn auf die Achse. In der Drahtseite, die gerade links ist, fließt der Strom nach hinten, in der rechten nach vorn.\n\nZur Erinnerung die Rechte-Hand-Regel, wobei die drei Finger jeweils rechte Winkel bilden:\n- Daumen: Stromrichtung (von Plus nach Minus)\n- Zeigefinger: Magnetfeld (von Nord nach Süd)\n- Mittelfinger: Kraft auf den Draht\n\n**Was passiert mit der Spule?** Überlege für die linke und die rechte Drahtseite, wohin sie gedrückt wird, und was daraus für die Spule folgt.\n\nEine erste Vermutung reicht. Wenn dir das noch neu ist, sag es, dann erkläre ich es dir Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "42328777-a024-5979-9c84-b2a378dd891e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Gebaut habe ich noch nichts. Mit der rechten Hand bekomme ich heraus: Die linke Drahtseite wird nach unten gedrückt (Strom nach hinten, Feld nach rechts) und die rechte nach oben, weil dort der Strom andersherum fließt. Die Kräfte heben sich also nicht als Drehung auf, sondern die Spule dreht sich von vorn gesehen gegen den Uhrzeigersinn.",
+   "coach": [
+    "Richtig, beide Kraftrichtungen und der Drehsinn stimmen. Die Kräfte sind entgegengesetzt, greifen aber auf verschiedenen Seiten der Achse an. Deshalb verschieben sie die Spule nicht, sondern drehen sie gemeinsam.\n\n**Denk jetzt weiter:** Stell dir vor, die Drahtenden sind mit biegsamen Kabeln fest an die Batterie angeschlossen. Der Strom fließt also in jedem Drahtstück immer in derselben Richtung entlang des Drahtes. Verdrillen sollen sich die Kabel erst einmal nicht stören.\n\n1. Welche Kräfte wirken nach einer Vierteldrehung, wenn die beiden Drahtseiten übereinander stehen?\n2. Was passiert, wenn die Spule mit Schwung darüber hinaus dreht und die Seite, die anfangs links war, nun rechts ist?\n3. Was müsste man ändern, damit sie sich immer weiter dreht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die Kraftrichtungen und den Drehsinn hattest du richtig. Das Lernziel ist noch offen und nicht als beherrscht gespeichert.\n\nWenn du weitermachen möchtest, starte auf skillpilot.com wieder mit „Lernen starten“. Sag mir dann kurz, dass du die Kräfte und den Drehsinn schon geklärt hast und als Nächstes der Motor ohne Stromwender dran ist. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einfachen Elektromotor bauen und qualitativ erklären\n\nDie Leitfrage dazu: **Warum dreht sich eine Drahtspule zwischen zwei Magneten immer weiter, statt nur kurz zu zucken?** Am Ende kannst du so einen Motor bauen, ihn erklären und seinen Lauf gezielt verändern.\n\n**Der Aufbau**\n- Ein Korken steckt auf einem Spieß als Achse, längs um den Korken ist eine Spule aus lackiertem Kupferdraht gewickelt.\n- Links neben der Spule steht ein magnetischer Nordpol, rechts ein Südpol.\n- Du schaust von vorn auf die Achse. In der linken Drahtseite fließt der Strom nach hinten, in der rechten nach vorn.\n\n**Dein Werkzeug (rechte Hand):** Halte Daumen, Zeigefinger und Mittelfinger im rechten Winkel zueinander.\n- Daumen: Strom (von Plus nach Minus)\n- Zeigefinger: Magnetfeld (von Nord nach Süd)\n- Mittelfinger: Kraft auf den Draht\n\n**Probier es zuerst selbst:** In welche Richtung wird die linke Drahtseite gedrückt, in welche die rechte? Und wie herum dreht sich die Spule dadurch?\n\nFalls du an diesem Motor schon gearbeitet hast, schreib kurz dazu, was du schon gelöst oder gebaut hast. Und wenn dir die Handregel noch neu ist, erkläre ich sie dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "42328777-a024-5979-9c84-b2a378dd891e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe die rechte Hand genommen und den Daumen in Stromrichtung und den Zeigefinger nach rechts gehalten (von Nord links nach Süd rechts).\n\n- **Linke Seite:** Daumen nach hinten, Zeigefinger nach rechts. Dann zeigt der Mittelfinger nach **unten**.\n- **Rechte Seite:** Daumen nach vorn, Zeigefinger nach rechts. Dann zeigt der Mittelfinger nach **oben**.\n\nLinks geht es also runter und rechts rauf, deshalb dreht sich die Spule von vorn gesehen **gegen den Uhrzeigersinn**. Zur Kontrolle: Der Strom ist auf beiden Seiten entgegengesetzt und das Feld gleich, also müssen auch die Kräfte entgegengesetzt sein. Das passt.\n\nGebaut habe ich den Motor noch nicht. Ich frage mich aber, was nach einer halben Drehung passiert. Dann ist die Seite mit dem Strom nach hinten ja rechts und würde nach oben gedrückt, also müsste die Spule wieder zurückdrehen, oder?",
+   "coach": [
+    "Deine Kräfte und die Drehrichtung stimmen, und deine Gegenprobe ist gut.\n\nZu deiner Frage: **Ja, ohne einen Trick würde die Spule zurückdrehen.** Ein Schritt in deiner Begründung passt aber noch nicht. Die Seite mit dem Strom nach hinten liegt jetzt rechts, und du sagst, sie werde nach **oben** gedrückt.\n\nPrüf das noch einmal mit der rechten Hand. Angenommen, die Drähte sind fest an der Batterie angeschlossen, der Strom in diesem Drahtstück fließt also weiterhin nach hinten:\n\n1. In welche Richtung wird es jetzt auf der rechten Seite gedrückt, und was bedeutet das für die Drehung?\n2. Was müsste mit dem Strom passieren, damit sich die Spule weiter gegen den Uhrzeigersinn dreht? Und hast du eine Idee, wie man das am Motor selbst erreichen könnte?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Da habe ich mich vertan. Ich hatte \"nach oben\" einfach von der Seite übernommen, die vorher rechts war, statt neu zu schauen.\n\n**1.** Rechts, Strom nach hinten (Daumen), Feld nach rechts (Zeigefinger): Der Mittelfinger zeigt nach **unten**. Die Kraft hängt also nur davon ab, wo der Draht gerade ist und wohin der Strom fließt. Rechts nach unten und links (Strom jetzt nach vorn) nach oben heißt **Drehung im Uhrzeigersinn**, also zurück. Die Spule würde nur hin und her wackeln und dann stehen bleiben.\n\n**2.** Der Strom müsste nach jeder halben Drehung **umgepolt** werden. Dann fließt er links immer nach hinten und rechts immer nach vorn, egal welche Drahtseite gerade dort ist. Links wirkt die Kraft damit immer nach unten und rechts immer nach oben.\n\nAm Motor selbst: Von Hand die Batterie umzudrehen wäre viel zu langsam, das muss die Drehung selbst erledigen. Ich glaube, das macht ein **Kommutator**: zwei halbe Metallringe auf der Achse, die mit den Spulenenden verbunden sind, und zwei feste Kontakte, die daran schleifen. Nach einer halben Drehung berührt jeder Kontakt den anderen Halbring, und der Strom in der Spule läuft andersherum.",
+   "coach": [
+    "Genau richtig. Du hast erklärt, warum die Spule ohne Umpolen nur hin und her wackeln würde und wie der Kommutator (auch Stromwender) das verhindert.\n\nJetzt wird gebaut. Du brauchst Korken, Spieß, lackierten Kupferdraht, zwei Metallstreifen, zwei Halterungen, zwei Bürsten (federnde Drähte oder Blechstreifen), zwei Magnete und eine 1,5-V-Batterie.\n\n1. Den Spieß längs durch die Korkenmitte stecken, den Draht längs um den Korken wickeln und beide Enden vorn überstehen lassen.\n2. An den Enden den Lack abkratzen und jedes mit einem eigenen Halbring verbinden. Die Halbringe vorn auf den Spieß setzen, mit zwei gegenüberliegenden Lücken, jede etwas breiter als die Kontaktfläche einer Bürste.\n3. Den Spieß drehbar lagern, links den Nordpol und rechts den Südpol aufstellen.\n4. Die Bürsten links und rechts leicht anlegen. Wenn die beiden Drahtseiten übereinanderstehen, soll jede Bürste genau über einer Lücke liegen.\n5. Jede Bürste mit einem Batteriepol verbinden, aber **nur kurz**, denn ein blockierter Motor wird heiß.\n\n**Überleg dir dabei:** Wenn die Drahtseiten übereinanderstehen, was bewirken die Kräfte dann? Und warum läuft ein gut gebauter Motor trotzdem weiter, auch wenn du ihn manchmal anstoßen musst?\n\nSchick mir danach ein Foto und beschreib, was der Motor tut. Anschließend untersuchen wir, wie du seinen Lauf verändern kannst. Falls dir Material fehlt, sag mir, was du zu Hause hast."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich habe den Motor im Physikraum gebaut, unsere Lehrerin hat den Aufbau vorher geprüft. Ein Foto kann ich leider nicht schicken, deshalb beschreibe ich ihn.\n\n**Aufbau:** Korken auf dem Spieß, 30 Windungen Lackdraht längs herum, beide Drahtenden an je einen Halbring aus Kupferblech. Der Spieß liegt in zwei Halterungen, links steht der Nordpol, rechts der Südpol. Links und rechts schleift je eine Bürste am Halbring. Dazu eine 1,5-V-Batterie, immer nur kurz angeschlossen.\n\n**Was erst nicht klappte:**\n- Am Anfang passierte gar nichts. An einem Drahtende war noch Lack dran, nach dem Abkratzen floss Strom.\n- Danach zuckte die Spule nur. Die Bürsten haben zu fest gedrückt. Ich habe sie etwas weggebogen, bis sie nur noch leicht anlagen.\n\n**Beobachtung:** Jetzt läuft der Motor nach einem kleinen Anstoß weiter, von vorn gesehen gegen den Uhrzeigersinn. Wenn die Spule beim Start mit den Drahtseiten übereinander steht, läuft er nicht von allein an. Stehen sie links und rechts, fängt er meistens selbst an. Mit einem Zeitlupenvideo (240 Bilder pro Sekunde) habe ich für eine Umdrehung etwa 48 Bilder gezählt. Das sind 48 : 240 = 0,2 s, also ungefähr 5 Umdrehungen pro Sekunde. Ganz gleichmäßig läuft er aber nicht.\n\n**Zu deinen Fragen:**\n- **Drahtseiten übereinander:** Die Kräfte zeigen dann nur nach oben oder unten, also genau zur Achse hin oder von ihr weg. Sie ziehen oder drücken an der Spule, drehen sie aber nicht. Außerdem stehen die Bürsten dann über den Lücken, sodass gar kein Strom durch die Spule fließt. Das ist ein toter Punkt.\n- **Warum er trotzdem weiterläuft:** Die Spule mit dem Korken hat noch Schwung und dreht sich durch den toten Punkt hindurch. Danach sind die Halbringe an der jeweils anderen Bürste, der Strom ist umgepolt, und die Kräfte drehen wieder in dieselbe Richtung. Bleibt sie genau am toten Punkt stehen, hat sie keinen Schwung, deshalb muss ich anstoßen.\n\nJetzt will ich ausprobieren, wie man den Lauf verändern kann. Ich vermute, dass er sich andersherum dreht, wenn ich die Batterie umdrehe.",
+   "coach": [
+    "Dein Aufbau und deine Erklärung zum toten Punkt stimmen. Du hast auch passend erklärt, warum er je nach Startstellung von allein anläuft oder nicht. Die beiden Fehler hast du gut eingegrenzt, und deine Rechnung mit 5 Umdrehungen pro Sekunde passt. Weil er ungleichmäßig läuft, zählst du am besten die Bilder für 10 Umdrehungen und teilst durch 10.\n\nJetzt prüf deine Vermutung am Motor und untersuche den Lauf:\n\n1. **Batterie umdrehen:** Begründe vorher mit der rechten Hand, warum sich die Drehrichtung ändern sollte, und probier es dann aus.\n2. **Eine zweite Änderung:** Wähle selbst etwas, womit du die **Geschwindigkeit** beeinflussen willst. Was erwartest du und warum? Wie sorgst du dafür, dass dein Vergleich fair ist, und was misst du?\n3. **Zum Knobeln:** Was passiert, wenn du die Batterie umdrehst **und** beide Magnete umdrehst?\n\nSchreib mir zu 1 und 2, was du tatsächlich beobachtet oder gemessen hast, auch wenn es nicht zu deiner Erwartung passt. Die Batterie bitte weiterhin immer nur kurz anschließen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Batterie umdrehen**\n\n*Vorher überlegt:* Links fließt der Strom jetzt nach vorn (Daumen), das Feld zeigt weiter nach rechts (Zeigefinger), also zeigt der Mittelfinger nach **oben**. Rechts fließt der Strom nach hinten, die Kraft zeigt nach **unten**. Links rauf und rechts runter heißt Drehung **im Uhrzeigersinn**.\n\n*Beobachtet:* Nach dem Anstoßen lief er tatsächlich im Uhrzeigersinn. Stoße ich ihn falsch herum an, wird er schnell langsamer, bleibt kurz stehen und läuft dann meistens im Uhrzeigersinn los.\n\n**2. Abstand der Magnete ändern**\n\n*Erwartung:* Stehen die Magnete näher an der Spule, ist das Magnetfeld dort stärker. Dann ist die Kraft größer und der Motor läuft schneller.\n\n*Fair:* Ich habe nur den Abstand geändert. Spule, Batterie und Bürsten blieben gleich, und beide Magnete hatten immer denselben Abstand zur Spule. Gemessen habe ich im Zeitlupenvideo (240 Bilder pro Sekunde) die Bilder für 10 Umdrehungen, jeweils dreimal.\n\n*Was erst nicht klappte:* Beim ersten Versuch mit nahen Magneten hat der Korken einen Magneten gestreift. Ich habe ihn ein Stück zurückgeschoben und neu gemessen.\n\n| Abstand je Magnet | Bilder für 10 Umdrehungen | Mittelwert |\n|---|---|---|\n| ca. 1 cm | 465, 480, 470 | etwa 472 |\n| ca. 2,5 cm | 710, 750, 725 | etwa 728 |\n\n- 1 cm: 472 : 240 ≈ 1,97 s, also 10 : 1,97 ≈ **5,1 Umdrehungen pro Sekunde**\n- 2,5 cm: 728 : 240 ≈ 3,03 s, also 10 : 3,03 ≈ **3,3 Umdrehungen pro Sekunde**\n\nDer Unterschied ist viel größer als die Schwankung zwischen den Messungen, also passt das zu meiner Erwartung.\n\n**3. Batterie und beide Magnete umdrehen**\n\nLinks fließt der Strom nach vorn, und das Feld zeigt jetzt nach links. Mit der rechten Hand zeigt der Mittelfinger nach **unten**, rechts entsprechend nach oben. Der Motor dreht sich also wieder **gegen den Uhrzeigersinn**, wie ganz am Anfang. Zweimal umdrehen hebt sich auf. Ich habe es auch ausprobiert, und er lief gegen den Uhrzeigersinn.",
+   "coach": [
+    "**Das Lernziel ist aus meiner Sicht geschafft und als gemeistert gespeichert.**\n\n- **Bauen:** Du hast die zwei Fehler gefunden und behoben, den Lackrest am Draht und die zu fest drückenden Bürsten.\n- **Erklären:** Kraftrichtungen, toter Punkt, Schwung und Kommutator passen zusammen.\n- **Untersuchen:** Du hast vorher begründet, immer nur eines geändert, mehrfach gemessen und den Unterschied mit der Schwankung verglichen: 5,1 gegen 3,3 Umdrehungen pro Sekunde. Auch deine Vorhersage zum doppelten Umdrehen stimmt und hat sich im Versuch bestätigt.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Die würde ich dir als Nächstes anbieten. Danach käme die Prüfungsaufgabe „Ein Motor aus Draht und Büroklammern“.\n\nIst es okay, wenn wir mit der Lernkarte weitermachen, oder möchtest du noch bei Fragen zum Motor bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb30189c-27c6-510b-b235-6543afa18b90",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "16b54e58-89ab-5393-ac11-75fab373afb2"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 11.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann los: Deine Lernkarte zur Drehbewegung im Elektromotor ist bereit. Beantworte und bewerte sie direkt im Kartenfenster.\n\nSchreib mir danach einfach wieder „weiter“, dann geht es mit der nächsten Aufgabe weiter. Falls kein Kartenfenster zu sehen ist, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "8cb4c405-66a3-561c-b855-ada2b12d6b77",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 19,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Motor aus Draht und Büroklammern\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen in einer Nachricht ab. Vorher prüfe und bestätige ich nichts und gebe keine Hinweise.\n\n---\n\nEine Drahtspule liegt mit ihren beiden geraden Enden in zwei Büroklammern. Die Klammern sind mit einer Batterie verbunden, die Enden bilden die Achse. Unter der Spule liegt ein Magnet, sein Feld zeigt überall an der Spule nach oben.\n\n**A.** Die Spule steht aufrecht, und du schaust von vorn auf die Achse. Im untersten Stück des Drahts fließt der Strom nach hinten, im obersten nach vorn. In welche Richtung wird jedes der beiden Stücke gedrückt? Warum beginnt sich die Spule zu drehen, und wie herum?\n\n**B.** Der Draht ist lackiert. Mats kratzt zuerst an beiden Enden den ganzen Lack ab. Die Spule dreht sich ein Stück, pendelt und bleibt stehen. Bei einer neuen Spule lässt er an einem Ende die Hälfte des Lacks stehen. Das andere Ende ist ganz blank. So fließt bei jeder Umdrehung nur eine halbe Drehung lang Strom. Jetzt läuft der Motor, obwohl er keinen Stromwender hat. Erkläre beide Beobachtungen.\n\n**C.** Über Nacht hat jemand an Mats’ Motor aus B, der am Abend lief, etwas umgebaut. Am Morgen ist die Batterie andersherum angeschlossen. Trotzdem dreht sich die Spule, von derselben Seite gesehen, genauso herum wie am Abend. An Spule und Klammern wurde nichts verändert. Was muss außerdem geschehen sein? Begründe. Mit welchem Versuch prüfst du deine Vermutung?\n\n**D.** Eine andere Gruppe meldet: „Mit 10 Windungen und einem Magneten schafft unsere Spule 4 Umdrehungen in der Sekunde, mit 20 Windungen und zwei Magneten sind es 9. Also macht die doppelte Zahl der Windungen den Motor gut doppelt so schnell.“ Beurteile diesen Schluss und beschreibe einen besseren Versuch. Wie könnte der zweite Magnet den Motor schneller gemacht haben?\n\n---\n\nDu kannst alles als Text abgeben. Stichworte genügen, wenn man deinen Gedanken erkennt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "16b54e58-89ab-5393-ac11-75fab373afb2"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "16b54e58-89ab-5393-ac11-75fab373afb2",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 21
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16b54e58-89ab-5393-ac11-75fab373afb2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "42328777-a024-5979-9c84-b2a378dd891e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16b54e58-89ab-5393-ac11-75fab373afb2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nIch nehme die rechte Hand: Daumen in Stromrichtung, Zeigefinger nach oben (Feld), Mittelfinger zeigt die Kraft.\n- **Unten** (Strom nach hinten): Kraft nach **rechts**.\n- **Oben** (Strom nach vorn): Kraft nach **links**.\n\nDie Kräfte sind entgegengesetzt und greifen nicht auf derselben Linie an, eine unter der Achse und eine darüber. Deshalb heben sie sich beim Drehen nicht auf, sondern drehen beide in dieselbe Richtung: **gegen den Uhrzeigersinn**. Unten ist die Kraft vermutlich größer, weil das Stück näher am Magneten ist.\n\n**B.**\n*Ganz blank:* Es fließt immer Strom, und es gibt keinen Stromwender. Nach einer halben Drehung ist das untere Stück oben, sein Strom fließt aber immer noch nach hinten. Es wird also weiter nach rechts gedrückt, und oben heißt das Drehen **im** Uhrzeigersinn. Die Kräfte bremsen die Spule und treiben sie zurück, deshalb pendelt sie. Durch die Reibung kommt sie zur Ruhe, und zwar liegend, mit den beiden Stücken links und rechts. Dort ziehen die Kräfte nur von der Achse weg und drehen nicht mehr.\n\n*Halb abgekratzt:* Strom fließt nur in der halben Drehung, in der die Kräfte in Drehrichtung schieben. In der anderen Hälfte isoliert der Lack. Dann gibt es keine Kraft, also auch keine, die zurückdreht, und die Spule kommt mit ihrem Schwung herum. Danach bekommt sie wieder einen Schubs. Anders als beim Kommutator wird nicht umgepolt, sondern nur abgeschaltet.\n\n**C.**\nDie umgedrehte Batterie kehrt den Strom um, damit allein würden sich die Kräfte umkehren. Weil die Drehrichtung gleich geblieben ist, muss auch das **Magnetfeld umgekehrt** worden sein: Jemand hat den **Magneten umgedreht**, sodass der andere Pol nach oben zeigt und das Feld nach unten geht. Zweimal umkehren hebt sich auf.\n\n*Versuch:* Die Batterie lasse ich so und drehe nur den Magneten wieder um. Wenn meine Vermutung stimmt, muss sich die Spule dann **andersherum** drehen (ich stoße sie in beide Richtungen an und schaue, in welche sie weiterläuft). Zusätzlich kann ich mit einem Kompass prüfen, welcher Pol gerade oben ist: Das Nordende der Nadel wird vom Südpol angezogen.\n\n**D.**\nDer Schluss ist **nicht zulässig**, weil zwei Dinge gleichzeitig geändert wurden, die Windungen und die Magnete. Man weiß nicht, was wie viel bewirkt hat. Mehr Windungen heißt auch nicht einfach doppelt so schnell: Es wirkt zwar auf mehr Drahtstücke eine Kraft, aber die Spule ist schwerer, und der längere Draht hat mehr Widerstand, also fließt eher weniger Strom.\n\n*Besserer Versuch:* Nur die Windungszahl ändern (10 und 20), mit gleichem Magneten im gleichen Abstand zur Achse, gleicher Batterie, gleichem Draht, gleichen Klammern und gleich abgekratzten Enden. Im Zeitlupenvideo die Zeit für 10 Umdrehungen messen, mehrmals wiederholen, den Mittelwert bilden und den Unterschied mit der Schwankung vergleichen. Danach bei fester Windungszahl einen gegen zwei Magnete testen.\n\n*Zweiter Magnet:* Er macht das Feld an der Spule **stärker**, also wird die Kraft größer. Das geht, wenn er zum Beispiel unter oder auf dem ersten liegt, gleich herum gepolt, oder über der Spule so, dass sein Feld auch nach oben zeigt. Liegt er auf dem ersten, ist außerdem die Oberseite näher an der Spule.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist die Prüfung gemeistert, und sie ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Kräfte und Drehung | 3 / 3 | Unten nach rechts, oben nach links, Drehung gegen den Uhrzeigersinn. Du hast erklärt, warum die entgegengesetzten Kräfte zusammen drehen. |\n| **B** Ganz blank und halb abgekratzt | 3 / 3 | Die Kräfte treiben die Spule bei gleichem Strom zurück. Der halbe Lack schaltet den Strom genau dann ab, und der Schwung trägt die Spule weiter. |\n| **C** Umbau über Nacht | 3 / 3 | Auch das Feld wurde umgekehrt, und dein Versuch ändert nur eine Sache mit klarer Vorhersage. |\n| **D** Windungen und Magnete | 3 / 3 | Du hast erkannt, dass zwei Dinge zugleich geändert wurden, einen fairen Versuch beschrieben und den zweiten Magneten mit dem stärkeren Feld erklärt. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. An einigen Stellen gehst du weiter:\n- die Ruhelage mit den Drahtstücken links und rechts,\n- der Unterschied \"abschalten statt umpolen\",\n- das größere Gewicht und der größere Widerstand bei mehr Windungen.\n\nDamit sind beide Ziele zur Drehbewegung im Elektromotor geschafft. Als Nächstes käme **„Elektromagnetische Induktion qualitativ beschreiben“**, gewissermaßen der umgekehrte Weg: Wie entsteht aus Magnet und Spule eine Spannung?\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "16b54e58-89ab-5393-ac11-75fab373afb2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "16b54e58-89ab-5393-ac11-75fab373afb2",
+      "expectedStateVersion": 21,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "16b54e58-89ab-5393-ac11-75fab373afb2",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "42328777-a024-5979-9c84-b2a378dd891e"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 21.7
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektromagnetische Induktion qualitativ beschreiben\n\nDie Leitfrage: **Kann ein Spannungsmesser ohne jede Batterie etwas anzeigen?**\n\n**Der Versuch:** An den Enden einer Spule hängt nur ein Spannungsmesser mit dem Nullpunkt in der Mitte. Du steckst einen Stabmagneten mit dem Nordpol voran hinein, und der Zeiger schlägt kurz auf **+40 mV** aus.\n\n**Was vermutest du?**\n1. Was zeigt das Gerät, wenn der Magnet ruhig tief in der Spule liegt?\n2. Was zeigt es, wenn du ihn ebenso schnell wieder herausziehst?\n3. Was muss also passieren, damit überhaupt eine Spannung entsteht?\n\nSchreib zu jeder Vermutung kurz, warum. Sie muss noch nicht stimmen. Wenn dir das Thema ganz neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "42328777-a024-5979-9c84-b2a378dd891e",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42328777-a024-5979-9c84-b2a378dd891e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "42328777-a024-5979-9c84-b2a378dd891e",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42328777-a024-5979-9c84-b2a378dd891e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 1.9
+   }
+  }
+ ]
+}

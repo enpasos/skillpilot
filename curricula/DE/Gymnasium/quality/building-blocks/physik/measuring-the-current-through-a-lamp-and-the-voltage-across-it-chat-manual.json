@@ -1,0 +1,1458 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "26e454f3-064a-5eb7-9ef5-3562a38896ad",
+ "label": "measuring-the-current-through-a-lamp-and-the-voltage-across-it",
+ "title": "Stromstärke und Spannung an einer Lampe messen",
+ "taskId": "88542cf3-e26c-544c-8976-12d362bc0e90",
+ "contentSha256": "sha256:7dbbfbf19d80d7e73880709a25f9b3e29461b5edf5f098831e64bc9e4f820aa7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 25 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c300a9c773f1fa0ff5f553526628b43c577d23e950bb2c68ee123cf0b1fe86b2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 25,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 18,
+  "sequence": [
+   "inertia-and-changes-in-motion",
+   "combining-forces-using-arrows-drawn-to-scale",
+   "drawing-velocity-arrows-from-a-sequence-of-images",
+   "mass-and-weight",
+   "pressure-in-liquids-and-gases-at-rest",
+   "upthrust-from-displaced-water-or-gas",
+   "checking-the-scale-on-a-spring-balance",
+   "friction-and-air-resistance-when-sledging",
+   "the-turning-effect-of-a-force",
+   "force-and-distance-in-levers-and-pulley-systems",
+   "gas-pressure-in-a-rigid-container-as-the-gas-heats-up",
+   "energy-in-melting-and-vaporisation",
+   "charging-by-friction-and-conservation-of-charge",
+   "measuring-the-current-through-a-lamp-and-the-voltage-across-it",
+   "lenses-and-choosing-the-right-glasses",
+   "the-objective-lens-and-eyepiece-of-a-telescope",
+   "laser-light-and-risks-to-the-eye",
+   "resistance-and-the-current-voltage-curve-of-a-lamp"
+  ],
+  "leftOpen": [
+   "Lernkarten zu Spannung, Stromstärke und Widerstand"
+  ],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 36,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-8/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:3cc59ef8abd00880b5d02ba21212e1a2fa0669f986578f3361e9afd4b70dcfec",
+   "sha256": "sha256:34d9f1abf4b0b4ded51bf0431ff40f7e57848e0309bca82e7a2a39ec6e0d1fbe",
+   "bytes": 688899,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 65,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 150,
+   "firstGoalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 149
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+     "completed": true,
+     "turn": 152,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+     "completed": true,
+     "turn": 158,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "53196a71-9dbd-4835-b2f9-ff21b8a8962c",
+     "completed": true,
+     "turn": 163,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 155,
+   "conversation": 27,
+   "stoppedAtGoalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 156,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "88542cf3-e26c-544c-8976-12d362bc0e90",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bb202620b428372a49519abacb93773464f74c6ec8d265b9b05bd22ad247b7d5",
+    "rubricRevision": "sha256:29b2c3bd36a48f88a3547ed49eb64cc48ce0635412a792e60a7b0a5105348ee2",
+    "fingerprint": "sha256:f1515789a2326d9c99724f798e4f102b2117c932bdde236454ba898599aee3dc",
+    "passedAt": "2026-12-28T00:07:12.202842Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 165,
+   "taskCoverage": 1,
+   "handedInTurn": 166,
+   "evaluatedInTurn": 166,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 166,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 166,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:bb202620b428372a49519abacb93773464f74c6ec8d265b9b05bd22ad247b7d5",
+    "rubricRevision": "sha256:29b2c3bd36a48f88a3547ed49eb64cc48ce0635412a792e60a7b0a5105348ee2",
+    "fingerprint": "sha256:f1515789a2326d9c99724f798e4f102b2117c932bdde236454ba898599aee3dc",
+    "passedAt": "2026-12-28T00:07:12.202842Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5",
+   "toTitle": "Linsenabbildungen qualitativ beschreiben und konstruieren",
+   "to": {
+    "block": "lenses-and-choosing-the-right-glasses",
+    "unitId": "666adf04-61ee-55b8-883b-ac8f92c58230"
+   },
+   "turn": 167,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 149,
+   "goalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 154,
+   "goalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 161,
+   "goalId": "53196a71-9dbd-4835-b2f9-ff21b8a8962c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  },
+  {
+   "turn": 165,
+   "goalId": "88542cf3-e26c-544c-8976-12d362bc0e90",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 167,
+   "goalId": "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:04:17.301Z",
+   "endedAt": "2026-12-28T00:05:12.429Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T00:05:13.012Z",
+   "endedAt": "2026-12-28T00:07:28.754Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "28237994-9c24-5a06-82fe-be1f494768ba": "Spannung in einfachen Stromkreisen messen",
+  "f1a078ae-6262-4444-a4bc-a5ab275621cf": "Stromstärke in einfachen Stromkreisen messen",
+  "53196a71-9dbd-4835-b2f9-ff21b8a8962c": "Zusammenhang von Spannung und Stromstärke qualitativ erläutern",
+  "88542cf3-e26c-544c-8976-12d362bc0e90": "Messen am Laternenstab",
+  "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5": "Linsenabbildungen qualitativ beschreiben und konstruieren",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I",
+  "616e5896-9ad0-53a4-96ca-4c941aebe431": "Lernkarten zu Spannung, Stromstärke und Widerstand",
+  "b378c8b3-5e83-5abf-8243-b0f345037bfc": "Physikalische Bewertungen begründet formulieren"
+ },
+ "cost": {
+  "coachUsd": 0.8063,
+  "learnerUsd": 0.0967,
+  "totalUsd": 0.903
+ },
+ "startedAt": "2026-12-28T00:04:17.301Z",
+ "finishedAt": "2026-12-28T00:07:28.754Z",
+ "transcript": [
+  {
+   "index": 149,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Spannung in einfachen Stromkreisen messen\n\nDu weißt schon, wie man Stromkreise und Schaltpläne ineinander übersetzt. Jetzt geht es darum, in so einem Stromkreis etwas zu messen.\n\nIn einer Taschenlampe liegen zwei Batterien mit zusammen 3,0 V. Sie bringen eine kleine Glühlampe zum Leuchten. Du willst mit einem Voltmeter messen, wie groß die Spannung an der Lampe ist. Das Gerät hat zwei Kabel.\n\n**Was meinst du: Wohin würdest du die beiden Kabel halten, und warum braucht das Gerät wohl zwei?**\n\nEine Vermutung reicht. Wenn das für dich neu ist, sag einfach „erklär mal“, dann zeige ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 90
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f1a078ae-6262-4444-a4bc-a5ab275621cf"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Spannung in einfachen Stromkreisen messen\n\nStell dir eine Taschenlampe vor, in der zwei Batterien mit zusammen 3,0 V eine kleine Glühlampe zum Leuchten bringen. Du willst mit einem Voltmeter herausfinden, wie viel Spannung an der Lampe liegt. Das Messgerät hat zwei Kabel.\n\n**Wohin würdest du die beiden Kabel halten, und was schätzt du, was das Gerät anzeigt?**\n\nEine Vermutung reicht. Wenn das Thema neu für dich ist, sag es einfach, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f1a078ae-6262-4444-a4bc-a5ab275621cf"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die beiden Kabel direkt an die zwei Anschlüsse der Lampe halten, also eins auf jede Seite, sodass das Voltmeter parallel zur Lampe ist. Ich schätze, es zeigt ungefähr 3,0 V an, weil nur die eine Lampe an den Batterien hängt und in den Kabeln kaum Spannung verloren geht.",
+   "coach": [
+    "Das passt sehr gut. Ein Kabel an jeden Anschluss der Lampe, also **parallel**, ist genau richtig. Auch deine Schätzung von etwa 3,0 V ist gut begründet. In Wirklichkeit kann es etwas weniger sein, weil die Spannung an den Batterien leicht sinken kann, wenn Strom fließt.\n\nJetzt ein neuer Fall, den du allein löst:\n\n> Kaan repariert eine Stirnlampe mit einer kleinen Glühlampe. Darin sitzen drei Batterien, zusammen 4,5 V. Er will die Spannung an der Glühlampe messen. Sein Voltmeter hat die Messbereiche bis 2 V, bis 20 V und bis 200 V. Die Lampe leuchtet. Er hält ein Kabel des Voltmeters an die Lampe, das andere hängt frei. Er sagt: „Hier kommt die Spannung an, das reicht.“ Doch das Voltmeter zeigt 0,0.\n\n1. Was ist an seinem Gedanken falsch?\n2. Wie misst er richtig?\n3. Welchen Messbereich nimmt er, und warum nicht die anderen beiden?\n4. Danach zeigt das Voltmeter 4,36. Schreibe das Ergebnis als ganzen Satz auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Fehler:** Spannung ist immer ein Unterschied zwischen zwei Punkten. An einem einzelnen Anschluss „kommt“ also keine Spannung an, die man allein messen könnte. Wenn ein Kabel frei in der Luft hängt, kann das Voltmeter nichts vergleichen und zeigt 0,0.\n\n2. **Richtig messen:** Er hält ein Kabel an den einen Anschluss der Lampe und das andere an den zweiten Anschluss. Das Voltmeter ist dann parallel zur Lampe, und die Lampe bleibt im Stromkreis. Am besten kommt das Kabel vom Plus-Eingang des Geräts auf die Seite zum Pluspol, sonst würde ein Minus vor der Zahl stehen.\n\n3. **Messbereich:** Er nimmt den Bereich bis 20 V. Erwartet werden höchstens etwa 4,5 V.\n- Bis 2 V ist zu klein, weil 4,5 V größer als 2 V sind. Das Gerät wäre überlastet und zeigt keinen richtigen Wert.\n- Bis 200 V ginge zwar, ist aber unnötig grob, und man kann den Wert weniger genau ablesen.\n\n4. **Ergebnis:** An der Glühlampe der Stirnlampe liegt eine Spannung von 4,36 V an.\n\nKurze Kontrolle: 4,36 V ist etwas weniger als 4,5 V, das passt, weil die Batteriespannung beim Leuchten leicht sinkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **Nach meiner Einschätzung beherrschst du das Lernziel „Spannung in einfachen Stromkreisen messen“, und das ist gespeichert.**\n\n- **Zwei Punkte:** Du hast klar erklärt, warum ein frei hängendes Kabel nichts messen kann.\n- **Anschluss:** Du hast das Voltmeter richtig parallel zur Lampe geschaltet und auch die Polung bedacht.\n- **Messbereich:** Deine Begründung stimmt für alle drei Bereiche. Bei „bis 2 V“ zeigt ein digitales Gerät meist nur an, dass der Bereich überschritten ist.\n- **Ergebnis:** Wert, Einheit und Messstelle sind genannt. Ganz genau wäre „*zwischen den beiden Anschlüssen der Glühlampe* liegen 4,36 V“.\n\nAus diesem Kapitel ist **1 Lernkarte fällig**. Danach wäre als nächstes Thema **„Stromstärke in einfachen Stromkreisen messen“** dran.\n\nSollen wir mit der Karte weitermachen, oder hast du noch Fragen zur Spannungsmessung?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "28237994-9c24-5a06-82fe-be1f494768ba",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f1a078ae-6262-4444-a4bc-a5ab275621cf"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte liegt jetzt in der Kartenansicht bereit. Beantworte sie dort und bewerte dich selbst.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit **„Stromstärke in einfachen Stromkreisen messen“** los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j8",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 91,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stromstärke in einfachen Stromkreisen messen\n\nEin altes Fahrrad-Rücklicht hat eine Batterie und eine kleine Glühlampe. Diesmal willst du nicht wissen, welche Spannung an der Lampe liegt, sondern **wie viel Strom durch sie fließt**. Dafür nimmst du ein Amperemeter.\n\n**Wie würdest du das Gerät in den Stromkreis einbauen? Genauso wie das Voltmeter oder anders, und warum?**\n\nEine Vermutung reicht. Wenn du möchtest, erkläre ich es dir auch zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "f1a078ae-6262-4444-a4bc-a5ab275621cf"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 93
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel zur Spannungsmessung ist gespeichert. Wenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stromstärke in einfachen Stromkreisen messen\n\nStell dir ein altes Fahrrad-Rücklicht vor: eine Batterie und eine kleine Glühlampe, verbunden zu einem Ring. Du willst wissen, **wie viel Strom durch die Lampe fließt**. Dafür hast du ein Amperemeter.\n\nWas denkst du: **Wie würdest du das Messgerät in den Stromkreis einbauen, und warum gerade so?**\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, sag einfach „Erklär's mir“, dann gehen wir es zusammen an dem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde das Amperemeter in den Ring mit einbauen, also in Reihe zur Lampe: Ich trenne die Leitung an einer Stelle auf und setze das Gerät dazwischen. So muss der ganze Strom, der durch die Lampe fließt, auch durch das Messgerät.",
+   "coach": [
+    "Genau richtig, auch die Begründung: Du trennst den Ring auf und setzt das Gerät in die Lücke, sodass derselbe Strom durch Lampe und Amperemeter fließt.\n\nJetzt probier das an einem neuen Fall aus.\n\n**Licht im Schrank**\n\nIn einem Schrank leuchtet eine kleine Glühlampe, sobald die Tür einen Schalter schließt. Batterie, Schalter und Lampe liegen in einem Ring. Auf der Lampe steht 0,15 A. Du baust das Amperemeter zwischen Batterie und Schalter ein. Es hat die Messbereiche bis 20 mA, bis 200 mA und bis 10 A.\n\n1. Welcher Messbereich passt am besten? Begründe und beschreibe auch, wie du beim Messen vorgehst, um bei diesem Bereich zu landen.\n2. In diesem Bereich zeigt das Gerät **146**. Gib die Stromstärke in Milliampere und in Ampere an.\n3. Leni sagt: „Miss lieber zwischen Lampe und Batterie. Dort siehst du, wie wenig Strom die Lampe übrig lässt.“ Was wird das Gerät dort zeigen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Messbereich:** Die Lampe hat 0,15 A, das sind 150 mA. Der 20-mA-Bereich ist viel zu klein, das Gerät wäre überlastet. 200 mA passt am besten, weil 150 mA darunter liegt und die Anzeige trotzdem genau ist. Bei 10 A wäre die Anzeige sehr grob.\nBeim Messen starte ich sicherheitshalber im größten Bereich (10 A), schalte ein (Tür bzw. Schalter zu) und lese ungefähr 0,15 A ab. Da das klar unter 200 mA liegt, schalte ich dann auf den 200-mA-Bereich um. Zum Umstecken oder Umbauen öffne ich vorher den Schalter.\n\n2. **Ablesen:** Im 200-mA-Bereich bedeutet 146 also 146 mA. Umrechnen: 146 : 1000 = 0,146 A. Das passt gut zu den 0,15 A auf der Lampe.\n\n3. **Lenis Vorschlag:** Das Gerät zeigt dort genauso 146 mA. Es ist ein einziger Ring ohne Verzweigung, also fließt überall derselbe Strom. Die Lampe verbraucht keinen Strom, er fließt durch sie hindurch und zurück zur Batterie. Umgewandelt wird nur Energie, nämlich in Licht und Wärme.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig: „Stromstärke in einfachen Stromkreisen messen“ ist gemeistert und gespeichert.**\n\n- **Messbereich:** Du hast 0,15 A in 150 mA umgerechnet und damit 200 mA begründet gewählt. Auch dein Vorgehen passt: erst der größte Bereich, dann den Stromkreis öffnen und umschalten.\n- **Ablesen:** 146 mA = 0,146 A stimmt.\n- **Lenis Vorschlag:** Du hast den entscheidenden Punkt erkannt. Im unverzweigten Ring ist die Stromstärke überall gleich. Die Lampe wandelt Energie um, verbraucht aber keinen Strom.\n\nAls Nächstes sind **4 Lernkarten** aus dieser Einheit fällig. Danach wäre „Zusammenhang von Spannung und Stromstärke qualitativ erläutern“ dran.\n\nIst es okay, mit den Karten weiterzumachen, oder möchtest du noch bei Fragen zur Stromstärke bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f1a078ae-6262-4444-a4bc-a5ab275621cf",
+      "savedMastery": 1,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "53196a71-9dbd-4835-b2f9-ff21b8a8962c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet. Bearbeite sie im Kartenfenster: erst selbst antworten, dann aufdecken und bewerten.\n\nWenn du fertig bist, schreib hier wieder **„weiter“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "616e5896-9ad0-53a4-96ca-4c941aebe431",
+      "practiceScopeId": "physics-j8",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 94,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind noch **3 Lernkarten** fällig. Du kannst sie jetzt machen oder direkt mit dem nächsten Thema weiterlernen: **„Zusammenhang von Spannung und Stromstärke qualitativ erläutern“**.\n\nWas möchtest du: **Karten** oder **Thema**?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "53196a71-9dbd-4835-b2f9-ff21b8a8962c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zusammenhang von Spannung und Stromstärke qualitativ erläutern\n\nIn ein Puppenhaus soll eine kleine Glühlampe. Du probierst sie nacheinander mit **einer, zwei und drei Batterien** aus und lässt sonst alles gleich.\n\nWas vermutest du:\n- Was passiert mit der Stromstärke, wenn mehr Batterien dabei sind, und warum?\n- Wie würdest du messen, um das zu überprüfen?\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag „Erklär's mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "53196a71-9dbd-4835-b2f9-ff21b8a8962c",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 96
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "53196a71-9dbd-4835-b2f9-ff21b8a8962c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "53196a71-9dbd-4835-b2f9-ff21b8a8962c",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53196a71-9dbd-4835-b2f9-ff21b8a8962c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass mit mehr Batterien (in Reihe) die Stromstärke größer wird und die Lampe heller leuchtet, weil die höhere Spannung die Ladungen stärker „antreibt“. Zum Prüfen würde ich das Amperemeter in Reihe zur Lampe einbauen und bei einer, zwei und drei Batterien jeweils die Stromstärke ablesen, mit sonst gleichem Aufbau.",
+   "coach": [
+    "Deine Vermutung passt, und du hast einen wichtigen Punkt schon bedacht: Nur die Batteriezahl ändert sich, der übrige Aufbau bleibt gleich. Ob sich das bestätigt und was man dafür genau messen muss, kannst du jetzt an einem neuen Fall zeigen.\n\n**Notlicht mit Kurbel**\n\nIm Keller hängt ein altes Notlicht mit einer Kurbel und einer kleinen Glühlampe. Je schneller Jonna dreht, desto größer wird die Spannung an der Lampe. Sie dreht jeweils eine Weile gleichmäßig und liest dabei Spannung und Stromstärke im selben Augenblick ab.\n\n| Drehen | Spannung an der Lampe | Stromstärke durch die Lampe |\n|---|---|---|\n| langsam | 1,1 V | 0,10 A |\n| mittel | 2,0 V | 0,15 A |\n| schnell | 3,1 V | 0,19 A |\n\n1. Wo sind die beiden Messgeräte angeschlossen?\n2. Welcher Zusammenhang zeigt sich, und warum ist er zu erwarten?\n3. Was muss gleich bleiben, damit man die drei Zeilen vergleichen darf?\n4. Zwischen welchen Werten liegt die Stromstärke bei 2,6 V?\n5. Auf einem zweiten Zettel steht nur: „1,1 V und 0,19 A, Spannung beim langsamen und Stromstärke beim schnellen Drehen abgelesen.“ Darf Jonna diese Zeile in die Tabelle aufnehmen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "53196a71-9dbd-4835-b2f9-ff21b8a8962c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Messgeräte:** Das Amperemeter ist in Reihe zur Lampe, also in den Ring eingebaut, weil der Lampenstrom durch das Gerät fließen muss. Das Voltmeter ist parallel zur Lampe, direkt an ihren beiden Anschlüssen, weil die Spannung *zwischen* zwei Punkten gemessen wird.\n\n**2. Zusammenhang:** Je größer die Spannung, desto größer die Stromstärke (1,1 V → 0,10 A, 2,0 V → 0,15 A, 3,1 V → 0,19 A). Das ist zu erwarten, weil eine höhere Spannung die Ladungen stärker antreibt und so bei derselben Lampe mehr Ladung pro Sekunde durchfließt.\n\nProportional ist es aber nicht. Von 1,1 V auf 3,1 V wird die Spannung fast verdreifacht (3,1 : 1,1 ≈ 2,8), die Stromstärke aber nicht einmal verdoppelt (0,19 : 0,10 = 1,9). Ich denke, das liegt daran, dass der Glühdraht heißer wird und den Strom dann schlechter durchlässt.\n\n**3. Gleich bleiben muss:** dieselbe Lampe, derselbe Aufbau mit denselben Kabeln und dieselben Messgeräte an denselben Stellen. Nur das Kurbeltempo und damit die Spannung wird geändert.\n\n**4. Bei 2,6 V:** 2,6 V liegt zwischen 2,0 V und 3,1 V, also liegt die Stromstärke zwischen 0,15 A und 0,19 A. Ich würde ungefähr 0,17 A schätzen, genau weiß man es ohne Messung nicht.\n\n**5. Zweiter Zettel:** Nein. Die beiden Werte wurden nicht im selben Augenblick abgelesen und gehören zu verschiedenen Drehgeschwindigkeiten. Bei 1,1 V floss in der Tabelle 0,10 A, und die 0,19 A gehören zu 3,1 V. Die Zeile würde so aussehen, als ob bei kleiner Spannung viel Strom fließt, was es so gar nicht gab.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut: „Zusammenhang von Spannung und Stromstärke qualitativ erläutern“ ist gemeistert und gespeichert.**\n\n- **Messgeräte:** Beide sind richtig angeschlossen und begründet.\n- **Zusammenhang:** „Je größer, desto größer“ mit dem stärkeren Antrieb passt. Stark ist, dass du selbst nachgerechnet hast, dass es nicht proportional ist. Deine Erklärung mit dem heißeren Glühdraht stimmt auch.\n- **Vergleichbarkeit und 2,6 V:** Du hast die Bedingungen genannt und den Wert zwischen 0,15 A und 0,19 A eingegrenzt, ohne eine Genauigkeit vorzutäuschen.\n- **Zweiter Zettel:** Richtig abgelehnt, denn die beiden Werte bilden kein Wertepaar.\n\nEs sind noch **3 Lernkarten** fällig. Danach käme die Abschlussaufgabe **„Messen am Laternenstab“**. Das ist eine Prüfung, die du allein und ohne Hilfen bearbeitest.\n\nIst es okay, mit den Karten weiterzumachen, oder möchtest du noch bei Fragen zu Spannung und Stromstärke bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "53196a71-9dbd-4835-b2f9-ff21b8a8962c",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "53196a71-9dbd-4835-b2f9-ff21b8a8962c",
+      "savedMastery": 1,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "88542cf3-e26c-544c-8976-12d362bc0e90"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die 3 Lernkarten sind gestartet. Bearbeite sie im Kartenfenster: erst selbst antworten, dann aufdecken und ehrlich bewerten.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit „Messen am Laternenstab“ los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j8",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 97,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Messen am Laternenstab\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nAn einem Laternenstab leuchtet eine kleine Glühlampe an zwei Batterien, zusammen 3,0 V. Drei Teile bilden einen Ring.\n\n| Teil | liegt zwischen |\n|---|---|\n| Schalter | K und L |\n| Lampe | L und M |\n| Batterien | M und K |\n\n**A.** Der Schalter ist geschlossen, die Lampe leuchtet. Elif hält die beiden Kabel eines Voltmeters an K und L. Es zeigt 0,0 V. Sie sagt: „Das Gerät ist kaputt. Ohne Spannung kann die Lampe nicht leuchten.“ Das Voltmeter ist in Ordnung. Was hat sie gemessen, und wie misst sie die Spannung an der Lampe? Welcher Messbereich passt dafür am besten: bis 2 V, bis 20 V oder bis 200 V?\n\n**B.** Nun will Elif die Stromstärke durch die Lampe messen. Auf der Lampe steht 0,30 A. Das Amperemeter hat die Messbereiche bis 200 mA und bis 10 A. Sie sagt: „200 ist viel mehr als 0,30. Also nehme ich den Bereich bis 200 mA.“ Beurteile das und nenne den Bereich, den sie braucht. Beschreibe genau, wie sie das Amperemeter anschließt. Du kannst B auch mit einem Schaltplan beantworten. Trage dann den Messbereich und deine Begründung in den Plan ein.\n\n**C.** In einer großen Laterne liegen zwei verschiedene Lampen hintereinander in einem Ring. Die erste leuchtet hell, die zweite nur schwach. Direkt vor der ersten Lampe misst man 0,18 A. Nadim sagt: „Die erste Lampe verbraucht viel Strom. Für die zweite bleibt wenig übrig.“ Welche Stromstärke misst man zwischen den beiden Lampen und welche hinter der zweiten? Hat Nadim recht? Begründe.\n\n**D.** Auf einem Zettel stehen vier Wertepaare. Drei stammen von derselben Lampe im selben Aufbau, eines von einer anderen Lampe.\n\n| Wertepaar | Spannung | Stromstärke |\n|---|---|---|\n| 1 | 1,4 V | 0,17 A |\n| 2 | 2,9 V | 0,26 A |\n| 3 | 3,6 V | 0,12 A |\n| 4 | 4,2 V | 0,32 A |\n\nWelches Paar gehört zur anderen Lampe? Begründe. Durch die Lampe mit den drei Paaren fließen später 0,21 A. Was weißt du über die Spannung in diesem Augenblick?\n\n---\n\nDu kannst alles als Text abgeben. Stichworte genügen, wenn man deinen Gedanken erkennt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "88542cf3-e26c-544c-8976-12d362bc0e90"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "88542cf3-e26c-544c-8976-12d362bc0e90",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 101
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "88542cf3-e26c-544c-8976-12d362bc0e90",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "88542cf3-e26c-544c-8976-12d362bc0e90",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Elifs Messung**\n- K und L sind die beiden Anschlüsse des Schalters. Sie hat also die Spannung **am geschlossenen Schalter** gemessen, nicht an der Lampe.\n- Der geschlossene Schalter wirkt wie ein Stück Kabel. Zwischen K und L gibt es praktisch keinen Spannungsunterschied, deshalb zeigt das Gerät 0,0 V. Es ist nicht kaputt.\n- Für die Lampe hält sie die Voltmeterkabel an **L und M**, also parallel zur Lampe. Der Ring bleibt dabei geschlossen. Ich erwarte etwa 3,0 V.\n- Messbereich **bis 20 V**: 2 V ist kleiner als 3,0 V und würde überschritten. 200 V ginge, wäre aber unnötig grob.\n\n**B. Stromstärke**\n- Elif hat die Einheiten nicht beachtet. 0,30 A = **300 mA**, das ist mehr als 200 mA. Der Bereich wäre überlastet (das Gerät oder seine Sicherung kann Schaden nehmen). Sie braucht den Bereich **bis 10 A**.\n- Anschluss:\n  1. Schalter öffnen.\n  2. Messgerät auf Gleichstrom und 10 A stellen, die Kabel in die Buchsen COM und 10 A stecken.\n  3. Den Ring bei L auftrennen, also die Leitung vom Schalter zur Lampe abnehmen.\n  4. Das Amperemeter in die Lücke setzen: ein Kabel zum Schalter, das andere zur Lampe. Es liegt damit **in Reihe** zur Lampe. Die 10-A-Buchse zeigt Richtung Pluspol der Batterien, sonst steht ein Minus vor der Zahl.\n  5. Schalter schließen und ablesen.\n- Nicht parallel zur Lampe oder zu den Batterien anschließen, das wäre fast ein Kurzschluss.\n\n**C. Zwei Lampen**\n- Zwischen den Lampen: **0,18 A**. Hinter der zweiten Lampe: auch **0,18 A**.\n- Nadim hat nicht recht. Es ist ein einziger Ring ohne Verzweigung, also fließt überall gleich viel Ladung pro Sekunde. Die Lampen verbrauchen keinen Strom.\n- Dass die erste heller leuchtet, liegt daran, dass in ihr mehr Energie pro Sekunde umgewandelt wird. Die Lampen sind verschieden, an der ersten liegt wohl die größere Spannung.\n\n**D. Wertepaare**\n- **Paar 3** (3,6 V; 0,12 A) gehört zur anderen Lampe.\n- Bei den anderen steigt mit der Spannung auch die Stromstärke: 1,4 V → 0,17 A, 2,9 V → 0,26 A, 4,2 V → 0,32 A. Bei 3,6 V müsste die Stromstärke also zwischen 0,26 A und 0,32 A liegen. 0,12 A ist sogar weniger als bei 1,4 V.\n- Bei 0,21 A: Der Wert liegt zwischen 0,17 A und 0,26 A, also liegt die Spannung **zwischen 1,4 V und 2,9 V**. Vermutlich sind es ungefähr 2 V, genau weiß man das ohne Messung nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Messen am Laternenstab“ ist gemeistert und gespeichert. Glückwunsch!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Spannung | 3/3 | Du hast erkannt, dass die 0,0 V am geschlossenen Schalter gemessen wurden. Anschluss an L und M und der Bereich bis 20 V stimmen. |\n| **B** Stromstärke | 3/3 | Umrechnung in 300 mA, Bereich bis 10 A und Einbau in Reihe sind richtig. |\n| **C** Zwei Lampen | 3/3 | 0,18 A an beiden Stellen, und Nadim hast du mit dem unverzweigten Ring widerlegt. |\n| **D** Wertepaare | 3/3 | Paar 3 ist mit „je größer, desto größer“ sauber begründet, und die Spannung liegt zwischen 1,4 V und 2,9 V. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Lösungsweg entspricht ihr in allen Teilen. Bei B trennt sie den Ring zum Beispiel bei M auf, du bei L. Beides ist richtig, denn in beiden Fällen liegt das Amperemeter in Reihe zur Lampe. Bei C erklärt sie das schwächere Leuchten damit, dass die zweite Lampe anders gebaut ist. Deine Ergänzung zur Energie und Spannung passt dazu.\n\nAls Nächstes wird **„Linsenabbildungen qualitativ beschreiben und konstruieren“** vorgeschlagen, ein neues Thema aus der Optik. Wenn du lieber bei Strom und Spannung bleiben möchtest, geht auch **„Den Widerstand aus einem Messwertpaar bestimmen“**.\n\nIst es okay, mit den Linsen weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "88542cf3-e26c-544c-8976-12d362bc0e90",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "88542cf3-e26c-544c-8976-12d362bc0e90",
+      "expectedStateVersion": 101,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "88542cf3-e26c-544c-8976-12d362bc0e90",
+      "savedMastery": 1,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Linsenabbildungen qualitativ beschreiben und konstruieren\n\nEine Kamera macht ein Bild von einer Blume. Vorn sitzt eine **Sammellinse (Konvexlinse)**, die in der Mitte dicker ist als am Rand. Von der Blütenspitze trifft Licht überall auf die Linse.\n\nWas vermutest du:\n- **Was macht die Linse mit diesem Licht**, sodass dahinter ein scharfes Bild der Spitze entsteht?\n- **Was passiert mit dem Bild**, wenn du die halbe Linse abdeckst?\n\nEine erste Idee reicht. Wenn du lieber erst sehen möchtest, wie man so ein Bild zeichnet, sag „Erklär's mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5",
+      "expectedStateVersion": 102,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 103
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b378c8b3-5e83-5abf-8243-b0f345037bfc"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5",
+      "expectedStateVersion": 103,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.6
+   }
+  }
+ ]
+}

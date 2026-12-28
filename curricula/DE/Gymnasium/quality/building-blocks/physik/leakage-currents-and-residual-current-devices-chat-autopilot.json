@@ -1,0 +1,901 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "bf6c473a-1008-54ed-9b1d-a9c3fba726cc",
+ "label": "leakage-currents-and-residual-current-devices",
+ "title": "Fehlerstrom und Schutzschalter",
+ "taskId": "0974fa22-2146-5c00-91e7-761e8b005711",
+ "contentSha256": "sha256:e03ec0d9744fc7acc0abce29b08c7e3175d95ab281e3f0d550d25f0082c05f09",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 28 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:829e9859f1089ee41851ed0e6497738947e0171fbb707f9e31c647f204a78e04"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 28,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 18,
+  "sequence": [
+   "energy-transfer-chains-and-efficiency",
+   "moving-charges-without-contact",
+   "how-a-metal-enclosure-protects-against-lightning",
+   "the-electrical-resistance-of-a-wire",
+   "electrical-power-and-saving-energy",
+   "current-as-charge-flowing-per-unit-time",
+   "charge-and-energy-in-a-rechargeable-battery",
+   "charge-separation-in-a-capacitor",
+   "measuring-image-distance-in-a-model-eye",
+   "conductors-insulators-and-semiconductors",
+   "resolving-weight-into-components-on-a-slope",
+   "current-and-voltage-in-series-and-parallel-circuits",
+   "solar-panels-in-partial-shade",
+   "telling-direct-and-alternating-voltage-apart",
+   "leakage-currents-and-residual-current-devices",
+   "using-a-diode-as-a-rectifier",
+   "atomic-structure-and-isotopes",
+   "doping-and-the-depletion-layer-in-a-diode"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 189,
+  "conversations": 37,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-9/autopilot/walk-autopilot-transcript-189.json",
+   "finalSha256": "sha256:3673536851bbd90bf5e93aa1f61fa45450837ab29d3def9f64ddebe3dadf32f1",
+   "sha256": "sha256:5ae8ddc4576f90cec92129eb9f569540426944a682ca42b72e600d827b64ac07",
+   "bytes": 598872,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 87,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 140,
+   "firstGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+   "chosenBy": "backend",
+   "startedInTurn": 139
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+     "completed": true,
+     "turn": 146,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 142,
+   "conversation": 30,
+   "stoppedAtGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 31,
+   "turn": 143,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0974fa22-2146-5c00-91e7-761e8b005711",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f2875c1a3090f423f6ce263c678d669a5e4bc7ed7735fe0a40f147da436a0058",
+    "rubricRevision": "sha256:f3cad5a7f232c60e7ef46f905a76902345e3e1c2a7576a81d7b0d6fdc8d26715",
+    "fingerprint": "sha256:18cb0f0927b757fb43511ba2e7386bef5f180a0aefbb2d83d1341534ac0a0c95",
+    "passedAt": "2026-12-28T00:06:10.718493Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 148,
+   "taskCoverage": 1,
+   "handedInTurn": 149,
+   "evaluatedInTurn": 149,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 149,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 149,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f2875c1a3090f423f6ce263c678d669a5e4bc7ed7735fe0a40f147da436a0058",
+    "rubricRevision": "sha256:f3cad5a7f232c60e7ef46f905a76902345e3e1c2a7576a81d7b0d6fdc8d26715",
+    "fingerprint": "sha256:18cb0f0927b757fb43511ba2e7386bef5f180a0aefbb2d83d1341534ac0a0c95",
+    "passedAt": "2026-12-28T00:06:10.718493Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "3857891b-d328-585b-9936-85c7aff122ee",
+   "toTitle": "Die Strom-Spannungs-Kennlinie einer Diode experimentell bestimmen",
+   "to": {
+    "block": "using-a-diode-as-a-rectifier",
+    "unitId": "58fbc1ad-7522-5c52-9a4f-7ba873908ef1"
+   },
+   "turn": 149,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 139,
+   "goalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 148,
+   "goalId": "0974fa22-2146-5c00-91e7-761e8b005711",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 5
+  },
+  {
+   "turn": 149,
+   "goalId": "3857891b-d328-585b-9936-85c7aff122ee",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 30,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:04:02.619Z",
+   "endedAt": "2026-12-28T00:04:25.997Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 31,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T00:04:26.528Z",
+   "endedAt": "2026-12-28T00:06:15.912Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5ddba212-9e0a-5dd4-8274-239ec51ab6a8": "Gefahren elektrischer Anlagen und Haushaltsstromkreise sicher beurteilen",
+  "0974fa22-2146-5c00-91e7-761e8b005711": "Die Messpuppe im Badezimmer",
+  "3857891b-d328-585b-9936-85c7aff122ee": "Die Strom-Spannungs-Kennlinie einer Diode experimentell bestimmen",
+  "99a12dab-bb88-52f7-944b-71841541b28e": "Netzteile im Reparaturtreff",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.5262,
+  "learnerUsd": 0.0953,
+  "totalUsd": 0.6215
+ },
+ "startedAt": "2026-12-28T00:04:02.619Z",
+ "finishedAt": "2026-12-28T00:06:15.912Z",
+ "transcript": [
+  {
+   "index": 139,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Netzteile P und Q**\n- **P liefert Gleichspannung.** Alle Werte sind negativ (−6, −9, −7, −6 V). Die Höhe schwankt, aber die Polarität wechselt nie. Auf das Schild gehört ein **gerader Strich**. Weil bei P überall ein Minus steht, ist Kontakt 1 der Minuspol und **Kontakt 2 der Pluspol**.\n- **Q liefert Wechselspannung.** Bei 2, 5 und 8 ms ist Kontakt 1 der Pluspol (+10, +17, +10 V), bei 12 ms der Minuspol (−10 V). Die Pole tauschen also. Auf das Schild gehört eine **Welle (∼)**.\n\n**B. Kurbellampe**\n- 25-mal hin und zurück je Sekunde heißt: Ein Durchlauf dauert 1000 ms : 25 = **40 ms**.\n- +4 V gibt es pro Durchlauf nur in einem Augenblick. Zwischen zwei Messungen mit +4 V müssen also ganze Durchläufe liegen (40 ms, 80 ms, 120 ms …). Der Zeitabstand war **mindestens 40 ms**.\n- Jonas hat so immer denselben Punkt erwischt, und deshalb sieht es wie Gleichspannung aus. Er muss zu einem Zeitpunkt dazwischen messen, zum Beispiel 20 ms oder 30 ms nach einer +4-V-Messung, und dabei weiter gleichmäßig kurbeln. Beweisend ist ein **negativer Wert**, denn dann haben die Pole getauscht. Ein bloß kleinerer positiver Wert würde nicht reichen, weil auch eine Gleichspannung schwanken kann. Wenn er beim ersten Versuch keinen negativen Wert erwischt, muss er zu anderen Zeitpunkten weitermessen.\n\n**C. Lautsprecher**\n- Idas Wahl ist **falsch**. Der Lautsprecher braucht Gleichspannung (gerader Strich), S liefert aber Wechselspannung (Welle). Dass 15 V und 1,2 A passen, hilft dann nicht.\n- Ihr Argument gegen T ist auch falsch. Die 2 A sind das, was das Netzteil **höchstens** liefern kann. Der Lautsprecher nimmt sich nur so viel, wie er braucht (hier bis 1,2 A).\n- **T ist richtig**: 15 V, Gleichspannung und genug Stromstärke. Vor dem Einstecken würde ich noch prüfen, ob beim Stecker Plus und Minus richtig liegen.\n\n**D. Kasten für den Mixer**\n- **Eingang: 12 V, gerader Strich.** Die Autobatterie liefert Gleichspannung, ihr Pluspol bleibt immer am selben Kontakt.\n- **Ausgang: 230 V, Welle (∼).** Der Mixer ist für Wechselspannung gebaut, die Pole müssen also ständig tauschen (wie an der Steckdose, 50-mal je Sekunde hin und zurück).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\n**Die Prüfung „Netzteile im Reparaturtreff“ ist damit gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | P und Q richtig am bleibenden bzw. wechselnden Vorzeichen erkannt, Zeichen und Pluspol (Kontakt 2) korrekt. |\n| **B** | 3 / 3 | Mindestabstand 40 ms sauber begründet und eine Nachweismessung mit negativem Wert vorgeschlagen. |\n| **C** | 3 / 3 | S wegen der Wechselspannung abgelehnt und die 2 A als Höchstwert erklärt. |\n| **D** | 3 / 3 | Eingang 12 V mit Strich, Ausgang 230 V mit Welle, begründet mit der Polarität. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Die Musterlösung misst 20 ms nach einem +4-V-Wert. Das ist auch von deinen beiden Vorschlägen der bessere, denn dann ist genau die Hälfte des Durchlaufs vorbei. Bei 30 ms könnte man je nach Verlauf gerade 0 V erwischen. Du hattest aber richtig gesagt, dass man dann weitermessen muss.\n- **D:** Der Kasten arbeitet umgekehrt wie ein Laptop-Netzteil: aus Gleichspannung wird Wechselspannung.\n\nAls Nächstes käme **„Gefahren elektrischer Anlagen und Haushaltsstromkreise sicher beurteilen“**.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "99a12dab-bb88-52f7-944b-71841541b28e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "99a12dab-bb88-52f7-944b-71841541b28e",
+      "expectedStateVersion": 70,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "99a12dab-bb88-52f7-944b-71841541b28e",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 30,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gefahren elektrischer Anlagen und Haushaltsstromkreise sicher beurteilen\n\nVorab: An Steckdosen, in Geräten und im Sicherungskasten wird nie etwas ausprobiert. Wir klären das alles auf dem Papier.\n\n**Starte mit dieser Situation:**\nIm Badezimmer läuft ein Heizlüfter mit Metallgehäuse, ohne Schutzleiter. Durch einen Defekt berührt der Außenleiter das Gehäuse, und jemand fasst es an. Der Neutralleiter ist außerhalb der Wohnung mit der Erde verbunden.\n\n**Was glaubst du: Welchen Weg kann der Strom jetzt nehmen, und warum ist das gefährlich?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, sag „erklär mir das“, dann erkläre ich es dir an diesem Beispiel. Falls du zu diesem Ziel schon etwas gelöst hast, schreib mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3857891b-d328-585b-9936-85c7aff122ee"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Strom geht vom Außenleiter über das Metallgehäuse durch die Person in den Boden und über die Erde zurück zum geerdeten Neutralleiter, sodass der Stromkreis geschlossen ist. Gefährlich ist das, weil dabei Strom durch den Körper (vielleicht übers Herz) fließt und im Bad mit nasser Haut der Widerstand klein ist, also die Stromstärke groß wird.",
+   "coach": [
+    "**Das stimmt genau.** Du hast den ganzen Stromweg bis zurück zum Neutralleiter geschlossen und auch den Grund für die Gefahr genannt: Nasse Haut hat einen kleineren Widerstand, deshalb fließt mehr Strom. Dabei muss „groß“ gar nicht viel sein, denn schon wenige hundertstel Ampere durch den Körper können tödlich sein.\n\nJetzt geht es darum, was davor schützt.\n\n**Das Kabel im nassen Gras**\n\nBei einem Gartenfest liegt ein Verlängerungskabel im nassen Gras. An einer Stelle ist die Isolierung durchgescheuert, und der Außenleiter berührt den Boden. In diesem Augenblick fließen im Außenleiter $3{,}20\\,\\mathrm A$ und im Neutralleiter $3{,}16\\,\\mathrm A$. Der Stromkreis hat eine Sicherung für $16\\,\\mathrm A$ und einen FI-Schalter (Fehlerstrom-Schutzschalter) für $30\\,\\mathrm{mA}$.\n\n1. Welchen Weg nimmt der fehlende Strom? Prüfe für beide Schutzeinrichtungen, ob sie trennen, und begründe.\n2. Im Nachbargarten liegt ein ebenso beschädigtes Kabel. Dort gibt es nur eine Sicherung für $16\\,\\mathrm A$. Lina steht im nassen Gras und will das Kabel aufheben. Sie sagt: „Die Sicherung schützt mich.“ Beurteile das und beschreibe ein sicheres Vorgehen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 30,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel ist noch offen. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls deine Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 31,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gefahren elektrischer Anlagen und Haushaltsstromkreise sicher beurteilen\n\nVorweg: An Steckdosen, in Geräten und im Sicherungskasten wird nie etwas ausprobiert. Wir klären alles auf dem Papier.\n\n**Die Situation:** Im Badezimmer läuft ein Heizlüfter mit Metallgehäuse. Normalerweise fließt der Strom durch den Außenleiter hin und durch den Neutralleiter zurück. Der Neutralleiter ist außerhalb der Wohnung mit der Erde verbunden.\n\nNun berührt durch einen Defekt der Außenleiter das Metallgehäuse. Der Heizlüfter hat in unserem Beispiel keinen funktionierenden Schutzleiter, und jemand fasst das Gehäuse an.\n\n**Deine erste Idee:** Welchen Weg kann der Strom jetzt nehmen, und warum ist das gefährlich, obwohl die Person den Neutralleiter gar nicht berührt?\n\nEine Vermutung reicht. Wenn das Thema neu für dich ist, sag einfach „erklär es mir“. Falls du schon an diesem Lernziel gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3857891b-d328-585b-9936-85c7aff122ee"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Strom fließt vom Außenleiter über das Metallgehäuse durch den Körper der Person in den Boden oder in geerdete Teile wie die Wasserleitung und dann durch die Erde zurück zum Neutralleiter. Gefährlich ist das, weil so auch ohne Berührung des Neutralleiters ein geschlossener Stromkreis entsteht und der Strom durch den Körper geht, im Bad mit nasser Haut wegen des kleineren Widerstands sogar noch stärker.",
+   "coach": [
+    "Genau richtig. Du hast den geschlossenen Stromkreis erkannt: Der Weg durch Körper und Erde ist ein **zweiter Rückweg** zum Neutralleiter. Auch dein Punkt zur nassen Haut stimmt: kleinerer Widerstand, größerer Strom. Schon wenige hundertstel Ampere können tödlich sein.\n\nJetzt geht es darum, was davor schützt.\n\n**Neuer Fall:** Eine Waschmaschine mit Metallgehäuse hat denselben Defekt, und ihr Schutzleiter ist unterbrochen. Jemand fasst das Gehäuse an. In diesem Augenblick fließen:\n\n- im Außenleiter 4,80 A\n- im Neutralleiter 4,76 A\n\nDer Stromkreis hat eine Sicherung für 16 A und einen FI-Schalter für 30 mA.\n\n1. Trennt die Sicherung? Trennt der FI-Schalter? Begründe beides.\n2. Hat der FI-Schalter damit den Stromschlag verhindert?\n3. Was hätte ein **intakter** Schutzleiter bei diesem Defekt anders gemacht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Sicherung:** Sie trennt nicht, weil 4,80 A viel weniger als 16 A sind. Sie schützt die Leitung vor zu großem Strom und merkt nicht, ob ein Teil davon durch einen Menschen fließt.\n\n**FI-Schalter:** Er trennt. Er vergleicht Hin- und Rückstrom:\n4,80 A − 4,76 A = 0,04 A = 40 mA\n40 mA ist mehr als 30 mA. Die fehlenden 40 mA fließen nicht durch den Neutralleiter zurück, sondern über die Person zur Erde.\n\n**2.** Nein, den Stromschlag hat er nicht verhindert. Er merkt den Fehler erst, wenn schon Strom durch die Person fließt. Er schaltet dann sehr schnell ab (ich glaube in Sekundenbruchteilen) und verkürzt so die Zeit, was die Lebensgefahr stark verringert. Die 30 mA begrenzen aber nicht den Strom, hier sind es ja 40 mA.\n\n**3.** Ein intakter Schutzleiter verbindet das Gehäuse gut leitend mit der Erde bzw. dem Neutralleiter. Beim Defekt fließt der Strom dann sofort über den Schutzleiter ab, schon bevor jemand das Gehäuse anfasst. Weil dieser Weg viel weniger Widerstand hat als ein Körper, wird der Strom sehr groß und die Sicherung trennt. Der FI-Schalter würde auch auslösen, weil der Strom nicht über den Neutralleiter zurückfließt. Das Gehäuse bleibt also nicht unter Spannung.",
+   "coach": [
+    "Alles richtig, auch die Rechnung. Du hast sauber getrennt: Die Sicherung schützt die Leitung, der FI-Schalter erkennt den falschen Weg, verhindert den Schlag aber nicht, sondern beendet ihn schnell.\n\nEine kleine Präzisierung zu 3: Beim intakten Schutzleiter ist auf den FI-Schalter Verlass, weil Strom im Neutralleiter fehlt. Die Sicherung trennt nur, wenn der Fehlerstrom wirklich über 16 A liegt.\n\nJetzt noch drei andere Situationen, alle wieder nur auf dem Papier. Der Stromkreis hat jeweils eine 16-A-Sicherung und einen 30-mA-FI-Schalter.\n\n**A) Küche:** An einer Steckdosenleiste laufen gleichzeitig ein Wasserkocher (9 A), ein Heizlüfter (8,5 A) und ein Toaster (4 A). Alle Geräte sind intakt. Was passiert, welche Gefahr besteht, und welche Schutzeinrichtung reagiert?\n\n**B) Kaputtes Kabel:** Jemand steht auf einem gut isolierenden Boden und berührt gleichzeitig den blanken Außenleiter und den blanken Neutralleiter. Schützt der FI-Schalter? Begründe mit dem Stromweg.\n\n**C) Im Bad:** Du findest deinen Mitbewohner, der an einem defekten Föhn „hängt“ und nicht loslassen kann. Kein Schutzgerät hat bisher getrennt. Was tust du, in welcher Reihenfolge und warum? Er sagt danach: „Halb so wild, steck den Föhn einfach wieder ein.“ Was antwortest du?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 31,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**A) Küche**\n9 A + 8,5 A + 4 A = 21,5 A, das ist mehr als 16 A.\nDie Leitung und die Steckdosenleiste werden zu heiß, es besteht **Brandgefahr**. Die Sicherung trennt, bei so einer mäßigen Überlast aber vielleicht nicht sofort. Der FI-Schalter reagiert nicht, weil alles, was hineinfließt, auch durch den Neutralleiter zurückfließt. Also nicht alle Geräte gleichzeitig an dieser Leiste betreiben.\n\n**B) Kaputtes Kabel**\nNein, der FI-Schalter schützt hier nicht. Der Strom fließt vom Außenleiter durch den Körper in den Neutralleiter. Wegen des isolierenden Bodens fließt nichts zur Erde ab, Hin- und Rückstrom sind also gleich. Für den FI-Schalter sieht die Person aus wie ein normales Gerät.\nDie Sicherung hilft auch nicht: Bei z. B. 1000 Ω Körperwiderstand wäre I = 230 V / 1000 Ω = 0,23 A. Das ist weit unter 16 A, aber lebensgefährlich.\n\n**C) Im Bad**\n1. Ihn nicht anfassen, sonst fließt der Strom auch durch mich.\n2. Sofort den Strom abschalten, am besten an der Sicherung oder am FI-Schalter. Den Stecker ziehe ich nur, wenn das gefahrlos geht und Stecker und Kabel dort heil und trocken sind.\n3. Dann den Notruf 112 wählen, prüfen, ob er ansprechbar ist und atmet, und Erste Hilfe leisten (wenn er nicht normal atmet, Herzdruckmassage).\n\nMeine Antwort an ihn: „Nein, der Föhn wird nicht mehr eingesteckt.“ Der Defekt ist ja noch da. Er muss von einer Fachperson repariert oder entsorgt werden. Auch der FI-Schalter und die Installation sollten von einer Elektrofachkraft geprüft werden, weil nichts getrennt hat. Und er soll sich trotzdem ärztlich untersuchen lassen, weil Herzrhythmusstörungen auch erst später auftreten können.",
+   "coach": [
+    "Sehr gut, alle drei Fälle stimmen. **Das Lernziel „Gefahren elektrischer Anlagen und Haushaltsstromkreise sicher beurteilen“ ist geschafft und gespeichert.**\n\n- **Küche:** Du hast die Ströme addiert, die Brandgefahr erkannt und begründet, warum der FI-Schalter nichts merkt.\n- **Kabel:** Du hast den wichtigsten Grenzfall erklärt: Hin- und Rückstrom sind gleich, der Mensch wirkt wie ein Gerät. Deine Rechnung mit 0,23 A zeigt, warum auch die Sicherung nicht hilft.\n- **Bad:** Die Reihenfolge ist richtig: nicht anfassen, abschalten, 112 und Erste Hilfe. Auch dein Nein zum Wiedereinstecken ist gut begründet.\n\nAls Nächstes sind **4 Lernkarten** aus Klasse 9 fällig. Danach kannst du ein neues Thema wählen oder mit der Prüfung „Die Messpuppe im Badezimmer“ das gerade Gelernte anwenden.\n\nWollen wir mit den Karten weitermachen, oder hast du noch Fragen zum Stromthema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5ddba212-9e0a-5dd4-8274-239ec51ab6a8",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0974fa22-2146-5c00-91e7-761e8b005711"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es sind **4 Lernkarten** aus Klasse 9 fällig. Übe sie direkt im Kartenfenster und schreib mir danach „weiter“, dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j9",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 72,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten sind erledigt, und ich habe jetzt die Prüfung für dich gestartet. Hier ist sie.\n\nDein aktives Lernziel: Die Messpuppe im Badezimmer\n\n**Maximal 12 Punkte.** Stichworte genügen. Bearbeite alle Teile allein und gib sie zusammen in einer Antwort ab.\n\n---\n\nFür einen Lehrfilm stellen Fachleute Unfälle im Badezimmer mit einer Messpuppe nach, die Strom ähnlich wie ein Mensch leitet und seine Stärke anzeigt. Der Stromkreis hat eine Sicherung für 16 A und einen FI-Schalter für 30 mA, beide sind in Ordnung.\n\n**A.** Eine Lampe mit Metallfuß steht auf einem trockenen Holzregal und hängt an einem Verlängerungskabel, dessen Schutzleiter gebrochen ist. In der Lampe berührt nun der Außenleiter den Metallfuß, sie leuchtet weiter. Der FI-Schalter trennt erst fünf Minuten später, als die Puppe mit nassen Füßen auf dem Boden steht und den Metallfuß anfasst. Warum trennt er nicht früher, und warum dann? Erkläre beides mit den Stromwegen. Was wäre mit heilem Schutzleiter anders?\n\n**B.** In der zweiten Szene berührt die Puppe ein anderes defektes Gerät. Sie zeigt 45 mA an, die in den Boden fließen. Im Neutralleiter fließen in diesem Augenblick 1,84 A, dann trennt der FI-Schalter. Wie groß war der Strom im Außenleiter? Milan meint: „Wenn hier die Waschmaschine läuft, fließen 9 A, und nichts trennt. Jetzt trennt der FI-Schalter bei viel weniger Strom. Das passt nicht zusammen.“ Beurteile das.\n\n**C.** In der dritten Szene berührt die Puppe ein beschädigtes Verlängerungskabel und zeigt 80 mA an. Weder der FI-Schalter noch die Sicherung trennt. Welchen Weg muss der Strom durch die Puppe genommen haben? Begründe mit den Strömen am FI-Schalter. Warum trennt auch die Sicherung nicht?\n\n**D.** Im Ernstfall wäre in der dritten Szene ein Mensch am Kabel, und der Strom fließt weiter. Nele schlägt vor: „Der Stromkreis hat eine Sicherung. Also zieht man die Person sofort mit den Händen vom Kabel weg.“ Beurteile den Vorschlag mit dem Stromweg, der dabei entstehen kann. Schreibe auf, was man stattdessen nacheinander tut."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "0974fa22-2146-5c00-91e7-761e8b005711",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0974fa22-2146-5c00-91e7-761e8b005711"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "0974fa22-2146-5c00-91e7-761e8b005711",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0974fa22-2146-5c00-91e7-761e8b005711"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0974fa22-2146-5c00-91e7-761e8b005711",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0974fa22-2146-5c00-91e7-761e8b005711",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3857891b-d328-585b-9936-85c7aff122ee"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0974fa22-2146-5c00-91e7-761e8b005711",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Lampe**\n- **Warum nicht früher:** Der Metallfuß steht zwar unter Spannung, aber der Schutzleiter ist gebrochen und das Holzregal ist trocken und isoliert. Vom Fuß führt also kein Weg zur Erde. Strom fließt nur normal durch die Lampe: Außenleiter → Lampe → Neutralleiter. Hin- und Rückstrom sind gleich, deshalb merkt der FI-Schalter nichts.\n- **Warum dann:** Die Puppe schließt einen zweiten Weg: Außenleiter → Metallfuß → Puppe → nasse Füße → Boden → Erde → zurück zum geerdeten Neutralleiter am FI vorbei. Dieser Strom fehlt im Neutralleiter am FI. Ist die Differenz größer als 30 mA, trennt er.\n- **Mit heilem Schutzleiter:** Schon im Moment des Defekts würde Strom über den Schutzleiter abfließen, am Rückweg durch den FI vorbei. Der FI (oder auch die Sicherung bei sehr großem Strom) würde sofort trennen, noch bevor jemand den Fuß anfasst.\n\n**B. Ströme**\nAußenleiter = Neutralleiter + Strom in den Boden\nI = 1,84 A + 0,045 A = **1,885 A** (etwa 1,89 A)\nProbe: 1,885 A − 1,84 A = 0,045 A = 45 mA > 30 mA, also trennt der FI.\n\nMilan liegt falsch, es passt zusammen. Der FI schaut nicht darauf, wie groß der Strom ist, sondern nur auf den Unterschied zwischen Hin- und Rückstrom. Bei der intakten Waschmaschine fließen 9 A hin und 9 A zurück, die Differenz ist 0. Die Sicherung trennt auch nicht, weil 9 A weniger als 16 A sind. In der Szene fehlen 45 mA, deshalb trennt der FI.\n\n**C. Kabel**\nDer Strom muss vom **Außenleiter durch die Puppe in den Neutralleiter** geflossen sein, und die Puppe hatte dabei keinen (nennenswerten) Kontakt zur Erde. Dann gehen die 80 mA durch den FI hin und auch wieder durch ihn zurück. Die Differenz ist 0. Wären die 80 mA in die Erde geflossen, hätte er getrennt, weil 80 mA > 30 mA.\nDie Sicherung trennt nicht, weil 80 mA = 0,08 A weit unter 16 A liegen. Für sie ist die Puppe wie ein kleines Gerät.\n\n**D. Neles Vorschlag**\nDer Vorschlag ist gefährlich und falsch. Die Sicherung hat bei 80 mA nicht getrennt und wird es auch nicht tun, das Kabel steht also weiter unter Spannung. Wenn ich die Person mit den Händen anfasse, kann der Strom so fließen: Außenleiter → Körper der Person → meine Hand → mein Körper → Boden → Erde → Neutralleiter. Der FI würde dann vielleicht auslösen, aber erst, wenn der Strom schon durch mich fließt.\n\nStattdessen:\n1. Die Person und das Kabel nicht anfassen.\n2. Strom abschalten (Sicherung oder FI-Schalter, oder den Stecker ziehen, wenn das gefahrlos geht).\n3. 112 anrufen.\n4. Wenn der Strom sicher aus ist: ansprechen, Atmung prüfen. Atmet die Person nicht normal, Herzdruckmassage, sonst stabile Seitenlage, falls sie bewusstlos ist.\n5. Auch wenn es ihr gut geht, ärztlich untersuchen lassen. Das Kabel nicht mehr benutzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Die Messpuppe im Badezimmer“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Lampe** | 3 / 3 | Vorher führt kein Weg vom Metallfuß zur Erde, erst die Puppe schließt ihn. Mit heilem Schutzleiter wird schon vor der Berührung getrennt. |\n| **B. Ströme** | 3 / 3 | 1,885 A richtig berechnet. Milan hast du damit widerlegt, dass der FI-Schalter nur den Unterschied beachtet. |\n| **C. Kabel** | 3 / 3 | Weg vom Außenleiter durch die Puppe in den Neutralleiter erschlossen, und 0,08 A liegen weit unter 16 A. |\n| **D. Rettung** | 3 / 3 | Anfassen abgelehnt, mit dem Stromweg durch dich begründet, zuerst abschalten, dann helfen. |\n\n**Zum Vergleich mit der Musterlösung:** Sie argumentiert genauso wie du. Bei A betont sie, dass bei dem großen Fehlerstrom auch die Sicherung noch vor dem FI-Schalter auslösen könnte.\n\nAls Nächstes käme **„Die Strom-Spannungs-Kennlinie einer Diode experimentell bestimmen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0974fa22-2146-5c00-91e7-761e8b005711",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0974fa22-2146-5c00-91e7-761e8b005711",
+      "expectedStateVersion": 77,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0974fa22-2146-5c00-91e7-761e8b005711",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3857891b-d328-585b-9936-85c7aff122ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3857891b-d328-585b-9936-85c7aff122ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 14.3
+   }
+  }
+ ]
+}

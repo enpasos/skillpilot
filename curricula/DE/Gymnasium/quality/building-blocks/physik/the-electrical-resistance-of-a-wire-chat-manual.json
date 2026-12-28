@@ -1,0 +1,859 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "ae05e0e0-5654-50f8-8c38-f8fe5b775ee1",
+ "label": "the-electrical-resistance-of-a-wire",
+ "title": "Der elektrische Widerstand eines Drahts",
+ "taskId": "9722ab43-6f11-5d4d-a319-904ddbd63198",
+ "contentSha256": "sha256:7a2264292c21ee411056d53b7c7dde1f47d8b4e9bfd8190b00e03257844ae199",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 25 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:829e9859f1089ee41851ed0e6497738947e0171fbb707f9e31c647f204a78e04"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 25,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 18,
+  "sequence": [
+   "energy-transfer-chains-and-efficiency",
+   "moving-charges-without-contact",
+   "how-a-metal-enclosure-protects-against-lightning",
+   "the-electrical-resistance-of-a-wire",
+   "electrical-power-and-saving-energy",
+   "current-as-charge-flowing-per-unit-time",
+   "charge-and-energy-in-a-rechargeable-battery",
+   "charge-separation-in-a-capacitor",
+   "measuring-image-distance-in-a-model-eye",
+   "conductors-insulators-and-semiconductors",
+   "resolving-weight-into-components-on-a-slope",
+   "current-and-voltage-in-series-and-parallel-circuits",
+   "solar-panels-in-partial-shade",
+   "telling-direct-and-alternating-voltage-apart",
+   "leakage-currents-and-residual-current-devices",
+   "using-a-diode-as-a-rectifier",
+   "atomic-structure-and-isotopes",
+   "doping-and-the-depletion-layer-in-a-diode"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 37,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-9/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:04207ce02701d4c7a57e8590a4bfaf6ed954f4a1f49a91f858da90580b05bd03",
+   "sha256": "sha256:dfdc4aea511763a71c037ff50be908e95dddee9b13b2cda755d38e4186f1ca83",
+   "bytes": 693673,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 87,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 33,
+   "firstGoalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 32
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+     "completed": true,
+     "turn": 38,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 35,
+   "conversation": 7,
+   "stoppedAtGoalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 36,
+   "newLearningSession": true,
+   "resumedAtGoalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9722ab43-6f11-5d4d-a319-904ddbd63198",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ff748b4113e03f59b0ca6224ddb1606fcf60ba95ca1283fc920a81a286b7de5c",
+    "rubricRevision": "sha256:20010d8a601cfd143d8b0e5a3f99321a05dfc9e77cebc19abe5c779bd0154c94",
+    "fingerprint": "sha256:ddf18825194320e757a45ebbde9ae5146da7de37471921a9f392a599bba2cf5a",
+    "passedAt": "2026-12-27T17:12:08.018797Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 39,
+   "taskCoverage": 0.914,
+   "handedInTurn": 40,
+   "evaluatedInTurn": 40,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 40,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 40,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ff748b4113e03f59b0ca6224ddb1606fcf60ba95ca1283fc920a81a286b7de5c",
+    "rubricRevision": "sha256:20010d8a601cfd143d8b0e5a3f99321a05dfc9e77cebc19abe5c779bd0154c94",
+    "fingerprint": "sha256:ddf18825194320e757a45ebbde9ae5146da7de37471921a9f392a599bba2cf5a",
+    "passedAt": "2026-12-27T17:12:08.018797Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "cbb26ed2-6979-46f6-a4ae-128f5c5d9d76",
+   "toTitle": "Elektrische Energieumwandlungen qualitativ beschreiben",
+   "to": {
+    "block": "electrical-power-and-saving-energy",
+    "unitId": "ebafb0c2-194a-5fa6-8b0e-4e76131199e4"
+   },
+   "turn": 41,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 32,
+   "goalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 39,
+   "goalId": "9722ab43-6f11-5d4d-a319-904ddbd63198",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 41,
+   "goalId": "cbb26ed2-6979-46f6-a4ae-128f5c5d9d76",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:10:35.899Z",
+   "endedAt": "2026-12-27T17:11:02.847Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T17:11:03.365Z",
+   "endedAt": "2026-12-27T17:12:24.396Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "af7855a3-6aea-5e05-8505-248bc9a8c219": "Einflüsse auf den Widerstand eines Leiters qualitativ beschreiben",
+  "9722ab43-6f11-5d4d-a319-904ddbd63198": "Ein Kabel für den Schulgarten",
+  "cbb26ed2-6979-46f6-a4ae-128f5c5d9d76": "Elektrische Energieumwandlungen qualitativ beschreiben",
+  "46e42b07-c098-5d65-8ef5-8472b7c4d8e2": "Elektrische Leistung bilanzieren und Wirkungsgrad deuten"
+ },
+ "cost": {
+  "coachUsd": 0.509,
+  "learnerUsd": 0.0561,
+  "totalUsd": 0.5651
+ },
+ "startedAt": "2026-12-27T17:10:35.899Z",
+ "finishedAt": "2026-12-27T17:12:24.396Z",
+ "transcript": [
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einflüsse auf den Widerstand eines Leiters qualitativ beschreiben\n\nAuf einer Kabeltrommel stecken 50 m Kabel mit dicken Kupferadern (den leitenden Drähten im Kabel). Eine kurze Verlängerung kommt dagegen mit dünneren Adern aus. **Warum wohl?**\n\nDu weißt schon, wie man aus Spannung und Stromstärke den Widerstand bestimmt. Jetzt geht es darum, wovon er bei einem Draht abhängt.\n\n**Was vermutest du: Wie ändert sich der Widerstand, wenn ein Draht länger oder dicker wird oder aus einem anderen Material besteht? Und warum könnte das so sein?** Denk dabei an die Elektronen, die sich durch das Metall bewegen.\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung mit Messbeispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cbb26ed2-6979-46f6-a4ae-128f5c5d9d76"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einflüsse auf den Widerstand eines Leiters qualitativ beschreiben\n\nAuf einer Kabeltrommel stecken 50 m Kabel mit dicken Kupferadern (das sind die einzelnen Drähte im Kabel). Eine kurze Verlängerung kommt mit dünneren aus. **Warum?**\n\nEin Versuch hilft dabei. Vier Drähte wurden bei gleicher Temperatur vermessen:\n\n| Draht | Material | Länge | Querschnitt | Widerstand |\n|---|---|---|---|---|\n| 1 | Kupfer | 10 m | 0,10 mm² | 1,8 Ω |\n| 2 | Kupfer | 20 m | 0,10 mm² | 3,5 Ω |\n| 3 | Kupfer | 10 m | 0,20 mm² | 0,9 Ω |\n| 4 | Eisen | 10 m | 0,10 mm² | 10 Ω |\n\nDer Querschnitt ist die Schnittfläche, die man sieht, wenn man den Draht quer durchtrennt.\n\n**Deine erste Idee:** Was beeinflusst den Widerstand, und in welche Richtung? Vergleiche dafür jeweils Draht 1 mit einem anderen. Hast du auch eine Vermutung, warum die lange Kabeltrommel dickere Adern braucht?\n\nRaten ist völlig in Ordnung. Wenn dir das Thema neu ist, sag einfach „erklär's mir“. Falls du schon früher daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cbb26ed2-6979-46f6-a4ae-128f5c5d9d76"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Doppelte Länge (Draht 2) gibt etwa den doppelten Widerstand, doppelter Querschnitt (Draht 3) den halben, und das Material macht auch viel aus, weil Eisen (Draht 4) deutlich mehr hat als Kupfer. Die lange Kabeltrommel braucht vermutlich dickere Adern, damit ihr Widerstand trotz der Länge klein bleibt und sie nicht so viel Spannung „verschluckt“ oder warm wird.",
+   "coach": [
+    "**Deine Idee stimmt.** Du hast alle drei Einflüsse richtig aus der Tabelle gelesen:\n\n- **Länge:** Je länger der Draht, desto größer der Widerstand. Hier verdoppelt er sich ungefähr.\n- **Querschnitt:** Je größer der Querschnitt, desto kleiner der Widerstand. Hier halbiert er sich.\n- **Material:** Eisen hat bei gleichen Maßen einen viel größeren Widerstand als Kupfer.\n\nAuch zur Kabeltrommel liegst du richtig: Die dicken Adern halten den Widerstand trotz der Länge klein. Bei gleicher Stromstärke wird dann im Kabel weniger Energie in Wärme umgewandelt.\n\n**Das Warum dahinter:** Im Metall wandern Elektronen und stoßen dabei immer wieder gegen die Atome. In einem längeren Draht liegen mehr Hindernisse *hintereinander*. In einem dickeren Draht haben mehr Elektronen *nebeneinander* Platz.\n\n**Jetzt wendest du das selbst an.** Ladekabel mit Kupferadern wurden vermessen. Der Widerstand gilt für Hin- und Rückweg zusammen, alle Kabel waren gleich warm.\n\n| Kabel | Länge | Querschnitt je Ader | Widerstand |\n|---|---|---|---|\n| P | 1 m | 0,20 mm² | 0,18 Ω |\n| Q | 1 m | 0,08 mm² | 0,44 Ω |\n| S | 2 m | 0,20 mm² | 0,35 Ω |\n\n1. Welche beiden Kabel zeigen den Einfluss der Länge, welche den des Querschnitts? Erkläre beide Unterschiede mit den Elektronen.\n2. Kabel T hat ebenfalls Kupferadern mit 0,20 mm², sein Widerstand ist 0,26 Ω. Was weißt du über seine Länge?\n3. Kabel W ist 2 m lang und hat Adern aus Aluminium mit 0,08 mm². Aluminium leitet schlechter als Kupfer. Vergleiche W ohne Rechnung mit Q.\n4. Stell dir eine Variante von Q mit 3 m Länge und 0,14 mm² Querschnitt je Kupferader vor. Kannst du allein mit den Regeln sagen, ob ihr Widerstand größer ist als der von Q? Begründe.\n5. Bea sagt: „In Q steckt am wenigsten Kupfer, also gibt es dort am wenigsten Hindernisse.“ Warum hat Q trotzdem den größten Widerstand der drei Kabel?\n\nKurze Sätze reichen völlig."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 3
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine erste Idee zu Länge, Querschnitt und Material war richtig. Das Lernziel habe ich noch nicht als gemeistert gespeichert, dafür fehlt noch die Anwendung mit den Ladekabeln.\n\nWenn du weitermachst, starte auf skillpilot.com wieder mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einflüsse auf den Widerstand eines Leiters qualitativ beschreiben\n\nDu kannst den Widerstand schon aus Spannung und Stromstärke bestimmen. Jetzt geht es darum, **wovon er bei einem Draht abhängt**, sodass du Änderungen vorhersagen kannst.\n\nAuf einer Kabeltrommel sind 50 m Kabel mit **dicken** Kupferadern aufgewickelt (Adern sind die Drähte im Kabel). Eine kurze Verlängerung kommt dagegen mit **dünneren** Adern aus.\n\n**Was meinst du: Warum braucht das lange Kabel dickere Adern?**\n\nEine Vermutung in ein, zwei Sätzen reicht, sie darf auch falsch sein. Wenn dir das Thema noch neu ist, sag einfach „erklär's mir“, dann schauen wir uns zuerst ein paar Messwerte an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "cbb26ed2-6979-46f6-a4ae-128f5c5d9d76"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, ein langer Draht hat einen größeren Widerstand, weil die Elektronen auf dem längeren Weg öfter irgendwo anstoßen. Dickere Adern lassen mehr Platz für den Strom und gleichen das aus, damit das Kabel nicht so warm wird und am Ende noch genug Spannung ankommt.",
+   "coach": [
+    "Das passt gut. Du hast die Länge damit erklärt, dass die Elektronen auf dem längeren Weg öfter anstoßen. Und du hast richtig gesagt, dass ein größerer Querschnitt dem entgegenwirkt: Mehr Elektronen haben nebeneinander Platz, der Widerstand sinkt.\n\nNeben Länge und Dicke fehlt noch das **Material**. Probier das an einem neuen Fall aus.\n\nZwei Drähte sind beide 10 m lang, haben 0,10 mm² Querschnitt und dieselbe Temperatur. Gemessen wurde:\n\n- Draht K aus **Kupfer**: 1,8 Ω\n- Draht E aus **Eisen**: 10 Ω\n\n**1.** Ein Draht F ist aus Eisen, 20 m lang und hat 0,05 mm² Querschnitt. Ist sein Widerstand größer oder kleiner als der von K? Begründe mit allem, was sich geändert hat.\n\n**2.** Ein Draht G ist aus Kupfer, 30 m lang und hat 0,20 mm² Querschnitt. Kannst du allein mit deinen „Je … desto …“-Regeln sagen, ob sein Widerstand größer oder kleiner ist als der von K? Warum oder warum nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Der Widerstand von F ist **größer** als der von K. Im Vergleich zu K hat sich dreierlei geändert:\n- Material: Eisen statt Kupfer. Bei sonst gleichen Maßen hat Eisen mehr Widerstand (10 Ω statt 1,8 Ω).\n- Länge: 20 m statt 10 m. Je länger, desto größer der Widerstand.\n- Querschnitt: 0,05 mm² statt 0,10 mm². Je dünner, desto größer der Widerstand.\n\nAlle drei Änderungen machen den Widerstand größer, also ist F sicher größer als K.\n\n**2.** Nein, allein mit den „Je … desto …“-Regeln geht das nicht. G ist länger als K (30 m statt 10 m), das macht den Widerstand größer. G ist aber auch dicker (0,20 mm² statt 0,10 mm²), das macht ihn kleiner. Das Material ist gleich. Die beiden Einflüsse wirken gegeneinander, und die Regeln sagen nicht, welcher stärker ist. Dafür müsste man wissen, *wie stark* sich der Widerstand jeweils ändert.",
+   "coach": [
+    "Beides ist richtig. Bei F hast du alle drei Änderungen einzeln geprüft, und sie machen den Widerstand alle größer. Bei G hast du erkannt, dass Länge und Querschnitt **gegeneinander** wirken und die „Je … desto …“-Regeln den Vergleich deshalb nicht entscheiden.\n\nDamit ist das Lernziel **„Einflüsse auf den Widerstand eines Leiters qualitativ beschreiben“** aus meiner Sicht erreicht und gespeichert.\n\nAls Nächstes ist die Abschlussaufgabe dieser Einheit vorgeschlagen: **„Ein Kabel für den Schulgarten“**. Das ist eine Prüfungsaufgabe, die du allein und ohne Hilfen bearbeitest und am Ende vollständig abgibst.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du vorher noch etwas zum Widerstand fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "af7855a3-6aea-5e05-8505-248bc9a8c219",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9722ab43-6f11-5d4d-a319-904ddbd63198"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 5
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Kabel für den Schulgarten\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher bekommst du weder Hinweise noch eine Rückmeldung. Stichworte genügen, alles geht als Text.\n\n---\n\nEine Lichterkette im Schulgarten wird aus dem Klassenzimmer versorgt. Das Kabel dorthin soll einen möglichst kleinen Widerstand haben. Kupfer leitet besser als Aluminium, und alle Drähte sind gleich warm.\n\n| Kabel | Material | Länge | Querschnitt je Ader |\n|---|---|---|---|\n| P | Kupfer | 8 m | 1,5 mm² |\n| Q | Aluminium | 12 m | 1,0 mm² |\n| S | Kupfer | 12 m | 2,5 mm² |\n| T | Kupfer | 12 m | 1,0 mm² |\n\n**A.** Ordne die Kabel nach ihrem Widerstand, so weit das ohne Rechnung und allein mit den Regeln zu Material, Länge und Querschnitt geht. Bei welchem Paar geht es nicht? Begründe.\n\n**B.** Für feine Adern zieht eine Maschine einen Kupferdraht durch ein enges Loch. Dabei geht kein Kupfer verloren. Ida sagt: „Es ist genauso viel Kupfer wie vorher. Also bleibt auch der Widerstand gleich.“ Was ändert sich am Draht? Beurteile Idas Satz und erkläre mit den Elektronen.\n\n**C.** Ein Kupferkabel von 20 m Länge ist beschädigt. An einer Stelle im Inneren liegen die beiden Adern blank aufeinander und haben guten Kontakt. Das Kabel ist nirgends angeschlossen. Am linken Ende misst man zwischen den beiden Adern 0,18 Ω, am rechten Ende 0,53 Ω. Was verrät das über die Stelle? Begründe mit dem Weg des Stroms.\n\n**D.** Zwei gleich warme Drähte haben denselben Querschnitt. Der Draht aus Messing ist 2 m lang, der Draht aus Stahl 1 m. Jarek misst an beiden 0,28 Ω und schließt: „Messing und Stahl leiten gleich gut.“ Beurteile seinen Schluss. Welches Metall leitet besser? Wie sähe ein direkter Vergleich aus?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9722ab43-6f11-5d4d-a319-904ddbd63198",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9722ab43-6f11-5d4d-a319-904ddbd63198",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cbb26ed2-6979-46f6-a4ae-128f5c5d9d76"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9722ab43-6f11-5d4d-a319-904ddbd63198",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Paarweise mit den Regeln:\n- S < T: gleiches Material und gleiche Länge, S ist dicker.\n- P < T: gleiches Material, P ist kürzer und dicker.\n- T < Q: gleiche Länge und gleicher Querschnitt, aber Kupfer leitet besser als Aluminium.\n\nDamit gilt P < T < Q und S < T < Q. **P und S kann ich nicht vergleichen:** P ist kürzer (8 m statt 12 m), das macht den Widerstand kleiner. P ist aber auch dünner (1,5 mm² statt 2,5 mm²), das macht ihn größer. Die Einflüsse wirken gegeneinander. Das kleinste Kabel ist also P oder S.\n\n**B.** Beim Ziehen wird der Draht **länger und dünner**, weil gleich viel Kupfer da ist. Idas Satz ist falsch: Der Widerstand wird **größer** (bei gleicher Temperatur).\n- Länger: Die Elektronen haben einen längeren Weg und stoßen öfter an.\n- Dünner: Weniger Elektronen haben nebeneinander Platz, bei gleicher Spannung fließt also weniger Strom.\n\nBeide Änderungen wirken in dieselbe Richtung. Es kommt nicht nur auf die Menge an Kupfer an, sondern auch auf die Form.\n\n**C.** Der Strom fließt vom Messende durch die eine Ader bis zur Berührstelle, dort in die andere Ader und wieder zurück. Der Rest des Kabels dahinter wird nicht durchflossen. Je weiter die Stelle weg ist, desto länger ist der Weg und desto größer der Widerstand.\n\nLinks misst man weniger (0,18 Ω) als rechts (0,53 Ω), also liegt die Stelle **näher am linken Ende**.\n\nGenauer, wenn der Widerstand gleichmäßig mit der Länge wächst und der Kontakt selbst keinen Widerstand hat:\n- Beide Messungen zusammen: 0,71 Ω für die ganzen 20 m (hin und zurück)\n- Abstand von links: 20 m · 0,18 / 0,71 ≈ **5 m**\n- Probe von rechts: 20 m · 0,53 / 0,71 ≈ 15 m, zusammen 20 m\n\n**D.** Jareks Schluss ist falsch, weil die Drähte **verschieden lang** sind. Er hat also zwei Dinge gleichzeitig verändert (Material und Länge).\n\n**Messing leitet besser:** Es hat auf 2 m nur so viel Widerstand wie Stahl auf 1 m. Ein 1 m langer Messingdraht hätte nur die Hälfte, also 0,14 Ω statt 0,28 Ω.\n\nDirekter Vergleich: je ein Draht aus Messing und Stahl mit **gleicher Länge** (z. B. 1 m), gleichem Querschnitt und gleicher Temperatur. Bei beiden misst man U und I und berechnet R = U / I. Der Draht mit dem kleineren Widerstand leitet besser.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Aus meiner Sicht ist **„Ein Kabel für den Schulgarten“** damit gemeistert, und das ist gespeichert. Starke Arbeit!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kabel ordnen | 3 / 3 | P und S als offenes Paar erkannt und mit den gegenläufigen Einflüssen begründet. T liegt hinter beiden, Q ganz am Ende. |\n| **B** Draht ziehen | 3 / 3 | Ida widersprochen, „länger und dünner“ genannt und beides mit den Elektronen erklärt. |\n| **C** Schadstelle | 3 / 3 | Näher am linken Ende, weil dort der Weg kürzer ist. Hinweg durch die eine Ader und Rückweg durch die andere beschrieben. |\n| **D** Messing und Stahl | 3 / 3 | Jareks Schluss abgelehnt, Messing als besseren Leiter begründet und einen Vergleich mit gleicher Länge und gleichem Querschnitt vorgeschlagen. |\n\nDeine Antworten stimmen inhaltlich mit der Musterlösung überein. In **C** bist du sogar weitergegangen: Die etwa **5 m vom linken Ende** waren nicht verlangt, sind aber richtig. Die Voraussetzungen dafür hast du selbst genannt: gleichmäßiger Widerstand entlang der Adern und ein Kontakt ohne eigenen Widerstand.\n\nAls Nächstes ist **„Elektrische Energieumwandlungen qualitativ beschreiben“** vorgeschlagen. **Ist es okay, damit weiterzumachen, oder möchtest du noch etwas zur Aufgabe fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9722ab43-6f11-5d4d-a319-904ddbd63198",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9722ab43-6f11-5d4d-a319-904ddbd63198",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9722ab43-6f11-5d4d-a319-904ddbd63198",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cbb26ed2-6979-46f6-a4ae-128f5c5d9d76"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Energieumwandlungen qualitativ beschreiben\n\nEs geht darum, **was aus elektrischer Energie wird** und wie gut ein Gerät sie nutzt. Das gehört zu „Elektrische Leistung und Energiesparen“. Die Energieformen aus der Mechanik kennst du schon.\n\nEin Aufzug am Bahnsteig braucht elektrische Energie an drei Stellen:\n\n- Ein **Motor** hebt die Kabine.\n- Eine alte **Glühlampe** beleuchtet sie.\n- Ein **Heizdraht** hält im Winter die Türschiene eisfrei.\n\n**Was meinst du: Welche der drei Stellen nutzt die elektrische Energie am schlechtesten, und woran machst du „schlecht“ fest?**\n\nEine erste Idee in ein, zwei Sätzen reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag „erklär's mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cbb26ed2-6979-46f6-a4ae-128f5c5d9d76",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cbb26ed2-6979-46f6-a4ae-128f5c5d9d76",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "46e42b07-c098-5d65-8ef5-8472b7c4d8e2"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cbb26ed2-6979-46f6-a4ae-128f5c5d9d76",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cbb26ed2-6979-46f6-a4ae-128f5c5d9d76",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.6
+   }
+  }
+ ]
+}

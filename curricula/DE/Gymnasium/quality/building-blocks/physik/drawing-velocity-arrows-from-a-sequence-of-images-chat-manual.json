@@ -1,0 +1,962 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "7d3ed4d8-754f-59c3-9eb0-3584841eb05c",
+ "label": "drawing-velocity-arrows-from-a-sequence-of-images",
+ "title": "Geschwindigkeitspfeile aus einer Bildfolge gewinnen",
+ "taskId": "5394b09f-d94d-51ff-bcf4-a246a978c3f1",
+ "contentSha256": "sha256:9922def5edc3a35acf8df5234efb3beefb5f27ccbf7426a78be8d2cec4f2581f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 25 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c300a9c773f1fa0ff5f553526628b43c577d23e950bb2c68ee123cf0b1fe86b2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 25,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 18,
+  "sequence": [
+   "inertia-and-changes-in-motion",
+   "combining-forces-using-arrows-drawn-to-scale",
+   "drawing-velocity-arrows-from-a-sequence-of-images",
+   "mass-and-weight",
+   "pressure-in-liquids-and-gases-at-rest",
+   "upthrust-from-displaced-water-or-gas",
+   "checking-the-scale-on-a-spring-balance",
+   "friction-and-air-resistance-when-sledging",
+   "the-turning-effect-of-a-force",
+   "force-and-distance-in-levers-and-pulley-systems",
+   "gas-pressure-in-a-rigid-container-as-the-gas-heats-up",
+   "energy-in-melting-and-vaporisation",
+   "charging-by-friction-and-conservation-of-charge",
+   "measuring-the-current-through-a-lamp-and-the-voltage-across-it",
+   "lenses-and-choosing-the-right-glasses",
+   "the-objective-lens-and-eyepiece-of-a-telescope",
+   "laser-light-and-risks-to-the-eye",
+   "resistance-and-the-current-voltage-curve-of-a-lamp"
+  ],
+  "leftOpen": [
+   "Lernkarten zu Spannung, Stromstärke und Widerstand"
+  ],
+  "status": "complete",
+  "turns": 218,
+  "conversations": 36,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-8/manual/walk-manual-transcript-218.json",
+   "finalSha256": "sha256:3cc59ef8abd00880b5d02ba21212e1a2fa0669f986578f3361e9afd4b70dcfec",
+   "sha256": "sha256:34d9f1abf4b0b4ded51bf0431ff40f7e57848e0309bca82e7a2a39ec6e0d1fbe",
+   "bytes": 688899,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 65,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 25,
+   "firstGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 24
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+     "completed": true,
+     "turn": 31,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 27,
+   "conversation": 5,
+   "stoppedAtGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 28,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5394b09f-d94d-51ff-bcf4-a246a978c3f1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:65212bdd59fb5e365a2650fbb9f38381b3bbaae8ef6e5b1e3d75b2911c9ad732",
+    "rubricRevision": "sha256:2656116aba1dcadbab018f3d10744b581e4c90734071a9bd126f16d59d286975",
+    "fingerprint": "sha256:2f1611dae054e15902c9cc3d6c55e61331e6a4c6bdc74ed91a0dbe364d3a8574",
+    "passedAt": "2026-12-27T17:11:35.796861Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 33,
+   "taskCoverage": 1,
+   "handedInTurn": 34,
+   "evaluatedInTurn": 34,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 34,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 34,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:65212bdd59fb5e365a2650fbb9f38381b3bbaae8ef6e5b1e3d75b2911c9ad732",
+    "rubricRevision": "sha256:2656116aba1dcadbab018f3d10744b581e4c90734071a9bd126f16d59d286975",
+    "fingerprint": "sha256:2f1611dae054e15902c9cc3d6c55e61331e6a4c6bdc74ed91a0dbe364d3a8574",
+    "passedAt": "2026-12-27T17:11:35.796861Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9c328f68-41ed-55dd-9e02-34414a6246f2",
+   "toTitle": "Masse und Gewichtskraft unterscheiden",
+   "to": {
+    "block": "mass-and-weight",
+    "unitId": "efb86a9e-6383-5bb4-a65e-aadfbe03b871"
+   },
+   "turn": 35,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 24,
+   "goalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 33,
+   "goalId": "5394b09f-d94d-51ff-bcf4-a246a978c3f1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 35,
+   "goalId": "9c328f68-41ed-55dd-9e02-34414a6246f2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:09:25.726Z",
+   "endedAt": "2026-12-27T17:09:52.789Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T17:09:53.276Z",
+   "endedAt": "2026-12-27T17:11:52.952Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6": "Geschwindigkeitspfeile aus einer Video-Bildfolge bestimmen und vergleichen",
+  "5394b09f-d94d-51ff-bcf4-a246a978c3f1": "Eine Kugel prallt an die Wand",
+  "9c328f68-41ed-55dd-9e02-34414a6246f2": "Masse und Gewichtskraft unterscheiden",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I",
+  "5308de76-79f0-44f4-8cb7-fc9de4772217": "Druck in Flüssigkeiten und Gasen qualitativ beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.6224,
+  "learnerUsd": 0.1113,
+  "totalUsd": 0.7337
+ },
+ "startedAt": "2026-12-27T17:09:25.726Z",
+ "finishedAt": "2026-12-27T17:11:52.952Z",
+ "transcript": [
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geschwindigkeitspfeile aus einer Video-Bildfolge bestimmen und vergleichen\n\nBisher hast du Kraftpfeile gezeichnet. Jetzt gewinnst du **Geschwindigkeitspfeile** aus Messwerten eines Films.\n\n**Kurz erklärt: Du fährst mit dem Rad um eine Kurve**\n\n1. **Geschwindigkeit:** Du rollst in 0,5 s um 2 m nach rechts. Das sind 2 m : 0,5 s = **4 m/s nach rechts**.\n2. **Pfeil:** Er bekommt einen eigenen Maßstab, etwa 1 cm ≙ 1 m/s. Er beginnt ungefähr dort, wo du zur **Mitte der Zeit** bist. Seine Spitze bezeichnet keinen Ort.\n3. **Änderung:** Später fährst du mit 4 m/s nach oben. Zeichne beide Pfeile neu vom selben Punkt aus. Der **Änderungspfeil führt von der Spitze des alten zur Spitze des neuen Pfeils**. Er ist hier nicht null, obwohl das Tempo gleich geblieben ist.\n\nDer Änderungspfeil zeigt auch, in welche Richtung die resultierende Kraft im Mittel gewirkt hat.\n\n---\n\n**Jetzt du: Der Saugroboter von oben**\n\nEine Kamera an der Decke filmt einen Saugroboter. Er fährt gerade nach rechts, macht einen Bogen und fährt dann gerade nach oben.\n\n| Bild | Zeit in s | nach rechts in m | nach oben in m |\n|---|---|---|---|\n| 1 | 0 | 0 | 0 |\n| 2 | 2 | 0,6 | 0 |\n| 3 | 5 | 0,9 | 0,2 |\n| 4 | 7 | 0,9 | 1,0 |\n\nZwischen Bild 1 und 2 sowie zwischen Bild 3 und 4 fährt er geradeaus, und sein Tempo ändert sich dort nur wenig.\n\n**a)** Bestimme die Geschwindigkeit zwischen Bild 1 und 2 und zwischen Bild 3 und 4. Zeichne beide Pfeile in ein Bild des Fahrwegs: 1 cm ≙ 0,2 m für den Weg, 2 cm ≙ 0,1 m/s für die Pfeile. Wo ungefähr beginnen die Pfeile, und wie lang sind sie?\n\n**b)** Bestimme in einer eigenen Zeichnung die Änderung der Geschwindigkeit mit Betrag und Richtung. In welche Richtung wirkte dabei im Mittel die resultierende Kraft? Angenommen, vor dem Bogen bleibt die Geschwindigkeit sogar genau gleich: Was gilt dort für die resultierende Kraft?\n\n**c)** Für welchen Zeitpunkt ist der erste Pfeil eine gute Schätzung der Geschwindigkeit? Warum kennst du die Geschwindigkeit genau zu diesem Zeitpunkt nicht? Warum nimmst du nicht Bild 2 und 3?\n\n**d)** Filme selbst: Lehne ein Handy fest an einen Bücherstapel, lege ein Maßband ins Bild und lass eine Kugel langsam daran entlangrollen. Handy und Maßband bleiben an ihrem Platz. Lies bei drei Einzelbildern die Zeit und den Ort der Kugelmitte ab. Bestimme aus zwei Bildern eine Geschwindigkeit mit Richtung und nenne zwei Dinge, die die Messung ungenau machen.\n\nFalls du nicht filmen kannst, nimm diese ausgedachten Werte (auf ganze Zentimeter abgelesen):\n\n| Zeit in s | Ort am Maßband in cm |\n|---|---|\n| 0 | 5 |\n| 0,5 | 17 |\n| 1,0 | 28 |\n\nSchick deine Zeichnungen als Foto oder beschreibe sie."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9c328f68-41ed-55dd-9e02-34414a6246f2"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geschwindigkeitspfeile aus einer Video-Bildfolge bestimmen und vergleichen\n\nStell dir vor: Du fährst mit dem Rad um eine Kurve, und eine stillstehende Drohne filmt dich von oben. Dein Tacho zeigt die ganze Zeit $4\\,\\mathrm{m/s}$. Auf dem Boden liegt ein Maßband, und zu jedem Bild ist die Zeit bekannt.\n\n| Bild | Zeit in s | nach rechts in m | nach oben in m |\n|---|---|---|---|\n| A | 0 | 0 | 0 |\n| B | 0,5 | 2 | 0 |\n| C | 1,5 | 4,5 | 2,5 |\n| D | 2 | 4,5 | 4,5 |\n\nVon A nach B fährst du geradeaus nach rechts, von C nach D geradeaus nach oben. Dazwischen liegt die Kurve.\n\nEin **Geschwindigkeitspfeil** zeigt zweierlei: wie schnell du bist (seine Länge) und wohin du fährst (seine Richtung). Für den ersten Abschnitt heißt das:\n\n- Du legst $2\\,\\mathrm m$ in $0{,}5\\,\\mathrm s$ zurück, also $4\\,\\mathrm{m/s}$ nach rechts.\n- Mit dem Maßstab $1\\,\\mathrm{cm} \\mathrel{\\hat=} 1\\,\\mathrm{m/s}$ wird der Pfeil $4\\,\\mathrm{cm}$ lang.\n- Er beginnt ungefähr dort, wo du zur Zeit $0{,}25\\,\\mathrm s$ warst, also in der Mitte zwischen A und B.\n\n**Jetzt du:** Bestimme den Pfeil von C nach D. Wie lang ist er, wohin zeigt er und wo beginnt er ungefähr? Und was meinst du: Hat sich deine Geschwindigkeit zwischen den beiden Abschnitten geändert, obwohl der Tacho immer dasselbe zeigt? Warum?\n\nEine erste Vermutung reicht. Wenn du lieber zuerst mehr erklärt haben möchtest oder an diesem Ziel schon gearbeitet hast, sag es mir einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9c328f68-41ed-55dd-9e02-34414a6246f2"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Pfeil von C nach D:**\n- Von C nach D geht es 4,5 m − 2,5 m = 2 m nach oben, nach rechts ändert sich nichts.\n- Die Zeit ist 2 s − 1,5 s = 0,5 s.\n- Also 2 m : 0,5 s = 4 m/s. Der Pfeil ist **4 cm lang und zeigt nach oben**.\n- Er beginnt in der Mitte zwischen C und D, also bei 4,5 m nach rechts und 3,5 m nach oben (ungefähr dort war ich bei 1,75 s).\n\n**Hat sich die Geschwindigkeit geändert?** Ich glaube ja, obwohl der Tacho gleich bleibt. Beide Pfeile sind 4 cm lang, ich bin also gleich schnell, aber der erste zeigt nach rechts und der zweite nach oben. Die Richtung gehört zur Geschwindigkeit dazu, und der Tacho zeigt sie nicht an.",
+   "coach": [
+    "Das stimmt alles: Länge, Richtung, Startpunkt bei $(4{,}5\\,\\mathrm m \\mid 3{,}5\\,\\mathrm m)$ und Zeitpunkt $1{,}75\\,\\mathrm s$. Auch dein Kernargument trifft: Das Tempo bleibt gleich, die Richtung ändert sich, **also ändert sich die Geschwindigkeit**.\n\n**Nächster Schritt: Wie groß ist diese Änderung, und wohin zeigt sie?**\n\nLöse das zeichnerisch, am besten auf Kästchenpapier:\n\n1. Konstruiere in einer **eigenen Zeichnung**, getrennt vom Fahrweg, den Pfeil für die Änderung vom ersten zum zweiten Geschwindigkeitspfeil.\n2. Miss oder berechne seine Länge, rechne sie in $\\mathrm{m/s}$ um und gib die Richtung an.\n3. Beschreibe in einem Satz, woran man in deiner Zeichnung erkennt, dass es der richtige Pfeil ist.\n\nSchick mir gern ein Foto deiner Zeichnung. Probier es erst einmal selbst; wenn du nicht weißt, wie du anfangen sollst, erkläre ich dir die Konstruktion."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Den Pfeil von C nach D hattest du richtig, und du hast gut begründet, warum sich die Geschwindigkeit trotz gleichem Tacho ändert.\n\nDas Lernziel ist noch nicht als gemeistert gespeichert. Beim nächsten Mal geht es mit der Zeichnung zur Geschwindigkeitsänderung weiter. Starte dazu auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, und sag mir kurz, was du heute schon gelöst hast, denn in einem neuen Chat sehe ich das nicht.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geschwindigkeitspfeile aus einer Video-Bildfolge bestimmen und vergleichen\n\nDie Grundidee: Aus zwei Bildern kurz nacheinander liest du ab, **wie weit** und **wohin** sich ein Körper bewegt hat. Teilst du die Ortsänderung durch die Zeit, erhältst du einen Geschwindigkeitspfeil.\n\nProbier das an diesem Beispiel aus:\n\n**Der Saugroboter von oben**\n\nEine Kamera an der Decke filmt einen Saugroboter. Er fährt gerade nach rechts, macht einen Bogen und fährt dann gerade nach oben. Die Orte sind in Metern gemessen.\n\n| Bild | Zeit in s | nach rechts in m | nach oben in m |\n|---|---|---|---|\n| 1 | 0 | 0 | 0 |\n| 2 | 2 | 0,6 | 0 |\n| 3 | 5 | 0,9 | 0,2 |\n| 4 | 7 | 0,9 | 1,0 |\n\nZwischen Bild 1 und 2 fährt der Roboter geradeaus, zwischen Bild 3 und 4 auch. Auf jedem dieser beiden Stücke ändert sich sein Tempo nur wenig.\n\n**a)** Bestimme die Geschwindigkeit zwischen Bild 1 und 2 und die zwischen Bild 3 und 4. Zeichne beide Pfeile in ein Bild des Fahrwegs. Nimm 1 cm für 0,2 m und 2 cm für 0,1 m/s. Wo ungefähr beginnen die Pfeile, und wie lang sind sie?\n\nSchick mir deine Rechnung und gern ein Foto deiner Zeichnung. Ein erster Ansatz reicht auch. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "9c328f68-41ed-55dd-9e02-34414a6246f2"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n\n**Bild 1 → 2:**\n- Ortsänderung: 0,6 m − 0 m = 0,6 m nach rechts (nach oben 0 m)\n- Zeit: 2 s − 0 s = 2 s\n- v₁ = 0,6 m : 2 s = **0,3 m/s nach rechts**\n\n**Bild 3 → 4:**\n- Ortsänderung: 1,0 m − 0,2 m = 0,8 m nach oben (nach rechts 0,9 − 0,9 = 0 m)\n- Zeit: 7 s − 5 s = 2 s\n- v₂ = 0,8 m : 2 s = **0,4 m/s nach oben**\n\n**Zeichnung** (Kästchenpapier, 1 cm = 0,2 m, Angaben in cm als (rechts | oben)):\n- Fahrweg: P1 (0 | 0), P2 (3 | 0), P3 (4,5 | 1), P4 (4,5 | 5). P1–P2 und P3–P4 habe ich gerade verbunden, P2–P3 als Bogen.\n- Pfeil v₁: Er beginnt in der Mitte zwischen P1 und P2, also bei (1,5 | 0). Er ist 6 cm lang (0,3 : 0,1 · 2 cm) und zeigt nach rechts bis (7,5 | 0).\n- Pfeil v₂: Er beginnt in der Mitte zwischen P3 und P4, also bei (4,5 | 3). Er ist 8 cm lang und zeigt nach oben bis (4,5 | 11).\n\nIch habe die Pfeile in die Mitte gesetzt, weil die Geschwindigkeit für das ganze Stück berechnet ist und nicht nur für den Anfangspunkt. Die Pfeile liegen auf dem Fahrweg, deshalb habe ich sie in einer anderen Farbe gezeichnet.\n\nKontrolle: 0,3 m/s · 2 s = 0,6 m und 0,4 m/s · 2 s = 0,8 m, das passt. v₂ ist also schneller als v₁ und zeigt in eine andere Richtung.",
+   "coach": [
+    "Das ist alles richtig: beide Geschwindigkeiten mit Richtung, die Pfeillängen (6 cm und 8 cm) und die Anfangspunkte.\n\nZur Mitte eine Ergänzung: Genau genommen geht es um den Ort, an dem der Roboter **zur halben Zeit** ist. Weil sich sein Tempo auf den geraden Stücken kaum ändert, liegt der ungefähr in der Mitte der Strecke. Die Pfeilspitzen bei (7,5 | 0) und (4,5 | 11) sind keine Orte, an denen der Roboter war. Sie ergeben sich nur aus dem Geschwindigkeitsmaßstab.\n\nWeiter mit demselben Saugroboter:\n\n**b)** Bestimme in einer **eigenen Zeichnung** die Änderung der Geschwindigkeit. Gib Betrag, also Größe, und Richtung an. In welche Richtung wirkte dabei im Mittel die resultierende Kraft, also alle Kräfte zusammen? Angenommen, vor dem Bogen bleibt die Geschwindigkeit sogar genau gleich: Was gilt dort für die resultierende Kraft?\n\nBeschreib mir, wie du die Pfeile angeordnet hast, oder schick ein Foto."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**b)**\n\n**Zeichnung** (neues Blatt, 2 cm = 0,1 m/s, Angaben in cm als (rechts | oben)):\n- Ich habe beide Pfeile am selben Punkt A (0 | 0) beginnen lassen, ohne sie zu drehen.\n- v₁: von A nach B (6 | 0), also 6 cm nach rechts.\n- v₂: von A nach C (0 | 8), also 8 cm nach oben.\n- Δv: von der Spitze von v₁ (B) zur Spitze von v₂ (C). Denn v₁ + Δv = v₂.\n\n**Betrag:** Ich messe BC = 10 cm, also Δv = **0,5 m/s**.\nKontrolle mit Pythagoras: √(0,3² + 0,4²) = √0,25 = 0,5 m/s ✓\n\n**Richtung:** Schräg nach **links oben**. Es sind 0,3 m/s nach links und 0,4 m/s nach oben. Der Winkel zur Waagerechten nach links ist am Geodreieck etwa 53°.\n\n**Kraft:** Die resultierende Kraft wirkte im Mittel in dieselbe Richtung wie Δv, also nach links oben (etwa 53° über „links“). Nach links, weil die Bewegung nach rechts abgebremst werden muss, und nach oben, weil er in diese Richtung erst schneller werden muss.\n\n**Vor dem Bogen:** Wenn die Geschwindigkeit genau gleich bleibt (Betrag und Richtung), ist Δv = 0. Dann ist die **resultierende Kraft null**. Das heißt nicht, dass gar keine Kräfte wirken: Der Antrieb und die Reibung bzw. der Widerstand gleichen sich aus, ebenso Gewichtskraft und die Kraft vom Boden.",
+   "coach": [
+    "Auch b) stimmt vollständig: getrennte Konstruktion, Δv = 0,5 m/s nach links oben (etwa 53° über „links“) und die Folgerung für die Kraft. Gut auch, dass du „resultierende Kraft null“ von „keine Kräfte“ unterscheidest.\n\n**c)** Für welchen Zeitpunkt ist der erste Pfeil eine gute Schätzung der Geschwindigkeit? Warum kennst du die Geschwindigkeit genau zu diesem Zeitpunkt nicht? Warum nimmst du nicht Bild 2 und 3?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**c)**\n\n**Zeitpunkt:** Der erste Pfeil passt am besten zur **Mitte des Zeitabschnitts** zwischen Bild 1 und 2, also zu **t = 1 s** ((0 s + 2 s) : 2).\n\n**Warum nicht genau:** Aus zwei Bildern bekomme ich nur die **mittlere** Geschwindigkeit über 2 s. Was der Roboter dazwischen gemacht hat, sehe ich nicht. Er könnte bei t = 1 s etwas schneller oder langsamer als 0,3 m/s gewesen sein. Genauer wäre es mit Bildern in kürzeren Abständen, zum Beispiel bei 0,9 s und 1,1 s.\n\n**Warum nicht Bild 2 und 3:** Dazwischen liegt der Bogen, da ändert sich die Richtung. Die Ortsänderung wäre nur die gerade Verbindung von Anfang zu Ende:\n- nach rechts 0,9 − 0,6 = 0,3 m, nach oben 0,2 m, Zeit 3 s\n- Länge: √(0,3² + 0,2²) = √0,13 ≈ 0,36 m\n- also etwa 0,36 m : 3 s ≈ 0,12 m/s schräg nach rechts oben\n\nDer Roboter fährt aber den längeren Bogen und ändert dabei ständig die Richtung. Der Pfeil würde also zu keinem Zeitpunkt gut passen: Die Richtung stimmt höchstens an einer Stelle zufällig, und der Betrag ist kleiner als das Tempo auf dem Bogen, weil die Sehne kürzer ist als der Weg.",
+   "coach": [
+    "c) ist auch richtig: t = 1 s, nur ein Mittelwert über 2 s, und die Sehne über den Bogen ist kürzer als der Fahrweg. Deine Rechnung mit etwa 0,12 m/s zeigt, wie deutlich der Wert dort danebenliegt.\n\nEine kleine Feinheit: Dass die Richtung der Sehne irgendwo auf diesem Bogen passt, ist kein Zufall. Du weißt nur nicht, wo und wann. Mit kürzeren Zeitabständen rückt der Mittelwert auch in der Kurve nah an die tatsächliche Geschwindigkeit.\n\n**Das Lernziel „Geschwindigkeitspfeile aus einer Video-Bildfolge bestimmen und vergleichen“ hast du erreicht, und es ist gespeichert.** Du hast die Pfeile selbst bestimmt und maßstäblich angeordnet, Δv getrennt konstruiert und die Grenzen der Näherung erklärt.\n\nJetzt sind **2 Lernkarten** dieser Einheit fällig. Danach käme die Prüfungsaufgabe **„Eine Kugel prallt an die Wand“**.\n\nMöchtest du mit den Lernkarten weitermachen, oder hast du vorher noch Fragen zu den Geschwindigkeitspfeilen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5394b09f-d94d-51ff-bcf4-a246a978c3f1"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 5
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet: 2 Karten sind fällig. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir „weiter“. Dann geht es zur Prüfungsaufgabe **„Eine Kugel prallt an die Wand“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j8",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 23,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Kugel prallt an die Wand\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Du bearbeitest sie allein und gibst einmal alles zusammen ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n## Eine Kugel prallt an die Wand\n\nEine Kamera an der Decke filmt eine Kugel, die über den Hallenboden rollt. Im Bild verläuft unten eine Wand. In Bild 3 berührt die Kugel die Wand.\n\n| Bild | Zeit in s | nach rechts in m | Abstand zur Wand in m |\n|---|---|---|---|\n| 1 | 0 | 0 | 2,4 |\n| 2 | 0,4 | 1,6 | 1,2 |\n| 3 | 0,8 | 3,2 | 0 |\n| 4 | 1,2 | 4,8 | 1,2 |\n| 5 | 1,6 | 6,4 | 2,4 |\n\nZeichne Orte mit 1 cm für 1 m und Geschwindigkeitspfeile mit 1 cm für 1 m/s.\n\n**A.** Zeichne die Wand, die Orte in Bild 1 und 2 und den Geschwindigkeitspfeil für die Zeit dazwischen. Wie groß ist die Geschwindigkeit, wie lang ist der Pfeil, wo beginnt er, und wohin zeigt er? Seine Spitze liegt jenseits der Wand. Ist die Zeichnung deshalb falsch? Begründe kurz.\n\nVergleiche diese mittlere Geschwindigkeit nach Größe und Richtung mit der zwischen Bild 2 und 3. Nimm an: Dein Ergebnis gilt vor dem Aufprall zu jedem Zeitpunkt, auch zwischen den Bildern. Was folgt daraus für die resultierende Kraft auf die Kugel vor dem Aufprall? Gemeint sind hier alle waagerechten Kräfte zusammen, also die Kräfte entlang des Bodens. Braucht die Kugel eine Kraft in Bewegungsrichtung, um so weiterzurollen?\n\n**B.** Zwischen Bild 4 und 5 ist die Kugel genauso schnell wie zwischen Bild 1 und 2. Nimm an: Vom Ende des Aufpralls bis Bild 5 rollt sie geradeaus und wird weder schneller noch langsamer. Bestimme zeichnerisch, wie sich ihre Geschwindigkeit durch den Aufprall geändert hat. Beschreibe, von wo nach wo dein Änderungspfeil führt, und gib seine Größe und Richtung an. In welche Richtung hat die Wand die Kugel gedrückt? Begründe mit deinem Änderungspfeil. Von den Kräften entlang des Bodens zählt beim kurzen Aufprall nur die der Wand. Reibung an der Wand spielt keine Rolle.\n\n**C.** In einem zweiten Film stößt jemand die rollende Kugel mit dem Fuß an. Danach rollt sie mit 3 m/s genau nach rechts. Der Änderungspfeil zu diesem Stoß geht auf dem Papier 1 cm nach links und 2 cm nach oben. Die Bilder vor dem Stoß fehlen. Zwei Aufnahmen kommen dafür infrage. In jeder Aufnahme rollt die Kugel geradeaus und wird dabei weder schneller noch langsamer.\n\n| Aufnahme | Ortsänderung in 0,5 s |\n|---|---|\n| P | 2 m nach rechts und 1 m nach unten |\n| Q | 1 m nach rechts und 1 m nach oben |\n\nWelche Aufnahme kann die Kugel direkt vor dem Stoß zeigen? Begründe mit Geschwindigkeitspfeilen. Zeige auch, woran die andere Aufnahme scheitert. Wie schnell war die Kugel vor dem Stoß?\n\n**D.** Ava nimmt Bild 2 und Bild 4 und rechnet 3,2 m : 0,8 s = 4 m/s. Sie sagt: „In Bild 3 rollte die Kugel mit 4 m/s an der Wand entlang.“ Kann sie das aus dieser Rechnung schließen? Begründe. Wann ist so ein Wert eine gute Schätzung für die Geschwindigkeit in der Mitte der Zeit?\n\n---\n\nDu kannst alles als Text abgeben. Stichworte genügen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5394b09f-d94d-51ff-bcf4-a246a978c3f1"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5394b09f-d94d-51ff-bcf4-a246a978c3f1",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5394b09f-d94d-51ff-bcf4-a246a978c3f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9c328f68-41ed-55dd-9e02-34414a6246f2"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5394b09f-d94d-51ff-bcf4-a246a978c3f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\n**Zeichnung** (Angaben als (nach rechts | Abstand zur Wand) in cm, 1 cm = 1 m): Die Wand ist eine waagerechte Gerade unten bei Abstand 0. P1 liegt bei (0 | 2,4) und P2 bei (1,6 | 1,2).\n\n- Ortsänderung: 1,6 m nach rechts und 1,2 m zur Wand hin, Länge √(1,6² + 1,2²) = 2,0 m\n- Geschwindigkeit: v = 2,0 m : 0,4 s = **5 m/s**\n- Pfeil: **5 cm** lang. Er beginnt in der Mitte zwischen P1 und P2, bei (0,8 | 1,8), und zeigt schräg nach rechts zur Wand hin, etwa 37° zur Wandrichtung. Er geht 4 cm nach rechts und 3 cm nach unten.\n- Die Spitze liegt bei (4,8 | −1,2), also jenseits der Wand. **Die Zeichnung ist trotzdem richtig.** Der Pfeil zeigt eine Geschwindigkeit, und seine Spitze ist kein Ort der Kugel. Seine Länge hängt nur vom Geschwindigkeitsmaßstab ab.\n\n**Vergleich mit Bild 2 → 3:** wieder 1,6 m nach rechts und 1,2 m zur Wand in 0,4 s, also auch 5 m/s in dieselbe Richtung. Größe und Richtung sind gleich.\n\n**Kraft:** Wenn die Geschwindigkeit vor dem Aufprall immer gleich ist, ist Δv = 0. Die resultierende waagerechte Kraft ist also **null**. Die Kugel braucht **keine Kraft in Bewegungsrichtung**, um weiterzurollen (Trägheit).\n\n**B.**\n\n- Nach dem Aufprall (Bild 4 → 5): 1,6 m nach rechts und 1,2 m von der Wand weg, also 5 m/s schräg nach rechts, etwa 37° von der Wand weg.\n- Zeichnung: Beide Pfeile beginnen am selben Punkt A (0 | 0). v_vor geht bis B (4 | −3), v_nach bis C (4 | 3).\n- Änderungspfeil Δv: **von der Spitze von v_vor (B) zur Spitze von v_nach (C)**, denn v_vor + Δv = v_nach.\n- Er ist 6 cm lang, also **Δv = 6 m/s**, und zeigt **senkrecht von der Wand weg**.\n- Die Wand hat die Kugel **senkrecht von sich weg** gedrückt, weil die Kraft in dieselbe Richtung wirkt wie Δv und beim Aufprall nur die Wandkraft zählt. Entlang der Wand hat sich nichts geändert (vorher und nachher 4 m/s nach rechts).\n\n**C.**\n\nIch schreibe die Pfeile als (nach rechts | nach oben) in m/s.\n\n- Nach dem Stoß: v_nach = (3 | 0)\n- Änderung: Δv = (−1 | 2)\n- Es gilt v_vor + Δv = v_nach, also v_vor = v_nach − Δv = (3 + 1 | 0 − 2) = **(4 | −2)**\n\n**P:** (2 m | −1 m) : 0,5 s = (4 | −2). Von der Spitze dieses Pfeils zur Spitze von v_nach geht es 1 nach links und 2 nach oben. Das passt, **P kann es sein**.\n\n**Q:** (1 m | 1 m) : 0,5 s = (2 | 2). Der Änderungspfeil wäre (3 − 2 | 0 − 2) = (1 | −2), also 1 nach rechts und 2 nach unten. Das ist genau entgegengesetzt zum gegebenen Pfeil, **Q scheidet aus**.\n\n**Tempo vor dem Stoß:** √(4² + 2²) = √20 ≈ **4,5 m/s**\n\n**D.**\n\n**Nein, das kann sie daraus nicht schließen.** Die 4 m/s sind nur die mittlere Geschwindigkeit aus der geraden Verbindung von Bild 2 zu Bild 4. Dazwischen liegt der Aufprall, bei dem sich die Richtung plötzlich ändert. Die Kugel ist in Wirklichkeit 2 m + 2 m = 4 m gerollt, vor und nach dem Aufprall also mit 5 m/s und schräg zur Wand. Dass die Verbindung parallel zur Wand liegt, kommt nur daher, dass sich die Bewegung zur Wand hin und von ihr weg im Mittel aufheben. Was genau in Bild 3 während der Berührung passiert, zeigen die Bilder nicht.\n\n**Gute Schätzung:** wenn sich die Geschwindigkeit in dem Zeitabschnitt nach Größe und Richtung nur wenig oder gleichmäßig ändert, also ohne plötzlichen Stoß. Kurze Zeitabstände helfen dabei.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nDie Prüfungsaufgabe **„Eine Kugel prallt an die Wand“** ist nach meiner Bewertung gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | 5 m/s und ein 5-cm-Pfeil ab der Mitte; die Spitze ist kein Ort. Gleiche Geschwindigkeit, also resultierende Kraft null und keine Kraft in Bewegungsrichtung nötig. |\n| **B** | 3 / 3 | Beide Pfeile vom selben Punkt, Δv von Spitze zu Spitze, 6 m/s senkrecht von der Wand weg. Daraus folgt die Richtung der Wandkraft. |\n| **C** | 3 / 3 | Alten Pfeil rückwärts bestimmt, P erkannt, Q mit Begründung ausgeschlossen, etwa 4,5 m/s. |\n| **D** | 3 / 3 | Avas Schluss wegen des Aufpralls abgelehnt und die Bedingung für eine gute Schätzung genannt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **B:** Die Wand drückt senkrecht von sich weg, obwohl die Kugel danach schräg weiterrollt. Die Kraft bestimmt die *Änderung* der Geschwindigkeit, nicht die neue Richtung. Das hast du richtig getrennt.\n- **C:** Die Musterlösung macht für P und Q auch die Probe in Zentimetern. Dein Rechnen mit Komponenten ist genauso gut.\n- **D:** Eine kleine Anmerkung ohne Abzug: Dass die Kugel genau 4 m gerollt ist und dabei durchgehend 5 m/s hatte, zeigen die Bilder nicht. Während der Berührung mit der Wand ändert sich ihre Geschwindigkeit.\n\nAls Nächstes käme **„Masse und Gewichtskraft unterscheiden“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5394b09f-d94d-51ff-bcf4-a246a978c3f1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5394b09f-d94d-51ff-bcf4-a246a978c3f1",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5394b09f-d94d-51ff-bcf4-a246a978c3f1",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9c328f68-41ed-55dd-9e02-34414a6246f2"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 16.1
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Masse und Gewichtskraft unterscheiden\n\nIm Alltag heißt beides „Gewicht“, physikalisch sind es aber zwei verschiedene Größen. Deine Frage dazu: Was nimmt ein Körper unverändert mit zum Mond oder Mars, und was hängt davon ab, wo er gerade ist?\n\n**Ein Anker auf zwei Planeten**\n\nAm Bootsanleger hängt ein Anker an einem Kraftmesser. Er zeigt 120 N an. Stell dir denselben Anker auf dem Mars vor. Rechne mit 10 N/kg für die Erde und mit 4 N/kg für den Mars.\n\n1. Welche Masse hat der Anker am Bootsanleger und welche auf dem Mars?\n2. Was würde der Kraftmesser auf dem Mars anzeigen?\n3. Ein zweiter Anker zieht dort mit 36 N am Kraftmesser. Was würde der Kraftmesser bei ihm auf der Erde anzeigen?\n4. Emre sagt: „Der erste Anker hat hier eine Masse von 120 Newton.“ Verbessere den Satz.\n\nSchreib deine Rechnungen kurz dazu. Wenn dir etwas davon neu ist, erkläre ich es dir auch zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9c328f68-41ed-55dd-9e02-34414a6246f2",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9c328f68-41ed-55dd-9e02-34414a6246f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5308de76-79f0-44f4-8cb7-fc9de4772217"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9c328f68-41ed-55dd-9e02-34414a6246f2",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9c328f68-41ed-55dd-9e02-34414a6246f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.6
+   }
+  }
+ ]
+}

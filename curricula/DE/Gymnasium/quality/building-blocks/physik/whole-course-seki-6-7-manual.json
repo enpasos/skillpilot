@@ -1,0 +1,648 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "6-7",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "seki",
+ "contentSha256": "sha256:03f1308eaae48d9e6c825833add45693e0669133f29c18a01615fb6fa24b6080",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "6",
+ "to": "7",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:03f1308eaae48d9e6c825833add45693e0669133f29c18a01615fb6fa24b6080"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 100,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "5355fee0-0477-5570-a234-561477bf77ba",
+   "title": "Beobachtung und Erklärung unterscheiden",
+   "turn": 3,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "5355fee0-0477-5570-a234-561477bf77ba",
+     "title": "Beobachtung und Erklärung unterscheiden",
+     "savedInTurn": 5
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5355fee0-0477-5570-a234-561477bf77ba",
+     "title": "Beobachtung und Erklärung unterscheiden",
+     "savedInTurn": 5
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+   "title": "Temperatur und Ausdehnung im Teilchenmodell",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:77acbec868c9a82f6e09add36a219d363d1b48c9e23297338d714045108be1c2",
+    "rubricRevision": "sha256:531b525cbf173bd836d5faec3409155e2658899e9d22786bafffd98be26431ff",
+    "fingerprint": "sha256:dd08a3491585fbc787b6d93c37a40cc7b066c78eff742d9b5b9ba8fbaf83bf54",
+    "passedAt": "2026-12-27T17:17:25.129224Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 0,
+   "taskCoverage": 1,
+   "handedInTurn": 1,
+   "evaluatedInTurn": 1,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 1,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "5355fee0-0477-5570-a234-561477bf77ba",
+    "toTitle": "Beobachtung und Erklärung unterscheiden",
+    "to": {
+     "block": "shadows-and-images-in-the-ray-model-of-light",
+     "unitId": "3636250b-134c-5cb9-9ea5-7c6b796347e7"
+    },
+    "turn": 3,
+    "by": "coach",
+    "chosenBy": "learner in chat",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "5355fee0-0477-5570-a234-561477bf77ba",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-27T17:16:48.740Z",
+   "endedAt": "2026-12-27T17:18:23.883Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d63c5ab3-98dc-5cc4-9f45-da7a1425838c": "Warm und kalt bei der Museumsbahn",
+  "5355fee0-0477-5570-a234-561477bf77ba": "Beobachtung und Erklärung unterscheiden",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I",
+  "dd7cdcea-0950-461b-96ac-ce49989fca47": "Licht, Schatten und geradlinige Ausbreitung beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.413,
+  "learnerUsd": 0.0459,
+  "totalUsd": 0.4589
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/physik-seki-6-7/manual/walk-manual-transcript-6.json",
+  "finalSha256": "sha256:8a7985258447027a627828c3497ee30cf8f74866d24fd3a11ad775bf1fb4e7b4",
+  "sha256": "sha256:333acbe726949aadbc15e64cdcd749fdc86c156cd8c4f7ecc956754e07edda1e",
+  "bytes": 33977,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-27T17:16:48.740Z",
+ "finishedAt": "2026-12-27T17:18:23.883Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich lade noch kurz deine nächste Aufgabe.",
+    "**Dein aktives Lernziel: Warm und kalt bei der Museumsbahn**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal zusammen** ab. Bis dahin gebe ich keine Hinweise und prüfe keine Zwischenergebnisse. Du kannst alles als Text abgeben, Stichworte genügen.\n\n---\n\nBei einer Museumsbahn spielt die Temperatur oft eine Rolle.\n\n**A.** Ein Radreifen ist ein Ring aus Stahl, der außen auf ein Eisenbahnrad kommt. Kalt ist er ein wenig zu eng. Nun wird nur der Ring stark erhitzt. Jetzt passt er über das Rad. Erkläre das mit den Teilchen im Stahl. Warum sitzt der Ring nach dem Abkühlen fest?\n\n**B.** Über dem Gleis hängt ein langer Draht aus Kupfer. Ein Ende ist fest. Das andere läuft über eine Rolle nach unten. Dort zieht ein Gewicht den Draht straff. An drei Tagen im Jahr wird gemessen, wie hoch das Gewicht über dem Boden hängt.\n\n| Tag | Höhe des Gewichts |\n|---|---|\n| K | 140 cm |\n| L | 105 cm |\n| M | 155 cm |\n\nOrdne die Tage vom kältesten zum wärmsten. Begründe. Wie viel länger oder kürzer war der Draht am Tag L als am Tag K?\n\n**C.** Eine Schiene hat am Nachmittag 35 °C. In der Nacht ist die Luft 15 °C warm. Am Morgen hat auch die Schiene 15 °C. Rosa sagt: „Die Kälte ist aus der Luft in die Schiene gewandert. Nun stehen ihre Teilchen still.“ Verbessere beide Sätze mit dem Teilchenmodell.\n\n**D.** Eine leere Glasflasche mit festem Deckel und ein Luftballon kommen aus dem kühlen Keller in die Sonne. Der Ballon wird größer, die Flasche sieht aus wie vorher. Tamer sagt: „In der Flasche hat sich die Luft nicht ausgedehnt. Also bewegen sich ihre Teilchen auch nicht stärker.“\n- Stimmt das? Begründe.\n- Warum hat sich die Luft in der Flasche nicht so ausgedehnt wie die Luft im Ballon?\n- Auch das Glas ist wärmer geworden. Warum hat es sich viel weniger ausgedehnt als die Luft im Ballon?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d63c5ab3-98dc-5cc4-9f45-da7a1425838c"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d63c5ab3-98dc-5cc4-9f45-da7a1425838c"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5355fee0-0477-5570-a234-561477bf77ba"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 19.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Stahl besteht aus Teilchen. Beim Erhitzen bewegen sie sich stärker, sie zittern heftiger um ihren Platz. Dadurch brauchen sie mehr Platz und haben im Mittel größere Abstände. Die Teilchen selbst werden nicht größer. Der ganze Ring dehnt sich aus, auch das Loch in der Mitte wird größer, weil der Umfang länger wird. Deshalb passt er über das Rad.\nBeim Abkühlen bewegen sich die Teilchen weniger, die Abstände werden kleiner und der Ring zieht sich zusammen. Er will wieder so klein werden wie vorher, aber das Rad ist im Weg. Darum drückt er fest auf das Rad und sitzt fest.\n\n**B.** Reihenfolge von kalt nach warm: **M, K, L**.\nJe wärmer der Draht ist, desto länger ist er. Weil ein Ende fest ist, sinkt das Gewicht dann tiefer. Am Tag M hängt es am höchsten (155 cm), also ist der Draht am kürzesten und es war am kältesten. Am Tag L hängt es am tiefsten (105 cm), also war es am wärmsten.\nL und K: 140 cm − 105 cm = 35 cm. Der Draht war am Tag L **35 cm länger** als am Tag K. Das gilt, weil der Draht nur einfach über die Rolle läuft, das Gewicht sich also genauso weit bewegt, wie sich die Länge ändert.\n\n**C.** Erster Satz: Es wandert keine Kälte. Die Schiene ist wärmer als die Nachtluft, deshalb geht Wärme (Energie) von der Schiene an die Luft. Die schnelleren Teilchen im Stahl stoßen die Luftteilchen an und geben dabei Energie ab, bis beide 15 °C haben.\nZweiter Satz: Die Teilchen stehen nicht still. Bei 15 °C bewegen sie sich immer noch, sie zittern nur weniger stark als bei 35 °C.\n\n**D.**\n- Nein, das stimmt nicht. Die Luft in der Flasche ist auch wärmer geworden, also bewegen sich ihre Teilchen schneller. Sie stoßen öfter und heftiger gegen die Wand, der Druck in der Flasche steigt.\n- Die Glaswand und der Deckel sind fest und geben kaum nach. Die Luft hat nicht mehr Platz bekommen. Beim Ballon ist die Hülle dehnbar, die stärkeren Stöße drücken sie nach außen, bis es wieder passt.\n- Im Glas (fester Stoff) halten die Teilchen stark zusammen und haben feste Plätze. Sie können nur etwas stärker zittern, die Abstände wachsen kaum. In der Luft (Gas) halten die Teilchen fast nicht zusammen und fliegen frei herum. Deshalb dehnt sich ein Gas bei gleicher Erwärmung viel stärker aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Nach meiner Bewertung beherrschst du „Warm und kalt bei der Museumsbahn“, und das ist gespeichert. Starke Arbeit!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Radreifen | 3/3 | Die Teilchen zittern stärker und bekommen mehr Abstand, ohne selbst größer zu werden. Auch das Loch wird größer, und beim Abkühlen zieht sich der Ring fest auf das Rad. |\n| **B** Draht | 3/3 | Reihenfolge M, K, L richtig begründet, und der Draht war am Tag L 35 cm länger. |\n| **C** Schiene | 3/3 | Energie geht von der Schiene an die Luft, keine Kälte wandert. Die Teilchen bewegen sich auch bei 15 °C noch. |\n| **D** Flasche und Ballon | 3/3 | Tamer widersprochen, starre Flasche gegen dehnbare Hülle erklärt und Glas mit Gas über den Zusammenhalt der Teilchen verglichen. |\n\n**Zur Musterlösung:** Deine Antworten stimmen inhaltlich mit ihr überein. In B und D gehst du sogar etwas weiter, mit der einfachen Rolle und dem steigenden Druck in der Flasche.\n\n**Ein kleiner Feinschliff ohne Punktabzug:** Statt „bis es wieder passt“ kannst du beim Ballon genauer sagen: Er dehnt sich, bis der Druck innen wieder zum Druck von außen und zur Spannung der Hülle passt.\n\nAls Nächstes sind **3 Karteikarten** aus dieser Einheit fällig. Danach wäre „Beobachtung und Erklärung unterscheiden“ dran. Möchtest du mit den Karten weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d63c5ab3-98dc-5cc4-9f45-da7a1425838c",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5355fee0-0477-5570-a234-561477bf77ba"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **3 Karteikarten (Klasse 6)** sind bereit. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Danach geht es mit „Beobachtung und Erklärung unterscheiden“ los. Falls keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j6",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Beobachtung und Erklärung unterscheiden**\n\nEs ist ein Einstieg in „Schatten und Bilder im Strahlenmodell“.\n\n**Ein Beispiel:** Samira leuchtet abends im dunklen Zimmer mit einer Taschenlampe auf einen Stuhl. In ihrem Heft steht:\n\n1. „An der Wand hinter dem Stuhl ist ein dunkler Fleck.“\n2. „Er ist 55 cm breit.“\n3. „Die Lehne hält das Licht auf.“\n\n- **Sätze 1 und 2 sind Beobachtungen.** Sie halten fest, was die Sinne melden (Fleck gesehen) oder was ein Messgerät anzeigt (Breite mit dem Zollstock).\n- **Satz 3 ist eine Erklärung.** Er sagt, *warum* der Fleck da ist. Dahinter steckt ein Gesetz, also eine oft bestätigte Regel: Durch dickes Holz kommt kein Licht. Andere Erklärungen nutzen ein **Modell**, also eine vereinfachte Vorstellung, zum Beispiel das Teilchenmodell.\n\nEine nützliche Testfrage ist: *Könnte ein Foto oder ein Messgerät genau das zeigen?* Die Trennung lohnt sich, weil eine Erklärung falsch sein kann, obwohl die Beobachtung stimmt. Vielleicht ist die Tapete dort nur schmutzig.\n\n*Wenn du selbst mit Licht experimentierst: Blick nie in die Sonne oder in einen Laser.*\n\n---\n\n**Jetzt du: Wer stand vor der Tür?**\n\nJonte liegt nachts wach. Am Morgen stehen diese Notizen im Heft:\n\n| Satz | Notiz |\n|---|---|\n| P | „Unter der Zimmertür wurde der Spalt hell.“ |\n| Q | „Im hellen Spalt waren zwei dunkle Stellen, jede etwa 9 cm breit.“ |\n| R | „Ich habe gesehen, dass jemand vor der Tür stand.“ |\n| S | „Es knarrte, weil jemand auf die lose Diele trat.“ |\n\n1. Welche Sätze sind reine Beobachtungen?\n2. Zerlege die beiden anderen: Was hat Jonte gesehen oder gehört, und was ist nur erschlossen?\n3. Welches Gesetz über Licht steckt hinter der Erklärung mit der Person vor der Tür?\n4. Nenne eine weitere Beobachtung, die gegen diese Erklärung sprechen würde.\n\nWenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5355fee0-0477-5570-a234-561477bf77ba"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5355fee0-0477-5570-a234-561477bf77ba",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5355fee0-0477-5570-a234-561477bf77ba",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dd7cdcea-0950-461b-96ac-ce49989fca47"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5355fee0-0477-5570-a234-561477bf77ba",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5355fee0-0477-5570-a234-561477bf77ba",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Reine Beobachtungen** sind P und Q. Den hellen Spalt kann man sehen oder fotografieren, und die 9 cm könnte man messen. Ich nehme an, Jonte hat nachgemessen oder gut geschätzt, nachts im Bett wäre das sonst nur ungefähr.\n\n2. **Zerlegen:**\n - R: *Gesehen* hat Jonte nur den hellen Spalt mit zwei dunklen Stellen. *Erschlossen* ist, dass dort jemand stand und die dunklen Stellen von den Füßen kommen.\n - S: *Gehört* hat Jonte nur das Knarren. *Erschlossen* ist, dass jemand getreten ist und dass es die lose Diele war.\n\n3. **Gesetz:** Licht breitet sich geradlinig aus und geht nicht durch undurchsichtige Körper. Stehen Füße zwischen der Lampe im Flur und dem Spalt, kommt dahinter kein Licht an, und man sieht dunkle Stellen.\n\n4. **Dagegen spräche** zum Beispiel, wenn die zwei dunklen Stellen am Morgen bei eingeschaltetem Flurlicht immer noch genauso da wären, obwohl niemand vor der Tür steht. Dann käme es eher von etwas, das dort liegt, etwa zwei Schuhen.",
+   "coach": [
+    "**Sehr gut, alle vier Antworten stimmen.**\n\n- **P und Q** hast du richtig als Beobachtungen erkannt. Dein Hinweis, dass „9 cm“ gemessen oder nur geschätzt sein kann, ist klug.\n- **R und S** hast du sauber getrennt. Auch dass es *die lose Diele* war, ist nur erschlossen.\n- **Das Gesetz** passt: Licht breitet sich geradlinig aus und geht nicht durch undurchsichtige Körper.\n- **Deine Gegenbeobachtung** ist stark, denn sie prüft die Erklärung wirklich: Sind die Flecken auch ohne Person da, kann sie nicht stimmen.\n\nEin Punkt fehlt noch: Erklärungen können auch ein **Modell** nutzen. Probier das an diesem Fall.\n\n**Tinte im Wasser**\n\nLina gibt je einen Tropfen Tinte in ein Glas mit kaltem und in ein Glas mit warmem Wasser. Sie rührt nicht um und notiert:\n\n| Satz | Notiz |\n|---|---|\n| T | „Im warmen Wasser war nach 2 Minuten alles blau.“ |\n| U | „Im warmen Wasser bewegen sich die Teilchen stärker.“ |\n| V | „Im kalten Wasser war nach 2 Minuten noch eine dunkle Wolke.“ |\n\n1. Was ist Beobachtung, was ist Erklärung?\n2. Erkläre mit dem Teilchenmodell, warum sich T und V unterscheiden.\n3. Lina sagt: „Ich habe doch gesehen, wie die Wasserteilchen die Tinte herumgestoßen haben.“ Was entgegnest du ihr?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5355fee0-0477-5570-a234-561477bf77ba",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beobachtung und Erklärung**\nT und V sind Beobachtungen, denn die blaue Farbe und die dunkle Wolke kann man sehen und fotografieren. U ist eine Erklärung mit dem Teilchenmodell, weil man die Bewegung der Teilchen nicht sehen kann.\n\n**2. Warum sich T und V unterscheiden**\nWasser und Tinte bestehen aus Teilchen, die sich ständig bewegen, auch ohne Umrühren. Die Wasserteilchen stoßen die Tintenteilchen an, sodass diese sich nach und nach zwischen ihnen verteilen. Im warmen Wasser bewegen sich die Teilchen schneller und stoßen heftiger, deshalb ist nach 2 Minuten schon alles blau. Im kalten Wasser sind sie langsamer, aber nicht in Ruhe. Darum ist dort nach 2 Minuten noch eine dunkle Wolke da, die sich erst später verteilt.\n\n**3. Antwort an Lina**\n„Die Wasserteilchen hast du nicht gesehen, dafür sind sie viel zu klein. Gesehen hast du nur, wie sich die blaue Farbe ausbreitet. Dass Teilchen die Tinte herumstoßen, ist deine Erklärung mit dem Modell.“\n\nKurz geprüft: Zu allem, was ich als Beobachtung genannt habe, könnte man ein Foto machen, zu den Teilchenstößen nicht.",
+   "coach": [
+    "**Stark, das sitzt.** Nach meiner Bewertung beherrschst du „Beobachtung und Erklärung unterscheiden“, und das ist gespeichert.\n\n- **T und V** sind richtig als Beobachtungen erkannt, **U** als Erklärung mit dem Teilchenmodell.\n- **Deine Erklärung** passt: Die Teilchen bewegen sich auch ohne Rühren, im warmen Wasser schneller und im kalten langsamer, aber nie gar nicht.\n- **Deine Antwort an Lina** trifft den Punkt: Gesehen hat sie die Farbe, die Teilchenstöße sind Teil der Erklärung.\n\nDein Foto-Test ist eine gute Faustregel. Denk nur daran, dass auch ein **Messwert** eine Beobachtung ist, etwa die Anzeige eines Thermometers.\n\nAls Nächstes wäre **„Licht, Schatten und geradlinige Ausbreitung beschreiben“** dran. Wollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5355fee0-0477-5570-a234-561477bf77ba",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5355fee0-0477-5570-a234-561477bf77ba",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dd7cdcea-0950-461b-96ac-ce49989fca47"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 5.1
+   }
+  }
+ ]
+}

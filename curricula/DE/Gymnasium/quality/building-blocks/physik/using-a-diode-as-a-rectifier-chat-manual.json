@@ -1,0 +1,1219 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "58fbc1ad-7522-5c52-9a4f-7ba873908ef1",
+ "label": "using-a-diode-as-a-rectifier",
+ "title": "Die Diode als Gleichrichter",
+ "taskId": "66690403-c0fd-5dcd-9c15-be94a8d65206",
+ "contentSha256": "sha256:92c6591b2670e6dbe2dacb10b23522cb49bed5c39c1b4311292453ad135520b4",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:67758d3e864f7847fc299409651069246721def7c7dd85d799d18e5e0809b6a5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-7cece400",
+  "focus": "the selected building blocks",
+  "blocks": 2,
+  "sequence": [
+   "using-a-diode-as-a-rectifier",
+   "atomic-structure-and-isotopes"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 31,
+  "conversations": 4,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-7cece400/manual/walk-manual-transcript-31.json",
+   "finalSha256": "sha256:e00de634292d04628bd5c948fc44cc90f0c09550e8672ad5356a84a366ca65ef",
+   "sha256": "sha256:a49a418c54f6f0f6ed6493dbe1e21ea630574d21306b342ad02b58db81b3d970",
+   "bytes": 93505,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 47,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3857891b-d328-585b-9936-85c7aff122ee",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3857891b-d328-585b-9936-85c7aff122ee",
+     "completed": true,
+     "turn": 3,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3b586f2a-60e2-5019-aa08-6a47616a1f1f",
+     "completed": true,
+     "turn": 12,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "66690403-c0fd-5dcd-9c15-be94a8d65206",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6f595a11ec0052592164d02dc283c302afd1f18b243491e7832dc0e142841704",
+    "rubricRevision": "sha256:c5a561979abc7eccb8bc97f033af513ec4c49b4a0ab189e036a479d4f9907981",
+    "fingerprint": "sha256:1da2f10a1fd37b818acf6e439ce7905c23fe487b55062b7ebb535a7b9b90a360",
+    "passedAt": "2026-12-28T00:23:18.530854Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 13,
+   "taskCoverage": 1,
+   "handedInTurn": 14,
+   "evaluatedInTurn": 14,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 14,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 14,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6f595a11ec0052592164d02dc283c302afd1f18b243491e7832dc0e142841704",
+    "rubricRevision": "sha256:c5a561979abc7eccb8bc97f033af513ec4c49b4a0ab189e036a479d4f9907981",
+    "fingerprint": "sha256:1da2f10a1fd37b818acf6e439ce7905c23fe487b55062b7ebb535a7b9b90a360",
+    "passedAt": "2026-12-28T00:23:18.530854Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+   "toTitle": "Kern und Hülle des Atoms qualitativ beschreiben",
+   "to": {
+    "block": "atomic-structure-and-isotopes",
+    "unitId": "43388c53-a38d-5067-b2a8-3df1e60f3e59"
+   },
+   "turn": 15,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "3857891b-d328-585b-9936-85c7aff122ee",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "3b586f2a-60e2-5019-aa08-6a47616a1f1f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "66690403-c0fd-5dcd-9c15-be94a8d65206",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:20:19.820Z",
+   "endedAt": "2026-12-28T00:21:28.035Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T00:21:28.532Z",
+   "endedAt": "2026-12-28T00:23:34.820Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3857891b-d328-585b-9936-85c7aff122ee": "Die Strom-Spannungs-Kennlinie einer Diode experimentell bestimmen",
+  "dc55adac-91a5-5cc3-ab47-be008480616f": "Durchlass- und Sperrverhalten einer Diode an einer Kennlinie erklären",
+  "3b586f2a-60e2-5019-aa08-6a47616a1f1f": "Die Gleichrichterfunktion einer Diodenschaltung erklären",
+  "66690403-c0fd-5dcd-9c15-be94a8d65206": "Die Diode aus dem alten Ladegerät",
+  "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb": "Kern und Hülle des Atoms qualitativ beschreiben",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.7064,
+  "learnerUsd": 0.1029,
+  "totalUsd": 0.8093
+ },
+ "startedAt": "2026-12-28T00:20:19.820Z",
+ "finishedAt": "2026-12-28T00:23:34.820Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel geöffnet und das Bild dazu geladen. Jetzt geht's los.\n\n**Dein aktives Lernziel: Die Strom-Spannungs-Kennlinie einer Diode experimentell bestimmen**\n\nIn einem alten Radio sitzt eine **Diode**. Das ist ein kleines Bauteil mit zwei verschiedenen Anschlüssen, der **Anode** und der **Kathode** (ein Strich auf dem Bauteil markiert die Kathode). Die spannende Frage: **Leitet sie in beide Richtungen gleich gut?**\n\nDas findest du mit ihrer **Kennlinie** heraus. Sie zeigt, welche Stromstärke zu welcher Spannung an der Diode gehört. Dafür brauchst du diese Teile:\n\n- eine Quelle mit einstellbarer Spannung bis 3 V\n- einen **Vorwiderstand** (220 Ω)\n- die Diode\n- ein Amperemeter und ein Voltmeter\n\nDen echten Versuch machst du nur **unter Aufsicht** und nur mit Kleinspannung. Hier können wir ihn gemeinsam planen und auswerten.\n\n**Deine erste Idee ist gefragt:** Wie würdest du diese Teile zusammenschalten, um die Kennlinie der Diode zu messen? Beschreibe vor allem,\n\n1. wo Amperemeter und Voltmeter angeschlossen werden und\n2. wozu der Vorwiderstand da sein könnte.\n\nDu darfst ruhig raten. Wenn dir das Thema noch ganz neu ist, sag einfach „Erklär's mir“, dann zeige ich es dir an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3857891b-d328-585b-9936-85c7aff122ee"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3857891b-d328-585b-9936-85c7aff122ee",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3857891b-d328-585b-9936-85c7aff122ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dc55adac-91a5-5cc3-ab47-be008480616f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3857891b-d328-585b-9936-85c7aff122ee",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3857891b-d328-585b-9936-85c7aff122ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Quelle, Vorwiderstand, Diode und Amperemeter kommen alle in Reihe in einen Stromkreis, und das Voltmeter schalte ich parallel nur zur Diode, weil ich ja die Spannung an ihr wissen will. Der Vorwiderstand ist vermutlich dafür da, den Strom zu begrenzen, damit die Diode nicht kaputtgeht.",
+   "coach": [
+    "**Genau richtig.** Deine Schaltung passt in allen Punkten:\n\n- Quelle, Vorwiderstand, Diode und Amperemeter liegen **in Reihe**, sodass durch das Amperemeter derselbe Strom fließt wie durch die Diode.\n- Das Voltmeter liegt **parallel nur zur Diode**. So misst du ihre Spannung und nicht die der Quelle.\n- Der Vorwiderstand **begrenzt den Strom** und schützt die Diode.\n\n**Nächster Schritt: die Messung planen.** Die Schaltung steht, die Quelle ist auf 0 V eingestellt, und eine Aufsichtsperson ist dabei.\n\nWie gehst du jetzt vor, um die **ganze** Kennlinie zu bekommen? Beschreibe:\n\n1. Was stellst du ein, und was liest du jeweils ab?\n2. Wie findest du heraus, wie sich die Diode **in die andere Richtung** verhält?\n3. Wo würdest du die Messpunkte besonders **dicht** setzen, und warum?\n\nDanach bekommst du Messwerte zum Auswerten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3857891b-d328-585b-9936-85c7aff122ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Zum Vorgehen:\n\n1. Ich drehe die Spannung der Quelle langsam in kleinen Schritten von 0 V bis 3 V hoch. Bei jedem Schritt lese ich die Spannung an der Diode (Voltmeter) und die Stromstärke (Amperemeter) ab und schreibe beides als Wertepaar in eine Tabelle. Die Spannung an der Quelle selbst brauche ich für die Kennlinie nicht.\n2. Für die andere Richtung stelle ich wieder auf 0 V, drehe die Diode um (oder vertausche die Anschlüsse an der Quelle) und messe genauso. Diese Werte trage ich mit Minuszeichen ein. Ich vermute, dass dann fast kein Strom fließt.\n3. Besonders dicht würde ich dort messen, wo der Strom plötzlich stark ansteigt, ich schätze bei etwa 0,6 bis 0,8 V an der Diode. Dort knickt die Kurve, und mit wenigen Punkten würde man den Verlauf nicht richtig sehen.",
+   "coach": [
+    "**Sehr guter Plan.** Du misst immer direkt an der Diode, erfasst beide Richtungen mit Vorzeichen und setzt die Punkte dort dicht, wo sich viel ändert. Ob deine Vermutungen zum Knick und zur Gegenrichtung stimmen, zeigen jetzt die Messwerte.\n\nHier ist eine Messreihe an einer Diode, alle Spannungen **an der Diode** gemessen:\n\n| Spannung an der Diode | Stromstärke |\n|---|---|\n| −3,00 V | 0,0 mA |\n| −2,00 V | 0,0 mA |\n| −0,80 V | 0,0 mA |\n| 0,00 V | 0,0 mA |\n| +0,30 V | 0,0 mA |\n| +0,60 V | 0,2 mA |\n| +0,70 V | 1,5 mA |\n| +0,75 V | 4,0 mA |\n| +0,80 V | 9,5 mA |\n\n**Deine Auswertung:**\n\n1. **Zeichne die Kennlinie** (Spannung nach rechts, Stromstärke nach oben) und schick mir gern ein Foto. Wenn das nicht geht, beschreibe ihren Verlauf genau.\n2. **Leitet die Diode in beide Richtungen gleich gut?** Begründe das mit passenden Werten aus der Tabelle.\n3. Jemand sagt: *„Bei +0,30 V fließt auch nichts. Die Diode sperrt also in beiden Richtungen, wenn die Spannung klein ist, und die Richtung ist egal.“* Was antwortest du?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3857891b-d328-585b-9936-85c7aff122ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kennlinie** (auf Kästchenpapier gezeichnet)\n\nAchsen: nach rechts die Spannung von −3 V bis +1 V (1 V = 4 cm), nach oben die Stromstärke von 0 bis 10 mA (1 mA = 1 cm). Dann habe ich alle neun Punkte eingetragen und mit einer glatten Kurve verbunden.\n\n- Von −3,00 V bis +0,30 V liegt die Kurve flach auf der Spannungsachse (0,0 mA).\n- Kurz danach hebt sie leicht ab: bei (0,60 V | 0,2 mA).\n- Dann wird sie schnell steiler: (0,70 V | 1,5 mA), (0,75 V | 4,0 mA), (0,80 V | 9,5 mA).\n\nZur Kontrolle: Von 0,70 V bis 0,75 V kommen 2,5 mA dazu, von 0,75 V bis 0,80 V schon 5,5 mA. Die Kurve wird also immer steiler und ist keine Gerade durch den Ursprung.\n\n**2. Beide Richtungen?**\n\nNein, die Diode leitet nicht in beide Richtungen gleich gut. Bei +0,80 V fließen 9,5 mA, bei −0,80 V aber 0,0 mA. Der Betrag der Spannung ist gleich, nur die Richtung ist anders. Selbst bei −3,00 V fließt noch nichts. In der positiven Richtung leitet sie also (Durchlassrichtung), in der negativen sperrt sie.\n\n**3. Zu der Behauptung mit +0,30 V**\n\nEs stimmt, dass bei +0,30 V kein messbarer Strom fließt. Trotzdem ist die Richtung nicht egal. In der positiven Richtung ist die Spannung nur noch zu klein: Erhöht man sie, fängt die Diode ab etwa 0,6 V an zu leiten. In der Gegenrichtung passiert auch bei viel größerer Spannung (3 V) nichts. Um die Richtungen zu vergleichen, darf man also nicht nur kleine Spannungen anschauen.",
+   "coach": [
+    "**Stark ausgewertet!** Ich werte das Lernziel als **gemeistert, und es ist gespeichert**.\n\n- **Kennlinie:** Der flache Teil, das Abheben bei etwa 0,6 V und der immer steilere Anstieg stimmen. Deine Zahlen dazu (erst +2,5 mA, dann +5,5 mA für je 0,05 V) zeigen gut, dass es keine Gerade ist.\n- **Richtungen:** Du vergleichst +0,80 V mit −0,80 V, also gleicher Betrag und nur die Richtung anders. Genau das ist der saubere Beleg.\n- **Behauptung:** Richtig widerlegt. Bei kleinen Spannungen sieht man den Unterschied noch nicht, erst bei größeren.\n\nEine kleine Ergänzung: „0,0 mA“ heißt nicht unbedingt, dass gar nichts fließt. Der Strom ist nur kleiner, als das Messgerät anzeigen kann.\n\nAls Nächstes käme **„Durchlass- und Sperrverhalten einer Diode an einer Kennlinie erklären“**. Dabei sagst du anhand einer Kennlinie voraus, ob in einem Stromkreis ein nennenswerter Strom fließt.\n\n**Ist es okay, damit weiterzumachen, oder hast du erst noch Fragen zur Diode?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3857891b-d328-585b-9936-85c7aff122ee",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3857891b-d328-585b-9936-85c7aff122ee",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dc55adac-91a5-5cc3-ab47-be008480616f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Durchlass- und Sperrverhalten einer Diode an einer Kennlinie erklären**\n\nJetzt misst du nicht mehr selbst, sondern nutzt eine fertige Kennlinie, um **vorherzusagen**, was in einem Gerät passiert. Nach deiner Auswertung eben kannst du es direkt probieren.\n\n**Zahnbürste auf der Ladestation**\n\nZwischen Ladestation und Akku einer elektrischen Zahnbürste sitzt eine Diode mit Vorwiderstand. Ihre Kennlinie (nach rechts die Spannung an der Diode, nach oben die Stromstärke) sieht so aus:\n\n- Von −20 V bis +0,2 V liegt die Linie praktisch auf der waagerechten Achse.\n- Danach steigt sie steil an:\n\n| Spannung an der Diode | Stromstärke |\n|---|---|\n| +0,3 V | 1 mA |\n| +0,4 V | 10 mA |\n| +0,5 V | 30 mA |\n\nZum Laden sind **mindestens 20 mA** nötig.\n\n1. An drei Zahnbürsten misst man direkt an der Diode **+0,5 V**, **+0,1 V** und **−3,7 V**. Welche Polung liegt jeweils vor? Lädt der Akku? Begründe mit der Kennlinie.\n2. Lotte sagt zur dritten Zahnbürste: *„Dort ist die Spannung am größten, also fließt der meiste Strom, nur andersherum.“* Was antwortest du?\n3. Bei einer vierten Zahnbürste fließen **10 mA**. Welche Spannung liegt an der Diode? Reicht das zum Laden?\n\nWenn du irgendwo hängst, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 11
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Das erste Dioden-Ziel ist als gemeistert gespeichert. Das zweite ist noch offen.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Durchlass- und Sperrverhalten einer Diode an einer Kennlinie erklären\n\nLegst du die Batterie falsch herum in einen Rauchmelder, bleibt er meist heil, weil in einer Zuleitung eine **Diode** sitzt. Wann sie Strom durchlässt, zeigt ihre **Kennlinie**.\n\n**So sieht sie für unser Beispiel aus:**\nNach rechts ist die Spannung an der Diode aufgetragen, nach oben die Stromstärke. Negative Spannungen bedeuten Sperrpolung, positive Durchlasspolung.\n\n| Spannung an der Diode | Verlauf bzw. Stromstärke |\n|---|---|\n| −9 V bis etwa +0,5 V | Linie praktisch auf der waagerechten Achse |\n| +0,6 V | 1 mA |\n| +0,7 V | 12 mA, die Linie steigt hier steil an |\n\nDer Rauchmelder braucht beim Alarm **10 mA**.\n\n**Was vermutest du:** Kann er Alarm geben, wenn an der Diode **+0,4 V** liegen, die Batterie also richtig herum gepolt ist? Begründe kurz mit der Kennlinie.\n\nEine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid. Falls du zu diesem Ziel früher schon Aufgaben gelöst hast, schreib mir auch kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, bei +0,4 V gibt er keinen Alarm. Die Kennlinie liegt bis etwa +0,5 V praktisch auf der waagerechten Achse, also fließt fast kein Strom, obwohl richtig herum gepolt ist, und die benötigten 10 mA werden nicht erreicht.",
+   "coach": [
+    "**Richtig, und gut begründet.** Du hast den entscheidenden Punkt erkannt: Die richtige Polung allein genügt nicht. Die Spannung muss auch bis in den steilen Teil der Kennlinie reichen.\n\nJetzt wendest du das allein auf eine neue Diode an.\n\n**Zahnbürste auf der Ladestation**\n\nZwischen Ladestation und Akku einer elektrischen Zahnbürste sitzt eine Diode mit Vorwiderstand. So verläuft ihre Kennlinie:\n\n| Spannung an der Diode | Verlauf bzw. Stromstärke |\n|---|---|\n| −20 V bis +0,2 V | Linie praktisch auf der waagerechten Achse |\n| +0,3 V | 1 mA |\n| +0,4 V | 10 mA |\n| +0,5 V | 30 mA |\n\nNach +0,2 V steigt die Linie steil an. Zum Laden sind **mindestens 20 mA** nötig.\n\n1. An drei Zahnbürsten misst man direkt an der Diode **+0,5 V**, **+0,1 V** und **−3,7 V**. Welche Polung liegt jeweils vor? Lädt der Akku? Begründe mit der Kennlinie.\n2. Lotte sagt zur dritten Zahnbürste: „Dort ist die Spannung am größten, also fließt der meiste Strom, nur andersherum.“ Was antwortest du?\n3. Bei einer vierten Zahnbürste fließen **10 mA**. Welche Spannung liegt an der Diode? Reicht das zum Laden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Diode leitet, wenn die Spannung positiv ist (Durchlasspolung), und sperrt, wenn sie negativ ist (Sperrpolung). Zum Laden müssen mindestens 20 mA fließen.\n\n- **+0,5 V:** Durchlasspolung. Laut Kennlinie fließen 30 mA. Das ist mehr als 20 mA, also **lädt der Akku**.\n- **+0,1 V:** Durchlasspolung, aber die Spannung liegt noch im flachen Teil (bis +0,2 V). Es fließt praktisch kein Strom, also **lädt er nicht**.\n- **−3,7 V:** Sperrpolung. Die Linie liegt zwischen −20 V und +0,2 V auf der Achse. Es fließt praktisch kein Strom, also **lädt er nicht**.\n\n2. Lotte hat nicht recht. Bei Sperrpolung kommt es nicht darauf an, dass der Betrag der Spannung groß ist. Die Diode sperrt, und bei −3,7 V fließt praktisch gar kein Strom, auch nicht andersherum. Die Kennlinie ist nicht symmetrisch: Links bleibt sie flach, nur rechts steigt sie steil an.\n\n3. Bei 10 mA liegen laut Kennlinie **+0,4 V** an der Diode. Das reicht **nicht** zum Laden, weil 10 mA weniger als die nötigen 20 mA sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Das Lernziel ist nach meiner Einschätzung erreicht und gespeichert.** ✅\n\n- **Drei Zahnbürsten:** Du hast jeweils die Polung bestimmt, die Kennlinie abgelesen und mit den nötigen 20 mA verglichen. Bei +0,1 V hast du erkannt, dass Durchlasspolung allein nicht genügt.\n- **Lottes Aussage:** Du hast sie mit dem Verlauf der Linie widerlegt. Bei −3,7 V fließt praktisch kein Strom, auch nicht „andersherum“.\n- **Rückwärts ablesen:** 10 mA gehören zu +0,4 V, und das reicht zum Laden nicht.\n\nAls Nächstes ist **1 Karteikarte** aus dieser Lerneinheit fällig. Danach käme **„Die Gleichrichterfunktion einer Diodenschaltung erklären“**: Dort siehst du, was Dioden in einer Schaltung mit wechselnder Eingangsspannung bewirken.\n\n**Möchtest du mit der Karteikarte weitermachen, oder hast du vorher noch Fragen zur Kennlinie?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3b586f2a-60e2-5019-aa08-6a47616a1f1f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karteikartenübung ist gestartet. Beantworte die eine fällige Karte direkt im Kartenfeld und bewerte sie dort.\n\nWenn du fertig bist, schreib **„weiter“**. Falls bei dir kein Kartenfeld erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "58fbc1ad-7522-5c52-9a4f-7ba873908ef1",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 12,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Gleichrichterfunktion einer Diodenschaltung erklären\n\nJetzt baust du die Diode in eine Schaltung ein. Ein Nachtlicht läuft an einer ungefährlichen **Wechselspannung** und hat eine Stellung „sparen“, in der eine Diode vor der Lampe liegt. Was kommt dann an der Lampe an?\n\n**Die Schaltung** ist ein einziger Ring: Anschluss P der Quelle → Anode der Diode → Kathode → Lampe → Anschluss Q.\n\n**Die Quelle:** Spannungen zählen positiv, wenn der Pluspol bei P liegt.\n\n| Zeit | Spannung der Quelle |\n|---|---|\n| 0 ms | 0 V |\n| 5 ms | +6 V |\n| 10 ms | 0 V |\n| 15 ms | −6 V |\n| 20 ms | 0 V |\n\nWir nehmen zuerst eine **ideale Diode** an: In Durchlasspolung liegt an ihr keine Spannung, in Sperrpolung fließt gar kein Strom.\n\n**Deine erste Idee:** Welche Spannung liegt bei **5 ms** und bei **15 ms** an der Lampe, und warum?\n\nDu kannst auch raten. Wenn du lieber erst eine Erklärung zum Stromweg möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "3b586f2a-60e2-5019-aa08-6a47616a1f1f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3b586f2a-60e2-5019-aa08-6a47616a1f1f",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b586f2a-60e2-5019-aa08-6a47616a1f1f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3b586f2a-60e2-5019-aa08-6a47616a1f1f",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b586f2a-60e2-5019-aa08-6a47616a1f1f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei **5 ms** hat die Quelle +6 V, also liegt der Pluspol bei P und damit an der Anode. Die Diode ist in Durchlassrichtung gepolt. Als ideale Diode hat sie keine Spannung, also liegen an der Lampe die vollen **+6 V**.\n\nBei **15 ms** hat die Quelle −6 V, also ist die Diode in Sperrrichtung gepolt. Es fließt kein Strom, und deshalb liegen an der Lampe **0 V**. Die ganze Spannung liegt dann an der Diode.",
+   "coach": [
+    "**Beides richtig.** Und du hast auch gesehen, wo die 6 V in der Sperrphase bleiben: an der Diode.\n\nJetzt du allein mit einer veränderten Schaltung.\n\n**Die Diode hinter der Lampe**\n\nIn einem Puppenhaus hängt eine kleine Lampe an einer ungefährlichen Wechselspannung mit den Anschlüssen P und Q. Von P geht es **zuerst zur Lampe**, dann zur Anode einer Diode und von der Kathode zu Q. Spannungen zählen positiv, wenn der Pluspol auf der Seite von P liegt.\n\nDiesmal ist die Diode nicht ideal: In Durchlasspolung liegen an ihr **0,7 V**, in Sperrpolung fließt kein Strom.\n\n| Zeit | Spannung der Quelle |\n|---|---|\n| 0 ms | 0 V |\n| 5 ms | +8,0 V |\n| 10 ms | 0 V |\n| 15 ms | −8,0 V |\n| 20 ms | 0 V |\n\n1. Beschreibe für 5 ms und 15 ms, ob und auf welchem Weg Strom fließt.\n2. Gib die Spannung an der Lampe zu **allen fünf Zeiten** an.\n3. Sina sagt: „Die Diode sitzt erst hinter der Lampe. Die Lampe bekommt also noch die ganze Wechselspannung.“ Was meinst du?\n4. Bekommt die Lampe jetzt eine Spannung wie von einer Batterie?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b586f2a-60e2-5019-aa08-6a47616a1f1f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stromweg**\n\n- **5 ms (+8,0 V):** Der Pluspol liegt bei P. Der Strom will von P durch die Lampe zur Anode, also ist die Diode in Durchlassrichtung gepolt. Es **fließt Strom**: P → Lampe → Anode → Kathode → Q.\n- **15 ms (−8,0 V):** Der Pluspol liegt bei Q. Der Strom müsste von der Kathode zur Anode durch die Diode, sie ist also in Sperrrichtung gepolt. Es **fließt kein Strom**, auch nicht durch die Lampe, weil alles in einem Ring liegt.\n\n**2. Spannung an der Lampe**\n\nIn Durchlasspolung teilt sich die Quellenspannung auf Lampe und Diode auf: U_Lampe = 8,0 V − 0,7 V = 7,3 V. In Sperrpolung liegt die ganze Spannung an der Diode.\n\n| Zeit | Quelle | Diode | Lampe |\n|---|---|---|---|\n| 0 ms | 0 V | 0 V | **0 V** |\n| 5 ms | +8,0 V | 0,7 V | **+7,3 V** |\n| 10 ms | 0 V | 0 V | **0 V** |\n| 15 ms | −8,0 V | −8,0 V | **0 V** |\n| 20 ms | 0 V | 0 V | **0 V** |\n\nProbe: Lampe und Diode zusammen ergeben immer die Quellenspannung.\n\n**3. Sina**\n\nSie hat nicht recht. Lampe und Diode sind in Reihe, durch beide fließt derselbe Strom. Wenn die Diode sperrt, ist der ganze Ring unterbrochen, egal ob sie vor oder hinter der Lampe sitzt. In der negativen Halbwelle bekommt die Lampe also nichts, und in der positiven 0,7 V weniger als die Quelle.\n\n**4. Wie bei einer Batterie?**\n\nNein. Die Spannung an der Lampe wird zwar nie negativ, der Strom fließt also immer nur in eine Richtung. Sie bleibt aber nicht gleich: Sie steigt bis 7,3 V an, fällt wieder auf 0 V und ist dann eine halbe Periode lang 0 V. Eine Batterie liefert dagegen eine gleichbleibende Spannung. Das hier ist eine pulsierende Gleichspannung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Vollständig richtig. Das Lernziel ist nach meiner Einschätzung erreicht und gespeichert.** ✅\n\n- **Stromweg:** Du hast ihn bei 5 ms richtig beschrieben und das Sperren bei 15 ms mit der Polung begründet.\n- **Zeitverlauf:** Alle fünf Lampenspannungen stimmen, auch die 7,3 V als Höchstwert.\n- **Sinas Aussage:** Dein Argument mit der Reihenschaltung trifft genau: Die Diode unterbricht den ganzen Ring, egal an welcher Stelle sie sitzt.\n- **Batterievergleich:** Du hast sauber unterschieden: Die Polung bleibt gleich, die Höhe der Spannung aber nicht.\n\nAls Nächstes käme der Abschluss dieser Lerneinheit, die Prüfungsaufgabe **„Die Diode aus dem alten Ladegerät“**. Sie läuft wie eine kleine Klassenarbeit: Du bearbeitest alles allein und gibst einmal vollständig ab, die Bewertung kommt danach.\n\n**Ist es für dich okay, damit weiterzumachen, oder hast du vorher noch Fragen zum Gleichrichten?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3b586f2a-60e2-5019-aa08-6a47616a1f1f",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3b586f2a-60e2-5019-aa08-6a47616a1f1f",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "66690403-c0fd-5dcd-9c15-be94a8d65206"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Diode aus dem alten Ladegerät\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab. Die Rückmeldung bekommst du danach.\n\n---\n\nIn einem Reparaturcafé misst Zeynep unter Aufsicht und mit Kleinspannung eine Diode aus einem alten Ladegerät aus.\n\n### A\n\nDie Diode liegt mit einem Vorwiderstand an einer einstellbaren Quelle, in Durchlasspolung zählen die Spannungen positiv.\n\n| an der Quelle | an der Diode | Stromstärke |\n|---|---|---|\n| +1,50 V | +0,64 V | 3,9 mA |\n| +3,00 V | +0,69 V | 10,5 mA |\n| −1,50 V | −1,50 V | 0,0 mA |\n| −3,00 V | −3,00 V | 0,0 mA |\n\nFür die Kennlinie der Diode trägt Zeynep nur (1,50 | 3,9) und (3,00 | 10,5) ein. Was ist daran falsch? Welche Punkte gehören in die Kennlinie, und was zeigen sie zusammen über die Diode?\n\n### B\n\nIn einer Taschenlampe sitzt eine weiße Leuchtdiode mit Vorwiderstand. Ihre Kennlinie verläuft von −4 V bis +2,4 V praktisch auf der waagerechten Achse. Dann steigt sie steil an, bei +2,8 V auf 3 mA und bei +3,0 V auf 12 mA. Doch die Leuchtdiode bleibt dunkel, es fließen 0,0 mA.\n\nLevi sagt: „Also ist sie falsch herum eingebaut. Drehe ich sie um, fließt schon bei +2,0 V ein kräftiger Strom.“\n\nBeurteile beide Sätze mit der Kennlinie. In einer zweiten Taschenlampe dieser Sorte fließen 8 mA. Was weißt du über die Spannung an dieser Leuchtdiode?\n\n### C\n\nIm Ladegerät lag die Diode mit einer Kontrolllampe in einem Ring an einer Wechselspannung mit den Anschlüssen P und Q. Von P geht es zur Diode, dann zur Lampe, dann zu Q. Spannungen zählen positiv, wenn der Pluspol auf der Seite von P liegt.\n\n| Zeit | Quelle | Lampe |\n|---|---|---|\n| 5 ms | +9,0 V | 0 V |\n| 10 ms | 0 V | 0 V |\n| 15 ms | −9,0 V | −8,2 V |\n| 20 ms | 0 V | 0 V |\n\nWie herum ist die Diode eingebaut? Erkläre es mit dem Stromweg. Wie groß ist die Spannung an der Diode bei 5 ms und bei 15 ms?\n\n### D\n\nJemand schließt an P und Q einen zweiten Ring an, mit gleicher Lampe und gleicher Diode. Nur sitzt diese Diode andersherum. Rana sagt: „Eine der beiden Dioden leitet immer. Also bekommen beide Lampen ohne Pause Strom, und an jeder liegen immer 8,2 V.“\n\nBeurteile das mit den vier Zeiten aus der Tabelle.\n\n---\n\nDu kannst alles als Text abgeben. Stichworte genügen, wenn man deinen Gedanken erkennt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "66690403-c0fd-5dcd-9c15-be94a8d65206",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66690403-c0fd-5dcd-9c15-be94a8d65206",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66690403-c0fd-5dcd-9c15-be94a8d65206",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\nZeynep hat die Spannung **an der Quelle** eingetragen. In die Kennlinie der Diode gehört die Spannung **an der Diode**, denn die Quellenspannung teilt sich auf Vorwiderstand und Diode auf.\n\nRichtige Punkte (U in V | I in mA): (0,64 | 3,9), (0,69 | 10,5), (−1,50 | 0,0), (−3,00 | 0,0).\n\nZusammen zeigen sie: In Sperrpolung fließt kein Strom. In Durchlasspolung leitet die Diode, und die Kennlinie ist dort sehr steil: Nur 0,05 V mehr bringen 6,6 mA mehr.\n\n**B**\n\n- **„Also ist sie falsch herum eingebaut.“** Das folgt nicht. 0,0 mA gibt es bei Sperrpolung, aber auch bei richtiger Polung, wenn an der LED zu wenig Spannung liegt (bis +2,4 V). Man müsste Polung und Spannung prüfen, oder die Batterie ist zu schwach.\n- **„Drehe ich sie um, fließt bei +2,0 V ein kräftiger Strom.“** Das ist falsch. +2,0 V liegt noch im flachen Teil, es fließt praktisch kein Strom.\n- **8 mA:** Der Wert liegt zwischen 3 mA (+2,8 V) und 12 mA (+3,0 V). Die Spannung liegt also in Durchlasspolung zwischen 2,8 V und 3,0 V, etwa bei 2,9 V. Genauer geht es nicht, weil ich den Verlauf dazwischen nicht kenne.\n\n**C**\n\nDie Lampe bekommt nur bei −9,0 V Spannung, also wenn der Pluspol bei Q liegt. Dann fließt der Strom Q → Lampe → Diode → P. Die **Anode** zeigt also zur Lampe und die **Kathode** zu P.\n\n- **5 ms:** Der Pluspol liegt bei P, also an der Kathode. Die Diode sperrt, es fließt kein Strom, die Lampe hat 0 V. Die ganzen 9,0 V liegen an der Diode (in Sperrrichtung, also −9,0 V).\n- **15 ms:** Die Diode leitet. An ihr liegen 9,0 V − 8,2 V = **0,8 V** in Durchlassrichtung.\n\n**D**\n\nDie zweite Diode leitet, wenn der Pluspol bei P liegt, also genau umgekehrt wie die erste. Beide Ringe liegen direkt an P und Q.\n\n| Zeit | Quelle | Lampe 1 | Lampe 2 |\n|---|---|---|---|\n| 5 ms | +9,0 V | 0 V | +8,2 V |\n| 10 ms | 0 V | 0 V | 0 V |\n| 15 ms | −9,0 V | −8,2 V | 0 V |\n| 20 ms | 0 V | 0 V | 0 V |\n\nRana hat nicht recht. Die Lampen bekommen **abwechselnd** Strom, jede nur in einer Halbwelle. Bei 10 ms und 20 ms leitet keine Diode, weil die Quelle 0 V hat. Die 8,2 V liegen auch nicht immer an, sondern sind nur der Höchstwert bei der jeweils passenden Polung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** 🎉 Die Grenze lag bei 10 Punkten. Die Prüfungsaufgabe ist nach meiner Einschätzung erfüllt und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du verlangst die Spannung an der Diode, nimmst alle vier Punkte mit richtigem Vorzeichen auf und folgerst, dass die Diode nur in einer Richtung leitet. |\n| **B** | 3 / 3 | Du erklärst, warum eine dunkle LED nicht falsch herum sitzen muss, widerlegst den zweiten Satz bei +2,0 V und grenzt die Spannung bei 8 mA richtig auf 2,8 V bis 3,0 V ein. |\n| **C** | 3 / 3 | Stromweg und Einbaurichtung stimmen, ebenso die 9,0 V und 0,8 V an der Diode. |\n| **D** | 3 / 3 | Du zeigst mit allen vier Zeiten, dass sich die Lampen abwechseln und bei 10 ms und 20 ms beide dunkel sind. |\n\n**Zum Vergleich mit der Musterlösung:** Sie argumentiert wie du. Bei D betont sie noch, dass die Spannung zwischen den Tabellenzeiten steigt und fällt. Die 8,2 V sind also nur der höchste Wert, und jede Lampe hat die halbe Zeit Pause. Das hattest du mit „Höchstwert“ und „nur in einer Halbwelle“ im Kern schon gesagt.\n\nDamit hast du auch den Abschluss zur Diode als Gleichrichter geschafft. Als Nächstes käme **„Kern und Hülle des Atoms qualitativ beschreiben“**.\n\n**Ist es für dich okay, damit weiterzumachen, oder hast du vorher noch Fragen zur Prüfungsaufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "66690403-c0fd-5dcd-9c15-be94a8d65206",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "66690403-c0fd-5dcd-9c15-be94a8d65206",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "66690403-c0fd-5dcd-9c15-be94a8d65206",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kern und Hülle des Atoms qualitativ beschreiben\n\nEin neues Thema: Im Akku deines Handys steckt **Lithium**. Wie ist so ein Lithiumatom eigentlich gebaut?\n\nMan beschreibt das mit einem **Modell**, also einer vereinfachten Vorstellung. Es hat zwei Teile: den **Atomkern** in der Mitte und die **Hülle** darum herum.\n\n**Deine erste Idee:**\n\n1. Welche Teilchen kennst du schon, und wo sitzen sie (Kern oder Hülle)? Wie sind sie geladen?\n2. Schätze: Wie oft passt der Durchmesser des Kerns in den Durchmesser des ganzen Atoms? Eher 10-mal, 100-mal oder noch viel öfter?\n\nRaten ist völlig in Ordnung. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a6703e0-2a6f-4ebf-a5c6-7aa05a4b86eb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.5
+   }
+  }
+ ]
+}

@@ -1,0 +1,786 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "97a19673-216d-5259-8cfa-35d6ec08c98e",
+ "label": "the-law-of-reflection-and-images-in-mirrors",
+ "title": "Reflexionsgesetz und Spiegelbild",
+ "taskId": "48aa1e3a-d5d8-51d4-b3a5-5b99b755f778",
+ "contentSha256": "sha256:28d888469c83410b8c07f47ecad5e844e06adfc3172cd368acbe34768cec83b5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:cb1c1fac07423ec3a39ef235e27c121376517e4688d943aaa58757df06c8b42f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-661f0e2e",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "the-law-of-reflection-and-images-in-mirrors",
+   "hearing-and-hearing-protection",
+   "finding-the-density-of-a-sample",
+   "refraction-of-light-and-apparent-depth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 42,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-661f0e2e/autopilot/walk-autopilot-transcript-42.json",
+   "finalSha256": "sha256:d5db9f6d3b460c83e7363093b6d384dfc6c502983b3e4ade4bbd6c537cea796d",
+   "sha256": "sha256:fa3e31766180cf78d19c4b32720a211e13a555e90ea0ae528c456e2beebfe653",
+   "bytes": 130708,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 49,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "48aa1e3a-d5d8-51d4-b3a5-5b99b755f778",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d6b54e8c3893657e59e0645156746eb821594b4f93ed4d524d16feb61db490e2",
+    "rubricRevision": "sha256:49cfdccb20ee38fcc4c9e1049ed9451417cf2b254a081b0bea7c2d43f77a35e1",
+    "fingerprint": "sha256:4decd8bc6cad10b765224f4071801ef3cf81fe0d12ba9d38fb752cfc23649425",
+    "passedAt": "2026-12-27T17:06:37.796466Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d6b54e8c3893657e59e0645156746eb821594b4f93ed4d524d16feb61db490e2",
+    "rubricRevision": "sha256:49cfdccb20ee38fcc4c9e1049ed9451417cf2b254a081b0bea7c2d43f77a35e1",
+    "fingerprint": "sha256:4decd8bc6cad10b765224f4071801ef3cf81fe0d12ba9d38fb752cfc23649425",
+    "passedAt": "2026-12-27T17:06:37.796466Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2a6ad2c6-3e1b-57a9-82a1-e6620a532f5c",
+   "toTitle": "Hörvorgang im Ohr qualitativ erklären",
+   "to": {
+    "block": "hearing-and-hearing-protection",
+    "unitId": "497bcf1f-766d-5dfa-935e-8ca376d50679"
+   },
+   "turn": 10,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 8,
+   "goalId": "48aa1e3a-d5d8-51d4-b3a5-5b99b755f778",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 10,
+   "goalId": "2a6ad2c6-3e1b-57a9-82a1-e6620a532f5c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:04:18.903Z",
+   "endedAt": "2026-12-27T17:04:59.016Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T17:04:59.507Z",
+   "endedAt": "2026-12-27T17:06:42.509Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3c8e5510-a12d-5770-8a01-e5fe741b259c": "Reflexionsgesetz experimentell prüfen",
+  "b57427c9-1af5-5daa-8c65-b84a4cc20785": "Spiegelbilder am ebenen Spiegel mit dem Strahlenmodell erklären",
+  "48aa1e3a-d5d8-51d4-b3a5-5b99b755f778": "Der Spiegel im dunklen Flur",
+  "2a6ad2c6-3e1b-57a9-82a1-e6620a532f5c": "Hörvorgang im Ohr qualitativ erklären",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.4362,
+  "learnerUsd": 0.0888,
+  "totalUsd": 0.525
+ },
+ "startedAt": "2026-12-27T17:04:18.903Z",
+ "finishedAt": "2026-12-27T17:06:42.509Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reflexionsgesetz experimentell prüfen\n\nEs geht darum, wohin ein Spiegel das Licht zurückwirft und wie du das mit Messungen überprüfst, auch wenn diese nie ganz genau sind.\n\n**Der Versuch:** Du stellst einen Spiegel senkrecht auf ein Blatt Papier und lässt einen schmalen Lichtstreifen schräg darauf fallen. Am Auftreffpunkt zeichnest du das **Lot**, eine Linie senkrecht zum Spiegel. Beide Winkel misst du **vom Lot aus**:\n\n- **Einfallswinkel:** zwischen Lot und ankommendem Strahl\n- **Reflexionswinkel:** zwischen Lot und zurückgeworfenem Strahl\n\nAus früheren Gesprächen sehe ich nicht, was du hier schon gemacht hast. **Hast du zu diesem Thema schon etwas gelöst, und wenn ja, was?**\n\nWenn du neu einsteigst, sag einfach, was du vermutest: Der Lichtstreifen trifft mit 40° zum Lot auf den Spiegel. Unter welchem Winkel läuft er wohl wieder weg, und wie würdest du das prüfen? Du kannst dir auch erst alles an einem Beispiel erklären lassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2a6ad2c6-3e1b-57a9-82a1-e6620a532f5c"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Gelöst habe ich dazu, soweit ich weiß, noch nichts, aber ich vermute, der Strahl läuft auch mit 40° zum Lot auf der anderen Seite wieder weg. Prüfen würde ich das, indem ich beide Strahlen auf dem Papier nachzeichne und die Winkel mit dem Geodreieck messe, am besten für mehrere verschiedene Einfallswinkel.",
+   "coach": [
+    "Gute Vermutung, und dein Plan passt: beide Strahlen nachzeichnen, die Winkel messen und **mehrere** Einfallswinkel ausprobieren. Denk beim Messen daran, die Winkel vom Lot aus abzulesen.\n\nEines kommt noch dazu: Auf dem Papier kommt selten genau zweimal dieselbe Zahl heraus. Deshalb gibt man an, wie unsicher eine Messung ist. „30° mit 1° Unsicherheit“ heißt, dass der wahre Winkel zwischen 29° und 31° liegen kann. Haben die Bereiche zweier Winkel Werte gemeinsam, können die Winkel in Wahrheit gleich sein.\n\nJetzt bist du dran:\n\n**Licht auf der Fliese**\n\nYara prüft, ob das Reflexionsgesetz auch an einer glatten, ebenen Fliese im Bad gilt. Jeder Winkel ist um 2° unsicher.\n\n| Versuch | Einfallswinkel | Reflexionswinkel |\n|---|---|---|\n| P | 25° | 27° |\n| Q | 50° | 47° |\n| R | 70° | 22° |\n\n1. Wie lautet das Gesetz?\n2. Vergleiche in jedem Versuch die Bereiche, in denen die Winkel liegen können. Welche Versuche passen zum Gesetz?\n3. In R ist beim Messen etwas schiefgegangen. Was war es vermutlich, und welcher Wert müsste dort stehen?\n4. Nenne zwei Gründe, warum solche Messungen unsicher sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gesetz:** Der Einfallswinkel ist so groß wie der Reflexionswinkel, beide vom Lot aus gemessen. Außerdem liegen einfallender Strahl, Lot und reflektierter Strahl in einer Ebene.\n\n**2. Bereiche (jeweils ±2°):**\n- P: Einfall 23° bis 27°, Reflexion 25° bis 29°. Gemeinsam ist 25° bis 27°, also **passt** P.\n- Q: Einfall 48° bis 52°, Reflexion 45° bis 49°. Gemeinsam ist 48° bis 49°, also **passt** Q.\n- R: Einfall 68° bis 72°, Reflexion 20° bis 24°. Nichts ist gemeinsam, also **passt** R **nicht**.\n\n**3. Fehler in R:** Vermutlich hat Yara den Reflexionswinkel von der Fliese aus statt vom Lot aus gemessen. Das Lot steht im 90°-Winkel auf der Fliese, also ist der Winkel zum Lot 90° − 22° = 68°. Dort müsste also ungefähr 68° stehen, nach dem Gesetz erwartet man 70°. Kontrolle: 66° bis 70° überschneidet sich mit 68° bis 72°.\n\n**4. Gründe für die Unsicherheit:**\n- Der Lichtstreifen ist nicht unendlich dünn, sondern hat eine Breite und wird nach hinten oft unscharf. Deshalb weiß man nicht genau, wo man die Linie zeichnen soll.\n- Beim Geodreieck kann man den Winkel nur ungefähr auf 1° ablesen, und wenn man es nicht genau am Auftreffpunkt anlegt, verschiebt sich der Wert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst, alle vier Teile sind richtig. **„Reflexionsgesetz experimentell prüfen“ ist damit gemeistert und gespeichert.** 🎉\n\n- **Gesetz:** Du hast beide Winkel klar auf das Lot bezogen und zusätzlich genannt, dass alles in einer Ebene liegt.\n- **Bereiche:** Du hast P, Q und R richtig verglichen und daraus den passenden Schluss gezogen.\n- **Fehler in R:** Du hast die Verwechslung erkannt, 68° berechnet und noch einmal kontrolliert, ob das zum Einfallswinkel passt.\n- **Unsicherheiten:** Die Breite des Lichtstreifens und das Ablesen und Anlegen des Geodreiecks sind zwei gute Gründe.\n\nAls Nächstes sind **2 Lernkarten** aus diesem Abschnitt fällig. Danach geht es mit **„Spiegelbilder am ebenen Spiegel mit dem Strahlenmodell erklären“** weiter.\n\n**Sollen wir mit den Karten weitermachen, oder hast du noch Fragen zum Reflexionsgesetz?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3c8e5510-a12d-5770-8a01-e5fe741b259c",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg beim Reflexionsgesetz ist gespeichert.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **2 Lernkarten** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2a6ad2c6-3e1b-57a9-82a1-e6620a532f5c"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "97a19673-216d-5259-8cfa-35d6ec08c98e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Spiegelbilder am ebenen Spiegel mit dem Strahlenmodell erklären\n\nStarten wir mit einem Rätsel: Deine Tasse steht **20 cm vor einem Spiegel**. Du siehst sie *hinter* dem Spiegel, obwohl dort nur Wand ist.\n\n**Was glaubst du: Wie kommt das?** Denk dabei an den Weg, den das Licht von der Tasse bis in dein Auge nimmt. Eine erste Vermutung reicht, sie muss noch nicht stimmen.\n\nWenn dir das Thema neu ist, schreib einfach „erklär mal“, dann zeichnen wir es Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2a6ad2c6-3e1b-57a9-82a1-e6620a532f5c"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das Licht von der Tasse trifft auf den Spiegel und wird dort in mein Auge reflektiert. Mein Gehirn denkt aber, dass Licht immer geradeaus kommt, und sieht die Tasse deshalb hinter dem Spiegel, vermutlich auch 20 cm weit.",
+   "coach": [
+    "Das ist richtig gedacht: Das Licht wird am Spiegel reflektiert, und dein Gehirn verlängert seinen Weg geradlinig nach hinten. Deine „vermutlich 20 cm“ stimmen auch. *Warum* es genau so weit ist, kannst du jetzt selbst durch Zeichnen herausfinden.\n\n**Der Haken hinter dir**\n\nDu stehst 40 cm vor dem Badspiegel. Genau hinter dir hängt ein Handtuchhaken an der Wand. Er hängt ein gutes Stück höher als dein Kopf. Sein Abstand zum Spiegel beträgt 120 cm.\n\n1. Zeichne **von oben**, ein Kästchen für je 10 cm.\n2. Zeichne zwei Lichtstrahlen, die vom Haken zum Spiegel laufen und dort 3 und 6 Kästchen weiter rechts auftreffen.\n3. Zeichne die reflektierten Strahlen und verlängere sie rückwärts.\n4. Wo liegt das Bild des Hakens? Wie weit ist das Bild von oben gesehen von dir entfernt?\n\nEmil sagt: „Im Spiegel sieht der Haken klein aus. Also ist sein Bild kleiner als der Haken. Mit einem Blatt Papier hinter dem Spiegel könnte ich es auffangen.“ **Was antwortest du?**\n\nSchick mir am besten ein Foto deiner Zeichnung und schreib deine Antworten dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Foto kann ich nicht schicken, deshalb beschreibe ich meine Zeichnung (1 Kästchen = 10 cm, Ansicht von oben).\n\n**Zeichnung**\n- Der Spiegel ist eine waagerechte Linie.\n- Der Haken H liegt 12 Kästchen davor. Ich (P) stehe auf derselben Senkrechten, 4 Kästchen vor dem Spiegel, also zwischen Spiegel und Haken.\n- Die Strahlen von H treffen den Spiegel in A (3 Kästchen rechts vom Fußpunkt unter H) und in B (6 Kästchen rechts).\n- An A und B habe ich das Lot gezeichnet. Der Einfallswinkel ist bei A etwa 14° und bei B etwa 27°. Der Reflexionswinkel ist jeweils gleich groß, auf der anderen Seite des Lots.\n- Der reflektierte Strahl von A geht deshalb 12 Kästchen vom Spiegel weg und dabei 3 nach rechts, also durch (6 rechts | 12 vor dem Spiegel). Der von B geht durch (12 rechts | 12 vor dem Spiegel).\n- Beide habe ich gestrichelt nach hinten verlängert.\n\n**Bild des Hakens**\nDie gestrichelten Linien schneiden sich in H′, genau gegenüber von H, 12 Kästchen **hinter** dem Spiegel, also 120 cm.\n\nVon mir aus sind es 40 cm bis zum Spiegel plus 120 cm dahinter, also **160 cm** (von oben gesehen). Zur Kontrolle: Der echte Haken ist nur 120 − 40 = 80 cm hinter mir.\n\n**Antwort an Emil**\nDas Bild ist nicht kleiner, sondern genauso groß wie der Haken. Es sieht nur klein aus, weil es weit von meinem Auge weg ist, so wie ein echter Gegenstand in größerer Entfernung auch.\n\nMit dem Papier kann er es nicht auffangen. Hinter dem Spiegel kommt gar kein Licht vom Haken an, das Licht wird ja vorne reflektiert. Die Strahlen schneiden sich dort nicht wirklich, nur ihre gedachten Verlängerungen. Es ist also ein scheinbares (virtuelles) Bild.",
+   "coach": [
+    "Alles richtig: Deine Strahlen stimmen, H′ liegt 12 Kästchen hinter dem Spiegel, und die 160 cm passen. Auch Emil hast du gut geantwortet, vor allem mit dem Unterschied zwischen echten Strahlen und gedachten Verlängerungen. Deine Beschreibung reicht mir, ein Foto brauchst du nicht.\n\nEinen Punkt will ich noch sehen: Dass das Bild gleich groß ist, hast du gesagt, aber noch nicht konstruiert. Der Haken war in deiner Zeichnung ja nur ein Punkt.\n\n**Der schräge Stab**\n\nWieder von oben, 1 Kästchen = 10 cm, der Spiegel ist eine waagerechte Linie. Die Positionen auf dem Spiegel zählst du von einem Nullpunkt aus nach rechts. Vor dem Spiegel liegt ein gerader Stab mit den Enden E und F.\n\n- **Ende E** kennst du: Es liegt beim Nullpunkt, 2 Kästchen vor dem Spiegel.\n- **Ende F** kennst du nicht. Du kennst nur zwei reflektierte Strahlen, die von F stammen:\n  - Strahl 1 verlässt den Spiegel 6 Kästchen rechts vom Nullpunkt und läuft durch den Punkt (9 rechts | 6 vor dem Spiegel).\n  - Strahl 2 verlässt den Spiegel 9 Kästchen rechts und läuft durch (15 rechts | 6 vor dem Spiegel).\n\n1. Wo liegen das Bild F′ und das Ende F selbst? Wie kommst du darauf?\n2. Wo liegt das Bild E′?\n3. Wie lang sind der Stab und sein Bild? Vergleiche beide."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. F′ und F**\nIch habe beide reflektierten Strahlen gezeichnet und gestrichelt rückwärts hinter den Spiegel verlängert. Alle Strahlen von F scheinen nach der Reflexion von F′ zu kommen, also liegt F′ am Schnittpunkt der Verlängerungen.\n\n- Strahl 1 geht von (6 | 0) nach (9 | 6 davor), also pro 2 Kästchen vom Spiegel weg 1 nach rechts. Rückwärts heißt das: 6 Kästchen hinter dem Spiegel ist er bei 6 − 3 = **3 rechts**.\n- Strahl 2 geht von (9 | 0) nach (15 | 6 davor), also pro Kästchen weg 1 nach rechts. 6 Kästchen dahinter ist er bei 9 − 6 = **3 rechts**.\n\nSie schneiden sich also in **F′ (3 rechts | 6 hinter dem Spiegel)**. F liegt spiegelbildlich davor, auf derselben Senkrechten zum Spiegel: **F (3 rechts | 6 vor dem Spiegel)**.\n\nProbe: Von F zum Punkt 6 auf dem Spiegel sind es 3 nach rechts und 6 zum Spiegel hin. Das passt zu Strahl 1, der danach 3 nach rechts und 6 vom Spiegel weg läuft (Einfallswinkel = Reflexionswinkel).\n\n**2. E′**\nE liegt bei (0 | 2 davor), also liegt **E′ bei (0 | 2 hinter dem Spiegel)**.\n\n**3. Längen**\nVon E nach F sind es 3 Kästchen nach rechts und 4 weiter vom Spiegel weg (von 2 auf 6). Die Länge ist √(3² + 4²) = 5 Kästchen, also **50 cm**. Das habe ich auch mit dem Lineal so gemessen.\n\nVon E′ nach F′ sind es ebenfalls 3 nach rechts und 4 weiter nach hinten, also auch **50 cm**.\n\nStab und Bild sind also gleich lang. Das Bild liegt spiegelsymmetrisch zum Stab: Beide sind schräg, laufen aber vom Spiegel aus gesehen in entgegengesetzte Richtungen weg (der Stab nach vorne, das Bild nach hinten).",
+   "coach": [
+    "Stark, das stimmt vollständig: F′, F und E′ liegen richtig, und Stab und Bild sind beide 50 cm lang. Gut war auch, dass du F selbst aus nur zwei reflektierten Strahlen gefunden und mit dem Reflexionsgesetz geprüft hast.\n\n✅ **„Spiegelbilder am ebenen Spiegel mit dem Strahlenmodell erklären“ ist gemeistert und gespeichert.**\n\nAls Nächstes kommt die Prüfungsaufgabe **„Der Spiegel im dunklen Flur“** zur Einheit Reflexionsgesetz und Spiegelbild. Sie läuft wie eine Klassenarbeit: Du arbeitest allein und gibst alles auf einmal ab.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zum Spiegelbild?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b57427c9-1af5-5daa-8c65-b84a4cc20785",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "48aa1e3a-d5d8-51d4-b3a5-5b99b755f778",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48aa1e3a-d5d8-51d4-b3a5-5b99b755f778",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Spiegel im dunklen Flur\n\n**Prüfungsaufgabe (12 Punkte)**\n\nFür die vier Aufgabenteile hast du insgesamt 45 Minuten Zeit.\n\nIn einem dunklen Flur steht ein großer, ebener Spiegel frei auf dem Boden. Damit machen einige Jugendliche Versuche mit Licht.\n\n**A.** Gruppe P und Gruppe Q prüfen das Reflexionsgesetz. Beide messen als Einfallswinkel $40^\\circ$ und als Reflexionswinkel $43^\\circ$. In Gruppe P ist jeder Winkel um $1^\\circ$ unsicher, in Gruppe Q um $2^\\circ$. Tom sagt: „Beide haben $3^\\circ$ Unterschied. Also widersprechen beide dem Gesetz.“ Stimmt das? Begründe für jede Gruppe mit Zahlen.\n\n**B.** Eine Taschenlampe liegt $30\\,\\mathrm{cm}$ vor dem Spiegel. Ihr Licht trifft im Punkt $M$ auf den Spiegel, $50\\,\\mathrm{cm}$ rechts von der Stelle, die der Lampe genau gegenüberliegt. Danach trifft es einen Fahrradreflektor an der Flurwand gegenüber dem Spiegel, $90\\,\\mathrm{cm}$ vom Spiegel entfernt. Zeichne von oben, ein Kästchen für je $10\\,\\mathrm{cm}$. Miss den Einfallswinkel. Wie weit rechts von $M$ ist der Reflektor? Welches Gesetz hast du benutzt?\n\n**C.** Vor dem Spiegel steht eine LED-Kerze auf dem Boden. Zwei Lichtstrahlen, die von ihrer Spitze kommen, sind schon reflektiert.\n\n| Strahl | Höhe am Spiegel | Höhe $30\\,\\mathrm{cm}$ vor dem Spiegel |\n|---|---|---|\n| K | $40\\,\\mathrm{cm}$ | $50\\,\\mathrm{cm}$ |\n| L | $80\\,\\mathrm{cm}$ | $110\\,\\mathrm{cm}$ |\n\nZeichne von der Seite, ein Kästchen für je $10\\,\\mathrm{cm}$. Wo erscheint das Bild der Kerze, und wie hoch ist es? Was folgt daraus für die Kerze selbst?\n\n**D.** Ida markiert auf dem Glas die Stelle, an der die Spitze der Kerze zu sehen ist. Nach einem Schritt zur Seite sieht Ida die Spitze neben der Marke und sagt: „Das Bild ist auf dem Glas gewandert.“ Was antwortest du? Erkläre auch, warum Ida die Spitze hinter dem Spiegel sieht. Danach hält Ida ein weißes Blatt genau dorthin, wo das Bild wirklich ist. Was ist auf dem Blatt zu sehen? Begründe.\n\nStichworte genügen. Du kannst alles als Text abgeben. Schick deine Lösung bitte vollständig in einer Abgabe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "48aa1e3a-d5d8-51d4-b3a5-5b99b755f778",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe A**\n\nToms Aussage stimmt nur für Gruppe P. Man muss die Unsicherheiten mitbeachten und schauen, ob sich die Bereiche überlappen.\n\n- **Gruppe P (±1°):** Einfallswinkel 39° bis 41°, Reflexionswinkel 42° bis 44°. Die Bereiche überlappen nicht (Lücke von 1°). Die Messung passt also nicht zum Gesetz. Ich würde aber zuerst den Aufbau prüfen und neu messen (z. B. Lot schief eingezeichnet), bevor ich das Gesetz anzweifle.\n- **Gruppe Q (±2°):** Einfallswinkel 38° bis 42°, Reflexionswinkel 41° bis 45°. Die Bereiche überlappen von 41° bis 42°. Die Messung widerspricht dem Gesetz also nicht.\n\n**Aufgabe B**\n\nZeichnung von oben (1 Kästchen = 10 cm):\n- Der Spiegel ist eine waagerechte Linie, O ist die Stelle genau gegenüber der Lampe.\n- Die Lampe T liegt 3 Kästchen vor O, M liegt 5 Kästchen rechts von O.\n- Ich zeichne den Strahl von T nach M und in M das Lot.\n- Den gleich großen Winkel trage ich auf der anderen Seite des Lots ab und verlängere den Strahl, bis er 9 Kästchen vom Spiegel entfernt ist (Flurwand, Reflektor R).\n\nErgebnisse:\n- Einfallswinkel (zum Lot gemessen): etwa **59°**\n- R liegt 15 Kästchen, also **150 cm**, rechts von M.\n- Kontrolle: 3 vom Spiegel weg entsprechen 5 zur Seite, also 9 weg entsprechen 15 zur Seite.\n- Gesetz: **Reflexionsgesetz**. Einfallswinkel = Reflexionswinkel, beide zum Lot gemessen. Einfallender Strahl, Lot und reflektierter Strahl liegen in einer Ebene.\n\n**Aufgabe C**\n\nZeichnung von der Seite: Der Spiegel ist eine senkrechte Linie, der Boden eine waagerechte.\n- K geht durch (am Spiegel | 4 hoch) und (3 davor | 5 hoch).\n- L geht durch (am Spiegel | 8 hoch) und (3 davor | 11 hoch).\n- Beide verlängere ich gestrichelt hinter den Spiegel.\n\nK sinkt dabei um 1 Kästchen je 3 Kästchen, L um 1 Kästchen je 1 Kästchen. Sie schneiden sich **6 Kästchen hinter dem Spiegel in 2 Kästchen Höhe**.\nKontrolle: K: 4 − 6/3 = 2. L: 8 − 6 = 2.\n\n- Das Bild der Spitze liegt 60 cm hinter dem Spiegel. Das Bild der Kerze steht dort auf dem Boden und ist **20 cm hoch**.\n- Da Bild und Gegenstand spiegelsymmetrisch sind, steht die Kerze **60 cm vor dem Spiegel** und ist **20 cm hoch**.\n\n**Aufgabe D**\n\n- **Zur Marke:** Das Bild ist nicht gewandert. Es bleibt 60 cm hinter dem Spiegel, egal wo Ida steht. Die Marke ist aber auf dem Glas, also 60 cm vor dem Bild. Nach dem Schritt trifft ein anderer Lichtstrahl ihr Auge, der an einer anderen Stelle des Spiegels reflektiert wird. Gewandert ist also nur die Stelle auf dem Glas, durch die sie das Bild sieht. Das ist so, wie wenn man durch ein Fenster einen Baum ansieht und zur Seite geht.\n- **Warum hinter dem Spiegel:** Das Licht von der Spitze wird am Spiegel reflektiert und läuft in ihr Auge. Das Gehirn nimmt an, dass Licht geradeaus gekommen ist, und verlängert die Strahlen rückwärts. Diese Verlängerungen schneiden sich in einem Punkt hinter dem Spiegel, und dort sieht sie die Spitze.\n- **Weißes Blatt:** Auf dem Blatt ist **kein Bild** der Kerze zu sehen. Hinter den Spiegel kommt kein Licht von der Kerze, weil es vorne reflektiert wird. Dort schneiden sich nur die gedachten Verlängerungen, nicht wirkliche Strahlen. Das Bild ist virtuell und lässt sich nicht auffangen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung **„Der Spiegel im dunklen Flur“** ist gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Unsicherheit | 3 / 3 | Alle vier Bereiche stimmen: Bei P überlappen sie nicht, bei Q schon. Also passt nur Q zum Gesetz. |\n| **B** Taschenlampe | 3 / 3 | Etwa 59° richtig zum Lot gemessen, Reflektor 150 cm rechts von M, Reflexionsgesetz genannt. |\n| **C** LED-Kerze | 3 / 3 | Bild 60 cm hinter dem Spiegel und 20 cm hoch, Kerze genauso weit davor und genauso hoch. |\n| **D** Idas Marke | 3 / 3 | Das Bild bleibt stehen, nur die Stelle auf dem Glas ändert sich. Auf dem Blatt entsteht kein Bild. |\n\n**Zur Musterlösung:** Dein Weg entspricht ihr in allen Teilen. Die wichtigste Idee in A ist, dass derselbe Unterschied von 3° je nach Unsicherheit etwas anderes bedeutet. Deine Ergänzungen, bei P erst den Aufbau zu prüfen, und der Fenstervergleich in D sind gute Gedanken.\n\nAls Nächstes käme ein neues Thema: **„Hörvorgang im Ohr qualitativ erklären“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "48aa1e3a-d5d8-51d4-b3a5-5b99b755f778",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "48aa1e3a-d5d8-51d4-b3a5-5b99b755f778",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "48aa1e3a-d5d8-51d4-b3a5-5b99b755f778",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a6ad2c6-3e1b-57a9-82a1-e6620a532f5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a6ad2c6-3e1b-57a9-82a1-e6620a532f5c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 16.7
+   }
+  }
+ ]
+}

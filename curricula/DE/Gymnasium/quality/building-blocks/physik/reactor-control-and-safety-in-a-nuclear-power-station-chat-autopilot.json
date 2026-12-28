@@ -1,0 +1,914 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "b14734f5-a85d-5e29-abc0-dc4f2871f532",
+ "label": "reactor-control-and-safety-in-a-nuclear-power-station",
+ "title": "Reaktorregelung und Sicherheit im Kernkraftwerk",
+ "taskId": "b6ceea13-d0b1-5877-b426-e0f2a33a8510",
+ "contentSha256": "sha256:71fd0e947c9a4d03fa2bac0dc1d7467e27eb4363128bea8da03c8cb51e333d99",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 195 the backend offered 68034218-8f3e-5f7f-ae4e-ed057dd4e44e with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "goalChoice: in turn 225 the backend offered 7e719cc2-0866-5267-a252-e7e7ac0d03f1 with AutoPilot on but named no choice; the coach started it at the learner's request",
+  "order reactor-control-and-safety-in-a-nuclear-power-station: goals outside the block became active before its closing task: 861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd, 979e0d0d-8933-4ace-814f-f28060ad280f, af1c3116-5b55-55f5-86da-8c2cfe2c550c, 9738c60c-1ffd-5bcb-91c2-6494ac4806fb, d8b2b349-b83a-5225-a180-1afe205750cd, b3f3f4f7-b5cc-40e1-b57a-3d93649baa61, 3006f8da-978e-5f2d-a006-5d945d073390",
+  "harness: the harness changed during the walk, from conversation 23 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e25d888b06bd2a18f0dcaa586d432828c900081d763bc4dcf14a205a3597d645"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 23,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 19,
+  "sequence": [
+   "lift-and-drag-on-a-wing",
+   "the-greenhouse-effect-and-earth-s-radiation-balance",
+   "the-spectrum-of-colours-produced-by-a-prism",
+   "mixing-colours-on-screen-and-on-paper",
+   "radiation-we-cannot-see",
+   "total-internal-reflection-in-an-optical-fibre",
+   "settling-a-question-and-informing-others",
+   "the-climate-impact-of-electricity-generation",
+   "planets-moons-and-comets-in-the-solar-system",
+   "switching-and-amplification-with-a-transistor",
+   "rotation-in-an-electric-motor",
+   "voltage-from-motion",
+   "identifying-types-of-radiation-using-shielding",
+   "random-decay-and-half-life",
+   "energy-from-nuclear-fission-and-fusion",
+   "radiation-protection-when-sterilising-dressings",
+   "from-atoms-to-quarks",
+   "reactor-control-and-safety-in-a-nuclear-power-station"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 257,
+  "conversations": 39,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-10/autopilot/walk-autopilot-transcript-257.json",
+   "finalSha256": "sha256:9005e79df60443276bfe71fe53e4685019b7256d7c8d62f3ae6a2aa65725c652",
+   "sha256": "sha256:1e6c622dc0e38a77b30d6d205258e4faa6ae6cefd576125f926baec2706d86a6",
+   "bytes": 861263,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 105,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 191,
+   "firstGoalId": "68034218-8f3e-5f7f-ae4e-ed057dd4e44e",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 195
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "68034218-8f3e-5f7f-ae4e-ed057dd4e44e",
+     "completed": true,
+     "turn": 196,
+     "conversation": 33,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+     "completed": true,
+     "turn": 230,
+     "conversation": 38,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+    "979e0d0d-8933-4ace-814f-f28060ad280f",
+    "af1c3116-5b55-55f5-86da-8c2cfe2c550c",
+    "9738c60c-1ffd-5bcb-91c2-6494ac4806fb",
+    "d8b2b349-b83a-5225-a180-1afe205750cd",
+    "b3f3f4f7-b5cc-40e1-b57a-3d93649baa61",
+    "3006f8da-978e-5f2d-a006-5d945d073390"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 226,
+   "conversation": 37,
+   "stoppedAtGoalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 38,
+   "turn": 227,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b6ceea13-d0b1-5877-b426-e0f2a33a8510",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8d8273de46bdfe1330637d5e0ee9b9298bc53aa413fde5d87c404172b2c2b76f",
+    "rubricRevision": "sha256:3159dae945752b0874b8e2bca13834d30a837474aacb5c70155da79b2189366c",
+    "fingerprint": "sha256:8a82bfc22bba785f0448caa863c7a7d63ff5c5c2c5aeeafcf5808057491b32bf",
+    "passedAt": "2026-12-28T00:24:19.790768Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 231,
+   "taskCoverage": 1,
+   "handedInTurn": 232,
+   "evaluatedInTurn": 232,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 232,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 232,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8d8273de46bdfe1330637d5e0ee9b9298bc53aa413fde5d87c404172b2c2b76f",
+    "rubricRevision": "sha256:3159dae945752b0874b8e2bca13834d30a837474aacb5c70155da79b2189366c",
+    "fingerprint": "sha256:8a82bfc22bba785f0448caa863c7a7d63ff5c5c2c5aeeafcf5808057491b32bf",
+    "passedAt": "2026-12-28T00:24:19.790768Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+   "toTitle": "Transistorstromverstärkung selbst experimentell untersuchen",
+   "to": {
+    "block": "investigating-a-transistor-yourself",
+    "unitId": "6c89c751-da3a-5226-8162-7e2fe8584f1a"
+   },
+   "turn": 232,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 195,
+   "goalId": "68034218-8f3e-5f7f-ae4e-ed057dd4e44e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 196,
+   "goalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 225,
+   "goalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 230,
+   "goalId": "b6ceea13-d0b1-5877-b426-e0f2a33a8510",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 232,
+   "goalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 33,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:15:43.454Z",
+   "endedAt": "2026-12-28T00:17:30.757Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 37,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:21:52.466Z",
+   "endedAt": "2026-12-28T00:22:54.848Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 38,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T00:22:55.350Z",
+   "endedAt": "2026-12-28T00:24:25.003Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "68034218-8f3e-5f7f-ae4e-ed057dd4e44e": "Die Funktion eines thermischen Kernreaktors erklären",
+  "7e719cc2-0866-5267-a252-e7e7ac0d03f1": "Kernenergieoptionen mit physikalischen Kriterien bewerten",
+  "b6ceea13-d0b1-5877-b426-e0f2a33a8510": "Ein Reaktor und zwei Optionen",
+  "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd": "Biologische Wirkungen ionisierender Strahlung einordnen",
+  "d8b2b349-b83a-5225-a180-1afe205750cd": "Transistorstromverstärkung selbst experimentell untersuchen",
+  "979e0d0d-8933-4ace-814f-f28060ad280f": "Anwendungen und Risiken ionisierender Strahlung beurteilen",
+  "af1c3116-5b55-55f5-86da-8c2cfe2c550c": "Gesundheitsrisiken physikalischer Technologien beurteilen",
+  "9738c60c-1ffd-5bcb-91c2-6494ac4806fb": "Arbeiten neben der Gammaquelle",
+  "b3f3f4f7-b5cc-40e1-b57a-3d93649baa61": "Elementare Bestandteile der Materie mit Strukturmodellen ordnen",
+  "3006f8da-978e-5f2d-a006-5d945d073390": "Bunte Kugeln für die Ausstellung"
+ },
+ "cost": {
+  "coachUsd": 0.5097,
+  "learnerUsd": 0.0861,
+  "totalUsd": 0.5958
+ },
+ "startedAt": "2026-12-28T00:15:43.454Z",
+ "finishedAt": "2026-12-28T00:24:25.003Z",
+ "transcript": [
+  {
+   "index": 191,
+   "conversation": 33,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Transistorstromverstärkung selbst experimentell untersuchen\n\n**Worum geht es?** Im Modell einer Straßenlaterne steuert ein kleiner Basisstrom I_B den größeren Lampenstrom I_C. Du findest durch eigene Messungen heraus, wievielmal so groß I_C ist (**Stromverstärkung B = I_C : I_B**) und in welchem Bereich dieser Wert gilt.\n\n**Du brauchst**\n- einen npn-Transistor BC337\n- eine Lampe (4,5 V / 60 mA) und eine 4,5-V-Batterie\n- einen festen Widerstand mit 4,7 kΩ und einen einstellbaren bis 50 kΩ\n- zwei Amperemeter, ein Voltmeter und Kabel\n- eine Person, die dich beaufsichtigt\n\n**Aufbau (noch ohne Batterie)**\n\n| Teil | Weg |\n|---|---|\n| Lastkreis | Pluspol → Lampe → Amperemeter für I_C → Kollektor → Emitter → Minuspol |\n| Steuerkreis | Pluspol → 4,7 kΩ → einstellbarer Widerstand → Amperemeter für I_B → Basis → Emitter → Minuspol |\n| Spannungsmessung | Voltmeter zwischen Kollektor und Emitter (U_CE) |\n\n**Vor dem Einschalten**\n- Messbereiche einstellen: Voltmeter mindestens 5 V, I_C mindestens 100 mA, I_B mindestens 1 mA.\n- Die Anschlüsse C, B und E im Datenblatt deines Transistors nachsehen.\n- Den einstellbaren Widerstand auf den größten Wert drehen, damit du mit dem kleinsten Basisstrom beginnst.\n- Den festen 4,7-kΩ-Widerstand nie überbrücken, er schützt die Basis.\n- Die Aufsicht den Aufbau prüfen lassen und erst dann die Batterie anschließen.\n\n**Messen**\n\nStelle nacheinander mindestens drei verschiedene Basisströme ein, zum Beispiel etwa 100, 200 und 400 µA. Notiere jedes Mal I_B, I_C und U_CE. Wiederhole am Ende eine Messung zur Kontrolle.\n\n**Kannst du den Versuch gerade wirklich aufbauen, mit Material und Aufsicht?** Wenn ja, schick mir deine Messwerte, gern mit einem Foto des Aufbaus, und sag mir, was du selbst gemacht hast. Wenn nicht, können wir die Auswertung vorab mit vorgegebenen Werten üben. Das Lernziel ist damit aber noch nicht erreicht, denn dafür musst du selbst messen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "b3f3f4f7-b5cc-40e1-b57a-3d93649baa61"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5
+   }
+  },
+  {
+   "index": 195,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Funktion eines thermischen Kernreaktors erklären\n\nDas Transistor-Ziel bleibt offen, du kannst später dorthin zurückkehren.\n\n**Die Grundidee:** Ein Reaktor macht Wasser heiß, und mit dem Dampf erzeugt das Kraftwerk Strom. Vier Dinge wirken dabei zusammen:\n\n| Bauteil | Aufgabe |\n|---|---|\n| **Brennstoff** (meist Uran) | Kerne werden gespalten. Dabei entstehen Wärme und je 2 bis 3 schnelle Neutronen. |\n| **Moderator** (oft Wasser) | Er bremst die Neutronen, denn langsame spalten Uran-235 viel leichter. |\n| **Steuerstäbe** | Sie schlucken (absorbieren) Neutronen. |\n| **Kühlmittel** (oft dasselbe Wasser) | Es trägt die Wärme fort. |\n\n**Kettenreaktion im Griff:** Die Zahl der Spaltungen pro Sekunde bleibt gleich, wenn im Mittel **genau ein** Neutron je Spaltung die nächste auslöst. Stäbe weiter hinein: Die Reaktion nimmt ab. Stäbe weiter heraus: Sie wächst.\n\n**Wichtig bei der Wärme:** Die Bruchstücke der Kerne sind radioaktiv und erzeugen auch nach dem Ende der Kettenreaktion noch Wärme (**Nachzerfallswärme**).\n\n**Jetzt du: Ein Reaktor mit Graphit und Gas**\n\nIn einem anderen Reaktor steckt das Uran in Blöcken aus Graphit, einer Form von Kohlenstoff. Der Graphit macht die Neutronen langsam. Durch Kanäle in den Blöcken strömt Kohlenstoffdioxid, das die Neutronen kaum beeinflusst. Ein Gebläse treibt das Gas an.\n\n1. Welches Bauteil ist der Moderator, welches das Kühlmittel?\n2. In einer Runde setzen 400 Spaltungen 1000 Neutronen frei. Davon gehen 480 verloren, ohne dass die Steuerstäbe beteiligt sind. Wie viele Neutronen müssen die Steuerstäbe schlucken, damit die Zahl der Spaltungen gleich bleibt?\n3. Das Gebläse fällt aus. Sofort werden die Steuerstäbe ganz hineingeschoben. Warum ist das nötig, und warum genügt es nicht?\n\nBegründe deine Antworten kurz. Wenn dir vorher etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "68034218-8f3e-5f7f-ae4e-ed057dd4e44e",
+      "redirect": true,
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 97
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "68034218-8f3e-5f7f-ae4e-ed057dd4e44e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "68034218-8f3e-5f7f-ae4e-ed057dd4e44e",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "68034218-8f3e-5f7f-ae4e-ed057dd4e44e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 196,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Moderator und Kühlmittel**\n- **Moderator** ist der Graphit, weil er die schnellen Neutronen abbremst. Nur so spalten sie Uran-235 gut.\n- **Kühlmittel** ist das Kohlenstoffdioxid, weil es durch die Kanäle strömt und die Wärme fortträgt. Anders als beim Wasserreaktor sind das hier also zwei verschiedene Stoffe.\n\n**2. Neutronen für die Steuerstäbe**\n\nDamit die Zahl der Spaltungen gleich bleibt, müssen die 400 Spaltungen wieder genau 400 neue auslösen. Ich nehme an, dass jedes dafür übrige Neutron einen Kern spaltet.\n\n- Nach den Verlusten bleiben 1000 − 480 = 520 Neutronen.\n- Gebraucht werden 400.\n- Die Stäbe müssen also 520 − 400 = **120 Neutronen** schlucken.\n\nProbe: 480 + 120 + 400 = 1000. Je Spaltung löst dann im Mittel genau 400 : 400 = 1 Neutron die nächste aus.\n\n**3. Gebläse fällt aus**\n- **Warum nötig:** Ohne Gebläse strömt das Gas kaum noch und trägt viel weniger Wärme fort. Liefe die Kettenreaktion weiter, würde fast die volle Wärme im Reaktor bleiben und er würde überhitzen. Die Stäbe schlucken so viele Neutronen, dass die Kettenreaktion abbricht.\n- **Warum nicht genug:** Die Bruchstücke der gespaltenen Kerne sind radioaktiv und zerfallen weiter. Diese Nachzerfallswärme kann man mit den Steuerstäben nicht abschalten. Deshalb muss weiter gekühlt werden, zum Beispiel mit einem Ersatzgebläse mit Notstrom, sonst können der Brennstoff und die Hüllen mit der Zeit zu heiß werden und beschädigt werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut, alles richtig!** Nach meiner Einschätzung beherrschst du das Lernziel **„Die Funktion eines thermischen Kernreaktors erklären“**, und es ist als erreicht gespeichert.\n\n- **Moderator und Kühlmittel:** Du hast beide nach ihrer Aufgabe zugeordnet und den Unterschied zum Wasserreaktor erkannt.\n- **Neutronenbilanz:** 120 stimmt. Du hast deine Annahme genannt und mit einer Probe geprüft.\n- **Gebläseausfall:** Du hast das Ende der Kettenreaktion klar von der Nachzerfallswärme getrennt, und genau darauf kommt es an.\n\nAls Nächstes ist in diesem Lernabschnitt **1 Lernkarte fällig**. Danach würde es mit **„Biologische Wirkungen ionisierender Strahlung einordnen“** weitergehen.\n\n**Ist es okay, so weiterzumachen, oder hast du noch Fragen zum Reaktor?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "68034218-8f3e-5f7f-ae4e-ed057dd4e44e",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "68034218-8f3e-5f7f-ae4e-ed057dd4e44e",
+      "savedMastery": 1,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 225,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Kernenergieoptionen mit physikalischen Kriterien bewerten**\n\nDie Frage dahinter: Wie kommt man zu einem Urteil, das andere nachprüfen können, obwohl noch nicht alles sicher ist?\n\n**Beispiel:** Eine Station auf dem Mond braucht 40 kW elektrische Leistung, auch in der zweiwöchigen Mondnacht. Zwei Optionen stehen zur Wahl:\n\n| | Batterie mit Alphastrahler | kleiner Reaktor |\n|---|---|---|\n| Leistung je Gerät | 0,1 kW | 40 kW |\n| Masse je Gerät | 45 kg | 6000 kg |\n| Strahlung | bleibt fast ganz in der Hülle | im Betrieb stark, Abschirmung nötig |\n| Kühlung | Abwärme wird über die Oberfläche ins All abgestrahlt | Kühlflächen strahlen Abwärme ins All ab; ob das auf dem Mond jahrelang reicht, ist nur berechnet |\n| Erprobung | Jahrzehnte in Raumsonden | diese Bauart nur in Versuchen auf der Erde |\n\nJemand urteilt so: *„Die Batterie ist besser, sie wiegt nur 45 kg. Außerdem finde ich Reaktoren unheimlich.“*\n\n**Dein erster Versuch:** Was taugt an diesem Urteil nicht, und wie würdest du selbst entscheiden? Es muss noch nicht perfekt sein. Wenn du lieber erst erklärt haben möchtest, wie man so eine Bewertung aufbaut, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+      "expectedStateVersion": 109,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 110
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 2
+   }
+  },
+  {
+   "index": 226,
+   "conversation": 37,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 227,
+   "conversation": 38,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Kernenergieoptionen mit physikalischen Kriterien bewerten**\n\nDu lernst hier, ein Urteil über Kernenergie so zu begründen, dass andere es nachprüfen können. Ein Beispiel zum Einstieg:\n\nEine Station auf dem Mond braucht **40 kW elektrische Leistung**, auch in der zweiwöchigen Mondnacht. Zur Wahl stehen zwei Optionen:\n\n| | Batterie mit Alphastrahler | kleiner Reaktor |\n|---|---|---|\n| Leistung je Gerät | 0,1 kW | 40 kW |\n| Masse je Gerät | 45 kg | 6000 kg |\n| Strahlung | bleibt fast ganz in der Hülle | im Betrieb stark, Abschirmung nötig |\n| Kühlung | Abwärme wird über die Oberfläche ins All abgestrahlt | Kühlflächen strahlen Abwärme ins All ab; ob das auf dem Mond jahrelang reicht, ist nur berechnet |\n| Erprobung | Jahrzehnte in Raumsonden | diese Bauart nur in Versuchen auf der Erde |\n\nJemand urteilt: *„Die Batterie ist besser, sie wiegt nur 45 kg. Außerdem finde ich Reaktoren unheimlich.“*\n\n**Was überzeugt dich an diesem Urteil nicht, und wie würdest du die beiden Optionen stattdessen vergleichen?**\n\nEine erste Idee reicht. Wenn du lieber zuerst erklärt bekommen möchtest, wie man so ein Urteil aufbaut, sag einfach Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d8b2b349-b83a-5225-a180-1afe205750cd"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1
+   }
+  },
+  {
+   "index": 228,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mich stört, dass nur die 45 kg pro Gerät verglichen werden: Für 40 kW bräuchte man 40 / 0,1 = 400 Batterien, also 400 · 45 kg = 18 000 kg, das ist dreimal so viel wie der Reaktor mit 6000 kg, und „unheimlich“ ist kein physikalisches Kriterium. Ich würde beide bei gleicher Leistung nach Masse, Strahlung bzw. Abschirmung (die beim Reaktor noch Masse dazubringt), Kühlung und Erprobung vergleichen.",
+   "coach": [
+    "Richtig, und gut gerechnet. Du vergleichst bei **gleichem Nutzen**, und damit dreht sich das Massenargument um: 18 000 kg Batterien gegen 6000 kg Reaktor. Auch „unheimlich“ hast du zu Recht aussortiert, weil man es nicht nachprüfen kann. Dein Hinweis zur Abschirmung ist wichtig, denn sie kann den Massenvorteil verkleinern.\n\nJetzt fehlt noch dein Urteil. Nimm dieselbe Mondstation:\n\n1. **Belege sortieren:** Was weiß man aus Messung oder Erprobung, was ist nur berechnet, und was bleibt nach den Angaben unbekannt?\n2. **Urteil fällen:** Welche Option wählst du, und unter welcher Bedingung würdest du dich anders entscheiden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 229,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Belege sortieren**\n\n- **Gemessen oder erprobt:** Die Batterie hat sich jahrzehntelang in Raumsonden bewährt, und ihre Strahlung bleibt fast ganz in der Hülle. Den Reaktor dieser Bauart gab es nur in Versuchen auf der Erde, also nicht unter Mondbedingungen.\n- **Nur berechnet:** dass die Kühlflächen des Reaktors auf dem Mond jahrelang reichen.\n- **Unbekannt:** wie schwer die Abschirmung wird und wie zuverlässig der Reaktor auf dem Mond läuft. Bei der Batterie weiß man nach den Angaben nicht, ob 400 Stück nebeneinander ihre Abwärme noch gut loswerden. Erprobt sind ja nur einzelne Geräte in Sonden.\n\n**2. Urteil**\n\nIch würde den **Reaktor** wählen, weil er bei gleichen 40 kW nur 6000 kg statt 18 000 kg wiegt. Es bleiben also 18 000 kg − 6000 kg = 12 000 kg Spielraum für die Abschirmung.\n\nAnders entscheiden würde ich mich,\n- wenn Reaktor und Abschirmung zusammen mehr als 18 000 kg wiegen, die Abschirmung also über 12 000 kg braucht, oder\n- wenn ein längerer Test zeigt, dass die Kühlung nicht reicht.\n\nVielleicht kann man zum Abschirmen auch Mondgestein nehmen, dann müsste man weniger mitbringen. Das steht aber nicht in den Angaben, das ist nur meine Vermutung.",
+   "coach": [
+    "Das ist ein vollständiges, nachprüfbares Urteil. Besonders stark ist deine Schwelle: **12 000 kg für die Abschirmung** macht aus „kommt darauf an“ eine Bedingung, die man prüfen kann. Auch deine Frage zur Abwärme von 400 Batterien ist berechtigt, und deine Vermutung zum Mondgestein hast du sauber als Vermutung gekennzeichnet.\n\nJetzt wendest du das auf einen neuen Fall an.\n\n### Wohin mit dem verbrauchten Brennstoff?\n\nVerbrauchter Brennstoff hat fünf Jahre lang in Wasser gekühlt. Er strahlt weiter und gibt noch Wärme ab. Nun gibt es zwei Optionen für die nächsten Jahrzehnte.\n\n| | im Wasserbecken lassen | in trockene Behälter füllen |\n|---|---|---|\n| Brennstoff | 800 t im Becken | 10 t je Behälter |\n| Wärme | 1600 kW im Becken | 20 kW je Behälter |\n| Abschirmung | eine tiefe Wasserschicht schirmt die Strahlung ab | dicke Behälterwände schirmen die Strahlung ab |\n| Erfahrung | rund 60 Jahre | rund 40 Jahre |\n\n**a)** Pavel sagt: „Im Behälter entsteht viel weniger Wärme, also ist er besser.“ Prüfe den Vergleich. Bewerte dann beide Optionen nach ihrer Abschirmung und der bisherigen Erfahrung. Was ist gemessen, was ist unsicher? Schreib ein Urteil mit einer Bedingung.\n\n**b)** Nenne eine nützliche und eine schädliche Folge, die die Entdeckung der Kernspaltung für die Gesellschaft hatte. Erkläre, warum die Physik allein nicht entscheidet, wie Menschen die Kernspaltung nutzen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 230,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vergleich prüfen**\n\nPavel vergleicht 20 kW für 10 t mit 1600 kW für 800 t, also verschiedene Mengen. Pro Tonne gerechnet:\n\n- Becken: 1600 kW / 800 t = 2 kW pro t\n- Behälter: 20 kW / 10 t = 2 kW pro t\n\nZur Probe: Für 800 t braucht man 800 / 10 = 80 Behälter, und 80 · 20 kW = 1600 kW. Die Wärme ist also genau gleich. Durch das Umfüllen entsteht nicht weniger Wärme, sie verteilt sich nur auf 80 Behälter.\n\n**Abschirmung:** Beide schirmen ab, das Becken mit Wasser und der Behälter mit dicken Wänden. Beim Becken muss aber genug Wasser drin bleiben, und soweit ich weiß, muss man es auch kühlen, zum Beispiel mit Pumpen. Die Behälterwand braucht kein Nachfüllen, und die Wärme geht vermutlich einfach an die Luft. Das steht allerdings nicht in der Tabelle, das ist mein Vorwissen.\n\n**Erfahrung:** Das Becken hat rund 60 Jahre, der Behälter rund 40 Jahre. Beides ist lang, beim Becken aber länger.\n\n**Gemessen und unsicher:** Aus Erfahrung weiß man, wie sich beide über 40 bzw. 60 Jahre verhalten haben. Die Wärmewerte nehme ich als gegeben, die Tabelle sagt nicht, ob sie gemessen oder berechnet sind. Unsicher ist, ob Becken, Behälterwände, Dichtungen und der Brennstoff selbst noch viel länger halten.\n\n**Urteil:** Ich würde in trockene Behälter füllen, weil man dabei weniger vom laufenden Betrieb abhängt. Die Bedingung ist, dass man die Behälter regelmäßig auf Dichtheit prüfen kann und jeder seine 20 kW sicher abgibt. Wenn nicht, würde ich den Brennstoff im Becken lassen.\n\n**b) Folgen**\n\n- Nützlich: Kernkraftwerke liefern Strom und stoßen dabei wenig CO₂ aus.\n- Schädlich: Es wurden Atombomben gebaut und 1945 auf Hiroshima und Nagasaki abgeworfen.\n\nDie Physik erklärt, was bei der Spaltung passiert und wie viel Energie frei wird. Sie sagt aber nicht, wofür man das nutzen *soll* oder welches Risiko man in Kauf nehmen will. Das hängt davon ab, was Menschen wichtig ist, und wird zum Beispiel politisch entschieden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**„Kernenergieoptionen mit physikalischen Kriterien bewerten“ hast du gemeistert, und das ist gespeichert.**\n\n- **Fairer Vergleich:** Du hast auf dieselbe Menge Brennstoff umgerechnet (beide Male 2 kW pro Tonne) und mit den 80 Behältern die Probe gemacht. Damit ist Pavels Argument widerlegt.\n- **Belege und Unsicherheit:** Du hast Erfahrung von offenen Fragen zur Haltbarkeit getrennt und dein Vorwissen als solches gekennzeichnet. Es stimmt: Becken brauchen Wasser und Kühlung, trockene Behälter geben ihre Wärme ohne Pumpen an die Luft ab.\n- **Urteil und Gesellschaft:** Dein Urteil hat eine überprüfbare Bedingung. Du hast auch klar getrennt, was die Physik erklärt und was Menschen entscheiden müssen.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Ein Reaktor und zwei Optionen“**. Sie läuft wie eine schriftliche Arbeit: Du bekommst alle Teile auf einmal, bearbeitest sie ohne Hilfe und gibst einmal ab.\n\n**Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+      "savedMastery": 1,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b6ceea13-d0b1-5877-b426-e0f2a33a8510",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b6ceea13-d0b1-5877-b426-e0f2a33a8510",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 231,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ein Reaktor und zwei Optionen**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab.\n\n---\n\nEin Protokoll zeigt eine Stunde im Betrieb eines Reaktors. In seinem Schema stehen Stäbe mit Uran im Wasser, dazwischen Steuerstäbe. Das Wasser ist Moderator und Kühlmittel zugleich.\n\n| Zeit | Spaltungen pro Sekunde |\n|---|---|\n| Minute 0 bis 10 | bleiben gleich |\n| Minute 10 bis 30 | werden immer mehr |\n| Minute 30 bis 60 | bleiben gleich, auf dem höheren Wert |\n\n**A.** Im einfachen Modell ändern nur die Steuerstäbe die Zahl der Neutronen. Wann wurden sie bewegt und in welche Richtung? Begründe mit den Neutronen. Was muss das Kühlmittel nach Minute 30 anders leisten als am Anfang?\n\n**B.** Später bricht ein Rohr, und alles Wasser läuft aus. Levin sagt: „Ohne Wasser hört die Kettenreaktion von selbst auf. Damit ist die Gefahr vorbei.“ Prüfe beide Sätze. Begründe mit den Neutronen und mit der Wärme.\n\n**C.** Ein Land will auch in Zukunft 900 MW elektrische Leistung aus Kernenergie. Es kann ein altes Kraftwerk weiter betreiben (L) oder neue kleine Kraftwerke bauen (N).\n\n| | L: altes Kraftwerk | N: neues Kraftwerk |\n|---|---|---|\n| Leistung je Kraftwerk | 900 MW | 300 MW |\n| verbrauchter Brennstoff je Kraftwerk und Jahr | 18 t | 9 t |\n| Kühlung nach dem Abschalten | Pumpen, die Strom brauchen | Wasser strömt laut Rechnung von selbst |\n| Erfahrung | 38 Jahre Betrieb | noch keines gebaut |\n\nAyla sagt: „Beim Abfall ist N besser, denn es hinterlässt nur halb so viel verbrauchten Brennstoff.“ Prüfe das. Bei wie vielen Tonnen je neuem Kraftwerk und Jahr wären beide Optionen gleich gut?\n\n**D.** Welche Option empfiehlst du? Vergleiche dazu L und N an zwei weiteren physikalischen Kriterien aus der Tabelle. Sag auch, wie sicher die Angaben sind und was dein Urteil ändern könnte.\n\n---\n\nDu kannst alles als Text abgeben. Stichworte genügen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b6ceea13-d0b1-5877-b426-e0f2a33a8510",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 232,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Steuerstäbe**\n\n- **Minute 10:** Die Stäbe werden ein Stück **herausgezogen**. Sie schlucken dann weniger Neutronen, also lösen mehr Neutronen neue Spaltungen aus. Pro Spaltung folgt im Schnitt mehr als eine weitere, deshalb werden es immer mehr.\n- **Minute 30:** Die Stäbe werden wieder **hineingeschoben**, bis pro Spaltung im Schnitt genau eine neue folgt. Dann bleibt die Zahl gleich, aber auf dem höheren Wert. Im einfachen Modell ist das wieder die alte Stellung.\n- **Kühlmittel:** Nach Minute 30 gibt es mehr Spaltungen pro Sekunde, also mehr Wärme pro Sekunde. Das Wasser muss mehr Wärme pro Sekunde abführen, zum Beispiel indem mehr Wasser pro Sekunde durchfließt.\n\n**B. Levins Sätze**\n\n- **Satz 1 stimmt** (in diesem Reaktor): Ohne Wasser fehlt der Moderator. Die Neutronen werden nicht mehr abgebremst, und schnelle Neutronen spalten das Uran hier viel seltener. Die Kettenreaktion bricht ab.\n- **Satz 2 ist falsch:** Die Spaltprodukte in den Stäben sind radioaktiv und zerfallen weiter. Dabei entsteht Nachwärme, auch ohne Kettenreaktion. Mit dem Wasser fehlt auch das Kühlmittel. Die Stäbe können sich überhitzen und schmelzen, und radioaktive Stoffe können freiwerden.\n\n**C. Aylas Vergleich**\n\nSie vergleicht je Kraftwerk, aber die Leistungen sind verschieden. Für 900 MW braucht man 900 / 300 = **3 neue Kraftwerke**.\n\n- L: 18 t pro Jahr\n- N: 3 · 9 t = 27 t pro Jahr\n\nN hinterlässt also nicht halb so viel, sondern 9 t mehr, das 1,5-Fache. Aylas Aussage ist falsch.\n\nGleich gut wären beide beim Abfall, wenn 3 · x = 18 t, also **x = 6 t je neuem Kraftwerk und Jahr**.\n\n**D. Empfehlung**\n\n- **Kühlung nach dem Abschalten:** L braucht Pumpen und damit Strom. Fällt der aus, fehlt die Kühlung. Bei N strömt das Wasser von selbst, das wäre ein Vorteil, ist aber **nur berechnet**.\n- **Erfahrung:** L läuft seit 38 Jahren, da kennt man das Verhalten aus dem Betrieb. Von N ist noch keines gebaut. Unsicher ist bei L, wie lange das alte Material noch hält.\n\n**Urteil:** Ich empfehle **L**, also das alte Kraftwerk weiter zu betreiben. Es ist erprobt und hinterlässt bei gleicher Leistung weniger verbrauchten Brennstoff. Meine Bedingung ist, dass Prüfungen zeigen, dass die alten Teile noch sicher sind, und dass die Pumpen auch bei Stromausfall eine Notstromversorgung haben.\n\n**Sicherheit der Angaben:** Die 38 Jahre sind Erfahrung. Die Werte zu N können höchstens geplant oder berechnet sein, weil es noch keines gibt. Die Tonnen sagen außerdem nichts darüber, wie stark oder wie lange der Abfall strahlt.\n\n**Ändern würde ich mein Urteil**, wenn das alte Kraftwerk bei Prüfungen Schäden zeigt. Oder wenn ein gebautes N-Kraftwerk im Test beweist, dass die Kühlung ohne Strom wirklich funktioniert. Dann könnte mir die Sicherheit wichtiger sein als die 9 t mehr Abfall.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\n**„Ein Reaktor und zwei Optionen“ ist nach meiner Bewertung gemeistert und gespeichert.** Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Das hast du gezeigt |\n|---|---|---|\n| **A** | 3/3 | Stäbe bei Minute 10 heraus und bei Minute 30 wieder hinein, mit den Neutronen begründet. Das Kühlmittel muss mehr Wärme pro Sekunde abführen. |\n| **B** | 3/3 | Satz 1 mit dem fehlenden Moderator bestätigt, Satz 2 mit der Nachwärme der Spaltprodukte widerlegt. |\n| **C** | 3/3 | Bei gleicher Leistung verglichen (27 t gegen 18 t) und die 6 t bestimmt. |\n| **D** | 3/3 | Begründete Empfehlung, zwei Kriterien, Sicherheit der Angaben eingeschätzt und klare Bedingungen für ein anderes Urteil. |\n\n**Zur Musterlösung:** Sie empfiehlt wie du vorläufig L und würde das Urteil ändern, wenn ein Versuch an einer gebauten Anlage zeigt, dass N ohne Pumpen kühlt. Auch eine Empfehlung für N wäre möglich gewesen, wenn man die Kühlung höher gewichtet und verlangt, dass ein solcher Versuch zuerst gelingt.\n\nStark fand ich deinen Hinweis, dass die Tonnen nichts darüber sagen, **wie stark und wie lange** der Abfall strahlt. Das zeigt eine echte Grenze des Vergleichs.\n\nAls Nächstes käme **„Transistorstromverstärkung selbst experimentell untersuchen“**. Dabei baust du unter Aufsicht selbst eine Schaltung auf und misst daran.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b6ceea13-d0b1-5877-b426-e0f2a33a8510",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b6ceea13-d0b1-5877-b426-e0f2a33a8510",
+      "expectedStateVersion": 111,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b6ceea13-d0b1-5877-b426-e0f2a33a8510",
+      "savedMastery": 1,
+      "stateVersion": 112,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d8b2b349-b83a-5225-a180-1afe205750cd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 12.5
+   }
+  }
+ ]
+}

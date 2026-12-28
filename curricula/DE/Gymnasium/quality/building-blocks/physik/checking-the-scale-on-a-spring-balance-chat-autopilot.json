@@ -1,0 +1,1185 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "3ffcd243-5853-59ab-9be7-32d95efb78f9",
+ "label": "checking-the-scale-on-a-spring-balance",
+ "title": "Die Skala eines Federkraftmessers prüfen",
+ "taskId": "4fa094e5-b4ca-5daa-b054-f276fadcbea6",
+ "contentSha256": "sha256:260da03c667e4a9b8db1ba63a7862b264c14015ec2a7685e9d256882f30cc416",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 28 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c300a9c773f1fa0ff5f553526628b43c577d23e950bb2c68ee123cf0b1fe86b2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 28,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 18,
+  "sequence": [
+   "inertia-and-changes-in-motion",
+   "combining-forces-using-arrows-drawn-to-scale",
+   "drawing-velocity-arrows-from-a-sequence-of-images",
+   "mass-and-weight",
+   "pressure-in-liquids-and-gases-at-rest",
+   "upthrust-from-displaced-water-or-gas",
+   "checking-the-scale-on-a-spring-balance",
+   "friction-and-air-resistance-when-sledging",
+   "the-turning-effect-of-a-force",
+   "force-and-distance-in-levers-and-pulley-systems",
+   "gas-pressure-in-a-rigid-container-as-the-gas-heats-up",
+   "energy-in-melting-and-vaporisation",
+   "charging-by-friction-and-conservation-of-charge",
+   "measuring-the-current-through-a-lamp-and-the-voltage-across-it",
+   "lenses-and-choosing-the-right-glasses",
+   "the-objective-lens-and-eyepiece-of-a-telescope",
+   "laser-light-and-risks-to-the-eye",
+   "resistance-and-the-current-voltage-curve-of-a-lamp"
+  ],
+  "leftOpen": [
+   "Lernkarten zu Spannung, Stromstärke und Widerstand"
+  ],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 37,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-8/autopilot/walk-autopilot-transcript-194.json",
+   "finalSha256": "sha256:68d891ce0e0179a2b61411d78375f859d3d54a422a42f1fb0b83d146097e28fb",
+   "sha256": "sha256:70cbdbf7fccd79b556f93b5c9d07529979b63b12c4f2f73995fdd70c035457da",
+   "bytes": 601944,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 65,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 57,
+   "firstGoalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+   "chosenBy": "backend",
+   "startedInTurn": 56
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+     "completed": true,
+     "turn": 60,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d3c153b9-e09b-5668-8386-73105546a7c1",
+     "completed": true,
+     "turn": 63,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+     "completed": true,
+     "turn": 68,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ad62f563-4fee-5399-8d9c-03a214658aa9",
+     "completed": true,
+     "turn": 71,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 64,
+   "conversation": 13,
+   "stoppedAtGoalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 65,
+   "newLearningSession": true,
+   "resumedAtGoalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4fa094e5-b4ca-5daa-b054-f276fadcbea6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:46606550df5f8cf4d53f4ed3301ceddcac9f1b601b4f4de49ba34b75117e3672",
+    "rubricRevision": "sha256:5fb94319ac2957fe514469b18a299653bcdcb7372b2568aa45b9ca1bec6f1b58",
+    "fingerprint": "sha256:e801093c3f10e10e9a4be1993a68e27a8bafe3e1880009d5f9140b497f7328aa",
+    "passedAt": "2026-12-27T17:20:06.538574Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 72,
+   "taskCoverage": 1,
+   "handedInTurn": 73,
+   "evaluatedInTurn": 73,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 73,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 73,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:46606550df5f8cf4d53f4ed3301ceddcac9f1b601b4f4de49ba34b75117e3672",
+    "rubricRevision": "sha256:5fb94319ac2957fe514469b18a299653bcdcb7372b2568aa45b9ca1bec6f1b58",
+    "fingerprint": "sha256:e801093c3f10e10e9a4be1993a68e27a8bafe3e1880009d5f9140b497f7328aa",
+    "passedAt": "2026-12-27T17:20:06.538574Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "581c0766-b84b-54cb-b8b6-375310329a41",
+   "toTitle": "Reibung als Kontaktkraft deuten",
+   "to": {
+    "block": "friction-and-air-resistance-when-sledging",
+    "unitId": "2b7c2bd9-3469-57f4-9e1b-e3eeb4840e82"
+   },
+   "turn": 73,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 56,
+   "goalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 60,
+   "goalId": "d3c153b9-e09b-5668-8386-73105546a7c1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 63,
+   "goalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 68,
+   "goalId": "ad62f563-4fee-5399-8d9c-03a214658aa9",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 71,
+   "goalId": "4fa094e5-b4ca-5daa-b054-f276fadcbea6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 73,
+   "goalId": "581c0766-b84b-54cb-b8b6-375310329a41",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:16:30.599Z",
+   "endedAt": "2026-12-27T17:17:55.450Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T17:17:55.902Z",
+   "endedAt": "2026-12-27T17:20:11.813Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "da26294f-4316-5bd5-a37a-bd89397b3b8b": "Physikalische Aussagen empirisch überprüfen",
+  "d3c153b9-e09b-5668-8386-73105546a7c1": "Experimente planen und Messdaten auswerten",
+  "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83": "Kraft und Verformung experimentell untersuchen",
+  "ad62f563-4fee-5399-8d9c-03a214658aa9": "Experimentelle Untersuchungen fachgerecht dokumentieren",
+  "4fa094e5-b4ca-5daa-b054-f276fadcbea6": "Kraftmesser aus einer Gummikordel",
+  "581c0766-b84b-54cb-b8b6-375310329a41": "Reibung als Kontaktkraft deuten",
+  "886b8f0e-d654-572b-8940-9b0a6d3d3ee5": "Fähre und Heißluftballon",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.7572,
+  "learnerUsd": 0.1782,
+  "totalUsd": 0.9354
+ },
+ "startedAt": "2026-12-27T17:16:30.599Z",
+ "finishedAt": "2026-12-27T17:20:11.813Z",
+ "transcript": [
+  {
+   "index": 56,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nDie Fähre darf noch 50 cm − 30 cm = 20 cm = 0,2 m tiefer eintauchen. Weil die Seiten senkrecht sind, ist das zusätzlich eingetauchte Stück ein Quader:\nV = 5 m · 4 m · 0,2 m = 4 m³\nDas sind 4 m³ · 1000 kg/m³ = **4000 kg** zusätzlich verdrängtes Wasser.\nBegründung: Die Fähre schwimmt vorher und nachher, also ist der Auftrieb immer so groß wie die gesamte Gewichtskraft. Die Gewichtskraft der Ladung (ca. 40 000 N) muss deshalb genau durch den zusätzlichen Auftrieb ausgeglichen werden, also durch die Gewichtskraft von 4000 kg Wasser. Also darf man 4000 kg zuladen.\n\nIm Meer liegt sie **weniger tief**. Die Gewichtskraft bleibt gleich, also muss auch der Auftrieb gleich bleiben. Meerwasser hat eine größere Dichte, deshalb reicht dafür ein kleineres verdrängtes Volumen.\nZur Kontrolle: Vorher waren es 20 m² · 0,3 m = 6 m³, also 6000 kg, mit Zuladung 10 000 kg. Im Meer: 10 000 kg : 1030 kg/m³ ≈ 9,71 m³, das ergibt 9,71 : 20 ≈ 0,486 m, also etwa 48,5 cm statt 50 cm.\n\n**B.**\n- Es stimmt nur beim **Eintauchen**, also vom ersten Berühren der Wasseroberfläche, bis der Stein ganz unter Wasser ist. Dabei verdrängt er immer mehr Wasser, und der Auftrieb wächst.\n- Danach stimmt es **nicht**, bis kurz über den Grund: Er verdrängt immer gleich viel Wasser, also bleibt der Auftrieb gleich. Der Druck wächst zwar, aber oben und unten am Stein um gleich viel. Der Druckunterschied, der den Auftrieb macht, bleibt deshalb gleich. (Dabei nehme ich an, dass das Wasser unten praktisch nicht dichter ist.)\n\n**C.**\nAuftrieb = Gewichtskraft der verdrängten Außenluft: 2500 m³ · 1,20 kg/m³ = 3000 kg, also ca. 30 000 N.\nDer Ballon schwebt, also muss die gesamte Gewichtskraft auch 30 000 N sein, die Gesamtmasse also 3000 kg.\nHeiße Luft: 3000 kg − 600 kg = **2400 kg**\nPro Kubikmeter: 2400 kg : 2500 m³ = 0,96 kg/m³. Also passt das **rote Gerät**.\nProbe blau: 2500 · 1,08 = 2700 kg, mit den 600 kg sind das 3300 kg (ca. 33 000 N). Das ist mehr als der Auftrieb, der Ballon würde sinken.\n\n**D.**\nRuna hat **nicht** recht. Der Ballon ist gleich groß und in derselben Höhe, er verdrängt also genauso viel Außenluft mit derselben Dichte. Der Auftrieb bleibt bei ca. 30 000 N.\nEr steigt, weil die **Gewichtskraft kleiner** geworden ist: Die heißere Luft dehnt sich aus, ein Teil strömt unten heraus, und im Ballon ist jetzt weniger Masse. Damit ist der Auftrieb größer als die Gewichtskraft, und es bleibt eine Kraft nach oben übrig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist „Fähre und Heißluftballon“ damit erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Fähre | 3 / 3 | 4000 kg aus dem zusätzlich verdrängten Wasser, mit der Gewichtskraft der Ladung begründet. Im Meer liegt sie weniger tief, weil wegen der größeren Dichte weniger Volumen reicht. |\n| **B** Stein | 3 / 3 | Emil hat beim Eintauchen recht. Ist der Stein ganz untergetaucht, bleibt der Auftrieb gleich. |\n| **C** Messgeräte | 3 / 3 | Rotes Gerät, begründet über das Kräftegleichgewicht. Heiße Luft: 2400 kg. |\n| **D** Steigen | 3 / 3 | Der Auftrieb bleibt gleich. Die Gewichtskraft sinkt, weil Luft herausströmt. |\n\nDeine Lösung stimmt in allen Ergebnissen und im Gedankengang mit der Musterlösung überein. Darüber hinaus hast du in A die neue Eintauchtiefe im Meer berechnet (etwa 48,5 cm) und in C mit dem blauen Gerät die Gegenprobe gemacht. Beides war nicht verlangt.\n\nAls Nächstes kommt „Physikalische Aussagen empirisch überprüfen“.\n\n**Sollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "886b8f0e-d654-572b-8940-9b0a6d3d3ee5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "886b8f0e-d654-572b-8940-9b0a6d3d3ee5",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "886b8f0e-d654-572b-8940-9b0a6d3d3ee5",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Physikalische Aussagen empirisch überprüfen\n\nStell dir vor, du baust dir selbst einen Kraftmesser: eine Feder mit einer Skala daneben. Je stärker du ziehst, desto länger wird die Feder. Aber kannst du ihm trauen? **Zeigt er bei derselben Last nach fünf Minuten noch dasselbe an wie am Anfang?**\n\nIn der Physik klärt man so etwas durch Messen und Beobachten, in vier Schritten: **Fragestellung → Hypothese → Experiment → Bestätigung oder Widerlegung.** Die Fragestellung steht oben schon.\n\n**Was wäre deine Hypothese, und wie würdest du sie prüfen?** Schreib auch dazu, bei welchem Messergebnis du sagen müsstest: „Meine Vermutung war falsch.“\n\nEine erste Idee reicht, sie muss nicht perfekt sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "581c0766-b84b-54cb-b8b6-375310329a41"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "581c0766-b84b-54cb-b8b6-375310329a41"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Hypothese: Der Kraftmesser zeigt bei derselben Last nach fünf Minuten noch dasselbe an wie am Anfang. Zum Prüfen würde ich z. B. eine volle Wasserflasche dranhängen, sofort und nach fünf Minuten die Skala ablesen, und wenn sich der Wert um mehr als die Ablesegenauigkeit (etwa 1 mm) geändert hat, war meine Vermutung falsch.",
+   "coach": [
+    "Das ist stark. Deine Hypothese kann an einer Messung scheitern, und du hast **vor** dem Versuch festgelegt, wann sie falsch ist: bei mehr als etwa 1 mm Änderung. Genau das unterscheidet sie von einem Satz wie „Mein Kraftmesser ist gut“.\n\nJetzt kommt der letzte Schritt, das Auswerten, an einem neuen Beispiel:\n\nAm Bootsanleger sagt Mika: **„Seile sind nass länger als trocken.“** Ein Versuch mit einem alten Hanfseil ergibt:\n\n- trocken: 200,0 cm\n- danach nass: 196,5 cm\n- Genauigkeit des Maßbands: 0,5 cm\n\n1. Was folgt aus diesem Ergebnis für Mikas Aussage, und warum?\n2. Mika sagt nun: „Dann ist bewiesen, dass **alle** Seile nass kürzer werden.“ Was antwortest du darauf?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Das Ergebnis widerlegt Mikas Aussage, zumindest für dieses Seil. Sie sagt, nass sei das Seil länger, gemessen wurde aber nass kürzer: 196,5 cm − 200,0 cm = −3,5 cm. Die 3,5 cm sind viel mehr als die Messgenauigkeit von 0,5 cm, also liegt das nicht nur am Ablesen. Schon ein Gegenbeispiel reicht, damit „Seile sind nass länger“ so allgemein nicht stimmt.\n\n2. Nein, das ist nicht bewiesen. Wir haben nur ein altes Hanfseil einmal gemessen. Andere Seile, zum Beispiel aus Nylon oder anderen Kunststoffen, oder neue Seile könnten sich anders verhalten. Ein einzelner Versuch kann eine „alle“-Aussage widerlegen, aber nicht beweisen. Man müsste viele Seile aus verschiedenen Materialien testen, und auch dann wäre man nur sicherer, aber nicht ganz sicher.",
+   "coach": [
+    "Beides ist richtig und sauber begründet. Du hast den Unterschied mit der Messgenauigkeit verglichen und erkannt: Ein zuverlässiges Gegenbeispiel kann eine „alle“-Aussage widerlegen, aber ein passender Versuch kann sie nicht beweisen.\n\nZwei Dinge fehlen noch: Die **Fragestellung** hatte bisher ich vorgegeben, und bei beiden Seil-Fragen ging es nicht um einen Versuch, der zu deiner eigenen Hypothese **passt**. Deshalb noch eine letzte Aufgabe:\n\nDir fällt beim Festmachen am Steg auf: Den Knoten im trockenen Hanfseil bekommst du leicht auf, nach dem Regen kaum noch.\n\n1. Mach daraus eine **Fragestellung**, die ein Versuch beantworten kann, und stelle eine **Hypothese** auf.\n2. Angenommen, dein Versuch geht genau so aus, wie du vermutet hast: **Was darfst du dann sagen, und was noch nicht?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Fragestellung:** Lässt sich derselbe Knoten in einem Hanfseil nass schwerer lösen als trocken?\n\n**Hypothese:** Ja, nass braucht man mehr Kraft, um ihn aufzubekommen.\n\n**Versuch:** Ich knote mehrere gleiche Stücke vom selben Hanfseil auf die gleiche Art und ziehe jeden Knoten mit demselben Gewicht fest. Die Hälfte lege ich z. B. 10 Minuten ins Wasser, die andere bleibt trocken. Dann messe ich mit dem Federkraftmesser, bei welcher Kraft sich die Schlaufe des Knotens aufziehen lässt. Widerlegt wäre meine Hypothese, wenn die nassen Knoten nicht mehr Kraft brauchen als die trockenen, oder wenn der Unterschied nicht größer ist als die Schwankung zwischen gleich behandelten Knoten.\n\n2. **Was ich sagen darf:** Das Ergebnis passt zu meiner Hypothese und stützt sie. Bei diesem Hanfseil, diesem Knoten und unter diesen Bedingungen ließ sich der nasse Knoten schwerer lösen.\n\n**Was ich noch nicht sagen darf:** dass es bewiesen ist oder dass es für alle Seile und alle Knoten gilt. Ein Nylonseil oder ein anderer Knoten könnte sich anders verhalten. Auch *warum* das so ist, weiß ich damit noch nicht. Dass die Fasern quellen und sich dadurch fester aneinanderdrücken, wäre nur eine neue Vermutung, die ich extra prüfen müsste.",
+   "coach": [
+    "Sehr gut. **„Physikalische Aussagen empirisch überprüfen“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- Du hast selbst eine Fragestellung und prüfbare Hypothesen formuliert und vorher festgelegt, welches Ergebnis sie widerlegen würde.\n- Dein Knotenversuch ist gut geplant: gleiche Seilstücke, gleicher Knoten, gleich festgezogen, nur nass oder trocken ist verschieden. Auch die Schwankung zwischen gleich behandelten Knoten zu beachten, war stark.\n- Du hast klar getrennt: Ein passendes Ergebnis **stützt** eine Hypothese, **beweist** sie aber nicht. Und **ob** etwas passiert, erklärt noch nicht, **warum**.\n\nAls Nächstes käme **„Experimente planen und Messdaten auswerten“**. Das knüpft direkt an das an, was du gerade gemacht hast.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d3c153b9-e09b-5668-8386-73105546a7c1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d3c153b9-e09b-5668-8386-73105546a7c1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Experimente planen und Messdaten auswerten\n\nBisher ging es darum, ob eine Aussage prüfbar ist. Jetzt geht es darum, den Versuch so zu bauen, dass das Ergebnis wirklich eine Antwort gibt, und dann aus den Zahlen etwas herauszulesen.\n\nDie wichtigste Regel beim Planen: **Nur eine Größe wird verändert, alles andere bleibt gleich.** Sonst weißt du am Ende nicht, woran ein Unterschied lag.\n\nHier deine Aufgabe, zunächst nur das Planen:\n\nEin Mondkoffer wird mit einem Gummigurt verschlossen. Das Team fragt: **Dehnt sich ein breiter Gurt weniger als ein schmaler?**\n\n1. **Versuch:** Was änderst du, was bleibt gleich, was misst du?\n2. **Auswertung:** Plane sie, bevor du Messwerte siehst. Welche Spalten braucht deine Tabelle in der Tabellenkalkulation? Mit welcher Formel berechnest du den Mittelwert?\n3. **Diagramm:** Welches wählst du, was kommt auf welche Achse, und woran liest du darin die Antwort ab?\n\nDie Messwerte bekommst du danach. Wenn du erst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d3c153b9-e09b-5668-8386-73105546a7c1",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d3c153b9-e09b-5668-8386-73105546a7c1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Versuch**\n\n- **Ich ändere:** nur die Breite des Gurts, z. B. 1 cm, 2 cm und 3 cm.\n- **Gleich bleibt:** Material und Dicke, die Länge ohne Last (markierte Strecke von 20,0 cm), das angehängte Gewicht (z. B. eine volle 1-Liter-Flasche), die Art der Befestigung und die Wartezeit bis zum Ablesen (z. B. 30 s). Die Gurte sollten auch alle gleich alt bzw. unbenutzt sein.\n- **Ich messe:** die Länge der markierten Strecke ohne und mit Gewicht. Die Dehnung ist: Länge mit Last − Länge ohne Last.\n\nJede Breite messe ich dreimal und lasse den Gurt dazwischen kurz entspannen.\n\n**2. Auswertung (Tabellenkalkulation)**\n\n| A | B | C | D | E | F |\n|---|---|---|---|---|---|\n| Breite in cm | Länge ohne Last in cm | Dehnung 1 in cm | Dehnung 2 in cm | Dehnung 3 in cm | Mittelwert in cm |\n\nJede Dehnung ist die Länge mit Last minus B. In F2 steht `=MITTELWERT(C2:E2)`, das ziehe ich nach unten.\n\n**3. Diagramm**\n\nEin Punktdiagramm: auf die x-Achse die Breite in cm (das, was ich ändere), auf die y-Achse die mittlere Dehnung in cm (das, was ich messe).\n\nLiegen die Punkte bei größerer Breite tiefer, dehnt sich der breitere Gurt weniger. Liegen sie etwa gleich hoch, hat die Breite keinen erkennbaren Einfluss. Der Unterschied muss dabei größer sein als die Schwankung zwischen den drei Messungen und als die Ablesegenauigkeit (etwa 0,1 cm).",
+   "coach": [
+    "Der Plan ist sehr gut. Du änderst nur die Breite, hältst alles Wichtige gleich und hast Tabelle, Formel und Diagramm festgelegt, bevor es Zahlen gibt. Auch dass du den Unterschied an der Schwankung misst, ist genau richtig.\n\nJetzt zur Auswertung. Bei einem solchen Versuch (mit anderen Breiten als in deinem Plan) gab es diese Dehnungen:\n\n| Breite | Dehnung 1 | Dehnung 2 | Dehnung 3 |\n|---|---|---|---|\n| 2 cm | 6,0 cm | 6,3 cm | 6,0 cm |\n| 4 cm | 3,1 cm | 2,9 cm | 3,0 cm |\n\nEin dritter Gurt ist **6 cm** breit und dehnt sich um **2,0 cm** (einzelne Messung).\n\n1. Bilde die beiden Mittelwerte und beantworte die Frage des Teams.\n2. Wie ändert sich die Dehnung, wenn du die Breite **verdoppelst** oder **verdreifachst**?\n3. Stelle eine **Formel** auf, die aus der Breite die Dehnung vorhersagt. Wie würdest du sie in die Tabellenkalkulation schreiben? Berechne die Vorhersage für alle drei Breiten und vergleiche sie mit den Messwerten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d3c153b9-e09b-5668-8386-73105546a7c1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Mittelwerte**\n\n- 2 cm: (6,0 + 6,3 + 6,0) : 3 = 18,3 : 3 = **6,1 cm**\n- 4 cm: (3,1 + 2,9 + 3,0) : 3 = 9,0 : 3 = **3,0 cm**\n\nJa, der breitere Gurt dehnt sich weniger. Der Unterschied von 3,1 cm ist viel größer als die Schwankung zwischen den Messungen (höchstens 0,3 cm).\n\n**2. Verdoppeln und Verdreifachen**\n\n- Von 2 auf 4 cm (doppelte Breite): 6,1 → 3,0 cm, also etwa die **Hälfte**.\n- Von 2 auf 6 cm (dreifache Breite): 6,1 → 2,0 cm, also etwa ein **Drittel**.\n\nDas sieht nach „antiproportional“ aus.\n\n**3. Formel**\n\nDann müsste Breite · Dehnung immer etwa gleich sein:\n\n- 2 cm · 6,1 cm = 12,2 cm²\n- 4 cm · 3,0 cm = 12,0 cm²\n- 6 cm · 2,0 cm = 12,0 cm²\n\nAlso: **Dehnung = 12 cm² : Breite**\n\nIn der Tabellenkalkulation steht die Breite in A2 bis A4. In B2 schreibe ich `=12/A2` und ziehe die Formel nach unten.\n\n| Breite | Vorhersage | Messung | Abweichung |\n|---|---|---|---|\n| 2 cm | 6,0 cm | 6,1 cm | 0,1 cm |\n| 4 cm | 3,0 cm | 3,0 cm | 0 cm |\n| 6 cm | 2,0 cm | 2,0 cm | 0 cm |\n\nDie Formel passt gut, denn die 0,1 cm Abweichung sind kleiner als die Schwankung der Messungen. Sie gilt aber erst mal nur für dieses Gurtmaterial, dieses Gewicht und Breiten zwischen 2 und 6 cm. Außerdem wurde der 6-cm-Gurt nur einmal gemessen, den würde ich noch zweimal wiederholen.",
+   "coach": [
+    "Stark gelöst. **„Experimente planen und Messdaten auswerten“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Planung:** Nur die Breite ändert sich, und Tabelle, Formel und Diagramm standen fest, bevor es Messwerte gab.\n- **Auswertung:** Die Mittelwerte stimmen, und du hast den Unterschied mit der Schwankung verglichen.\n- **Regel:** Du hast das Produkt Breite · Dehnung geprüft, daraus die Formel aufgestellt (mit passender Einheit cm²) und Vorhersage und Messung verglichen. Im Diagramm lägen diese Punkte übrigens auf einer fallenden **Kurve**, nicht auf einer Geraden.\n- **Grenzen:** Richtig erkannt, dass die Formel nur im geprüften Bereich belegt ist und der 6-cm-Gurt noch zwei Messungen braucht.\n\nAls Nächstes käme **„Kraft und Verformung experimentell untersuchen“**. Da geht es darum, wann eine Feder sich als Kraftmesser eignet.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d3c153b9-e09b-5668-8386-73105546a7c1",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d3c153b9-e09b-5668-8386-73105546a7c1",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Deine beiden Lernziele von heute sind gespeichert.\n\nWenn du weitermachen möchtest und diese Lernsitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kraft und Verformung experimentell untersuchen\n\nDie Frage dahinter: **Wie wird aus einer Stahlfeder ein Kraftmesser, dem man trauen kann?**\n\nStell dir vor, du hängst eine Feder auf und belastest sie mit immer mehr Gewicht. Ohne Last ist sie 12,0 cm lang.\n\n| Kraft | Länge der Feder |\n|---|---|\n| 1 N | 14,1 cm |\n| 2 N | 16,0 cm |\n| 4 N | 20,0 cm |\n| 5 N | 23,5 cm |\n| 6 N | 28,2 cm |\n\n(N steht für Newton, die Einheit der Kraft. Das Lineal ist auf 0,1 cm genau.)\n\n**Deine erste Idee:** Dürfte man die Skala von 0 bis 6 N in lauter gleich große Abstände einteilen? Woran in den Zahlen machst du das fest?\n\nEine Vermutung reicht völlig. Wenn dir das Thema noch neu ist, sag einfach „Erklär es mir“, dann gehen wir es gemeinsam durch. Und falls du an diesem Ziel schon gearbeitet hast: Frühere Gespräche sehe ich nicht, also schreib mir kurz, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "ad62f563-4fee-5399-8d9c-03a214658aa9"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, nicht über den ganzen Bereich. Von 0 bis 4 N wird die Feder pro Newton etwa 2 cm länger (2,1 / 1,9 / 2,0 cm pro N, das passt zur Messgenauigkeit). Danach sind es 3,5 cm und 4,7 cm pro N, also wären gleiche Abstände nur bis 4 N richtig.",
+   "coach": [
+    "**Stimmt, und gut begründet.** Du hast die Verlängerung *pro zusätzlichem Newton* verglichen und dabei die Messgenauigkeit berücksichtigt. Bis 4 N sind die Schritte gleich, und bei 0 N ist die Verlängerung null. Dort sind Kraft und **Verlängerung** (nicht die ganze Länge) also proportional.\n\nJetzt wertest du selbst eine neue Messreihe aus, diesmal auch grafisch.\n\n**Die Feder beim Tauziehen**\n\nEine Tauziehgruppe übt an einer Stahlfeder, die an der Wand befestigt ist. Ohne Zug ist sie 40,0 cm lang. Das Lineal ist auf 0,1 cm genau.\n\n| Kraft in N | Länge der Feder in cm |\n|---|---|\n| 50 | 42,6 |\n| 100 | 45,0 |\n| 150 | 47,5 |\n| 200 | 51,2 |\n| 250 | 57,0 |\n\n1. Zeichne die Verlängerung zu jeder Kraft in ein Diagramm, mit Tabellenkalkulation oder von Hand. Nenne den Diagrammtyp und beschrifte beide Achsen mit Größe und Einheit.\n2. Was hebst du für die Tauziehgruppe im Diagramm hervor?\n3. In welchem Messbereich sind Kraft und Verlängerung proportional? Begründe mit der Lage der Punkte und mit Zahlen.\n4. Wie weit müssen die Striche der Skala für je 50 N dort auseinanderliegen?\n5. Bei Hatice ist die Feder 46,0 cm lang. Mit welcher Kraft zieht Hatice?\n\nAm besten schickst du ein Foto oder einen Screenshot deines Diagramms zusammen mit deinen Antworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Diagramm** (von Hand auf Kästchenpapier)\n\nVerlängerung = Länge − 40,0 cm:\n\n| F in N | 0 | 50 | 100 | 150 | 200 | 250 |\n|---|---|---|---|---|---|---|\n| s in cm | 0 | 2,6 | 5,0 | 7,5 | 11,2 | 17,0 |\n\n- **Diagrammtyp:** Punktdiagramm (x-y-Diagramm)\n- **x-Achse:** Kraft F in N, 1 cm auf dem Papier = 25 N, von 0 bis 250 N\n- **y-Achse:** Verlängerung s in cm, 1 cm auf dem Papier = 2 cm Verlängerung, von 0 bis 18 cm\n- **Punkte:** (0|0), (50|2,6), (100|5,0), (150|7,5), (200|11,2), (250|17,0)\n- **Linien:** Mit dem Lineal eine Gerade vom Ursprung durch (100|5,0) und (150|7,5). Danach eine gebogene Kurve durch (200|11,2) und (250|17,0). Die Gerade habe ich gestrichelt bis 250 N verlängert.\n\n**2. Hervorheben**\n\nIch markiere den Bereich von 0 bis 150 N farbig und schreibe dazu: „Hier darf man der Skala mit gleichen Abständen trauen. Darüber nicht.“\n\n**3. Proportionaler Bereich: 0 bis 150 N**\n\n- **Lage der Punkte:** Bis 150 N liegen sie auf einer Ursprungsgeraden. Bei 200 N und 250 N liegen sie deutlich darüber.\n- **Zahlen:** s/F = 2,6/50 = 0,052, dann 5,0/100 = 0,050 und 7,5/150 = 0,050 cm/N. Die kleine Abweichung beim ersten Wert ist nur 0,1 cm und passt zur Messgenauigkeit.\n- **Danach:** 11,2/200 = 0,056 und 17,0/250 = 0,068 cm/N. Auf der Geraden müssten es 10,0 cm und 12,5 cm sein.\n\nZwischen 150 und 200 N habe ich keinen Messwert. Sicher belegt ist die Proportionalität also nur bis 150 N.\n\n**4. Abstand der Striche**\n\n50 N · 0,050 cm/N = **2,5 cm**\n\n**5. Hatice**\n\ns = 46,0 cm − 40,0 cm = 6,0 cm\n\nF = 6,0 cm : 0,050 cm/N = **120 N**\n\nProbe: 120 N liegt zwischen 100 N (45,0 cm) und 150 N (47,5 cm) und im proportionalen Bereich, das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, eine sehr saubere Auswertung.**\n\n- Du hast mit der Verlängerung gerechnet und den Bereich mit Lage der Punkte *und* Quotienten belegt.\n- Die 0,1 cm Abweichung beim ersten Wert hast du richtig als Messungenauigkeit eingeordnet.\n- Stark ist dein Hinweis zur Lücke zwischen 150 N und 200 N: Sicher belegt ist die Proportionalität nur bis 150 N.\n- 2,5 cm Strichabstand und 120 N für Hatice stimmen.\n\nAusgewertet hast du bisher fertige Messwerte. Zum Lernziel gehört auch, selbst **experimentell zu untersuchen**. Deshalb noch eine kurze Aufgabe:\n\n**Dein eigener Versuch**\n\nDu willst herausfinden, ob sich ein Haushaltsgummi als Kraftmesser eignet. Zur Verfügung hast du ein Stativ (oder einen Haken), ein Lineal, eine leichte Tüte, eine Küchenwaage und Wasser.\n\nBeschreibe, wie du vorgehst:\n- Wie baust du den Versuch auf, und wie erzeugst du bekannte Kräfte?\n- Was veränderst du, was misst du, und wovon ausgehend misst du?\n- Wie prüfst du, ob das Gummi dabei elastisch geblieben ist?\n\nStichpunkte reichen. Wenn du die Sachen zu Hause hast, kannst du den Versuch auch wirklich durchführen und mir deine Messwerte schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 9
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe den Versuch mit einem Haushaltsgummi gemacht.\n\n**Aufbau**\n- Gummi an einen Haken gehängt, unten eine leichte Tüte daran, Lineal senkrecht daneben.\n- Bekannte Kräfte: Tüte mit Wasser auf die Küchenwaage gestellt und auf 100 g, 200 g, … 500 g aufgefüllt (Tüte mitgewogen). 100 g entsprechen etwa 1 N.\n\n**Verändern und messen**\n- Ich verändere die Kraft und messe die Länge des Gummis, immer zwischen denselben zwei Stellen (oben am Haken bis unten am Gummi).\n- Ausgangspunkt ist die Länge ohne Last: 9,0 cm. Verlängerung = Länge − 9,0 cm.\n\n**Elastizität prüfen**\nIch entlaste wieder stufenweise und schaue, ob bei gleicher Kraft dieselbe Länge herauskommt, und am Ende bei 0 N wieder 9,0 cm.\n\n**Messwerte**\n\n| F in N | 0 | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|---|\n| Länge beim Belasten in cm | 9,0 | 10,1 | 11,6 | 13,5 | 15,4 | 17,0 |\n| Länge beim Entlasten in cm | 9,3 | 10,4 | 12,1 | 14,0 | 15,8 | 17,0 |\n| Verlängerung beim Belasten in cm | 0 | 1,1 | 2,6 | 4,5 | 6,4 | 8,0 |\n\nSchwierig war, dass die Tüte anfangs gependelt hat und beim Umfüllen etwas Wasser danebenging. Ich habe dann nachgewogen und gewartet, bis alles ruhig hing.\n\n**Auswertung**\n- Zusätzliche Verlängerung je 1 N: 1,1 / 1,5 / 1,9 / 1,9 / 1,6 cm. Das schwankt viel stärker als die Messgenauigkeit, also sind Verlängerung und Kraft nicht proportional.\n- Nach dem Entlasten bleibt das Gummi 0,3 cm länger (9,3 statt 9,0 cm). Es ist also nicht ganz elastisch geblieben. Beim Entlasten ist es auch bei 1 bis 4 N länger als beim Belasten.\n\n**Fazit:** Als Kraftmesser taugt das Gummi schlecht. Gleiche Skalenabstände wären falsch, und dieselbe Länge kann je nach Vorgeschichte zu verschiedenen Kräften gehören.",
+   "coach": [
+    "**Das war ein richtig guter Versuch. Das Lernziel „Kraft und Verformung experimentell untersuchen“ ist damit gemeistert und gespeichert.**\n\n- **Durchführung:** Du hast die Kräfte sauber erzeugt (Tüte mitgewogen), immer zwischen denselben Stellen gemessen und das Pendeln und das verschüttete Wasser berücksichtigt.\n- **Auswertung:** Die Schritte von 1,1 bis 1,9 cm pro Newton schwanken deutlich mehr als die Messgenauigkeit. Dein Schluss „nicht proportional“ stimmt.\n- **Elastizität:** Du hast auch beim Entlasten gemessen und so gezeigt, dass 0,3 cm Verlängerung zurückbleiben und die Länge von der Vorgeschichte abhängt. Gleiche Kraft, andere Länge ist genau das, was man bei einem Kraftmesser nicht brauchen kann.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme das Thema „Experimentelle Untersuchungen fachgerecht dokumentieren“.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Gummiversuch?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "45bbdf6b-6372-5b6a-b7e4-be15a0eb4b83",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad62f563-4fee-5399-8d9c-03a214658aa9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad62f563-4fee-5399-8d9c-03a214658aa9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Vor dem nächsten Thema ist **1 Lernkarte** fällig. Übe sie im Kartenfenster und schreib mir danach kurz, dass du fertig bist. Dann geht es mit dem Protokollieren weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j8",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 35,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "ad62f563-4fee-5399-8d9c-03a214658aa9",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "ad62f563-4fee-5399-8d9c-03a214658aa9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Fertig, ich habe die Lernkarte geübt.",
+   "coach": [
+    "Dein aktives Lernziel: Experimentelle Untersuchungen fachgerecht dokumentieren\n\nDeinen Gummiversuch hast du schon gut nachvollziehbar beschrieben. Jetzt geht es darum, aus knappen Notizen ein vollständiges **Protokoll** zu machen. Der Prüfstein: Könnte eine andere Gruppe damit den Versuch wiederholen und alles nachrechnen?\n\n**Zettel zum Sitzpolster**\n\nEine Gruppe untersucht ein gefedertes Sitzpolster aus einem Bus. Von oben drücken bekannte Kräfte darauf. Auf dem Zettel steht:\n\n> „Lineal auf 0,1 cm genau. Ohne Last 10,0 cm hoch. 20 N: 9,6. 40 N: 9,3. 60 N: 8,4, Bücherstapel stand schief, noch mal: 8,9. 80 N: 8,5. Wird gleichmäßig niedriger.“\n\n1. Schreibe daraus ein Protokoll, mit dem eine andere Gruppe den Versuch wiederholen und nachrechnen kann.\n2. Was machst du mit dem Wert 8,4?\n3. Bei 100 N ist nur notiert, dass das Polster um 1,9 cm zusammengedrückt wurde. Welche Höhe wurde gemessen?\n\nStichpunkte und eine Tabelle reichen. Wenn du erst an einem Beispiel sehen möchtest, wie ein gutes Protokoll aufgebaut ist, erkläre ich es dir vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ad62f563-4fee-5399-8d9c-03a214658aa9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "581c0766-b84b-54cb-b8b6-375310329a41"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ad62f563-4fee-5399-8d9c-03a214658aa9",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ad62f563-4fee-5399-8d9c-03a214658aa9",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Protokoll: Sitzpolster unter Belastung**\n\n**Frage:** Wie stark wird das Polster bei verschiedenen Kräften zusammengedrückt? Sind Kraft und Zusammendrückung proportional?\n\n**Material:** gefedertes Sitzpolster, Lineal (auf 0,1 cm genau), bekannte Gewichte von 20 bis 100 N\n\nAuf dem Zettel steht nicht, wie die Kräfte erzeugt wurden. Mein Vorschlag zum Wiederholen: ein leichtes, steifes Brett auf das Polster legen und gewogene Bücher darauf stapeln (etwa 2 kg ≈ 20 N, Brett mitgewogen).\n\n**Durchführung** (auch hier ergänzt, was auf dem Zettel fehlt):\n1. Polster auf einen ebenen, festen Tisch legen.\n2. Höhe ohne Last vom Tisch bis zur Oberkante des Polsters messen. Das Lineal steht senkrecht, immer an derselben Stelle.\n3. Kraft in 20-N-Schritten erhöhen, Stapel mittig und gerade.\n4. Warten, bis nichts mehr wackelt, dann die Höhe ablesen.\n5. Zum Schluss entlasten und prüfen, ob wieder 10,0 cm erreicht werden. (Dazu steht nichts auf dem Zettel.)\n\n**Messwerte** (Zusammendrückung s = 10,0 cm − Höhe h):\n\n| F in N | h in cm | s in cm | s/F in cm/N | Bemerkung |\n|---|---|---|---|---|\n| 0 | 10,0 | 0,0 | – | |\n| 20 | 9,6 | 0,4 | 0,020 | |\n| 40 | 9,3 | 0,7 | 0,018 | |\n| 60 | ~~8,4~~ | (1,6) | – | ungültig: Bücherstapel stand schief |\n| 60 | 8,9 | 1,1 | 0,018 | Wiederholung |\n| 80 | 8,5 | 1,5 | 0,019 | |\n| 100 | 8,1 | 1,9 | 0,019 | h aus s berechnet |\n\n**Auswertung:** Je 20 N wird das Polster um 0,3 bis 0,4 cm niedriger. Die Unterschiede sind nur 0,1 cm und passen zur Messgenauigkeit. Von 0 bis 100 N sind Kraft und Zusammendrückung also im Rahmen der Genauigkeit proportional, mit etwa 0,019 cm pro N. Über 100 N sagt die Messung nichts. Ob das Polster elastisch geblieben ist, wurde nicht geprüft.\n\n**2. Der Wert 8,4**\nIch lösche ihn nicht. Er bleibt durchgestrichen im Protokoll, mit dem Grund, und wird nicht zum Auswerten benutzt. Der Grund ist der schiefe Stapel, also ein bekannter Fehler beim Messen, und nicht bloß, dass der Wert nicht passt.\n\n**3. Höhe bei 100 N**\nh = 10,0 cm − 1,9 cm = **8,1 cm**\nProbe: 10,0 − 8,1 = 1,9 cm, und das ist 0,4 cm niedriger als bei 80 N, passt zu den anderen Schritten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ein sehr gutes Protokoll. Ich sehe das Lernziel „Experimentelle Untersuchungen fachgerecht dokumentieren“ damit als gemeistert an, und es ist gespeichert.**\n\n- **Aufbau:** Du hast klar gekennzeichnet, was du ergänzt hast und was nicht auf dem Zettel stand. So hält niemand deine Vorschläge für die tatsächliche Durchführung.\n- **Messwerte und Auswertung:** Die Tabelle mit Einheiten, die Höhe ohne Last und die berechneten Größen lassen sich vollständig nachrechnen.\n- **Der Wert 8,4:** Durchgestrichen, mit Grund und Wiederholung, ist genau richtig. Wichtig ist deine Begründung: Er fliegt wegen des bekannten Messfehlers raus, nicht weil er nicht passt.\n- **100 N:** 8,1 cm stimmt und ist als berechnet gekennzeichnet.\n\nEin Tipp: Gib dem **Ergebnis** eine eigene Überschrift. Dein Schlusssatz steckt jetzt in der Auswertung, und so findet man ihn schneller.\n\nAls Nächstes kommt die Prüfungsaufgabe **„Kraftmesser aus einer Gummikordel“** (12 Punkte). Sie läuft wie eine Klassenarbeit: Du bearbeitest alle Teile allein und ohne Hinweise und gibst einmal ab.\n\nMöchtest du sie jetzt starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ad62f563-4fee-5399-8d9c-03a214658aa9",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ad62f563-4fee-5399-8d9c-03a214658aa9",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4fa094e5-b4ca-5daa-b054-f276fadcbea6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4fa094e5-b4ca-5daa-b054-f276fadcbea6",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 11
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kraftmesser aus einer Gummikordel\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\nTarik baut aus einer Gummikordel einen Kraftmesser. Ohne Last ist sie 15,0 cm lang, gemessen auf 0,1 cm genau.\n\n| Kraft in N | Länge der Kordel in cm |\n|---|---|\n| 1 | 16,5 |\n| 2 | 18,1 |\n| 3 | 19,5 |\n| 4 | 21,8 |\n| 5 | 25,0 |\n\n**A.** Nach der Messung mit 1 N nimmt Tarik die Last ab, und die Kordel ist wieder 15,0 cm lang. Tarik schreibt: „Damit ist bewiesen: Die Kordel geht nach jeder Last auf ihre alte Länge zurück.“ Beurteile das. Nenne einen weiteren Versuch und ein Ergebnis, das die Aussage widerlegen würde.\n\n**B.** Für die Skala markiert Tarik das untere Ende der Kordel einmal ohne Last und einmal bei 5 N. Die Strecke dazwischen teilt er in fünf gleiche Teile für je 1 N. Prüfe diese Skala an den Messwerten. Bis zu welcher Kraft darf er gleichmäßig einteilen, und welchen Abstand haben die Striche dann?\n\n**C.** Ida nimmt zwei solche Kordeln nebeneinander, auch sie sind ohne Last 15,0 cm lang. Bei 2 N sind sie 16,5 cm lang. Ida vergleicht das mit Tariks Messung bei 3 N und sagt: „Zwei Kordeln dehnen sich nur ein Drittel so weit wie eine.“ Warum darf Ida das so nicht schließen? Plane einen besseren Versuch zu Idas Frage: Was änderst du, was bleibt gleich, welche Spalten hat deine Tabelle?\n\n**D.** Tarik hängt einen Schlüsselbund an seine Kordel. Mit dem richtigen Strichabstand aus Teil B findet er die Kraft. Im Heft steht aber nur: „Schlüsselbund: 2,6 N.“ Welche Länge hatte die Kordel? Schreibe damit einen Eintrag fürs Protokoll, den andere Schritt für Schritt nachprüfen können. Gib bei der Länge mit Schlüsselbund an, wie du sie erhalten hast.\n\n---\n\nDu kannst alles als Text abgeben. Stichworte genügen, wenn man deinen Weg erkennt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4fa094e5-b4ca-5daa-b054-f276fadcbea6",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Tariks „Beweis“**\n\nDie Aussage ist so nicht bewiesen. Der Versuch zeigt nur, dass die Kordel nach **1 N** wieder 15,0 cm lang war (auf 0,1 cm genau). Über größere Lasten sagt er nichts.\n\n- **Weiterer Versuch:** mit 5 N belasten, kurz hängen lassen, entlasten und die Länge ohne Last wieder an denselben Stellen messen.\n- **Widerlegendes Ergebnis:** Die Kordel ist dann z. B. 15,4 cm lang, also deutlich mehr als 0,1 cm länger als vorher.\n\nAuch wenn sie wieder 15,0 cm hätte, wäre das nicht „nach jeder Last“ bewiesen, sondern nur für die geprüften Lasten.\n\n**B. Tariks Skala**\n\nVerlängerung s = Länge − 15,0 cm:\n\n| F in N | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| s in cm | 1,5 | 3,1 | 4,5 | 6,8 | 10,0 |\n| s/F in cm/N | 1,50 | 1,55 | 1,50 | 1,70 | 2,00 |\n| Tariks Strich in cm | 2,0 | 4,0 | 6,0 | 8,0 | 10,0 |\n\n- **Tariks Skala ist falsch:** Er teilt 10,0 cm : 5 = 2,0 cm je N. Bei 1 N ist die Kordel aber nur um 1,5 cm verlängert. Seine Skala würde 1,5 : 2,0 = 0,75 N anzeigen. Bei 3 N wären es 4,5 : 2,0 = 2,25 N. Nur bei 0 N und 5 N stimmt sie sicher.\n- **Gleichmäßig bis 3 N, Strichabstand 1,5 cm je 1 N.** Die Striche liegen dann bei 1,5 / 3,0 / 4,5 cm. Die Abweichung bei 2 N (3,1 statt 3,0 cm) ist nur 0,1 cm und passt zur Messgenauigkeit.\n- Bei 4 N wären 6,0 cm zu erwarten, gemessen sind aber 6,8 cm. Zwischen 3 N und 4 N gibt es keinen Messwert, sicher belegt ist es also nur bis 3 N.\n\n**C. Idas Vergleich**\n\nIda vergleicht bei **verschiedenen Kräften**: zwei Kordeln bei 2 N (s = 1,5 cm) mit einer Kordel bei 3 N (s = 4,5 cm). Es ändern sich Anzahl und Kraft gleichzeitig, also weiß man nicht, was den Unterschied bewirkt. Bei gleicher Kraft von 2 N sind es 1,5 cm gegen 3,1 cm, also etwa die Hälfte und nicht ein Drittel.\n\n- **Ich ändere:** nur die Anzahl der Kordeln (1 oder 2).\n- **Gleich bleiben:** die Kraft im jeweiligen Vergleich (z. B. 1, 2, 3, 4 N für beide Aufbauten), Kordelsorte und Länge ohne Last (15,0 cm), Messstellen, Lineal und Wartezeit. Bei zwei Kordeln hängt die Last mittig, sodass beide gleich gespannt sind. Nach dem Entlasten prüfe ich wieder die 15,0 cm.\n\nTabellenspalten:\n\n| Anzahl Kordeln | F in N | Länge ohne Last in cm | Länge mit Last in cm | Verlängerung s in cm | Länge nach Entlasten in cm | Bemerkung |\n|---|---|---|---|---|---|---|\n\n**D. Protokolleintrag Schlüsselbund**\n\n- **Gemessen mit:** Tariks Kordel, ohne Last 15,0 cm, Skala mit 1,5 cm je 1 N (gültig bis 3 N)\n- **Abgelesene Kraft:** F = 2,6 N (liegt im gültigen Bereich)\n- **Verlängerung:** s = 2,6 N · 1,5 cm/N = 3,9 cm\n- **Länge mit Schlüsselbund:** l = 15,0 cm + 3,9 cm = **18,9 cm**\n- **Herkunft der Länge:** aus der notierten Kraft **zurückgerechnet**, nicht gemessen oder im Heft notiert\n- **Probe:** 18,9 cm liegt zwischen 18,1 cm (2 N) und 19,5 cm (3 N), und 3,9 cm : 1,5 cm/N = 2,6 N\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfungsaufgabe „Kraftmesser aus einer Gummikordel“ ist damit gemeistert und gespeichert. Bestanden hättest du ab 10 Punkten.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Tariks „Beweis“ | 3 / 3 | Du begrenzt die Messung auf den Fall mit 1 N und nennst einen Versuch mit größerer Last samt messbarem widerlegendem Ergebnis. |\n| **B** Skala | 3 / 3 | Du belegst mit den Quotienten den gleichmäßigen Bereich bis 3 N, nennst 1,5 cm Strichabstand und zeigst, dass Tariks 2,0 cm zu groß sind. |\n| **C** Zwei Kordeln | 3 / 3 | Du erkennst, dass Ida auch die Kraft geändert hat, und planst den Vergleich, bei dem sich nur die Anzahl ändert, mit passenden Spalten. |\n| **D** Protokolleintrag | 3 / 3 | 18,9 cm, Rechenweg und Ergebnis sind nachvollziehbar, und die Länge ist als zurückgerechnet gekennzeichnet. |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht im Wesentlichen denselben Weg. Du hast zusätzlich angemerkt, dass auch ein bestandener Test mit 5 N nicht „nach jeder Last“ beweist.\n\n**Eine Feinheit zu D:** Deine Probe (3,9 cm : 1,5 cm/N = 2,6 N) prüft nur die Rechnung. Die Länge selbst bestätigt sie nicht, denn diese stammt ja aus den 2,6 N. Dafür müsste man den Schlüsselbund noch einmal anhängen und messen.\n\nAls Nächstes käme das Thema **„Reibung als Kontaktkraft deuten“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4fa094e5-b4ca-5daa-b054-f276fadcbea6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4fa094e5-b4ca-5daa-b054-f276fadcbea6",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4fa094e5-b4ca-5daa-b054-f276fadcbea6",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "581c0766-b84b-54cb-b8b6-375310329a41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "581c0766-b84b-54cb-b8b6-375310329a41",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 15.3
+   }
+  }
+ ]
+}

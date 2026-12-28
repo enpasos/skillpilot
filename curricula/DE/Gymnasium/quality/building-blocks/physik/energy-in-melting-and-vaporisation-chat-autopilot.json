@@ -1,0 +1,983 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "2bbcfb9d-8a0c-5c2d-ad9b-aad6741ad049",
+ "label": "energy-in-melting-and-vaporisation",
+ "title": "Energie beim Schmelzen und Verdampfen",
+ "taskId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+ "contentSha256": "sha256:114bf84d88a7655a3a13772f4804f0bf2f1a4d96cfe133689dc36903b3ad626d",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 28 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c300a9c773f1fa0ff5f553526628b43c577d23e950bb2c68ee123cf0b1fe86b2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 28,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 18,
+  "sequence": [
+   "inertia-and-changes-in-motion",
+   "combining-forces-using-arrows-drawn-to-scale",
+   "drawing-velocity-arrows-from-a-sequence-of-images",
+   "mass-and-weight",
+   "pressure-in-liquids-and-gases-at-rest",
+   "upthrust-from-displaced-water-or-gas",
+   "checking-the-scale-on-a-spring-balance",
+   "friction-and-air-resistance-when-sledging",
+   "the-turning-effect-of-a-force",
+   "force-and-distance-in-levers-and-pulley-systems",
+   "gas-pressure-in-a-rigid-container-as-the-gas-heats-up",
+   "energy-in-melting-and-vaporisation",
+   "charging-by-friction-and-conservation-of-charge",
+   "measuring-the-current-through-a-lamp-and-the-voltage-across-it",
+   "lenses-and-choosing-the-right-glasses",
+   "the-objective-lens-and-eyepiece-of-a-telescope",
+   "laser-light-and-risks-to-the-eye",
+   "resistance-and-the-current-voltage-curve-of-a-lamp"
+  ],
+  "leftOpen": [
+   "Lernkarten zu Spannung, Stromstärke und Widerstand"
+  ],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 37,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-8/autopilot/walk-autopilot-transcript-194.json",
+   "finalSha256": "sha256:68d891ce0e0179a2b61411d78375f859d3d54a422a42f1fb0b83d146097e28fb",
+   "sha256": "sha256:70cbdbf7fccd79b556f93b5c9d07529979b63b12c4f2f73995fdd70c035457da",
+   "bytes": 601944,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 65,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 110,
+   "firstGoalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+   "chosenBy": "backend",
+   "startedInTurn": 109
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+     "completed": true,
+     "turn": 113,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "873c6371-4ffb-582b-8d8d-3f45f968ba08",
+     "completed": true,
+     "turn": 117,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 114,
+   "conversation": 23,
+   "stoppedAtGoalId": "873c6371-4ffb-582b-8d8d-3f45f968ba08",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 115,
+   "newLearningSession": true,
+   "resumedAtGoalId": "873c6371-4ffb-582b-8d8d-3f45f968ba08",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0cddbc1d1865ddf671cebd2b660fa4ce19a8d74dc618514d12b51b489759e741",
+    "rubricRevision": "sha256:76de1e0dc60b35f6e945b0878e5003b9fd1ec4a0aceb225ec315f588f2e810e5",
+    "fingerprint": "sha256:1a01296593de517b86aa8e968b8e314ef33dace31ea3394e623206d4200f7b27",
+    "passedAt": "2026-12-27T17:29:10.059557Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 119,
+   "taskCoverage": 0.986,
+   "handedInTurn": 120,
+   "evaluatedInTurn": 120,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 120,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 120,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0cddbc1d1865ddf671cebd2b660fa4ce19a8d74dc618514d12b51b489759e741",
+    "rubricRevision": "sha256:76de1e0dc60b35f6e945b0878e5003b9fd1ec4a0aceb225ec315f588f2e810e5",
+    "fingerprint": "sha256:1a01296593de517b86aa8e968b8e314ef33dace31ea3394e623206d4200f7b27",
+    "passedAt": "2026-12-27T17:29:10.059557Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+   "toTitle": "Ladungsphänomene und Reibungselektrizität",
+   "to": {
+    "block": "charging-by-friction-and-conservation-of-charge",
+    "unitId": "0ec5a6ec-91c2-5323-906f-34f42966e97f"
+   },
+   "turn": 120,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 109,
+   "goalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 113,
+   "goalId": "873c6371-4ffb-582b-8d8d-3f45f968ba08",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 119,
+   "goalId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 6
+  },
+  {
+   "turn": 120,
+   "goalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-27T17:27:06.184Z",
+   "endedAt": "2026-12-27T17:27:52.425Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-27T17:27:52.900Z",
+   "endedAt": "2026-12-27T17:29:16.138Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef": "Wärmeübertragung und Energiebilanzen qualitativ erklären",
+  "873c6371-4ffb-582b-8d8d-3f45f968ba08": "Aggregatzustandsänderungen im Teilchenmodell deuten",
+  "e4750a73-86e6-56d4-9c99-36af448b959e": "Eis am Getränkestand",
+  "a6e48b88-51ed-5942-bdb8-8d2192652e0d": "Ladungsphänomene und Reibungselektrizität",
+  "91b0f196-09fa-5c4f-9686-10101de3b177": "Zwei Reifen in der Sonne",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.5369,
+  "learnerUsd": 0.0854,
+  "totalUsd": 0.6223
+ },
+ "startedAt": "2026-12-27T17:27:06.184Z",
+ "finishedAt": "2026-12-27T17:29:16.138Z",
+ "transcript": [
+  {
+   "index": 109,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Falsch ist, dass Elif 15 statt 10 Punkte zeichnet. Niemand pumpt nach, also kommen keine Teilchen dazu. Falsch ist auch, dass die Striche gleich lang sind, denn bei 45 °C sind die Teilchen schneller als bei 15 °C.\n\nRichtiges Bild für 14 Uhr: wieder **zehn** Punkte im gleich großen Raum, aber mit **längeren** Strichen.\n\nDer Druck ist gestiegen, weil die schnelleren Teilchen öfter und heftiger gegen die Reifenwand stoßen.\n\n**B.** Vorn bleiben Teilchenzahl und Volumen gleich (davon gehe ich aus, weil niemand pumpt und die Werte um 8 Uhr wieder passen). Dann liegt ein Druckunterschied nur an der Temperatur.\n\n- 22 Uhr, 3,1 bar: mehr als 3,0 bar, also war die Luft **wärmer als 15 °C**. Die Teilchen waren schneller als um 8 Uhr und stießen öfter und heftiger.\n- 5 Uhr, 2,9 bar: weniger als 3,0 bar, also war die Luft **kälter als 15 °C**. Die Teilchen waren langsamer und stießen seltener und schwächer.\n\n**C.** Jonas hat nicht recht. Auch hinten ist die Luft von 15 °C auf 45 °C warm geworden, also sind die Teilchen schneller geworden. Bei gleich vielen Teilchen hätte der Druck wie vorn steigen müssen. Weil das Volumen gleich ist und der Druck trotzdem bei 3,0 bar bleibt, müssen jetzt **weniger Teilchen** im Reifen sein. Es ist also Luft entwichen, zum Beispiel durch ein kleines Loch oder ein undichtes Ventil. Jedes Teilchen stößt heftiger, aber es sind weniger da, die stoßen. Beides gleicht sich gerade aus.\n\n**D.** Falsch ist „null Druck“. 0 °C ist nur die Temperatur, bei der Wasser gefriert. Die Luftteilchen bewegen sich dort immer noch und stoßen gegen die Wand, also gibt es weiter Druck.\n\nRichtig ist nur, dass der Druck bei Kälte **kleiner** ist: Bei 0 °C sind die Teilchen langsamer als bei 15 °C und stoßen seltener und schwächer. Bei gleicher Luftmenge und gleichem Volumen liegt der Druck also unter dem Wert bei 15 °C, aber weit über null. Grob geschätzt aus der Tabelle (30 °C Unterschied machen 0,4 bar aus) wären es statt 3,0 bar etwa 2,8 bar.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark, das sind **12 von 12 Punkten**. Die Prüfung ist bestanden, und **„Zwei Reifen in der Sonne“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Zehn Punkte mit längeren Strichen, und die Stöße werden häufiger und heftiger. |\n| **B** | 3 / 3 | Für beide Uhrzeiten richtig mit 15 °C verglichen und mit den Stößen begründet. |\n| **C** | 3 / 3 | Auf entwichene Luft geschlossen und erklärt, dass weniger, aber schnellere Teilchen gleich stark drücken. |\n| **D** | 3 / 3 | Die Teilchen bewegen sich auch bei 0 °C, der Druck ist also nicht null, aber kleiner als bei 15 °C. |\n\nDie Musterlösung argumentiert genauso wie du. Deine Schätzung von etwa 2,8 bar in D war nicht verlangt. Als grobe Näherung aus den Tabellenwerten passt sie gut. Auch dass du in B deine Annahme „gleich viele Teilchen“ offen genannt und mit dem Wert von 8 Uhr gestützt hast, war gut.\n\nAls Nächstes käme **„Wärmeübertragung und Energiebilanzen qualitativ erklären“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei den Reifen bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "91b0f196-09fa-5c4f-9686-10101de3b177",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "91b0f196-09fa-5c4f-9686-10101de3b177",
+      "expectedStateVersion": 51,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "91b0f196-09fa-5c4f-9686-10101de3b177",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wärmeübertragung und Energiebilanzen qualitativ erklären\n\n**Zum Einstieg ein Versuch:** Du hältst eine Luftpumpe vorn mit dem Daumen zu und schiebst den Griff schnell und kräftig hinein. Die Luft in der Pumpe wird dabei wärmer als deine Hand, obwohl nichts Heißes in der Nähe ist. Dieselbe Luft könnte auch warm werden, wenn du die Pumpe einfach in die Sonne legst.\n\n**Was meinst du:** Wie kommt in diesen beiden Fällen jeweils die Energie in die Luft? Und worin unterscheiden sich die beiden Wege?\n\nEine erste Vermutung in deinen Worten reicht. Wenn dir das Thema noch neu ist, sag „erklär's mir“, dann gehen wir es zuerst gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a6e48b88-51ed-5942-bdb8-8d2192652e0d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Beim Pumpen drücke ich mit dem Griff die Luft zusammen, ich verrichte also Arbeit an ihr, und dadurch kommt die Energie hinein und sie wird wärmer. In der Sonne kommt die Energie dagegen als Wärme durch die Strahlung in die Luft, ohne dass sich etwas bewegt oder drückt, einfach weil die Sonne viel heißer ist.",
+   "coach": [
+    "Das stimmt, du hast die beiden Wege richtig getrennt. Beim Pumpen kommt die Energie als **mechanische Arbeit** in die Luft, weil etwas mit Kraft zusammengedrückt wird. In der Sonne kommt sie als **Wärme**, weil ein Temperaturunterschied besteht, hier übertragen durch Strahlung.\n\nJetzt ein neuer Fall, den du selbst lösen kannst:\n\n**Warum wird der Nudelteig warm?**\n\nEine Maschine knetet Nudelteig. Zutaten, Schüssel und Küche haben 20 °C. Nach zehn Minuten hat der Teig 26 °C.\n\n1. Greta sagt: „Aus der Küche ist Wärme in den Teig gegangen. Jetzt steckt diese Wärme im Teig.“ Verbessere beide Sätze und begründe kurz.\n2. Nimm nun den Teig als System. In der letzten Minute überträgt der Knethaken 2000 J auf ihn. Die innere Energie des Teigs wächst dabei nur um 1600 J. Wo ist der Rest geblieben, und auf welchem Weg?\n3. Danach kommt der Teig in einen Kühlschrank mit 6 °C. Beschreibe seine Energiebilanz, während er abkühlt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gretas Sätze**\n\n- Satz 1: In den Teig ist nicht hauptsächlich Wärme aus der Küche gegangen. Die Maschine hat **mechanische Arbeit** am Teig verrichtet. Wärme fließt nur bei einem Temperaturunterschied von warm nach kalt, und am Anfang hatten Küche, Schüssel und Teig alle 20 °C. Sobald der Teig wärmer als 20 °C ist, gibt er sogar Wärme an die Umgebung ab.\n- Satz 2: Im Teig steckt keine Wärme, sondern seine **innere Energie** ist größer geworden. Wärme nennt man nur die Energie, während sie wegen eines Temperaturunterschieds übertragen wird.\n\n**2. Letzte Minute**\n\nZugeführt werden 2000 J als Arbeit, die innere Energie wächst aber nur um 1600 J.\nRest: 2000 J − 1600 J = 400 J\n\nDiese 400 J hat der Teig als **Wärme** an die Schüssel und die Luft abgegeben, weil er inzwischen wärmer als 20 °C ist. Probe: 2000 J − 400 J = 1600 J, das passt.\n\n**3. Im Kühlschrank**\n\nDer Teig ist mit 26 °C wärmer als der Kühlschrank mit 6 °C. Deshalb gibt er Wärme an die kalte Luft und an die Unterlage ab. Arbeit wird nicht mehr an ihm verrichtet, denn er wird nicht geknetet. Seine innere Energie nimmt also genau um die abgegebene Wärme ab, und seine Temperatur sinkt. Das geht so lange, bis er auch 6 °C hat. Dann fließt netto keine Wärme mehr. Die Energie ist dabei nicht verschwunden, sondern jetzt im Kühlschrank, der sie mit seiner Kühlung nach draußen in die Küche befördert.",
+   "coach": [
+    "Sehr gut gelöst. Du hast Arbeit, Wärme und innere Energie sauber getrennt, richtig bilanziert und jeden Weg begründet. Beim ersten Satz darfst du sogar noch klarer sein: Solange der Teig nicht kälter als die Küche ist, geht gar keine Wärme von der Küche in ihn.\n\nEins fehlt noch: Beim Teig war das System vorgegeben. **Das System selbst abzugrenzen**, gehört aber auch zum Lernziel. Dazu eine letzte, kurze Aufgabe:\n\n**Die Thermobox**\n\nIn einer geschlossenen, sehr gut isolierten Thermobox liegen eine heiße Wärmflasche und eine kalte Limoflasche nebeneinander.\n\n1. Lege ein System so fest, dass Energie als Wärme über seine Grenze geht. Was gehört dazu, was ist Umgebung, und wie ändert sich die innere Energie deines Systems?\n2. Lege nun ein System so fest, dass (fast) keine Energie über die Grenze geht. Was passiert dann mit der inneren Energie im System insgesamt und in seinen Teilen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. System mit Wärme über die Grenze**\n\nSystem: nur die Wärmflasche (Hülle mit Wasser).\nUmgebung: die Limoflasche, die Luft in der Box und die Boxwände.\n\nDie Wärmflasche ist wärmer als ihre Umgebung, deshalb geht Energie als Wärme über die Systemgrenze nach außen. Arbeit wird nicht verrichtet, weil nichts gedrückt oder bewegt wird. Also nimmt die innere Energie meines Systems genau um die abgegebene Wärme ab, und die Wärmflasche wird kälter.\n\n**2. System, bei dem (fast) nichts über die Grenze geht**\n\nSystem: alles in der Box, also Wärmflasche, Limoflasche und Luft, mit den Innenwänden. Die Grenze liegt in der Isolierung.\nUmgebung: alles außerhalb der Box.\n\nDurch die gute Isolierung geht fast keine Wärme über die Grenze, und Arbeit wird auch nicht verrichtet. Deshalb bleibt die innere Energie des ganzen Systems (fast) gleich.\n\nIn den Teilen ändert sie sich aber: Die Wärmflasche gibt Wärme ab und ihre innere Energie sinkt. Die Limoflasche nimmt Wärme auf und ihre innere Energie steigt. Ein kleiner Teil geht auch in die Luft und die Wände.\n\nKurz geprüft: Was die Wärmflasche verliert, ist genauso viel, wie Limo, Luft und Wände zusammen gewinnen. Das geht so lange, bis alle dieselbe Temperatur haben. Dann fließt netto keine Wärme mehr.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Beide Systeme hast du sinnvoll gewählt und richtig bilanziert. Besonders gut: Beim zweiten bleibt die innere Energie **insgesamt** (fast) gleich, während sie sich in den **Teilen** ändert. Was die Wärmflasche abgibt, nehmen Limo, Luft und Wände auf.\n\nDamit ist das Lernziel **„Wärmeübertragung und Energiebilanzen qualitativ erklären“** gemeistert und gespeichert. 🎉\n\nAls Nächstes käme **„Aggregatzustandsänderungen im Teilchenmodell deuten“**: Was passiert mit den Teilchen beim Schmelzen und Verdampfen, und wo bleibt dabei die Energie?\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eeba6bf8-a2b9-4d7d-a1d6-67286c923cef",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "873c6371-4ffb-582b-8d8d-3f45f968ba08",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "873c6371-4ffb-582b-8d8d-3f45f968ba08",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 6
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Erfolg von heute ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald und mach's gut! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "873c6371-4ffb-582b-8d8d-3f45f968ba08",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aggregatzustandsänderungen im Teilchenmodell deuten\n\nEs geht darum, was beim Schmelzen, Erstarren, Verdampfen und Kondensieren mit den Teilchen und mit der Energie passiert.\n\nStell dir vor, du kochst Nudeln. Das Wasser siedet bei 100 °C, und du drehst den Herd noch höher. Es sprudelt stärker, aber das Thermometer bleibt bei 100 °C.\n\n**Wo bleibt deiner Meinung nach die zusätzliche Energie? Und was passiert dabei mit den Wasserteilchen?**\n\nSchreib einfach deine erste Idee auf, auch wenn du unsicher bist. Wenn dir das Thema neu ist, sag „erklär's mir“, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "873c6371-4ffb-582b-8d8d-3f45f968ba08",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "a6e48b88-51ed-5942-bdb8-8d2192652e0d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "873c6371-4ffb-582b-8d8d-3f45f968ba08",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "873c6371-4ffb-582b-8d8d-3f45f968ba08",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Die zusätzliche Energie geht dafür drauf, dass Wasser verdampft. Die Teilchen reißen sich voneinander los und gehen als Gas weg, und je stärker man heizt, desto mehr schaffen das pro Sekunde. Deshalb werden sie im Wasser nicht schneller und die Temperatur bleibt bei 100 °C.",
+   "coach": [
+    "Das stimmt, und du hast die entscheidende Verbindung selbst hergestellt: Die Energie **trennt** die Teilchen voneinander, statt sie schneller zu machen. Stärker heizen heißt also mehr Dampf pro Sekunde, nicht heißeres Wasser.\n\nJetzt kommt eine neue Situation mit den anderen Übergängen.\n\n**Ein heißer Sommertag:** Du füllst Wasser in eine Eiswürfelform und stellst sie ins Gefrierfach. Später gibst du die fertigen Eiswürfel in ein Glas Limonade. Nach kurzer Zeit ist das Glas **außen** nass, obwohl nichts übergelaufen ist.\n\n1. Was passiert im Gefrierfach, beim Eiswürfel in der Limonade und außen am Glas? Nenne jeweils den Vorgang.\n2. Erkläre für jeden der drei, was sich bei den Teilchen ändert und ob dabei Energie aufgenommen oder abgegeben wird.\n3. Mia sagt: „Im Eiswürfel sind die Teilchen kalt und hart. Beim Schmelzen werden sie weich und flüssig.“ Was antwortest du ihr?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "873c6371-4ffb-582b-8d8d-3f45f968ba08",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vorgänge**\n- Gefrierfach: Das Wasser erstarrt (gefriert).\n- Eiswürfel in der Limonade: Er schmilzt.\n- Außen am Glas: Wasserdampf aus der Luft kondensiert. Das Wasser kommt also nicht aus dem Glas.\n\n**2. Teilchen und Energie**\n- Erstarren: Die Teilchen bewegen sich vorher durcheinander und können die Plätze tauschen. Dann ordnen sie sich auf festen Plätzen an und zittern dort nur noch. Dabei wird Energie **abgegeben**, und zwar an die kalte Luft im Gefrierfach.\n- Schmelzen: Die Teilchen lösen sich von ihren festen Plätzen und können sich aneinander vorbei bewegen. Dafür wird Energie **aufgenommen**, aus der Limonade, und deshalb wird sie kälter.\n- Kondensieren: Die Teilchen im Dampf sind weit auseinander und schnell. Am kalten Glas werden sie langsamer, rücken dicht zusammen und bilden Tropfen. Dabei wird Energie **abgegeben**, an das Glas.\n\n**3. Antwort an Mia**\nDie einzelnen Teilchen werden nicht weich oder flüssig, und hart oder kalt ist ein einzelnes Teilchen auch nicht. Es sind im Eis und im Wasser die gleichen Wasserteilchen. Anders ist nur, wie sie angeordnet sind und wie sie sich bewegen: im Eis auf festen Plätzen, im Wasser verschiebbar. „Fest“ und „flüssig“ beschreibt also viele Teilchen zusammen.\n\nKurz geprüft: Zum Trennen braucht man Energie (Schmelzen), beim Zusammenkommen wird sie frei (Erstarren, Kondensieren). Das passt.",
+   "coach": [
+    "Sehr gut, alle drei Aufgabenteile sitzen:\n\n- **Vorgänge:** Du hast Erstarren, Schmelzen und Kondensieren richtig zugeordnet und erkannt, dass die Tropfen außen aus der Luft kommen.\n- **Teilchen und Energie:** Du hast jeweils die Änderung von Anordnung und Bewegung beschrieben und richtig gesagt, ob Energie aufgenommen oder abgegeben wird und woher oder wohin.\n- **Modell und Realität:** Deine Antwort an Mia trifft den Kern. „Fest“ und „flüssig“ sind Eigenschaften von vielen Teilchen zusammen, nicht von einem einzelnen.\n\nZusammen mit deiner Erklärung zum Verdampfen ist das Lernziel aus meiner Sicht **erreicht und gespeichert**.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**. Danach kannst du wählen, womit es weitergeht.\n\n**Sollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zu den Aggregatzuständen?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "873c6371-4ffb-582b-8d8d-3f45f968ba08",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "873c6371-4ffb-582b-8d8d-3f45f968ba08",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e4750a73-86e6-56d4-9c99-36af448b959e"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** dieser Einheit fällig. Bearbeite sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist. Dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j8",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 54,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist erledigt, als Nächstes kommt eine Prüfung. Hier ist sie.\n\nDein aktives Lernziel: Eis am Getränkestand\n\n**12 Punkte.** Bearbeite alle Teile selbstständig und gib sie zusammen in einer Nachricht ab. Du kannst alles als Text schreiben, Stichworte genügen.\n\n**A.** An einem Getränkestand kommen Eiswürfel mit \\(0\\,^\\circ\\mathrm{C}\\) in ein Glas Wasser mit \\(22\\,^\\circ\\mathrm{C}\\). Nach einigen Minuten ist alles Eis gerade geschmolzen, und das Wasser im Glas hat überall \\(0\\,^\\circ\\mathrm{C}\\). Luan sagt: „Das Eis hat Kälte abgegeben. Seine innere Energie ist gleich geblieben, denn es hatte die ganze Zeit \\(0\\,^\\circ\\mathrm{C}\\).“ Was ist an beiden Sätzen falsch? Erkläre auch, was beim Schmelzen mit den Teilchen geschieht.\n\n**B.** In einer Maschine dreht sich ein Rührer durch ein Getränk mit vielen kleinen Eisstücken. In einer Minute gelangen \\(2400\\,\\mathrm{J}\\) aus der warmen Luft in das Getränk und \\(500\\,\\mathrm{J}\\) vom Rührer. Temperatur und Eismenge bleiben trotzdem gleich. Was davon ist Wärme, was ist mechanische Arbeit? Lege ein System fest. Wie viel Energie muss die Kühlung ihm in dieser Minute entziehen? Begründe mit der inneren Energie.\n\n**C.** Außen am kalten Glas bilden sich Tropfen. Noor sagt: „Jeder Tropfen ist ein Wasserteilchen aus der Luft, das am Glas flüssig geworden ist.“ Was ist daran falsch? Zeige in Worten oder mit einer Skizze, wie sich die Wasserteilchen anordnen, wenn ein Tropfen entsteht. Später wird das Glas warm, und die Tropfen verschwinden von selbst. Wann gibt ihr Wasser Energie ab, wann nimmt es Energie auf?\n\n**D.** Für die Eiswürfel stand eine Schale Wasser in einem Gefrierfach mit \\(-18\\,^\\circ\\mathrm{C}\\). Ein Thermometer mitten im Wasser zeigte am Anfang \\(14\\,^\\circ\\mathrm{C}\\) und dann alle \\(60\\) Minuten \\(0\\), \\(0\\), \\(0\\) und \\(-9\\,^\\circ\\mathrm{C}\\). Was geschah mit dem Wasser, solange die Anzeige gleich blieb, und wann ungefähr war das? Nahm es dabei Energie auf, gab es Energie ab oder keines von beiden? Erkläre mit den Teilchen, warum die Temperatur nicht weiter sank."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e4750a73-86e6-56d4-9c99-36af448b959e"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "e4750a73-86e6-56d4-9c99-36af448b959e"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a6e48b88-51ed-5942-bdb8-8d2192652e0d"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **„Das Eis hat Kälte abgegeben“** ist falsch. Kälte ist nichts, was übertragen wird. Energie geht als Wärme vom wärmeren Wasser (22 °C) zum kälteren Eis (0 °C). Das Eis nimmt also Energie auf, und das Wasser kühlt ab.\n- **„Seine innere Energie ist gleich geblieben“** ist auch falsch. Sie ist größer geworden. Die aufgenommene Energie erhöht beim Schmelzen nicht die Temperatur, sondern löst die Teilchen aus ihren festen Plätzen.\n- **Teilchen:** Im Eis sitzen sie auf festen Plätzen und zittern dort. Beim Schmelzen lösen sie sich davon und können sich aneinander vorbei bewegen. Sie bleiben dicht beieinander, und die Teilchen selbst ändern sich nicht.\n\n**B.**\n- Die 2400 J aus der warmen Luft sind **Wärme**, weil sie wegen des Temperaturunterschieds übergehen.\n- Die 500 J vom Rührer sind **mechanische Arbeit**, weil der Rührer sich dreht und gegen den Widerstand des Getränks Kraft ausübt.\n- **System:** das Getränk mit den Eisstücken. Luft, Rührer und Kühlung liegen außerhalb.\n- **Innere Energie:** Temperatur und Eismenge bleiben gleich, also ändert sich die innere Energie nicht. Was hineingeht, muss auch wieder hinaus: 2400 J + 500 J − E_Kühlung = 0, also **E_Kühlung = 2900 J**.\n\n**C.**\n- **Fehler:** Ein Tropfen ist nicht ein einzelnes Teilchen. Er besteht aus unvorstellbar vielen Wasserteilchen. Ein einzelnes Teilchen ist auch nicht „flüssig“.\n- **Skizze in Worten:**\n  - Vorher (Luft): `o        o           o      o`, also weit voneinander entfernt und schnell, dazwischen Luftteilchen.\n  - Nachher (Tropfen am Glas): `oooo` / `oooooo`, also dicht an dicht, ungeordnet und gegeneinander verschiebbar.\n- **Energie:** Beim Kondensieren (Tropfen entstehen) **gibt** das Wasser Energie ab, an das kalte Glas. Beim Verschwinden (Verdunsten) **nimmt** es Energie auf, vom warmen Glas und aus der Luft. Die Teilchen trennen sich dabei wieder voneinander. Das geht auch unter 100 °C.\n\n**D.**\n- **Was und wann:** Das Wasser ist **erstarrt** (gefroren). Die Anzeige stand bei 60, 120 und 180 Minuten auf 0 °C, also ungefähr von Minute 60 bis Minute 180. Weil nur jede Stunde abgelesen wurde, kann es etwas vor Minute 60 begonnen und etwas nach Minute 180 geendet haben, jedenfalls vor Minute 240.\n- **Energie:** Das Wasser hat **Energie abgegeben**, denn das Gefrierfach war mit −18 °C die ganze Zeit kälter.\n- **Teilchen:** Sie ordnen sich nacheinander auf festen Plätzen an. Dabei wird Energie frei, weil Teilchen, die sich anziehen, in eine festere Bindung kommen. Diese Energie ersetzt das, was an das Gefrierfach abgegeben wird. Deshalb werden die Teilchen im Mittel nicht langsamer, und die Temperatur bleibt bei 0 °C. Erst wenn alles gefroren ist, sinkt sie weiter (−9 °C).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Die Prüfung „Eis am Getränkestand“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Schmelzen | 3 / 3 | Keine „Kälte“ wird abgegeben. Das Eis nimmt Wärme aus dem Wasser auf, seine innere Energie wächst, und die Teilchen lösen sich von ihren Plätzen. |\n| **B** Energiebilanz | 3 / 3 | Du hast das System festgelegt, Wärme und Arbeit getrennt und richtig auf 2900 J bilanziert. |\n| **C** Tropfen | 3 / 3 | Ein Tropfen besteht aus sehr vielen Teilchen. Beim Kondensieren wird Energie abgegeben, beim Verschwinden aufgenommen. |\n| **D** Gefrierfach | 3 / 3 | Du hast das Erstarren erkannt, die Zeit richtig eingegrenzt und erklärt, warum die Temperatur bei 0 °C bleibt. |\n\n**Zum Vergleich mit der Musterlösung:** Inhaltlich stimmt alles überein. Stark war bei D dein Hinweis, dass das Gefrieren wegen der stündlichen Ablesung etwas früher begonnen und später geendet haben kann. Die Musterlösung nennt das Verschwinden der Tropfen „Verdampfen“. Dein „Verdunsten“ ist dafür genauer, weil es unterhalb von 100 °C an der Oberfläche passiert.\n\nAls Nächstes käme **Ladungsphänomene und Reibungselektrizität**.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+      "expectedStateVersion": 56,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e4750a73-86e6-56d4-9c99-36af448b959e",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 11.1
+   }
+  }
+ ]
+}

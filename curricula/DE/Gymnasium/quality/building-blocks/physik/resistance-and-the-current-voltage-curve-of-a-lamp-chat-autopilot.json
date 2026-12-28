@@ -1,0 +1,958 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "7ee2052a-3e3f-593d-8519-50d6cbf6b1a2",
+ "label": "resistance-and-the-current-voltage-curve-of-a-lamp",
+ "title": "Widerstand und Kennlinie einer Lampe",
+ "taskId": "f20874c8-c367-5db2-ba26-c832350dcce3",
+ "contentSha256": "sha256:a3f9588502a9806fb19af5376be57eb139e95e10fe65fcc9c0a28b0c32207c3f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "harness: the harness changed during the walk, from conversation 28 on"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendBuild": "4432e053571a79922dbbdc6bf420cc82b833a539",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c300a9c773f1fa0ff5f553526628b43c577d23e950bb2c68ee123cf0b1fe86b2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:03a6db3353c1d5b8b33ab71cd091d967aedb915ff44e7e7a229e8c06ff989472",
+    "scripts/claude_plugin_e2e.mjs": "sha256:c58eeb7fc02887030ca0c30f2306e33fb02f9282b0c89ad9182ab47fa4c6d23b",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  },
+  {
+   "fromConversation": 28,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:aa281333cdb99cad163fe5ff66ad9bca0cc5cde82f9b1d9182ac756d0d27e682",
+    "scripts/claude_plugin_e2e.mjs": "sha256:796dc1e1381f40ad25e1fa86fe9c4d5e6d233b0ced73e24a734666535fb83136",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:fd337634a29e31f2430f9cdaad0759062f65fd86edaf4e798205c7d6810cff17",
+    "scripts/config/claude-block-walkthrough.json": "sha256:8ce105ffeb51bf6c735d4fbafe660dcd6ef4793f3a5426c3327598a4175e5d81",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:5b540002ce4287a630391ce43765263bef13ba6ddda5c891360de20ad7cd37af",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:2442c569fc80726f006c2f4ec093a29ff97efd90c7f82a5d50d14bf966c489b3"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 18,
+  "sequence": [
+   "inertia-and-changes-in-motion",
+   "combining-forces-using-arrows-drawn-to-scale",
+   "drawing-velocity-arrows-from-a-sequence-of-images",
+   "mass-and-weight",
+   "pressure-in-liquids-and-gases-at-rest",
+   "upthrust-from-displaced-water-or-gas",
+   "checking-the-scale-on-a-spring-balance",
+   "friction-and-air-resistance-when-sledging",
+   "the-turning-effect-of-a-force",
+   "force-and-distance-in-levers-and-pulley-systems",
+   "gas-pressure-in-a-rigid-container-as-the-gas-heats-up",
+   "energy-in-melting-and-vaporisation",
+   "charging-by-friction-and-conservation-of-charge",
+   "measuring-the-current-through-a-lamp-and-the-voltage-across-it",
+   "lenses-and-choosing-the-right-glasses",
+   "the-objective-lens-and-eyepiece-of-a-telescope",
+   "laser-light-and-risks-to-the-eye",
+   "resistance-and-the-current-voltage-curve-of-a-lamp"
+  ],
+  "leftOpen": [
+   "Lernkarten zu Spannung, Stromstärke und Widerstand"
+  ],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 37,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-8/autopilot/walk-autopilot-transcript-194.json",
+   "finalSha256": "sha256:68d891ce0e0179a2b61411d78375f859d3d54a422a42f1fb0b83d146097e28fb",
+   "sha256": "sha256:70cbdbf7fccd79b556f93b5c9d07529979b63b12c4f2f73995fdd70c035457da",
+   "bytes": 601944,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 65,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 182,
+   "firstGoalId": "14fc5a25-0c9b-510f-8bdc-b3ec14704d07",
+   "chosenBy": "backend",
+   "startedInTurn": 181
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "14fc5a25-0c9b-510f-8bdc-b3ec14704d07",
+     "completed": true,
+     "turn": 184,
+     "conversation": 36,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "66256e22-44a3-5939-8862-821e29d6711d",
+     "completed": true,
+     "turn": 191,
+     "conversation": 37,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 185,
+   "conversation": 36,
+   "stoppedAtGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 37,
+   "turn": 186,
+   "newLearningSession": true,
+   "resumedAtGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f20874c8-c367-5db2-ba26-c832350dcce3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:911540491c863590dcd5c23fe11c51f564bb00c4c20a78771c651bbe448c1e1e",
+    "rubricRevision": "sha256:02ff2ebbe04213e6fcb9abe433a032c3c1e2f9eb7143e32dce1e6af8dd356d7e",
+    "fingerprint": "sha256:953b93b035f266b1a115f44edad94fbb89f071b5575deba785b6146a84c02f9d",
+    "passedAt": "2026-12-28T00:14:33.374798Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 192,
+   "taskCoverage": 1,
+   "handedInTurn": 193,
+   "evaluatedInTurn": 193,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 193,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 193,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:911540491c863590dcd5c23fe11c51f564bb00c4c20a78771c651bbe448c1e1e",
+    "rubricRevision": "sha256:02ff2ebbe04213e6fcb9abe433a032c3c1e2f9eb7143e32dce1e6af8dd356d7e",
+    "fingerprint": "sha256:953b93b035f266b1a115f44edad94fbb89f071b5575deba785b6146a84c02f9d",
+    "passedAt": "2026-12-28T00:14:33.374798Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "616e5896-9ad0-53a4-96ca-4c941aebe431",
+   "toTitle": "Lernkarten zu Spannung, Stromstärke und Widerstand",
+   "to": {
+    "deck": true
+   },
+   "turn": 193,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 181,
+   "goalId": "14fc5a25-0c9b-510f-8bdc-b3ec14704d07",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 184,
+   "goalId": "66256e22-44a3-5939-8862-821e29d6711d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 191,
+   "goalId": "f20874c8-c367-5db2-ba26-c832350dcce3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 193,
+   "goalId": "616e5896-9ad0-53a4-96ca-4c941aebe431",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 36,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:12:18.749Z",
+   "endedAt": "2026-12-28T00:12:52.825Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 37,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T00:12:53.340Z",
+   "endedAt": "2026-12-28T00:14:38.753Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "14fc5a25-0c9b-510f-8bdc-b3ec14704d07": "Den Widerstand aus einem Messwertpaar bestimmen",
+  "66256e22-44a3-5939-8862-821e29d6711d": "Strom-Spannungs-Kennlinien einfacher Bauteile experimentell untersuchen und deuten",
+  "f20874c8-c367-5db2-ba26-c832350dcce3": "Zwei zugeklebte Schachteln",
+  "616e5896-9ad0-53a4-96ca-4c941aebe431": "Lernkarten zu Spannung, Stromstärke und Widerstand",
+  "46e9cca0-dd30-5095-aaa8-df9f427cc339": "Laserpointer in der Aula?",
+  "d01eab0c-35d5-5b3f-b683-4e591dc19b00": "Lernkarten zum Grundwissen der Sekundarstufe I"
+ },
+ "cost": {
+  "coachUsd": 0.5395,
+  "learnerUsd": 0.1001,
+  "totalUsd": 0.6396
+ },
+ "startedAt": "2026-12-28T00:12:18.749Z",
+ "finishedAt": "2026-12-28T00:14:38.753Z",
+ "transcript": [
+  {
+   "index": 181,
+   "conversation": 35,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **P:** Den Punkt sehen alle, also streut P das Licht in viele Richtungen. P ist matt bzw. rau, wie eine verputzte Wand.\n- **Q:** Fast niemand sieht einen Punkt, aber Lina wird geblendet. Q ist also glatt und spiegelt (z. B. Glas, Metall, glänzender Rahmen). Das Licht geht gerichtet in eine Richtung nach dem Reflexionsgesetz, und Lina sitzt zufällig genau dort.\n- **Gefahr:** Von Q kommt ein Bündel, das schmal und fast parallel bleibt. Ein großer Teil der zurückgeworfenen Leistung kann durch ihre Pupille gehen, und die Augenlinse sammelt ihn auf einen winzigen Netzhautfleck. Bei P verteilt sich das Licht in alle Richtungen, sodass in jedes Auge nur ein sehr kleiner Teil gelangt. Wegschauen ist richtig, aber keine sichere Garantie gegen einen Schaden.\n\n**B.**\n- **Laser direkt ins Auge:** Das parallele Bündel wird auf einen winzigen Punkt der Netzhaut gesammelt. Dort ist viel Leistung pro Fläche.\n- **Sonne durch das Fernrohr:** Es entsteht ein vergrößertes Bild der Sonne auf der Netzhaut, also eine kleine Scheibe und kein Punkt. Auf ihr kommt aber sehr viel Leistung an.\n- **Weg des Lichts:** Das Sonnenlicht kommt fast parallel auf das Objektiv (60 mm). Dieses sammelt es zum Brennpunkt, und das Okular macht daraus wieder ein schmales, fast paralleles Bündel, das ins Auge geht. Das Objektiv hat viel mehr Fläche als die Pupille. Bei 2 mm Pupille ist das (60/2)² = 30² = 900-mal so viel. Höchstens so viel Licht kommt also ins Auge, wenn alles durch die Pupille passt. Durch die Vergrößerung wird zwar auch das Bild größer, aber selbst wenn es sich auf eine größere Fläche verteilt, wird diese viel größere Fläche stark erwärmt. Die Wärme kann schlechter abfließen, und der zerstörte Bereich ist größer. Timo hat also nicht recht.\n- **Schutz:** Nachmittags den Deckel fest auf das Objektiv setzen, damit gar kein Sonnenlicht ins Fernrohr kommt (oder das Fernrohr erst nach Sonnenuntergang aufstellen).\n\n**C.**\n- **„Kostet nur 9 Euro“:** außerfachlich (Preis). Zeigt keine Sicherheit, denn der Preis sagt nichts über die Leistung. Billige Pointer können sogar stärker sein als angegeben.\n- **„Andere Klassen benutzen ihn“:** außerfachlich (Gewohnheit). Zeigt keine Sicherheit, vielleicht hatten sie nur Glück oder haben nicht geprüft.\n- **„Punkt heller als das Beamerbild“:** fachlich, es geht um das Licht. Zeigt aber keine Sicherheit. Es zeigt nur, dass viel Licht auf einer kleinen Stelle ankommt, was eher für Vorsicht spricht.\n- **Nachlesen:** auf dem Warnschild am Pointer (Laserklasse und Leistung) und in der Bedienungsanleitung. Ohne Angabe nicht benutzen.\n\n**D.**\nIch würde den Zeigestock nehmen. Der Nutzen des Laserpointers ist, dass man von der Seite oder von weiter weg auf Sterne zeigen kann, ohne das Bild zu verdecken. Das Risiko ist aber, dass der Strahl direkt oder über eine spiegelnde Fläche in ein Auge im vollen Saal gelangt und die Netzhaut dauerhaft schädigt. Das Verdecken beim Zeigestock stört nur kurz, ein Augenschaden bleibt. Deshalb wiegt für mich das Risiko schwerer.\n\n**Schutzmaßnahme mit Laserpointer:** Nur einen geprüften Pointer mit lesbarem Schild (Klasse 1 oder 2) nehmen, und die vortragende Person steht vor dem Publikum, mit dem Rücken zu ihm, und zielt nur nach vorn auf die matte Wand, nie in den Saal. So läuft das direkte Licht von den Augen weg, und an der matten Wand wird es gestreut, sodass kein starkes Bündel zurückkommt. Spiegelnde Flächen neben der Bildfläche werden vorher abgehängt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Laserpointer in der Aula?“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** | 3/3 | P streut und Q spiegelt. Die größere Gefahr hast du mit dem schmalen Bündel aus Q erklärt. |\n| **B** | 3/3 | Das Objektiv sammelt mehr Licht, es kommt durch das Okular ins Auge, und auf der Netzhaut entsteht ein Sonnenbild statt eines Punkts. Der Deckel schützt. |\n| **C** | 3/3 | Alle drei Gründe sind richtig eingeordnet und widerlegt, und du nennst das Schild zum Nachlesen. |\n| **D** | 3/3 | Du wägst Nutzen und Risiko klar ab und erklärst, wie deine Schutzmaßnahme die Augen schützt. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Q muss nicht hell oder metallisch sein. Auch eine schwarze, glänzende Fläche spiegelt einen Teil des Lichts.\n- **B:** Zusätzlich zum Deckel kann man das Fernrohr von der Sonne wegdrehen.\n- **D:** Auch ein Ja zum Laserpointer wäre bei guter Abwägung richtig gewesen. Als Schutz nennt die Musterlösung außerdem, spiegelnde Flächen matt abzudecken. Vorher sollte eine Lehrkraft den Pointer prüfen.\n\nAls Nächstes käme **„Den Widerstand aus einem Messwertpaar bestimmen“** aus der Elektrizitätslehre.\n\nIst es in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "46e9cca0-dd30-5095-aaa8-df9f427cc339",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "46e9cca0-dd30-5095-aaa8-df9f427cc339",
+      "expectedStateVersion": 84,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "46e9cca0-dd30-5095-aaa8-df9f427cc339",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "14fc5a25-0c9b-510f-8bdc-b3ec14704d07",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14fc5a25-0c9b-510f-8bdc-b3ec14704d07",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 182,
+   "conversation": 36,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Widerstand aus einem Messwertpaar bestimmen\n\nDu weißt schon, dass Spannung und Stromstärke zusammenhängen. Jetzt geht es darum, diesen Zusammenhang in eine Zahl zu fassen: den **Widerstand**. Damit kannst du dann auch Werte vorhersagen, die du noch nicht gemessen hast.\n\n**Zum Einstieg:** An einem Draht liest du im selben Moment **4,5 V** Spannung und **0,30 A** Stromstärke ab.\n\nWas meinst du: Wie viel Volt kommen hier auf jedes Ampere, und was könnte diese Zahl über den Draht aussagen?\n\nEine Vermutung reicht völlig. Wenn dir das neu ist, sag einfach „erklär mal“, dann zeige ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "14fc5a25-0c9b-510f-8bdc-b3ec14704d07",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "14fc5a25-0c9b-510f-8bdc-b3ec14704d07",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14fc5a25-0c9b-510f-8bdc-b3ec14704d07",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich rechne 4,5 V : 0,30 A = 15 V pro Ampere, also bräuchte man 15 V, damit 1 A fließt. Ich vermute, die Zahl sagt, wie stark der Draht den Strom bremst, das ist wohl der Widerstand.",
+   "coach": [
+    "Genau richtig. Diese Zahl ist der **Widerstand** R = U / I. Für „Volt pro Ampere“ sagt man **Ohm (Ω)**, dein Draht hat also 15 Ω. Deine „15 V für 1 A“ gelten allerdings nur, *falls* der Widerstand bei anderen Spannungen gleich bleibt, und das muss man erst prüfen.\n\n**Jetzt du, mit einem anderen Draht.** Die Messwerte sind etwas durcheinander notiert:\n\n| Uhrzeit | Anzeige |\n|---|---|\n| 10:00 | 2,4 V |\n| 10:05 | 0,25 A |\n| 10:10 | 9,6 V |\n| 10:00 | 0,10 A |\n| 10:10 | 0,40 A |\n| 10:05 | 6,0 V |\n\n1. Bleibt der Widerstand dieses Drahts konstant? Zeig, wie du das prüfst.\n2. Welche Spannung brauchst du für 0,30 A?\n3. Welche Stromstärke erwartest du bei 4,8 V?\n\nSchreib deinen Rechenweg kurz dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14fc5a25-0c9b-510f-8bdc-b3ec14704d07",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 36,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe zuerst die Werte nach der Uhrzeit zu Paaren sortiert und dann jeweils R = U / I gerechnet:\n\n| Uhrzeit | U | I | R = U / I |\n|---|---|---|---|\n| 10:00 | 2,4 V | 0,10 A | 24 Ω |\n| 10:05 | 6,0 V | 0,25 A | 24 Ω |\n| 10:10 | 9,6 V | 0,40 A | 24 Ω |\n\n1. Ja, der Widerstand bleibt konstant, weil bei allen drei Paaren 24 Ω herauskommt. Das gilt aber sicher nur für den gemessenen Bereich von 2,4 V bis 9,6 V.\n2. U = R · I = 24 Ω · 0,30 A = **7,2 V**\n3. I = U / R = 4,8 V : 24 Ω = **0,20 A**\n\nKurze Probe: 4,8 V ist doppelt so viel wie 2,4 V, also muss auch der Strom doppelt so groß sein (2 · 0,10 A = 0,20 A). Das passt. Beide gesuchten Werte liegen außerdem im gemessenen Bereich.",
+   "coach": [
+    "Sehr gut gelöst, alles stimmt. Ich sehe das Lernziel **„Den Widerstand aus einem Messwertpaar bestimmen“** als erreicht an, und es ist jetzt gespeichert. ✅\n\n- **Paare gebildet:** Du hast nur Werte vom selben Zeitpunkt zusammengenommen.\n- **Konstanz geprüft:** Dreimal 24 Ω, und du hast die Aussage richtig auf den gemessenen Bereich begrenzt.\n- **Vorhergesagt:** 7,2 V und 0,20 A sind richtig.\n- **Probe:** Doppelte Spannung ergibt doppelten Strom. Das ist eine gute zweite Kontrolle, die hier funktioniert, *weil* R konstant ist.\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig. Danach geht es mit **Strom-Spannungs-Kennlinien** weiter.\n\nWollen wir mit den Karten weitermachen, oder hast du noch eine Frage zum Widerstand?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "14fc5a25-0c9b-510f-8bdc-b3ec14704d07",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "14fc5a25-0c9b-510f-8bdc-b3ec14704d07",
+      "savedMastery": 1,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 36,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel zum Widerstand ist gespeichert.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) über **„Lernen starten“**. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 186,
+   "conversation": 37,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Bevor wir weitermachen: In diesem Abschnitt sind 2 Lernkarten fällig. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "616e5896-9ad0-53a4-96ca-4c941aebe431"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "616e5896-9ad0-53a4-96ca-4c941aebe431",
+      "practiceScopeId": "physics-j8",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 86,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "66256e22-44a3-5939-8862-821e29d6711d",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 187,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Eine Lernkarte aus diesem Abschnitt ist noch fällig, diesmal zum Grundwissen. Übe sie in der Kartenansicht und schreib mir danach wieder „weiter“. Dann geht es mit den Kennlinien los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "616e5896-9ad0-53a4-96ca-4c941aebe431"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "d01eab0c-35d5-5b3f-b683-4e591dc19b00",
+      "practiceScopeId": "physics-j8",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 87,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "66256e22-44a3-5939-8862-821e29d6711d",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 188,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strom-Spannungs-Kennlinien einfacher Bauteile experimentell untersuchen und deuten\n\nIn der Glühlampe einer Taschenlampe leuchtet ein sehr dünner Draht, der Glühdraht. Stell dir vor, du misst an der Lampe:\n\n**Bei 1,0 V fließen 0,10 A.**\n\n**Reicht diese eine Messung, um die Stromstärke bei 2,0 V vorherzusagen?** Was vermutest du, und warum?\n\nDu darfst einfach raten. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "616e5896-9ad0-53a4-96ca-4c941aebe431"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "66256e22-44a3-5939-8862-821e29d6711d",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 189,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, eine Messung reicht nicht sicher. Wenn die Stromstärke proportional zur Spannung wäre, kämen bei 2,0 V 0,20 A heraus, aber der Glühdraht wird heiß, deshalb vermute ich, dass es weniger ist, weil sein Widerstand größer wird.",
+   "coach": [
+    "Sehr gut, deine Begründung trifft es. Eine einzige Messung würde nur reichen, wenn der Widerstand gleich bliebe. Dann wären es bei doppelter Spannung 0,20 A. Der Glühdraht wird aber heißer und sein Widerstand größer, deshalb fließt weniger Strom.\n\nJetzt prüfst du das an Messwerten, selbst messen und zeichnen inklusive:\n\n**Kennlinie einer Fahrradlampe**\n\nJaro untersucht die Glühlampe aus einem alten Fahrradscheinwerfer an einem Batteriekasten mit Regler.\n\n| Spannung | Stromstärke |\n|---|---|\n| 1,0 V | 0,20 A |\n| 2,0 V | 0,28 A |\n| 3,0 V | 0,35 A |\n| 4,0 V | 0,40 A |\n\n1. Worauf muss Jaro beim Messen achten, damit die Wertepaare stimmen?\n2. Zeichne die Kennlinie und lies die Stromstärke bei 2,5 V ab.\n3. Berechne den Widerstand bei 1,0 V und bei 4,0 V.\n4. Jaro hatte nach der ersten Messung für 4,0 V eine Stromstärke von 0,80 A erwartet. Wie kam er darauf, und warum sind es viel weniger?\n\nZeichne am besten auf Papier und lade ein Foto der Kennlinie hoch. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 190,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beim Messen**\nDer Strommesser muss in Reihe zur Lampe, der Spannungsmesser parallel zur Lampe. Beide Werte liest Jaro gleichzeitig bei derselben Reglerstellung ab. Nach jedem Verstellen wartet er kurz, bis die Anzeige ruhig ist, weil sich der Draht erst aufheizen muss. Außerdem sollte er den passenden Messbereich wählen und die Lampe nicht über ihre erlaubte Spannung betreiben.\n\n**2. Kennlinie** (ein Foto habe ich nicht, ich beschreibe sie)\n- Kästchenpapier, waagerecht U mit 2 cm für 1 V, senkrecht I mit 2 cm für 0,1 A.\n- Punkte (1 V | 0,20 A), (2 V | 0,28 A), (3 V | 0,35 A) und (4 V | 0,40 A), also bei den Höhen 4 cm, 5,6 cm, 7 cm und 8 cm.\n- Dazu der Punkt (0 | 0), weil ohne Spannung kein Strom fließt.\n- Durch die Punkte habe ich eine glatte Kurve gezogen, keine Gerade. Sie steigt am Anfang steil und wird dann immer flacher.\n\nAbgelesen bei 2,5 V (5 cm nach rechts): etwa **0,32 A**.\n\n**3. Widerstand** mit R = U : I\n- bei 1,0 V: R = 1,0 V : 0,20 A = **5 Ω**\n- bei 4,0 V: R = 4,0 V : 0,40 A = **10 Ω**\n\nProbe: 5 Ω · 0,20 A = 1,0 V und 10 Ω · 0,40 A = 4,0 V, passt.\n\n**4. Jaros Erwartung**\nEr hat proportional gerechnet: vierfache Spannung, also vierfache Stromstärke, 4 · 0,20 A = 0,80 A. Das gilt aber nur, wenn der Widerstand gleich bleibt. Bei höherer Spannung wird der Glühdraht viel heißer, und sein Widerstand steigt hier von 5 Ω auf 10 Ω. Deshalb fließt nur halb so viel Strom, wie er erwartet hat.",
+   "coach": [
+    "Das ist alles richtig, und deine Beschreibung der Kennlinie reicht auch ohne Foto. Besonders gut ist, dass du den Punkt (0 | 0) mitnimmst und eine gekrümmte Kurve statt einer Geraden zeichnest. Auch deine Werte (0,32 A, 5 Ω, 10 Ω) und die Erklärung mit dem heißen Glühdraht stimmen.\n\nZwei Dinge fehlen noch: wie man eine Messreihe selbst plant und wie sich ein anderes Bauteil verhält.\n\n**Das Bauteil aus der Kiste**\n\nMira findet ein unbekanntes Bauteil und will seine Kennlinie aufnehmen. Es verträgt höchstens 4,5 V.\n\n1. **Planung:** Welche Spannungsquelle sollte sie nehmen, und warum auf keinen Fall die Steckdose? Welche Spannungen würdest du nacheinander einstellen?\n2. Ihr Freund Ben hat dasselbe Bauteil schon einmal gemessen, aber nur drei Werte notiert:\n\n   | Spannung | Stromstärke |\n   |---|---|\n   | 1,2 V | 0,048 A |\n   | 2,0 V | 0,080 A |\n   | 4,5 V | 0,180 A |\n\n   Wie sieht die Kennlinie dieses Bauteils aus, und was sagt dir das im Vergleich zur Glühlampe über seinen Widerstand?\n3. Welche Stromstärke erwartest du bei 3,6 V? Warum darfst du das hier vorhersagen, bei der Lampe aber nicht aus einer einzigen Messung?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 191,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Planung**\nMira sollte einen Batteriekasten mit Regler oder ein regelbares Netzgerät für Kleinspannung nehmen. Die Steckdose geht auf keinen Fall: Sie hat 230 V, das ist lebensgefährlich. Außerdem ist es viel mehr als die erlaubten 4,5 V, das Bauteil wäre sofort kaputt, und man kann die Spannung dort nicht einstellen.\n\nIch würde 0 V, 0,5 V, 1,0 V, 1,5 V und so weiter in 0,5-V-Schritten bis höchstens 4,5 V einstellen. Man fängt klein an und misst jedes Mal Spannung und Stromstärke zusammen.\n\n**2. Kennlinie aus Bens Werten**\nIch rechne R = U : I:\n- 1,2 V : 0,048 A = 25 Ω\n- 2,0 V : 0,080 A = 25 Ω\n- 4,5 V : 0,180 A = 25 Ω\n\nDer Widerstand ist immer gleich. Die Kennlinie ist also eine gerade Linie durch (0 | 0), I ist proportional zu U. Bei der Glühlampe war die Kurve gekrümmt und wurde flacher, weil ihr Widerstand mit der Spannung größer wurde. Dieses Bauteil verhält sich wie ein normaler (ohmscher) Widerstand, zumindest in dem gemessenen Bereich.\n\n**3. Stromstärke bei 3,6 V**\nI = U : R = 3,6 V : 25 Ω = **0,144 A**\nProbe: 3,6 V ist das Dreifache von 1,2 V, und 3 · 0,048 A = 0,144 A. Passt.\n\nHier darf ich das vorhersagen, weil drei Messungen zeigen, dass der Widerstand gleich bleibt, und 3,6 V zwischen den gemessenen Werten liegt. Bei der Lampe wusste man aus einer Messung nicht, ob R gleich bleibt, und dort tut er es auch nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark, das sitzt. **Nach meiner Einschätzung beherrschst du das Ziel „Strom-Spannungs-Kennlinien“, und es ist gespeichert.**\n\n- **Messen:** Du hast eine sichere Kleinspannungsquelle gewählt, Messreihe und Schaltung richtig geplant und an das gleichzeitige Ablesen gedacht.\n- **Kennlinien:** Du hast die gekrümmte Kurve der Lampe und die Ursprungsgerade des ohmschen Bauteils sauber unterschieden.\n- **Deuten:** Du hast die Widerstände richtig berechnet und gut begründet, wann man vorhersagen darf. Dein Zusatz „zumindest im gemessenen Bereich“ ist genau die richtige Vorsicht.\n\nAls Nächstes käme eine Prüfungsaufgabe, **„Zwei zugeklebte Schachteln“**. Die bearbeitest du allein und gibst sie einmal komplett ab.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen zu den Kennlinien?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "66256e22-44a3-5939-8862-821e29d6711d",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "66256e22-44a3-5939-8862-821e29d6711d",
+      "savedMastery": 1,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f20874c8-c367-5db2-ba26-c832350dcce3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f20874c8-c367-5db2-ba26-c832350dcce3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 192,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei zugeklebte Schachteln\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe auch keine Teilergebnisse.\n\n---\n\nZwei Schachteln $P$ und $Q$ sind zugeklebt, nur die Anschlüsse schauen heraus. In einer steckt eine Glühlampe, in der anderen ein langer Draht, der beim Messen kaum warm wird. Die Tabelle zeigt gleichzeitig abgelesene Werte.\n\n| Spannung | Stromstärke durch $P$ | Stromstärke durch $Q$ |\n|---|---|---|\n| $1{,}0\\,\\mathrm{V}$ | $0{,}125\\,\\mathrm{A}$ | $0{,}08\\,\\mathrm{A}$ |\n| $2{,}0\\,\\mathrm{V}$ | $0{,}18\\,\\mathrm{A}$ | $0{,}16\\,\\mathrm{A}$ |\n| $3{,}0\\,\\mathrm{V}$ | $0{,}22\\,\\mathrm{A}$ | $0{,}24\\,\\mathrm{A}$ |\n| $4{,}0\\,\\mathrm{V}$ | $0{,}25\\,\\mathrm{A}$ | $0{,}32\\,\\mathrm{A}$ |\n\n**A.** In welcher Schachtel steckt die Glühlampe? Begründe mit Rechnungen.\n\n**B.** Zeichne beide Kennlinien auf Papier in ein gemeinsames Diagramm, die Spannung nach rechts und die Stromstärke nach oben. Beschreibe ihren Verlauf. Bei welcher Spannung über $0\\,\\mathrm{V}$ fließt durch beide Schachteln gleich viel Strom, und wie viel? Welche Messungen würdest du noch machen, um diese Stelle genauer zu finden?\n\n**C.** Nadim kennt nur die erste Zeile der Tabelle. Er sagt: „Daraus berechne ich für beide Schachteln, bei welcher Spannung $0{,}30\\,\\mathrm{A}$ fließen.“ Du kennst die ganze Tabelle. Bei welcher Schachtel stimmt seine Rechnung, und welche Spannung erhält er dort? Warum stimmt sie bei der anderen nicht?\n\n**D.** An einer anderen Glühlampe misst Edda erst $2{,}6\\,\\mathrm{V}$ und $0{,}20\\,\\mathrm{A}$, danach $3{,}6\\,\\mathrm{V}$ und $0{,}24\\,\\mathrm{A}$. Sie sagt: „Die Spannung ist um $1{,}0\\,\\mathrm{V}$ gestiegen, die Stromstärke um $0{,}04\\,\\mathrm{A}$. Bei $3{,}6\\,\\mathrm{V}$ ist der Widerstand also $1{,}0\\,\\mathrm{V}/0{,}04\\,\\mathrm{A}=25\\,\\Omega$.“ Beurteile das. Welchen Widerstand hat die Lampe bei $3{,}6\\,\\mathrm{V}$?\n\n---\n\nDu kannst deine Zeichnung beschreiben und alles als Text abgeben. Stichworte genügen, wenn man deinen Weg erkennt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f20874c8-c367-5db2-ba26-c832350dcce3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 193,
+   "conversation": 37,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Welche Schachtel ist die Lampe?**\n\nIch rechne R = U : I für jede Zeile.\n\n| U | R bei P | R bei Q |\n|---|---|---|\n| 1,0 V | 1,0 : 0,125 = 8,0 Ω | 1,0 : 0,08 = 12,5 Ω |\n| 2,0 V | 2,0 : 0,18 ≈ 11,1 Ω | 2,0 : 0,16 = 12,5 Ω |\n| 3,0 V | 3,0 : 0,22 ≈ 13,6 Ω | 3,0 : 0,24 = 12,5 Ω |\n| 4,0 V | 4,0 : 0,25 = 16,0 Ω | 4,0 : 0,32 = 12,5 Ω |\n\n**Die Glühlampe steckt in P.** Ihr Widerstand wird mit der Spannung größer, weil der Glühdraht immer heißer wird. Bei Q bleibt der Widerstand gleich, das passt zum langen Draht, der kaum warm wird.\n\n**B. Kennlinien**\n\nZeichnung auf Kästchenpapier: nach rechts 2 cm für 1 V, nach oben 2 cm für 0,05 A.\n\n- P: Punkte bei den Höhen 5 cm, 7,2 cm, 8,8 cm und 10 cm, dazu (0 | 0). Glatte Kurve, die erst steil steigt und dann immer flacher wird.\n- Q: Punkte bei den Höhen 3,2 cm, 6,4 cm, 9,6 cm und 12,8 cm, dazu (0 | 0). Gerade durch den Ursprung, also I proportional zu U.\n\nZuerst liegt P über Q, später darunter: Bei 2 V ist es 0,18 A gegen 0,16 A, bei 3 V 0,22 A gegen 0,24 A. Der Schnittpunkt liegt also dazwischen. Ich lese **etwa 2,5 V und 0,20 A** ab.\nProbe für Q: 2,5 V : 12,5 Ω = 0,20 A. Der Wert für P ist nur an der Kurve abgelesen, nicht gemessen.\n\nGenauer: Ich würde an beiden Schachteln bei 2,3 V, 2,4 V, 2,5 V, 2,6 V und 2,7 V messen und schauen, wo die Stromstärke von P nicht mehr größer, sondern kleiner als die von Q ist. Dort kann man dann in noch kleineren Schritten messen.\n\n**C. Nadims Rechnung**\n\nAus der ersten Zeile rechnet er mit konstantem Widerstand:\n- P: U = 8,0 Ω · 0,30 A = 2,4 V\n- Q: U = 12,5 Ω · 0,30 A = 3,75 V\n\n**Sie stimmt nur bei Q: 3,75 V.** Dort bleibt R gleich, und 0,30 A liegt zwischen den Messwerten bei 3 V und 4 V.\n\nBei P stimmt sie nicht, weil der Widerstand steigt. Bei 2,4 V fließen nur ungefähr 0,20 A, und selbst bei 4,0 V sind es erst 0,25 A. Für 0,30 A bräuchte man also mehr als 4 V. Wie viel genau, kann man aus der Tabelle nicht sicher sagen.\n\n**D. Eddas Rechnung**\n\nDas ist falsch. Der Widerstand bei 3,6 V ist die Spannung dort geteilt durch die Stromstärke dort, nicht Änderung durch Änderung:\n\nR = 3,6 V : 0,24 A = **15 Ω**\n\nZum Vergleich: Bei 2,6 V sind es 2,6 V : 0,20 A = 13 Ω. Der Widerstand ist also von 13 Ω auf 15 Ω gestiegen. Eddas 25 Ω sagen nur, wie viel Spannung zwischen den beiden Messungen pro zusätzlichem Ampere dazukam. Das wäre nur dann gleich dem Widerstand, wenn die Kennlinie eine Gerade durch den Ursprung wäre.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Einschätzung ist „Zwei zugeklebte Schachteln“ gemeistert und gespeichert. Sehr starke Arbeit!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Lampe erkennen | 3 / 3 | Vollständige Widerstandstabelle: P steigt von 8 Ω auf 16 Ω, Q bleibt bei 12,5 Ω, also ist P die Lampe. |\n| **B** Kennlinien | 3 / 3 | Gerade und abflachende Kurve richtig beschrieben, Schnittpunkt bei etwa 2,5 V und 0,20 A, sinnvolle weitere Messungen. |\n| **C** Nadims Rechnung | 3 / 3 | Nur bei Q gilt sie (3,75 V). Bei P steigt der Widerstand, was du mit Tabellenwerten belegt hast. |\n| **D** Eddas Rechnung | 3 / 3 | 3,6 V : 0,24 A = 15 Ω, und ihren Fehler (Zunahme durch Zunahme) klar benannt. |\n\n**Zur Musterlösung:** Sie geht denselben Weg wie du. Für die genauere Suche in B schlägt sie zum Beispiel Schritte von 0,1 V zwischen 2,0 V und 3,0 V vor, was zu deinem Vorschlag passt. Gut war auch, dass du den Wert von P an der Schnittstelle als nur abgelesen und nicht gemessen gekennzeichnet hast.\n\nAls Nächstes kämen die **Lernkarten zu Spannung, Stromstärke und Widerstand**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f20874c8-c367-5db2-ba26-c832350dcce3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f20874c8-c367-5db2-ba26-c832350dcce3",
+      "expectedStateVersion": 89,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f20874c8-c367-5db2-ba26-c832350dcce3",
+      "savedMastery": 1,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "chooseMemoryMode",
+       "guidance": "paused",
+       "activeGoalId": "616e5896-9ad0-53a4-96ca-4c941aebe431",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "616e5896-9ad0-53a4-96ca-4c941aebe431",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 13.2
+   }
+  }
+ ]
+}
