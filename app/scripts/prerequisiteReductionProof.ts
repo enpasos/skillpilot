@@ -8,11 +8,12 @@ import type { SkillLandscape } from '../src/landscapeTypes'
 import type { ApplicabilityInputSnapshot } from './applicabilityCompiler'
 import { auditTransitiveMinimality, auditTransitiveMinimalityOrigin, validateTransitiveMinimalityScope, assertTransitiveMinimalityImplementationCurrent, type AuditLandscape } from './auditTransitiveMinimality'
 import { assertLearningUnitProjectionImplementationCurrent, projectOutLearningUnits } from './learningUnitLayerProjection'
+import { formerEnglishTexts, goalsBeforeEnglishImages } from './lib/goalsBeforeEnglishImages'
 
-const proofModulePath = fileURLToPath(import.meta.url)
-const proofModuleBytes = readFileSync(proofModulePath)
+const proofModulePaths = ['./prerequisiteReductionProof.ts', './lib/goalsBeforeEnglishImages.ts'].map(file => fileURLToPath(new URL(file, import.meta.url)))
+const proofModuleBytes = proofModulePaths.map(path => readFileSync(path))
 function assertProofImplementationCurrent(): void {
-  if (!readFileSync(proofModulePath).equals(proofModuleBytes))
+  if (proofModulePaths.some((path, index) => !readFileSync(path).equals(proofModuleBytes[index])))
     throw new Error('Prerequisite reduction implementation changed since module load')
   assertTransitiveMinimalityImplementationCurrent()
   assertLearningUnitProjectionImplementationCurrent()
@@ -1323,6 +1324,8 @@ const frozenCatalogSources = (parent: BasisBoundPrerequisiteReductionRegistry) =
 /**
  * V9 never replays history. It binds the frozen parent by its raw bytes, takes the catalog as
  * it is and restores the reviewed value of exactly those goals that still are the frozen goal.
+ * The English edition of a goal image has a reading of its own: the reviewed value of a goal is
+ * the goal without it, and a goal stays the frozen goal when its image gets one.
  */
 function verifyGoalScopedFrame(
   registry: GoalScopedPrerequisiteReductionRegistry, loaded: LoadedDocument[], repositoryRoot: string,
@@ -1332,8 +1335,9 @@ function verifyGoalScopedFrame(
     'frozen catalog bindings differ from the frozen parent')
   const currentDocuments = loaded.map(({ document }) => document)
   goalIndex(currentDocuments)
-  const baselineDocuments = structuredClone(currentDocuments), baselineGoals = goalIndex(baselineDocuments)
-  const affectedSources = new Set<string>()
+  const formerTexts = formerEnglishTexts(repositoryRoot)
+  const baselineDocuments = structuredClone(currentDocuments).map(document => goalsBeforeEnglishImages(document, formerTexts))
+  const baselineGoals = goalIndex(baselineDocuments), affectedSources = new Set<string>()
   for (const transfer of registry.transfers) {
     const goal = baselineGoals.get(transfer.source)
     // A changed or removed goal has left the proof: its reviews face the current goal.

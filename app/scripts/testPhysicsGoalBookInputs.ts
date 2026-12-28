@@ -8,6 +8,7 @@ import {
 import { w1AccelerationClosureIds } from './lib/w1AccelerationPreparation'
 import { physicsContainmentBeforeCircuits, physicsViewAtPathA, physicsViewBeforeCircuits } from './lib/physicsCircuitPredecessor'
 import type { CoursePaper } from './lib/courseBlockTasks'
+import { goalBeforeEnglishImage, goalsBeforeEnglishImages } from './lib/goalsBeforeEnglishImages'
 import { physicsBeforeCourse, withEarlierImageTexts, type ImageTextsByGoalId } from './lib/physicsCoursePredecessor'
 import './testPhysicsCoursePredecessor'
 import './testHePhysicsQuantumTemplate'
@@ -1943,7 +1944,7 @@ const e1ReviewGoals = new Map(beforeHeadings)
 // Keep the November scoring review on its own mathematics graph. The
 // course replay verifies both full catalog hashes before returning a copy.
 const mathBeforeCourse = replayMathCoursePrerequisites(
-  projectOutLearningUnits(rawMathLandscape as unknown as SkillLandscape),
+  goalsBeforeEnglishImages(projectOutLearningUnits(rawMathLandscape as unknown as SkillLandscape)),
   readJson('app/scripts/config/math-course-prerequisite-replay-20261217.json'))
 const preparationBeforeCourse = {
   ...preparationLandscape,
@@ -1982,7 +1983,7 @@ const e1ReviewPreparation = new Map(preparationBeforeCourse.goals.map(goal =>
   const { previousImageTextsByGoalId = {} } = readJson<{ previousImageTextsByGoalId?: ImageTextsByGoalId }>(
     'scripts/config/physics-course-assessment-replay-20261217.json')
   assert.equal(w1RowDigest(ids.map(id => {
-    const goal = rawGoalById.get(id)!, earlier = previousImageTextsByGoalId[id]
+    const goal = goalBeforeEnglishImage(rawGoalById.get(id)!), earlier = previousImageTextsByGoalId[id]
     return earlier ? withEarlierImageTexts(goal, earlier) : goal
   })), '643f0bf70d7ddd3b4353305ea906061a70017d69071e058e2bc42438305c7202')
   for (const [id, attempt] of covered) {

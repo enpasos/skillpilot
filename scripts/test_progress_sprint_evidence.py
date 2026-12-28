@@ -16,6 +16,17 @@ from progress_sprint_evidence import (ACCELERATION, APPLICATIONS, BLOCK_ASSESSME
 
 
 class SprintEvidenceTest(TestCase):
+    def test_the_english_edition_of_an_image_is_no_change_of_the_goal(self):
+        def goal(**image):
+            return {"id": "a", "title": "Ziel", "resourceLinks": [{"type": "goal-visualization", "url": "/a.png", **image}]}
+
+        now = goal(titleEn="New", altTextEn="New", urlEn="/a.en.png", reviewStatusEn="pilot")
+        with patch("progress_sprint_evidence.former_image_texts", return_value={"a": {"titleEn": "Old", "altTextEn": None}}):
+            self.assertEqual(exam_digest(now), exam_digest(goal(titleEn="Old")))
+            self.assertNotEqual(exam_digest(now), exam_digest(goal(titleEn="Old", title="Other")))
+        with patch("progress_sprint_evidence.former_image_texts", return_value={}):
+            self.assertNotEqual(exam_digest(now), exam_digest(goal(titleEn="Old")))
+
     def test_path_a_needs_current_tasks_practice_courses_and_chat_review(self):
         root = Path(__file__).resolve().parents[1]
         changed = {}

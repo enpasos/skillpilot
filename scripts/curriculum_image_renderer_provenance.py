@@ -51,8 +51,11 @@ TRUSTED_MANIFESTS_BY_SUBJECT = {
     },
 }
 # Separate editions need their own reviewed replay programs and measured outputs.
-# No current course registers an English program drawing.
-ENGLISH_MANIFESTS_BY_SUBJECT: dict[str, dict[str, str]] = {}
+ENGLISH_MANIFESTS_BY_SUBJECT: dict[str, dict[str, str]] = {
+    "mathematik": {
+        "curricula/DE/Gymnasium/quality/goal-visualization-review/math-english-drawings-20261228-renderer-v1/manifest.json": "sha256:c263da0cbb181386f1264d491d70e3dfd965e30f535675123536440588bf9278",
+    },
+}
 ORIGIN_IMAGEGEN = "OpenAI/ChatGPT-Codex imagegen (model/version not exposed)"
 
 

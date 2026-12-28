@@ -1,3 +1,4 @@
+import { lazy, Suspense, useState } from 'react'
 import {
   BookOpen,
   BookOpenText,
@@ -22,6 +23,9 @@ import { LandingStoryStage, LandingStoryTrack } from './landingStory/LandingStor
 import { useLandingStory } from './landingStory/useLandingStory'
 import { PublicLandingOer } from './PublicLandingOer'
 import { goalPathExamples, PUBLIC_LEARNING_MAP_PATH } from '../utils/publicLearningMap'
+import { openFilmSound, type FilmSound } from './coachFilm/filmSound'
+
+const CoachFilm = lazy(() => import('./coachFilm/CoachFilm'))
 
 interface AccessBannerCopy {
   text: string
@@ -85,8 +89,11 @@ export const PublicLandingPanels = ({
   const copy = getPublicLandingCopy(language)
   const filmLinkProps = useFilmLinkProps(language)
   const { story, stage, track } = useLandingStory(language, copy.learning.story)
-  const showGoalBook =
-    PUBLIC_GOAL_BOOK_PROMOTION_ENABLED && import.meta.env.MODE !== 'package-consumer'
+  const publicEdition = import.meta.env.MODE !== 'package-consumer'
+  const showGoalBook = PUBLIC_GOAL_BOOK_PROMOTION_ENABLED && publicEdition
+  const [filmSound, setFilmSound] = useState<FilmSound | null>(null)
+  const openFilm = () => { story.rest(true); setFilmSound(openFilmSound(language)) }
+  const closeFilm = () => { filmSound?.close(); setFilmSound(null); story.rest(false) }
 
   return (
     <section
@@ -98,7 +105,8 @@ export const PublicLandingPanels = ({
         data-testid="public-landing-panel-learning"
         className={`public-landing-hero ${panelClassName} p-5 ${learningPanelClassName}`}
       >
-        <LandingStoryStage story={story} stage={stage} copy={copy.learning.story} language={language} imageCaption={copy.learning.imageCaption} />
+        <LandingStoryStage story={story} stage={stage} copy={copy.learning.story} language={language} imageCaption={copy.learning.imageCaption} onWatchFilm={publicEdition ? openFilm : undefined} />
+        {filmSound && <Suspense fallback={null}><CoachFilm language={language} sound={filmSound} onClose={closeFilm} onStart={() => { closeFilm(); onStartLearning() }} /></Suspense>}
         <div className="public-landing-hero-veil" aria-hidden="true" />
         <LandingStoryTrack story={story} track={track} copy={copy.learning.story} />
         <p className="public-landing-eyebrow">{copy.learning.eyebrow}</p>
