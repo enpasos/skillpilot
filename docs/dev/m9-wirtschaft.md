@@ -188,8 +188,8 @@ Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte 
 | Verhaltensökonomische Aspekte des Konsums | `84955a75` | Das Ersatzziel sagt dasselbe genauer. | Entscheidungsfehler beim Konsum erkennen |
 | Wettbewerbspolitische Eingriffe einordnen | `21dc877b` | Dieselbe Leistung: Kartellverbot und Fusionskontrolle begründen. | Instrumente des Wettbewerbsschutzes begründen |
 | Kartell- und Fusionskontrolle | `1c92b15e` | Dieselbe Leistung: eine Fusion beurteilen. | Wettbewerbspolitische Maßnahmen beurteilen |
-| Wechselkursregime vergleichen | `b456e539` | Zwei Lernziele mit gleichem Titel und gleicher Leistung. | Wechselkursregime vergleichen |
-| Wechselkursmanagement instrumentieren | `84f7321d` | Dieselbe Leistung: Eingriffe und Zinsschritte einer Zentralbank. | Eingriffe am Devisenmarkt bewerten |
+| Wechselkurssysteme aus Sicht der Betroffenen bewerten | `b456e539` | Zwei Lernziele mit gleichem Titel und gleicher Leistung. | Wechselkursregime vergleichen |
+| Instrumente der Wechselkurssteuerung einordnen | `84f7321d` | Dieselbe Leistung: Eingriffe und Zinsschritte einer Zentralbank. | Eingriffe am Devisenmarkt bewerten |
 | Währungspolitische Strategien | `cc57df5b` | Dieselbe Leistung, und keine amtliche Zeile nennt sie gesondert. | Eingriffe am Devisenmarkt bewerten |
 | Handelsabkommen beurteilen | `bc1ebc6a` | Dieselbe Leistung unter anderem Titel. | Handelsabkommen bewerten |
 | Konfliktlösungsansätze in der Wirtschaftsethik | `645e6ff8` | Nicht prüfbar formuliert, und keine amtliche Zeile nennt es. | Selbstverpflichtungen von Unternehmen beurteilen |
@@ -209,13 +209,13 @@ Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte 
 
 | Lernziel | Kennung |
 | --- | --- |
-| Leben und Arbeiten analysieren | `8768186a` |
+| Den Wandel von Arbeit, Familie und Bildung beschreiben | `8768186a` |
 | Sozialer Wandel und Politik | `77edbcf9` |
 | Politische Sozialisation | `d7332142` |
 | Gesellschaftsdiagnosen | `7aef0e2f` |
 | Migration als Veränderungsfaktor | `7a3f0ae8` |
 | Familien- und Bildungsstrukturen analysieren | `c4c5bae8` |
-| Sozialstaatliche Reaktionen bewerten | `af772e72` |
+| Sozialstaatliche Reaktionen vergleichen | `af772e72` |
 | Kulturelle Dimension des Wandels verstehen | `3bf3a322` |
 | Lebenswelten vergleichen | `f79decb1` |
 | Familien- und Bildungspolitik vergleichen | `0eaf70cd` |

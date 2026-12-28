@@ -103,8 +103,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--subject", choices=SUBJECTS, required=True)
     parser.add_argument("--package", type=Path, required=True, help="folder with the authored files")
-    parser.add_argument("--date", type=date.fromisoformat, required=True, help="day of the independent readings")
+    parser.add_argument("--date", type=date.fromisoformat, help="day of the independent readings")
+    parser.add_argument("--note", help="what has really been read so far, when the readings of --date are still to come")
     args = parser.parse_args()
+    if bool(args.date) == bool(args.note):
+        raise SystemExit("Give either the day of the independent readings or a note on what has been read")
     folder, catalog_name, parent_id = SUBJECTS[args.subject]
     source = args.package.resolve()
 
@@ -144,9 +147,9 @@ def main():
             register(field, str(target.relative_to("curricula")))
             print(f"{len(data[kind])} {kind} · {target.name}")
 
-    note = (f"Independent reading in German and English, omission scripts and comparison with real basic-level Abitur "
-            f"tasks checked on {args.date.day} {args.date:%B %Y}. See "
-            f"curricula/DE/Gymnasium/quality/building-blocks/{args.subject}/review.json.")
+    review = f"curricula/DE/Gymnasium/quality/building-blocks/{args.subject}/review.json"
+    note = args.note or (f"Independent reading in German and English, omission scripts and comparison with real "
+                         f"basic-level Abitur tasks checked on {args.date.day} {args.date:%B %Y}. See {review}.")
     order = {id(block): index for index, block in enumerate(course["blocks"])}
     tasks = []
     for path in (source / GYM / "assessments" / args.subject).glob("*/author-assessment.json"):
