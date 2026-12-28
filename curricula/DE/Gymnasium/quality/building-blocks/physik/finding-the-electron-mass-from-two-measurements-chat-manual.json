@@ -1,0 +1,1569 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "d6b37314-8c5a-533d-a694-9aa6b6ba0cd4",
+ "label": "finding-the-electron-mass-from-two-measurements",
+ "title": "Die Elektronenmasse aus zwei Messungen",
+ "taskId": "840164b6-e9a6-5231-ab8e-41f342a546c9",
+ "contentSha256": "sha256:1d3fc5c40595e244812bf271944592cad7ac46481462e68609e5ebd5ad14b143",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:497acc5fc61eb1adf0491df534c74a5e12081833d51b27c67af40322e8c6b58f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-145a88e0",
+  "focus": "Teilchensuche und Beschleuniger",
+  "blocks": 6,
+  "sequence": [
+   "light-clocks-in-motion",
+   "position-and-time-in-different-frames-of-reference",
+   "energy-and-momentum-in-a-linear-accelerator",
+   "finding-the-electron-mass-from-two-measurements",
+   "circular-accelerators-in-radiotherapy",
+   "searching-for-particles-at-an-accelerator"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 119,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-145a88e0/manual/walk-manual-transcript-119.json",
+   "finalSha256": "sha256:ff37f287f2ec9c8000451eceff139c72c1770c5a13de913d03e58059e473870e",
+   "sha256": "sha256:4b64d0688f1e88d7a6950c87de5ffb8581cc1bf88657dcb3fc3a9e5d618af0cd",
+   "bytes": 426325,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 61,
+   "firstGoalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 60
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+     "completed": true,
+     "turn": 63,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "38e0ff49-f132-44c8-b17a-73dada5344db",
+     "completed": true,
+     "turn": 67,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+     "completed": true,
+     "turn": 72,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "966782e5-690d-4fae-bbab-fa3fa30525c3",
+     "completed": true,
+     "turn": 76,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 69,
+   "conversation": 7,
+   "stoppedAtGoalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 70,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "840164b6-e9a6-5231-ab8e-41f342a546c9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6bd49b23729671fb55e817eed9c88aeda87dd08bf398452c471ac212be75e25e",
+    "rubricRevision": "sha256:9be4f31bc4f122602b58aff56dc27ed0d89c994c3dbc3d03da3640ecd2792c24",
+    "fingerprint": "sha256:8de6329d7f54dfe9715e77e66921a67343e52c41f99d3eec2f2b2c35c5627ad6",
+    "passedAt": "2026-12-28T01:21:56.021584Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 78,
+   "taskCoverage": 0.975,
+   "handedInTurn": 79,
+   "evaluatedInTurn": 79,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 79,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 79,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:6bd49b23729671fb55e817eed9c88aeda87dd08bf398452c471ac212be75e25e",
+    "rubricRevision": "sha256:9be4f31bc4f122602b58aff56dc27ed0d89c994c3dbc3d03da3640ecd2792c24",
+    "fingerprint": "sha256:8de6329d7f54dfe9715e77e66921a67343e52c41f99d3eec2f2b2c35c5627ad6",
+    "passedAt": "2026-12-28T01:21:56.021584Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+   "toTitle": "Zyklotron und Synchrotron als Kreisbeschleuniger vergleichen",
+   "to": {
+    "block": "circular-accelerators-in-radiotherapy",
+    "unitId": "01476f17-ecda-5b06-973f-c09dd51a5620"
+   },
+   "turn": 80,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 60,
+   "goalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 65,
+   "goalId": "38e0ff49-f132-44c8-b17a-73dada5344db",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 68,
+   "goalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 74,
+   "goalId": "966782e5-690d-4fae-bbab-fa3fa30525c3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 78,
+   "goalId": "840164b6-e9a6-5231-ab8e-41f342a546c9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 80,
+   "goalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:17:29.912Z",
+   "endedAt": "2026-12-28T01:19:08.943Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:19:10.171Z",
+   "endedAt": "2026-12-28T01:22:16.648Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e3bce51c-cfeb-4706-b95e-a22b76e7dd73": "Flächenladungsdichte nutzen",
+  "38e0ff49-f132-44c8-b17a-73dada5344db": "Plattenkondensatorfeld über Flächenladungsdichte herleiten",
+  "0f803c37-8191-5a07-9b31-9603ded98fe2": "Millikan-Versuch und Elementarladung",
+  "966782e5-690d-4fae-bbab-fa3fa30525c3": "Fadenstrahlrohr als Elektronen-Messverfahren einordnen",
+  "840164b6-e9a6-5231-ab8e-41f342a546c9": "Ein Messkoffer in der Mondstation",
+  "2d62b444-796e-548d-aeee-cfd9c6665ddc": "Zyklotron und Synchrotron als Kreisbeschleuniger vergleichen",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1",
+  "d1306bda-35ff-53e9-9458-3cbc128874d8": "Zyklotron und Strahlentherapie fachlich bewerten"
+ },
+ "cost": {
+  "coachUsd": 1.0851,
+  "learnerUsd": 0.164,
+  "totalUsd": 1.2491
+ },
+ "startedAt": "2026-12-28T01:17:29.912Z",
+ "finishedAt": "2026-12-28T01:22:16.648Z",
+ "transcript": [
+  {
+   "index": 60,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Flächenladungsdichte nutzen\n\nJetzt geht es um die Frage, wie **dicht** die Ladung auf einer Kondensatorplatte sitzt. Probier es direkt, oder frag nach, wenn du erst eine Erklärung möchtest.\n\n**Der Drehkondensator im alten Radio**\n\nMit einem Drehkondensator stellte man früher am Radio den Sender ein. Eine Platte steht fest, die andere wird gedreht. Dabei ändert sich die Fläche, auf der sich die Platten gegenüberstehen.\n\nZu Beginn überlappen $8{,}0\\,\\mathrm{cm^2}$. Eine Platte trägt $+0{,}80\\,\\mathrm{nC}$, die andere $-0{,}80\\,\\mathrm{nC}$ ($1\\,\\mathrm{nC}=10^{-9}\\,\\mathrm{C}$). Rechne im idealen Modell: Die Ladung sitzt gleichmäßig verteilt nur auf der Überlappungsfläche.\n\n- **Vorab:** Definiere in eigenen Worten die Flächenladungsdichte.\n- **a)** Berechne die Flächenladungsdichte beider Platten in $\\mu\\mathrm{C/m^2}$.\n- **b)** Die Quelle wird abgetrennt. Danach dreht jemand die Platte, bis nur noch $5{,}0\\,\\mathrm{cm^2}$ überlappen. Berechne den neuen Betrag der Flächenladungsdichte. Erkläre, warum er sich ändert, obwohl keine Ladung dazukommt.\n- **c)** Der Betrag der Flächenladungsdichte soll $2{,}5\\,\\mu\\mathrm{C/m^2}$ werden. Die Quelle bleibt abgetrennt. Bestimme die nötige Überlappungsfläche.\n- **d)** Jemand rechnet für den Beginn: „Zwei Platten haben zusammen $16\\,\\mathrm{cm^2}$. Also ist der Betrag $0{,}80\\,\\mathrm{nC}/16\\,\\mathrm{cm^2}=0{,}50\\,\\mu\\mathrm{C/m^2}$.“ Finde den Fehler und erkläre ihn."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f803c37-8191-5a07-9b31-9603ded98fe2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Flächenladungsdichte nutzen\n\nAuf den Platten eines Kondensators sitzt Ladung. Oft zählt nicht nur, **wie viel** Ladung es ist, sondern auch, **wie dicht** sie sitzt.\n\nProbier zuerst deine eigene Idee aus:\n\n- **Platte 1** trägt \\(0{,}12\\,\\mu\\mathrm{C}\\), gleichmäßig verteilt auf \\(0{,}060\\,\\mathrm{m^2}\\).\n- **Platte 2** trägt \\(0{,}24\\,\\mu\\mathrm{C}\\), gleichmäßig verteilt auf \\(0{,}24\\,\\mathrm{m^2}\\).\n\n**Auf welcher Platte sitzt die Ladung dichter, und wie begründest du das?**\n\nEine Vermutung reicht. Wenn dir das neu ist, erkläre ich es dir erst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f803c37-8191-5a07-9b31-9603ded98fe2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, auf Platte 1 sitzt die Ladung dichter: Pro Quadratmeter sind es dort 0,12 µC / 0,060 m² = 2,0 µC/m², auf Platte 2 nur 0,24 µC / 0,24 m² = 1,0 µC/m². Platte 2 hat zwar doppelt so viel Ladung, aber die vierfache Fläche.",
+   "coach": [
+    "Richtig, und gut begründet: Du hast beide Ladungen auf dieselbe Fläche bezogen. Die doppelte Ladung bei vierfacher Fläche ergibt eine halb so große Dichte. Diese **Ladung pro Fläche** heißt Flächenladungsdichte, \\(\\sigma = Q/A\\).\n\nJetzt wendest du sie auf einen ganzen Kondensator an.\n\n**Der Drehkondensator im alten Radio**\n\nMit einem Drehkondensator stellte man früher am Radio den Sender ein. Eine Platte steht fest, die andere wird gedreht. Dabei ändert sich die Fläche, auf der sich die Platten gegenüberstehen. Zu Beginn überlappen \\(8{,}0\\,\\mathrm{cm^2}\\). Eine Platte trägt \\(+0{,}80\\,\\mathrm{nC}\\), die andere \\(-0{,}80\\,\\mathrm{nC}\\). Ein Nanocoulomb ist \\(1\\,\\mathrm{nC}=10^{-9}\\,\\mathrm{C}\\). Rechne im idealen Modell: Die Ladung sitzt gleichmäßig verteilt nur auf der Überlappungsfläche.\n\n**a)** Berechne die Flächenladungsdichte beider Platten in \\(\\mu\\mathrm{C/m^2}\\).\n\n**b)** Die Quelle wird abgetrennt. Danach dreht jemand die Platte, bis nur noch \\(5{,}0\\,\\mathrm{cm^2}\\) überlappen. Berechne den neuen Betrag der Flächenladungsdichte. Erkläre, warum er sich ändert, obwohl keine Ladung dazukommt.\n\n**c)** Der Betrag der Flächenladungsdichte soll \\(2{,}5\\,\\mu\\mathrm{C/m^2}\\) werden. Die Quelle bleibt abgetrennt. Bestimme die nötige Überlappungsfläche.\n\n**d)** Jemand rechnet für den Beginn: „Zwei Platten haben zusammen \\(16\\,\\mathrm{cm^2}\\). Also ist der Betrag \\(0{,}80\\,\\mathrm{nC}/16\\,\\mathrm{cm^2}=0{,}50\\,\\mu\\mathrm{C/m^2}\\).“ Finde den Fehler und erkläre ihn."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** 8,0 cm² = 8,0·10⁻⁴ m²\n|σ| = Q/A = 0,80·10⁻⁹ C / 8,0·10⁻⁴ m² = 1,0·10⁻⁶ C/m² = 1,0 µC/m²\nDie positive Platte hat also σ = +1,0 µC/m², die negative σ = −1,0 µC/m².\n\n**b)** |σ| = 0,80·10⁻⁹ C / 5,0·10⁻⁴ m² = 1,6 µC/m²\nWeil die Quelle abgetrennt ist, kann keine Ladung zu- oder abfließen, Q bleibt also 0,80 nC. Im Modell sitzt diese Ladung jetzt auf einer kleineren Fläche und damit dichter.\n\n**c)** A = Q/|σ| = 0,80·10⁻⁹ C / 2,5·10⁻⁶ C/m² = 3,2·10⁻⁴ m² = 3,2 cm²\nProbe: Die Fläche ist kleiner als 5,0 cm², das passt, weil die Dichte größer als 1,6 µC/m² sein soll.\n\n**d)** Der Fehler ist, dass die Flächen beider Platten addiert werden, aber nur die Ladung einer Platte genommen wird. σ gilt für jede Platte einzeln: Ladung dieser Platte durch ihre eigene Fläche, also 0,80 nC / 8,0 cm² = 1,0 µC/m². Würde man beide Platten zusammennehmen, wäre die Gesamtladung sogar +0,80 nC − 0,80 nC = 0, und das sagt nichts darüber, wie dicht die Ladung auf einer Platte sitzt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile stimmen.\n\n- **a)** Die Fläche ist korrekt umgerechnet, und beide Vorzeichen stehen da: \\(\\pm1{,}0\\,\\mu\\mathrm{C/m^2}\\).\n- **b)** \\(1{,}6\\,\\mu\\mathrm{C/m^2}\\) ist richtig. Deine Begründung trifft den Kern: gleiche Ladung auf kleinerer Fläche.\n- **c)** \\(3{,}2\\,\\mathrm{cm^2}\\) stimmt, und deine Probe zur Plausibilität passt.\n- **d)** Du hast den Fehler erkannt: Zur Ladung einer Platte gehört nur die Fläche dieser Platte. Auch dein Hinweis zur Gesamtladung null ist richtig.\n\nDamit hast du **„Flächenladungsdichte nutzen“** gemeistert, und das ist gespeichert.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme die Herleitung des Feldes im Plattenkondensator aus der Flächenladungsdichte.\n\n**Möchtest du mit der Karte weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "38e0ff49-f132-44c8-b17a-73dada5344db"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist bereit. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du damit fertig bist, schreib einfach **„weiter“**. Dann geht es zum nächsten Thema."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "43ceec56-9e9d-56e6-802d-f18ac16340e9",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 51,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Plattenkondensatorfeld über Flächenladungsdichte herleiten\n\nEben hast du bestimmt, wie dicht die Ladung auf den Platten sitzt. Jetzt geht es darum, was diese Dichte für das **elektrische Feld** zwischen den Platten bedeutet.\n\nStell dir zwei Platten vor, die gleich stark und entgegengesetzt geladen sind. Die Spannungsquelle ist abgetrennt. Nun ziehst du die Platten auf den doppelten Abstand auseinander.\n\n**Was passiert mit der Feldstärke \\(E\\)? Versuche, deine Vermutung mit einer Herleitung zu prüfen:** Wie hängt \\(E\\) von \\(|\\sigma| = |Q|/A\\) ab?\n\nDiese Beziehungen kannst du nutzen:\n\n\\[C = \\varepsilon_0\\varepsilon_r\\,\\frac{A}{d}, \\qquad C = \\frac{|Q|}{U}, \\qquad E = \\frac{U}{d}\\]\n\nEin erster Ansatz reicht. Wenn du lieber zuerst ein durchgerechnetes Zahlenbeispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "38e0ff49-f132-44c8-b17a-73dada5344db"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "38e0ff49-f132-44c8-b17a-73dada5344db",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "38e0ff49-f132-44c8-b17a-73dada5344db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0f803c37-8191-5a07-9b31-9603ded98fe2"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "38e0ff49-f132-44c8-b17a-73dada5344db",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "38e0ff49-f132-44c8-b17a-73dada5344db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung war zuerst, dass E beim Auseinanderziehen kleiner wird. Die Herleitung zeigt aber etwas anderes:\n\n1. Aus C = |Q|/U folgt U = |Q|/C.\n2. C = ε₀εᵣ·A/d einsetzen: U = |Q|·d / (ε₀εᵣ·A)\n3. In E = U/d einsetzen: E = |Q| / (ε₀εᵣ·A)\n4. Mit |σ| = |Q|/A ergibt sich: **E = |σ| / (ε₀εᵣ)**\n\nDer Abstand d kürzt sich heraus. Weil die Quelle abgetrennt ist, bleibt Q gleich, und A ändert sich auch nicht. Also bleiben σ und damit **E beim doppelten Abstand gleich**. C halbiert sich dabei und U verdoppelt sich, sodass U/d unverändert bleibt.\n\nEinheitenprobe: (C/m²) / (C/(V·m)) = V/m, das passt.",
+   "coach": [
+    "Deine Herleitung stimmt vollständig: \\(E = |\\sigma|/(\\varepsilon_0\\varepsilon_r)\\), unabhängig vom Abstand. Du hast auch richtig erklärt, warum die abgetrennte Quelle entscheidend ist und wie sich \\(C\\) und \\(U\\) dabei ändern. Deine erste Vermutung hast du selbst durch die Rechnung korrigiert.\n\nOffen ist noch, **wann die Formel überhaupt gut passt**. Sie setzt ein homogenes Feld voraus, am Plattenrand ist das Feld aber nicht homogen.\n\n**Zwei Geräte im Vergleich**\n\n- In einem **Kondensatormikrofon** stehen sich eine Membran und eine feste Platte gegenüber. Beide sind kreisförmig mit \\(20\\,\\mathrm{mm}\\) Durchmesser, ihr Abstand beträgt \\(25\\,\\mu\\mathrm{m}\\).\n- In der **Schule** stehen zwei kreisförmige Platten mit \\(20\\,\\mathrm{cm}\\) Durchmesser im Abstand \\(5{,}0\\,\\mathrm{cm}\\).\n\n**Bei welchem der beiden Geräte darfst du Randeffekte fast überall vernachlässigen? Begründe deine Entscheidung** und sag auch, für welche Stellen zwischen den Platten das gilt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "38e0ff49-f132-44c8-b17a-73dada5344db",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Beim Kondensatormikrofon** darf ich die Randeffekte fast überall vernachlässigen. Entscheidend ist nicht, wie groß die Platten absolut sind, sondern wie groß der Abstand im Vergleich zum Durchmesser ist.\n\n- Mikrofon: d/D = 0,025 mm / 20 mm = 1/800\n- Schule: d/D = 5,0 cm / 20 cm = 1/4\n\nDas Feld ist nur in einem Randstreifen merklich inhomogen, der ungefähr so breit wie der Plattenabstand ist. Das ist eine grobe Abschätzung, keine scharfe Grenze.\n\n- Mikrofon: Der Radius ist 10 mm, der Randstreifen nur 0,025 mm breit. Der ungestörte Anteil der Fläche ist (9,975 / 10)² ≈ 0,995, also etwa 99,5 %.\n- Schule: Der Radius ist 10 cm, der Randstreifen etwa 5 cm breit. Der ungestörte Anteil ist nur (5 / 10)² = 0,25. Auf etwa drei Vierteln der Fläche spielt der Rand also eine Rolle.\n\nBeim Mikrofon gilt E = |σ|/(ε₀εᵣ) damit überall zwischen den Platten, außer ganz nah am Rand, also innerhalb von etwa 25 µm (bis zu wenigen Vielfachen davon). Bei den Schulplatten kann ich der Formel höchstens in der Mitte nahe der Achse trauen, und auch dort nur näherungsweise.",
+   "coach": [
+    "Richtig entschieden und sauber begründet: Du hast das **Verhältnis von Abstand zu Plattengröße** verglichen, nicht die absolute Größe. Auch deine Flächenanteile stimmen, rund 99,5 % beim Mikrofon und 25 % bei den Schulplatten. Gut ist außerdem, dass du die Randbreite ausdrücklich als grobe Abschätzung bezeichnet hast.\n\nZusammen mit deiner Herleitung ist **„Plattenkondensatorfeld über Flächenladungsdichte herleiten“** damit gemeistert und gespeichert.\n\nAls Nächstes käme der **Millikan-Versuch und die Elementarladung**. Dort lernst du, wie man mit einem schwebenden Öltröpfchen zeigt, dass Ladung nur in bestimmten Portionen vorkommt.\n\n**Ist es für dich in Ordnung, damit weiterzumachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "38e0ff49-f132-44c8-b17a-73dada5344db",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "38e0ff49-f132-44c8-b17a-73dada5344db",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0f803c37-8191-5a07-9b31-9603ded98fe2"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Millikan-Versuch und Elementarladung\n\nBisher hast du Ladung wie eine Größe behandelt, die jeden beliebigen Wert haben kann. Millikans Versuch prüft, ob das wirklich stimmt, und du kennst schon das Werkzeug dafür: das Feld im Plattenkondensator.\n\n**Die Situation:** Ein winziges, negativ geladenes Öltröpfchen mit der Masse \\(m\\) befindet sich in Luft zwischen zwei waagerechten Platten mit dem Abstand \\(d\\). Man stellt die Spannung \\(U\\) so ein, dass das Tröpfchen **in der Schwebe stehen bleibt**. Den Auftrieb der Luft vernachlässigen wir.\n\n**Deine erste Idee:**\n\n1. Welche Kräfte wirken auf das Tröpfchen, und welche Platte muss positiv sein?\n2. Wie könntest du daraus den Betrag seiner Ladung \\(|q|\\) bestimmen?\n\nEin erster Ansatz reicht. Wenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "966782e5-690d-4fae-bbab-fa3fa30525c3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Beim nächsten Mal steigen wir beim Millikan-Versuch ein. Falls diese Lernsitzung dann abgelaufen ist, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ eine neue. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Millikan-Versuch und Elementarladung\n\nDie Leitfrage lautet: **Gibt es eine kleinste Portion elektrischer Ladung, und wie misst man sie an Tröpfchen, die viel mehr als ein einzelnes Elementarteilchen wiegen?**\n\nStell dir einen winzigen, negativ geladenen Öltropfen zwischen zwei waagerechten Kondensatorplatten vor. Man regelt die Spannung so, dass er in der Luft **schwebt**, also weder steigt noch sinkt.\n\n**Was meinst du:** Welche Kräfte wirken dann auf den Tropfen, in welche Richtung zeigen sie, und welche Platte muss positiv geladen sein?\n\nEine erste Vermutung in eigenen Worten reicht. Wenn dir das Thema noch neu ist, sag einfach „Erklär es mir“, dann gehen wir es an einem Zahlenbeispiel durch. Falls du schon einen Teil davon bearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "966782e5-690d-4fae-bbab-fa3fa30525c3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass die Gewichtskraft nach unten und die elektrische Kraft nach oben zeigt und beide gleich groß sind (den Auftrieb in Luft vernachlässige ich). Weil der Tropfen negativ geladen ist, muss die obere Platte positiv sein, damit sie ihn nach oben zieht.",
+   "coach": [
+    "Das ist vollständig richtig: Die Erde zieht den Tropfen mit mg nach unten, das Feld der Platten mit |q|E nach oben, und beim Schweben sind beide Beträge gleich. Auch die Polung ist richtig begründet. Weil der Tropfen ruht, wirkt außerdem keine Luftreibung.\n\nJetzt kannst du mit diesem Gleichgewicht messen.\n\n**Schwebende Kunststoffkugeln**\n\nIn einer Simulation schweben winzige, negativ geladene Kunststoffkugeln zwischen zwei waagerechten Platten in Luft. Alle haben dieselbe Masse $m = 2{,}45\\cdot10^{-15}\\,\\mathrm{kg}$. Der Plattenabstand ist $d = 6{,}0\\,\\mathrm{mm}$. Verwende $g = 9{,}81\\,\\mathrm{N/kg}$ und vernachlässige den Auftrieb.\n\n| Kugel | Spannung beim Schweben |\n|---|---|\n| eins | $450\\,\\mathrm{V}$ |\n| zwei | $300\\,\\mathrm{V}$ |\n| drei | $225\\,\\mathrm{V}$ |\n| vier | $180\\,\\mathrm{V}$ |\n\n**a)** Berechne den Ladungsbetrag von Kugel eins. Schreib auch deinen Ansatz auf.\n\n**b)** Berechne die Ladungsbeträge der anderen Kugeln. Bestimme die größte Einheit, die zu allen vier Werten passt, und erkläre, was daran für eine Quantelung der Ladung spricht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Beim Schweben sind die elektrische Kraft und die Gewichtskraft gleich groß. Mit E = U/d gilt:\n\n|q|·U/d = m·g, also |q| = m·g·d/U\n\nm·g = 2,45·10⁻¹⁵ kg · 9,81 N/kg = 2,403·10⁻¹⁴ N\nm·g·d = 2,403·10⁻¹⁴ N · 0,0060 m = 1,442·10⁻¹⁶ J\n\nKugel eins: |q₁| = 1,442·10⁻¹⁶ J / 450 V = **3,20·10⁻¹⁹ C**\n\n**b)** Genauso für die anderen:\n- |q₂| = 1,442·10⁻¹⁶ J / 300 V = **4,81·10⁻¹⁹ C**\n- |q₃| = 1,442·10⁻¹⁶ J / 225 V = **6,41·10⁻¹⁹ C**\n- |q₄| = 1,442·10⁻¹⁶ J / 180 V = **8,01·10⁻¹⁹ C**\n\nDie Differenz zwischen benachbarten Werten ist immer etwa 1,60·10⁻¹⁹ C. Teilt man alle Werte dadurch, ergibt sich 2, 3, 4 und 5. Die größte gemeinsame Einheit ist also **e ≈ 1,60·10⁻¹⁹ C**. Eine größere passt nicht, weil 2, 3, 4 und 5 keinen gemeinsamen Teiler außer 1 haben.\n\nFür die Quantelung spricht, dass nicht beliebige Ladungen vorkommen, sondern nur ganzzahlige Vielfache dieser Einheit. Ein strenger Beweis ist das bei nur vier Kugeln aber nicht: Auch ein Bruchteil wie 0,80·10⁻¹⁹ C würde zu allen Werten passen. Man bräuchte viele Messungen, bei denen nie ein Wert dazwischen auftaucht.\n\nKurze Probe: 5 · 1,60·10⁻¹⁹ C = 8,0·10⁻¹⁹ C, das passt zu Kugel vier.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Millikan-Versuch und Elementarladung“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Schwebefall:** Du hast Kräfte und Polung richtig erklärt und aus dem Gleichgewicht |q| = m·g·d/U hergeleitet.\n- **Rechnung:** Alle vier Ladungen stimmen, mit passenden Einheiten.\n- **Quantelung:** Die Vielfachen 2, 3, 4 und 5 führen auf e ≈ 1,60·10⁻¹⁹ C.\n- **Grenze des Schlusses:** Besonders stark ist dein Hinweis, dass auch 0,80·10⁻¹⁹ C zu allen Werten passen würde. Erst viele Messungen, in denen keine ungeraden Vielfachen dieser halben Einheit auftauchen, sprechen dagegen.\n\nIn dieser Einheit sind **2 Lernkarten fällig**. Danach wäre als nächstes Thema **„Fadenstrahlrohr als Elektronen-Messverfahren einordnen“** dran. Dort geht es darum, wie man mit e auch zur Elektronenmasse kommt.\n\nWollen wir mit den Lernkarten weitermachen, oder hast du erst noch Fragen zum Millikan-Versuch?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f803c37-8191-5a07-9b31-9603ded98fe2",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "966782e5-690d-4fae-bbab-fa3fa30525c3"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet, 2 sind fällig. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**, dann geht es mit dem Fadenstrahlrohr los. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "43ceec56-9e9d-56e6-802d-f18ac16340e9",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 56,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Fadenstrahlrohr als Elektronen-Messverfahren einordnen\n\nBeim Millikan-Versuch hast du die Ladung e bestimmt. Ein Elektron kann man aber nicht auf eine Waage legen. Wie kommt man dann an seine Masse?\n\nIm Fadenstrahlrohr werden Elektronen mit einer Spannung U beschleunigt. Danach fliegen sie senkrecht zu einem Magnetfeld auf einem Kreis, den man durch leuchtendes Gas sehen kann. Das Feld wird von Spulen erzeugt.\n\n**Deine erste Idee:**\n1. Welche Größen stellt man bei diesem Versuch ein, und was misst man?\n2. Warum fliegen die Elektronen auf einem Kreis, und was könnte uns dessen Radius über das Elektron verraten?\n\nVermutungen reichen völlig. Wenn du lieber erst eine Erklärung mit Zahlenbeispiel möchtest, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "966782e5-690d-4fae-bbab-fa3fa30525c3"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "966782e5-690d-4fae-bbab-fa3fa30525c3",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "966782e5-690d-4fae-bbab-fa3fa30525c3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2d62b444-796e-548d-aeee-cfd9c6665ddc"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "966782e5-690d-4fae-bbab-fa3fa30525c3",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "966782e5-690d-4fae-bbab-fa3fa30525c3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Einstellen kann man die Beschleunigungsspannung U und den Spulenstrom (also B), messen kann man dann den Kreisradius r. Die Lorentzkraft steht immer senkrecht zur Geschwindigkeit und wirkt deshalb als Zentripetalkraft. Aus r, U und B müsste man das Verhältnis e/m bekommen und mit e aus dem Millikan-Versuch dann die Elektronenmasse.",
+   "coach": [
+    "Das passt gut. Du hast den ganzen Weg schon richtig skizziert. Eine Präzisierung: Direkt eingestellt wird der **Spulenstrom I**. Die Flussdichte B folgt erst daraus über die Daten der Spulen.\n\nOffen ist noch, **wie** man von U, B und r auf e/m kommt. Das kannst du jetzt an einem neuen Aufbau zeigen.\n\n**Leuchtende Sprossen im Glasrohr**\n\nIn einem Fadenstrahlrohr sitzen kleine Sprossen. Sie leuchten auf, wenn der Elektronenstrahl sie trifft. Die Bahndurchmesser bis zu den Sprossen sind auf dem Gerät angegeben. Die Beschleunigungsspannung bleibt bei $200\\,\\mathrm{V}$. Eine Gruppe verändert den Spulenstrom, bis eine Sprosse leuchtet, und notiert ihn. Für die Flussdichte gilt $B=k\\,I$ mit $k=0{,}75\\,\\mathrm{mT/A}$. Die Elektronen fliegen senkrecht zum Feld. Die Messwerte sind für diese Übung erfunden.\n\n| Messung | Bahndurchmesser | Spulenstrom |\n|---|---|---|\n| eins | $6{,}0\\,\\mathrm{cm}$ | $2{,}10\\,\\mathrm{A}$ |\n| zwei | $8{,}0\\,\\mathrm{cm}$ | $1{,}60\\,\\mathrm{A}$ |\n| drei | $10{,}0\\,\\mathrm{cm}$ | $1{,}27\\,\\mathrm{A}$ |\n\n**a)** Welche Größe bleibt fest eingestellt, welche ist durch die Sprosse vorgegeben und welche wird gemessen? Erkläre, warum das Verfahren trotzdem nur indirekt etwas über das Elektron aussagt.\n\n**b)** Leite zuerst her, wie man e/m aus U, B und r erhält. Berechne dann für jede Messung $e/m_e$ und bilde den Mittelwert der drei Ergebnisse. Bestimme daraus mit $e=1{,}602\\cdot10^{-19}\\,\\mathrm{C}$ die Elektronenmasse."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "966782e5-690d-4fae-bbab-fa3fa30525c3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Fest eingestellt:** die Beschleunigungsspannung U = 200 V.\n- **Vorgegeben:** der Bahndurchmesser durch die Sprosse, also r = d/2.\n- **Gemessen:** der Spulenstrom I, bei dem die Sprosse leuchtet.\n\nIndirekt ist das Verfahren, weil man weder die Geschwindigkeit noch die Masse eines Elektrons direkt misst. Man sieht nur, wo der Strahl auftrifft. Auf e/m schließt man erst über ein Modell: B = k·I, der Energiesatz und die Lorentzkraft als Zentripetalkraft.\n\n**b) Herleitung**\n\nBeschleunigung (Start aus der Ruhe): e·U = ½·m·v², also v² = 2·U·e/m\n\nKreisbahn (v senkrecht zu B): e·v·B = m·v²/r, also v = (e/m)·B·r\n\nEinsetzen: (e/m)²·B²·r² = 2·U·e/m, also **e/m = 2U/(B²·r²)**\n\n**Werte** (2U = 400 V)\n\n| Messung | r in m | B = k·I in mT | B·r in T·m | e/m in C/kg |\n|---|---|---|---|---|\n| eins | 0,030 | 1,575 | 4,725·10⁻⁵ | 1,79·10¹¹ |\n| zwei | 0,040 | 1,200 | 4,800·10⁻⁵ | 1,74·10¹¹ |\n| drei | 0,050 | 0,953 | 4,763·10⁻⁵ | 1,76·10¹¹ |\n\n**Mittelwert:** e/m = (1,792 + 1,736 + 1,764)·10¹¹ / 3 ≈ **1,764·10¹¹ C/kg**\n\n**Masse:** m = e / (e/m) = 1,602·10⁻¹⁹ C / 1,764·10¹¹ C/kg ≈ **9,08·10⁻³¹ kg**\n\nProbe: Der Tabellenwert ist 9,11·10⁻³¹ kg, meine Abweichung also nur etwa 0,3 %. Die drei Einzelwerte streuen um rund ±2 %, und zwar nicht in eine Richtung mit wachsendem Radius. Das sieht für mich nach Ableseungenauigkeit aus.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Fadenstrahlrohr als Elektronen-Messverfahren einordnen“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Einordnung:** Du hast eingestellte, vorgegebene und gemessene Größen sauber getrennt und begründet, warum erst ein Modell auf e/m führt.\n- **Herleitung:** Energiesatz und Lorentzkraft als Zentripetalkraft führen richtig auf e/m = 2U/(B²·r²).\n- **Werte:** Alle drei Ergebnisse, der Mittelwert 1,764·10¹¹ C/kg und die Masse 9,08·10⁻³¹ kg stimmen.\n- **Streuung:** Gut beobachtet, dass die Werte nicht systematisch mit dem Radius wandern. Das passt zu zufälligen Ablesefehlern. Bei nur drei Messungen ist es aber ein Indiz und noch kein Nachweis.\n\nIn dieser Einheit ist jetzt **1 Lernkarte fällig**. Danach käme die Prüfungsaufgabe **„Ein Messkoffer in der Mondstation“**, bei der du selbstständig und ohne Hilfen arbeitest.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du erst noch Fragen zum Fadenstrahlrohr?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "966782e5-690d-4fae-bbab-fa3fa30525c3",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "966782e5-690d-4fae-bbab-fa3fa30525c3",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "840164b6-e9a6-5231-ab8e-41f342a546c9"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist gestartet. Bearbeite und bewerte sie in der Kartenansicht.\n\nDanach schreib **„weiter“**, dann starte ich die Prüfungsaufgabe **„Ein Messkoffer in der Mondstation“**. Dabei gilt: Du bearbeitest alle Teile allein und gibst einmal vollständig ab. Hilfen und Zwischenkontrollen gibt es vorher nicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "43ceec56-9e9d-56e6-802d-f18ac16340e9",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 60,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Messkoffer in der Mondstation\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **in einem Mal vollständig** ab. Vorher prüfe oder kommentiere ich nichts und gebe keine Hinweise.\n\n---\n\n## Ein Messkoffer in der Mondstation\n\nEine Crew will in einer Mondstation die Masse des Elektrons bestimmen. Das Szenario und alle Messwerte sind für diese Aufgabe erfunden. Alle Spannungsmessgeräte sind ausgefallen. Ein Ladungsmesser funktioniert noch. Er zeigt den Ladungsbetrag auf einer Platte an. Beide Platten eines Paars sind immer entgegengesetzt gleich stark geladen.\n\nVerwende $\\varepsilon_0=8{,}85\\cdot10^{-12}\\,\\mathrm{F/m}$ und für den Mond $g=1{,}62\\,\\mathrm{N/kg}$. Zwischen allen Platten ist Gas mit $\\varepsilon_r\\approx1$. Den Auftrieb vernachlässigst du. Es gilt $1\\,\\mathrm{nC}=10^{-9}\\,\\mathrm{C}$.\n\n### A. Die Tropfenkammer\n\nDie Tropfenkammer hat zwei waagerechte quadratische Platten mit $12{,}0\\,\\mathrm{cm}$ Seitenlänge. Sie stehen sich vollständig gegenüber. Ihr Abstand ist nur ungefähr bekannt. Er liegt zwischen $5\\,\\mathrm{mm}$ und $7\\,\\mathrm{mm}$. Bei einem Test zeigt der Ladungsmesser $6{,}00\\,\\mathrm{nC}$. Die Crew kann Tropfen an zwei Orten zwischen den Platten beobachten. Der eine Ort liegt in der Mitte der Kammer, der andere $3\\,\\mathrm{mm}$ vom Plattenrand entfernt.\n\nLeite aus der Kapazitätsformel $C=\\varepsilon_0\\varepsilon_r A/d$ einen Ausdruck für die Feldstärke im idealen Plattenkondensator her. Erkläre daran, ob die Crew den genauen Plattenabstand braucht. Berechne den Betrag der Flächenladungsdichte und die Feldstärke. Entscheide dann, an welchem der beiden Orte die berechnete Feldstärke verlässlich ist. Begründe deine Wahl mit den Abmessungen.\n\n### B. Die schwebenden Tropfen\n\nIn dieser Kammer schweben nacheinander drei negativ geladene Öltropfen. Sie schweben an einem Ort, an dem du Randeffekte vernachlässigen darfst. Ihre Massen kennt die Crew schon. Sie hat sie aus dem gleich bleibenden Tempo bestimmt, mit dem die Tropfen bei ausgeschalteter Spannung sinken. Die Tabelle nennt die Anzeige des Ladungsmessers beim Schweben. Die Ladungen der Tropfen lassen sich daraus auf $1\\,\\%$ genau bestimmen.\n\n| Tropfen | Masse | Ladungsbetrag auf einer Platte |\n|---|---|---|\n| eins | $1{,}50\\cdot10^{-14}\\,\\mathrm{kg}$ | $4{,}83\\,\\mathrm{nC}$ |\n| zwei | $2{,}00\\cdot10^{-14}\\,\\mathrm{kg}$ | $4{,}30\\,\\mathrm{nC}$ |\n| drei | $2{,}40\\cdot10^{-14}\\,\\mathrm{kg}$ | $3{,}44\\,\\mathrm{nC}$ |\n\nEin Crewmitglied sagt: „Der kleinste Ladungsbetrag, den wir auf einem Tropfen finden, ist die Elementarladung.“\n\n- Bestimme die Ladungsbeträge der drei Tropfen und beurteile damit die Aussage.\n- Schätze dann eine gemeinsame Ladungseinheit, die in jedem der drei Ladungsbeträge ganzzahlig oft steckt.\n- Zeige, wie du die kleinsten passenden ganzen Zahlen findest.\n- Vergleiche die drei Vielfachen deiner Einheit mit den berechneten Ladungsbeträgen.\n- Prüfe jeweils, ob die Abweichung höchstens $1\\,\\%$ beträgt.\n- Begründe, was an diesen Daten für eine Quantelung der Ladung spricht.\n- Gib auch an, welche der beiden Platten positiv geladen sein muss.\n\n### C. Das Fadenstrahlrohr\n\nIm Fadenstrahlrohr der Station werden die Elektronen zwischen zwei parallelen Platten beschleunigt. Sie starten an der negativen Platte fast ohne Tempo. Durch ein kleines Loch in der positiven Platte treten sie aus. Danach fliegen sie im feldfreien Raum weiter und dann senkrecht in ein homogenes Magnetfeld. Dort fliegen sie auf einem Bogen einer Kreisbahn. Randeffekte vernachlässigst du. Die Crew lädt zuerst die Platten, bis der Ladungsmesser den Wert aus der Tabelle anzeigt. Dann regelt sie den Spulenstrom auf den angegebenen Wert. Danach liest sie an einer Längenskala ab, wie groß diese Kreisbahn ist. Die Gerätedaten und das Protokoll lauten:\n\n| Größe | Wert |\n|---|---|\n| Fläche einer Platte | $25{,}0\\,\\mathrm{cm^2}$ |\n| Plattenabstand | $4{,}00\\,\\mathrm{mm}$ |\n| Flussdichte pro Spulenstrom | $0{,}692\\,\\mathrm{mT/A}$ |\n| Ladungsbetrag auf einer Platte | $1{,}10\\,\\mathrm{nC}$ |\n| Spulenstrom | $1{,}50\\,\\mathrm{A}$ |\n| Durchmesser der Kreisbahn | $9{,}16\\,\\mathrm{cm}$ |\n\nBestimme daraus den Betrag der spezifischen Elektronenladung. Begründe deinen Ansatz mit der Energie des Elektrons und der Kraft auf der Kreisbahn. Berechne dann mit deiner Ladungseinheit aus Teil B die Elektronenmasse. Ordne außerdem die letzten drei Größen der Tabelle ein: Welche stellt die Crew ein, und welche misst sie als Ergebnis des Versuchs?\n\n### D. Ein fehlerhaftes Messgerät\n\nEine zweite Crew wiederholt beide Versuche mit einem anderen Ladungsmesser. Er zeigt jede Ladung um denselben Faktor zu klein an. Sie benutzt ihn an der Tropfenkammer und an den Beschleunigungsplatten des Fadenstrahlrohrs. Alle anderen Angaben stimmen. Ihre Elektronenmasse fällt am Ende um $8{,}5\\,\\%$ zu groß aus. Ein Mitglied schließt: „Dann zeigt der Ladungsmesser rund $8\\,\\%$ zu wenig an. Der Fehler steckt nur in der Elementarladung. Das Fadenstrahlrohr betrifft er nicht, denn dort verrät schon der Kreis die Masse.“\n\nBeurteile diesen Schluss. Bestimme, um wie viel Prozent der Ladungsmesser wirklich zu wenig anzeigt. Begründe außerdem, ob das Fadenstrahlrohr ohne den Tropfenversuch für die Elektronenmasse genügt hätte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "840164b6-e9a6-5231-ab8e-41f342a546c9"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "840164b6-e9a6-5231-ab8e-41f342a546c9",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "840164b6-e9a6-5231-ab8e-41f342a546c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2d62b444-796e-548d-aeee-cfd9c6665ddc"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "840164b6-e9a6-5231-ab8e-41f342a546c9",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die Tropfenkammer**\n\n**Herleitung:** C = Q/U = ε₀·εᵣ·A/d, also U = Q·d/(ε₀A). Mit E = U/d und εᵣ ≈ 1 folgt:\n\n**E = Q/(ε₀·A) = σ/ε₀**\n\nDer Abstand d kürzt sich heraus. Die Crew braucht ihn also nicht genau, solange d klein gegen die Plattengröße ist.\n\n**Werte:** A = (0,120 m)² = 0,0144 m²\n- σ = Q/A = 6,00·10⁻⁹ C / 0,0144 m² = **4,17·10⁻⁷ C/m²**\n- E = σ/ε₀ = **4,71·10⁴ V/m**\n\n**Ort:** Verlässlich ist der Wert in der **Mitte**. Dort ist der Rand 60 mm entfernt, also rund 10-mal so weit wie der Plattenabstand (5 bis 7 mm), und das Feld ist praktisch homogen. 3 mm vom Rand ist man näher am Rand als eine Abstandslänge. Dort spielen Randeffekte eine Rolle, und die Formel gilt nicht zuverlässig.\n\n**B. Die schwebenden Tropfen**\n\nBeim Schweben gilt |q|·E = m·g, also |q| = m·g·ε₀·A/Q, mit g·ε₀·A = 2,065·10⁻¹³ (SI-Einheiten).\n\n- q₁ = **6,41·10⁻¹⁹ C**\n- q₂ = **9,60·10⁻¹⁹ C**\n- q₃ = **14,40·10⁻¹⁹ C**\n\n**Aussage des Crewmitglieds:** Sie ist nicht haltbar. q₂/q₁ = 1,498 ≈ 3/2, also ist q₂ kein ganzzahliges Vielfaches von q₁. Der kleinste gefundene Wert kann selbst mehrere Elementarladungen enthalten.\n\n**Kleinste ganze Zahlen:** q₂/q₁ ≈ 1,50 und q₃/q₁ ≈ 2,25. Ich setze q₁ = n·e und probiere n durch:\n\n| n für q₁ | q₂ entspricht | q₃ entspricht | passt? |\n|---|---|---|---|\n| 1 | 1,50 | 2,25 | nein |\n| 2 | 3,00 | 4,49 | nein |\n| 3 | 4,49 | 6,74 | nein |\n| 4 | 5,99 | 8,99 | ja |\n\nAlso sind die Vielfachen **4, 6 und 9**.\n\n**Einheit:** q₁/4 = 1,603, q₂/6 = 1,600, q₃/9 = 1,600 (jeweils ·10⁻¹⁹ C). Mittelwert: **e ≈ 1,601·10⁻¹⁹ C**\n\n| Tropfen | Vielfaches | berechnet | Abweichung |\n|---|---|---|---|\n| eins | 4e = 6,404·10⁻¹⁹ C | 6,412·10⁻¹⁹ C | 0,12 % |\n| zwei | 6e = 9,606·10⁻¹⁹ C | 9,603·10⁻¹⁹ C | 0,04 % |\n| drei | 9e = 14,409·10⁻¹⁹ C | 14,404·10⁻¹⁹ C | 0,04 % |\n\nAlle Abweichungen sind kleiner als 1 %.\n\n**Quantelung:** Alle drei Ladungen lassen sich innerhalb der Messgenauigkeit als kleine ganze Vielfache derselben Einheit darstellen. Bei beliebigen Ladungswerten wäre das nicht zu erwarten. Ein Beweis ist es aber nicht: Es sind nur drei Tropfen, und auch e/2 würde passen (8, 12, 18).\n\n**Polung:** Die **obere** Platte muss positiv sein, weil die negativen Tropfen eine Kraft nach oben brauchen.\n\n**C. Das Fadenstrahlrohr**\n\n**Ansatz:** Beim Beschleunigen wird elektrische Energie zu Bewegungsenergie: e·U = ½·m·v². Auf der Kreisbahn wirkt die Lorentzkraft als Zentripetalkraft: e·v·B = m·v²/r. Zusammen ergibt das **e/m = 2U/(B·r)²**.\n\n**Spannung aus der Ladung:** U = E·d = Q·d/(ε₀·A) = (1,10·10⁻⁹ C · 0,00400 m)/(8,85·10⁻¹² F/m · 0,00250 m²) = **198,9 V**\n\n- B = 0,692 mT/A · 1,50 A = 1,038 mT\n- r = 9,16 cm / 2 = 0,0458 m\n- B·r = 4,754·10⁻⁵ T·m\n\n**e/m = 2 · 198,9 V / (4,754·10⁻⁵ T·m)² = 1,760·10¹¹ C/kg**\n\n**m = e/(e/m) = 1,601·10⁻¹⁹ C / 1,760·10¹¹ C/kg = 9,10·10⁻³¹ kg**\n\n**Einordnung:** Der Ladungsbetrag auf der Platte (er legt U fest) und der Spulenstrom (er legt B fest) werden **eingestellt**. Der Bahndurchmesser wird als **Ergebnis gemessen**.\n\n**D. Fehlerhaftes Messgerät**\n\nDas Gerät zeige Q' = f·Q an, mit f < 1.\n\n- **Tropfen:** q = mgε₀A/Q. Ein zu kleines Q ergibt eine zu große Ladung: e' = e/f.\n- **Fadenstrahlrohr:** U = Qd/(ε₀A). Ein zu kleines Q ergibt eine zu kleine Spannung, also (e/m)' = f·(e/m).\n- **Masse:** m' = e'/(e/m)' = **m/f²**\n\nMit m'/m = 1,085 folgt f = 1/√1,085 = 0,960. Der Ladungsmesser zeigt also **4,0 % zu wenig** an.\n\n**Beurteilung:** Der Schluss ist falsch. Der Fehler steckt nicht nur in e, sondern auch in e/m, weil die Beschleunigungsspannung aus der angezeigten Ladung berechnet wird. Beide Fehler vergrößern die Masse, deshalb wirkt der Faktor quadratisch. Die 8 % sind ungefähr der doppelte wahre Gerätefehler.\n\n**Ohne Tropfenversuch:** Das Fadenstrahlrohr genügt nicht. Der Radius r = √(2U·m/e)/B hängt nur vom Verhältnis m/e ab. Ein Teilchen mit doppelter Masse und doppelter Ladung würde denselben Kreis fliegen. Für m braucht man e aus einer unabhängigen Messung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nDie Prüfung **„Ein Messkoffer in der Mondstation“** ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Feldstärke | 3 / 3 | E = Q/(ε₀A) aus der Kapazität hergeleitet, erkannt, dass d herausfällt, σ und E mit Einheiten berechnet und die Mitte über die Abmessungen begründet |\n| **B** Tropfen | 3 / 3 | Alle Ladungen richtig, Aussage widerlegt, 4, 6 und 9 systematisch gefunden, Abweichungen geprüft, Polung richtig |\n| **C** Fadenstrahlrohr | 3 / 3 | U aus der Plattenladung bestimmt, e/m = 1,760·10¹¹ C/kg und m = 9,10·10⁻³¹ kg, Größen richtig eingeordnet |\n| **D** Messfehler | 3 / 3 | Erkannt, dass der Fehler zweimal eingeht (m' = m/f²), 4,0 % bestimmt und begründet, warum der Kreis allein nicht reicht |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg entspricht ihr in allen vier Teilen. Besonders gelungen sind:\n- **Teil B:** Die Tabelle zum Durchprobieren zeigt, dass 4 wirklich die kleinste passende Zahl für Tropfen eins ist. Auch dein Vorbehalt, dass drei Tropfen noch kein Beweis sind, trifft zu.\n- **Teil D:** Die allgemeine Rechnung mit dem Faktor f ist sauberer als das bloße Halbieren der 8,5 %.\n\nAls nächstes Thema käme **„Zyklotron und Synchrotron als Kreisbeschleuniger vergleichen“**.\n\nWollen wir damit weitermachen, oder hast du erst noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "840164b6-e9a6-5231-ab8e-41f342a546c9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "840164b6-e9a6-5231-ab8e-41f342a546c9",
+      "expectedStateVersion": 62,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "840164b6-e9a6-5231-ab8e-41f342a546c9",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2d62b444-796e-548d-aeee-cfd9c6665ddc"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 24.7
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zyklotron und Synchrotron als Kreisbeschleuniger vergleichen\n\nBeide Maschinen halten geladene Teilchen auf gekrümmten Bahnen und beschleunigen sie dabei immer weiter. Solche Beschleuniger spielen auch in der Strahlentherapie eine Rolle.\n\nDie Einstiegsfrage: **Ein Proton kreist in einem Zyklotron und ist kurz darauf doppelt so schnell. Muss die Maschine jetzt auch doppelt so schnell takten?**\n\n**Deine erste Idee:**\n1. Welche Aufgabe hat in solchen Maschinen das elektrische Feld, welche das Magnetfeld?\n2. Was passiert im Zyklotron mit dem Bahnradius und der Umlaufzeit, wenn das Proton schneller wird?\n3. Was müsste sich ändern, wenn die Bahn stattdessen immer gleich groß bleiben soll, wie beim Synchrotron?\n\nVermutungen reichen. Wenn du lieber erst eine Erklärung mit Zahlen möchtest, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d1306bda-35ff-53e9-9458-3cbc128874d8"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.8
+   }
+  }
+ ]
+}

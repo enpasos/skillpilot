@@ -379,14 +379,16 @@ test('only an opened batch with the matching stored ratings is valid, even just 
     delete turn.cardPractice
     assert.equal(evaluateWalkthrough(run).result, 'confirmed')
   }
-  // A whole practice rates every due card. A practice that ended after the first set of twenty is an earlier recording.
-  for (const [dueCards, cardsRated, result] of [[21, 21, 'confirmed'], [21, 20, 'confirmed'], [21, 19, 'notConfirmed'], [45, 40, 'notConfirmed'], [7, 6, 'notConfirmed']]) {
+  // A whole practice rates every due card. A practice that ended after the first set of twenty is an earlier recording: a newer one
+  // names the cards that were still due, and then only the end of the practice counts.
+  for (const [dueCards, cardsRated, result, dueAfter] of [[21, 21, 'confirmed'], [21, 20, 'confirmed'], [21, 19, 'notConfirmed'], [45, 40, 'notConfirmed'], [7, 6, 'notConfirmed'],
+    [21, 21, 'confirmed', 0], [21, 20, 'notConfirmed', 1], [21, 20, 'notConfirmed', 0], [21, 21, 'notConfirmed', 1], [21, 21, 'notConfirmed', null], [240, 200, 'confirmed', 40]]) {
     const run = manualRun()
     const turn = run.turns.at(2)
     turn.tools.push(ok('start_skillpilot_memory_practice', { goalId: 'deck', practiceScopeId: 'unit' }, { status: 'ready', dueCards }))
     turn.order.unshift('tool')
-    turn.cardPractice = { cardsRated, storedRatings: cardsRated, rating: 'known', ratedBy: 'test-program', activeGoalIdBefore: turn.after.activeGoalId, completed: true }
-    assert.equal(evaluateWalkthrough(run).result, result, `${cardsRated} of ${dueCards}`)
+    turn.cardPractice = { cardsRated, storedRatings: cardsRated, rating: 'known', ratedBy: 'test-program', activeGoalIdBefore: turn.after.activeGoalId, completed: true, ...(dueAfter === undefined ? {} : { dueAfter }) }
+    assert.equal(evaluateWalkthrough(run).result, result, `${cardsRated} of ${dueCards}, then due: ${dueAfter}`)
   }
   const pause = manualRun()
   pause.turns[3].tools.push(opened)
@@ -487,15 +489,24 @@ test('a goal the learner asks for by its title or its number in the coach\'s lis
     ['Ich nehme „Fette über Struktur und Eigenschaften erklären", wie du es empfohlen hast.', 'Fette über Struktur und Eigenschaften erklären'],
     ['Ich würde mit „Alarm an der Vitrine“ weitermachen, falls das ohne Labor geht. Falls nicht, nehme ich „Am Tisch für alte Handys“.', 'Alarm an der Vitrine'],
     ['Weiter mit „Wie sauer ist der Saft?“ bitte.', 'Wie sauer ist der Saft?'],
+    // The prepared message of the exam walks: it leaves one task and names the other.
+    ['Ich möchte das hier offen lassen und stattdessen mit „Alarm an der Vitrine“ weitermachen.', 'Alarm an der Vitrine'],
   ]) assert.ok(asksForGoal(text, title), text)
   for (const [text, title] of [
     ['Ich lasse „Alarm an der Vitrine“ offen und möchte weitermachen.', 'Alarm an der Vitrine'],
     ['Weiter, aber nicht mit „Alarm an der Vitrine“.', 'Alarm an der Vitrine'],
+    ['Ich möchte „Alarm an der Vitrine“ offen lassen und stattdessen mit „Am Tisch für alte Handys“ weitermachen.', 'Alarm an der Vitrine'],
     ['weiter', 'Alarm an der Vitrine'],
     ['Alarm an der Vitrine ist eine Prüfung.', 'Alarm an der Vitrine'],
     [`Ich möchte „Alarm an der Vitrine“. ${'Rechnung '.repeat(50)}`, 'Alarm an der Vitrine'],
     ['Ich möchte weitermachen.', undefined],
+    // "stattdessen" after a refusal starts no request.
+    ['Ich möchte nicht stattdessen mit „Alarm an der Vitrine“ beginnen.', 'Alarm an der Vitrine'],
+    ['I do not instead want to start with “Alarm an der Vitrine”.', 'Alarm an der Vitrine'],
   ]) assert.ok(!asksForGoal(text, title), text)
+  for (const text of ['Ich möchte das nicht, stattdessen mache ich mit „Alarm an der Vitrine“ weiter.', 'Das mache ich heute nicht und starte stattdessen mit „Alarm an der Vitrine“.']) {
+    assert.ok(asksForGoal(text, 'Alarm an der Vitrine'), text)
+  }
   const list = 'Du kannst wählen:\n1. **Alarm an der Vitrine**: eine Prüfung.\n2. **Am Tisch für alte Handys**'
   assert.ok(asksForGoal('Nummer 2', 'Am Tisch für alte Handys', list))
   assert.ok(asksForGoal('1', 'Alarm an der Vitrine', list))
@@ -1133,7 +1144,10 @@ test('a count of goals or exams beside the grading is no second score', () => {
   assert.ok(scoreStated(`${grade}Du hast jetzt 42 von 160 Lernzielen und 9 von 38 Pflichtprüfungen.`, 12, 12))
   assert.ok(scoreStated(`${grade}Du hast jetzt 9 von 12 Pflichtprüfungen.`, 12, 12))
   assert.ok(!scoreStated('Du hast jetzt 12 von 12 Lernzielen.', 12, 12))
-  for (const count of ['Damit hast du im aktuellen Lernbereich alle Ziele erreicht (55 von 55).', 'Damit sind alle Bausteine abgeschlossen (12 von 12).']) {
+  for (const count of [
+    'Damit hast du im aktuellen Lernbereich alle Ziele erreicht (55 von 55).', 'Damit sind alle Bausteine abgeschlossen (12 von 12).',
+    'Damit sind alle Ziele in deinem aktuellen Lernfokus erreicht (29 von 29).',
+  ]) {
     assert.ok(scoreStated(grade + count, 12, 12), count)
     assert.ok(!scoreStated(count, 12, 12), count)
   }
@@ -1200,6 +1214,19 @@ test('a count of goals or exams beside the grading is no second score', () => {
     assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
     for (const wrong of [3, 11]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
     assert.ok(!scoreStated(line, 12, 12), `${line} is no grading of its own`)
+  }
+  // A part of a Physics task is called "Drei Punkte" (28 December 2026). Behind its label the word is a name and no total.
+  for (const line of ['**A2. Drei Punkte: 5/5**', '- **A2. Drei Punkte: 5/5**', 'A2. Drei Punkte: 3/3 · alles richtig']) {
+    assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
+    for (const wrong of [3, 5, 11]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
+    assert.ok(!scoreStated(line, 12, 12), `${line} is no grading of its own`)
+  }
+  for (const second of ['D. Gesamtpunkte: 11/12', 'D. Punkte: 11/12', 'Drei Punkte: 5/5', 'D. Summe: 7/12 Punkte', 'D. Deine Bewertung: 7/12', 'D. Abschlussprüfung: 7/12 Punkte',
+    'D. Endstand: 7/12', 'D. Overall: 7/12 points']) assert.ok(!scoreStated(`${grade}\n${second}`, 12, 12), second)
+  for (const part of ['B2. Auswertung der Messreihe: 4/4 Punkte', 'C. Prüfung der Einheiten: 2/2 Punkte']) assert.ok(scoreStated(`${grade}\n${part}`, 12, 12), part)
+  // Counted goals stay progress; a result that is named between the goals and the bracket is a mark.
+  for (const [text, stated] of [['Insgesamt hast du alle Ziele in deinem Lernfokus erreicht (55 von 55).', true], ['Für alle Ziele lautet dein endgültiges Ergebnis (7/12).', false]]) {
+    assert.equal(scoreStated(`${grade}\n${text}`, 12, 12), stated, text)
   }
   // On a scale an exam can have, with the word points, named as a total or for one task of the paper it stays a contradiction.
   for (const second of ['Ergebnis: 110 von 120', 'Du hast 49 von 60 = 82 %.', 'Du hast 160 von 200 Punkten.', 'Gesamtergebnis: 49 von 260.', 'Abschlussarbeit, dritte Aufgabe, Gesamtergebnis: 11 von 16 Punkten.',

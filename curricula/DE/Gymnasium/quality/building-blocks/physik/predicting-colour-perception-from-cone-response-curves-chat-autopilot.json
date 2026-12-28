@@ -1,0 +1,863 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "135c25b5-ce41-50e3-82bb-624c15785660",
+ "label": "predicting-colour-perception-from-cone-response-curves",
+ "title": "Farbeindrücke aus Zapfenkurven vorhersagen",
+ "taskId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+ "contentSha256": "sha256:05bd8b1266f33c6e8f9fef14f634200b67de0f02784384afbf35d7b41b65b9d0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": false,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4f0407a88fb3f73c56263bca9b890a094ae062da4aa50fbf919ef60d7a366c66"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  },
+  {
+   "fromConversation": 13,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-24a1d3e7",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "evidence-of-discrete-energy-levels-from-light-and-collisions",
+   "amplification-and-frequency-selection-in-a-laser",
+   "predicting-colour-perception-from-cone-response-curves",
+   "from-sound-to-signals-in-the-inner-ear",
+   "sound-localisation-and-noise-exposure",
+   "contrast-perception-and-neural-networks"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 90,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-24a1d3e7/autopilot/walk-autopilot-transcript-90.json",
+   "finalSha256": "sha256:4cedd6aefb71bfdbc4c098c34f38a57476318facbd9a17922d87d28712316d2c",
+   "sha256": "sha256:a7390c0c149d68f1b844079d4b1ee9c0a591058dc082f3761f88b9d8160e6e0f",
+   "bytes": 315871,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 187,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 40,
+   "firstGoalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+   "chosenBy": "backend",
+   "startedInTurn": 39
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+     "completed": true,
+     "turn": 45,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 42,
+   "conversation": 5,
+   "stoppedAtGoalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 43,
+   "newLearningSession": true,
+   "resumedAtGoalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3a9d71fda6d2662b2b6957e0240ab087395deb499d56ee45dcccb3520c4686dd",
+    "rubricRevision": "sha256:d786a3017f58edf218bd770610a7a5c67fc1aef355f8f52298bd1fada65780ba",
+    "fingerprint": "sha256:851c868871424fbb3510b144a69cb40e51a1cbddb7f1691ae0f47d28dd7d3315",
+    "passedAt": "2026-12-28T01:13:28.052054Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 47,
+   "taskCoverage": 1,
+   "handedInTurn": 48,
+   "evaluatedInTurn": 48,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 48,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 48,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3a9d71fda6d2662b2b6957e0240ab087395deb499d56ee45dcccb3520c4686dd",
+    "rubricRevision": "sha256:d786a3017f58edf218bd770610a7a5c67fc1aef355f8f52298bd1fada65780ba",
+    "fingerprint": "sha256:851c868871424fbb3510b144a69cb40e51a1cbddb7f1691ae0f47d28dd7d3315",
+    "passedAt": "2026-12-28T01:13:28.052054Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4888444f-4520-437a-9ba7-e74e8f8ed129",
+   "toTitle": "Überlagerungen unabhängiger Schwingungen qualitativ beschreiben",
+   "to": {
+    "block": "from-sound-to-signals-in-the-inner-ear",
+    "unitId": "bea2f536-ccb6-5c03-946d-e67957964858"
+   },
+   "turn": 48,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 39,
+   "goalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 47,
+   "goalId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 5
+  },
+  {
+   "turn": 48,
+   "goalId": "4888444f-4520-437a-9ba7-e74e8f8ed129",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:10:38.533Z",
+   "endedAt": "2026-12-28T01:11:13.919Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:11:14.861Z",
+   "endedAt": "2026-12-28T01:13:35.306Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "39ef1e8a-9203-5192-8c76-8e0c3322646f": "Farbsehen und additive Farbmischung deuten",
+  "05f8a5a0-a423-515a-8b73-faf39d9b000a": "Ein geheimes Zeichen im Vogelpark",
+  "4888444f-4520-437a-9ba7-e74e8f8ed129": "Überlagerungen unabhängiger Schwingungen qualitativ beschreiben",
+  "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51": "Lässt sich aus Wasserstoff ein Laser bauen?",
+  "0ceb4400-3e8f-586c-a669-a8877906bd8d": "Lernkarten - Q2"
+ },
+ "cost": {
+  "coachUsd": 0.673,
+  "learnerUsd": 0.1499,
+  "totalUsd": 0.8229
+ },
+ "startedAt": "2026-12-28T01:10:38.533Z",
+ "finishedAt": "2026-12-28T01:13:35.306Z",
+ "transcript": [
+  {
+   "index": 39,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## Teil A\n\n**Entscheidung:** Stimulierte Emission und Absorption sind pro Atom gleich wahrscheinlich. Ein Photon löst oben eine Emission aus (ein Photon mehr) oder wird unten absorbiert (ein Photon weniger). Netto verstärkt das Gas also nur, wenn **oben mehr Atome sind als unten**.\n\n| Übergang | oben / unten | Licht wird |\n|---|---|---|\n| 2 ↔ 1 | 200 / 999 000 | geschwächt |\n| 3 ↔ 1 | 500 / 999 000 | geschwächt |\n| 4 ↔ 1 | 300 / 999 000 | geschwächt |\n| 3 ↔ 2 | 500 / 200 | **verstärkt** |\n| 4 ↔ 2 | 300 / 200 | **verstärkt** |\n| 4 ↔ 3 | 300 / 500 | geschwächt |\n\n**Wellenlängen** (λ = hc/ΔE):\n\n- 3 → 2: ΔE = 13,6 eV · (1/4 − 1/9) = 1,889 eV, also **λ ≈ 656 nm** (rot)\n- 4 → 2: ΔE = 13,6 eV · (1/4 − 1/16) = 2,55 eV, also **λ ≈ 486 nm** (blaugrün)\n\n## Teil B\n\n**Das Photon:** Beim Wechsel von 2 nach 1 entsteht ein Photon mit 10,2 eV. Im weiten Rohr trifft es ein Atom im Grundzustand, wird absorbiert und hebt dieses nach n = 2. Ein Atom geht also herunter und ein anderes herauf. Die Zahl der Atome in n = 2 bleibt gleich, die Anregung wandert nur weiter.\n\n**Folge:** n = 2 leert sich kaum noch, wird aber weiter nachgefüllt (durch Pumpen und durch Atome, die aus 3 und 4 herunterfallen). Also steigt N₂. Das ist das **untere** Niveau beider verstärkten Linien. Die Verstärkung hängt von N₃ − N₂ bzw. N₄ − N₂ ab:\n\n- Mit wachsendem N₂ wird die Verstärkung schwächer.\n- Ab N₂ = 300 wird 486 nm nicht mehr verstärkt.\n- Ab N₂ = 500 wird auch 656 nm nicht mehr verstärkt, und darüber schwächt das Gas beide Linien.\n\n**Urteil:** Die Aussage ist falsch. Es kommt nicht auf die Gesamtzahl angeregter Atome an, sondern auf den Unterschied zwischen oberem und unterem Niveau.\n\nFür eine dauerhafte Verstärkung sollte das **obere** Laserniveau die längere Verweildauer haben und das untere sich schnell leeren.\n\n## Teil C\n\n**Mehrere Frequenzen:**\n\n- Der Übergang liefert nicht nur eine scharfe Frequenz, sondern Verstärkung in einem schmalen Bereich (z. B. weil sich die Atome verschieden schnell bewegen, Doppler-Effekt).\n- Der Resonator lässt davon nur die Frequenzen mit 2L = m · λ zu, also f = m · c/(2L), im Abstand c/(2L).\n- Jede dieser Moden, die im Bereich mit genügend Verstärkung liegt, schwingt an.\n\n**Liegt noch eine Mode dazwischen?** Nein. Der Bereich ist zusammenhängend und enthält −2,40 GHz und +2,40 GHz, also auch alles dazwischen. Eine weitere Mode dort würde anschwingen und wäre im Strahl zu sehen. Die drei Frequenzen sind also benachbarte Moden.\n\n**Spiegelabstand:** c/(2L) = 2,40 GHz, also\nL = 3,00 · 10⁸ m/s / (2 · 2,40 · 10⁹ Hz) = **0,0625 m = 6,25 cm**\n\n**Breite des Bereichs:**\n\n- Mindestens **4,80 GHz**, weil beide äußeren Moden darin liegen.\n- Die Nachbarmoden bei −4,80 GHz und +4,80 GHz liegen nicht darin. Er ist also höchstens (knapp unter) **9,60 GHz** breit.\n\n## Teil D\n\n**Knoten:** Die hin- und die rücklaufende Welle haben gleiche Frequenz und Amplitude:\n\nE = E₀ sin(kx − ωt) + E₀ sin(kx + ωt) = 2E₀ · sin(kx) · cos(ωt)\n\n(x = 0 am Spiegel, k = 2π/λ). Wo sin(kx) = 0 ist, sind die beiden Wellen immer genau gegenphasig und heben sich zu jeder Zeit auf.\n\n**Welche Frequenzen bleiben?** Mit L = m · λ/2 ist in der Mitte sin(k · L/2) = sin(m · π/2).\n\n- m gerade: Knoten an der Folie, die Mode bleibt.\n- m ungerade: Bauch an der Folie, die Mode verschwindet.\n\nDie drei Frequenzen haben die Nummern m − 1, m, m + 1, sie sind also abwechselnd gerade und ungerade. m ist sehr groß (rund 2 · 10⁵), und ob es gerade ist, weiß man nicht. Es gibt zwei Fälle:\n\n1. Mittleres m gerade: Nur die **mittlere** Frequenz (0) bleibt.\n2. Mittleres m ungerade: Nur die **beiden äußeren** (±2,40 GHz) bleiben.\n\nNeue Moden kommen nicht dazu, weil außerhalb des Bereichs keine anschwingt.\n\n**Bester Fall für die Messung:** Fall 1, also nur eine Frequenz. Dann bleibt der Hell-Dunkel-Wechsel auch bei größeren Wegunterschieden deutlich. Bei zwei Frequenzen mit 4,80 GHz Abstand überlagern sich zwei Streifenmuster: Schon bei einem Wegunterschied von c/(2 · 4,80 GHz) ≈ 3,1 cm fällt Hell des einen auf Dunkel des anderen, und bei gleich starken Moden verschwindet der Kontrast. Dann kann man dort nicht zählen.\n\nBei einem gezählten Wechsel (hell, dunkel, hell) ändert sich der Wegunterschied um **eine Wellenlänge**: etwa **656 nm**, wenn die Spiegel für die rote Linie gewählt sind, bzw. **486 nm** bei der anderen. (Bei einem Michelson-Interferometer entspricht das einer Spiegelverschiebung von λ/2.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten ✅\n\nBestehensgrenze waren 10 Punkte. Die Prüfung ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Alle sechs Übergänge richtig entschieden, mit dem Vergleich der Besetzungen begründet. 656 nm und 486 nm stimmen. |\n| **B** | 3 / 3 | Die Aussage zurückgewiesen: Die Photonen heben Atome nach n = 2, also ins untere Laserniveau, und die Inversion schrumpft. Das obere Niveau soll länger leben. |\n| **C** | 3 / 3 | Die Rollen von Übergang und Resonator getrennt, begründet, dass keine Mode dazwischenliegt, L = 6,25 cm und die Grenzen 4,80 bis 9,60 GHz. |\n| **D** | 3 / 3 | Den Knoten über die Überlagerung gezeigt, beide Fälle für gerades und ungerades m hergeleitet und den besten Messfall begründet. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. An zwei Stellen gehst du darüber hinaus:\n\n- **Teil B:** Du hast die Schwellen N₂ = 300 und N₂ = 500 angegeben, ab denen die jeweilige Linie nicht mehr verstärkt wird. Die Musterlösung zeigt das nur an einem Beispiel mit 600.\n- **Teil D:** Du hast ausgerechnet, ab welchem Wegunterschied (etwa 3,1 cm) der Kontrast bei zwei Frequenzen verschwindet.\n\nDie Musterlösung ergänzt bei B eine feine Unterscheidung: Ein einzelnes Atom verlässt n = 2 so schnell wie vorher. Nur die Anregung bleibt insgesamt länger im Gas, weil sie von Atom zu Atom weiterwandert.\n\nAls Nächstes folgt „Farbsehen und additive Farbmischung deuten“, also ein neues Thema: warum ein Bildschirm ohne gelbe Leuchtpunkte trotzdem Gelb zeigen kann.\n\nWollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 27.2
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Farbsehen und additive Farbmischung deuten**\n\nEs gehört zum Thema „Farbeindrücke aus Zapfenkurven vorhersagen“. Unsere Frage: **Ein Bildschirm zeigt eine gelbe Zitrone, hat aber nur rote, grüne und blaue Leuchtpunkte. Warum siehst du trotzdem Gelb?**\n\nFür diese Frage brauchst du zwei der drei Zapfentypen im Auge, M und L. Ihre Empfindlichkeit hängt von der Wellenlänge ab. Die Werte sind vereinfachte Modellwerte:\n\n| Zapfen | 540 nm (Grün) | 580 nm (Gelb) | 620 nm (Rot) |\n|---|---|---|---|\n| M | 1,0 | 0,7 | 0,2 |\n| L | 0,8 | 1,0 | 0,6 |\n\nDie Antwort eines Zapfens auf ein Licht ist **Lichtstärke × Empfindlichkeit**. Bei mehreren Lichtern addierst du die Beiträge.\n\nVergleiche nun zwei Lichter:\n- **Licht 1:** reines Gelb (580 nm) mit der Stärke 1,0\n- **Licht 2:** Rot (620 nm) mit der Stärke 1,0 und zugleich Grün (540 nm) mit der Stärke 0,5\n\n**Dein erster Schritt:** Berechne für beide Lichter die Antworten der M- und L-Zapfen. Was bedeutet das Ergebnis dafür, was du siehst, und warum?\n\nEine Vermutung reicht völlig. Wenn dir das Ganze noch neu ist, sag es, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4888444f-4520-437a-9ba7-e74e8f8ed129"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich rechne für jeden Zapfen Stärke × Empfindlichkeit:\n\n**Licht 1 (580 nm, Stärke 1,0)**\n- M: 1,0 · 0,7 = 0,7\n- L: 1,0 · 1,0 = 1,0\n\n**Licht 2 (620 nm mit 1,0 und 540 nm mit 0,5)**\n- M: 1,0 · 0,2 + 0,5 · 1,0 = 0,2 + 0,5 = 0,7\n- L: 1,0 · 0,6 + 0,5 · 0,8 = 0,6 + 0,4 = 1,0\n\nBeide Lichter ergeben also genau dieselben Zapfenantworten (M = 0,7 und L = 1,0). Ich denke, deshalb sieht man beide als dasselbe Gelb: Das Gehirn bekommt nur die Signale der Zapfen und nicht die Wellenlängen selbst, also kann es die zwei Lichter nicht unterscheiden. Darum reichen beim Bildschirm rote und grüne Leuchtpunkte für die gelbe Zitrone, obwohl gar kein Licht mit 580 nm dabei ist.",
+   "coach": [
+    "**Alles richtig.** Deine Rechnung stimmt, und deine Begründung trifft den Kern: Ein Zapfen meldet nur, wie stark er angeregt wird, nicht durch welche Wellenlängen. Bei gleichem Antwortmuster sehen beide Lichter gleich aus. Physikalisch bleibt Licht 2 aber eine Mischung aus Rot und Grün.\n\nJetzt fehlt noch das Auswerten **echter Messdaten**. Um 1930 stellten 17 Personen eine Mischung aus rotem Licht (700 nm) und grünem Licht (546 nm) so ein, dass sie wie ein vorgegebenes Prüflicht aussah. Das Diagramm zeigt gerundete, umgerechnete Mittelwerte (Norm CIE 1931). R steht für Rot und G für Grün, jeweils in Prozent einer festen Vergleichsstärke. Der blaue Anteil war hier fast null und ist weggelassen.\n\n```\nStärke in %\n    |  G\n 20 +        G\n    |              G\n    |              R\n    |\n    |\n 10 +        R\n    |\n    |\n    |\n    |  R\n  0 +--+-----+-----+--\n      550   560   570\n      Prüflicht in nm\n```\n\nDie waagerechte Achse zeigt die Wellenlänge des Prüflichts von 550 bis 570 nm, die senkrechte die Stärke ab 0 %. Eine Zeile entspricht 2 %. Bei 550 nm liegt G bei 22 % und R bei 2 %.\n\n**Deine Aufgabe:**\n1. Lies R und G bei 560 nm und bei 570 nm ab.\n2. Was bedeuten die beiden Werte bei 570 nm? Steckt dieses Rot und Grün im Prüflicht selbst?\n3. Wie verändert sich das Verhältnis von R zu G von 550 nach 570 nm? Erkläre mit den M- und L-Zapfen, warum das plausibel ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Rechnung und Erklärung zum Gelb waren richtig.\n\nDas Lernziel ist noch nicht als gemeistert gespeichert, weil das Auswerten des Messdiagramms noch fehlt. Starte beim nächsten Mal auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“ und sag kurz, dass du die Zapfenrechnung schon gelöst hast. Dann machen wir beim Diagramm weiter.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Farbsehen und additive Farbmischung deuten\n\nEin Bildschirm zeigt eine gelbe Zitrone, obwohl er nur rote, grüne und blaue Leuchtpunkte hat. **Warum siehst du trotzdem Gelb?**\n\nFürs Farbsehen hast du drei Zapfentypen: S, M und L. Jeder meldet nur, **wie viel** Licht er insgesamt aufnimmt, aber nicht, welche Wellenlängen das waren. Die Beiträge verschiedener Lichter addieren sich:\n\n**Antwort eines Zapfens = Summe aus (Lichtstärke × Empfindlichkeit)**\n\nHier sind vereinfachte Modellwerte für die Empfindlichkeit. S antwortet auf diese Wellenlängen nicht.\n\n| Zapfen | 540 nm (grün) | 580 nm (gelb) | 620 nm (rot) |\n|---|---|---|---|\n| M | 1,0 | 0,7 | 0,2 |\n| L | 0,8 | 1,0 | 0,6 |\n\nVergleiche nun zwei Lichter:\n- **Licht 1:** reines Gelb (580 nm) mit der Stärke 1,0\n- **Licht 2:** Grün (540 nm) mit der Stärke 0,5 **plus** Rot (620 nm) mit der Stärke 1,0\n\n**Deine Aufgabe:** Berechne für beide Lichter die Antworten der M- und L-Zapfen. Was folgt daraus dafür, wie die Lichter für dich aussehen, und warum?\n\nWenn dir das noch zu neu ist, sag Bescheid. Dann rechne ich dir zuerst ein Beispiel vor."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4888444f-4520-437a-9ba7-e74e8f8ed129"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Licht 1** (580 nm, Stärke 1,0):\n- M = 1,0 · 0,7 = 0,7\n- L = 1,0 · 1,0 = 1,0\n\n**Licht 2** (540 nm mit 0,5 plus 620 nm mit 1,0):\n- M = 0,5 · 1,0 + 1,0 · 0,2 = 0,5 + 0,2 = 0,7\n- L = 0,5 · 0,8 + 1,0 · 0,6 = 0,4 + 0,6 = 1,0\n\nS antwortet bei beiden nicht, also 0.\n\n**Folgerung:** Alle drei Zapfen antworten bei beiden Lichtern genau gleich. Das Gehirn bekommt nur diese drei Werte und kann die Lichter deshalb nicht unterscheiden. Beide sehen gleich gelb aus, obwohl Licht 2 gar kein 580-nm-Licht enthält. So macht es auch der Bildschirm bei der Zitrone: Rot und Grün zusammen reizen die Zapfen wie echtes Gelb. Mit einem Prisma oder Gitter könnte man die beiden Lichter aber noch unterscheiden, weil die Wellenlängen physikalisch ja verschieden bleiben.",
+   "coach": [
+    "**Alles richtig.** Beide Lichter erzeugen dasselbe Antwortmuster, und genau deshalb sehen sie gleich aus. Auch dein Hinweis zum Prisma stimmt: Gleich ist nur der Seheindruck, nicht das Licht.\n\nJetzt fehlt noch, wie gut das Modell zu **Messdaten** passt. Der folgende Versuch ist erfunden: Fünf Personen stellen Grün (540 nm) und Rot (620 nm) so ein, dass die Mischung für sie wie das reine Gelb (580 nm, Stärke 1,0) aussieht. G und R sind die eingestellten Stärken.\n\n```\nStärke\n 1,1 |  R\n 1,0 |        R     R     R\n 0,9 |                          R\n 0,8 |\n 0,7 |\n 0,6 |        G\n 0,5 |  G           G           G\n 0,4 |                    G\n     +--+-----+-----+-----+-----+--\n        A     B     C     D     E    Person\n```\n\n**Werte das Diagramm aus:**\n\n1. Zwischen welchen Werten liegen G und R, und wie groß sind die Mittelwerte?\n2. Vergleiche das mit dem, was das Modell aus deiner Rechnung vorhersagt.\n3. Jemand sagt: „Das Diagramm beweist, dass bei jeder Person 0,5 Grün und 1,0 Rot genau wie das Gelb aussehen.“ Was hältst du davon?\n4. Was sagen die abgelesenen G- und R-Werte darüber, was im gelben Prüflicht selbst steckt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ablesen**\n\n| Person | A | B | C | D | E |\n|---|---|---|---|---|---|\n| G | 0,5 | 0,6 | 0,5 | 0,4 | 0,5 |\n| R | 1,1 | 1,0 | 1,0 | 1,0 | 0,9 |\n\n- G liegt zwischen 0,4 und 0,6, der Mittelwert ist 2,5 / 5 = **0,5**.\n- R liegt zwischen 0,9 und 1,1, der Mittelwert ist 5,0 / 5 = **1,0**.\n\n**2. Vergleich mit dem Modell**\n\nDas Modell sagt G = 0,5 und R = 1,0 voraus. Das passt genau zu den Mittelwerten. Die einzelnen Personen weichen aber um bis zu 0,1 davon ab.\n\n**3. Zur Behauptung**\n\nDas stimmt so nicht. Nur im Mittel kommt 0,5 und 1,0 heraus, und nur Person C hat genau diese Werte eingestellt. Person A hat z. B. R = 1,1 gewählt. Mit den Modellwerten wäre das für die Zapfen M = 0,5 + 0,22 = 0,72 und L = 0,4 + 0,66 = 1,06, also nicht genau 0,7 und 1,0.\n\nDie Abweichungen könnten daher kommen, dass die Zapfen nicht bei allen Menschen gleich empfindlich sind, oder einfach vom ungenauen Einstellen. Aus einer Messung pro Person kann man das nicht trennen. Fünf Personen sind außerdem zu wenig, um etwas über „jede Person“ zu sagen.\n\n**4. Zum Prüflicht**\n\nÜber seine Zusammensetzung sagen G und R nichts. Das Prüflicht ist laut Versuch reines 580-nm-Licht und enthält weder 540 nm noch 620 nm. G und R geben nur an, welche Mischung für die Person **gleich aussieht**, nicht, woraus das Gelb besteht.",
+   "coach": [
+    "**Sehr gut, alle vier Antworten stimmen.**\n\n- **Ablesen:** Deine Werte und beide Mittelwerte sind richtig.\n- **Modellvergleich:** Die Mittelwerte treffen die Vorhersage, und du hast auch die Streuung gesehen.\n- **Behauptung:** Du hast den Mittelwert sauber von der einzelnen Person getrennt und mit Person A nachgerechnet. Wichtig ist auch dein Punkt, dass man Unterschiede zwischen den Augen und Einstellfehler mit nur einer Messung pro Person nicht trennen kann.\n- **Prüflicht:** G und R beschreiben eine Mischung, die gleich aussieht, nicht die Bestandteile des Prüflichts.\n\nDamit ist **„Farbsehen und additive Farbmischung deuten“** nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach kannst du ein neues Thema wählen, zum Beispiel die Prüfung „Ein geheimes Zeichen im Vogelpark“ oder „Überlagerungen unabhängiger Schwingungen“.\n\n**Wollen wir mit der Karte weitermachen, oder hast du vorher noch Fragen zum Farbsehen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "39ef1e8a-9203-5192-8c76-8e0c3322646f",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "05f8a5a0-a423-515a-8b73-faf39d9b000a"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Aus dieser Einheit ist **1 Lernkarte** fällig. Bearbeite sie bitte in der Karten-Ansicht und schreib mir danach, wenn du fertig bist. Dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0ceb4400-3e8f-586c-a669-a8877906bd8d",
+      "practiceScopeId": "135c25b5-ce41-50e3-82bb-624c15785660",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 28,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter, ich habe die Lernkarte geübt und bewertet.",
+   "coach": [
+    "Die Lernkarte ist erledigt. Als Nächstes kommt eine Prüfung, die ich dir jetzt vollständig zeige.\n\nDein aktives Lernziel: Ein geheimes Zeichen im Vogelpark\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile A bis D allein und gib sie einmal zusammen ab. Vorher prüfe und kommentiere ich nichts.\n\n---\n\nEin Vogelpark plant eine Leuchttafel mit einem Zeichen. Für Besucher soll die Tafel überall gleich aussehen. Die Vögel sollen das Zeichen erkennen. Die Fläche rund um das Zeichen heißt Grund.\n\nDer Grund leuchtet mit zwei LEDs bei \\(520\\,\\mathrm{nm}\\) und \\(600\\,\\mathrm{nm}\\). Das Zeichen leuchtet mit zwei LEDs bei \\(560\\,\\mathrm{nm}\\) und \\(640\\,\\mathrm{nm}\\). Rechne so, als sende jede LED nur Licht dieser einen Wellenlänge. Die Lichter der beiden LEDs einer Fläche überlagern sich dort überall gleichmäßig.\n\nStärken \\(p\\) und Empfindlichkeiten \\(s\\) haben keine Einheit. Eine LED trägt \\(p\\cdot s\\) zur Antwort eines Zapfens bei. Die Beiträge addieren sich. Im Modell kann ein Auge zwei Flächen unterscheiden, sobald sich die Antwort wenigstens eines Zapfentyps unterscheidet. Umgebung und Gewöhnung des Auges sind immer gleich.\n\nDie Tabelle nennt Punkte aus Empfindlichkeitskurven. Die Werte sind für diese Aufgabe vereinfacht und keine Messwerte. Weitere Zapfentypen der Vögel antworten auf diese Wellenlängen nicht.\n\n| Zapfentyp | \\(520\\,\\mathrm{nm}\\) | \\(560\\,\\mathrm{nm}\\) | \\(600\\,\\mathrm{nm}\\) | \\(640\\,\\mathrm{nm}\\) |\n|---|---|---|---|---|\n| Mensch, S | \\(0\\) | \\(0\\) | \\(0\\) | \\(0\\) |\n| Mensch, M | \\(0{,}80\\) | \\(0{,}90\\) | \\(0{,}45\\) | \\(0{,}10\\) |\n| Mensch, L | \\(0{,}50\\) | \\(0{,}95\\) | \\(0{,}90\\) | \\(0{,}30\\) |\n| Vogelart \\(1\\), Typ P | \\(0{,}80\\) | \\(0{,}60\\) | \\(0{,}20\\) | \\(0\\) |\n| Vogelart \\(1\\), Typ Q | \\(0{,}20\\) | \\(0{,}45\\) | \\(1{,}00\\) | \\(0{,}40\\) |\n| Vogelart \\(2\\), Typ P | \\(0{,}90\\) | \\(0{,}70\\) | \\(0{,}20\\) | \\(0\\) |\n| Vogelart \\(2\\), Typ Q | \\(0{,}10\\) | \\(0{,}30\\) | \\(0{,}90\\) | \\(0{,}80\\) |\n\n**A.** Im Grund ist die LED bei \\(600\\,\\mathrm{nm}\\) immer doppelt so stark wie die LED bei \\(520\\,\\mathrm{nm}\\). Die LED bei \\(640\\,\\mathrm{nm}\\) schafft höchstens die Stärke \\(0{,}65\\), jede andere LED höchstens \\(1{,}00\\). Stell die Bedingungen dafür auf, dass Besucher das Zeichen nicht vom Grund unterscheiden können. Berechne daraus die Stärken aller vier LEDs für die hellste mögliche Einstellung. Begründe, warum Besucher dann keinen Unterschied sehen, obwohl beide Flächen verschiedene Wellenlängen aussenden.\n\n**B.** Benutze deine Einstellung aus A. Der Grund lässt sich nun regeln: Seine beiden Stärken werden mit demselben Faktor \\(k\\) multipliziert, mit \\(0<k\\leq2\\). Das Zeichen bleibt, wie es ist. Untersuche für jede der beiden Vogelarten, ob sie das Zeichen bei jedem dieser Faktoren vom Grund unterscheiden kann. Begründe mit den Antworten der Zapfen. Gibt es für eine Art einen Faktor, bei dem das Zeichen verschwindet, dann gib ihn an.\n\n**C.** Dieser Teil handelt von echten Messdaten. Um \\(1930\\) ließen W. D. Wright und J. Guild zusammen \\(17\\) Personen Farben abgleichen. Die Internationale Beleuchtungskommission, kurz CIE, veröffentlichte \\(1931\\) daraus gewonnene Mittelwerte, umgerechnet auf gemeinsame Mischlichter. Die Tabelle oben und die Grenzen der LEDs aus A brauchst du hier nicht.\n\nIn jedem Durchgang leuchtet im ersten Feld das Prüflicht mit nur einer Wellenlänge. Seine Strahlungsleistung bleibt von Durchgang zu Durchgang gleich. Im zweiten Feld stellen die Personen die Mischlichter so ein, dass beide Felder gleich aussehen. Zu den Mischlichtern gehören ein rotes Licht bei \\(700\\,\\mathrm{nm}\\) und ein grünes Licht bei \\(546\\,\\mathrm{nm}\\).\n\nDas Diagramm zeigt für jedes Prüflicht zwei Einstellungen aus dem Angleichversuch. R steht für die Stärke des roten Mischlichts und G für die Stärke des grünen Mischlichts. Jede Stärke ist in Prozent der eigenen Vergleichsstärke angegeben. Jede Zeile ist ein Schritt, und alle Schritte sind gleich groß. Jeder Punkt ist auf die nächste Zeile gerundet. Der Beitrag des blauen Mischlichts war in diesem Bereich fast null. Für die Vergleiche in C setzen wir ihn gleich null. In diesem vereinfachten Modell gilt die Angleichung mit Rot und Grün als genau.\n\n```\nStärke in %\n 40 +\n    |\n    |\n    |                  R   R\n    |\n 30 +              R           R\n    |\n    |\n    |          R\n    |                              R\n 20 +  G\n    |      G\n    |      R                           R\n    |          G\n    |\n 10 +  R           G\n    |\n    |                  G\n    |                      G\n    |                          G\n  0 +--+---+---+---+---+---+---+---G---G--\n      560             600             640\n      Wellenlänge des Prüflichts in nm\n```\n\nNimm an, dass jedes der beiden Mischlichter sowohl M- als auch L-Zapfen anregt. S-Zapfen spielen hier keine Rolle. Die Beiträge addieren sich wie in den anderen Teilen.\n\nLies für die Prüflichter bei \\(580\\,\\mathrm{nm}\\), \\(600\\,\\mathrm{nm}\\) und \\(620\\,\\mathrm{nm}\\) jeweils beide Stärken ab. Erkläre am Prüflicht bei \\(600\\,\\mathrm{nm}\\), was die beiden Werte im Versuch bedeuten. Vergleiche dann zwei Paare von Prüflichtern: erst \\(580\\,\\mathrm{nm}\\) mit \\(600\\,\\mathrm{nm}\\), danach \\(600\\,\\mathrm{nm}\\) mit \\(620\\,\\mathrm{nm}\\). Entscheide für jedes Paar, ob allein aus den abgelesenen Stärken folgt, dass eines der beiden Prüflichter sowohl die M- als auch die L-Zapfen schwächer anregt als das andere. Begründe beide Entscheidungen. Prüfe zuletzt mit Zahlen, ob das Runden der Punkte deine Entscheidung für das Paar \\(600\\,\\mathrm{nm}\\) und \\(620\\,\\mathrm{nm}\\) ändern kann.\n\n**D.** Zurück zur Tafel mit deiner Einstellung aus A, ohne Regelung des Grundes. Vor die ganze Tafel kommt eine Folie. Sie absorbiert alles Licht oberhalb von \\(620\\,\\mathrm{nm}\\). Das übrige Licht lässt sie unverändert durch. Ein Techniker sagt: „Zeichen und Grund haben für Besucher dieselbe Farbe. Also ist es dasselbe Licht, und die Folie verändert beide Flächen gleich. Besucher sehen das Zeichen auch jetzt nicht.“ Beurteile diese Aussage. Berechne dazu für beide Flächen die Antworten der M- und L-Zapfen hinter der Folie und nenne den Denkfehler. Gib außerdem an, ob es sich um additive oder subtraktive Farbmischung handelt, erstens beim Zusammenwirken der beiden LEDs im Grund und zweitens bei der Wirkung der Folie."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "05f8a5a0-a423-515a-8b73-faf39d9b000a"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "05f8a5a0-a423-515a-8b73-faf39d9b000a"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4888444f-4520-437a-9ba7-e74e8f8ed129"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 29.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Prüfung: Ein geheimes Zeichen im Vogelpark\n\n## A. Einstellung der LEDs\n\nIch setze a = p₅₂₀, also p₆₀₀ = 2a, außerdem b = p₅₆₀ und c = p₆₄₀.\n\nDamit Besucher nichts unterscheiden können, müssen M und L auf beiden Flächen gleich antworten (S ist überall 0):\n\n- M: 0,80a + 0,45·2a = 1,7a = 0,90b + 0,10c\n- L: 0,50a + 0,90·2a = 2,3a = 0,95b + 0,30c\n\nAus der M-Gleichung folgt b = (1,7a − 0,1c) / 0,9. In die L-Gleichung eingesetzt und mit 0,9 multipliziert:\n2,07a = 1,615a − 0,095c + 0,27c, also 0,455a = 0,175c. Damit ist **c = 2,6a** und **b = 1,6a**.\n\nGrenzen:\n- 2a ≤ 1 gibt a ≤ 0,5.\n- 1,6a ≤ 1 gibt a ≤ 0,625.\n- 2,6a ≤ 0,65 gibt a ≤ 0,25.\n\nAlle Stärken wachsen mit a, also ist a = 0,25 am hellsten:\n**p₅₂₀ = 0,25; p₆₀₀ = 0,50; p₅₆₀ = 0,40; p₆₄₀ = 0,65**\n\nProbe:\n\n| | Grund | Zeichen |\n|---|---|---|\n| M | 0,200 + 0,225 = 0,425 | 0,360 + 0,065 = 0,425 |\n| L | 0,125 + 0,450 = 0,575 | 0,380 + 0,195 = 0,575 |\n\n**Begründung:** Ein Zapfen meldet nur die Summe p·s, nicht die Wellenlänge. S, M und L antworten auf beide Flächen gleich. Das Gehirn bekommt also dieselbe Information, obwohl die Spektren verschieden sind.\n\n## B. Die Vögel (Grund mit Faktor k)\n\n| | Grund | Zeichen | gleich bei |\n|---|---|---|---|\n| Art 1, P | 0,30k | 0,24 | k = 0,8 |\n| Art 1, Q | 0,55k | 0,44 | k = 0,8 |\n| Art 2, P | 0,325k | 0,28 | k ≈ 0,86 |\n| Art 2, Q | 0,475k | 0,64 | k ≈ 1,35 |\n\n- **Art 1:** Nicht bei jedem Faktor erkennbar. Bei **k = 0,8** antworten P und Q auf beide Flächen gleich (0,24 und 0,44), und das Zeichen verschwindet. Bei allen anderen k ist es unterscheidbar.\n- **Art 2:** Bei jedem k mit 0 < k ≤ 2 erkennbar. Dafür, dass es verschwindet, müssten P und Q beim selben k gleich sein. Das ist bei 0,86 und 1,35 nicht der Fall, also unterscheidet sich immer mindestens ein Zapfentyp.\n\n## C. Messdaten\n\nEin Zeilenschritt sind 2 %.\n\n| Prüflicht | R | G |\n|---|---|---|\n| 580 nm | 24 % | 14 % |\n| 600 nm | 34 % | 6 % |\n| 620 nm | 30 % | 2 % |\n\n**Bedeutung bei 600 nm:** Stellt man das rote Licht (700 nm) auf 34 % seiner Vergleichsstärke und das grüne (546 nm) auf 6 % seiner eigenen, dann sieht die Mischung so aus wie das Prüflicht. Das heißt nicht, dass im Prüflicht 700 nm oder 546 nm stecken. Weil die Vergleichsstärken verschieden sind, kann man R und G auch nicht direkt als Leistungen vergleichen.\n\nWeil die Angleichung als genau gilt, regt das Prüflicht M und L so stark an wie seine Mischung: Antwort = R·s_rot + G·s_grün, wobei alle s positiv sind.\n\n**580 nm gegen 600 nm: Das folgt nicht.** R steigt um 10, G sinkt um 8. Die Änderung der Antwort ist 10·s_rot − 8·s_grün. Ihr Vorzeichen hängt von den Empfindlichkeiten ab, die wir nicht kennen. Es kann für M und L auch verschieden sein.\n\n**600 nm gegen 620 nm: Das folgt.** R und G sinken beide (34 auf 30 und 6 auf 2). Jeder Beitrag wird also kleiner, und **620 nm regt M und L schwächer an** als 600 nm.\n\n**Rundung:** Jeder wahre Wert liegt höchstens 1 % (halber Schritt) neben dem abgelesenen.\n- R: bei 600 nm mindestens 33, bei 620 nm höchstens 31.\n- G: bei 600 nm mindestens 5, bei 620 nm höchstens 3.\n\nAuch im ungünstigsten Fall sinken beide Werte, die Entscheidung ändert sich also nicht.\n\n## D. Die Folie\n\nDie Folie nimmt nur das 640-nm-Licht weg.\n\n| | Grund | Zeichen (nur noch 560 nm) |\n|---|---|---|\n| M | 0,425 | 0,90·0,40 = 0,360 |\n| L | 0,575 | 0,95·0,40 = 0,380 |\n\n**Die Aussage ist falsch.** Besucher sehen das Zeichen jetzt. Es regt beide Zapfentypen schwächer an, und auch das Verhältnis von M zu L ist anders (0,95 statt 0,74).\n\n**Denkfehler:** Gleiche Farbe heißt nicht gleiches Licht. Die Folie wirkt auf die Wellenlängen und nicht auf den Farbeindruck. Sie trifft nur das Zeichen, weil nur dort Licht oberhalb von 620 nm vorkommt.\n\n**Farbmischung:**\n1. Die beiden LEDs im Grund mischen sich **additiv**, denn ihre Lichter kommen zusammen.\n2. Die Folie wirkt **subtraktiv**, denn sie nimmt Anteile aus dem Licht weg.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist „Ein geheimes Zeichen im Vogelpark“ nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** LED-Einstellung | 3 / 3 | Beide Bedingungen für M und L, alle vier Stärken mit der richtigen begrenzenden LED und die Begründung über gleiche Zapfenantworten |\n| **B** Vögel | 3 / 3 | Art 1 verliert das Zeichen bei k = 0,8, Art 2 bei keinem Faktor |\n| **C** Messdaten | 3 / 3 | Richtig abgelesen und gedeutet, beide Paare richtig entschieden, Rundung mit Zahlen geprüft |\n| **D** Folie | 3 / 3 | Aussage widerlegt, Antworten berechnet, additiv und subtraktiv richtig zugeordnet |\n\n**Vergleich mit der Musterlösung**\n- **A:** Sie löst die M-Gleichung nach der 640-nm-Stärke auf, du nach der 560-nm-Stärke. Das Ergebnis ist dasselbe.\n- **B:** Sie ergänzt eine schöne Beobachtung. Bei Art 1 ist das Verhältnis von P zu Q auf beiden Flächen gleich. Auch bei anderen k unterscheidet diese Art die Flächen im Modell deshalb nur als stärker und schwächer.\n- **C:** Sie sagt ausdrücklich, dass der blaue Beitrag gleich null gesetzt wird. Du hast nur mit R und G gerechnet und damit dasselbe genutzt. In einer schriftlichen Prüfung würde ich den Satz trotzdem hinschreiben.\n\nAls Nächstes käme **„Überlagerungen unabhängiger Schwingungen qualitativ beschreiben“**. **Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "05f8a5a0-a423-515a-8b73-faf39d9b000a",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4888444f-4520-437a-9ba7-e74e8f8ed129",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4888444f-4520-437a-9ba7-e74e8f8ed129",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 30.7
+   }
+  }
+ ]
+}

@@ -1,0 +1,1276 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "00cede0f-40c4-59bc-b956-c557c1f7fd86",
+ "label": "the-lifetime-and-fate-of-a-star",
+ "title": "Lebensdauer und Ende eines Sterns",
+ "taskId": "306c6c2f-8a81-5968-82b9-4ccf08d5609d",
+ "contentSha256": "sha256:e2b018de44a6e847359b0508497378e41ae5d263b11578a8f00d3eb0beed2af3",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adf5faf445dbe0bd9ba344c1d6239d87e89da4956024d1a5490d93690acd86f9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-cc27972b",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "locating-signals-in-an-mri-scanner",
+   "work-and-heat-during-gas-compression",
+   "the-lifetime-and-fate-of-a-star",
+   "from-an-oscillating-circuit-to-a-transmitting-aerial"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 70,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-cc27972b/autopilot/walk-autopilot-transcript-70.json",
+   "finalSha256": "sha256:4b9b62b8553b3bcca63e5e81310d3c0a405ef99f929c9f2485a557f339fe91e3",
+   "sha256": "sha256:d5ba2b05f869f37629a281161365189025bd0e34fb95bd422e702cf5bdaec0dd",
+   "bytes": 237562,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 122,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 35,
+   "firstGoalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+   "chosenBy": "backend",
+   "startedInTurn": 34
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+     "completed": true,
+     "turn": 38,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "946ecf7b-0fcf-5776-9fb6-d397423c2f12",
+     "completed": true,
+     "turn": 42,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+     "completed": true,
+     "turn": 47,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb",
+     "completed": true,
+     "turn": 51,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 43,
+   "conversation": 5,
+   "stoppedAtGoalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 44,
+   "newLearningSession": true,
+   "resumedAtGoalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "306c6c2f-8a81-5968-82b9-4ccf08d5609d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:079a2744be9e5ab4be135240c8b35f38b116b7f22c5b99572666c809a64407c3",
+    "rubricRevision": "sha256:e432d79bce427eb53544929ab57aaff1e58ceeaa37bb623c704de817aa2c0971",
+    "fingerprint": "sha256:2409dc2681dd39ad803ea096b071184c1c251473894b66acd9c25993c7f221bc",
+    "passedAt": "2026-12-28T02:34:12.523612Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 52,
+   "taskCoverage": 0.995,
+   "handedInTurn": 53,
+   "evaluatedInTurn": 53,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 53,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 53,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:079a2744be9e5ab4be135240c8b35f38b116b7f22c5b99572666c809a64407c3",
+    "rubricRevision": "sha256:e432d79bce427eb53544929ab57aaff1e58ceeaa37bb623c704de817aa2c0971",
+    "fingerprint": "sha256:2409dc2681dd39ad803ea096b071184c1c251473894b66acd9c25993c7f221bc",
+    "passedAt": "2026-12-28T02:34:12.523612Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+   "toTitle": "Elektromagnetische Felder im Maxwell-Überblick beschreiben",
+   "to": {
+    "block": "from-an-oscillating-circuit-to-a-transmitting-aerial",
+    "unitId": "b3b985df-5fde-51f0-bb7a-74bb5b3aae0d"
+   },
+   "turn": 53,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 34,
+   "goalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 38,
+   "goalId": "946ecf7b-0fcf-5776-9fb6-d397423c2f12",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 42,
+   "goalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 47,
+   "goalId": "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 51,
+   "goalId": "306c6c2f-8a81-5968-82b9-4ccf08d5609d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 53,
+   "goalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:29:59.422Z",
+   "endedAt": "2026-12-28T02:31:49.508Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:31:50.227Z",
+   "endedAt": "2026-12-28T02:34:20.674Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "da3169ae-c72a-5782-ad95-408167a5c6da": "Stabilität astronomischer Objekte beurteilen",
+  "946ecf7b-0fcf-5776-9fb6-d397423c2f12": "Hauptreihenzeiten mit der Masse-Leuchtkraft-Beziehung abschätzen",
+  "69280706-5af6-5788-85b7-93287c2ffe74": "Stern-Endstadien aus Anfangsmasse und Massenverlust prognostizieren",
+  "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb": "Argumentationen zur Entstehung schwerer Elemente beurteilen",
+  "306c6c2f-8a81-5968-82b9-4ccf08d5609d": "Ein ungleiches Sternenpaar",
+  "ffbbf243-c2eb-4330-b050-837de994c130": "Elektromagnetische Felder im Maxwell-Überblick beschreiben",
+  "cc2f2c29-48d1-57b7-a90d-949cd1f885a8": "Ein Luftzylinder als Energiespeicher",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 1.0057,
+  "learnerUsd": 0.2237,
+  "totalUsd": 1.2294
+ },
+ "startedAt": "2026-12-28T02:29:59.422Z",
+ "finishedAt": "2026-12-28T02:34:20.674Z",
+ "transcript": [
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n- Stoffmenge am Abend (T = 290 K):\n  n = pV/(RT) = 2,90·10⁵ Pa · 0,0120 m³ / (8,314 J/(mol K) · 290 K) = **1,44 mol**\n- Nur Abkühlen (V und n fest, also p/T konstant):\n  p = 2,90·10⁵ Pa · 280 K / 290 K = **2,80·10⁵ Pa**\n- Gemessen wurden aber 2,66·10⁵ Pa, also weniger. **Die Behauptung ist falsch:** Das Abkühlen erklärt nur den Abfall auf 2,80·10⁵ Pa. Am Morgen ist n = 2,66·10⁵ · 0,0120 / (8,314 · 280) = 1,37 mol. Es sind also etwa 0,07 mol (5 %) entwichen.\n- Einheit: Pa·m³ / (J/(mol K) · K) = (N/m² · m³) / (J/mol) = N·m·mol/J = mol ✓\n- Überschlag: 12 L bei 2,9·10⁵ Pa entsprechen bei gleicher Temperatur etwa 35 L bei 1,0·10⁵ Pa. 35 L / 24 L/mol ≈ 1,45 mol ✓\n\n**B**\n\n- Lauf 1 (V fest): ΔT = Q/(n·C_V) = 1248 J / (1,50 mol · 20,8 J/(mol K)) = **40,0 K**\n- Lauf 2 (p fest): ΔT = Q/(n·C_P) = 1248 J / (1,50 · 29,1 J/K) = **28,6 K**\n- Bilanz ΔU = Q + W: Im Lauf 1 ist W = 0, die ganze Wärme erhöht U (ΔU = 1248 J). Im Lauf 2 dehnt sich die Luft aus und hebt die Last: W = −nRΔT = −1,50 · 8,314 · 28,6 J ≈ −357 J. Es bleibt nur ΔU ≈ 891 J, deshalb steigt die Temperatur weniger.\n- Gleiche Endtemperatur 330 K unter dem Kolben: Q = n·C_P·ΔT = 1,50 · 29,1 · 40,0 J = **1746 J**\n- Volumen (p fest, V/T konstant): V = 12,0 L · 330/290 = **13,7 L**\n\n**C**\n\n- p·V in 10⁵ Pa·L: 2,00·12 = 2,40·10 = 3,00·8 = 4,00·6 = 24. Bei fester Stoffmenge ist T = pV/(nR), also **stimmt der erste Satz** für die vier Zustände.\n- Trapeze (10⁵ Pa·L = 100 J):\n  12→10 L: 2,20 · 2 = 4,4\n  10→8 L: 2,70 · 2 = 5,4\n  8→6 L: 3,50 · 2 = 7,0\n  Summe 16,8, also **W ≈ +1680 J** (positiv, weil verdichtet wird). Die Geraden liegen etwas über der gekrümmten Kurve, der Wert ist also leicht zu groß.\n- Anfangs- und Endtemperatur sind gleich, also ΔU = 0 und **Q = −W ≈ −1680 J**.\n- **Beide Folgerungen sind falsch:** Die Luft hat Wärme an das Wasserbad abgegeben, und zwar so viel, wie an Arbeit hineinging. Ihre innere Energie ist nicht gestiegen. Gleiche Temperatur heißt nicht Q = 0.\n\n**D**\n\n- ΔU = n·C_V·ΔT = 1,00 · 20,8 · 10,0 J = 208 J\n- W = ΔU − Q = 208 J − (−1052 J) = +1260 J. W ist positiv, also wurde das Volumen **kleiner**.\n- Gerade im p-V-Diagramm, also Trapezfläche mit mittlerem Druck 2,00·10⁵ Pa:\n  |ΔV| = W/p_mittel = 1260 J / 2,00·10⁵ Pa = 6,30·10⁻³ m³\n  **Das Volumen nimmt um 6,30 L ab.**\n- Die Luft wird wärmer, weil an ihr mehr Arbeit verrichtet wird (1260 J), als sie an Wärme abgibt (1052 J).\n\n**E**\n\nZustände:\n\n| Zustand | V | p | T |\n|---|---|---|---|\n| 1 (Anfang) | 12,0 L | 1,50·10⁵ Pa | 290 K |\n| 2 (direkt nach dem Hub) | 8,0 L | 2,65·10⁵ Pa | 290 K · 2,65/2,25 ≈ 342 K |\n| 3 (Ende) | 8,0 L | 2,25·10⁵ Pa | 290 K |\n\nZustand 3 liegt auf der Isothermen durch 1, denn 12,0 · 1,50 = 8,0 · 2,25 = 18.\n\nSkizze (V nach rechts, p nach oben):\n\n```\np/10^5 Pa\n2,65 |  2\n     |  |\\\n     |  | \\     Hub 1→2 (Adiabate)\n2,25 |  3  \\\n     |    ·. \\\n     |       ·.\\   Isotherme 3···1\n1,50 |          · 1\n     +--+-----------+--- V/L\n       8,0        12,0\n```\n\n- Hub 1→2: nach **links oben**, eine nach unten durchgebogene Kurve, steiler als die Isotherme.\n- Abkühlen 2→3: **senkrecht nach unten** bei 8,0 L.\n- Isotherme: Hyperbel p·V = 18·10⁵ Pa·L von 1 nach 3, zum Beispiel durch (10 L | 1,80·10⁵ Pa).\n\nBegründung: Beim Hub ist Q ≈ 0, und an der Luft wird Arbeit verrichtet (W > 0). Also ist ΔU = W > 0, die Temperatur steigt. Bei gleichem Volumen ist der Druck dann höher als auf der Isothermen, deshalb verläuft der Weg oberhalb von ihr.\n\nZweite Gruppe: **Nein, sie kann es nicht erkennen.** Anfangs- und Endzustand legen den Weg nicht fest. Ein sehr langsames, isothermes Verdichten von 12,0 L auf 8,0 L würde genau dieselben Messwerte liefern. ΔU ist in beiden Fällen null, Q und W hängen vom Weg ab und lassen sich aus den zwei Zuständen nicht ablesen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast die Prüfung mit **15 von 15 Punkten bestanden**, nötig waren 12,5. **„Ein Luftzylinder als Energiespeicher“ ist damit gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | n ≈ 1,44 mol. Mit absoluten Temperaturen hast du gezeigt, dass Abkühlen nur bis 2,80·10⁵ Pa führt, also Luft entwichen ist. Einheit und Größenordnung sind geprüft. |\n| **B** | 3 / 3 | 40,0 K und 28,6 K, mit der Ausdehnungsarbeit erklärt. Dazu 1746 J und 13,7 L. |\n| **C** | 3 / 3 | Konstantes p·V belegt, W ≈ +1,68 kJ, ΔU = 0, Q = −W. Beide Folgerungen hast du zu Recht verworfen. |\n| **D** | 3 / 3 | W = +1260 J, das Volumen nimmt um 6,30 L ab, mit passendem Erklärungssatz. |\n| **E** | 3 / 3 | Alle drei Zustände, Richtungen und Lage der Wege stimmen und sind mit Arbeit und innerer Energie begründet. Auch das Urteil zur zweiten Gruppe passt. |\n\n**Vergleich mit der Musterlösung**\n- Deine Wege und Ergebnisse decken sich mit ihr.\n- **Zusätzlich gut:** In C hast du erkannt, dass die Trapeze die Arbeit leicht überschätzen.\n- **Ergänzung zu C:** Die Tabelle belegt die gleiche Temperatur nur an den vier Messpunkten. Du hast das richtig auf „die vier Zustände“ begrenzt, und für die Bilanz reichen Anfang und Ende.\n- **Ergänzung zu E:** Selbst der Druck direkt nach dem Hub würde nur zeigen, dass die Luft vorübergehend wärmer war. Wie rasch geschoben wurde, ließe sich erst mit der Dauer des Hubs belegen.\n\nAls nächstes Thema steht **„Stabilität astronomischer Objekte beurteilen“** an, ein Wechsel von der Wärmelehre zu den Sternen.\n\nIst das Weitermachen für dich okay, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cc2f2c29-48d1-57b7-a90d-949cd1f885a8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc2f2c29-48d1-57b7-a90d-949cd1f885a8",
+      "expectedStateVersion": 33,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc2f2c29-48d1-57b7-a90d-949cd1f885a8",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 23.7
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stabilität astronomischer Objekte beurteilen\n\nEin Stern auf der Hauptreihe behält sehr lange fast dieselbe Größe, obwohl seine eigene Gravitation alles zur Mitte zieht. Was hält dagegen?\n\n**Ein Gaswürfel im Stern** (Modell, 1 cm Kantenlänge, 2 g Masse):\n\n- **Nach innen:** Die Gravitation zieht dort mit 1000 N pro Kilogramm, auf den Würfel also mit 0,002 kg · 1000 N/kg = **2 N**.\n- **Nach außen:** Der Druck ist an der inneren Würfelseite um 20 000 N/m² höher als an der äußeren. Das ergibt 20 000 N/m² · 0,0001 m² = **2 N**.\n\nDie zweite Kraft heißt **Druckgradientkraft**. Für sie zählt nur der Druckunterschied, nicht der Druck selbst. Beide Kräfte sind gleich groß, also herrscht Gleichgewicht.\n\nDer Druck kann verschiedene Ursachen haben:\n\n- **Gasdruck:** Teilchen stoßen. Er wächst mit Dichte und Temperatur.\n- **Strahlungsdruck:** Licht schiebt. Er ist vor allem in sehr massereichen Sternen wichtig.\n- **Entartungsdruck:** Ein Quanteneffekt bei extrem dicht gepackten Elektronen oder Neutronen. Er hängt kaum von der Temperatur ab und trägt zum Beispiel Weiße Zwerge.\n\n**Jetzt du:** Gleiche Kräfte heißen noch nicht, dass der Stern *stabil* ist. Stell dir vor, du drückst ihn ein kleines Stück zusammen. Dabei wird die Gravitationskraft auf unser Gasstück **größer**, weil es näher an der Mitte ist.\n\nWas muss dann für die Druckgradientkraft gelten, damit der Stern stabil ist, und warum?\n\nEine erste Vermutung reicht. Wenn du lieber erst ein durchgerechnetes Beispiel sehen willst, sag es. Falls du zu diesem Ziel schon Aufgaben gelöst hast, schreib mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "946ecf7b-0fcf-5776-9fb6-d397423c2f12"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Druckgradientkraft muss beim Zusammendrücken **stärker wachsen** als die Gravitationskraft. Dann überwiegt die Kraft nach außen und schiebt das Gasstück zurück. Würde sie schwächer wachsen, gewänne die Gravitation und der Stern würde weiter zusammenfallen.",
+   "coach": [
+    "**Genau richtig, und du hast auch den Gegenfall sauber begründet.** Wächst die Druckgradientkraft beim Zusammendrücken stärker, treibt die Gesamtkraft das Gas zurück: Das Gleichgewicht ist stabil. Wächst sie schwächer, verstärkt die Gesamtkraft die Störung: Es ist instabil.\n\nJetzt wende das selbst an:\n\n### Was passiert, wenn das Feuer ausgeht?\n\nEin flaches Stück Gas liegt im Inneren eines Modellsterns. Es hat die Masse 4,0 kg. Seine innere und seine äußere Seite haben je 0,50 m² Fläche. Die Gravitation des Sterns zieht dort mit 1500 N an jedem Kilogramm. Kräfte nach außen zählen positiv.\n\n**a)** Der Druck ist an der inneren Seite um 14 000 N/m² höher als an der äußeren. Berechne beide Kräfte und die Gesamtkraft. Sag, wohin das Gasstück beschleunigt wird.\n\n**b)** Welcher Druckunterschied wäre für ein Gleichgewicht nötig?\n\n**c)** Zwei andere Körper sind im Gleichgewicht. Auf ein Stück in ihrem Inneren wirken jeweils 6000 N nach innen und nach außen. Körper G wird vom Gasdruck getragen, Körper W ist ein Weißer Zwerg. Nun halbiert sich in Gedanken die Temperatur, die Größe ist zunächst unverändert. Die Druckgradientkraft beträgt danach bei G 3000 N und bei W 5990 N. Berechne beide Gesamtkräfte. Erkläre den Unterschied mit der Art des Drucks.\n\n**d)** Ein Modellstern wird in Gedanken ein wenig ausgedehnt und dann aus der Ruhe losgelassen. Er beginnt sofort, sich wieder zusammenzuziehen. Was folgt daraus für die beiden Kräfte direkt nach dem Loslassen? Jemand schließt: „Der Stern bleibt also für alle Zeit stabil.“ Beurteile das.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Außen zählt positiv.\n- Gravitation: F_G = −4,0 kg · 1500 N/kg = −6000 N (nach innen)\n- Druckgradientkraft: F_D = +14 000 N/m² · 0,50 m² = +7000 N (nach außen)\n- Gesamtkraft: F = 7000 N − 6000 N = **+1000 N**\n\nDas Gasstück wird also **nach außen** beschleunigt, mit a = 1000 N / 4,0 kg = 250 m/s².\n\n**b)** Im Gleichgewicht gilt Δp · A = 6000 N, also Δp = 6000 N / 0,50 m² = **12 000 N/m²**. Das passt zu a): 14 000 ist mehr als 12 000, deshalb geht es nach außen.\n\n**c)**\n- G: F = 3000 N − 6000 N = **−3000 N** (nach innen)\n- W: F = 5990 N − 6000 N = **−10 N** (nach innen, fast noch im Gleichgewicht)\n\nBei G trägt der Gasdruck, und der hängt von der Temperatur ab. Bei gleicher Dichte halbiert sich mit der Temperatur auch der Druck, damit auch der Druckunterschied und die Kraft. G verliert also seine Stütze und zieht sich zusammen. Bei W trägt der Entartungsdruck, der kaum von der Temperatur abhängt. Deshalb bleibt die Kraft fast gleich, und ein Weißer Zwerg kann auskühlen, ohne zusammenzufallen.\n\n**d)** Er ist aus der Ruhe losgelassen und bewegt sich sofort nach innen, also zeigt die Gesamtkraft nach innen. Direkt nach dem Loslassen ist die Gravitationskraft **größer** als die Druckgradientkraft. Durch das Ausdehnen werden zwar beide kleiner als im Gleichgewicht, die Druckgradientkraft nimmt aber stärker ab. Die Gesamtkraft wirkt damit zurück zum Gleichgewicht.\n\nDer Schluss „für alle Zeit stabil“ ist **nicht gerechtfertigt**. Der Versuch zeigt nur, dass der Stern in seinem jetzigen Zustand auf eine kleine Ausdehnung rücktreibend reagiert. Er sagt nichts über große Störungen und nichts über spätere Zeiten. Geht zum Beispiel der Brennstoff zur Neige, ändern sich Temperatur, Zusammensetzung und Druck, und das Gleichgewicht kann sich verschieben oder instabil werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, a) bis d).** Besonders stark ist d): Du hast aus dem Beginn der Bewegung auf die Kräfte geschlossen und die Stabilitätsaussage sauber auf die kleine Störung und den jetzigen Zustand begrenzt. Auch der Unterschied zwischen Gasdruck und Entartungsdruck in c) sitzt.\n\nEine Druckart fehlt noch, der **Strahlungsdruck**. Dazu eine letzte kurze Aufgabe:\n\nIn einem sehr massereichen Modellstern wirkt auf ein Gasstück die Gravitation mit 9000 N nach innen. Nach außen wirken 4000 N durch den Unterschied im Gasdruck und 5000 N durch den Unterschied im Strahlungsdruck.\n\n**a)** Erkläre, wodurch die Strahlung eine Kraft nach außen auf das Gas ausüben kann.\n\n**b)** In Gedanken sinkt der Anteil der Strahlung plötzlich auf 4200 N, alles andere ist zunächst gleich. Was passiert mit dem Gasstück unmittelbar danach?\n\n**c)** Kannst du allein aus den ursprünglichen Werten (9000 N gegen 4000 N + 5000 N) sagen, ob der Stern stabil ist? Begründe und sag, was du dafür wissen müsstest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 9
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Licht besteht aus Photonen, die Impuls transportieren. Wenn das Gas sie absorbiert oder streut, geben sie Impuls an das Gas ab, also wirkt eine Kraft. Innen ist der Stern heißer, deshalb ist dort der Strahlungsdruck höher als außen. Insgesamt fließt mehr Strahlung von innen nach außen als umgekehrt, und das Gasstück bekommt einen Schub nach außen. Wie beim Gasdruck zählt nur der Unterschied zwischen beiden Seiten.\n\n**b)** Außen zählt wieder positiv:\nF = 4000 N + 4200 N − 9000 N = **−800 N**\n\nVorher war die Summe null (4000 + 5000 − 9000). Jetzt überwiegt die Gravitation, und das Gasstück wird aus der Ruhe **nach innen beschleunigt**. Die Geschwindigkeit ist im ersten Moment noch null. Wie groß die Beschleunigung ist, kann ich nicht sagen, weil die Masse fehlt.\n\n**c)** **Nein.** 4000 N + 5000 N = 9000 N zeigt nur, dass Gleichgewicht herrscht. Ob es stabil ist, hängt davon ab, wie sich die Kräfte bei einer kleinen Störung ändern.\n\nIch müsste also wissen, wie stark sich Gravitation, Gasdruckkraft und Strahlungsdruckkraft ändern, wenn der Stern ein wenig zusammengedrückt wird. Stabil ist er, wenn die beiden Druckkräfte **zusammen** stärker wachsen als die Gravitationskraft (und beim Ausdehnen stärker abnehmen). Dafür muss ich auch wissen, wie sich Temperatur und Dichte beim Zusammendrücken ändern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** Du hast erklärt, wie Strahlung Impuls auf das Gas überträgt, die Kraft von −800 N bestimmt und erkannt, dass ein Gleichgewicht allein nichts über die Stabilität sagt. Entscheidend ist, wie sich beide Druckkräfte zusammen im Vergleich zur Gravitation ändern.\n\nDamit ist **„Stabilität astronomischer Objekte beurteilen“** nach meiner Einschätzung gemeistert und gespeichert.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach geht es mit **„Hauptreihenzeiten mit der Masse-Leuchtkraft-Beziehung abschätzen“** weiter.\n\nWollen wir so weitermachen, oder hast du noch Fragen zur Stabilität?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "946ecf7b-0fcf-5776-9fb6-d397423c2f12",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "946ecf7b-0fcf-5776-9fb6-d397423c2f12",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt sind **2 Lernkarten** dieser Einheit fällig. Übe sie in der Kartenansicht und sag mir „fertig“, wenn du durch bist. Dann geht es mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "00cede0f-40c4-59bc-b956-c557c1f7fd86",
+      "expectedStateVersion": 35
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 35,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "946ecf7b-0fcf-5776-9fb6-d397423c2f12",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "946ecf7b-0fcf-5776-9fb6-d397423c2f12",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Hauptreihenzeiten mit der Masse-Leuchtkraft-Beziehung abschätzen\n\nWie lange reicht der Wasserstoff im Zentrum eines Sterns? Du teilst den **Vorrat** durch den **Verbrauch**. Den Verbrauch, also die Leuchtkraft L, schätzt du diesmal aus der Masse.\n\nMit m als Masse in Sonnenmassen gilt für Hauptreihensterne ungefähr:\n\n| Massenbereich | L / L☉ |\n|---|---|\n| 0,43 bis 2 | m⁴ |\n| über 2 bis 55 | 1,4 · m³·⁵ |\n\nIst der nutzbare Brennstoffanteil gleich, dann ist der Vorrat m-mal so groß wie bei der Sonne. Die Sonne kommt im Modell auf 10 Milliarden Jahre. Also:\n\n**t ≈ 10¹⁰ Jahre · m / (L/L☉)**\n\n**Beispiel m = 4:** L/L☉ ≈ 1,4 · 4³·⁵ = 1,4 · 64 · 2 ≈ 179. Damit ist t ≈ 10¹⁰ Jahre · 4/179 ≈ 0,22 Milliarden Jahre. Der Stern hat viermal so viel Brennstoff, verbraucht ihn aber rund 179-mal so schnell.\n\n### Welcher Stern scheint lange genug?\n\nEin Team sucht Planeten, auf denen sich Leben lange entwickeln konnte. Es verlangt, dass der Stern mindestens 4,0 Milliarden Jahre auf der Hauptreihe bleibt. Die Beziehungen aus der Tabelle gelten, und der nutzbare Brennstoffanteil ist überall gleich.\n\n**a)** Schätze die Hauptreihenzeit für einen Stern mit m = 1,2. Erfüllt er die Bedingung?\n\n**b)** Schätze sie auch für m = 3,0. Begründe, welche Beziehung du nimmst.\n\n**c)** Das Team gibt Massen nur mit zwei Nachkommastellen an. Welcher größte Wert von m erfüllt die Bedingung noch?\n\n**d)** Ein Roter Riese hat L/L☉ = 100. Jemand löst 1,4 · m³·⁵ = 100 und erhält m ≈ 3,4. Er sagt: „Der Riese hat also 3,4 Sonnenmassen.“ Finde den Fehler.\n\nWenn etwas unklar ist, frag einfach nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "946ecf7b-0fcf-5776-9fb6-d397423c2f12",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "69280706-5af6-5788-85b7-93287c2ffe74"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "946ecf7b-0fcf-5776-9fb6-d397423c2f12",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "946ecf7b-0fcf-5776-9fb6-d397423c2f12",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** m = 1,2 liegt zwischen 0,43 und 2, also gilt L/L☉ = m⁴.\n- L/L☉ = 1,2⁴ ≈ 2,07\n- t ≈ 10¹⁰ a · 1,2 / 2,07 ≈ **5,8 Milliarden Jahre**\n\nDas ist mehr als 4,0 Milliarden Jahre, der Stern **erfüllt die Bedingung**.\n\n**b)** m = 3,0 liegt im Bereich über 2 bis 55, also nehme ich L/L☉ = 1,4 · m³·⁵.\n- L/L☉ = 1,4 · 3³ · √3 = 1,4 · 27 · 1,732 ≈ 65,5\n- t ≈ 10¹⁰ a · 3,0 / 65,5 ≈ **0,46 Milliarden Jahre**\n\nDas erfüllt die Bedingung nicht.\n\n**c)** Nach a) und b) liegt die Grenze unter 2, also gilt m⁴. Damit ist t ≈ 10¹⁰ a · m / m⁴ = 10¹⁰ a / m³.\n- 10¹⁰ / m³ ≥ 4,0 · 10⁹, also m³ ≤ 2,5\n- m ≤ 1,357\n\nDer größte Wert mit zwei Nachkommastellen ist **m = 1,35**. Ich runde hier ab, weil 1,36 schon zu groß ist.\n- Probe: 1,35³ ≈ 2,46, also t ≈ 4,07 Milliarden Jahre (reicht)\n- 1,36³ ≈ 2,52, also t ≈ 3,98 Milliarden Jahre (reicht nicht)\n\n**d)** Die Rechnung selbst stimmt (m³·⁵ ≈ 71,4, also m ≈ 3,4), aber die Beziehung gilt **nur für Hauptreihensterne**. Ein Roter Riese hat die Hauptreihe verlassen: Im Zentrum ist der Wasserstoff aufgebraucht, er brennt in einer Schale um den Kern, und der Stern ist viel leuchtkräftiger als vorher. Aus L = 100 L☉ kann man seine Masse so also nicht bestimmen. Er könnte zum Beispiel auch nur etwa eine Sonnenmasse haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** Du hast die Beziehung jeweils nach dem Massenbereich gewählt, in c) sauber abgerundet und mit beiden Nachbarwerten geprüft. In d) hast du den Kern getroffen: Die Rechnung stimmt, aber die Beziehung gilt für Riesen nicht.\n\nOffen sind noch die **Grenzen der Abschätzung selbst**, auch für Hauptreihensterne. Dazu eine kurze Aufgabe:\n\n**a)** Jemand aus dem Team sagt: „Ein Stern mit m = 1,35 erfüllt die Bedingung sicher, ein Stern mit m = 1,36 sicher nicht.“ Beurteile das. Nenne dabei mindestens eine Annahme des Modells und erkläre, wie sie das Ergebnis verändern kann.\n\n**b)** Ein sehr leichter Stern mit m = 0,2 mischt fast seinen ganzen Wasserstoff ins Zentrum. Jemand setzt trotzdem m = 0,2 in t ≈ 10¹⁰ Jahre / m³ ein. Was ist daran problematisch? Wird die Zeit durch die Annahme über den Brennstoff eher zu groß oder zu klein geschätzt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "946ecf7b-0fcf-5776-9fb6-d397423c2f12",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Das „sicher“ ist nicht gerechtfertigt.\n\nIm Modell liegen die Werte bei etwa 4,07 und 3,98 Milliarden Jahren, also nur rund 2 % auseinander und beide ganz knapp an der Grenze. Die Beziehung L/L☉ = m⁴ gilt aber nur ungefähr, und echte Sterne streuen um diesen Wert.\n\nWäre der Stern mit m = 1,35 zum Beispiel nur 10 % leuchtkräftiger, käme er auf t ≈ 4,07 / 1,1 ≈ 3,7 Milliarden Jahre und würde die Bedingung nicht mehr erfüllen.\n\nAuch der gleiche nutzbare Brennstoffanteil ist eine Annahme. Kann der Stern mit m = 1,36 einen etwas größeren Anteil nutzen als die Sonne, etwa 5 % mehr, dann wären es 3,98 · 1,05 ≈ 4,18 Milliarden Jahre, und er würde doch reichen. Sterne nahe der Grenze müsste man also als „unsicher“ führen.\n\n**b)** Zwei Dinge sind problematisch:\n\n1. m = 0,2 liegt **unter 0,43**, also außerhalb des Bereichs der Tabelle. Dass L/L☉ = m⁴ dort noch gilt, ist nicht gesichert.\n2. Die Formel setzt denselben nutzbaren Brennstoffanteil wie bei der Sonne voraus. Die Sonne nutzt aber im Wesentlichen nur den Wasserstoff im Zentralbereich, grob 10 %. Der kleine Stern mischt fast alles ins Zentrum und hat damit im Verhältnis viel mehr Vorrat.\n\nDurch die Brennstoffannahme wird die Zeit also **zu klein** geschätzt.\n\nDie Formel liefert 10¹⁰ a / 0,008 = 1,25 · 10¹² a. Mit fast dem ganzen Wasserstoff könnte es bei gleicher Leuchtkraft bis etwa zehnmal so viel sein. Wegen Punkt 1 würde ich dieser Zahl aber nicht trauen, denn ein Fehler bei L kann das Ergebnis auch in die andere Richtung verschieben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.**\n\n- **a)** Du hast gut begründet, warum „sicher“ zu viel behauptet ist: Schon kleine Abweichungen bei Leuchtkraft oder Brennstoffanteil verschieben einen Stern über die Grenze. „Unsicher“ ist für beide die ehrliche Einstufung.\n- **b)** Du hast beide Probleme getrennt: m = 0,2 liegt außerhalb des Bereichs, und der zu kleine Vorrat macht die Zeit für sich genommen zu klein.\n\nDamit ist **„Hauptreihenzeiten mit der Masse-Leuchtkraft-Beziehung abschätzen“** nach meiner Einschätzung gemeistert und gespeichert.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach folgt **„Stern-Endstadien aus Anfangsmasse und Massenverlust prognostizieren“**.\n\nWollen wir so weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "946ecf7b-0fcf-5776-9fb6-d397423c2f12",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "946ecf7b-0fcf-5776-9fb6-d397423c2f12",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Du hast heute zwei Lernziele gemeistert: die Stabilität astronomischer Objekte und die Hauptreihenzeiten. Beide sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Sitzung dann abgelaufen ist. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Heute ist **1 Lernkarte** aus der Einheit „Lebensdauer und Ende eines Sterns“ fällig. Übe sie im Kartenfenster und schreib mir danach **„weiter“**."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "expectedStateVersion": 38,
+      "practiceScopeId": "00cede0f-40c4-59bc-b956-c557c1f7fd86",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 38,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "69280706-5af6-5788-85b7-93287c2ffe74",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stern-Endstadien aus Anfangsmasse und Massenverlust prognostizieren\n\nAm Ende sollst du begründet vorhersagen können, was von einem Stern übrig bleibt, und auch sagen, wo so eine Vorhersage unsicher wird.\n\nZum Einstieg ein Rätsel: **Zwei Modellsterne beginnen beide mit 18 Sonnenmassen. Der eine endet als Neutronenstern, der andere als Schwarzes Loch. Wie kann das sein?**\n\nSchreib mir deine erste Vermutung, sie muss nicht perfekt sein. Du kannst auch „erklär mir das“ sagen, dann gehe ich es mit dir an einem Beispiel durch. Falls du zu diesem Ziel früher schon etwas gelöst hast, nenne mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Entscheidend ist nicht die Anfangsmasse allein, sondern wie groß der Kern am Ende ist. Die beiden Sterne könnten unterschiedlich viel Masse verlieren, zum Beispiel durch verschieden starke Sternwinde (andere Metallizität oder Rotation) oder weil ein Begleitstern Hülle abzieht, sodass nur bei einem der Kern so schwer wird, dass er zum Schwarzen Loch kollabiert.",
+   "coach": [
+    "Das ist eine sehr gute Vermutung, und du trennst schon das Wichtigste: Die **Anfangsmasse** allein entscheidet nicht, sondern das, was am Ende im Zentrum **übrig bleibt**. Wind, Metallizität, Rotation und ein Begleitstern sind passende Gründe für verschiedene Verluste.\n\nEine Ergänzung: Masse kann nicht nur vorher verloren gehen. Auch der Ablauf der Supernova zählt, denn je nachdem wird mehr Material weggeschleudert oder fällt auf den Kern zurück.\n\nJetzt wende das selbst an.\n\n**Was bleibt vom Modellstern übrig?**\n\nEine Arbeitsgruppe berechnet das Ende von Sternen. Alle Massen stehen in Sonnenmassen. Ihr **Modell I** sagt:\n- Gibt ein Stern seine Hülle ruhig ab und bleibt ein Kern bis 1,4 übrig, wird er ein Weißer Zwerg.\n- Bricht das Zentrum zusammen, wird ein Rest bis 2,2 ein Neutronenstern.\n- Ein schwererer Rest wird ein Schwarzes Loch.\n\n**a)** Stern K beginnt mit 7,0 und verliert 5,8 ruhig als Wind. Dann ist die ganze Hülle weg. Bestimme die verbleibende Kernmasse und prognostiziere das Endstadium.\n\n**b)** Stern N beginnt mit 20,0. Er verliert 6,0 als Wind. Dann bricht sein Zentrum zusammen und die Supernova schleudert 12,2 weg. Prognostiziere das Endstadium. Erkläre, warum die Masse direkt vor der Supernova dafür nicht zählt.\n\n**c)** In einem anderen Lauf ist der Wind von N gleich, aber die Supernova schwächer. Wie viel Masse muss sie mindestens wegschleudern, damit der Rest noch ein Neutronenstern wird?\n\n**d)** In einem dritten Lauf bleibt von N ein Rest von 2,5. Ein **Modell II** setzt die Obergrenze für Neutronensterne bei 2,6. Jemand sagt: „N begann mit 20,0, also entsteht sicher ein Schwarzes Loch.“ Beurteile den Satz und sag, welche Prognose hier möglich ist.\n\nSchreib deine Rechnungen und kurze Begründungen dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Stern K**\nKernmasse: 7,0 − 5,8 = 1,2 Sonnenmassen.\nDie Hülle geht ruhig ab und 1,2 ≤ 1,4, also wird K ein **Weißer Zwerg**.\n\n**b) Stern N**\nVor der Supernova: 20,0 − 6,0 = 14,0.\nRest: 14,0 − 12,2 = 1,8 Sonnenmassen.\n1,4 spielt hier keine Rolle, weil das Zentrum zusammenbricht. Da 1,8 ≤ 2,2 ist, entsteht ein **Neutronenstern**.\nDie 14,0 vor der Supernova zählen nicht, weil der größte Teil davon weggeschleudert wird und nicht im kompakten Objekt landet. Entscheidend ist nur, was zurückbleibt.\n\n**c) Schwächere Supernova**\n14,0 − m ≤ 2,2, also m ≥ 11,8.\nSie muss **mindestens 11,8 Sonnenmassen** wegschleudern. Probe: 14,0 − 11,8 = 2,2, das gehört gerade noch zum Neutronenstern.\n\n**d) Rest 2,5**\nDer Satz ist so nicht haltbar. Aus den 20,0 am Anfang folgt nichts „sicher“, denn in b) wurde aus demselben Startwert ein Neutronenstern.\nFür den Rest von 2,5 gilt:\n- Modell I: 2,5 > 2,2, also Schwarzes Loch.\n- Modell II: 2,5 ≤ 2,6, also Neutronenstern.\n\nDie Prognose hängt also vom Modell ab. Man kann nur sagen: Neutronenstern oder Schwarzes Loch, je nachdem, wo die Obergrenze wirklich liegt. Solange die nicht sicher bekannt ist, bleibt das offen.",
+   "coach": [
+    "Alles richtig, in a) bis d). Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert.\n\n- **Rechnen und zuordnen:** Du hast in a) und b) alle Verluste abgezogen und nur den Rest mit den Grenzen verglichen.\n- **Umgekehrt denken:** In c) hast du aus der Obergrenze den Mindestauswurf von 11,8 Sonnenmassen bestimmt und den Grenzfall geprüft.\n- **Grenzen des Modells:** In d) hast du klar gezeigt, dass die Anfangsmasse keine sichere Aussage erlaubt und das Ergebnis für 2,5 vom Modell abhängt.\n\nAls Nächstes sind **3 Lernkarten** der Einheit fällig. Danach käme das Thema „Argumentationen zur Entstehung schwerer Elemente beurteilen“.\n\nIst es okay, so weiterzumachen, oder möchtest du noch bei Fragen zu den Stern-Endstadien bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "69280706-5af6-5788-85b7-93287c2ffe74",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt sind **3 Lernkarten** dieser Einheit fällig. Übe sie im Kartenfenster und schreib mir danach **„weiter“**, dann geht es mit der Entstehung schwerer Elemente los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "00cede0f-40c4-59bc-b956-c557c1f7fd86",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 40,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Argumentationen zur Entstehung schwerer Elemente beurteilen\n\nHier geht es darum, mit Texten und Diagrammen zu prüfen, ob eine Begründung wirklich trägt, nicht nur darum, ob sie plausibel klingt.\n\nZum Einstieg: **Im Licht der Sonne erkennt man Eisen. Jemand folgert: „Die Sonne enthält Eisen, also hat sie es selbst hergestellt.“ Was hältst du von diesem Argument, und warum?**\n\nSchreib mir deine erste Einschätzung. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach „erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ffbbf243-c2eb-4330-b050-837de994c130"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Einschätzung: Das Argument trägt nicht. Die Eisenlinien zeigen nur, dass in der Sonnenatmosphäre Eisen vorhanden ist, nicht, wo es entstanden ist. Die Sonne fusioniert derzeit nur Wasserstoff zu Helium, also stammt das Eisen wahrscheinlich aus früheren Sterngenerationen und war schon in der Gaswolke, aus der sie entstanden ist.",
+   "coach": [
+    "Genau. Du trennst sauber zwischen **Fundort** und **Entstehungsort** und begründest das mit dem Kernprozess, der heute in der Sonne abläuft. Auch dein „wahrscheinlich“ passt, denn die Vorgeschichte ist damit noch nicht im Einzelnen belegt.\n\nJetzt an einem neuen Fall, mit Quellen.\n\n**Wie kommt Gold in einen Meteoriten?**\n\nIn einem Meteoriten wurden Spuren von Gold gefunden. Die beiden Texte und das Diagramm sind für diese Übung geschrieben.\n\n**Text 1.** Verschmelzen zwei Neutronensterne, wird sehr neutronenreiche Materie ins All geschleudert. Kerne fangen dort in kurzer Zeit viele Neutronen ein. So entsteht auch Gold.\n\n**Text 2.** Um einen jungen Stern kreist eine Scheibe aus Gas und Staub. Staubkörner stoßen zusammen und verklumpen zu größeren Brocken. Für die Bildung neuer Atomkerne ist es in der Scheibe viel zu kalt.\n\n**Diagramm.** Verschmelzung → ausgeworfene Materie → Gaswolke → Scheibe → Meteorit\n\n**a)** Wo im Diagramm entsteht Gold? Welche Schritte geben es nur weiter?\n\n**b)** Jemand schreibt: „In der Scheibe stoßen Körner heftig zusammen. Im Meteoriten ist Gold. Also ist das Gold in der Scheibe entstanden.“ Beurteile das Argument.\n\n**c)** In einer anderen Fassung besteht das Diagramm aus zwei getrennten Ketten. Die Texte bleiben gleich.\n\n- Verschmelzung → ausgeworfene Materie\n- Gaswolke → Scheibe → Meteorit\n\nFür welchen Übergang fehlt jetzt ein Beleg? Welche Folgerung über das Gold ist deshalb nicht mehr begründet und welche schon noch?\n\n**d)** Folgt aus den Texten: „Alles Gold im Weltall stammt aus der Verschmelzung von Neutronensternen“? Verbessere den Satz so, dass die Texte ihn tragen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wo entsteht Gold?**\nGold entsteht bei der Verschmelzung, genauer in der ausgeworfenen, neutronenreichen Materie. Dort fangen Kerne in kurzer Zeit viele Neutronen ein. Gaswolke, Scheibe und Meteorit geben das Gold nur weiter.\n\n**b) Das Argument mit der Scheibe**\nEs trägt nicht. Beim Zusammenstoßen verklumpen die Körner nur, dabei entstehen keine neuen Atomkerne, und laut Text 2 ist es dafür viel zu kalt. Dass Gold im Meteoriten ist, zeigt nur, wo es jetzt ist, nicht, wo es entstanden ist.\n\n**c) Zwei getrennte Ketten**\nEs fehlt der Beleg für den Übergang von der ausgeworfenen Materie zur Gaswolke.\n- Nicht mehr begründet: dass das Gold in *diesem* Meteoriten aus einer Neutronenstern-Verschmelzung stammt.\n- Weiter begründet: Bei Verschmelzungen entsteht Gold. Außerdem ist das Gold im Meteoriten nicht in der Scheibe entstanden, es muss also schon vorher da gewesen sein, auch wenn offen bleibt, woher.\n\n**d) „Alles Gold …“**\nDas folgt nicht. Text 1 nennt *einen* Weg, auf dem Gold entsteht, schließt aber andere nicht aus.\nBesser: „Bei der Verschmelzung von Neutronensternen entsteht Gold. Sie ist also eine mögliche Quelle für Gold im Weltall.“",
+   "coach": [
+    "Sehr gut, alle vier Teile stimmen. Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert.\n\n- **Entstehung und Weitergabe:** Du hast den Neutroneneinfang als Entstehungsprozess von den reinen Transportschritten getrennt.\n- **Argument prüfen:** Stöße zwischen Staubkörnern erzeugen keine neuen Kerne, und ein Fundort belegt keinen Entstehungsort.\n- **Lücke im Beleg:** In c) hast du genau unterschieden, was ohne den Übergang zur Gaswolke wegfällt und was trotzdem gilt.\n- **Zu starke Aussage:** Aus „alles Gold“ hast du „eine mögliche Quelle“ gemacht.\n\nAls Nächstes kommt eine **Prüfungsaufgabe**: „Ein ungleiches Sternenpaar“ mit maximal 12 Punkten. Sie läuft wie eine Klausur: Du bearbeitest alle Teile allein und gibst sie einmal komplett ab, ohne Hilfen zwischendurch.\n\nMöchtest du jetzt damit starten, oder erst noch Fragen zur Entstehung der Elemente klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e1b21fe9-ab6f-58c4-a0b6-9895061fbabb",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "306c6c2f-8a81-5968-82b9-4ccf08d5609d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "306c6c2f-8a81-5968-82b9-4ccf08d5609d",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein ungleiches Sternenpaar\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\nDie Sterne P und Q umkreisen einander. Sie sind gleichzeitig entstanden und haben bis heute keine nennenswerte Masse ausgetauscht. Kleine Mengen Materie können aber von einem Stern zum anderen gelangt sein. P ist ein Hauptreihenstern, Q ist ein Weißer Zwerg. Das Paar und alle Daten dazu sind für diese Aufgabe erfunden.\n\n**Angaben für alle Teile.** Mit m ist die Masse eines Sterns in Sonnenmassen gemeint, L ist seine Leuchtkraft, also seine Strahlungsleistung. Die Sonne hat L☉ = 3,83·10²⁶ W und bleibt im Modell 10 Milliarden Jahre auf der Hauptreihe. Alle Sterne nutzen dort denselben Anteil ihrer Masse als Brennstoff. Für Hauptreihensterne gilt ungefähr:\n\n| Bereich von m | L/L☉ |\n|---|---|\n| 0,43 bis 2 | m⁴ |\n| über 2 bis 55 | 1,4·m^3,5 |\n\n## A\n\nDas Spektrum von P hat sein Maximum bei 290 nm. Der Radius von P ist aus anderen Messungen bekannt und beträgt 1,39·10⁹ m. P strahlt ungefähr wie ein schwarzer Körper. Für seine Leuchtkraft gilt L = σ·A·T⁴. Dabei ist A die Oberfläche von P. Benutze b = 2,90·10⁶ nm·K und σ = 5,67·10⁻⁸ W/(m²·K⁴).\n\n- Berechne die Oberflächentemperatur und die Leuchtkraft von P.\n- Schätze daraus seine Masse und seine gesamte Hauptreihenzeit.\n- Begründe außerdem mit den folgenden Vergleichswerten, dass P zur Hauptreihe passt und zu keiner der beiden anderen Gruppen.\n\n| Gruppe | Oberflächentemperatur | L/L☉ |\n|---|---|---|\n| Hauptreihe, Ausschnitt | rund 10 000 K | 20 bis 80 |\n| Rote Riesen | 3000 K bis 5000 K | meist über 50 |\n| Weiße Zwerge, Ausschnitt | rund 10 000 K | unter 0,01 |\n\nDeine Schätzung rechnet mit der heutigen Leuchtkraft. Nimm nun an, dass P im Mittel über seine ganze Hauptreihenzeit stärker leuchtet als heute. Der Brennstoffvorrat ist derselbe.\n\n- Ist deine geschätzte Zeit dann zu lang oder zu kurz?\n- Begründe.\n\n## B\n\nQ hat heute 0,92 Sonnenmassen. Das Paar ist 0,40 Milliarden Jahre alt. Q ist seit 0,20 Milliarden Jahren ein Weißer Zwerg. Die Zeit zwischen Hauptreihe und Weißem Zwerg darfst du vernachlässigen. Mira behauptet: „Q war schon immer der leichtere der beiden Sterne und war deshalb zuerst ausgebrannt. P ist dagegen zu schwer, um als Weißer Zwerg zu enden.“\n\nP hat bisher kaum Masse verloren. Nach der Hauptreihe gibt P seine ganze Hülle ruhig ab. Dabei verliert P denselben Anteil seiner Anfangsmasse wie Q. Ein Kern, der so übrig bleibt, kann bis 1,4 Sonnenmassen ein Weißer Zwerg sein.\n\n- Bestimme die Anfangsmasse von Q und seinen Massenverlust.\n- Prognostiziere dann das Ende von P mit diesem Modell.\n- Benutze für P deine Masse aus Teil A.\n- Beurteile mit deinen Ergebnissen beide Sätze von Mira.\n- Nenne einen Umstand, den dieses Modell nicht berücksichtigt und der das Ende von P ändern könnte.\n\n## C\n\nIn einer Modellrechnung strömt später Gas auf Q, und seine Masse wächst. Für drei Massen betrachtet das Modell ein kleines Stück Materie im Inneren von Q. Vor der Störung wirken darauf jedes Mal 100,0 N Gravitationskraft nach innen und 100,0 N Druckgradientkraft nach außen. Dann wird Q in Gedanken gleichmäßig um 1 % seines Radius ausgedehnt und aus der Ruhe losgelassen. Das Modell nimmt an, dass der ganze Stern auf diese Störung so reagiert wie das betrachtete Stück. Direkt nach der Ausdehnung gilt:\n\n| Masse von Q in Sonnenmassen | Gravitationskraft | Druckgradientkraft |\n|---|---|---|\n| 0,92 | 98,0 N | 97,5 N |\n| 1,20 | 98,0 N | 97,8 N |\n| 1,39 | 98,0 N | 98,1 N |\n\nJonas behauptet: „Vor der Störung sind die Kräfte immer gleich groß, also ist Q bei allen drei Massen stabil. Bei 1,39 Sonnenmassen ist Q sogar am stabilsten, denn dort bleibt die Druckgradientkraft am größten.“\n\n- Nenne die Art des Drucks, die Q trägt, und erkläre, warum daraus eine Kraft nach außen entsteht.\n- Berechne für jede Masse die Gesamtkraft nach der Ausdehnung und beschreibe, wie Q darauf zunächst reagiert.\n- Beurteile damit die Behauptung.\n- Gib außerdem an, zwischen welchen benachbarten Massen der Tabelle sich die Reaktion ändert und ob die Tabelle die genaue Masse dafür festlegt.\n\n## D\n\nDas Licht von P zeigt dunkle Linien von Eisen und Barium. Sie entstehen in den äußeren Schichten von P. Barium ist dort häufiger als bei vergleichbaren Sternen. Die beiden Texte und das Diagramm sind für diese Aufgabe geschrieben.\n\n*Text 1.* Auf der Hauptreihe verschmilzt ein Stern im Zentrum Wasserstoff zu Helium. Eisen entsteht in massereichen Sternen kurz vor ihrem Ende und bei Sternexplosionen. Durch Explosionen gelangt es ins All und mischt sich in Gaswolken. Aus solchen Wolken entstehen neue Sterne.\n\n*Text 2.* Manche Riesen werden später zu Weißen Zwergen. In einigen von ihnen fangen Eisenkerne nach und nach Neutronen ein. Zwischendurch wandelt sich im Kern immer wieder ein Neutron in ein Proton um. Über viele solche Schritte entstehen Bariumkerne.\n\n*Diagramm zu Text 2.* Die Pfeile zeigen den Weg des Bariums.\n\nInneres des Riesen → Strömungen → Oberfläche des Riesen → Wind → Umgebung des Riesen\n\nEin Blog schreibt: „P ist heiß und enthält Eisen und Barium. Also hat P beide Elemente selbst durch Fusion hergestellt.“\n\n- Beurteile mit den Texten, ob dieses Argument begründet ist.\n- Prüfe danach eine andere Hypothese: Das zusätzliche Barium ist in einem der beiden Sterne durch den Prozess aus Text 2 entstanden.\n- Entscheide, welcher Stern das gewesen sein müsste.\n- Beschreibe jeden Schritt des Bariums vom Kernprozess bis in die äußeren Schichten von P.\n- Entscheide, ob Texte, Diagramm und Beobachtung diese Hypothese beweisen.\n- Begründe deine Entscheidung an einer bestimmten Stelle des Weges."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "306c6c2f-8a81-5968-82b9-4ccf08d5609d",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n**Temperatur:** T = b / λ_max = 2,90·10⁶ nm·K / 290 nm = **10 000 K**\n\n**Leuchtkraft:**\n- A = 4πR² = 4π·(1,39·10⁹ m)² ≈ 2,43·10¹⁹ m²\n- L = σ·A·T⁴ = 5,67·10⁻⁸ · 2,43·10¹⁹ · (10⁴)⁴ W ≈ **1,38·10²⁸ W**\n- L/L☉ = 1,38·10²⁸ / 3,83·10²⁶ ≈ **35,9**\n\n**Masse** (Bereich über 2): 1,4·m^3,5 = 35,9, also m^3,5 = 25,7 und **m ≈ 2,53**. Das liegt wirklich über 2, die Formel passt.\n\n**Hauptreihenzeit:** Der Brennstoff ist proportional zu m, der Verbrauch proportional zu L. Also gilt t = 10 Mrd. a · m / (L/L☉) = 10 · 2,53 / 35,9 ≈ **0,70 Mrd. Jahre**. Das ist mehr als das Alter von 0,40 Mrd. Jahren, passt also dazu, dass P noch auf der Hauptreihe ist.\n\n**Einordnung:**\n- Hauptreihe: 10 000 K und 35,9 L☉ passen beide (20 bis 80).\n- Rote Riesen: Die Leuchtkraft wäre möglich bzw. ähnlich groß, aber P ist mit 10 000 K viel zu heiß (3000 bis 5000 K).\n- Weiße Zwerge: Die Temperatur passt, aber die Leuchtkraft ist weit über 0,01 L☉.\n\n**Höhere mittlere Leuchtkraft:** Die geschätzte Zeit ist dann **zu lang**. Bei gleichem Vorrat und größerer Leistung ist der Brennstoff früher verbraucht (t ~ Vorrat/L).\n\n**B**\n\n**Anfangsmasse von Q:** Q war 0,40 − 0,20 = 0,20 Mrd. Jahre auf der Hauptreihe. Für m > 2 gilt:\nt = 10 · m / (1,4·m^3,5) = 7,14 · m^(−2,5) Mrd. a = 0,20 Mrd. a\nDaraus folgt m^2,5 = 35,7 und **m ≈ 4,18** (über 2, passt).\n\n**Massenverlust:** 4,18 − 0,92 = **3,26**, das sind 78 %. Es bleiben 22 %.\n\n**Ende von P:** 2,53 · 0,92/4,18 ≈ **0,56**. Das ist kleiner als 1,4, also wird P ein **Weißer Zwerg**.\n\n**Miras Sätze:**\n- Satz 1 ist falsch. Q war anfangs der **schwerere** Stern (4,18 gegen 2,53) und ist gerade deshalb zuerst ausgebrannt. Leichter ist er erst durch den Massenverlust geworden.\n- Satz 2 ist falsch. P ist zwar heute schwerer als Q, verliert aber nach der Hauptreihe seine Hülle, und der Kern von etwa 0,56 kann ein Weißer Zwerg sein.\n\n**Nicht berücksichtigt:** ein späterer Massenaustausch im Doppelsternsystem. P könnte als Riese Hülle an Q abgeben, wodurch sein Kern weniger wachsen und ein anderer Rest bleiben könnte.\n\n**C**\n\n**Druckart:** Q wird vom **Entartungsdruck der Elektronen** getragen. Nach dem Pauli-Prinzip können nicht beliebig viele Elektronen im selben Zustand sein. Auf engem Raum müssen sie deshalb hohe Impulse haben, und das erzeugt Druck, auch fast unabhängig von der Temperatur. Der Druck ist innen größer als außen. Auf ein Materiestück drückt es von der Innenseite also stärker als von der Außenseite, und so entsteht eine Kraft nach außen.\n\n**Gesamtkraft** (nach außen positiv), Start aus der Ruhe:\n\n| m | Gesamtkraft | erste Reaktion |\n|---|---|---|\n| 0,92 | 97,5 N − 98,0 N = −0,5 N | beschleunigt nach innen, zurück zur Ausgangslage: stabil |\n| 1,20 | 97,8 N − 98,0 N = −0,2 N | ebenfalls zurück, aber schwächer: stabil |\n| 1,39 | 98,1 N − 98,0 N = +0,1 N | beschleunigt nach außen, weiter weg: instabil |\n\n**Jonas** hat unrecht. Das Gleichgewicht vor der Störung sagt nichts über die Stabilität. Es zählt, welche Kraft **nach** der Auslenkung überwiegt. Bei 1,39 bleibt die Druckgradientkraft zwar am größten, aber gerade deshalb überwiegt sie die Gravitation und treibt das Stück weiter nach außen. Dort ist Q also nicht am stabilsten, sondern instabil.\n\nDie Reaktion ändert sich **zwischen 1,20 und 1,39** Sonnenmassen. Die genaue Masse legt die Tabelle nicht fest, weil es dazwischen keine Werte gibt.\n\n**D**\n\n**Blog:** Das Argument ist nicht begründet. Die Linien zeigen nur, dass Eisen und Barium außen in P vorhanden sind, nicht, wo sie entstanden sind. Die hohe Temperatur an der Oberfläche belegt auch keine Fusion dort. P ist ein Hauptreihenstern und verschmilzt im Zentrum Wasserstoff zu Helium. Das Eisen stammt nach Text 1 aus früheren massereichen Sternen und Explosionen und war schon in der Gaswolke. Barium entsteht nach Text 2 außerdem durch Neutroneneinfang, nicht einfach durch Fusion.\n\n**Welcher Stern?** Es müsste **Q** gewesen sein, als er noch ein Riese war. Der Prozess läuft in manchen Riesen ab. P war noch nie ein Riese, Q ist heute ein Weißer Zwerg und war also schon einer.\n\n**Weg des Bariums:**\n1. Im Inneren des Riesen Q fangen Eisenkerne nach und nach Neutronen ein. Zwischendurch wandeln sich Neutronen in Protonen um, bis Barium entsteht.\n2. Strömungen bringen das Barium an die Oberfläche von Q.\n3. Der Wind trägt es in die Umgebung von Q.\n4. Ein kleiner Teil davon gelangt zu P und bleibt in dessen äußeren Schichten.\n\n**Beweis?** Nein. Die Hypothese ist gut möglich, aber nicht bewiesen. Die Lücke liegt vor allem beim Schritt **Umgebung des Riesen → äußere Schichten von P**. Das Diagramm endet in der Umgebung. Die Angaben sagen nur, dass kleine Mengen übertragen worden sein *können*, nicht, dass Barium wirklich übertragen wurde. Außerdem ist auch nicht gezeigt, dass Q zu den „manchen“ Riesen gehörte, die Barium bilden. Das Barium könnte auch schon in der Geburtswolke häufiger gewesen sein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (Bestehensgrenze: 10). Nach meiner Einschätzung beherrschst du **dieses Lernziel**, und es ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A:** Licht und Lebensdauer | 3/3 | Durchgehender Weg von 10 000 K über 35,9 L☉ und 2,53 Sonnenmassen zu 0,70 Milliarden Jahren. Einordnung und „Zeit zu lang“ sind richtig begründet. |\n| **B:** Vergangenheit und Zukunft | 3/3 | Anfangsmasse 4,18, Verlust 3,26, Rest von P 0,56. Beide Sätze von Mira hast du widerlegt und einen passenden vernachlässigten Umstand genannt. |\n| **C:** Stabilität | 3/3 | Alle drei Gesamtkräfte mit klarer Richtung, Entartungsdruck erklärt und erkannt, dass die Tabelle die Grenzmasse nicht festlegt. |\n| **D:** Herkunft des Bariums | 3/3 | Blog zurückgewiesen, den Weg über Q vollständig beschrieben, einschließlich der Strömungen, und als möglich, aber nicht bewiesen eingeordnet. |\n\n**Zum Vergleich mit der Musterlösung**\n- Du kommst auf denselben Wegen zu denselben Ergebnissen. Kleine Abweichungen wie 2,53 statt rund 2,5 oder 0,56 statt 0,55 sind nur Rundung. In A und B hast du direkt umgestellt, wo die Musterlösung durch Probieren rechnet.\n- **Eine Feinheit zu D:** Du schreibst, Barium entstehe „nicht einfach durch Fusion“. Nach Text 2 entsteht es durch Neutroneneinfang, also gar nicht durch Fusion.\n- **Eine Ergänzung zu D:** Die Übertragung passt auch dazu, dass die Sterne keine nennenswerte Masse ausgetauscht haben. War der Wind von Q stark mit Barium angereichert, könnte schon eine kleine aufgenommene Menge genügt haben.\n\nAls Nächstes käme das Thema **„Elektromagnetische Felder im Maxwell-Überblick beschreiben“**. Ist es okay, dorthin weiterzugehen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "306c6c2f-8a81-5968-82b9-4ccf08d5609d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "306c6c2f-8a81-5968-82b9-4ccf08d5609d",
+      "expectedStateVersion": 44,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "306c6c2f-8a81-5968-82b9-4ccf08d5609d",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 26.1
+   }
+  }
+ ]
+}

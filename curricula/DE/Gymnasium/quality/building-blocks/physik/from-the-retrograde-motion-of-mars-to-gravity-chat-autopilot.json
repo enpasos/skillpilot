@@ -1,0 +1,1831 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "075b6063-fef6-5b5a-8522-bb4c9f8d8dda",
+ "label": "from-the-retrograde-motion-of-mars-to-gravity",
+ "title": "Vom rückläufigen Mars zur Gravitation",
+ "taskId": "5d4a6b0c-8672-53eb-8097-53163ace53b6",
+ "contentSha256": "sha256:b8d409ad0a994cdbc9de0dc5ae87abf238136d7681754fe8d72bd7e3b12bedec",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:04e2e432656cf45419d93e3a72261885a8b9ff2b4bd109954e7648e2ce75cdc1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-512078bf",
+  "focus": "Himmelsbeobachtung und Planetenbahnen",
+  "blocks": 4,
+  "sequence": [
+   "finding-your-way-around-the-sky-with-a-star-chart",
+   "the-moon-s-orbit-and-the-tides",
+   "deriving-kepler-s-laws-from-gravity",
+   "from-the-retrograde-motion-of-mars-to-gravity"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 78,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-512078bf/autopilot/walk-autopilot-transcript-78.json",
+   "finalSha256": "sha256:4820fadc72f639beed3efa1314115c26639844cbd80734c4f5c86c8d8d680d2d",
+   "sha256": "sha256:cdbd9a7acf5f9dc44e6ec509e6d34ed113c8a238fbd7fef69bec5de1b62ffd28",
+   "bytes": 256487,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 122,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 51,
+   "firstGoalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+   "chosenBy": "backend",
+   "startedInTurn": 50
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+     "completed": true,
+     "turn": 52,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "25edd154-b1d8-546c-94a5-88502b6725cd",
+     "completed": true,
+     "turn": 55,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d873ffa2-04b3-5978-a955-89563802a348",
+     "completed": true,
+     "turn": 58,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6d18104b-5704-5c45-b39a-2c84565b1796",
+     "completed": true,
+     "turn": 60,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+     "completed": true,
+     "turn": 65,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "481ffd56-d585-56fe-b525-ed423e30eed3",
+     "completed": true,
+     "turn": 68,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1b833656-cd16-5b21-973a-9810960dcfd2",
+     "completed": true,
+     "turn": 71,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c968d263-8be4-5cf9-b320-e95398fe648f",
+     "completed": true,
+     "turn": 74,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 8,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 61,
+   "conversation": 7,
+   "stoppedAtGoalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+   "masteredBlockGoals": 4,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 62,
+   "newLearningSession": true,
+   "resumedAtGoalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5d4a6b0c-8672-53eb-8097-53163ace53b6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:60267a2e73526dacd697d7dd48c6e3cae09b0c38cd9b980af391d5634069b86a",
+    "rubricRevision": "sha256:eb5592aaf4f308d6136c8e8034a3c2e1a3898d3446b9db1221f9b606c06a61a5",
+    "fingerprint": "sha256:00a3d8296f2e3b9ebbc6bf270bc12ca7c8f48ec2943edb976577585e75c73433",
+    "passedAt": "2026-12-28T01:19:11.208777Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 75,
+   "taskCoverage": 1,
+   "handedInTurn": 76,
+   "evaluatedInTurn": 76,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 76,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 76,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:60267a2e73526dacd697d7dd48c6e3cae09b0c38cd9b980af391d5634069b86a",
+    "rubricRevision": "sha256:eb5592aaf4f308d6136c8e8034a3c2e1a3898d3446b9db1221f9b606c06a61a5",
+    "fingerprint": "sha256:00a3d8296f2e3b9ebbc6bf270bc12ca7c8f48ec2943edb976577585e75c73433",
+    "passedAt": "2026-12-28T01:19:11.208777Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "toTitle": "Eine Bewegung vorhersagen: der rollende Wagen",
+   "to": {
+    "outside": true
+   },
+   "turn": 77,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 50,
+   "goalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "25edd154-b1d8-546c-94a5-88502b6725cd",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 55,
+   "goalId": "d873ffa2-04b3-5978-a955-89563802a348",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 58,
+   "goalId": "6d18104b-5704-5c45-b39a-2c84565b1796",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 60,
+   "goalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 65,
+   "goalId": "481ffd56-d585-56fe-b525-ed423e30eed3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 68,
+   "goalId": "1b833656-cd16-5b21-973a-9810960dcfd2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 71,
+   "goalId": "c968d263-8be4-5cf9-b320-e95398fe648f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 74,
+   "goalId": "5d4a6b0c-8672-53eb-8097-53163ace53b6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 77,
+   "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:13:20.721Z",
+   "endedAt": "2026-12-28T01:15:30.558Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T01:15:31.427Z",
+   "endedAt": "2026-12-28T01:19:39.671Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "15b56a1e-3eec-52ca-82fa-b4df9ce88415": "Astronomische Weltbilder zeitlich einordnen",
+  "25edd154-b1d8-546c-94a5-88502b6725cd": "Geozentrisches und heliozentrisches Weltbild vergleichen",
+  "d873ffa2-04b3-5978-a955-89563802a348": "Newtons Beitrag zur Erklärung von Planetenbewegungen erläutern",
+  "6d18104b-5704-5c45-b39a-2c84565b1796": "Astronomische Weltbilder historisch und gesellschaftlich reflektieren",
+  "44766569-6379-5fbc-8976-cd3fc2fd6ec4": "Schleifenbahnen von Planeten historisch einordnen",
+  "481ffd56-d585-56fe-b525-ed423e30eed3": "Entwicklung astronomischer Weltbilder rekonstruieren",
+  "1b833656-cd16-5b21-973a-9810960dcfd2": "Keplers Beschreibung und Newtons Erklärung unterscheiden",
+  "c968d263-8be4-5cf9-b320-e95398fe648f": "Übergang von geometrischen zu dynamischen Modellen darstellen",
+  "5d4a6b0c-8672-53eb-8097-53163ace53b6": "Vom rückläufigen Mars zur Gravitation",
+  "d848a3f7-b4a8-51f4-8488-709ed645a82e": "Eine Bewegung vorhersagen: der rollende Wagen",
+  "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf": "Stimmt die Physik im Weltraumspiel?",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 1.3903,
+  "learnerUsd": 0.3192,
+  "totalUsd": 1.7095
+ },
+ "startedAt": "2026-12-28T01:13:20.721Z",
+ "finishedAt": "2026-12-28T01:19:39.671Z",
+ "transcript": [
+  {
+   "index": 50,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n*Kurzes Bahnstück:* In der Zeit Δt geht der Mond von **r** nach **r** + Δ**r**. Die überstrichene Fläche ist näherungsweise das Dreieck ΔA ≈ ½ |**r** × Δ**r**|, also ΔA/Δt ≈ ½ |**r** × Δ**r**/Δt|.\n\n*Grenzübergang:* Für Δt → 0 geht Δ**r**/Δt in die Geschwindigkeit **v** über. Der Fehler ist das schmale Stück zwischen Sehne und Bogen. Seine Länge geht mit Δt und seine Breite mit Δt² gegen null, die Fläche also ungefähr mit Δt³. Auch geteilt durch Δt verschwindet er. Damit gilt:\n\ndA/dt = ½ |**r** × **v**| = |**L**|/(2m)\n\n*Hinrichtung:* Ist **L** konstant, so ist dA/dt konstant. Integriert über gleich lange Zeiten ergibt das gleiche Flächen.\n\n*Umkehrung:* Gleiche Flächen in gleichen, auch beliebig kurzen Zeiten heißt, dass dA/dt konstant ist, also auch |**L**|. Die Bahnebene ist fest und der Drehsinn immer derselbe, daher ist auch die Richtung von **L** konstant. Somit ist\n\n0 = d**L**/dt = **v** × m**v** + **r** × m**a** = **r** × **F**\n\n(der erste Term ist null, und m**a** = **F**). Also ist **F** an jeder Stelle parallel oder antiparallel zu **r** (oder null). Es ist eine Zentralkraft.\n\n*Testerin:* Ihre Folgerung ist falsch. Der Flächensatz legt nur die Richtung der Kraft längs der Verbindungslinie fest, nicht wie ihr Betrag vom Abstand abhängt. Gegenbeispiel: **F** = −D**r** erfüllt den Flächensatz, die Kraft nimmt aber mit dem Abstand zu.\n\n*Abstoßung:* Ja, das ist möglich. Auch bei einer Kraft genau vom Zentrum weg ist **r** × **F** = 0, also **L** konstant und dA/dt konstant.\n\n**B**\n\nGravitation zeigt zum Zentrum und hat daher kein Drehmoment. Ohne Triebwerk muss also L_z/m = x·v_y − y·v_x konstant sein (Einheit 10⁹ m²/s):\n\n- t₁: 0·3,0 − 16·(−5,0) = 80\n- t₂: (−15)·0 − 20·(−4,0) = 80\n- t₃: (−24)·(−3,84) − 7,0·(−1,12) = 92,16 + 7,84 = 100\n- t₄: (−20)·(−3,2) − (−15)·2,4 = 64 + 36 = 100\n\nIm Abschnitt **t₂ bis t₃** ändert sich der Wert von 80 auf 100, dort ist das Triebwerk gelaufen. Die Gravitation allein kann das nicht erklären, weil **r** × **F**_Grav = 0 ist. Der Schub muss also eine Komponente quer zum Ortsvektor gehabt haben.\n\nNicht angezeigt würde ein **radialer Schub** (genau zum Zentrum hin oder von ihm weg), denn er ändert L nicht. Gleiche Werte in den anderen Abschnitten beweisen daher nicht, dass das Triebwerk aus war.\n\n**C**\n\nDie äußere Bahn ist die innere mit dem Längenfaktor k = 150 000/60 000 = 2,5. Die Zeit von einem fernsten Punkt zum nächsten ist eine entsprechende Zeitspanne, also ist der Zeitfaktor q = 35/14 = 2,5.\n\n- Bewegung: Die Beschleunigungen an entsprechenden Punkten verhalten sich wie k/q².\n- Kraftgesetz: Bei gleicher Konstante verhalten sie sich wie k^(−p).\n\nAlso k/q² = k^(−p), das heißt q² = k^(p+1). Mit q = k folgt k² = k^(p+1), und wegen k ≠ 1 ist **p = 1**.\n\nDie Tempi an entsprechenden Punkten verhalten sich wie k/q = **1**, die Monde sind dort gleich schnell.\n\n**D**\n\n*Fehler:* Die Fläche ist richtig 5,0625-mal so groß. Falsch ist der Schluss auf die Zeit, weil er für beide Monde dieselbe Flächengeschwindigkeit annimmt. Das 2. Kepler-Gesetz sagt nur, dass sie für *jeden Mond auf seiner eigenen Bahn* konstant ist. Zwischen verschiedenen Bahnen sagt es nichts.\n\n*Richtig:* Die Bewegungsgleichung lautet **a** = −GM·**r**/r³, mit demselben M für beide. Es ist k = 180 000/80 000 = 2,25, und entsprechende Zeiten sind q-mal so groß.\n\n- linke Seite (Bewegung): k/q²\n- rechte Seite (Gravitation): 1/k²\n\nAlso q² = k³ = 2,25³ = 11,390625 und q = 1,5³ = 3,375.\n\n**T₂ = 3,375 · 64 h = 216 h**\n\n*Flächengeschwindigkeit:* Fläche durch Zeit ergibt k²/q = 5,0625/3,375 = **1,5** (= √k). Probe: 5,0625 · 64 h / 1,5 = 216 h, passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist in meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Zusammenhang dA/dt = \\|L\\|/(2m) mit Grenzübergang, beide Schlussrichtungen mit dL/dt = r × F, die Folgerung der Testerin mit Gegenbeispiel widerlegt, Abstoßung richtig beurteilt |\n| **B** | 3 / 3 | Triebwerk zwischen t₂ und t₃ (80 → 100 · 10⁹ m²/s), Gravitation ohne Drehmoment, radialer Schub bleibt unsichtbar |\n| **C** | 3 / 3 | p = 1 aus k/q² = k^(−p) hergeleitet, gleiches Tempo an entsprechenden Punkten |\n| **D** | 3 / 3 | Falschen Schritt benannt, T₂ = 216 h aus der Bewegungsgleichung, Flächengeschwindigkeit 1,5-mal so groß |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen in allen Teilen mit ihr überein. In A gehst du mit dem Gegenbeispiel F = −Dr sogar einen Schritt weiter: Es zeigt nicht nur, dass der Schluss der Testerin unbegründet ist, sondern dass es eine Kraft gibt, für die ihre Behauptung falsch ist. In B hast du außerdem richtig ergänzt, dass gleiche Werte nicht beweisen, dass das Triebwerk aus war.\n\nAls Nächstes käme **„Astronomische Weltbilder zeitlich einordnen“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 20
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Astronomische Weltbilder zeitlich einordnen\n\nEin Weltbild ist hier eine Vorstellung davon, wie die Welt aufgebaut ist: Was steht in der Mitte, was bewegt sich, und manchmal auch, warum. Es geht um drei davon, verbunden mit Ptolemäus, Kopernikus und Newton. Probier dich an dieser Aufgabe:\n\n**Eine Zeitleiste im Schulflur**\n\nEin Schulflur ist 20 m lang. Auf ihm soll eine Zeitleiste entstehen. Jeder Meter steht für 100 Jahre. Das Jahr 100 liegt also 1 m vom Anfang entfernt.\n\n**a)** Berechne, wo die Schilder für die Weltbilder von Ptolemäus (um 150), Kopernikus (1543) und Newton (1687) hängen müssen.\n\n**b)** Drei Sätze ohne Namen sollen dazugehängt werden. Ordne jeden einem der drei Weltbilder zu.\n- „Die Sonne zieht jeden Planeten an.“\n- „Alles am Himmel kreist um die ruhende Erde.“\n- „Die Erde ist unterwegs wie die anderen Planeten. Eine Kraft nenne ich nicht.“\n\n**c)** Bei 16,10 m hängt ein Bild von einem Fernrohr. Zu welchem Jahr gehört es? Zwischen welchen beiden Weltbildern hängt es?\n\n**d)** Jemand findet ein Lehrbuch, in dem die Erde ruht. Er sagt: „Dann wurde es vor 1543 geschrieben.“ Was verrät die ruhende Erde über das Modell? Beurteile den Schluss über das Alter des Buches.\n\nSchreib einfach deine Lösung oder erste Ideen, auch zu einzelnen Teilen. Wenn dir das Thema noch neu ist, erkläre ich es dir vorher an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "481ffd56-d585-56fe-b525-ed423e30eed3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** 1 m steht für 100 Jahre, also teile ich die Jahreszahl durch 100. Die Schilder hängen so weit vom Anfang entfernt:\n- Ptolemäus: 150 : 100 = **1,50 m**\n- Kopernikus: 1543 : 100 = **15,43 m**\n- Newton: 1687 : 100 = **16,87 m**\n\nProbe: Alle Werte liegen innerhalb der 20 m, und die Reihenfolge stimmt.\n\n**b)**\n- „Die Sonne zieht jeden Planeten an.“ → **Newton**, weil er eine Kraft als Ursache nennt (Gravitation).\n- „Alles am Himmel kreist um die ruhende Erde.“ → **Ptolemäus** (Erde in der Mitte).\n- „Die Erde ist unterwegs wie die anderen Planeten. Eine Kraft nenne ich nicht.“ → **Kopernikus** (Sonne in der Mitte, aber noch keine Erklärung durch eine Kraft).\n\n**c)** 16,10 · 100 = **Jahr 1610**. Das liegt zwischen 1543 und 1687, das Bild hängt also **zwischen Kopernikus und Newton**.\n\n**d)** Die ruhende Erde verrät, dass das Buch ein **geozentrisches Modell** beschreibt, wie bei Ptolemäus. Der Schluss „vor 1543 geschrieben“ ist aber **nicht zwingend**. Kopernikus hat sich nicht sofort durchgesetzt, deshalb kann auch nach 1543 noch jemand ein Buch mit ruhender Erde geschrieben haben. Es könnte auch ein neueres Buch sein, das das alte Weltbild nur erklärt. Das Modell sagt also nicht sicher, wie alt das Buch ist.",
+   "coach": [
+    "Alles richtig: **Nach meiner Einschätzung beherrschst du das Lernziel „Astronomische Weltbilder zeitlich einordnen“, und es ist gespeichert.**\n\n- **a) und c):** Du hast den Maßstab in beide Richtungen sicher angewendet (1,50 m, 15,43 m, 16,87 m und das Jahr 1610) und das Fernrohrbild richtig zwischen Kopernikus und Newton eingeordnet.\n- **b):** Alle drei Zuordnungen stimmen. Gut ist, dass du Newton und Kopernikus danach unterscheidest, ob eine Kraft als Ursache genannt wird.\n- **d):** Dein Urteil ist richtig: Alte Weltbilder verschwinden nicht sofort, und ein neueres Buch kann sie auch nur erklären.\n\nEine kleine Ergänzung zu d): Die ruhende Erde zeigt, dass das Modell geozentrisch ist, aber nicht unbedingt, dass es das von Ptolemäus ist. Es gab später auch andere Modelle mit ruhender Erde.\n\nAls Nächstes käme **„Geozentrisches und heliozentrisches Weltbild vergleichen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25edd154-b1d8-546c-94a5-88502b6725cd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25edd154-b1d8-546c-94a5-88502b6725cd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geozentrisches und heliozentrisches Weltbild vergleichen\n\n„Geo“ steht für Erde, „Helios“ für Sonne. Die Leitfrage lautet: Wenn sich am Himmel etwas verschiebt, wer bewegt sich dann eigentlich?\n\n**Wer bewegt sich hier?**\n\nIm Lauf eines Jahres steht die Sonne vor wechselnden Sternbildern. Nach 365,25 Tagen steht sie wieder vor demselben.\n\n**a)** Um wie viel Grad verschiebt sich die Sonne im Mittel je Tag vor den Sternen?\n\n**b)** Welche Bewegung steckt im geozentrischen Weltbild dahinter, welche im heliozentrischen?\n\n**c)** Eine Schülerin beschreibt ihre Skizze zum heliozentrischen Weltbild so: „Die Sonne steht in der Mitte. Um sie laufen Merkur, Venus, Mond, Mars, Jupiter und Saturn. Die Erde ruht daneben.“ Finde zwei Fehler und verbessere sie.\n\n**d)** In einem weiteren Modell laufen Merkur, Venus, Mars, Jupiter und Saturn um die Sonne. Die Sonne läuft mit ihnen allen um die ruhende Erde. Vergleiche es mit beiden Weltbildern. Was hat es mit welchem gemeinsam?\n\nProbier es einfach, auch mit ersten Ideen. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "25edd154-b1d8-546c-94a5-88502b6725cd",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25edd154-b1d8-546c-94a5-88502b6725cd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Eine volle Runde sind 360°, und die Sonne braucht dafür 365,25 Tage:\n360° : 365,25 d ≈ **0,986° pro Tag**\nProbe: etwas weniger als 1° pro Tag passt, weil es etwas mehr Tage als Grad sind.\n\n**b)**\n- Geozentrisch: Die Erde ruht, und die **Sonne selbst** läuft in einem Jahr einmal um die Erde. Das kommt zusätzlich zur täglichen Drehung des Himmels dazu.\n- Heliozentrisch: Die **Erde** läuft in einem Jahr um die Sonne. Dadurch schauen wir aus immer anderer Richtung auf die Sonne und sehen sie vor anderen Sternbildern.\n\n**c)**\n- Fehler 1: Der Mond läuft nicht als eigener Planet um die Sonne, sondern **um die Erde** (und mit ihr zusammen um die Sonne).\n- Fehler 2: Die Erde ruht nicht daneben. Sie läuft **zwischen Venus und Mars um die Sonne** und dreht sich dabei täglich um sich selbst.\n\n**d)**\n- Gemeinsam mit dem geozentrischen Weltbild: Die Erde ruht, und die Sonne läuft um sie.\n- Gemeinsam mit dem heliozentrischen: Die fünf Planeten umkreisen die Sonne. Von der Sonne, der Erde und den Planeten her gesehen sind die Stellungen zueinander genauso wie bei Kopernikus, nur wird eben die Erde als ruhend angesehen.\n\nAlso ist es eine Art Mischmodell. Ich vermute, dass man allein durch Beobachten der Planetenstellungen nicht entscheiden könnte, ob dieses Modell oder das von Kopernikus stimmt.",
+   "coach": [
+    "Diese Aufgabe hast du vollständig richtig gelöst.\n\n- **a)** 0,986° pro Tag stimmt, und deine Plausibilitätsprobe auch.\n- **b)** Du hast klar getrennt, wer sich jeweils bewegt, und auch die jährliche Bewegung von der täglichen Drehung des Himmels unterschieden.\n- **c)** Beide Fehler sind erkannt und richtig verbessert.\n- **d)** „Mischmodell“ trifft es: Die gegenseitigen Stellungen von Sonne, Erde und Planeten sind dieselben wie bei Kopernikus. Deine Vermutung stimmt deshalb für die Planetenstellungen. Erst der Blick auf die Sterne kann helfen: Ihre winzige jährliche Verschiebung (Parallaxe) passt zu einer bewegten Erde.\n\nFür das Lernziel fehlt mir nur noch ein Punkt, nämlich die Planeten im rein geozentrischen Weltbild:\n\n**Nimm den Mars. Worum läuft er im geozentrischen und worum im heliozentrischen Weltbild, und wo befindet sich jeweils die Erde im Verhältnis zu seiner Bahn?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25edd154-b1d8-546c-94a5-88502b6725cd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Im **geozentrischen** Weltbild läuft der Mars um die **Erde**. Die Erde ruht dabei in der Mitte bzw. nahe der Mitte, also **innerhalb** seiner Bahn. Bei Ptolemäus läuft der Mars zusätzlich auf einem kleinen Kreis (Epizykel), dessen Mittelpunkt um die Erde wandert. So werden die Rückwärtsschleifen erklärt.\n\nIm **heliozentrischen** Weltbild läuft der Mars um die **Sonne**. Die Erde läuft selbst um die Sonne, und zwar auf einer kleineren Bahn **innerhalb** der Marsbahn. Sie steht also nicht im Mittelpunkt der Marsbahn, sondern bewegt sich darin mit.",
+   "coach": [
+    "Richtig, und den Epizykel für die Rückwärtsschleifen hast du sogar ungefragt ergänzt. Auch die Lage der Erde stimmt in beiden Bildern: Sie liegt innerhalb der Marsbahn, ruht aber nur im geozentrischen.\n\n**Nach meiner Einschätzung beherrschst du das Lernziel „Geozentrisches und heliozentrisches Weltbild vergleichen“, und es ist gespeichert.** Du hast gegenübergestellt, was in der Mitte steht und wer sich wie bewegt, die tägliche Verschiebung der Sonne berechnet, eine fehlerhafte Skizze korrigiert und ein Mischmodell eingeordnet.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme „Newtons Beitrag zur Erklärung von Planetenbewegungen erläutern“. Ist es okay, mit der Karte weiterzumachen, oder hast du noch Fragen zu den Weltbildern?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "25edd154-b1d8-546c-94a5-88502b6725cd",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "25edd154-b1d8-546c-94a5-88502b6725cd",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d873ffa2-04b3-5978-a955-89563802a348",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d873ffa2-04b3-5978-a955-89563802a348",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Von den Lernkarten dieser Einheit ist gerade **1 Karte fällig**. Übe sie direkt in der Kartenansicht.\n\nSag mir danach Bescheid, zum Beispiel mit „fertig“. Dann geht es mit Newtons Erklärung der Planetenbewegungen weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "e9bcb22c-4861-51f7-9400-effa0c3fb096",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 37,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "d873ffa2-04b3-5978-a955-89563802a348",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "d873ffa2-04b3-5978-a955-89563802a348",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Newtons Beitrag zur Erklärung von Planetenbewegungen erläutern\n\nEin Apfel fällt zur Erde, der Mond scheinbar nicht. Newton behauptete trotzdem, dass auf beide dieselbe Art von Anziehung wirkt. Daran kannst du hier arbeiten:\n\n**Venus, ein Asteroid und ein unbekannter Planet**\n\nFür die Sonne ist $GM = 1{,}33\\cdot10^{20}\\,\\mathrm{m^3/s^2}$. Dabei ist $M$ die Sonnenmasse und $G$ die Gravitationskonstante. Berücksichtige bei den Rechnungen in a) und b) nur die Anziehung der Sonne.\n\n**a)** Die Venus läuft mit $v = 35{,}0\\,\\mathrm{km/s}$ um die Sonne. Nimm als Bahn einen Kreis mit $r = 1{,}08\\cdot10^{11}\\,\\mathrm m$ an.\n- Berechne ihre Beschleunigung einmal aus der Bewegung und einmal aus der Anziehung der Sonne. Was sagt der Vergleich?\n- Erkläre mit Newtons Gravitationsgesetz, warum sich die Bahn der Venus krümmt und warum ein losgelassener Körper zur Erde fällt.\n\n**b)** Ein Asteroid erfährt durch die Sonne gerade die Beschleunigung $1{,}48\\cdot10^{-3}\\,\\mathrm{m/s^2}$. Wie weit ist er in diesem Augenblick von der Sonne entfernt?\n\n**c)** Um 1840 wich der Planet Uranus leicht von seiner berechneten Bahn ab. Zwei Forscher vermuteten einen unbekannten Planeten und berechneten, wo er stehen müsste. Erkläre, warum man dafür Newtons Gravitationsgesetz braucht. Warum reicht es nicht, wie Kopernikus Kreise um die Sonne zu zeichnen?\n\nDu kannst auch zuerst nur einen Teil lösen. Wenn du vorher ein durchgerechnetes Beispiel am Mond sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d873ffa2-04b3-5978-a955-89563802a348",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "481ffd56-d585-56fe-b525-ed423e30eed3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d873ffa2-04b3-5978-a955-89563802a348",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d873ffa2-04b3-5978-a955-89563802a348",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\nAus der Bewegung (Kreisbahn):\na = v²/r = (35 000 m/s)² : 1,08·10¹¹ m = 1,225·10⁹ : 1,08·10¹¹ ≈ **0,0113 m/s²**\n\nAus der Anziehung der Sonne:\na = GM/r² = 1,33·10²⁰ : (1,08·10¹¹)² = 1,33·10²⁰ : 1,166·10²² ≈ **0,0114 m/s²**\n\nVergleich: Die Werte stimmen bis auf etwa 0,5 % überein, was an den gerundeten Angaben liegen kann. Die Anziehung der Sonne reicht also genau aus, um die Venus auf ihrer Kreisbahn zu halten. Man braucht keine weitere Ursache.\n\nErklärung: Nach Newton ziehen sich zwei Massen mit F = G·m₁·m₂/r² an. Ohne Kraft würde die Venus geradeaus mit konstanter Geschwindigkeit weiterfliegen. Die Kraft zeigt zur Sonne, also quer zur Bewegung, und lenkt sie deshalb ständig ab, sodass sich die Bahn krümmt. Beim losgelassenen Körper wirkt dieselbe Art von Kraft, nur von der Erde. Er hat am Anfang keine Geschwindigkeit, deshalb wird er direkt zur Erde hin beschleunigt und fällt.\n\n**b)**\na = GM/r², also r = √(GM/a) = √(1,33·10²⁰ : 1,48·10⁻³) = √(8,99·10²²) m ≈ **3,00·10¹¹ m**\nProbe: Das ist fast dreimal so weit wie die Venus, und die Beschleunigung ist etwa 7,7-mal kleiner. 2,78² ≈ 7,7, passt.\n\n**c)**\nUranus wird nicht nur von der Sonne angezogen, sondern auch ein bisschen von anderen Planeten. Mit Newtons Gesetz kann man ausrechnen, wie stark und in welche Richtung eine Masse an einer bestimmten Stelle zieht. Deshalb kann man rückwärts aus der Abweichung schließen, wo der unbekannte Planet stehen muss. Kreise wie bei Kopernikus beschreiben nur, wie sich etwas bewegt, aber nicht warum. Es gibt darin keine Kräfte zwischen den Planeten, also sagt eine Abweichung dort nichts darüber, wo ein anderer Körper sein könnte.",
+   "coach": [
+    "Alles richtig: Rechnungen, Einheiten und Begründungen passen.\n\n- **a)** Beide Wege liefern rund 0,011 m/s². Du hast daraus richtig geschlossen, dass die Anziehung der Sonne die Kreisbahn erklärt. Du hast auch klar gesagt, warum die Venus abgelenkt wird und ein losgelassener Körper fällt: Die Art von Kraft ist dieselbe, die Anfangsbewegung eine andere.\n- **b)** Sauber umgestellt: r ≈ 3,00·10¹¹ m. Deine Probe über das Abstandsverhältnis ist ein guter Kontrollweg.\n- **c)** Der entscheidende Punkt sitzt: Erst ein Kraftgesetz macht aus einer Bahnabweichung eine Aussage darüber, wo eine störende Masse steht. So wurde 1846 tatsächlich der Neptun gefunden.\n\n**Nach meiner Einschätzung beherrschst du das Lernziel „Newtons Beitrag zur Erklärung von Planetenbewegungen erläutern“, und es ist gespeichert.**\n\nAls Nächstes käme „Astronomische Weltbilder historisch und gesellschaftlich reflektieren“. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu Newton bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d873ffa2-04b3-5978-a955-89563802a348",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d873ffa2-04b3-5978-a955-89563802a348",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d18104b-5704-5c45-b39a-2c84565b1796",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d18104b-5704-5c45-b39a-2c84565b1796",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Astronomische Weltbilder historisch und gesellschaftlich reflektieren\n\nNeue Beobachtungen und Theorien verändern, wie Menschen den Himmel sehen. Wie schnell und wie vollständig das geschieht, hängt auch von der Gesellschaft ab. Schau dir dazu diesen Fall an:\n\n**Der Komet, der wiederkam**\n\nKometen galten lange als Vorzeichen für Unglück. Edmond Halley verglich helle Kometen aus den Jahren 1531, 1607 und 1682. Ihre Bahnen waren sehr ähnlich. Mit Newtons Theorie schloss er 1705, dass es derselbe Komet auf einer lang gestreckten Ellipse ist. Er sagte die Rückkehr voraus. Ende 1758 wurde der Komet wieder gesehen. Halley lebte da nicht mehr.\n\n**a)** Berechne die beiden Zeitabstände zwischen den drei Erscheinungen. Welche Jahre ergeben sich daraus für die Rückkehr?\n\n**b)** Wie konnte die gelungene Vorhersage das Bild von Kometen verändern? Nenne die Rolle der Theorie und die mögliche Wirkung auf die Menschen.\n\n**c)** Jemand schreibt: „Seit 1759 hatte niemand mehr Angst vor Kometen.“ Als der Komet 1910 wiederkam, boten Händler Pillen gegen angebliche Kometengase an. Beurteile den Satz. Was zeigt das Angebot der Händler, und was zeigt es nicht?\n\n**d)** „Die Rückkehr beweist, dass Newtons Theorie in jedem Fall stimmt.“ Was ist daran richtig, was geht zu weit?\n\nSchreib deine Gedanken ruhig in deinen eigenen Worten. Wenn du erst etwas zum historischen Hintergrund hören möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6d18104b-5704-5c45-b39a-2c84565b1796",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d18104b-5704-5c45-b39a-2c84565b1796",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n1607 − 1531 = **76 Jahre**\n1682 − 1607 = **75 Jahre**\nFür die Rückkehr ergibt sich 1682 + 75 = **1757** bzw. 1682 + 76 = **1758**. Ende 1758 passt also gut. Die Abstände sind nicht genau gleich, vermutlich auch, weil große Planeten wie Jupiter den Kometen etwas stören.\n\n**b)** Die Theorie erklärt, dass der Komet wie die Planeten durch die Anziehung der Sonne auf einer Bahn läuft, nur auf einer sehr lang gestreckten Ellipse. Damit konnte man sein Wiederkommen vorher berechnen. Für die Menschen konnte er so vom überraschenden Unglückszeichen zu einem normalen, erwartbaren Himmelskörper werden. Wer davon nichts erfahren hat oder es nicht geglaubt hat, hatte aber vielleicht trotzdem weiter Angst.\n\n**c)** Der Satz geht zu weit. „Niemand“ lässt sich kaum belegen, und das Angebot der Pillen spricht dagegen: Die Händler haben offenbar damit gerechnet, dass es Leute gibt, die Angst haben und dafür Geld ausgeben. Es zeigt aber nicht, wie viele Menschen Angst hatten oder wie viele die Pillen gekauft haben. Außerdem ging es um angeblich giftige Gase, also nicht unbedingt um den alten Glauben an ein Vorzeichen.\n\n**d)** Richtig ist, dass die Rückkehr eine starke Bestätigung für Newtons Theorie ist, weil eine überprüfbare Vorhersage eingetroffen ist, die auch hätte scheitern können. Zu weit geht „in jedem Fall“: Ein Erfolg beweist nicht, dass die Theorie überall gilt. Bei sehr starker Gravitation oder sehr hohen Geschwindigkeiten braucht man Einsteins Relativitätstheorie, ein Beispiel ist die Bahn des Merkur, die Newton nicht ganz richtig erklärt.",
+   "coach": [
+    "Alles richtig beantwortet.\n\n- **a)** 76 und 75 Jahre, also eine Rückkehr 1757 oder 1758. Die Störung durch Jupiter als Grund für die ungleichen Abstände ist richtig vermutet, auch Saturn spielt mit.\n- **b)** Du verbindest die Theorie (berechenbare Bahn) mit der Wirkung (vom Unglückszeichen zum erwartbaren Himmelskörper) und beachtest, dass das nicht alle erreicht haben muss.\n- **c)** Besonders gut ist die Trennung zwischen der Angst vor giftigen Gasen und dem alten Vorzeichenglauben. Auch die Angst selbst hatte sich also verändert.\n- **d)** Du unterscheidest sauber zwischen „gestützt“ und „für alle Fälle bewiesen“, mit dem Merkur als passendem Beispiel.\n\n**Nach meiner Einschätzung beherrschst du das Lernziel „Astronomische Weltbilder historisch und gesellschaftlich reflektieren“, und es ist gespeichert.**\n\nAls Nächstes käme „Schleifenbahnen von Planeten historisch einordnen“. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d18104b-5704-5c45-b39a-2c84565b1796",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d18104b-5704-5c45-b39a-2c84565b1796",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Du hast heute viel geschafft: vier Lernziele zu den Weltbildern, alle gespeichert, und dazu die fällige Lernkarte geübt.\n\nBeim nächsten Mal geht es mit den **Schleifenbahnen der Planeten** weiter. Starte dafür auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Schleifenbahnen von Planeten historisch einordnen\n\nDie Venus wandert vor den fernen Sternen meist nach Osten. Alle 19 bis 20 Monate läuft sie aber einige Wochen lang nach Westen, also **rückläufig**. Kehrt sie dabei auf ihrer Bahn um?\n\nAm Ende sollst du zwei Dinge können:\n\n1. erklären, wie so eine Schleife entsteht, wenn alle Planeten um die Sonne laufen,\n2. beurteilen, was diese Schleifen für die Modelle der Planetenbahnen und für das Weltbild bedeutet haben.\n\n**Deine erste Idee:** Du überholst auf der Autobahn ein langsameres Auto und schaust dabei zu ihm hinüber. Weit dahinter stehen Berge. In welche Richtung scheint sich das Auto vor den Bergen zu verschieben, obwohl es vorwärts fährt? Und was könnte das mit der Venus zu tun haben, die auf ihrer inneren Bahn schneller ist als die Erde?\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag es einfach. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "481ffd56-d585-56fe-b525-ed423e30eed3"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Das Auto scheint sich vor den Bergen nach hinten zu verschieben, obwohl es vorwärts fährt, weil ich schneller bin und sich dadurch meine Blickrichtung dreht. Ich vermute, bei der Venus ist es genauso: Wenn sie uns auf der Innenbahn überholt, sieht es vor den fernen Sternen kurz so aus, als liefe sie rückwärts, obwohl sie auf ihrer Bahn gar nicht umkehrt.",
+   "coach": [
+    "Ja, das trifft den Kern. Du hast die scheinbare Bewegung von der wirklichen getrennt: Die Venus behält ihre Umlaufrichtung, aber beim Überholen dreht sich unsere **Sichtlinie** andersherum als sonst. „Rückwärts“ heißt dabei: vor den fernen Sternen nach Westen.\n\n**Jetzt ohne Vorlage an einem anderen Planeten:** Auch der Mars wird regelmäßig rückläufig. Er läuft aber weiter außen als die Erde und ist langsamer: Mars etwa 24 km/s, Erde etwa 30 km/s. Beide umkreisen die Sonne im selben Umlaufsinn.\n\n- **a)** In welcher Stellung zur Sonne und zur Erde wird der Mars rückläufig, und wie kommt das zustande, obwohl diesmal nicht er der Schnellere ist?\n- **b)** Warum läuft er *nicht* rückläufig, wenn er von uns aus gesehen hinter der Sonne steht? Vergleiche dafür die Geschwindigkeiten in beiden Stellungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Stellung:** Der Mars wird rückläufig, wenn er in **Opposition** steht, also wenn die Erde zwischen Sonne und Mars ist. Von uns aus gesehen steht er dann der Sonne gegenüber.\n\nBeide bewegen sich dort in dieselbe Richtung quer zur Sichtlinie. Relativ zur Erde gilt, mit der Umlaufrichtung als positiv:\n\nv_rel = 24 km/s − 30 km/s = −6 km/s\n\nDie Erde überholt also den Mars. Von uns aus bleibt er zurück, und die Sichtlinie dreht sich andersherum als sonst. Es kommt nur darauf an, dass einer den anderen überholt, nicht darauf, dass der beobachtete Planet der Schnellere ist.\n\n**b) Hinter der Sonne (Konjunktion):** Hier sind Erde und Mars auf gegenüberliegenden Seiten der Sonne und bewegen sich deshalb in entgegengesetzte Richtungen:\n\nv_rel = 24 km/s − (−30 km/s) = +54 km/s\n\nDas Vorzeichen ist bezogen auf die Bewegungsrichtung des Mars. Die Geschwindigkeiten addieren sich, statt sich teilweise aufzuheben. Die Bewegung der Erde verstärkt also die Verschiebung des Mars vor den Sternen in seiner normalen Richtung. Er läuft rechtläufig, und zwar besonders deutlich.\n\n**Kurze Prüfung** mit den Abständen (Erde 1 AE, Mars etwa 1,5 AE von der Sonne): In Opposition ist der Mars 0,5 AE entfernt, in Konjunktion 2,5 AE. Die Drehung der Sichtlinie ist proportional zu v_rel/Abstand, also −6/0,5 = −12 gegenüber 54/2,5 ≈ +22 (in km/s pro AE). Die Richtungen sind also trotz der verschiedenen Entfernungen entgegengesetzt.",
+   "coach": [
+    "Das ist vollständig und richtig, auch die Zusatzprüfung. Du hast erkannt, dass es aufs Überholen ankommt und nicht darauf, ob der beobachtete Planet der Schnellere ist. Und du hast bedacht, dass wegen der verschiedenen Abstände erst v_rel/Abstand zeigt, wie schnell sich die Sichtlinie dreht.\n\nDamit sitzt die Entstehung der Schleifen. Jetzt fehlt noch ihre **Bedeutung für die Geschichte**:\n\nStell dir ein Streitgespräch um 1550 vor. Jemand sagt: *„Wozu dieser Kopernikus? Das Modell mit der ruhenden Erde in der Mitte erklärt die Schleifen doch auch.“*\n\nAntworte darauf in ein paar Sätzen:\n\n- **a)** Wie musste man das alte Modell mit der ruhenden Erde erweitern, damit es Schleifen liefert?\n- **b)** Was erklärt Kopernikus an den Schleifen grundsätzlich anders, und was macht das zu einem Umbruch statt nur zu einer weiteren Ergänzung?\n- **c)** Was bedeutete dieser Wechsel für das Weltbild, also dafür, wie die Menschen ihren Platz im Kosmos und das Deuten von Beobachtungen sahen?\n\nWenn dir dabei etwas unklar ist, frag ruhig, dann erkläre ich es."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Im alten Modell (Ptolemäus) läuft ein Planet nicht einfach auf einem Kreis um die Erde. Er läuft auf einem kleinen Kreis, dem **Epizykel**, dessen Mittelpunkt auf einem großen Kreis, dem **Deferenten**, um die Erde wandert. Ist der Planet auf dem Epizykel auf der erdnahen Seite, läuft er entgegen der großen Bewegung. Wenn er dabei schneller ist als der Mittelpunkt, sieht man eine Rückläufigkeit. Die Schleifen kann das Modell also wirklich erklären.\n\n**b)** Bei Kopernikus braucht man dafür keinen Extrakreis. Die Schleife entsteht von selbst, weil wir von einer bewegten Erde aus schauen und überholen oder überholt werden. Damit wird auch verständlich, warum Mars gerade in Opposition rückläufig wird: Im alten Modell musste man den Epizykel passend zur Sonne einstellen, hier folgt es aus der Anordnung. Außerdem ergeben sich die Reihenfolge der Planeten und ihre Abstände in Vielfachen des Abstands Erde–Sonne. Der Umbruch ist, dass nicht noch etwas ergänzt wird, sondern der Standpunkt wechselt: Ein Teil der beobachteten Planetenbewegung ist in Wahrheit unsere eigene.\n\nUm 1550 hätte ich meinem Gegenüber aber nicht sagen können, dass Kopernikus viel genauer rechnet. Er nahm noch Kreisbahnen an und brauchte selbst kleine Zusatzkreise. Richtig gut wurde es erst später mit Keplers Ellipsen.\n\n**c)** Die Erde ist dann nicht mehr die ruhende Mitte, sondern ein Planet unter anderen, und der Mensch verliert seinen Sonderplatz. Außerdem lernt man, dass man dem Augenschein nicht direkt trauen kann: Was man sieht, hängt davon ab, wie man sich selbst bewegt. Das widersprach der Alltagserfahrung (man spürt keine Bewegung), der damaligen Physik und der kirchlichen Lehre, deshalb setzte es sich nur langsam durch. Ein Einwand war auch, dass man keine Parallaxe der Fixsterne sah. Die Sterne mussten also unvorstellbar weit weg sein.",
+   "coach": [
+    "**Dieses Lernziel „Schleifenbahnen von Planeten historisch einordnen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Ursache der Schleifen:** Du hast sie aus der Relativbewegung erklärt und für den Mars in Opposition und Konjunktion nachgerechnet.\n- **Altes Modell:** Du hast Epizykel und Deferent richtig beschrieben und anerkannt, dass auch dieses Modell Schleifen liefert.\n- **Umbruch:** Du hast den Wechsel des Standpunkts von einer bloßen Ergänzung unterschieden und die Folgen für das Weltbild benannt.\n\nBesonders stark war, dass du Kopernikus nicht zu viel zugeschrieben hast: Seine Rechnungen waren nicht wesentlich genauer, und die fehlende Parallaxe war ein ernsthafter Einwand.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt das Thema „Entwicklung astronomischer Weltbilder rekonstruieren“, von Ptolemäus bis Newton.\n\nIst es okay, wenn wir so weitermachen, oder möchtest du noch bei den Schleifen bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "481ffd56-d585-56fe-b525-ed423e30eed3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "481ffd56-d585-56fe-b525-ed423e30eed3",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Karten-Ansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "e9bcb22c-4861-51f7-9400-effa0c3fb096",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 41,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "481ffd56-d585-56fe-b525-ed423e30eed3",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "481ffd56-d585-56fe-b525-ed423e30eed3",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Entwicklung astronomischer Weltbilder rekonstruieren\n\nUm 1600 hatte Kepler ein Problem: Sein bestes Kreismodell wich an manchen Stellen um 8 Bogenminuten (etwa 0,13°) von Tycho Brahes Beobachtungen ab. Brahe maß auf etwa 2 Bogenminuten genau. Darf man so eine Abweichung ignorieren?\n\nDen Schritt von Ptolemäus zu Kopernikus hast du gerade schon gut begründet. Jetzt geht es um die ganze Linie bis **Newton**:\n\n- **a)** Bring Ptolemäus, Kopernikus, Kepler und Newton in eine Zeitleiste mit ungefähren Jahreszahlen und nenne zu jedem die zentrale Annahme oder Neuerung.\n- **b)** Begründe den Übergang von Kopernikus zu Kepler: Was blieb, was änderte sich, und warum? Nutze dabei die 8 Bogenminuten.\n- **c)** Begründe ebenso den Übergang von Kepler zu Newton. Was konnte man danach verstehen, was vorher offen war?\n\nSchreib, was du schon weißt, ungefähre Jahre reichen. Wenn dir eine Station fehlt, erkläre ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "481ffd56-d585-56fe-b525-ed423e30eed3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "481ffd56-d585-56fe-b525-ed423e30eed3",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "481ffd56-d585-56fe-b525-ed423e30eed3",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zeitleiste**\n\n- **Ptolemäus, um 150 n. Chr.:** Die Erde ruht in der Mitte. Die Planetenbewegung wird aus gleichförmigen Kreisbewegungen zusammengesetzt (Deferent und Epizykel).\n- **Kopernikus, 1543:** Die Sonne steht (nahezu) in der Mitte, die Erde ist ein Planet, dreht sich und läuft um die Sonne. Es bleibt bei Kreisen.\n- **Kepler, 1609 und 1619:** Die Bahnen sind Ellipsen mit der Sonne in einem Brennpunkt. Die Verbindungslinie Sonne–Planet überstreicht in gleichen Zeiten gleiche Flächen. 1619 kam T²/a³ = konstant dazu.\n- **Newton, 1687:** Die drei Bewegungsgesetze und das Gravitationsgesetz F = G·M·m/r², gültig auf der Erde und am Himmel.\n\n**b) Kopernikus → Kepler**\n\nGeblieben ist, dass die Planeten um die Sonne laufen und die Erde einer von ihnen ist. Geändert hat sich, dass Kepler Kreise und gleichförmige Geschwindigkeit aufgab.\n\nDer Grund sind die 8 Bogenminuten: Das ist das Vierfache von Brahes Messgenauigkeit (8′/2′ = 4). Man kann die Abweichung also nicht als Messfehler abtun, sondern das Modell ist falsch. Entscheidend ist hier, dass die Messung über die Annahme gestellt wird, obwohl der Kreis seit der Antike als die „vollkommene“ Himmelsbewegung galt.\n\n**c) Kepler → Newton**\n\nKepler beschreibt, *wie* sich die Planeten bewegen, aber nicht, *warum*. Newton erklärt das mit einer Kraft zur Sonne. Für eine Kreisbahn als Näherung kann ich das 3. Gesetz selbst herleiten:\n\nG·M·m/r² = m·(2π/T)²·r  ⇒  T²/r³ = 4π²/(G·M)\n\nRechts stehen nur Konstanten und die Sonnenmasse, deshalb ist der Wert für alle Planeten gleich. Kurze Prüfung mit Mars: r = 1,52 AE, also T = 1,52^1,5 ≈ 1,87 Jahre. Das passt zur bekannten Umlaufzeit.\n\nDanach konnte man verstehen:\n- warum ein Planet in Sonnennähe schneller ist (die Kraft zeigt immer zur Sonne, deshalb gilt der Flächensatz),\n- dass der fallende Apfel und der Mond demselben Gesetz folgen,\n- Dinge wie Gezeiten, Kometenbahnen und kleine Störungen der Planeten untereinander.\n\nOffen blieb aber, *wodurch* die Gravitation durch den leeren Raum wirkt. Das hat auch Newton nicht erklärt.",
+   "coach": [
+    "**Auch das Lernziel „Entwicklung astronomischer Weltbilder rekonstruieren“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Zeitleiste:** Die vier Stationen stehen richtig und mit ihren zentralen Annahmen da. Zusammen mit deiner früheren Begründung von Ptolemäus zu Kopernikus ist die Linie vollständig.\n- **Kopernikus → Kepler:** Du hast die 8 Bogenminuten an Brahes Messgenauigkeit gemessen und daraus gefolgert, dass die Messung über die Annahme vom Kreis gestellt wird.\n- **Kepler → Newton:** Du hast das Wie vom Warum getrennt, T²/r³ für die Kreisnäherung selbst hergeleitet und mit dem Mars geprüft. Stark war auch der Hinweis, dass Newton offenließ, wodurch die Gravitation wirkt.\n\nJetzt ist wieder **1 Lernkarte** fällig. Danach käme „Keplers Beschreibung und Newtons Erklärung unterscheiden“.\n\nIst es okay, wenn wir so weitermachen, oder möchtest du noch bei den Weltbildern bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "481ffd56-d585-56fe-b525-ed423e30eed3",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "481ffd56-d585-56fe-b525-ed423e30eed3",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b833656-cd16-5b21-973a-9810960dcfd2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b833656-cd16-5b21-973a-9810960dcfd2",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Karten-Ansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "e9bcb22c-4861-51f7-9400-effa0c3fb096",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "1b833656-cd16-5b21-973a-9810960dcfd2",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "1b833656-cd16-5b21-973a-9810960dcfd2",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Keplers Beschreibung und Newtons Erklärung unterscheiden\n\nDen Kern, Kepler sagt *wie* und Newton *warum*, hast du eben schon formuliert. Jetzt wendest du ihn auf eine konkrete Bahn an. Wenn du vorher eine Erklärung möchtest, sag es.\n\n**Das Logbuch eines Satelliten**\n\nEin Satellit läuft auf einer Ellipse um die Erde. Die Abstände gelten ab Erdmittelpunkt. An beiden Punkten steht seine Bewegung senkrecht auf der Linie zur Erde.\n\n| Punkt | Abstand r | Tempo v |\n|---|---|---|\n| erdnächster | 8 000 km | 8,64 km/s |\n| erdfernster | 24 000 km | 2,88 km/s |\n\n**a)** Berechne für beide Punkte die Fläche, die die Linie zur Erde je Sekunde überstreicht, in km²/s. Welches Gesetz erkennst du?\n\n**b)** Wie groß ist die Fläche nach 100 s? Gib sie in km² und in der Einheit (1000 km)² an.\n\n**c)** Was ist kinematisch, was dynamisch? Begründe kurz. Wie erklärt Newton außerdem die Krümmung der Satellitenbahn?\n1. „Am erdfernsten Punkt ist der Satellit dreimal so langsam.“\n2. „Die Erde zieht ihn auf dem Weg nach außen teilweise zurück.“\n3. „Die Bahn ist eine Ellipse mit der Erde in einem Brennpunkt. Am erdnächsten Punkt bewegt sich der Satellit schneller als am erdfernsten.“\n\n**d)** Eine Schülerin sagt: „Aus der Tabelle folgt mit dem Flächensatz das Tempo. Damit ist erklärt, warum der Satellit außen langsamer ist.“ Was hat sie richtig gemacht, und was fehlt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b833656-cd16-5b21-973a-9810960dcfd2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1b833656-cd16-5b21-973a-9810960dcfd2",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b833656-cd16-5b21-973a-9810960dcfd2",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Fläche je Sekunde**\n\nIn 1 s legt der Satellit die Strecke v · 1 s zurück, senkrecht zur Linie zur Erde. Die überstrichene Fläche ist also fast ein Dreieck mit A/t = ½·r·v.\n\n- erdnah: ½ · 8 000 km · 8,64 km/s = **34 560 km²/s**\n- erdfern: ½ · 24 000 km · 2,88 km/s = **34 560 km²/s**\n\nBeide Werte sind gleich. Das ist Keplers 2. Gesetz (Flächensatz).\n\n**b) Nach 100 s**\n\nA = 34 560 km²/s · 100 s = 3 456 000 km². Weil 1 (1000 km)² = 10⁶ km² ist, sind das **3,456 (1000 km)²**.\n\n**c) Kinematisch oder dynamisch**\n\n1. **Kinematisch:** Es wird nur das Tempo beschrieben (8,64 / 2,88 = 3).\n2. **Dynamisch:** Es wird eine Ursache genannt, nämlich die Anziehung der Erde.\n3. **Kinematisch:** Bahnform und Tempo werden beschrieben, aber keine Kraft.\n\n**Krümmung nach Newton:** Ohne Kraft würde der Satellit geradeaus fliegen. Die Gravitation zieht ihn zur Erde, und ihr Anteil quer zur Geschwindigkeit ändert die Flugrichtung.\n\nKurze Prüfung mit GM ≈ 398 600 km³/s²: Der Krümmungsradius ist v²/g.\n\n- erdnah: g = GM/r² = 0,00623 km/s², also 8,64²/0,00623 ≈ 12 000 km\n- erdfern: g = 0,000692 km/s², also 2,88²/0,000692 ≈ 12 000 km\n\nDie Bahn ist an beiden Enden gleich stark gekrümmt, wie es zu einer Ellipse passt. Außen ist die Kraft nur ein Neuntel so groß, dafür ist auch v² nur ein Neuntel.\n\n**d) Die Schülerin**\n\nRichtig ist, dass man mit dem Flächensatz das Tempo berechnen kann: v_fern = v_nah · r_nah / r_fern = 8,64 km/s · 8000/24 000 = 2,88 km/s. In dieser einfachen Form geht das aber nur an den beiden Punkten, an denen v senkrecht auf der Verbindungslinie steht.\n\nEs fehlt die Ursache. Der Flächensatz sagt nur, *dass* der Satellit außen langsamer sein muss, er ist selbst eine Beschreibung. Nach Newton zeigt die Gravitation zur Erde. Auf dem Weg nach außen hat sie einen Anteil entgegen der Bewegungsrichtung und bremst den Satelliten, auf dem Rückweg beschleunigt sie ihn wieder. Weil die Kraft immer genau zum Erdmittelpunkt zeigt, ändert sie außerdem r·v_quer nicht. Damit erklärt Newton auch den Flächensatz selbst.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Lernziel „Keplers Beschreibung und Newtons Erklärung unterscheiden“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a) und b):** Beide Flächenraten (34 560 km²/s) und die Umrechnung in 3,456 (1000 km)² stimmen.\n- **c):** Alle drei Aussagen sind richtig zugeordnet, und du hast die Krümmung über den Kraftanteil quer zur Geschwindigkeit erklärt.\n- **d):** Du hast Rechnung und Ursache klar getrennt und gezeigt, dass Newton auch den Flächensatz selbst begründet.\n\nDeine Zusatzprüfung mit dem Krümmungsradius war stark: An beiden Enden kommen etwa 12 000 km heraus, wie es bei einer Ellipse sein muss.\n\nJetzt ist **1 Lernkarte** fällig. Danach käme „Übergang von geometrischen zu dynamischen Modellen darstellen“.\n\nIst es okay, wenn wir so weitermachen, oder möchtest du vorher noch etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b833656-cd16-5b21-973a-9810960dcfd2",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b833656-cd16-5b21-973a-9810960dcfd2",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c968d263-8be4-5cf9-b320-e95398fe648f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c968d263-8be4-5cf9-b320-e95398fe648f",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Karten-Ansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "e9bcb22c-4861-51f7-9400-effa0c3fb096",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 45,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "c968d263-8be4-5cf9-b320-e95398fe648f",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "c968d263-8be4-5cf9-b320-e95398fe648f",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Übergang von geometrischen zu dynamischen Modellen darstellen\n\nJetzt führst du die Fäden zusammen: Kreiskonstruktionen, Keplers Beschreibung und Newtons Erklärung durch Kräfte. Das Beispiel dazu erinnert an die Epizykel, spielt aber auf dem Jahrmarkt.\n\n**Das Tassenkarussell**\n\nDu sitzt am Rand einer drehbaren Tasse. Ein Arm führt die Mitte der Tasse auf einem großen Kreis um die feste Achse. Die Tassenmitte hat das Tempo 2,0 m/s. Gegenüber der Tassenmitte bewegt sich dein Sitz mit 3,0 m/s auf einem kleinen Kreis. Arm und Tasse drehen sich im selben Sinn.\n\n**a)** Bestimme deine Geschwindigkeit gegenüber dem Boden, wenn du am weitesten von der Achse entfernt bist und wenn du ihr am nächsten bist. „Vorwärts“ ist die Richtung, in die sich die Tassenmitte gerade bewegt.\n\n**b)** Wie groß müsste das Tempo des Sitzes gegenüber der Tassenmitte sein, damit du am achsnächsten Punkt für einen Augenblick stillstehst?\n\n**c)** Ein zweites Karussell läuft genau gleich. Beim ersten treibt ein Motor den Arm an, beim zweiten schieben Menschen. Kannst du das an deinen Ergebnissen aus a) erkennen? Welche Angaben im Text über a) beschreiben nur die Form der Bahnen, welche beschreiben auch die Bewegung? Ordne die Wörter „geometrisch“ und „kinematisch“ zu.\n\n**d)** Nun wird die Tasse schwerer beladen. Du sollst vorhersagen, ob und wie sich die Bewegung ändert.\n- Welche Art von Angaben fehlt dir?\n- Wie entwickelten sich die Modelle der Planetenbewegung? Erkläre, was die älteren Modelle vorgaben, wie Kepler Bahnform und zeitlichen Ablauf beschrieb und wie Newton die Bewegung vorhersagen konnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c968d263-8be4-5cf9-b320-e95398fe648f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c968d263-8be4-5cf9-b320-e95398fe648f",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c968d263-8be4-5cf9-b320-e95398fe648f",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Geschwindigkeit gegenüber dem Boden** (vorwärts positiv)\n\nWeil sich Arm und Tasse im selben Sinn drehen, zeigt die Sitzbewegung außen in dieselbe Richtung wie die der Tassenmitte und innen entgegengesetzt.\n\n- am weitesten von der Achse: v = 2,0 m/s + 3,0 m/s = **5,0 m/s vorwärts**\n- am achsnächsten: v = 2,0 m/s − 3,0 m/s = **−1,0 m/s**, also 1,0 m/s rückwärts\n\nInnen läuft man kurz rückläufig, wie beim Planeten auf dem Epizykel.\n\n**b) Stillstand innen**\n\n2,0 m/s − u = 0, also **u = 2,0 m/s**.\n\n**c) Motor oder Menschen**\n\nNein, das kann man nicht erkennen. Wenn beide genau gleich laufen, kommen dieselben Werte heraus. In a) geht nirgends ein, was antreibt.\n\n- **Geometrisch** (nur die Form und Anordnung): feste Achse, Tassenmitte auf großem Kreis, Sitz auf kleinem Kreis um die Tassenmitte.\n- **Kinematisch** (die Bewegung in der Zeit): Tempo 2,0 m/s und 3,0 m/s, gleicher Drehsinn.\n\nMotor oder Schieben wäre schon eine Angabe zur Ursache, also dynamisch.\n\n**d) Schwerere Tasse**\n\nMir fehlen die **dynamischen** Angaben: die Massen, die Antriebskräfte, die Reibung und wie der Antrieb reagiert, dazu der Anfangszustand. Regelt ein Motor das Tempo nach, ändert sich die Bewegung nicht, er muss beim Anfahren nur stärker ziehen. Schieben die Menschen mit gleicher Kraft wie vorher, wird die Tasse langsamer schneller. Ohne diese Angaben kann ich nichts vorhersagen.\n\n**Entwicklung der Modelle**\n\n- **Ältere Modelle (Ptolemäus, auch Kopernikus):** Sie gaben Kreise und gleichförmige Bewegungen vor und passten Radien und Umlaufzeiten an die Beobachtungen an. Damit konnte man Positionen vorausberechnen, aber ohne Kräfte.\n- **Kepler:** Die Bahnform ist eine Ellipse mit der Sonne im Brennpunkt. Den zeitlichen Ablauf beschreiben der Flächensatz und T²/a³ = konstant. Das ist genauer, aber immer noch geometrisch und kinematisch.\n- **Newton:** Aus Gravitationsgesetz und F = m·a, zusammen mit Ort und Geschwindigkeit zu einem Zeitpunkt, folgt die Bewegung. Die Bahn wird nicht mehr vorgegeben, sondern berechnet. Deshalb kann man auch vorhersagen, was bei Änderungen passiert, etwa durch die Störung eines anderen Planeten.\n\nAnders als beim Karussell hätte ein schwererer Planet bei gleichem Ort und Tempo fast dieselbe Bahn, weil sich in G·M·m/r² = m·a seine Masse m herauskürzt. Das gilt, solange er viel leichter als die Sonne ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Lernziel „Übergang von geometrischen zu dynamischen Modellen darstellen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Karussell:** Die Geschwindigkeiten und die Bedingung für den Stillstand stimmen. Du hast auch richtig begründet, dass man der Bewegung den Antrieb nicht ansieht.\n- **Modelle:** Du hast klar dargestellt, was vorgegeben, was beschrieben und was berechnet wird.\n\nEine kleine Präzisierung zur schwereren Tasse: Auch bei nachgeregeltem, gleichbleibendem Tempo muss der Antrieb samt Arm nicht nur beim Anfahren mehr leisten. Um die größere Masse auf der Kreisbahn zu halten, ist **dauerhaft** eine größere Kraft zur Mitte nötig (F = m·a).\n\nAls Nächstes kommt die Prüfung **„Vom rückläufigen Mars zur Gravitation“** mit 20 Punkten. Sie läuft wie eine Klausur: Du bearbeitest alle Teile allein und gibst einmal ab, Rückmeldung gibt es erst danach.\n\nMöchtest du jetzt mit der Prüfung weitermachen, oder vorher noch etwas fragen oder eine Pause einlegen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c968d263-8be4-5cf9-b320-e95398fe648f",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c968d263-8be4-5cf9-b320-e95398fe648f",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5d4a6b0c-8672-53eb-8097-53163ace53b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5d4a6b0c-8672-53eb-8097-53163ace53b6",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vom rückläufigen Mars zur Gravitation\n\n**Prüfung, maximal 20 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einem Mal ab.\n\n---\n\nEin Museum restauriert eine Schau zur Bewegung des Mars. Du prüfst die Begleittexte und rekonstruierst eine verlorene Einstellung der Projektion.\n\n### A1. Die vier Stationen\n\nDie Schilder tragen die Namen Newton, Kopernikus, Ptolemäus und Kepler.\n\n- Bringe sie in zeitliche Reihenfolge und schreibe einen kurzen Rundgang.\n- Was änderte sich von Station zu Station und was gewann man jeweils für das Verständnis der Marsbahn?\n- Vergleiche bei den beiden ältesten Stationen ausdrücklich die Lage und Bewegung von Erde, Sonne und Planeten.\n- Gehe auch auf den Wandel der angenommenen Bahnform ein.\n- Gib an, wo die Sonne bei der neuen Bahnform steht.\n- Erkläre am Mars, wie die letzte Station das Zustandekommen der Bahn begründet.\n\n### A2. Die verlorene Einstellung\n\nIn einer heutigen Simulation wandert Mars vor fernen Sternen nach Osten, einige Wochen lang nach Westen und dann wieder nach Osten. Die Zeit läuft vorwärts. Die virtuelle Kamera sitzt entweder im Erdmittelpunkt oder im Sonnenmittelpunkt.\n\n- Welche Einstellung lief?\n- Rekonstruiere auch, wie die drei Körper etwa in der Mitte des westwärts gerichteten Abschnitts zueinander standen.\n- Erkläre beide Richtungswechsel und was dabei auf der Marsbahn geschieht.\n- Betrachte die Bahnen vereinfacht in einer Ebene.\n\n### A3. Der Streit um das Buch\n\nEin Entwurf für die Schau behauptet, die Marsschleife allein habe die Frage nach der Bewegung der Erde entschieden.\n\n- Beurteile das.\n- Erkläre dazu, wie sich die Schleife im ältesten der vier Modelle darstellen ließ und was die andere Deutung für die Stellung der Erde bedeutete.\n\nIn der Vitrine liegt ein Buch, in dem nach einer kirchlichen Vorschrift von 1620 die Bewegung der Erde als bloße Hypothese erscheinen sollte.\n\n- Welche Folge konnte die Vorschrift für den Unterricht haben?\n- Was verrät ihre Befolgung über die eigene Überzeugung der Lehrenden?\n- Begründe beide Antworten.\n\n### B. Die Mondbahnen\n\nAn einem anderen Exponat kreisen zwei kleine Monde um denselben fiktiven Planeten. Der Planet ist viel massereicher als die Monde. Vernachlässige alle anderen Einflüsse. Vom Planetenzentrum aus gemessen betragen die Radien der Kreisbahnen 1 und 4 in Einheiten von je 10 000 km. Die Umlaufzeiten betragen dazu passend 2 und 16 Tage. Auf dem Bildschirm steht\n\n$$\\frac{2^2}{1^3}=4,\\qquad \\frac{16^2}{4^3}=4.$$\n\n- Deute die Rechnung samt Einheit und ordne sie einer der vier Stationen zu.\n- Erklärt sie schon, was die Monde auf ihren Bahnen hält?\n- Begründe dein Urteil und leite aus der physikalischen Ursache ab, wie groß die Beschleunigung des äußeren Mondes im Vergleich zu der des inneren ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5d4a6b0c-8672-53eb-8097-53163ace53b6",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A1. Die vier Stationen\n\n**Rundgang**\n\n1. **Ptolemäus, um 150 n. Chr.:** Die Erde ruht in der Mitte. Sonne, Mond und Planeten laufen um sie herum. Mars läuft auf einem kleinen Kreis (Epizykel), dessen Mittelpunkt auf einem großen Kreis (Deferent) um die Erde wandert. **Gewinn:** Die Schleife wird darstellbar und die Marsposition vorausberechenbar.\n2. **Kopernikus, 1543:** Die Sonne ruht (nahezu) in der Mitte. Die Erde dreht sich täglich um sich selbst und läuft jährlich um die Sonne, zwischen Venus und Mars. Nur der Mond läuft noch um die Erde. **Gewinn:** Die Marsschleife folgt daraus, dass die schnellere Erde den Mars überholt. Außerdem ergibt sich der Abstand Sonne–Mars als Vielfaches des Abstands Sonne–Erde. Es bleibt aber bei Kreisen und kleinen Zusatzkreisen.\n3. **Kepler, 1609:** Die Marsbahn ist eine **Ellipse**, die Sonne steht **in einem Brennpunkt**, nicht in der Mitte. Mars ist in Sonnennähe schneller (Flächensatz). **Gewinn:** Die Bahn passt zu Brahes Messungen, wo das Kreismodell um 8′ abwich.\n4. **Newton, 1687:** Die Bahn wird aus einer Kraft erklärt. Ohne Kraft flöge Mars geradeaus. Die Gravitation der Sonne (F = G·M·m/r²) zieht ihn ständig zu ihr und lenkt ihn dadurch ab. Aus Ort und Geschwindigkeit zu einem Zeitpunkt und dieser Kraft folgt die Ellipse. Auf dem Weg nach außen bremst die Kraft den Mars, auf dem Weg nach innen beschleunigt sie ihn. **Gewinn:** Die Bahn wird nicht mehr nur beschrieben, sondern begründet, und auch Störungen durch andere Planeten werden berechenbar.\n\n## A2. Die verlorene Einstellung\n\n**Einstellung: Kamera im Erdmittelpunkt.** Von der Sonne aus gesehen läuft Mars immer im selben Umlaufsinn, also stets nach Osten. Eine Umkehr kann dort nicht auftreten.\n\n**Stellung in der Mitte des westwärts gerichteten Abschnitts:** Sonne, Erde und Mars stehen ungefähr auf einer Geraden, die Erde in der Mitte (Opposition).\n\n**Richtungswechsel:** Entscheidend ist, wie sich die Sichtlinie Erde–Mars dreht, also die Relativgeschwindigkeit quer zu ihr.\n- Lange vor der Opposition dreht sich die Sichtlinie nach Osten.\n- Kurz vor der Opposition holt die Erde auf der Innenbahn auf. Irgendwann sind die Geschwindigkeitsanteile beider quer zur Sichtlinie gleich groß. Die Sichtlinie steht kurz still und dreht dann nach Westen.\n- In der Opposition ist v_rel = 24 − 30 = −6 km/s.\n- Nach dem Überholen werden die Anteile wieder gleich. Das ist der zweite Stillstand, danach geht es wieder nach Osten.\n\nAuf der Marsbahn selbst passiert dabei nichts Besonderes: Mars läuft ohne Halt und ohne Umkehr weiter.\n\n## A3. Der Streit um das Buch\n\n**Beurteilung:** Die Behauptung ist falsch. Auch Ptolemäus' Modell liefert die Schleife: Ist Mars auf der erdnahen Seite des Epizykels und dort schneller als dessen Mittelpunkt, läuft er von der Erde aus gesehen rückwärts. Zwei Modelle, die beide die Beobachtung wiedergeben, kann diese allein nicht entscheiden. Kopernikus' Deutung ist einfacher, das ist aber noch kein Beweis. Sie bedeutet, dass die Erde nicht ruhende Mitte ist, sondern ein bewegter Planet, und dass ein Teil der gesehenen Marsbewegung unsere eigene ist. Für die Entscheidung brauchte es mehr, etwa Newtons Physik und später die Messung der Fixsternparallaxe (1838).\n\n**Folge für den Unterricht:** Man konnte das kopernikanische Modell weiter lehren und damit rechnen, aber nur als Annahme („angenommen, die Erde bewegt sich …“), nicht als wahre Beschreibung der Welt. Das konnte Lehrende vorsichtig machen und die offene Diskussion bremsen.\n\n**Überzeugung der Lehrenden:** Die Befolgung verrät darüber nichts Sicheres. Wer von „Hypothese“ sprach, konnte wirklich zweifeln, aus Gehorsam handeln, Strafe fürchten oder insgeheim von der Erdbewegung überzeugt sein. Von außen sieht das gleich aus.\n\n## B. Die Mondbahnen\n\n**Rechnung:** Es ist T²/r³ mit T in Tagen und r in 10 000 km:\n\nT²/r³ = 4 d²/(10 000 km)³ = 4·10⁻¹² d²/km³\n\nDer Wert ist für beide Monde gleich. Das ist **Keplers 3. Gesetz** (Station Kepler), hier auf Monde um einen Planeten übertragen.\n\n**Erklärt das, was die Monde auf der Bahn hält?** Nein. Die Gleichung verknüpft nur Umlaufzeit und Radius. Eine Kraft oder Ursache kommt darin nicht vor.\n\n**Ursache (Newton):** Die Gravitation des Planeten zieht jeden Mond zum Zentrum und liefert die Zentripetalbeschleunigung:\n\nG·M·m/r² = m·a ⇒ a = G·M/r²\n\nDie Mondmasse kürzt sich heraus. Damit gilt:\n\na_außen / a_innen = (r_innen / r_außen)² = (1/4)² = **1/16**\n\n**Prüfung** mit a = 4π²r/T²: innen ∝ 1/2² = 1/4, außen ∝ 4/16² = 1/64. Das Verhältnis ist (1/64)/(1/4) = 1/16. ✓\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Prüfung bestanden: 20 von 20 Punkten\n\nDie Prüfung **„Vom rückläufigen Mars zur Gravitation“** ist nach meiner Bewertung bestanden und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Vier Stationen | 5/5 | Richtige Reihenfolge, Erde, Sonne und Planeten bei Ptolemäus und Kopernikus verglichen, Ellipse mit der Sonne im Brennpunkt, Ablenkung des Mars aus der geradlinigen Bewegung durch die Sonnenanziehung |\n| **A2** Verlorene Einstellung | 5/5 | Kamera im Erdmittelpunkt, Opposition, beide Umkehrpunkte mit kurzem Stillstand, Mars selbst läuft unverändert weiter |\n| **A3** Streit um das Buch | 5/5 | Beide Modelle geben die Schleife wieder, die Erde verliert ihre Sonderstellung, die Folge für den Unterricht ist begründet, die Überzeugung bleibt offen |\n| **B** Mondbahnen | 5/5 | Keplers 3. Gesetz mit Einheit, Grenze der Beschreibung, Faktor 1/16 aus der Gravitation hergeleitet |\n\n**Zum Vergleich mit der Musterlösung:** Inhaltlich deckt sich deine Abgabe damit. Deine Gegenprobe in B über a = 4π²r/T² ist ein zweiter, unabhängiger Weg zum selben Faktor.\n\n**Eine Ergänzung zu A3, ohne Punktabzug:** Schon vor der Fixsternparallaxe (1838) lieferte Bradleys Entdeckung der Aberration des Sternlichts (veröffentlicht 1729) einen direkten Hinweis auf die Bewegung der Erde.\n\nDamit ist in deinem aktuellen Lernbereich kein Ziel mehr offen. Eine Prüfung der Lernkarten dieser Einheit ist ab morgen möglich, weil du die Karten erst heute gelernt oder geprüft hast.\n\nMöchtest du jetzt den nächsten Lernbereich aussuchen? Du kannst auch erst noch Fragen zur Prüfung stellen oder für heute aufhören."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5d4a6b0c-8672-53eb-8097-53163ace53b6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5d4a6b0c-8672-53eb-8097-53163ace53b6",
+      "expectedStateVersion": 47,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5d4a6b0c-8672-53eb-8097-53163ace53b6",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 21
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die Ergänzung zur Aberration, die kannte ich in dem Zusammenhang noch nicht. Ich möchte gern weiterlernen und den nächsten Lernbereich anfangen. Welchen empfiehlst du mir? Wenn du keinen bestimmten empfiehlst, nehme ich den ersten in deiner Liste.",
+   "coach": [
+    "Gern. Ich empfehle **„Eine Fahrt aus Messdaten vorhersagen“** und habe diesen Lernbereich für dich ausgewählt. Das ist mein eigener Vorschlag: Er ist überschaubar und führt von Messwerten zur Beschreibung von Bewegungen. Die anderen Einträge der Liste, darunter der erste („Erweiterungen ohne festes Halbjahr“), sind viel breiter. Wenn du doch lieber den ersten willst, stelle ich um.\n\nDein aktives Lernziel: Eine Bewegung vorhersagen: der rollende Wagen\n\nEin Wagen rollt neben einem Maßband. Du schaust kurz weg, und danach steht er wieder an derselben Marke. **Kann er in dieser Zeit trotzdem drei Meter gefahren sein?**\n\nIn diesem Lernbereich bestimmst du aus gemessenen Orten und Zeiten die Geschwindigkeit und liest am Geschwindigkeitsdiagramm ab, wo der Wagen ankommt und wie weit er gefahren ist. Das hilft dir später beim freien Fall.\n\nDas ist nur ein Einstieg, hier wird nichts bewertet. Was vermutest du? Du kannst auch eine Frage stellen oder direkt sagen, dass du weitermachen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:physics-motion-cart"
+      ],
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2.3
+   }
+  }
+ ]
+}

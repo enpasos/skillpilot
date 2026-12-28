@@ -126,6 +126,16 @@ function admitNationalClosingTasks(canonical: SkillLandscape, view: SourceView, 
   const projected = new Map(entries.flatMap(entry => entry.goals.map(goal => [goal.id, goal] as const)))
   // The UI infers nodeKind from examData on older tasks. Only an explicit exam qualifies.
   const catalog = new Map(canonical.goals.map(goal => [goal.id, goal]))
+  const structures: CompositionStructureNode[] = []
+  const placed = new Set<string>()
+  const pending = [...normalizeCompositionView(view).rootNodes]
+  while (pending.length) {
+    const node = pending.pop()!
+    if (node.kind === 'structure') {
+      structures.push(node)
+      pending.push(...node.children)
+    } else if (node.kind === 'goalEntry' && (node.projectionRole === undefined || node.projectionRole === 'target')) placed.add(node.goalId)
+  }
   const checkBlock = (block: CompositionStructureNode) => {
     const seen = new Set<string>()
     const regular: string[] = []
@@ -142,10 +152,15 @@ function admitNationalClosingTasks(canonical: SkillLandscape, view: SourceView, 
     if (!exam || !outside.has(exam.id) || exam.nodeKind !== 'exam' || exam.type === 'cluster' || exam.contains.length
       || exam.examData?.reviewStatus !== 'released' || !goalInCourse(exam, course)) return
     const taught = new Set(regular)
+    // The exam may also build on a goal of another block that carries the tag of the course and that the course teaches.
+    const ownCourse = (id: string) => {
+      const goal = catalog.get(id)
+      return !!goal && goal.type !== 'cluster' && !goal.contains.length && atomicGoalKind(goal) === 'ordinary' && goalInCourse(goal, course) && placed.has(id)
+    }
     const covered = exam.examData.coveredGoalIds
     if (!covered || covered.length !== taught.size || new Set(covered).size !== taught.size
       || !covered.every(id => taught.has(id)) || !exam.requires.length || new Set(exam.requires).size !== exam.requires.length
-      || !exam.requires.every(id => taught.has(id))) return
+      || !exam.requires.every(id => taught.has(id) || ownCourse(id))) return
     const admitted = new Set<string>()
     for (const id of taught) {
       const goal = catalog.get(id)
@@ -156,13 +171,7 @@ function admitNationalClosingTasks(canonical: SkillLandscape, view: SourceView, 
     }
     if (exam.requires.some(id => admitted.has(id))) outside.delete(exam.id)
   }
-  const pending = [...normalizeCompositionView(view).rootNodes]
-  while (pending.length) {
-    const node = pending.pop()!
-    if (node.kind !== 'structure') continue
-    if (blocks.has(node.id)) checkBlock(node)
-    pending.push(...node.children)
-  }
+  for (const block of structures) if (blocks.has(block.id)) checkBlock(block)
 }
 
 /**

@@ -1,0 +1,893 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "21da500c-d4b7-579b-bbd3-2d1583561e4d",
+ "label": "locating-signals-in-an-mri-scanner",
+ "title": "Ortsbestimmung im Magnetresonanztomografen",
+ "taskId": "586c1bd7-0ebf-576c-a29c-65737293fb32",
+ "contentSha256": "sha256:dcf56f00eca417c614fb10853abbb1b2318313916acbd2094ebad7178d4b0c67",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adf5faf445dbe0bd9ba344c1d6239d87e89da4956024d1a5490d93690acd86f9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-cc27972b",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "locating-signals-in-an-mri-scanner",
+   "work-and-heat-during-gas-compression",
+   "the-lifetime-and-fate-of-a-star",
+   "from-an-oscillating-circuit-to-a-transmitting-aerial"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-cc27972b/manual/walk-manual-transcript-71.json",
+   "finalSha256": "sha256:37dc58a8543fc60322f4cb83e78dcb800f9d4c50d731ce8158ef945b32cd6a2c",
+   "sha256": "sha256:f322f4ed30919d5f21ec25d5f422a4c6ff5c081257a2ebd575d145367da46148",
+   "bytes": 269517,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 122,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "586c1bd7-0ebf-576c-a29c-65737293fb32",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b0b83ad15fd05eeedc3927be2c1f22448bac6cb828c5b06555b8adb61c93c036",
+    "rubricRevision": "sha256:70d87db4a1754175017e079cf06af9b4de5ccbbc2eb2e6b3aa6bc3a8686bdd42",
+    "fingerprint": "sha256:1524a8e65a9df4438a5bf002bfe7bf6ec688c4bb7c1f81c1c0626cf80a189fc8",
+    "passedAt": "2026-12-28T02:24:22.835130Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b0b83ad15fd05eeedc3927be2c1f22448bac6cb828c5b06555b8adb61c93c036",
+    "rubricRevision": "sha256:70d87db4a1754175017e079cf06af9b4de5ccbbc2eb2e6b3aa6bc3a8686bdd42",
+    "fingerprint": "sha256:1524a8e65a9df4438a5bf002bfe7bf6ec688c4bb7c1f81c1c0626cf80a189fc8",
+    "passedAt": "2026-12-28T02:24:22.835130Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+   "toTitle": "Zustandsgrößen und ideales Gasgesetz anwenden",
+   "to": {
+    "block": "work-and-heat-during-gas-compression",
+    "unitId": "0753afd3-4bb2-54eb-b9c2-bbbd77df2f10"
+   },
+   "turn": 10,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "586c1bd7-0ebf-576c-a29c-65737293fb32",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 10,
+   "goalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:21:58.531Z",
+   "endedAt": "2026-12-28T02:22:25.733Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:22:26.504Z",
+   "endedAt": "2026-12-28T02:24:45.934Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "52bdabb2-d9a1-56e6-bccf-ff58f299c739": "Kernspintomografie (MRT)",
+  "586c1bd7-0ebf-576c-a29c-65737293fb32": "Wo steckt das Wasser im alten Holzbalken?",
+  "cd1903a5-d70a-5320-9124-b6b24917ba14": "Zustandsgrößen und ideales Gasgesetz anwenden",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1",
+  "da3169ae-c72a-5782-ad95-408167a5c6da": "Stabilität astronomischer Objekte beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.6281,
+  "learnerUsd": 0.0982,
+  "totalUsd": 0.7263
+ },
+ "startedAt": "2026-12-28T02:21:58.531Z",
+ "finishedAt": "2026-12-28T02:24:45.934Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kernspintomografie (MRT)\n\nDie Leitfrage dazu:\n\n> In einem MRT liegt eine lange Flasche mit Wasser. Eine Spule empfängt ein Funksignal aus dem Wasser. **Woher weiß das Gerät, aus welcher Schicht der Flasche das Signal stammt?** Die Spule selbst kann ja nicht „hinschauen“.\n\nAuf dem Weg zur Antwort klären wir drei Dinge:\n\n1. **Ruhendes Magnetfeld:** Was macht es mit den Wasserstoffkernen im Wasser?\n2. **Hochfrequenzpuls:** Warum muss er genau die passende Frequenz haben?\n3. **Gradienten:** Wie wird aus dem Signal eine Ortsangabe und schließlich ein Bild?\n\nEin Hinweis zum Start: Wasserstoffkerne reagieren auf eine Frequenz, die proportional zur Stärke des Magnetfelds ist, also f = k · B.\n\n**Was vermutest du: Wie könnte man damit erreichen, dass nur eine einzige Schicht der Flasche antwortet?**\n\nEine grobe Idee reicht völlig. Wenn dir das Thema noch neu ist, sag einfach „erklär es mir“, dann fangen wir mit den Wasserstoffkernen an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "52bdabb2-d9a1-56e6-bccf-ff58f299c739"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd1903a5-d70a-5320-9124-b6b24917ba14"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Man macht das Magnetfeld entlang der Flasche ungleich stark, sodass nach f = k · B jede Schicht ihre eigene Frequenz hat. Sendet man dann nur eine bestimmte Frequenz, antwortet nur die Schicht, in der das Feld genau dazu passt.",
+   "coach": [
+    "**Genau richtig, das ist die Kernidee der Schichtauswahl.** Das ungleich starke Feld heißt **Gradient**. Er wirkt, *während* der Puls gesendet wird. Weil nur eine Schicht angeregt wird, weiß das Gerät, woher das Signal kommt.\n\nEine Ergänzung: Ein echter Puls enthält nicht exakt eine Frequenz, sondern einen schmalen Frequenzbereich. Deshalb trifft er eine Schicht mit einer gewissen **Dicke**.\n\n**Nun zur Frage, was da eigentlich „antwortet“.** Jeder Wasserstoffkern verhält sich wie ein winziger Magnet. Im starken Feld des MRT steht er, vereinfacht gesagt, parallel oder antiparallel zum Feld. Bei Raumtemperatur ist das Verhältnis zum Beispiel:\n\n- 1 000 005 Kerne parallel\n- 999 995 Kerne antiparallel\n\n**Erklär mir mit diesen Zahlen:**\n\n1. Was bewirkt das ruhende Feld für die Probe **als Ganzes**?\n2. Was macht deiner Vermutung nach der passende Hochfrequenzpuls damit, sodass die Spule anschließend etwas messen kann?\n\nBei Frage 2 darfst du gern raten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine Idee zur Schichtauswahl war richtig gut. 👍\n\nWenn du weitermachen willst, starte einfach wieder über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kernspintomografie (MRT)\n\n**Die Leitfrage:** In einem MRT liegt eine lange Wasserflasche, längs zum starken, ruhenden Magnetfeld. Eine Spule empfängt ein Signal aus dem Wasser. **Woran erkennt das Gerät, aus welcher Schicht der Flasche es stammt?**\n\nAuf dem Weg zur Antwort klären wir drei Dinge:\n\n1. **Ausrichten:** Was macht das starke Feld mit den Wasserstoffkernen?\n2. **Anregen:** Was bewirkt ein Hochfrequenzpuls, und warum muss seine Frequenz passen?\n3. **Orten:** Wozu braucht man Zusatzfelder, deren Stärke sich mit dem Ort ändert (Gradienten)?\n\nEin Ausgangspunkt: Wasserstoffkerne reagieren resonant auf eine Frequenz, die proportional zur Feldstärke ist, also $f = k \\cdot B$.\n\n**Was vermutest du: Wie könnte man damit erreichen, dass nur eine bestimmte Schicht antwortet?**\n\nEine grobe Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst Schritt für Schritt. Falls du schon früher daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd1903a5-d70a-5320-9124-b6b24917ba14"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Wenn man dem starken Feld ein Zusatzfeld überlagert, das entlang der Flasche immer stärker wird, hat wegen $f = k \\cdot B$ jede Schicht eine andere Resonanzfrequenz. Ein Hochfrequenzpuls mit genau einer Frequenz (bzw. einem schmalen Frequenzbereich) regt dann nur die Schicht an, in der sie passt, und nur diese sendet ein Signal.",
+   "coach": [
+    "**Ja, das ist genau das Prinzip der Schichtauswahl.** Du hast die Kette vollständig: Der Gradient macht die Feldstärke ortsabhängig, damit auch die Resonanzfrequenz, und der schmalbandige Puls passt nur in einer Schicht. Wichtig dabei: Der Puls wird nicht auf die Schicht „gezielt“, er erreicht die ganze Flasche.\n\nJetzt wendest du das an und gehst einen Schritt weiter.\n\n### Eine Melone im Tomografen\n\nEine Forschungsgruppe untersucht eine Melone im MRT. Das ruhende Feld zeigt in $z$-Richtung und hat die Stärke $B_0 = 3{,}000\\,\\mathrm{T}$. Für Wasserstoffkerne gilt $f = k \\cdot B$ mit $k = 42{,}58\\,\\mathrm{MHz/T} = 42{,}58\\,\\mathrm{kHz/mT}$. Bei $x = 0$ und $z = 0$ ändern die Gradienten die Feldstärke nicht. Im Modell kippt ein Puls die Magnetisierung nur dort, wo die Resonanzfrequenz in seinem Frequenzbereich liegt.\n\n**a)** In einem kleinen Stück Fruchtfleisch stehen im Zählmodell $1\\,000\\,010$ Momente parallel und $999\\,990$ antiparallel zum Feld.\n- Gib Größe und Richtung des Überschusses an.\n- Beurteile den Satz „Alle Momente zeigen in dieselbe Richtung wie das Feld.“\n\n**b)** Während des Pulses wächst die Feldstärke längs $z$ um $30\\,\\mathrm{mT/m}$.\n- Berechne die Frequenz, die der Puls für die Schicht bei $z = -4{,}0\\,\\mathrm{cm}$ braucht.\n\n**c)** Zum Test liegen statt der Melone nur zwei kleine Fruchtstücke in der angeregten Schicht. Beim Empfang wächst die Feldstärke längs $x$ um $10\\,\\mathrm{mT/m}$. Der Computer findet zwei Signalanteile. Der erste liegt $12{,}774\\,\\mathrm{kHz}$ über der Resonanzfrequenz bei $B_0$, der zweite $8{,}516\\,\\mathrm{kHz}$ darunter. Der erste Anteil ist doppelt so stark wie der zweite.\n- Bestimme für beide Fruchtstücke den Ort $x$ und deute die verschiedenen Stärken.\n- Gib auch an, welche Frequenzabweichung jedes Fruchtstück liefert, wenn man den Gradienten umkehrt.\n- Haben sich die Fruchtstücke dabei bewegt?\n\n**d)** Bei einem weiteren Lauf mit der Melone bleibt der Gradient längs $z$ während des Pulses versehentlich aus. Der Puls hat als mittlere Frequenz den Wert aus b) und einen Frequenzbereich der Breite $4\\,\\mathrm{kHz}$. Jemand sagt: „Die Schicht bei $z = -4{,}0\\,\\mathrm{cm}$ antwortet trotzdem, denn der Puls hat ja ihre Frequenz.“\n- Finde den Fehler und sag voraus, was die Spule empfängt.\n\nRechne und begründe selbst, gern Teil für Teil. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Überschuss**\n\n1 000 010 − 999 990 = **20 Momente, parallel zum Feld** (+z). Bezogen auf 2 000 000 Momente sind das nur 0,001 %.\n\nDer Satz ist falsch: Fast genauso viele Momente stehen antiparallel wie parallel. Nur der winzige Überschuss ergibt zusammen eine Magnetisierung in Feldrichtung.\n\n**b) Pulsfrequenz**\n\nB = 3,000 T + 0,030 T/m · (−0,040 m) = 3,000 T − 0,0012 T = 2,9988 T\n\nf = 42,58 MHz/T · 2,9988 T ≈ **127,689 MHz**\n\nProbe: Bei B₀ sind es 127,740 MHz. 1,2 mT weniger entsprechen 51,1 kHz weniger, das passt.\n\n**c) Orte der Fruchtstücke**\n\nΔf = k · G · x, mit k · G = 42,58 kHz/mT · 10 mT/m = 425,8 kHz/m\n\n- Stück 1: x = 12,774 / 425,8 m = **+3,0 cm**\n- Stück 2: x = −8,516 / 425,8 m = **−2,0 cm**\n\nDas doppelt so starke Signal deute ich so: In Stück 1 wurden etwa doppelt so viele Wasserstoffkerne angeregt, es enthält also mehr Wasser in der Schicht. Das gilt, wenn beide gleich gekippt werden, die Spule beide gleich gut empfängt und das Signal bei beiden gleich schnell abklingt.\n\nBei umgekehrtem Gradienten liefert Stück 1 **−12,774 kHz** und Stück 2 **+8,516 kHz**. Die Stücke haben sich dabei nicht bewegt. Nur das Feld an ihrem Ort ist anders, und damit ihre Frequenz.\n\n**d) Fehler**\n\nDie Schicht bei z = −4,0 cm hat die Frequenz 127,689 MHz nur, wenn der z-Gradient eingeschaltet ist. Ohne ihn herrscht überall (bei x = 0) 3,000 T, also 127,740 MHz.\n\nDer Puls deckt nur 127,689 MHz ± 2 kHz ab, also etwa 127,687 bis 127,691 MHz. Die 127,740 MHz liegen rund 51 kHz daneben. Es wird also nirgends die Magnetisierung gekippt, und die Spule empfängt im Modell **kein Signal**, auch nicht aus einer anderen Schicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, in allen vier Teilen.** Besonders stark:\n\n- **b):** Deine Probe über die 51 kHz sichert das Ergebnis unabhängig ab.\n- **c):** Du hast Ort (aus der Frequenz) und Signalmenge (aus der Stärke) sauber getrennt und auch die Voraussetzungen dieser Deutung genannt.\n- **d):** Du hast nicht nur den Fehler gefunden, sondern auch gezeigt, dass gar keine Schicht antwortet.\n\nDamit sind der Überschuss im ruhenden Feld und die Ortsbestimmung mit Gradienten gut belegt. Offen ist noch, was zwischen Anregung und Messung mit der Magnetisierung passiert. Dazu eine letzte Aufgabe:\n\n### Vom Puls zum Signal\n\nEin Stück Fruchtfleisch liegt im ruhenden Feld, seine Nettomagnetisierung zeigt in $z$-Richtung. Nun kommt ein kurzer Hochfrequenzpuls mit passender Frequenz, danach wird er abgeschaltet.\n\nJemand sagt: *„Die Spule misst einfach den Überschuss in Feldrichtung. Den Puls braucht man nur, um den Kernen Energie zu geben, und seine Frequenz ist dabei eigentlich egal.“*\n\nErkläre mit eigenen Worten, was daran nicht stimmt:\n\n1. Was macht der Puls mit der Nettomagnetisierung, und warum gelingt das dem schwachen Wechselfeld nur bei passender Frequenz?\n2. Warum entsteht danach in der Spule eine Spannung, und warum gäbe es ohne den Puls keine?\n3. Was geschieht mit der Magnetisierung und mit dem Signal in der Zeit nach dem Puls?\n\nEine qualitative Erklärung ohne Rechnung reicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was der Puls macht**\n\nDer Puls kippt die Nettomagnetisierung aus der z-Richtung heraus, z. B. um 90° in die x-y-Ebene. Dabei präzediert sie um das starke Feld B₀, und zwar mit der Frequenz f = k · B.\n\nDas Wechselfeld ist viel schwächer als B₀, jeder einzelne „Schubs“ bewirkt also nur wenig. Bei passender Frequenz läuft es im Takt mit der Präzession mit. Es drückt dann immer im gleichen Sinn, und die kleinen Kippungen addieren sich, wie beim Anschubsen einer Schaukel. Bei falscher Frequenz gerät es aus dem Takt, die Schubser heben sich nach und nach auf und die Magnetisierung bleibt fast in z-Richtung. Die Frequenz ist also gerade nicht egal.\n\n**2. Warum eine Spannung entsteht**\n\nIn der Spule entsteht eine Spannung nur durch Induktion, also wenn sich der magnetische Fluss durch sie *ändert*. Nach dem Puls dreht sich die gekippte Magnetisierung (ihr Anteil quer zu B₀) in der x-y-Ebene. Liegt die Spule passend, mit ihrer Achse quer zu B₀, ändert sich der Fluss periodisch und es entsteht eine Wechselspannung mit der Präzessionsfrequenz.\n\nOhne Puls liegt der Überschuss ruhend in z-Richtung. Nichts ändert sich, also wird nichts induziert. Die Spule misst den Überschuss daher nicht direkt.\n\n**3. Nach dem Puls**\n\n- Die Magnetisierung präzediert weiter um B₀.\n- Die einzelnen Momente geraten aus dem Takt, weil sie sich gegenseitig stören und das Feld nicht überall exakt gleich ist. Dadurch wird der Queranteil kleiner und die Amplitude der Wechselspannung klingt ab.\n- Gleichzeitig baut sich die Magnetisierung in z-Richtung wieder auf, weil die Kerne Energie an ihre Umgebung abgeben.\n\nDas sind zwei verschiedene Vorgänge. Soweit ich weiß, ist das Querabklingen meistens schneller als der Wiederaufbau. Das Signal kann also schon weg sein, obwohl die z-Magnetisierung noch nicht ganz zurück ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut, „Kernspintomografie (MRT)“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Ruhendes Feld:** Aus dem kleinen Überschuss hast du richtig auf die Magnetisierung geschlossen.\n- **Puls und Resonanz:** Du hast erklärt, warum sich die Anstöße nur im Takt aufaddieren.\n- **Signal:** Du hast klar begründet, dass erst die sich ändernde Quermagnetisierung eine Spannung induziert.\n- **Relaxation:** Du hast Queraballklingen und Wiederaufbau sauber getrennt. Deine Vermutung stimmt: Das Querabklingen ist in Gewebe in der Regel deutlich schneller.\n- **Ortscodierung:** Schichtauswahl und Auslesegradient hast du sicher angewendet, auch rechnerisch.\n\n**2 Karteikarten dieser Einheit sind fällig.** Danach wäre die Prüfungsaufgabe „Wo steckt das Wasser im alten Holzbalken?“ dran.\n\nMöchtest du mit den Karteikarten weitermachen, oder hast du vorher noch Fragen zum MRT?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "586c1bd7-0ebf-576c-a29c-65737293fb32"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karteikarten sind gestartet: **2 fällige Karten** zur Ortsbestimmung im Magnetresonanztomografen. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Danach geht es zur Prüfungsaufgabe „Wo steckt das Wasser im alten Holzbalken?“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "21da500c-d4b7-579b-bbd3-2d1583561e4d",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wo steckt das Wasser im alten Holzbalken?\n\nDas ist eine **Prüfungsaufgabe** mit maximal **12 Punkten**. Bearbeite sie allein und gib am Ende alles **einmal vollständig** ab. Bis dahin prüfe und bespreche ich keinen Teil und gebe keine Hinweise.\n\n---\n\nEine Werkstatt für Denkmalpflege sucht feuchte Stellen in einem alten Holzbalken. Der Balken liegt dazu in einem MRT-Gerät. Alle Daten sind für diese Aufgabe erfunden.\n\nDas ruhende Feld zeigt längs des Balkens in $z$-Richtung. Ohne Gradienten ist es überall gleich stark: $B_0=0{,}500\\,\\mathrm{T}$. Ein Gradient ändert nur die Feldstärke und nicht die Feldrichtung. Im Punkt $x=y=z=0$ in der Balkenmitte bleibt die Feldstärke immer $B_0$. Für die Resonanzfrequenz der Wasserstoffkerne gilt $f=k\\,B$ mit $k=42{,}58\\,\\mathrm{MHz/T}=42{,}58\\,\\mathrm{kHz/mT}$. Im Modell liefert nur das Wasser in den feuchten Stellen ein Signal. Ein Puls kippt die Magnetisierung nur dort, wo die Resonanzfrequenz in seinem Frequenzbereich liegt.\n\n### A\n\nDer Balken liegt schon lange im Feld. In einem kleinen Teil einer feuchten Stelle stehen im Zählmodell $10\\,000\\,017$ Momente parallel und $9\\,999\\,983$ antiparallel zum Feld. Die Empfangsspule misst keine Spannung. Dann wirkt ein resonanter Puls. Danach misst die Spule eine schnell schwingende Spannung, die immer schwächer wird. Eine Praktikantin wundert sich: „Vor dem Puls zeigen doch alle Momente in dieselbe Richtung wie das Feld. Da müsste das Signal am größten sein.“\n\n- Erkläre den Verlauf der Spannung mit der Richtung und der Bewegung der Nettomagnetisierung.\n- Geh auf die Zeit vor dem Puls, die Zeit direkt danach und das Abklingen ein.\n- Prüfe außerdem mit den Zahlen, ob vor dem Puls alle Momente in dieselbe Richtung wie das Feld zeigen.\n\n### B\n\nNun soll nur eine Schicht quer zum Balken antworten. Ihre Mitte liegt bei $z=+3{,}0\\,\\mathrm{cm}$. Die ganze Schicht muss zwischen $z=+2{,}8\\,\\mathrm{cm}$ und $z=+3{,}2\\,\\mathrm{cm}$ liegen. Der Puls erreicht den ganzen Balken und enthält einen Frequenzbereich der Breite $1{,}9\\,\\mathrm{kHz}$. Während des Pulses wächst die Feldstärke gleichmäßig mit $z$. Dieser Gradient lässt sich nur auf ganze Millitesla je Meter einstellen.\n\n- Bestimme den kleinsten Gradienten, der die Bedingung erfüllt.\n- Begründe, warum damit nur diese Schicht antwortet.\n- Gib an, um wie viele Kilohertz die mittlere Pulsfrequenz über der Resonanzfrequenz bei $B_0$ liegen muss.\n\n### C\n\nIn der angeregten Schicht gibt es genau zwei kleine feuchte Stellen. Für zwei Aufnahmen wird die Schicht jeweils auf gleiche Weise angeregt. Beim Empfang ist der Gradient längs $z$ aus. In Aufnahme $1$ wächst die Feldstärke beim Empfang längs $x$ um $8{,}0\\,\\mathrm{mT/m}$, in Aufnahme $2$ längs $y$ um $8{,}0\\,\\mathrm{mT/m}$. Weitere Gradienten wirken nicht. Jede feuchte Stelle liefert in beiden Aufnahmen gleich viel Signal. Der Computer findet diese Signalanteile:\n\n| Aufnahme | Abweichung von der Resonanzfrequenz bei $B_0$ | Stärke (relativ) |\n|---|---|---|\n| $1$ | $-13{,}6\\,\\mathrm{kHz}$ | $3$ |\n| $1$ | $+6{,}8\\,\\mathrm{kHz}$ | $1$ |\n| $2$ | $-10{,}2\\,\\mathrm{kHz}$ | $1$ |\n| $2$ | $+17{,}0\\,\\mathrm{kHz}$ | $3$ |\n\n- Bestimme für beide feuchten Stellen die Koordinaten $x$ und $y$.\n- Begründe, welcher $x$-Wert zu welchem $y$-Wert gehört.\n- Erkläre auch, warum Aufnahme $1$ allein die Lage der beiden Stellen in der Schicht nicht festlegt.\n\n### D\n\nAls Nächstes soll die Schicht um $z=-3{,}0\\,\\mathrm{cm}$ antworten. Auch in ihr gibt es eine feuchte Stelle. Ein Techniker lässt den Puls und den Gradienten längs $z$ genau so, wie sie für die Schicht um $z=+3{,}0\\,\\mathrm{cm}$ eingestellt waren. Er verschiebt nur die Sendespule, die den Puls erzeugt, von $z=+3{,}0\\,\\mathrm{cm}$ nach $z=-3{,}0\\,\\mathrm{cm}$. Der Balken und alle anderen Teile des Geräts bleiben an ihrem Platz. Auch nach dem Verschieben ist der Puls im ganzen Balken nahezu gleich stark. Der Techniker sagt: „Der Puls kommt jetzt von der neuen Stelle, also antwortet auch die neue Schicht.“\n\n- Beurteile diese Aussage und gib mit Begründung an, welche Schicht wirklich antwortet.\n- Beschreibe dann, wie man allein den Gradienten längs $z$ ändern muss, damit bei gleichem Puls die Schicht um $z=-3{,}0\\,\\mathrm{cm}$ mit gleicher Dicke antwortet.\n- Begründe kurz, warum dann sowohl die Lage als auch die Dicke der Schicht stimmt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "586c1bd7-0ebf-576c-a29c-65737293fb32"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "586c1bd7-0ebf-576c-a29c-65737293fb32",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "586c1bd7-0ebf-576c-a29c-65737293fb32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cd1903a5-d70a-5320-9124-b6b24917ba14"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "586c1bd7-0ebf-576c-a29c-65737293fb32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A: Verlauf der Spannung**\n\n**Zahlen:** 10 000 017 − 9 999 983 = **34 Momente Überschuss, parallel zum Feld** (+z). Von 20 000 000 Momenten sind das nur 0,00017 %. Es zeigen also nicht alle in Feldrichtung, sondern fast genauso viele entgegen. Nur der kleine Überschuss bildet die Nettomagnetisierung.\n\n- **Vor dem Puls:** Die Nettomagnetisierung liegt ruhend in z-Richtung. Der Fluss durch die Spule ändert sich nicht, also wird keine Spannung induziert. Für das Signal zählt nicht nur, wie groß die Magnetisierung ist, sondern ob sie sich quer zum Feld bewegt.\n- **Direkt nach dem Puls:** Der resonante Puls hat die Magnetisierung aus der z-Richtung gekippt. Ihr Queranteil präzediert um B₀ mit f = 42,58 MHz/T · 0,500 T = 21,29 MHz. Dadurch ändert sich der Fluss durch die quer liegende Spule periodisch, und es entsteht eine schnell schwingende Spannung.\n- **Abklingen:** Die Momente geraten aus dem Takt, weil sie sich gegenseitig stören und das Feld nicht überall exakt gleich ist. Der Queranteil und damit die Amplitude werden kleiner. Unabhängig davon baut sich die z-Magnetisierung langsam wieder auf.\n\n**B: Gradient für die Schicht**\n\nDie Schicht darf höchstens 0,4 cm dick sein, symmetrisch um 3,0 cm. Es gilt Δf = k · G · Δz.\n\nG ≥ 1,9 kHz / (42,58 kHz/mT · 0,004 m) = 11,16 mT/m, also **G = 12 mT/m**.\n\nProbe: Δz = 1,9 / (42,58 · 12) m = 3,72 mm. Die Schicht reicht von z = 2,81 cm bis 3,19 cm, das passt. Mit 11 mT/m wären es 4,06 mm, also zu dick.\n\nNur diese Schicht antwortet, weil die Resonanzfrequenz mit z eindeutig steigt. Nur zwischen 2,81 und 3,19 cm liegt sie im Frequenzbereich des Pulses. Überall sonst wird nichts gekippt, obwohl der Puls dort ankommt.\n\nMittlere Pulsfrequenz über der Frequenz bei B₀: 42,58 · 12 · 0,030 kHz = **15,33 kHz**.\n\n**C: Orte der feuchten Stellen**\n\nk · G = 42,58 kHz/mT · 8,0 mT/m = 340,64 kHz/m\n\n- Aufnahme 1: x = −13,6 / 340,64 m = −4,0 cm (Stärke 3); x = +6,8 / 340,64 m = +2,0 cm (Stärke 1)\n- Aufnahme 2: y = −10,2 / 340,64 m = −3,0 cm (Stärke 1); y = +17,0 / 340,64 m = +5,0 cm (Stärke 3)\n\nJede Stelle liefert in beiden Aufnahmen gleich viel Signal, also gehören gleiche Stärken zusammen:\n\n- **Stelle 1: x = −4,0 cm, y = +5,0 cm** (Stärke 3)\n- **Stelle 2: x = +2,0 cm, y = −3,0 cm** (Stärke 1)\n\nAufnahme 1 allein reicht nicht, weil die Frequenz dort nur von x abhängt. Alle Punkte mit demselben x liefern unabhängig von y dieselbe Frequenz. Man weiß also nur, auf welchen zwei Linien die Stellen liegen.\n\n**D: Verschobene Sendespule**\n\nDie Aussage ist falsch. Welche Schicht antwortet, hängt davon ab, wo die Resonanzfrequenz zur Pulsfrequenz passt. Das legt das Feld B(z) = B₀ + G · z fest, nicht der Ort der Sendespule. Gradient und Puls sind unverändert, und der Puls ist weiter überall fast gleich stark. Es antwortet also **wieder die Schicht um z = +3,0 cm**.\n\n**Änderung:** Den Gradienten umkehren, gleicher Betrag: **G = −12 mT/m**, das Feld nimmt dann mit z ab.\n\n- **Lage:** Bei z = −3,0 cm ist die Abweichung 42,58 · (−12) · (−0,030) kHz = +15,33 kHz, genau die mittlere Pulsfrequenz. Bei z = +3,0 cm sind es jetzt −15,33 kHz, dort passt der Puls nicht mehr.\n- **Dicke:** Δz = Δf / (k · |G|). Puls und Betrag von G sind gleich, also bleibt es bei 3,72 mm (von −3,19 cm bis −2,81 cm).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Bewertung ist „Wo steckt das Wasser im alten Holzbalken?“ gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Signalverlauf | 3 / 3 | Ruhende Magnetisierung ohne Spannung, kreisender Queranteil mit Spannung und Abklingen durch Verlust des Gleichtakts. Mit 34 Momenten Überschuss hast du die Praktikantin widerlegt. |\n| **B** Schichtwahl | 3 / 3 | 12 mT/m richtig aufgerundet, mit Gegenprobe für 11 mT/m, Begründung über die Resonanz und 15,33 kHz. |\n| **C** Ortsbestimmung | 3 / 3 | Beide Punkte richtig, die Paarung über die Signalstärke begründet und erklärt, warum Aufnahme 1 nur Linien liefert. |\n| **D** Verschobene Spule | 3 / 3 | Aussage mit der Resonanzbedingung widerlegt, Gradient umgekehrt, Lage und Dicke nachgewiesen. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Lösungsweg entspricht ihr im Kern. Du hast zusätzlich die Präzessionsfrequenz von 21,29 MHz berechnet und in D die neue Lage mit +15,33 kHz nachgerechnet, wo die Musterlösung nur über die gleiche Feldstärke argumentiert.\n\n**Zum Mitnehmen:** Teil D zeigt den Kern des ganzen Themas. Nicht der Ort der Sendespule wählt die Schicht aus, sondern die Stelle, an der Feldstärke und Pulsfrequenz zusammenpassen.\n\nAls Nächstes ist **„Zustandsgrößen und ideales Gasgesetz anwenden“** vorgeschlagen. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "586c1bd7-0ebf-576c-a29c-65737293fb32",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "586c1bd7-0ebf-576c-a29c-65737293fb32",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "586c1bd7-0ebf-576c-a29c-65737293fb32",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cd1903a5-d70a-5320-9124-b6b24917ba14"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 17.5
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zustandsgrößen und ideales Gasgesetz anwenden\n\nJetzt geht es um die Frage, wie viel Gas in einem Behälter steckt. Dafür verknüpft das ideale Gasgesetz $pV=nRT$ Druck, Volumen, Stoffmenge und absolute Temperatur.\n\nDu bist sicher im Rechnen, deshalb schlage ich direkt eine Anwendung vor. Wenn du lieber erst eine Erklärung möchtest, sag es einfach.\n\n### Wie viel Luft steckt im Reifen?\n\nBehandle Luft als ideales Gas mit $R=8{,}314\\,\\mathrm{J/(mol\\,K)}$. Alle Drücke sind Absolutdrücke, keine Überdrücke. Ein Liter ist $1\\,\\mathrm{L}=10^{-3}\\,\\mathrm{m^3}$.\n\n**a)** Ein Autoreifen hat innen das Volumen $30\\,\\mathrm{L}$. Die Luft darin hat $15\\,^\\circ\\mathrm{C}$ und den Druck $3{,}2\\cdot10^5\\,\\mathrm{Pa}$. Berechne die Stoffmenge der Luft.\n\n**b)** Du pumpst Luft nach, bis der Druck $3{,}6\\cdot10^5\\,\\mathrm{Pa}$ beträgt. Volumen und Temperatur bleiben gleich. Erkläre mit den Teilchen, warum der Druck steigt. Berechne, wie viel Mol Luft dazugekommen sind.\n\n**c)** Lina rechnet für einen prall aufgepumpten Fahrradreifen. Er enthält $0{,}30\\,\\mathrm{mol}$ Luft in $1{,}5\\,\\mathrm{L}$ bei $15\\,^\\circ\\mathrm{C}$. Sie erhält $p\\approx2{,}5\\cdot10^4\\,\\mathrm{Pa}$. Der Luftdruck außen beträgt $1{,}0\\cdot10^5\\,\\mathrm{Pa}$. Begründe ohne neue Rechnung, warum ihr Ergebnis nicht stimmen kann. Zeige dann mit einer Rechnung, welcher Fehler beim Einsetzen ihr Ergebnis erklären kann. Berechne auch den richtigen Druck.\n\n**d)** Der Autoreifen aus a) enthält wieder $4{,}0\\,\\mathrm{mol}$ Luft in $30\\,\\mathrm{L}$. Nach einer Fahrt beträgt der Druck $3{,}5\\cdot10^5\\,\\mathrm{Pa}$. Bestimme die Temperatur der Luft und prüfe, ob sie plausibel ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da3169ae-c72a-5782-ad95-408167a5c6da"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.9
+   }
+  }
+ ]
+}

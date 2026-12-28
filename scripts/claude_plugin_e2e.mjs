@@ -592,7 +592,7 @@ export class BackendClient {
       // The window holds at most twenty cards and then offers the next set.
       component = await call('start_skillpilot_memory_practice', { ...opened, expectedStateVersion: component.expectedStateVersion })
     }
-    return { cardsRated, completed: component.completed === true }
+    return { cardsRated, completed: component.completed === true, dueAfter: component.progress?.due ?? null }
   }
 }
 

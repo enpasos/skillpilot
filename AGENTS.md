@@ -40,9 +40,9 @@ digest of its block.
 
 Grades 5 to 10 and the upper secondary from E1 to Q3 are built since 25 December 2026: 406 blocks with
 lessons, exercises, closing tasks and the readings of path, level and approval. In Mathematics these 244 blocks and the
-48 extensions have M9 since 27 December 2026. In Physics the 86 of the upper secondary have it since the same day and the
-76 of grades 5 to 10 since 28 December, three of them new for requirements of the KMK standards of 2024. The 61
-extensions of Physics follow. The new closing tasks of grades 5 to 10 and the goals the catalog lacked
+48 extensions have M9 since 27 December 2026. In Physics the 86 of the upper secondary have it since the same day,
+the 76 of grades 5 to 10 and the 61 extensions since 28 December. Three blocks of grade 10 are new, for requirements of
+the KMK standards of 2024. The new closing tasks of grades 5 to 10 and the goals the catalog lacked
 stand in the views without a Land first. The quality status requires every closing task of the
 course there (`courseTaskGoalIds` in `generateCurriculumQualityStatus.ts`). A Land view owes such a
 task its complete route once it places it.
@@ -57,10 +57,10 @@ basic and one for the advanced course now stand in Q4 (`papers` in `canonical-co
 A complete paper requires the subject's opening only and credits no goal. On 27 December 2026 another 31 tasks of the
 Mathematics extensions left, 26 practice tasks and five former closing tasks, because every extension closes with its own task now.
 In Physics the complete paper of the basic course replaced its two single proposals the same day, and grades 5 to 10 end
-with a final paper of four tasks since 28 December 2026.
-One older task of Q3 remains (`d0eb16e9`), because it also examines Bohr's postulates, which no closing task covers
-yet. The withdrawn tasks stay in the catalog, in the Länder and as stored results, and a stored plan is read without
-them.
+with a final paper of four tasks since 28 December 2026. The last 67 older tasks left that day too: those of the
+extensions, the eight single Abitur tasks of the advanced course and `d0eb16e9` of Q3, whose last goal, Bohr's
+postulates, a closing task examines now. The withdrawn tasks stay in the catalog, in the Länder and as stored results,
+and a stored plan is read without them.
 **Whole courses (26 December 2026).** The requirements of the KMK standards (Mittlerer Schulabschluss for grades 5 to 10)
 and of the IQB for upper secondary Mathematics stand with their goals in `scripts/config/canonical-course-mathematik.requirements.json`.
 Every folder of grades 5 to 10 and of the basic course has a question of its own and a last block whose closing task brings the answers of the others together. Such a task may
@@ -78,7 +78,9 @@ extension. All three courses stand under "Lernkarte erkunden", and CI stops a ch
 The basic course of Physics is the first course of Physics with M8 and M9 (27 December 2026): 57 blocks, four folders and a
 paper of four tasks with 30 points each, of which the learner works three. The comparison with the KMK standards of 2020
 brought seven goals on research, argument and judgement in two blocks of E2. As in Chemistry each task of a paper is an exam
-goal of its own, and it may require only goals that belong to its course. A Physics closing task names under
+goal of its own, and it may require only goals that belong to its course. The advanced course of Physics is the last of the
+six (28 December 2026): 147 blocks with 61 extensions, 28 folders and a paper of four tasks with 40 points each, of which
+the learner works three. No part of it needs an extension. A Physics closing task names under
 `taskPreparationIds` what it needs from earlier blocks, and a replaced edition stays with its block under `withdrawnPracticeIds`.
 **Dissolved folders (27 December 2026).** Three folders of the Mathematics extensions held parts that need nothing from
 each other: "Flächen und Mittelwerte", "Messprofile und Näherungen" and "Räumliche Körper und ihre Projektionen". They
@@ -700,7 +702,10 @@ common lower stage deck 30 to 109 cards per Land. The national courses keep
 their stricter rule, a counted origin. A card without a named origin stays.
 Nothing stored is rewritten. A card returns when a change of course brings
 its goal in. The rule is `SrsCardScope.withinCurriculum`, applied by
-`LearnerService.baseCardScope`; other subjects are unchanged.
+`LearnerService.baseCardScope`; other subjects are unchanged. Since 28
+December 2026 a preparation counts only if a target of the course needs it.
+A view can still list the preparations of a task that has left the course;
+nobody learns them there, so their cards came untaught.
 
 ## Product decision of 9 December 2026: the extremum criterion with the second derivative has its own goal
 
@@ -933,6 +938,14 @@ or devalues stored state because a task is not offered in the current course.
   (`CourseTaskScopeFixtureTest`, `app/scripts/testCourseTaskScopeFixture.ts`),
   with one case each for the course membership by release level, for the
   stored course on a course-neutral view and for the fixpoint.
+- **Closing task of a national block.** `national-course-targets.json` (17
+  December 2026) admits eleven Physics goals to the course without a Land,
+  although their older tag names only the other course. The released closing
+  exam of such a block is offered with them. Since 28 December 2026 it may
+  also build on goals of other blocks, as long as each belongs to the course
+  by its own tag. The free course walk had found that „Ein ungleiches
+  Sternenpaar“ never appeared in the advanced course. Every other task keeps
+  the rule above.
 - **Coverage.** The coverage of the rule of 3 December 2026 is computed
   without such a task, so a regular target that only it covered becomes an
   obligation of its own. Measured with the probe prototype, whose exclusions

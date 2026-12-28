@@ -1,0 +1,992 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "E1-E2",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "lk",
+ "contentSha256": "sha256:6437ec31cb5ec6cb579e35ca3779aafd03269e12847a2396d9c8808313e63b4f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "E1",
+ "to": "E2",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6437ec31cb5ec6cb579e35ca3779aafd03269e12847a2396d9c8808313e63b4f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 306,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "7937568d-bab7-5c9a-a675-de1824e6fbad",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 6
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+   "title": "Geradlinige Bewegung mit Reibung modellieren",
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+     "title": "Geradlinige Bewegung mit Reibung modellieren",
+     "savedInTurn": 11
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+     "title": "Geradlinige Bewegung mit Reibung modellieren",
+     "savedInTurn": 11
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "7937568d-bab7-5c9a-a675-de1824e6fbad",
+   "title": "Der waagerechte Wurf im Video",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:216951ca5a545dc80fa690a3525e9e222f1507a05a86918b5c4f9445e8657fbe",
+    "rubricRevision": "sha256:3d7849f3a65d7fe970b42cb397c69adf7d0a2457d4b550fc0dfe3d1bc17e32c1",
+    "fingerprint": "sha256:8f8ec456abdd75c4ba6bfce540a39ef8659799e343de10a0dc7f87c279c70b9c",
+    "passedAt": "2026-12-28T01:20:15.794465Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 0.965,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+    "toTitle": "Geradlinige Bewegung mit Reibung modellieren",
+    "to": {
+     "block": "reaction-distance-and-braking-distance",
+     "unitId": "4da6f523-f394-52cf-b890-0029402be3c8"
+    },
+    "turn": 9,
+    "by": "coach",
+    "chosenBy": "learner in chat",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 5
+  },
+  {
+   "turn": 6,
+   "goalId": "7937568d-bab7-5c9a-a675-de1824e6fbad",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T01:17:24.001Z",
+   "endedAt": "2026-12-28T01:21:19.096Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7937568d-bab7-5c9a-a675-de1824e6fbad": "Welche Auffangschale trifft die Kugel?",
+  "d848a3f7-b4a8-51f4-8488-709ed645a82e": "Eine Bewegung vorhersagen: der rollende Wagen",
+  "eb19a416-1df6-5016-b7ef-1f0b99d42c46": "Wo muss die Kamera starten?",
+  "30ddb2d7-b991-55fe-9e74-37ffe1048f9f": "Geradlinige Bewegung mit Reibung modellieren",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "4a2bf015-052b-4af0-aed7-324259fa1a8a": "Physik im Straßenverkehr: Sicherheitsabstände bewerten"
+ },
+ "cost": {
+  "coachUsd": 0.8189,
+  "learnerUsd": 0.1572,
+  "totalUsd": 0.9761
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/physik-lk-e1-e2/manual/walk-manual-transcript-12.json",
+  "finalSha256": "sha256:384280b8a8ab2d52ef66aafcf14c6b96bce350ae1942b228411bdc1b7864cb2b",
+  "sha256": "sha256:d358d37e97098089911c1e64ab19ca748c56145bb9972cf440135cadafec9c63",
+  "bytes": 68418,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-28T01:17:24.001Z",
+ "finishedAt": "2026-12-28T01:21:19.096Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe deinen Lernkontext geladen und dein nächstes Lernziel gestartet; jetzt geht es direkt los.\n\nDein aktives Lernziel: Eine Bewegung vorhersagen: der rollende Wagen\n\n**Stell dir vor:** Ein Wagen rollt neben einem Maßband. Du schaust kurz weg. Danach steht er wieder an derselben Marke.\n\n**Kann der Wagen in dieser Zeit drei Meter gefahren sein?**\n\nDarum geht es in diesem Abschnitt: Aus gemessenen Orten und Zeiten bestimmst du die Geschwindigkeit und prüfst, ob der Wagen gleichförmig fährt. Später erklärst du am Geschwindigkeitsdiagramm, wo er nach einer Umkehr ankommt und wie weit er gefahren ist. Das hilft dir auch beim freien Fall.\n\nWas vermutest du? Du musst nichts vorwissen, und es wird nichts bewertet. Du kannst auch eine Frage stellen oder sagen, dass du direkt weitermachen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d848a3f7-b4a8-51f4-8488-709ed645a82e"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7937568d-bab7-5c9a-a675-de1824e6fbad"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 17.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, ich glaube schon: Er könnte zum Beispiel 1,5 m vorwärts und 1,5 m wieder zurück gerollt sein. Dann wäre er insgesamt 3 m gefahren, obwohl er wieder an derselben Marke steht.",
+   "coach": [
+    "Genau, so kann es gewesen sein. Deine Idee zeigt, worauf es ankommt: **Die Marke verrät nur, wo der Wagen ist, nicht, was er unterwegs gemacht hat.**\n\n- **Ort:** Am Ende steht der Wagen an derselben Marke wie vorher. Seine Ortsänderung ist also 0 m.\n- **Gefahrene Strecke:** 1,5 m hin und 1,5 m zurück ergeben 3 m.\n\nMit nur zwei Blicken lässt sich nicht entscheiden, ob er stillstand, 3 m gefahren ist oder noch viel weiter. Dafür bräuchte man Messungen dazwischen, etwa aus einem Handyvideo, das zu vielen Zeitpunkten den Ort festhält. Daraus lässt sich dann auch die Geschwindigkeit bestimmen und vorhersagen, wo der Wagen als Nächstes sein wird, solange er so weiterfährt.\n\nHast du dazu noch eine Frage? Oder sollen wir den Einstieg abschließen und weitermachen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Den Einstieg haben wir abgeschlossen. Wie möchtest du weitermachen?\n\n1. **Karteikarten:** 5 Karteikarten dieser Einheit sind fällig.\n2. **Prüfungsaufgabe „Wo muss die Kamera starten?“:** die Abschlussaufgabe dieser Einheit, die du allein und ohne Hilfen bearbeitest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "eb19a416-1df6-5016-b7ef-1f0b99d42c46"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wo muss die Kamera starten?\n\nDas ist eine Prüfungsaufgabe mit **maximal 60 Punkten**. Bearbeite sie allein und gib alle Teile zusammen **in einer Abgabe** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nFür eine Filmszene soll ein Kamerawagen vor einer Absperrung umkehren und am Schluss auf Höhe des Schauspielers sein. Ihr testet die Messung im Kleinen und prüft dann verschiedene Aufnahmen auf einer geraden Schiene. In den Studioaufnahmen B bis D nehmen die Ortswerte nach rechts zu. Begründe deine Antworten. Im Chat genügt für jedes Diagramm eine eindeutige Beschreibung mit Achsen, Einheiten, Punkten und Verlauf.\n\n### A. Deine Messung (20 Punkte)\n\nNutze dein eigenes unverändertes Protokoll aus der Übung oder nimm die Fahrt eines Gegenstands auf einer geraden Bahn selbst auf. Fahre in eine Richtung, halte kurz an und fahre zurück. Erfasse mindestens acht Zeit-Ort-Paare, darunter Start, Anfang und Ende der Pause und Fahrtende. Beschreibe Messgeräte, Zeitbasis, den beobachteten Punkt, Nullpunkt, positive Richtung und die Auflösung für Zeit und Ort.\n\nZeichne dein Zeit-Ort-Diagramm. Begründe daran die beiden Fahrtrichtungen und die Pause. Bestimme für Hinfahrt, Pause und Rückfahrt jeweils die mittlere gerichtete Geschwindigkeit aus deinen Messwerten. Stelle die drei Werte über ihren jeweiligen Zeitintervallen dar. Gib für Hin- und Rückfahrt auch die Geschwindigkeitsbeträge an. Vergleiche das Tempo anhand der Steigungen. Was kannst du bei deiner Messgenauigkeit tatsächlich unterscheiden? Zeige die Grenze an zwei eigenen Ablesungen.\n\n### B. Ruhige Kamerafahrt (10 Punkte)\n\nDie Zeitmarken sind genau. Jeder Ortswert kann um bis zu 1 cm abweichen.\n\n| Zeit in s | 0 | 2 | 3 | 5 |\n| --- | --- | --- | --- | --- |\n| Ort in cm | 57 | 38 | 27 | 6 |\n\nZeichne die vier Messpunkte. Passt eine gleichförmige Fahrt zu allen Messungen? Zeige, wie du das prüfst. Welche gerichtete Geschwindigkeit wäre dann möglich und was bedeutet sie? Wie sicher kennst du den Verlauf zwischen den Messzeitpunkten?\n\n### C. Die Tachoanzeige fehlt (10 Punkte)\n\nFür eine andere Aufnahme von 0 bis 4 s zeigt das Zeit-Ort-Diagramm eine glatte Kurve durch (0 | 10), (2 | 8) und (4 | 6). Die eingezeichnete Tangente bei 2 s geht durch die Hilfspunkte (1 | 9,5) und (3 | 6,5). Die Zeit steht in Sekunden waagerecht, der Ort in Metern senkrecht.\n\nBestimme die mittlere Geschwindigkeit über die ganze Aufnahme, die gerichtete Geschwindigkeit bei 2 s und die damalige Tachoanzeige in m/s. Erkläre den Vergleich an den Geraden im Diagramm. Kannst du die Tachoanzeige schon aus den drei Kurvenpunkten allein bestimmen? Was steht damit fest?\n\n### D. Der Dreh (10 Punkte)\n\nDer Geschwindigkeitsgraph verbindet die Punkte (0 | 3), (2 | 3), (7 | −2) und (10 | −2) geradlinig. Waagerecht steht die Zeit in Sekunden, senkrecht die gerichtete Geschwindigkeit in m/s. Nach 10 s soll die Kamera beim Schauspieler an der Ortsmarke 1,5 m sein.\n\nWo muss sie starten? Wann und wo kehrt sie um? Erreicht sie die Absperrung bei 10 m? Erkläre am Diagramm, welche Flächen zu welcher Ortsänderung beitragen und wie die Einheit entsteht. Was zeigt der bei Drehbeginn auf null gestellte Streckenzähler am Ende und warum?\n\n### E. Am Schneidetisch (10 Punkte)\n\nVon einem weiteren Versuch liegen die Bilder 1 bis 51 lückenlos vor. Zwischen zwei aufeinanderfolgenden Aufnahmezeitpunkten liegt jeweils 1/25 s. Pia notiert für die Zeit vom ersten bis zum letzten Aufnahmezeitpunkt 51/25 s = 2,04 s. Erkläre, was Pia zählt, und beurteile ihren Eintrag. Für welche Zeitspanne würde ihr Wert passen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7937568d-bab7-5c9a-a675-de1824e6fbad"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe zur Prüfungsaufgabe „Wo muss die Kamera starten?“**\n\n## A. Meine Messung\n\n**Aufbau:** Ich habe ein Spielzeugauto von Hand an einem am Boden festgeklebten Maßband entlanggeschoben und mit dem Handy von oben gefilmt (30 Bilder/s).\n- **Beobachteter Punkt:** vordere Stoßstange\n- **Nullpunkt:** 0-Marke des Maßbands\n- **Positive Richtung:** nach rechts, vom Nullpunkt weg\n- **Auflösung:** Zeit 1/30 s ≈ 0,03 s (Einzelbilder). Ort: Ich schätze die Ablesung auf ±1 cm genau.\n- **t = 0:** erstes Bild des ausgewerteten Abschnitts\n\n| t in s | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| x in cm | 10 | 29 | 52 | 70 | 70 | 70 | 55 | 38 | 26 | 10 |\n\nStart bei 0 s, Pause von 3 s bis 5 s, Fahrtende bei 9 s.\n\n**Zeit-Ort-Diagramm:** waagerecht t in s (0 bis 9), senkrecht x in cm (0 bis 80). Die zehn Punkte aus der Tabelle sind eingetragen und geradlinig verbunden. Die Verbindung zeigt nur den ungefähren Verlauf.\n- 0 bis 3 s: Der Graph steigt, x nimmt zu, also Fahrt in positive Richtung.\n- 3 bis 5 s: waagerecht, der Ort bleibt gleich, also Pause.\n- 5 bis 9 s: Der Graph fällt, also Rückfahrt in negative Richtung.\n\n**Mittlere Geschwindigkeiten:**\n- Hinfahrt: (70 − 10) cm / 3 s = **+20 cm/s**, Betrag 20 cm/s\n- Pause: (70 − 70) cm / 2 s = **0 cm/s**\n- Rückfahrt: (10 − 70) cm / 4 s = **−15 cm/s**, Betrag 15 cm/s\n\n**Geschwindigkeitsdiagramm:** waagerecht t in s, senkrecht v in cm/s. Drei waagerechte Strecken: bei +20 von 0 bis 3 s, bei 0 von 3 bis 5 s, bei −15 von 5 bis 9 s. Es sind Mittelwerte je Intervall. Die Sprünge dazwischen heißen nicht, dass sich das Tempo wirklich schlagartig geändert hat.\n\n**Tempovergleich:** Die Gerade der Hinfahrt ist steiler als die der Rückfahrt (Betrag der Steigung 20 gegen 15), die Hinfahrt war also im Mittel schneller.\n\n**Messgenauigkeit:** Eine Ortsdifferenz ist auf ±2 cm unsicher.\n- Hin: 58 bis 62 cm in 3 s ergibt etwa 19,3 bis 20,7 cm/s.\n- Zurück: 58 bis 62 cm in 4 s ergibt 14,5 bis 15,5 cm/s.\n\nDie Bereiche überlappen nicht, auch die kleine Zeitunsicherheit ändert daran nichts. Der Unterschied ist also echt.\n\n**Grenze:** Zwischen 0 und 1 s (10 → 29 cm) erhalte ich 19 ± 2 cm/s, zwischen 1 und 2 s (29 → 52 cm) 23 ± 2 cm/s. Die Bereiche 17 bis 21 und 21 bis 25 berühren sich. Ob ich beim zweiten Abschnitt wirklich schneller geschoben habe, kann ich nicht sicher sagen. Auch die „Pause“ (70 cm und 70 cm) heißt nur, dass eine Verschiebung bis etwa 2 cm nicht auffallen müsste.\n\n## B. Ruhige Kamerafahrt\n\n**Diagramm:** waagerecht t in s, senkrecht x in cm. Punkte (0|57), (2|38), (3|27), (5|6), jeweils mit einem Fehlerbalken von ±1 cm. Sie fallen fast auf einer Geraden.\n\n**Prüfung:** Für jedes Punktepaar gilt v = (Δx ± 2 cm)/Δt.\n\n| Intervall | möglicher Bereich in cm/s |\n|---|---|\n| 0–2 s | −10,5 bis −8,5 |\n| 0–3 s | −10,67 bis −9,33 |\n| 0–5 s | −10,6 bis −9,8 |\n| 2–3 s | −13 bis −9 |\n| 2–5 s | −11,33 bis −10 |\n| 3–5 s | −11,5 bis −9,5 |\n\nGemeinsamer Bereich: **−10,5 cm/s ≤ v ≤ −10 cm/s**. Eine gleichförmige Fahrt passt also.\n\nProbe mit v = −10,2 cm/s und x(0) = 57,7 cm: Die Werte sind 57,7 / 37,3 / 27,1 / 6,7 cm. Alle liegen höchstens 1 cm neben den Messwerten.\n\n**Bedeutung:** Der Wagen fährt nach links (zu kleineren Ortswerten) und legt pro Sekunde 10 bis 10,5 cm zurück.\n\n**Zwischen den Messzeiten:** Den Verlauf kenne ich nicht sicher. Die Daten sind mit gleichförmiger Fahrt vereinbar, beweisen sie aber nicht. Der Wagen könnte dazwischen geruckelt oder kurz gehalten und aufgeholt haben.\n\n## C. Die Tachoanzeige fehlt\n\n- **Mittlere Geschwindigkeit:** (6 − 10) m / 4 s = **−1 m/s**\n- **Geschwindigkeit bei 2 s (Tangente):** (6,5 − 9,5) m / (3 − 1) s = **−1,5 m/s**\n- **Tacho bei 2 s:** **1,5 m/s** (nur der Betrag)\n\n**Vergleich:** Die Sekante durch (0|10) und (4|6) hat die Steigung −1 m/s und geht auch durch (2|8). Die Tangente bei 2 s fällt steiler. In diesem Moment war die Kamera also schneller als im Mittel.\n\n**Nur aus den drei Punkten:** Nein, den Tachowert kann ich daraus nicht bestimmen. Durch dieselben Punkte passen verschiedene Kurven mit verschiedenen Tangenten. Fest stehen nur die Orte zu den drei Zeiten und die mittleren Geschwindigkeiten: −1 m/s für 0–2 s, 2–4 s und 0–4 s.\n\n## D. Der Dreh\n\n**Diagramm:** v = 3 m/s von 0 bis 2 s, dann linear fallend bis −2 m/s bei 7 s, danach konstant −2 m/s bis 10 s. Nulldurchgang: Die Steigung ist −5/5 = −1 m/s², also v = 0 bei **t = 5 s**.\n\n**Flächen zwischen Graph und Zeitachse** (oberhalb positiv, unterhalb negativ):\n- 0–2 s: Rechteck, 3 m/s · 2 s = +6 m\n- 2–5 s: Dreieck, ½ · 3 s · 3 m/s = +4,5 m\n- 5–7 s: Dreieck, ½ · 2 s · (−2 m/s) = −2 m\n- 7–10 s: Rechteck, −2 m/s · 3 s = −6 m\n\nEinheit: Höhe (m/s) mal Breite (s) ergibt m. Jeder schmale Streifen ist v · Δt, also eine kleine Ortsänderung.\n\n- **Ortsänderung:** 6 + 4,5 − 2 − 6 = +2,5 m\n- **Start:** 1,5 m − 2,5 m = **−1,0 m** (1 m links vom Nullpunkt)\n- **Umkehr:** bei **t = 5 s** am Ort −1 + 10,5 = **9,5 m**, weil v dort das Vorzeichen wechselt\n- **Absperrung:** Sie wird **nicht erreicht**, es fehlen 0,5 m.\n- **Streckenzähler:** 6 + 4,5 + 2 + 6 = **18,5 m**, weil er alle Wege als Beträge addiert, auch den Rückweg.\n\nProbe: 9,5 m − 8 m = 1,5 m ✓\n\n## E. Am Schneidetisch\n\nPia zählt die **Bilder** (51). Für die Zeitspanne zählen aber die **Abstände** dazwischen, und das sind nur 50. Richtig ist 50 · 1/25 s = **2,00 s**. Ihr Eintrag ist um ein Intervall zu groß.\n\n2,04 s würden vom ersten Aufnahmezeitpunkt bis zu dem eines 52. Bildes passen. Sie passen auch als Abspieldauer, wenn jedes der 51 Bilder 1/25 s lang gezeigt wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 60 von 60 Punkten** (nötig waren 51). Nach meiner Bewertung beherrschst du das Lernziel „Wo muss die Kamera starten?“, und das ist gespeichert.\n\n| Kriterium | Punkte | Was dafür ausschlaggebend war |\n|---|---|---|\n| A · Messung | 10/10 | Vollständiges Protokoll mit beschriebenem Aufbau, Diagramm mit begründeten Richtungen und Pause, Grenze an eigenen Ablesungen gezeigt |\n| A · Geschwindigkeiten | 10/10 | +20, 0 und −15 cm/s richtig dargestellt, Tempo über die Steigungen verglichen und gegen die Messunsicherheit geprüft |\n| B · Modell | 10/10 | Gemeinsamen Bereich von −10,5 bis −10 cm/s gefunden, mit passender Geraden belegt, Aussage zwischen den Messzeiten richtig begrenzt |\n| C · Tacho | 10/10 | Sekante, Tangente und Betrag sauber unterschieden und begründet, warum drei Punkte nicht reichen |\n| D · Der Dreh | 10/10 | Start bei −1,0 m, Umkehr bei 5 s und 9,5 m, Strecke 18,5 m, Flächen und Einheit erklärt |\n| E · Schneidetisch | 10/10 | Bilder und Zeitabstände unterschieden: 50 Abstände ergeben 2,00 s |\n\n**Vergleich mit der Musterlösung**\n- **B:** Sie nimmt die Gerade mit −10 cm/s ab 57 cm, die an den Orten 57, 37, 27 und 7 cm vorbeiführt. Das liegt am Rand deines Bereichs. Du hast darüber hinaus alle zulässigen Geschwindigkeiten eingegrenzt.\n- **D:** Ergebnisse und Weg stimmen überein.\n- **E:** Sie nennt wie du zwei Deutungen für 2,04 s: die Wiedergabe aller 51 Bilder oder die Zeit bis zu einem gedachten 52. Bild.\n\n**Wie geht es weiter?** 5 Karteikarten dieser Einheit sind fällig. Danach käme die nächste Prüfungsaufgabe, „Welche Auffangschale trifft die Kugel?“. Möchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen zur Bewertung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+      "expectedStateVersion": 12,
+      "earnedPoints": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7937568d-bab7-5c9a-a675-de1824e6fbad"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 30
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung zu „Eine Fahrt aus Messdaten vorhersagen“ ist gestartet, mit 5 fälligen Karten. Decke sie im Kartenfenster auf und bewerte dich dort selbst.\n\nWenn du fertig bist, schreib **„weiter“**. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-motion-cart",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 5.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Welche Auffangschale trifft die Kugel?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen **in einer Abgabe** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEine Sortierstation gibt kleine Kugeln waagerecht nach rechts frei. Eine feststehende Kamera blickt senkrecht auf die Bewegungsebene. Rechts und unten wachsen die Pixelkoordinaten. Ein Maßstab in der Bewegungsebene zeigt 34 cm über 170 Pixel. Die Kamera speichert 100 Bilder pro Sekunde. Alle Werte sind nachgestellte Videodaten. Nutze für das Flugmodell die konstante Fallbeschleunigung g = 9,8 m/s² und vernachlässige den Luftwiderstand. Tische und Schalen sind waagerecht. Du kannst Diagramme als Achsen mit Punktpaaren und Pfeile als Beschreibung mit Anfang, Richtung, Länge und Maßstab abgeben.\n\n### A\n\nFür die Kugelunterkante liefert das Video „Bild, waagerechter Pixelort, senkrechter Pixelort“:\n\n| Bild | waagerechter Pixelort | senkrechter Pixelort |\n| --- | --- | --- |\n| 57 (Freigabe) | 313 | 101 |\n| 65 | 423 | 117 |\n| 73 | 532 | 164 |\n| 81 | 643 | 242 |\n\nJede Ortsablesung ist auf einen Pixel genau, die Maßstabs- und Zeitkalibrierung gelten als genau. Ermittle aus dem Film die waagerechte Bewegung. Gib ihr Orts- und ihr Geschwindigkeitsdiagramm in Textform an. Kann die Station aus den kleinen Tempounterschieden ein Problem beim Abflug ableiten? Begründe und benenne eine falsche Platzierung des Maßstabs, die dein Ergebnis verfälschen würde.\n\n### B\n\nDie erste Schale liegt 0,708 m unter der Unterkante beim Start. Ihre Öffnung reicht waagerecht von 1,01 bis 1,08 Metern rechts vom Start. Trifft die Kugel im Modell die Öffnung? Begründe an beiden Videokoordinaten, welche Bahn du fortsetzt. Gib ein rekonstruierbares Bahndiagramm und den erwarteten Auftreffzeitpunkt samt Ort an. Die Kugel kann als Punkt behandelt werden.\n\n### C\n\nFür eine andere Sorte bleibt die gemessene waagerechte Startgeschwindigkeit gleich. Der Mittelpunkt einer zweiten Öffnung liegt genau 0,880 m rechts vom Start. Wie tief unter der Starthöhe muss die Werkstatt diese Öffnung anbringen, damit die Kugel ihre Mitte trifft? Begründe deinen Weg. Auf welcher Seite der Mitte käme die Kugel an, wenn die Öffnung tiefer hinge? Erreicht eine Kugel, die waagerecht schneller startet, dieselbe Tiefe früher, später oder nach derselben Zeit? Begründe.\n\n### D\n\nFür die erste Schale will jemand den Einlauf nach der Verbindungslinie von der Freigabe zum errechneten Auftreffpunkt ausrichten. Prüfe, welche Bewegungsrichtung diese Linie beschreibt. Gib Betrag und Richtung der tatsächlichen Auftreffgeschwindigkeit an. Belege die Richtung durch eine getrennte maßstäbliche Konstruktion und beschreibe den zugehörigen Pfeil unmittelbar vor Kontakt an der Kugel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7937568d-bab7-5c9a-a675-de1824e6fbad"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7937568d-bab7-5c9a-a675-de1824e6fbad",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7937568d-bab7-5c9a-a675-de1824e6fbad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "30ddb2d7-b991-55fe-9e74-37ffe1048f9f"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7937568d-bab7-5c9a-a675-de1824e6fbad",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe zur Prüfungsaufgabe „Welche Auffangschale trifft die Kugel?“**\n\n## A. Waagerechte Bewegung\n\n**Maßstab:** 34 cm / 170 px = 0,2 cm pro Pixel.\n**Zeit:** Bei 100 Bildern/s liegen zwischen zwei Tabellenzeilen 8 Bilder, also 0,08 s.\n**Nullpunkt:** Kugelunterkante bei der Freigabe, x nach rechts positiv, y nach unten positiv.\n\n| t in s | 0 | 0,08 | 0,16 | 0,24 |\n|---|---|---|---|---|\n| x in cm | 0 | 22,0 | 43,8 | 66,0 |\n| y in cm | 0 | 3,2 | 12,6 | 28,2 |\n\n**Ortsdiagramm:** waagerecht t in s, senkrecht x in m. Punkte (0|0), (0,08|0,220), (0,16|0,438), (0,24|0,660). Sie liegen praktisch auf einer Ursprungsgeraden mit der Steigung 2,75 m/s.\n\n**Geschwindigkeiten je Intervall:** 2,75 m/s, 2,725 m/s und 2,775 m/s. Insgesamt 0,660 m / 0,24 s = **2,75 m/s**.\n\n**Geschwindigkeitsdiagramm:** waagerecht t in s, senkrecht v_x in m/s. Eine waagerechte Gerade bei 2,75 von 0 bis 0,24 s.\n\n**Tempounterschiede:** Daraus folgt **kein Problem beim Abflug**. Jede Ablesung ist auf ±1 px genau, eine Differenz also auf ±2 px = ±0,4 cm. Das sind ±0,05 m/s je Intervall. Die Bereiche 2,70–2,80, 2,675–2,775 und 2,725–2,825 überlappen (gemeinsam 2,725–2,775 m/s). Die Daten passen also zu einer konstanten waagerechten Geschwindigkeit.\n\n**Falscher Maßstab:** Liegt er nicht in der Bewegungsebene, sondern z. B. näher an der Kamera, erscheint er vergrößert. Ein Pixel würde in der Flugebene dann mehr Zentimetern entsprechen als berechnet, und ich bekäme zu kleine Strecken und Geschwindigkeiten. Liegt er hinter der Ebene, ist es umgekehrt.\n\n## B. Erste Schale\n\n**Welche Bahn?**\n- Waagerecht: gleichförmig mit 2,75 m/s (siehe A).\n- Senkrecht: Das Modell ½·g·t² liefert 0 / 3,1 / 12,5 / 28,2 cm, gemessen sind 0 / 3,2 / 12,6 / 28,2 cm. Das stimmt innerhalb der Messgenauigkeit. Die Kugel startet also ohne senkrechte Geschwindigkeit und fällt mit g.\n\nIch setze deshalb die Wurfparabel x = 2,75 m/s · t, y = 4,9 m/s² · t² fort.\n\n**Auftreffen:** t = √(2 · 0,708 m / 9,8 m/s²) = **0,380 s**\nx = 2,75 m/s · 0,380 s = **1,045 m**\n\nDas liegt zwischen 1,01 und 1,08 m, die Kugel **trifft die Öffnung**. Auch mit 2,725 bis 2,775 m/s bleibt x zwischen 1,036 und 1,055 m.\n\n**Bahndiagramm:** x in m nach rechts, y in m nach unten, beide Achsen im gleichen Maßstab. Punkte (0|0), (0,275|0,049), (0,550|0,196), (0,825|0,441), (1,045|0,708), als glatte Parabel verbunden, am Start waagerecht. Die Öffnung ist eine waagerechte Strecke bei y = 0,708 von x = 1,01 bis 1,08.\n\n## C. Zweite Öffnung\n\nDie waagerechte Bewegung bestimmt die Flugzeit bis zur Mitte: t = 0,880 m / 2,75 m/s = 0,320 s.\nIn dieser Zeit fällt die Kugel y = 4,9 · 0,320² m = **0,502 m**. So tief unter der Starthöhe muss die Öffnung liegen.\n\n**Öffnung tiefer:** Die Kugel fliegt länger und kommt dabei weiter nach rechts. Sie käme **rechts von der Mitte** an, also auf der von der Station abgewandten Seite.\n\n**Schnellerer Start:** Dieselbe Tiefe wird **nach derselben Zeit** erreicht. Die Fallzeit t = √(2h/g) hängt nicht von der waagerechten Geschwindigkeit ab, weil beide Bewegungen unabhängig sind. Die Kugel ist dann nur weiter rechts.\n\n## D. Einlaufrichtung\n\n**Verbindungslinie:** tan α = 0,708 / 1,045 = 0,677, also α = **34,1° unter der Waagerechten**. Das ist die Richtung der Verschiebung und damit der *mittleren* Geschwindigkeit über den ganzen Flug, nicht die Richtung beim Auftreffen. Die Bahn ist gekrümmt und wird immer steiler.\n\n**Auftreffgeschwindigkeit:**\n- v_x = 2,75 m/s\n- v_y = 9,8 m/s² · 0,380 s = 3,73 m/s\n- v = √(2,75² + 3,73²) m/s = **4,63 m/s**\n- tan β = 3,73 / 2,75, also β = **53,6° unter der Waagerechten**, nach rechts unten\n\n**Konstruktion** (1 cm ≙ 1 m/s): 2,75 cm waagerecht nach rechts zeichnen, an die Spitze 3,73 cm senkrecht nach unten. Die Verbindung vom Anfang zum Ende ist 4,63 cm lang und 53,6° gegen die Waagerechte geneigt.\n\n**Pfeil an der Kugel:** Anfang an der Kugel unmittelbar vor dem Punkt (1,045 m | 0,708 m unten), Richtung nach rechts unten unter 53,6°, Länge 4,63 cm. Er liegt tangential an der Bahn.\n\n**Folgerung:** Der Einlauf sollte auf etwa 54° ausgerichtet werden, nicht auf 34°.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Nach meiner Bewertung beherrschst du das Lernziel „Welche Auffangschale trifft die Kugel?“, und das ist gespeichert.\n\n| Teil | Punkte | Was dafür ausschlaggebend war |\n|---|---|---|\n| A · Waagerechte Bewegung | 3/3 | Richtig kalibriert, Intervallmittel gegen die Ablesegrenzen geprüft, Perspektivfehler in der richtigen Richtung erklärt |\n| B · Erste Schale | 3/3 | Modell an beiden Koordinaten belegt, t = 0,380 s und x = 1,045 m, beide Öffnungsgrenzen geprüft |\n| C · Zweite Öffnung | 3/3 | Zeit aus dem waagerechten Ziel, daraus 0,502 m Tiefe, Unabhängigkeit der Bewegungen begründet |\n| D · Einlaufrichtung | 3/3 | Verbindungslinie (34°) als mittlere Richtung erkannt, tatsächlich 4,63 m/s unter rund 54°, mit getrennter Konstruktion |\n\n**Zwei Anmerkungen zum Vergleich mit der Musterlösung (ohne Abzug):**\n- **A:** Im Geschwindigkeitsdiagramm zeigt sie die drei Intervallwerte 2,750, 2,725 und 2,775 m/s einzeln. Du hast sie genannt, aber eine gemeinsame Linie bei 2,75 m/s gezeichnet. Das ist dein Modell, nicht die Messung selbst, und diese Unterscheidung lohnt sich beim Beschriften.\n- **D:** Für die senkrechte Komponente erhält sie 3,72 m/s, du 3,73 m/s. Das ist nur Rundung und ändert weder Betrag noch Winkel nennenswert.\n\n**Wie geht es weiter?** 3 Karteikarten dieser Einheit sind fällig. Danach käme „Geradlinige Bewegung mit Reibung modellieren“. Möchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen zur Bewertung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7937568d-bab7-5c9a-a675-de1824e6fbad",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7937568d-bab7-5c9a-a675-de1824e6fbad",
+      "expectedStateVersion": 19,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7937568d-bab7-5c9a-a675-de1824e6fbad",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "30ddb2d7-b991-55fe-9e74-37ffe1048f9f"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 24
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung zu „Der waagerechte Wurf im Video“ ist gestartet, mit 3 fälligen Karten. Decke sie im Kartenfenster auf und bewerte dich dort selbst.\n\nWenn du fertig bist, schreib **„weiter“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "44f62a27-f19a-51d6-bab8-ae5fba3aaf89",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geradlinige Bewegung mit Reibung modellieren\n\n**1 Karteikarte** dieser Einheit ist fällig. Wenn du sie zuerst machen möchtest, schreib **„Karte“**.\n\nSonst starten wir direkt mit dieser Frage:\n\n> Ein Filzklotz (m = 0,8 kg) gleitet auf einem waagerechten Tisch mit 4,5 m/s nach rechts. Die Gleitreibung bremst ihn mit gleichbleibend 1,2 N.\n>\n> **Kommt er bei doppeltem Anfangstempo doppelt so weit, weniger weit oder mehr als doppelt so weit?**\n\nSchreib deine Vermutung mit einer kurzen Begründung. Du musst noch nicht sicher sein. Wenn dir das Thema neu ist, erkläre ich es dir auch zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "30ddb2d7-b991-55fe-9e74-37ffe1048f9f"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4a2bf015-052b-4af0-aed7-324259fa1a8a"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, er kommt mehr als doppelt so weit, nämlich viermal so weit: Die Bremsverzögerung bleibt gleich, bei doppeltem Tempo rutscht er also doppelt so lange und hat dabei auch noch die doppelte mittlere Geschwindigkeit.",
+   "coach": [
+    "Ja, viermal so weit, und deine Begründung trägt: Bei gleicher Verzögerung verdoppeln sich **sowohl die Rutschzeit als auch die mittlere Geschwindigkeit**, also wird der Weg 2 · 2 = 4-mal so lang.\n\nJetzt stellst du das Modell selbst auf, mit zwei Kräften statt einer:\n\n> Ein Gleitschuh mit 2,4 kg gleitet mit 2,8 m/s nach Osten. Eine Schnur zieht weiter mit 1,8 N nach Osten, während die ebene Bahn mit 4,2 N nach Westen bremst. Beide Beträge bleiben beim Gleiten gleich. Beim Stillstand wird die Schnur locker. Osten zählt positiv.\n>\n> **Bestimme, wann und wie weit vom Start der Schuh hält. Was geschieht danach?**\n\nZeig dabei bitte:\n- die Kräftebilanz mit Vorzeichen und die Beschleunigung,\n- die Gleichungen für Geschwindigkeit und Ort, samt dem Zeitraum, in dem sie gelten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Kräftebilanz** (Osten positiv):\nF_res = +1,8 N − 4,2 N = **−2,4 N**\na = F_res / m = −2,4 N / 2,4 kg = **−1,0 m/s²**\n\nDie Beschleunigung zeigt nach Westen, also gegen die Bewegung. Der Schuh wird langsamer.\n\n**Gleichungen** (Start bei t = 0, x = 0):\nv(t) = 2,8 m/s − 1,0 m/s² · t\nx(t) = 2,8 m/s · t − 0,5 m/s² · t²\n\nSie gelten nur, solange er gleitet, also für 0 ≤ t ≤ 2,8 s.\n\n**Halt:** v = 0 ergibt **t = 2,8 s**.\nx = 2,8 · 2,8 m − 0,5 · 2,8² m = 7,84 m − 3,92 m = **3,92 m** östlich vom Start\n\n**Probe:** Die mittlere Geschwindigkeit ist 1,4 m/s, und 1,4 m/s · 2,8 s = 3,92 m ✓\n\n**Danach:** Er **bleibt liegen**, für t ≥ 2,8 s ist v = 0 und x = 3,92 m. Die Schnur ist locker und zieht nicht mehr. Die 4,2 N Gleitreibung wirken auch nicht mehr, weil nichts mehr gleitet. Ohne eine andere waagerechte Kraft ist auch die Haftreibung null. Würde man die Formeln einfach weiterlaufen lassen, käme heraus, dass er nach Westen zurückrutscht, und das wäre falsch.",
+   "coach": [
+    "Alles richtig und sauber begründet. Du hast die Kräfte mit Vorzeichen bilanziert, das Modell auf die Gleitphase begrenzt und den Weg über die mittlere Geschwindigkeit geprüft. Stark ist auch, dass nach dem Halt weder Gleit- noch Haftreibung wirkt.\n\nNach meiner Bewertung beherrschst du „Geradlinige Bewegung mit Reibung modellieren“, und das ist gespeichert.\n\n**2 Karteikarten** dieser Einheit sind fällig. Danach käme „Physik im Straßenverkehr: Sicherheitsabstände bewerten“. Möchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "30ddb2d7-b991-55fe-9e74-37ffe1048f9f",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4a2bf015-052b-4af0-aed7-324259fa1a8a"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 6.1
+   }
+  }
+ ]
+}

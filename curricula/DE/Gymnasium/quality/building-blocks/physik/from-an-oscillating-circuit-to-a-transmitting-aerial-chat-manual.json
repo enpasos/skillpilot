@@ -1,0 +1,1316 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "b3b985df-5fde-51f0-bb7a-74bb5b3aae0d",
+ "label": "from-an-oscillating-circuit-to-a-transmitting-aerial",
+ "title": "Vom Schwingkreis zur Sendeantenne",
+ "taskId": "591bc7b2-3dc6-5a1a-8510-86d2acff9cf7",
+ "contentSha256": "sha256:bf567e012f33399e6f48135331a252af3be363e90dfbb5183d1d29fff219c903",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adf5faf445dbe0bd9ba344c1d6239d87e89da4956024d1a5490d93690acd86f9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-cc27972b",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "locating-signals-in-an-mri-scanner",
+   "work-and-heat-during-gas-compression",
+   "the-lifetime-and-fate-of-a-star",
+   "from-an-oscillating-circuit-to-a-transmitting-aerial"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-cc27972b/manual/walk-manual-transcript-71.json",
+   "finalSha256": "sha256:37dc58a8543fc60322f4cb83e78dcb800f9d4c50d731ce8158ef945b32cd6a2c",
+   "sha256": "sha256:f322f4ed30919d5f21ec25d5f422a4c6ff5c081257a2ebd575d145367da46148",
+   "bytes": 269517,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 122,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 55,
+   "firstGoalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 54
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+     "completed": true,
+     "turn": 58,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+     "completed": true,
+     "turn": 64,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5da7d4d0-878e-44fd-b398-1b1de8b636a4",
+     "completed": true,
+     "turn": 67,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 61,
+   "conversation": 7,
+   "stoppedAtGoalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 62,
+   "newLearningSession": true,
+   "resumedAtGoalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "591bc7b2-3dc6-5a1a-8510-86d2acff9cf7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f41782dc4ae16b57fa2bda2c4c8653eb27877b4eaec57ae6ee1973877127346c",
+    "rubricRevision": "sha256:fb06e9ac70e8e655047177b01fdc859384995545e79871ffbc56429d2c35e8ce",
+    "fingerprint": "sha256:4c362d116e919904ee27ba7e44ea309fa0f06b6ff54123f7622390f4996864b6",
+    "passedAt": "2026-12-28T02:39:02.125369Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 68,
+   "taskCoverage": 0.968,
+   "handedInTurn": 69,
+   "evaluatedInTurn": 69,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 69,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 69,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:f41782dc4ae16b57fa2bda2c4c8653eb27877b4eaec57ae6ee1973877127346c",
+    "rubricRevision": "sha256:fb06e9ac70e8e655047177b01fdc859384995545e79871ffbc56429d2c35e8ce",
+    "fingerprint": "sha256:4c362d116e919904ee27ba7e44ea309fa0f06b6ff54123f7622390f4996864b6",
+    "passedAt": "2026-12-28T02:39:02.125369Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+   "toTitle": "Schwingungsgleichung lösen",
+   "to": {
+    "outside": true
+   },
+   "turn": 70,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 54,
+   "goalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 60,
+   "goalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 65,
+   "goalId": "5da7d4d0-878e-44fd-b398-1b1de8b636a4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 68,
+   "goalId": "591bc7b2-3dc6-5a1a-8510-86d2acff9cf7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 70,
+   "goalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:35:38.174Z",
+   "endedAt": "2026-12-28T02:36:54.688Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T02:36:55.462Z",
+   "endedAt": "2026-12-28T02:39:42.192Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ffbbf243-c2eb-4330-b050-837de994c130": "Elektromagnetische Felder im Maxwell-Überblick beschreiben",
+  "91f1838c-80fc-55f5-ac30-e7d1498fccee": "Rückkopplungsprinzip elektromagnetischer Schwingungen erklären",
+  "5da7d4d0-878e-44fd-b398-1b1de8b636a4": "Hertz'schen Dipol als Grenzfall des Schwingkreises deuten",
+  "591bc7b2-3dc6-5a1a-8510-86d2acff9cf7": "Vom Schwingkreis zur Sendeantenne",
+  "b2fb9a25-4d26-5cf2-a917-823909dcb6bd": "Schwingungsgleichung lösen",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3",
+  "5f97952e-5ac9-5749-94d0-d1dc50dda358": "Sinusförmige Wechselgrößen mit Zeigerdiagrammen beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.9955,
+  "learnerUsd": 0.1604,
+  "totalUsd": 1.1559
+ },
+ "startedAt": "2026-12-28T02:35:38.174Z",
+ "finishedAt": "2026-12-28T02:39:42.192Z",
+ "transcript": [
+  {
+   "index": 54,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektromagnetische Felder im Maxwell-Überblick beschreiben\n\n**Die Leitfrage:** Ein Plattenkondensator wird geladen. Durch den Luftspalt fließt keine Ladung. Welche Felder gibt es an den Platten, am Draht und im Spalt?\n\n## Vier Regeln in Worten\n\n1. **Ladungen sind Quellen des elektrischen Felds.** Feldlinien beginnen an positiven Ladungen (Quellen) und enden an negativen (Senken). Im Kondensator laufen sie von der positiven zur negativen Platte.\n2. **Das Magnetfeld hat keine Quellen.** Seine Feldlinien haben weder Anfang noch Ende. Zerbrichst du einen Magneten, hat jedes Stück wieder beide Pole.\n3. **Ein sich änderndes Magnetfeld hat einen elektrischen Wirbel um sich.** Ändert sich der magnetische Fluss durch eine Fläche, läuft um sie ein elektrisches Feld. Dafür braucht es keine Ladung als Quelle.\n4. **Magnetische Wirbel haben zwei Ursachen:** einen Strom und ein sich änderndes elektrisches Feld. Deshalb läuft beim Laden auch um den Spalt ein Magnetfeld.\n\n**Zusammenspiel:** Bei Wechselspannung ändert sich das elektrische Feld im Spalt ständig. Dazu gehört ein magnetischer Wirbel, der sich ebenfalls ändert, und dazu wieder ein elektrischer. So kann sich eine Störung auch durch leeren Raum ausbreiten, etwa als Licht.\n\n**Häufiger Irrtum:** „Ein starkes elektrisches Feld erzeugt ein Magnetfeld.“ Ist der Kondensator fertig geladen, ist das Feld stark, aber konstant, und der Wirbel ist verschwunden. Es zählt die **Änderung**.\n\nFrag nach, wenn etwas unklar ist. Sonst probier es selbst:\n\n## Was verrät eine Hülle über ihren Inhalt?\n\nEine verschlossene Pappschachtel stört elektrische und magnetische Felder nicht. Der elektrische Fluss ist wie der magnetische Fluss gebildet, nur mit dem elektrischen Feld. In einer Zeichnung steht jede Linie eines Felds für gleich viel Fluss.\n\n**a)** Aus der Schachtel treten 14 elektrische Feldlinien aus, 6 treten ein. Vom Magnetfeld treten 9 Linien aus und 9 ein. Was folgt für die Ladung in der Schachtel? Kannst du entscheiden, ob ein Magnet darin liegt?\n\n**b)** In einem anderen Versuch steht ein Magnetfeld senkrecht auf einer Kreisfläche. Es ist überall auf der Fläche gleich stark. Der ganze Aufbau ist kreissymmetrisch. Die Flussdichte B ändert sich in jedem Abschnitt gleichmäßig:\n\n| Zeitabschnitt | B am Anfang | B am Ende |\n|---|---|---|\n| 0 bis 2 ms | 0 mT | 40 mT |\n| 2 bis 5 ms | 40 mT | 40 mT |\n| 5 bis 6 ms | 40 mT | 0 mT |\n\nIn welchen Abschnitten läuft ein elektrisches Feld um die Kreisfläche? Wann ist es am stärksten? Vergleiche auch die Umlaufrichtungen.\n\n**c)** Jonas zeichnet eine geschlossene Hülle um einen Magneten. Er zählt 11 austretende und 7 eintretende Feldlinien. Er behauptet: „Der Nordpol dieses Magneten ist stärker als sein Südpol.“ Finde den Fehler.\n\n**d)** Eine Sonde misst das Magnetfeld entlang eines geschlossenen Wegs. Die Messung zeigt: Das Feld läuft um die Fläche herum, die der Weg umrandet. Durch diese Fläche fließt keine Ladung. Lea folgert: „In der Fläche ist das elektrische Feld sehr stark.“ Was folgt wirklich? Später ändert sich auch der magnetische Fluss durch eine Fläche in der Nähe. Welche Regel kommt dann hinzu?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91f1838c-80fc-55f5-ac30-e7d1498fccee"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Elektromagnetische Felder im Maxwell-Überblick beschreiben\n\nEs geht um die vier **Maxwell-Gleichungen** in Worten, ohne Herleitung: Woher kommen elektrische und magnetische Felder, und wie wirken sie zusammen? Das führt dich weiter in Richtung Schwingkreis und Sendeantenne.\n\n**Unser Versuch:** Ein anfangs ungeladener Plattenkondensator wird 3,0 µs lang mit dem konstanten Strom I = 2,0 mA geladen. Durch den Luftspalt zwischen den Platten fließt keine Ladung.\n\n**Was vermutest du?** Welche Felder gibt es während des Ladens\n\n1. zwischen den Platten,\n2. rund um den Zuleitungsdraht,\n3. rund um den Spalt?\n\nSchreib bei jedem kurz dazu, wodurch das Feld deiner Meinung nach entsteht. Es muss noch nicht stimmen. Wenn dir das Thema neu ist, sag einfach „erklär mal“, dann gehen wir die vier Regeln zuerst an diesem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91f1838c-80fc-55f5-ac30-e7d1498fccee"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute: Zwischen den Platten ist ein elektrisches Feld von den Ladungen auf den Platten, das beim Laden stärker wird, und um den Zuleitungsdraht ein kreisförmiges Magnetfeld durch den Strom. Um den Spalt gibt es glaube ich auch ein Magnetfeld, obwohl dort keine Ladung fließt, vielleicht weil sich das elektrische Feld ändert.",
+   "coach": [
+    "Das passt in allen drei Punkten, auch deine Vermutung zum Spalt.\n\n- **Zwischen den Platten:** Die Ladungen sind die **Quellen** (positive Platte) und **Senken** (negative Platte) des elektrischen Felds. Mit der Ladung wächst auch das Feld.\n- **Um den Draht:** Der Leitungsstrom erzeugt einen **magnetischen Wirbel**.\n- **Um den Spalt:** Ja, das sich ändernde elektrische Feld gehört zu einem magnetischen Wirbel, ganz ohne fließende Ladung.\n\nDamit hast du zwei der vier Regeln im Kern erfasst: Ladungen als Quellen des elektrischen Felds, und Magnetwirbel durch Ströme und sich ändernde elektrische Felder. Die anderen beiden kannst du auch erst einmal selbst vermuten:\n\n**A) Magnet in einer Hülle:** Du legst gedanklich eine geschlossene Hülle nur um den **Nordpol-Teil** eines Stabmagneten, sodass die Hülle mitten durch den Magneten geht. Treten insgesamt mehr magnetische Feldlinien aus als ein, weniger, oder gleich viele? Warum?\n\n**B) Ohne Ladungen:** Ein Magnetfeld durch eine Kreisfläche wird gleichmäßig stärker. Entsteht dabei ein elektrisches Feld? Wenn ja, wie verläuft es, und worin unterscheidet es sich vom Feld zwischen deinen Kondensatorplatten? (Denk an die Induktion.)"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A)** Ich glaube, es treten gleich viele Feldlinien aus wie ein. Magnetfeldlinien sind geschlossen: Außen gehen sie aus dem Nordpol heraus, aber im Inneren des Magneten laufen sie vom Südpol zum Nordpol weiter. Da die Hülle durch den Magneten geht, kommen dort genauso viele Linien hinein, wie außen herausgehen. Insgesamt ist der Fluss durch die Hülle also null. Einen einzelnen Nordpol als \"magnetische Ladung\" gibt es anscheinend nicht.\n\n**B)** Ja, es entsteht ein elektrisches Feld, denn in einer Leiterschleife um die Fläche würde eine Spannung induziert. Ich denke, das Feld ist auch ohne Schleife da. Die Feldlinien sind geschlossene Kreise um das sich ändernde Magnetfeld, die Richtung ergibt sich nach der Lenzschen Regel. Der Unterschied zum Kondensator: Dort beginnen die Linien auf der positiven Platte und enden auf der negativen, hier haben sie keinen Anfang und kein Ende, weil keine Ladungen als Quellen da sind.",
+   "coach": [
+    "Beides stimmt, und gut begründet.\n\n- **A:** Die Bilanz ist null, weil das Magnetfeld **quellenfrei** ist. Das gilt für jede geschlossene Hülle, egal wo du sie durch den Magneten legst.\n- **B:** Das elektrische **Wirbelfeld** ist auch ohne Leiterschleife da. Die Schleife macht es nur über die induzierte Spannung nachweisbar.\n\nJetzt hast du alle vier Regeln einzeln beisammen. Es fehlt noch, wie sie **zusammenwirken**:\n\nDu schließt den Kondensator an eine schnelle **Wechselspannung** an. Beschreibe Schritt für Schritt, was rund um den Spalt aus den Feldern wird. Womit beginnt es, was folgt daraus, und was daraus wieder?\n\nUnd weiter gedacht: Kann eine solche Störung auch weit weg im leeren Raum weiterlaufen, wo es weder Ladungen noch Ströme gibt? Begründe mit deinen Regeln."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Rund um den Spalt, Schritt für Schritt:**\n\n1. Die Wechselspannung lädt den Kondensator ständig um. In den Zuleitungen fließt ein Wechselstrom, und auf den Platten ändern sich Ladung und Vorzeichen.\n2. Dadurch ändert sich das elektrische Feld zwischen den Platten periodisch.\n3. Das sich ändernde E-Feld erzeugt ein magnetisches Wirbelfeld um den Spalt. Weil die Änderung selbst nicht gleichmäßig ist (sinusförmig), ändert sich auch dieses B-Feld ständig.\n4. Das sich ändernde B-Feld erzeugt wieder ein elektrisches Wirbelfeld. Das ändert sich auch und erzeugt wieder ein magnetisches Wirbelfeld, und so weiter.\n\n**Im leeren Raum:** Ja, ich denke, die Störung kann weiterlaufen. Für die beiden Wirbelregeln braucht man dort weder Ladungen noch Ströme: Ein sich änderndes E-Feld reicht für ein B-Feld, und ein sich änderndes B-Feld reicht für ein E-Feld. Die beiden erzeugen sich also gegenseitig immer ein Stück weiter außen. Weil es dort keine Quellen gibt, sind die Feldlinien geschlossen. Das müsste dann eine elektromagnetische Welle sein, wie Licht oder Funk.\n\nKurz geprüft: Bei Gleichspannung würde nach dem Aufladen nichts mehr passieren, weil sich nichts ändert. Es braucht also wirklich die Änderung.\n\nEine Frage habe ich noch: Warum strahlt dann ein normaler Kondensator am Netz (50 Hz) nicht merklich ab? Liegt das an der niedrigen Frequenz?",
+   "coach": [
+    "Stark beschrieben. In meiner Einschätzung beherrschst du dieses Lernziel, und es ist **als gemeistert gespeichert**. Du hast alle vier Regeln richtig eingeordnet und zu einer Welle verknüpft. Auch dein Gleichspannungs-Test trifft den Kern.\n\nEine kleine Schärfung: Die Schritte 3 und 4 sind eine gute Denkhilfe, aber keine zeitliche Abfolge. E- und B-Feld sind gekoppelt, und in einer frei laufenden Welle erreichen sie ihr Maximum sogar gleichzeitig.\n\n**Zu deinem 50-Hz-Kondensator:** Ja, die niedrige Frequenz ist der Hauptgrund.\n\n- Die Wellenlänge ist λ = c/f ≈ 6000 km. Gegen diese Länge ist der Kondensator winzig. Seine entgegengesetzten Ladungen heben sich in ihrer Wirkung nach außen fast auf, bevor sich eine nennenswerte Welle ablösen kann.\n- Die abgestrahlte Leistung eines kleinen Dipols wächst bei gleicher Ladungsamplitude mit f⁴. Zwischen 50 Hz und 100 MHz (UKW-Radio) liegt dadurch ein Faktor von rund 10²⁵.\n- Auch die Bauform zählt: Beim Plattenkondensator bleibt das E-Feld fast ganz zwischen den engen Platten. Eine Antenne ist dagegen „offen“ gebaut.\n\nAußerdem sind für dich **3 Karteikarten** aus dieser Einheit fällig. Die würde ich zuerst machen. Danach wäre als nächstes Thema das **Rückkopplungsprinzip elektromagnetischer Schwingungen** dran.\n\nPasst es, mit den Karten weiterzumachen, oder möchtest du noch bei Fragen zu den Maxwell-Gleichungen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ffbbf243-c2eb-4330-b050-837de994c130",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "91f1838c-80fc-55f5-ac30-e7d1498fccee"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **3 fälligen Karten** zu „Vom Schwingkreis zur Sendeantenne“ sind bereit. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder „weiter“, dann geht es mit dem Rückkopplungsprinzip weiter. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "b3b985df-5fde-51f0-bb7a-74bb5b3aae0d",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 56,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten sind für heute erledigt.\n\nDein aktives Lernziel: Rückkopplungsprinzip elektromagnetischer Schwingungen erklären\n\nEin echter Schwingkreis verliert ständig Energie, durch den Widerstand und bei einem Sender auch durch die abgestrahlte Welle. Trotzdem sendet ein Radiosender stundenlang. Wie geht das?\n\n**Unser Beispiel:** Ein Schwingkreis schwingt mit der Periodendauer T = 1,0 µs. Zu Beginn speichert er 20 nJ, und in jeder Periode gehen 10 % der jeweils vorhandenen Energie verloren. Die Schwingung soll mit gleicher Amplitude weiterlaufen. Dafür steht dir eine Batterie mit einem Verstärker zur Verfügung.\n\n**Deine erste Idee:**\n\n1. Wie viel Energie muss man in der ersten Periode nachliefern?\n2. Wann im Schwingungsablauf sollte der Nachschub kommen, und was könnte passieren, wenn er zum falschen Zeitpunkt kommt?\n3. Wer könnte dem Verstärker „sagen“, wann dieser Zeitpunkt ist?\n\nEin Vergleich mit einer Schaukel kann helfen. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91f1838c-80fc-55f5-ac30-e7d1498fccee"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 60
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5da7d4d0-878e-44fd-b398-1b1de8b636a4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Beim nächsten Mal starten wir beim **Rückkopplungsprinzip**. Deine Maxwell-Gleichungen sind als gemeistert gespeichert.\n\nZum Weitermachen wählst du auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls die Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Rückkopplungsprinzip elektromagnetischer Schwingungen erklären**\n\nEs gehört zur Einheit „Vom Schwingkreis zur Sendeantenne“. Ein Sender soll dauerhaft schwingen, ein echter Schwingkreis verliert aber ständig Energie.\n\n**Unser Beispiel:** Ein Schwingkreis hat die Kapazität $C = 2{,}5\\,\\text{nF}$ und die Periodendauer $T = 1{,}0\\,\\mu\\text{s}$. Am Kondensator liegen anfangs maximal $4{,}0\\,\\text{V}$ an, er speichert also\n\n$$E = \\tfrac12 C U^2 = 20\\,\\text{nJ}.$$\n\nIn jeder Periode gehen 10 % der jeweils vorhandenen Energie verloren. Nach einer Periode sind noch $18\\,\\text{nJ}$ da, nach zwei Perioden $16{,}2\\,\\text{nJ}$. Die Schwingung klingt ab.\n\n**Wie könnte man sie trotzdem dauerhaft aufrechterhalten?** Überlege dabei:\n\n1. Woher kommt die fehlende Energie, und wie viel braucht man je Periode?\n2. Wann muss sie zugeführt werden, und wer oder was gibt diesen Zeitpunkt vor?\n\nSchreib einfach deine erste Idee auf, auch wenn sie unvollständig ist. Wenn dir das Thema neu ist, sag „Erklär es mir“, dann gehen wir es zusammen an diesem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5da7d4d0-878e-44fd-b398-1b1de8b636a4"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die fehlende Energie kommt aus einer Gleichspannungsquelle, pro Periode müssen 10 % der vorhandenen Energie nachgeliefert werden, bei 20 nJ also 2 nJ (im Mittel 2 nJ pro 1,0 µs, das sind 2 mW). Zugeführt werden muss sie im richtigen Takt, wie beim Anschubsen einer Schaukel, und den Zeitpunkt sollte die Schwingung selbst vorgeben, zum Beispiel indem sie über eine zweite Spule einen elektronischen Schalter (Transistor) steuert.",
+   "coach": [
+    "Das ist eine sehr gute erste Idee, und sie trifft den Kern:\n\n- **Energie:** Sie kommt aus der Gleichspannungsquelle. 2 nJ je 1,0 µs sind im Mittel tatsächlich 2 mW.\n- **Takt:** Die Schwingung gibt den Zeitpunkt selbst vor. Ein kleiner Teil ihres Signals steuert über die zweite Spule den Transistor. Genau das heißt **Rückkopplung**, und die ganze Schaltung heißt **Oszillator**.\n\nJetzt wende das allein auf einen neuen Fall an.\n\n### Warum verstummt der Metallsucher nicht?\n\nDie Suchspule eines Metallsuchers gehört zu einem Schwingkreis. Schaltet man den Verstärker ab, misst man zu Beginn aufeinanderfolgender Perioden diese Energien im Kreis. Die Werte sind für die Aufgabe erfunden.\n\n| Beginn der Periode | 1 | 2 | 3 |\n|---|---|---|---|\n| Energie | $40{,}0\\,\\text{nJ}$ | $32{,}0\\,\\text{nJ}$ | $25{,}6\\,\\text{nJ}$ |\n\n**a)** Welcher Anteil geht je Periode verloren? Wie viel Energie muss der eingeschaltete Verstärker je Periode liefern, damit der Kreis zu Beginn jeder Periode $40{,}0\\,\\text{nJ}$ hat?\n\n**b)** Liegt Metall unter der Spule, gehen je Periode $25\\,\\%$ verloren. Der Verstärker liefert je Periode weiter so viel Energie wie in a). Welche Energie hat der Kreis nach langer Zeit zu Beginn jeder Periode?\n\n**c)** Ben schlägt vor: „Wenn der Kreis einmal schwingt, ersetzen wir den Verstärker durch einen Draht, der das Signal zurückführt. Das spart die Batterie.“ Beim Austausch sind im Kreis $40{,}0\\,\\text{nJ}$ gespeichert. Ohne Metall verliert der Kreis mit dem Draht je Periode mindestens $20\\,\\%$ der zu Beginn der jeweiligen Periode vorhandenen Energie. Beurteile Bens Vorschlag für diesen Fall. Wie viel Energie ist nach drei Perioden höchstens noch da?\n\n**d)** Mira lässt den Verstärker von einer eigenen Uhr auslösen, genau alle $20{,}0\\,\\mu\\text{s}$. Das passt zuerst zum Kreis. Nähert sich ein Eisenstück, steigt die Periodendauer des Kreises auf $20{,}2\\,\\mu\\text{s}$. Nimm an, dass der schwache Nachschub die Periodendauer des Kreises nicht merklich ändert. Nach wie vielen Perioden ungefähr kommt der Nachschub um eine halbe Periode falsch? Erkläre, was eine Rückkopplung hier besser macht.\n\nSchick mir deine Lösungen mit kurzen Begründungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Verlust je Periode: (40,0 − 32,0)/40,0 = 20 %. Probe: (32,0 − 25,6)/32,0 = 20 %, passt. Damit zu Beginn jeder Periode wieder 40,0 nJ da sind, muss der Verstärker genau den Verlust ersetzen, also **8,0 nJ je Periode**.\n\n**b)** Nach langer Zeit ändert sich die Energie von Periode zu Periode nicht mehr, Verlust und Nachschub sind dann gleich groß:\n0,25 · E = 8,0 nJ, also **E = 32 nJ**.\nProbe: 32 − 8 + 8 = 32. Ist E größer, geht mehr als 8 nJ verloren, ist E kleiner, weniger. Deshalb pendelt sich der Wert dort ein. Die Schwingung bleibt also erhalten, nur schwächer.\n\n**c)** Bens Vorschlag funktioniert nicht. Der Draht gibt zwar den richtigen Takt zurück, hat aber keine Energiequelle und kann die Verluste nicht ersetzen. Die Schwingung klingt ab. Nach drei Perioden sind höchstens\n40,0 nJ · 0,80³ = **20,48 nJ ≈ 20,5 nJ**\nübrig, also nur noch etwa die Hälfte. Rückkopplung braucht beides: das zurückgeführte Signal für den Takt und den Verstärker mit Batterie für die Energie.\n\n**d)** Pro Periode verschiebt sich der Nachschub gegenüber dem Kreis um 20,2 µs − 20,0 µs = 0,2 µs. Eine halbe Periode sind 10,1 µs.\nn = 10,1 µs / 0,2 µs = 50,5, also nach **ungefähr 50 Perioden** (etwa 1 ms).\nDann kommt der Schub gegenphasig und bremst die Schwingung, statt sie anzutreiben, wie beim Anschubsen einer Schaukel im falschen Moment. Bei einer Rückkopplung löst der Kreis den Nachschub selbst aus. Wird seine Periode 20,2 µs, kommt auch der Nachschub alle 20,2 µs und bleibt im Takt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig. Das Lernziel „Rückkopplungsprinzip elektromagnetischer Schwingungen erklären“ ist damit gemeistert und gespeichert.**\n\n- **a)** 20 % Verlust und 8,0 nJ Nachschub stimmen, mit sinnvoller Probe am zweiten Schritt.\n- **b)** 32 nJ ist korrekt. Stark ist deine Begründung, warum sich die Energie dort einpendelt: Oberhalb geht mehr verloren als nachkommt, unterhalb weniger.\n- **c)** Du trennst sauber zwischen Takt und Energie. 20,48 nJ ist genau die verlangte Obergrenze.\n- **d)** 50,5, also rund 50 Perioden oder etwa 1 ms, stimmt. Genauer gesagt kommt der Schub der Uhr dann eine halbe Periode *zu früh*, weil der Kreis langsamer geworden ist.\n\nAls Nächstes käme **„Hertz’schen Dipol als Grenzfall des Schwingkreises deuten“**: wie aus dem Schwingkreis eine Antenne wird, die Wellen abstrahlt.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Rückkopplung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5da7d4d0-878e-44fd-b398-1b1de8b636a4"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Hertz'schen Dipol als Grenzfall des Schwingkreises deuten**\n\nJetzt geht es darum, wie aus dem Schwingkreis eine Antenne wird.\n\n**Unser Beispiel:** Zwei gerade Metallarme stehen übereinander, mit einem schmalen Spalt dazwischen. Zusammen sind sie $1{,}0\\,\\text{m}$ lang, außen sitzt an jedem Arm eine kleine Metallkugel. In der Mitte speist ein Oszillator Wechselstrom mit $f = 15\\,\\text{MHz}$ ein.\n\nDu siehst hier weder einen Kondensator noch eine Spule. **Wie kann das trotzdem ein Schwingkreis sein, und warum sendet er?** Überlege dabei:\n\n1. Wo könnten hier elektrische und magnetische Feldenergie stecken?\n2. Was unterscheidet diese Anordnung von einem gewöhnlichen, „geschlossenen“ Schwingkreis, wenn es um das Abstrahlen geht?\n\nSchreib deine erste Idee auf, auch wenn sie lückenhaft ist. Oder sag „Erklär es mir“, dann gehen wir es zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5da7d4d0-878e-44fd-b398-1b1de8b636a4",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5da7d4d0-878e-44fd-b398-1b1de8b636a4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5da7d4d0-878e-44fd-b398-1b1de8b636a4",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5da7d4d0-878e-44fd-b398-1b1de8b636a4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Arme wirken wie ein aufgebogener Kondensator (das elektrische Feld zwischen den geladenen Enden steckt voller Energie) und zugleich wie eine kleine Spule (der Strom in den Stäben erzeugt ein Magnetfeld). Weil die Felder hier weit in den Raum hinausreichen, statt zwischen Platten und in der Spule eingesperrt zu sein, kann sich ein Teil davon bei der schnellen Schwingung ablösen und als Welle davonlaufen.",
+   "coach": [
+    "Sehr gut, das ist schon der Kern: Die Arme haben eine Kapazität und eine Induktivität, auch ohne eigene Bauteile. Und weil die Felder weit in den Raum reichen, ist der Dipol der Grenzfall eines **ganz offenen Schwingkreises**.\n\nJetzt wende das auf neue Fälle an.\n\n### Kann ein Drahtring ohne zusätzliche Spule schwingen?\n\nEin $0{,}60\\,\\text{m}$ langer Draht ist zu einem fast geschlossenen Ring gebogen. An seinen Enden sitzen zwei kleine Metallplatten. Sie stehen sich im Abstand von $2\\,\\text{mm}$ gegenüber. Der Ring wird mit $f = 50\\,\\text{MHz}$ zum Schwingen gebracht. Rechne mit $c = 3{,}00 \\cdot 10^8\\,\\text{m/s}$.\n\n**a)** In einem Moment sind die Platten entgegengesetzt geladen, und es fließt kein Strom. Kurz darauf fließt Strom durch den Ring. Wo steckt in beiden Momenten Feldenergie? Mia meint: „Ohne eine zusätzliche Spule kann der Ring keine magnetische Energie speichern.“ Prüfe ihre Aussage.\n\n**b)** Bestimme die Wellenlänge und vergleiche sie mit der Drahtlänge. Nach welchem Anteil einer Periode kommt eine Feldänderung in $1{,}5\\,\\text{m}$ Entfernung an?\n\n**c)** Für einen geraden Dipol von $0{,}50\\,\\text{m}$ Gesamtlänge vereinbaren wir: Er gilt als kurz, wenn seine Länge höchstens ein Zwanzigstel der Wellenlänge beträgt. Bis zu welcher Frequenz gilt er als kurz?\n\n**d)** Tom schließt diesen Dipol an eine Batterie mit $12\\,\\text{V}$ an. Er sagt: „Die beiden Hälften laden sich auf. Also gibt es ein elektrisches Feld, und der Dipol sendet dauerhaft.“ Beurteile beide Teile seiner Aussage.\n\nSchick mir deine Lösungen mit kurzen Begründungen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5da7d4d0-878e-44fd-b398-1b1de8b636a4",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** *Platten geladen, kein Strom:* Die Energie steckt im elektrischen Feld, vor allem zwischen den beiden Platten (dort liegen sie nur 2 mm auseinander).\n*Kurz darauf fließt Strom:* Um den Draht entsteht ein Magnetfeld, und ein Teil der Energie (oder kurz danach die ganze) steckt jetzt darin.\nMia hat **nicht recht**. Jeder stromdurchflossene Leiter hat ein Magnetfeld und damit eine Induktivität. Der Ring wirkt wie eine Spule mit nur einer Windung. Eine zusätzliche Spule würde die Induktivität nur vergrößern.\n\n**b)** λ = c/f = 3,00·10⁸ m/s / 50·10⁶ Hz = **6,0 m**\nDer Draht ist mit 0,60 m nur ein Zehntel der Wellenlänge.\nPeriode: T = 1/f = 20 ns\nLaufzeit: t = 1,5 m / (3,00·10⁸ m/s) = 5,0 ns, also **T/4**.\nProbe: 1,5 m ist auch ein Viertel von 6,0 m, passt.\n\n**c)** l ≤ λ/20, also λ ≥ 20 · 0,50 m = 10 m\nf = c/λ ≤ 3,00·10⁸ m/s / 10 m = **30 MHz**\nBis 30 MHz gilt er als kurz, denn eine kleinere Frequenz bedeutet eine größere Wellenlänge.\n\n**d)** *Erster Teil richtig:* Beim Anschließen fließt kurz Strom, die eine Hälfte lädt sich positiv auf, die andere negativ. Dazwischen gibt es ein elektrisches Feld.\n*Zweiter Teil falsch:* Danach fließt kein Strom mehr und das Feld bleibt konstant. Es ist ein statisches Feld, da löst sich nichts ab. Zum dauerhaften Senden müssen die Ladungen ständig hin und her beschleunigt werden, damit sich die Felder ändern, also braucht man Wechselspannung. Höchstens beim Ein- oder Ausschalten gibt es einen ganz kurzen Störimpuls.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Das Lernziel „Hertz'schen Dipol als Grenzfall des Schwingkreises deuten“ ist damit gemeistert und gespeichert.**\n\n- **a)** Elektrische Energie bei den geladenen Platten, magnetische beim Strom im Draht. Mia hast du sauber widerlegt: Der Ring hat auch ohne zusätzliche Spule eine Induktivität.\n- **b)** $\\lambda = 6{,}0\\,\\text{m}$, der Draht ist ein Zehntel davon, und die Änderung kommt nach $T/4$ an. Deine Probe über die Wellenlänge ist elegant.\n- **c)** $30\\,\\text{MHz}$ stimmt, und die Richtung der Ungleichung hast du richtig begründet.\n- **d)** Du trennst richtig zwischen „es gibt ein Feld“ und „es wird dauerhaft gesendet“. Auch der kurze Impuls beim Ein- und Ausschalten ist ein guter Punkt.\n\nAls Nächstes käme der Abschluss der Einheit: die **Prüfungsaufgabe „Vom Schwingkreis zur Sendeantenne“**. Die bearbeitest du allein, ohne Hinweise, und gibst einmal vollständig ab. Danach bekommst du Punkte und eine Rückmeldung.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Dipol?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5da7d4d0-878e-44fd-b398-1b1de8b636a4",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5da7d4d0-878e-44fd-b398-1b1de8b636a4",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "591bc7b2-3dc6-5a1a-8510-86d2acff9cf7"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Vom Schwingkreis zur Sendeantenne**\n\nDas ist eine Prüfungsaufgabe mit **maximal 20 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\nEine Funkbake sendet ein gleichmäßiges Signal. In unserem Modell besteht ihre Antenne aus zwei geraden Metallstäben auf einer gemeinsamen Achse. Die äußeren Enden sind frei. Die beiden inneren Enden sind jeweils mit einem Ausgang des Schwingungserzeugers (Oszillators) verbunden.\n\n### A1. Vom Kreis zu den Stäben (4 Punkte)\nEin Schüler kennt nur einen Schwingkreis aus einer Spule und einem Plattenkondensator.\n- Zeige ihm mit einer Skizze oder in Worten, wie du diesen Kreis im Gedankenexperiment schrittweise in die Antenne überführst.\n- Was übernimmt dort beim Speichern der Feldenergie die Aufgaben von Kondensator und Spule?\n\nDie Antenne ist insgesamt viel kürzer als die Wellenlänge des Signals. Nimm eine ideale sinusförmige Schwingung an.\n- Beschreibe für zwei verschiedene Zeitpunkte deiner Wahl innerhalb einer Periode jeweils die Ladung der beiden Stäbe und den Strom an der Einspeisung in der Mitte.\n- Erkläre, wie die Antenne Energie in den Raum abgibt.\n\n### A2. Vom Sender ins Vakuum (8 Punkte)\n- Wie kann sich das Signal auch im Vakuum ausbreiten?\n- Erkläre am Sender und im Raum davor, wie die vier Aussagen von Maxwell zusammenspielen.\n- Gehe auf Quellen und Wirbel beider Felder ein.\n\nEine Beschreibung ohne Formeln genügt.\n\n### A3. Der verdeckte Schalter (4 Punkte)\nIm Schwingungserzeuger misst ein Sensor den Wechselstrom im Schwingkreis. Bei jedem Maximum des Strombetrags meldet er die technische Stromrichtung über einen Schalter an einen Verstärker. Dieser gibt sofort einen kurzen, schwachen Spannungsimpuls auf den Kreis. Während des Impulses wechselt der Strom seine Richtung nicht.\n- In Stellung X wirkt der Impuls auf positive Ladung in der gemeldeten Richtung.\n- In Stellung Y wirkt er in der Gegenrichtung.\n\nDie Stärke der Impulse ist einstellbar. Nach einem einzigen Startstoß gibt es keinen weiteren Antrieb außer diesen Impulsen. Trotz Verlusten bleibt die Stromamplitude im eingeschwungenen Zustand konstant.\nDer erste gemeldete Strom fließt nach rechts.\n- Erschließe die Schalterstellung und die Folge der Impulsrichtungen.\n- Begründe, wie die zeitliche Abstimmung gelingt, woher die nötige Energie kommt und wie viel der Kreis pro Periode erhalten muss.\n\n### B. Eine fremde Rechnung (4 Punkte)\nEin zweiter Sender arbeitet während einer kurzen Messung allein mit seinem Energievorrat. Dieser sinkt von 35 nJ auf 29 nJ. Der Sender gibt in dieser Zeit 4 nJ als Wärme ab. Die einzige weitere Energieabgabe ist die ausgesandte Welle.\nIm Protokoll steht\n\n$$E_\\text{Welle} = 35\\,\\text{nJ} - 29\\,\\text{nJ} = 6\\,\\text{nJ}.$$\n\n- Deute die Differenz und prüfe das Ergebnis.\n- Welcher Vorrat müsste am Ende übrig sein, damit die Angabe von 6 nJ für die Welle bei gleichem Anfangsvorrat und gleicher Wärmeabgabe stimmt?\n- Begründe deine Antwort.\n\n---\n\nEine Skizze kannst du als Foto schicken. Viel Erfolg!"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "591bc7b2-3dc6-5a1a-8510-86d2acff9cf7",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "591bc7b2-3dc6-5a1a-8510-86d2acff9cf7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "591bc7b2-3dc6-5a1a-8510-86d2acff9cf7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1. Vom Kreis zu den Stäben**\n\n*Umbau in Gedanken (Skizze in Worten):*\n1. Start: geschlossener Kreis mit Spule und Plattenkondensator.\n2. Die Spule wird abgewickelt, bis nur noch ein gerader Draht übrig ist: `Platte —— Draht —— Platte`, das Ganze noch zu einem Bügel gebogen.\n3. Die Platten werden auseinandergezogen, der Bügel wird aufgebogen.\n4. Am Ende liegt alles auf einer Geraden, die Platten schrumpfen zu den freien Stabenden: `o——— (Oszillator) ———o`\n\nDabei werden Kapazität und Induktivität kleiner, die Eigenfrequenz also höher.\n\n*Aufgaben von Kondensator und Spule:* Die beiden Stäbe mit ihren Enden bilden gegeneinander den Kondensator, das elektrische Feld zwischen ihnen reicht weit in den Raum. Die Stäbe selbst sind die „Spule“: Der Strom in ihnen erzeugt ringförmig um sie ein Magnetfeld.\n\n*Zwei Zeitpunkte* (Stäbe senkrecht, T = Periodendauer):\n- **t = 0:** Der obere Stab ist maximal positiv, der untere maximal negativ geladen. Der Strom an der Einspeisung ist null.\n- **t = T/4:** Beide Stäbe sind ungeladen. Der Strom ist maximal, die technische Stromrichtung geht vom oberen Stab durch die Einspeisung zum unteren.\n\n*Abstrahlung:* Ladungen und Strom ändern sich ständig. Die Feldänderungen breiten sich nur mit c aus. Ein Teil der weit außen liegenden Felder kann deshalb nicht mehr rechtzeitig zur Antenne zurückkehren, er löst sich ab und läuft mit seiner Energie als Welle nach außen. Diese Energie muss der Oszillator nachliefern. Weil die Antenne viel kürzer als λ ist, ist der abgestrahlte Anteil allerdings klein.\n\n**A2. Vom Sender ins Vakuum**\n\nDie vier Aussagen:\n1. **Quellen von E:** Elektrische Ladungen sind Quellen und Senken. Am Sender beginnen Feldlinien am positiven Stab und enden am negativen.\n2. **Quellen von B:** Es gibt keine. Magnetfeldlinien sind immer geschlossen.\n3. **Wirbel von E:** Ein sich änderndes Magnetfeld erzeugt ein elektrisches Wirbelfeld (Induktion).\n4. **Wirbel von B:** Ströme und sich ändernde elektrische Felder erzeugen ein magnetisches Wirbelfeld.\n\n*Am Sender:* Die wechselnden Ladungen liefern ein sich änderndes E-Feld (1), der Strom in den Stäben ein ringförmiges B-Feld um die Stäbe (4). Beide ändern sich periodisch.\n\n*Im Raum davor:* Dort gibt es weder Ladungen noch Ströme, also keine Quellen für E und B. Das sich ändernde E-Feld erzeugt B-Wirbel (4), das sich ändernde B-Feld erzeugt E-Wirbel (3). So erzeugt eine Änderung die nächste im Nachbarbereich, und die Störung wandert mit c weiter. Weit weg bestehen die elektrischen Feldlinien aus geschlossenen Schleifen, die nicht mehr an Ladungen hängen.\n\n*Vakuum:* Man braucht kein Medium, weil nichts Materielles schwingt. Es ändern sich nur die Felder, und die können auch im leeren Raum existieren.\n\n**A3. Der verdeckte Schalter**\n\n*Stellung:* **X**. Der Impuls muss positive Ladung in die Richtung schieben, in die der Strom gerade fließt. Dann führt er Energie zu. In Stellung Y würde er jedes Mal bremsen, die Schwingung würde nach dem Startstoß noch schneller abklingen und könnte nicht konstant bleiben.\n\n*Impulsfolge:* Der Strombetrag ist zweimal je Periode maximal, mit abwechselnder Richtung. Also: **rechts, links, rechts, links, …** im Abstand T/2.\n\n*Zeitliche Abstimmung:* Der Sensor liest den Zeitpunkt an der Schwingung selbst ab (Rückkopplung). Ändert sich die Periodendauer, verschieben sich die Impulse mit und bleiben im Takt.\n\n*Energie:* Sie kommt aus der Spannungsversorgung des Verstärkers, nicht aus dem Signal des Sensors, das nur steuert. Pro Periode muss der Kreis genau so viel Energie erhalten, wie er in einer Periode verliert (Wärme und abgestrahlte Welle), bei gleichen Verhältnissen also je Impuls die Hälfte. Dafür muss die Impulsstärke passend eingestellt sein.\n\n**B. Eine fremde Rechnung**\n\nDie Differenz 35 nJ − 29 nJ = 6 nJ ist die **gesamte** abgegebene Energie, also Wärme und Welle zusammen. Das Protokoll ist falsch.\n\nE_Welle = 6 nJ − 4 nJ = **2 nJ**\n\nDamit die Welle wirklich 6 nJ erhält, müsste am Ende übrig sein:\nE_Ende = 35 nJ − 4 nJ − 6 nJ = **25 nJ**\n\nProbe: 25 + 4 + 6 = 35 nJ. Begründung ist die Energieerhaltung: Ohne Nachschub muss der Anfangsvorrat gleich Restvorrat plus Wärme plus Welle sein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 20 von 20 Punkten** (nötig waren 17). Die Prüfung **„Vom Schwingkreis zur Sendeantenne“** ist damit gemeistert und gespeichert. Sehr starke Arbeit!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** Vom Kreis zu den Stäben | 4/4 | Umbau bis zum Dipol mit Einspeisung in der Mitte, beide Felder richtig zugeordnet, zwei stimmige Zeitpunkte, Abstrahlung erklärt |\n| **A2** Quellen beider Felder | 4/4 | Ladungen als Quellen und Senken, Magnetfeld quellenfrei |\n| **A2** Wirbel und Kopplung | 4/4 | Beide Wirbelaussagen richtig, Leitungsstrom und veränderliches E-Feld getrennt, Ausbreitung im Vakuum erklärt |\n| **A3** Der verdeckte Schalter | 4/4 | Stellung X, abwechselnd rechts und links, Takt über den Sensor, Energie aus der Versorgung |\n| **B** Fremde Rechnung | 4/4 | 6 nJ ist die gesamte Abnahme, die Welle erhält 2 nJ, nötiger Endstand 25 nJ |\n\n**Zum Vergleich mit der Musterlösung** (zwei Feinheiten ohne Abzug):\n- **A1:** Die Musterlösung sagt ausdrücklich, dass der gestreckte Leiter *in der Mitte getrennt* und jede Seite an einen Ausgang des Oszillators angeschlossen wird. Bei dir steckt das in der Skizze; in einer Klausur würde ich es als eigenen Schritt hinschreiben.\n- **A3:** Sicher ist nur, dass beide Impulse *zusammen* den Verlust einer Periode ersetzen. „Je Impuls die Hälfte“ gilt unter deiner Zusatzannahme gleicher Verhältnisse.\n\nDamit sind **alle 18 Lernziele in deinem aktuellen Schwerpunkt** gemeistert. Die Abfrage der Lernkarten dieser Einheit ist erst morgen möglich, weil die Karten heute schon dran waren.\n\nMöchtest du jetzt einen neuen Lernbereich aussuchen? Oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "591bc7b2-3dc6-5a1a-8510-86d2acff9cf7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "591bc7b2-3dc6-5a1a-8510-86d2acff9cf7",
+      "expectedStateVersion": 64,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "591bc7b2-3dc6-5a1a-8510-86d2acff9cf7",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 18.4
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Rückmeldung, das freut mich! Den Schritt mit dem in der Mitte getrennten Leiter schreibe ich beim nächsten Mal ausdrücklich hin.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Zeigst du mir, welche neuen Lernbereiche es gibt? Wenn du einen empfiehlst, nehme ich den.",
+   "coach": [
+    "Ich habe dir das Lernziel „Schwingungsgleichung lösen“ eingestellt und lade jetzt noch das Bild dazu.",
+    "Gern. Diese Lernbereiche stehen zur Wahl:\n\n- **Nachrichtenübertragung** (meine Empfehlung)\n- Bildgebung mit Magnetfeldern und Schall\n- Wärme und Entropie\n- Sternbeobachtung\n- Sterne und ihre Planeten\n- Eine Fahrt aus Messdaten vorhersagen\n\nAußerdem kannst du den Schwerpunkt ganz weit fassen (Physik, Sekundarstufe II oder die Erweiterungen).\n\nIch habe **Nachrichtenübertragung** eingestellt, weil sie direkt an Schwingkreis und Antenne anschließt. Du hast dort schon 18 von 32 Lernzielen geschafft.\n\n**Dein aktives Lernziel: Schwingungsgleichung lösen**\n\nBisher hast du beschrieben, *dass* etwas schwingt. Jetzt berechnest du, *wie*: wo sich der schwingende Körper zu jedem Zeitpunkt befindet.\n\n**Unser Beispiel:** Ein Wagen ($m = 0{,}50\\,\\text{kg}$) hängt an einer Feder ($D = 8{,}0\\,\\text{N/m}$) und rollt fast reibungsfrei. Bei $t = 0$ ist er $0{,}060\\,\\text{m}$ rechts der Ruhelage und rollt mit $0{,}32\\,\\text{m/s}$ nach rechts. Rechts zählt positiv. **Wie weit kommt er, und wann kehrt er um?**\n\nAus Kraft = Masse · Beschleunigung folgt\n\n$$x'' = -16\\,\\text{s}^{-2}\\cdot x.$$\n\n**Deine erste Idee:** Welche Funktion ergibt, zweimal abgeleitet, wieder sich selbst mal $-16$? Und wie könnte man die beiden Startwerte darin unterbringen?\n\nWenn du beim Ableiten mit der Kettenregel unsicher bist oder das Verfahren neu ist, sag „Erklär es mir“. Dann gehen wir es Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:0753afd3-4bb2-54eb-b9c2-bbbd77df2f10",
+       "composition:de-de-gym-sekii-physics-lk:structure:00cede0f-40c4-59bc-b956-c557c1f7fd86",
+       "composition:de-de-gym-sekii-physics-lk:structure:21da500c-d4b7-579b-bbd3-2d1583561e4d",
+       "composition:de-de-gym-sekii-physics-lk:structure:e47a9a0e-53a0-5e8a-9d1e-ae9db3679a5e"
+      ],
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b2fb9a25-4d26-5cf2-a917-823909dcb6bd"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 67
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5f97952e-5ac9-5749-94d0-d1dc50dda358"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 30,
+    "learner": 2.3
+   }
+  }
+ ]
+}

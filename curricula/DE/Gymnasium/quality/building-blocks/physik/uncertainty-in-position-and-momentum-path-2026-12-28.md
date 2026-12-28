@@ -1,0 +1,14 @@
+Verdict: confirmed
+Edition: sha256:c4a729c785f1609b58ce11e60ea58e0bb9fc849e217e29715d2daf15a6e6f241
+Closing task: The missing slit entry (3fa17cb1-c008-541c-81e2-f7875e499510)
+Two readings by independent models: the first read the complete former edition sha256:9ec3e1516c0ed90da10e107d151073295de9c84d233c003181bf74a2c014b277, the second the corrections made after it and the complete present edition.
+Corrections: After the former edition, three sentences were added to the second lesson in both languages: the first minimum behind a slit of width $b$ at $\sin\theta=\lambda/b$, its validity for electrons with the de Broglie wavelength, and the link from a larger angle to more transverse momentum. I checked the formula, derived $p\sin\theta=h/b$ from it and found it consistent with the lesson, with the values $14\,\mathrm{mm}$ and $23\,\mathrm{mm}$ and with the slit picture, where the doubled opening has a central maximum about half as wide. The sentences provide the requested link to light and to the de Broglie block, and the symbol $b$ keeps the slit width apart from the slit spacing $d$ of the double-slit lesson. The closing task, its scoring, the exercises and the card are unchanged, and none of them needs the new formula.
+Path:
+- Orts-Impuls-Unbestimmtheit: one exact momentum means an extended wave, localisation needs contributions with several momenta, and a narrower packet of the same shape needs a wider momentum range; the example and the exercise on the wave that simply stops are correct and unchanged.
+- Orts-Impuls-Unbestimmtheit und Grenzen des Bahnbegriffs begründen: a narrower slit gives a wider spread of transverse momenta and a broader pattern, no exact trajectory can be prepared, and a classical path is an approximation for a ball; the new sentences state $\sin\theta=\lambda/b$ for light and electrons correctly as an additional fact that is not among the 99 prior goals and on which neither the argument of the lesson nor the exercise depends; example and exercise are correct.
+Closing task:
+- A: uses goal 2, the link between slit width, transverse momentum spread and pattern width; new is the reverse inference from a smaller hit share in a fixed strip ($71\,\%$ to $48\,\%$ in $26\,\mathrm{mm}$), while the lesson compares widths of the central region; the new formula is not needed.
+- B: uses goal 1, the extended wave of one exact momentum and the contributions of a localised packet; new is testing a plan that splits identically prepared electrons between two teams.
+- C: uses goals 1 and 2; new is judging the claim that a much narrower slit yields the trajectory and that only detection disturbs it.
+- D: uses goal 2 and uniform motion from the prior goals; new is computing the position spread grown over $4\,\mathrm s$ ($14\,\mathrm{\mu m}$) and comparing it with $0.7\,\mathrm{mm}$, while the lesson only compares a given spread with a given accuracy.
+Must fix: none.

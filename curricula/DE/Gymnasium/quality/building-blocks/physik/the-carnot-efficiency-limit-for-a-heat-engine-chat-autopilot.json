@@ -1,0 +1,1272 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "3a0eafe5-0e54-5744-8b89-d011c34f4c17",
+ "label": "the-carnot-efficiency-limit-for-a-heat-engine",
+ "title": "Die Carnot-Grenze einer Wärmekraftmaschine",
+ "taskId": "d4fd8ba7-339f-581b-9960-27689c3cb3fd",
+ "contentSha256": "sha256:a4aa2b3246cdd50e61fa7c97c39bf3c7bab1865beccb9f535ae9505ccf0f42e5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:882931dea937354d64ee3a631472fabe8617a1738401bfa75fc1bc3341bf4a01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-29e1811b",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "entropy-in-the-particle-model",
+   "the-carnot-efficiency-limit-for-a-heat-engine",
+   "sunspots-and-space-weather",
+   "gravity-and-satellite-clocks"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 63,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-29e1811b/autopilot/walk-autopilot-transcript-63.json",
+   "finalSha256": "sha256:53e5a1e811ad2dca933fa008574f81aabcb1d1e611da71d01555a2742784c5cb",
+   "sha256": "sha256:14d3657be9d8d87486e0cba781604cbbe68b767cbc21711e38076521329d56da",
+   "bytes": 215528,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 152,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 18,
+   "firstGoalId": "81a45dec-37be-529b-89ce-2f3101237293",
+   "chosenBy": "backend",
+   "startedInTurn": 17
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "81a45dec-37be-529b-89ce-2f3101237293",
+     "completed": true,
+     "turn": 20,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d0cebf18-8b2a-52d6-857d-ef18cd64541c",
+     "completed": true,
+     "turn": 23,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+     "completed": true,
+     "turn": 26,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "73b5af24-7750-520a-bb16-43136ce19a5c",
+     "completed": true,
+     "turn": 29,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 24,
+   "conversation": 3,
+   "stoppedAtGoalId": "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 25,
+   "newLearningSession": true,
+   "resumedAtGoalId": "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d4fd8ba7-339f-581b-9960-27689c3cb3fd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:29ebd660ba69520be595787b40ee73036eee1a2bf9d2c714626ca5e0ebee1bff",
+    "rubricRevision": "sha256:77dc8f3d3ef19bec52af960b40f6e880a56dab3258b298c3bf73d310bd88afc4",
+    "fingerprint": "sha256:8e2dffb759ab1cb59bb3305dab88f3288c3ce118a5dc86597af9ea6fd5e2d079",
+    "passedAt": "2026-12-28T02:29:47.404758Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 31,
+   "taskCoverage": 1,
+   "handedInTurn": 32,
+   "evaluatedInTurn": 32,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 32,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 32,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:29ebd660ba69520be595787b40ee73036eee1a2bf9d2c714626ca5e0ebee1bff",
+    "rubricRevision": "sha256:77dc8f3d3ef19bec52af960b40f6e880a56dab3258b298c3bf73d310bd88afc4",
+    "fingerprint": "sha256:8e2dffb759ab1cb59bb3305dab88f3288c3ce118a5dc86597af9ea6fd5e2d079",
+    "passedAt": "2026-12-28T02:29:47.404758Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+   "toTitle": "Sonnenradius aus Beobachtungsdaten abschätzen",
+   "to": {
+    "block": "sunspots-and-space-weather",
+    "unitId": "a3fd69c0-eccf-51ca-afe1-66deee9d01fa"
+   },
+   "turn": 32,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 17,
+   "goalId": "81a45dec-37be-529b-89ce-2f3101237293",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "d0cebf18-8b2a-52d6-857d-ef18cd64541c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "73b5af24-7750-520a-bb16-43136ce19a5c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 31,
+   "goalId": "d4fd8ba7-339f-581b-9960-27689c3cb3fd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 6
+  },
+  {
+   "turn": 32,
+   "goalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:26:09.930Z",
+   "endedAt": "2026-12-28T02:27:26.703Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:27:27.432Z",
+   "endedAt": "2026-12-28T02:29:53.737Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "81a45dec-37be-529b-89ce-2f3101237293": "Clausius-Ungleichung für Kreisprozesse deuten",
+  "d0cebf18-8b2a-52d6-857d-ef18cd64541c": "Carnot-Grenze aus Energie- und Entropiebilanz begründen",
+  "18058384-a1bc-5ba2-8f5d-1fe9498acbf0": "Zweiten Hauptsatz auf Wärmekraftmaschinen anwenden",
+  "73b5af24-7750-520a-bb16-43136ce19a5c": "Wirkungsgrad und Carnot-Grenze quantitativ vergleichen",
+  "d4fd8ba7-339f-581b-9960-27689c3cb3fd": "Nachtstrom aus heißem Salz",
+  "bebc3738-0be6-52cf-83db-f8b948f7cf7b": "Sonnenradius aus Beobachtungsdaten abschätzen",
+  "0fc73c22-db0f-503a-84a7-49ad8dbc1c84": "Ein Speicher für Argon",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 0.9572,
+  "learnerUsd": 0.1767,
+  "totalUsd": 1.1339
+ },
+ "startedAt": "2026-12-28T02:26:09.930Z",
+ "finishedAt": "2026-12-28T02:29:53.737Z",
+ "transcript": [
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A: Plätze auf der Kohle**\n\n- **Makrozustand:** Von den 12 Plätzen sind 6 besetzt (das, was das Messgerät meldet).\n- **Mikrozustand:** ein bestimmtes Bild, also welche Plätze genau besetzt sind. Welches Atom wo sitzt, zählt nicht.\n- **Anzahl:** Ω = (12 über 6) = 12!/(6! · 6!) = **924**\n\n**Die Behauptung ist falsch.** Bild 1 und Bild 2 sind jeweils *ein* Mikrozustand desselben Makrozustands, beide mit der Wahrscheinlichkeit 1/924. Die Entropie S = k_B · ln Ω gehört zum Makrozustand und nicht zu einem einzelnen Bild. Dass Bild 1 regelmäßig aussieht, ändert daran nichts.\n\n**Mit zweiter Meldung:** 3 Atome sitzen auf den Plätzen 1 bis 6, also die anderen 3 auf 7 bis 12.\nΩ' = (6 über 3) · (6 über 3) = 20 · 20 = **400**\n\nDie Entropie ist **kleiner**, weil weniger Mikrozustände passen:\nS = k_B · ln 924 ≈ 9,42 · 10⁻²³ J/K und S' = k_B · ln 400 ≈ 8,27 · 10⁻²³ J/K.\n\n**B: Zwei Kammern**\n\nFür 10 | 10 gibt es (20 über 10) = 184756 Zuordnungen. Die andere Verteilung hat also 184756 / 162 ≈ 1140 Zuordnungen. Es ist (20 über 3) = 1140, somit sind **3 Atome in der ersten Kammer** (17 in der zweiten).\n\n**10 | 10 hat die größere Entropie:**\nΔS = k_B · ln(184756/1140) = 1,38 · 10⁻²³ J/K · ln 162 ≈ **7,02 · 10⁻²³ J/K**\n\n**2000 Atome:** Jede einzelne Zuordnung hat weiterhin die Wahrscheinlichkeit 1/2²⁰⁰⁰. Zu Verteilungen nahe 1000 | 1000 gehören aber ungeheuer viel mehr Zuordnungen als zu deutlich ungleichen, deshalb sieht man praktisch nur diese. Die typische Schwankung ist √N/2: bei 20 Atomen etwa 2,2 Atome (11 % von N), bei 2000 Atomen etwa 22 Atome (1,1 % von N). Relativ wird die Verteilung also viel schmaler.\n\n**C: Ausströmen**\n\n**Verhältnis** (gleiche Temperatur am Anfang und Ende): Die Zahl der Orte eines Atoms ist proportional zu V, und N unabhängige Atome ergeben V^N. Der Geschwindigkeitsanteil hängt nur von T ab und kürzt sich.\nΩ₂/Ω₁ = (V₂/V₁)^N\n\n**Formel:** ΔS = k_B · ln(Ω₂/Ω₁) = N · k_B · ln(V₂/V₁) = **n · R · ln(V₂/V₁)**, mit N = n · N_A und R = N_A · k_B.\n\n**Welcher Lauf:** Nur **Lauf 1**, weil dort die Temperatur gleich bleibt. In Lauf 2 ändert sich auch der Geschwindigkeitsanteil und kürzt sich nicht.\n\n**Rechnung für Lauf 1:**\nln(V₂/V₁) = 2,88 J/K / (0,250 mol · 8,31 J/(mol·K)) ≈ 1,386, also V₂/V₁ ≈ 4,00\nV₂ = 1,20 · 10⁻² m³\nV_Zusatz = V₂ − V₁ = **9,00 · 10⁻³ m³**\n\n**Lauf 2:** Der Schluss ist falsch, der Zusatzbehälter ist **kleiner**. Durch die Erwärmung stehen mehr Geschwindigkeiten zur Verfügung, das allein erhöht schon die Entropie. Von den 2,88 J/K bleibt für die Volumenvergrößerung also weniger übrig, und V₂ muss kleiner sein als in Lauf 1.\n\n**D: Speicher im Kältebad**\n\n**Systemgrenze:** Der Speicher allein gibt Wärme ab und ist nicht abgeschlossen. Ich nehme Speicher (mit Inhalt) und Kältebad zusammen, denn sonst ändert sich nichts.\n\n- Speicher: −4,00 J/K\n- Bad: +750 J / 150 K = +5,00 J/K\n- **Gesamt: +1,00 J/K > 0**\n\nDie Aussage ist falsch. Die Entropie nimmt nur im Speicher ab, insgesamt steigt sie, wie es der zweite Hauptsatz verlangt.\n\n**Mikrozustände:** Ω₂/Ω₁ = e^(ΔS/k_B) = e^(1,00 / 1,38·10⁻²³) ≈ **e^(7,25 · 10²²)**. Die Zahl wächst also extrem stark.\n\n**Grenztemperatur:**\n−4,00 J/K + 750 J / T ≥ 0, also **T ≤ 187,5 K** (≈ 188 K)\n\nBei genau 187,5 K wäre ΔS_ges = 0, das ist der reversible Grenzfall. Darüber wäre der Vorgang so nicht möglich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (Bestehensgrenze: 10). Nach meiner Einschätzung beherrschst du „Ein Speicher für Argon“, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Makro- und Mikrozustand sauber getrennt, Ω = 924 und Ω′ = 400 richtig, Behauptung mit der Zahl der Mikrozustände widerlegt und die kleinere Entropie begründet |\n| **B** | 3 / 3 | 3 Atome, größere Entropie bei 10 \\| 10, ΔS ≈ 7,02 · 10⁻²³ J/K, Verhalten bei 2000 Atomen richtig erklärt |\n| **C** | 3 / 3 | Potenz mit unabhängigen Atomen begründet, Formel hergeleitet, nur auf Lauf 1 angewandt, 9,00 · 10⁻³ m³, Lauf 2 richtig als kleiner beurteilt |\n| **D** | 3 / 3 | Systemgrenze passend, +1,00 J/K, Mikrozustände nehmen zu, T ≤ 187,5 K |\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Dort wird so argumentiert: Rückt bei ungleicher Verteilung ein Atom in die leerere Kammer, wächst Ω jedes Mal. Bei vielen Atomen multiplizieren sich sehr viele solche Faktoren. Du hast stattdessen die relative Schwankung √N/2 verglichen. Das ist genauso gültig und macht die Aussage sogar quantitativ.\n- **C, Lauf 2:** Deine Begründung entspricht der Musterlösung. Ergänzend lässt sich der Temperaturanteil als n · C_V · ln(T₂/T₁) schreiben. Er ist hier positiv, deshalb bleibt für das Volumen nur der Rest von 2,88 J/K.\n\nAls nächstes Thema kommt **„Clausius-Ungleichung für Kreisprozesse deuten“**.\n\nIst es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0fc73c22-db0f-503a-84a7-49ad8dbc1c84",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0fc73c22-db0f-503a-84a7-49ad8dbc1c84",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0fc73c22-db0f-503a-84a7-49ad8dbc1c84",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81a45dec-37be-529b-89ce-2f3101237293",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81a45dec-37be-529b-89ce-2f3101237293",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 16
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Clausius-Ungleichung für Kreisprozesse deuten**\n\nEs gehört zum Abschnitt über die Carnot-Grenze, also zur Frage, wie viel Arbeit sich aus Wärme höchstens holen lässt.\n\n**Beispiel:** Eine Maschine nimmt pro Umlauf 900 J aus einem Reservoir mit 450 K auf. Sie gibt 750 J an ein Reservoir mit 300 K ab und liefert 150 J Arbeit. Ist das erlaubt?\n\nTeile jede Wärme durch die absolute Temperatur ihres Reservoirs. Wärme in die Maschine zählt positiv, abgegebene Wärme negativ:\n\n$$\\frac{900\\,\\text{J}}{450\\,\\text{K}}+\\frac{-750\\,\\text{J}}{300\\,\\text{K}}=2{,}00-2{,}50=-0{,}50\\ \\text{J/K}$$\n\nDas heiße Reservoir verliert 2,00 J/K Entropie, das kalte gewinnt 2,50 J/K. Die Maschine ist nach einem Umlauf wieder im Anfangszustand, ihre Entropie ist also unverändert. Insgesamt wächst die Entropie um 0,50 J/K, der Vorgang ist erlaubt.\n\n**Allgemein** darf die Gesamtentropie nicht sinken. Daraus folgt die **Clausius-Ungleichung**:\n\n$$\\oint\\frac{\\delta Q}{T}\\le 0$$\n\n- **T** ist die Temperatur des Reservoirs, mit dem die Wärme ausgetauscht wird.\n- **Der Kreis am Integral** bedeutet, dass über einen vollen Umlauf addiert wird.\n- **= 0** ist der reversible Grenzfall, **< 0** ein irreversibler Umlauf und **> 0** unmöglich.\n\n**Jetzt bist du dran:** Ein Erfinder will ein Schiff antreiben. Seine Maschine soll pro Umlauf dem 285 K warmen Meer 5700 J Wärme entziehen und sie vollständig in Arbeit verwandeln, ohne sonst etwas zu verändern. Er sagt: „Ich erzeuge keine Energie, also ist das erlaubt.“\n\nWas meinst du dazu? Begründe dein Urteil mit der Clausius-Ungleichung. Wenn dir oben etwas unklar ist, frag einfach zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "81a45dec-37be-529b-89ce-2f3101237293",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bebc3738-0be6-52cf-83db-f8b948f7cf7b"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "81a45dec-37be-529b-89ce-2f3101237293",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81a45dec-37be-529b-89ce-2f3101237293",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, das geht nicht, auch wenn er recht hat, dass er keine Energie erzeugt.\n\n**Rechnung:** Die Maschine tauscht nur mit dem Meer Wärme aus. Die Wärme geht in die Maschine, zählt also positiv:\n\n$$\\oint\\frac{\\delta Q}{T}=\\frac{+5700\\,\\text{J}}{285\\,\\text{K}}=+20{,}0\\ \\text{J/K}>0$$\n\nNach Clausius muss der Wert aber ≤ 0 sein, also ist so ein Umlauf unmöglich.\n\n**Kontrolle über die Entropie:** Das Meer verliert 20,0 J/K. Die Maschine ist nach einem Umlauf wieder im Anfangszustand, und Arbeit transportiert keine Entropie. Die Gesamtentropie würde also um 20,0 J/K sinken.\n\n**Zu seinem Argument:** Die Energieerhaltung (1. Hauptsatz) ist erfüllt, denn 5700 J rein ergeben 5700 J Arbeit. Das reicht aber nicht, weil er gegen den 2. Hauptsatz verstößt. Er bräuchte zusätzlich ein kälteres Reservoir, an das er einen Teil der Wärme abgibt, mindestens so viel, dass die 20 J/K ausgeglichen werden.",
+   "coach": [
+    "**Richtig, und sauber begründet.** Vorzeichen, Reservoirtemperatur und Urteil stimmen, und du trennst den 1. und den 2. Hauptsatz klar. Auch dein Schluss mit dem kälteren Reservoir passt: Es muss so viel Wärme aufnehmen, dass seine Entropie um mindestens 20 J/K wächst. Dann wird aber nicht mehr die ganze Wärme zu Arbeit.\n\nOffen ist noch, wie du die Ungleichung deutest, wenn Wärme sowohl zu- als auch abfließt.\n\n**Neue Aufgabe:** Eine Maschine mit festen Reservoirtemperaturen nimmt pro Umlauf 1000 J bei 500 K und 400 J bei 400 K auf. Bei 300 K gibt sie Wärme ab.\n\nBeurteile diese drei Varianten:\n\n1. Sie gibt **900 J** ab.\n2. Sie gibt **960 J** ab.\n3. Sie gibt **840 J** ab.\n\nBerechne jeweils die Summe aus der Clausius-Ungleichung und sag, was ihr Wert über den Umlauf aussagt. Gib bei den erlaubten Varianten auch die gelieferte Arbeit an."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "81a45dec-37be-529b-89ce-2f3101237293",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Zugeführte Wärme** (in allen Varianten gleich, positiv):\n\n$$\\frac{1000\\,\\text{J}}{500\\,\\text{K}}+\\frac{400\\,\\text{J}}{400\\,\\text{K}}=2{,}00+1{,}00=3{,}00\\ \\text{J/K}$$\n\nDavon ziehe ich jeweils die abgegebene Wärme geteilt durch 300 K ab. Die Arbeit ist W = 1400 J − Q_ab.\n\n**1. Q_ab = 900 J**\nSumme: 3,00 − 3,00 = **0**\nDas ist erlaubt und der reversible Grenzfall, die Gesamtentropie bleibt gleich.\nW = 1400 J − 900 J = **500 J**\n\n**2. Q_ab = 960 J**\nSumme: 3,00 − 3,20 = **−0,20 J/K**\nDas ist erlaubt, aber irreversibel. Die Gesamtentropie wächst pro Umlauf um 0,20 J/K.\nW = 1400 J − 960 J = **440 J**\n\n**3. Q_ab = 840 J**\nSumme: 3,00 − 2,80 = **+0,20 J/K > 0**\nDas ist unmöglich, denn die Gesamtentropie würde um 0,20 J/K sinken. Die 560 J Arbeit würden zwar zur Energieerhaltung passen, aber nicht zum 2. Hauptsatz.\n\n**Kontrolle:** Bei gleicher Wärmezufuhr sind höchstens 500 J Arbeit möglich, nämlich im reversiblen Fall. In Variante 2 fehlen 60 J, und das passt zu 300 K · 0,20 J/K = 60 J.",
+   "coach": [
+    "**Alle drei Varianten sind richtig.** Du hast den reversiblen, den irreversiblen und den unmöglichen Fall sauber am Vorzeichen unterschieden. Deine Kontrolle mit 300 K · 0,20 J/K = 60 J geht schon über die Aufgabe hinaus.\n\nZusammen mit deiner Begründung zum Meeresschiff ist das Lernziel **„Clausius-Ungleichung für Kreisprozesse deuten“** nach meiner Einschätzung erreicht und gespeichert.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte** fällig. Danach folgt die **Carnot-Grenze aus Energie- und Entropiebilanz**, für die deine letzte Rechnung eine gute Vorlage ist.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "81a45dec-37be-529b-89ce-2f3101237293",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "81a45dec-37be-529b-89ce-2f3101237293",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d0cebf18-8b2a-52d6-857d-ef18cd64541c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d0cebf18-8b2a-52d6-857d-ef18cd64541c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und melde dich danach, dann machen wir mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "3a0eafe5-0e54-5744-8b89-d011c34f4c17",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 18,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "d0cebf18-8b2a-52d6-857d-ef18cd64541c",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "d0cebf18-8b2a-52d6-857d-ef18cd64541c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Carnot-Grenze aus Energie- und Entropiebilanz begründen**\n\nDie Frage ist jetzt: Wie viel Arbeit kann eine Maschine zwischen einem heißen und einem kalten Reservoir höchstens liefern?\n\nDu hast schon alles, was du dafür brauchst. Ab jetzt sind Q_h (aufgenommen), Q_c (abgegeben) und W (Arbeit) **positive Beträge**. Dazu kommt ein neuer Begriff, der **Wirkungsgrad** η = W/Q_h, also der Anteil der Wärme, der zu Arbeit wird. Seinen größtmöglichen Wert nennt man Carnot-Grenze.\n\n**Probier es direkt selbst:** Eine Maschine nutzt heißes Tiefenwasser mit 400 K. Ihr kaltes Reservoir ist ein Bergsee mit 280 K. Pro Umlauf nimmt sie 2000 J Wärme auf.\n\n- **a)** Leite aus Energie- und Entropiebilanz her, wie viel Abwärme mindestens entsteht und wie viel Arbeit höchstens möglich ist. Wie groß ist die Carnot-Grenze?\n- **b)** Die gebaute Maschine liefert nur 400 J Arbeit. Berechne die pro Umlauf neu entstandene Entropie. Zeige, dass sie die fehlende Arbeit erklärt, und begründe, warum Irreversibilität den Wirkungsgrad senkt.\n- **c)** Ein Hersteller verspricht den Wirkungsgrad 0,36 mit demselben See. Wie heiß muss das heiße Reservoir mindestens sein? Runde auf ganze Kelvin.\n- **d)** Jemand rechnet mit 127 °C und 7 °C und erhält η = 1 − 7/127 ≈ 0,94. Finde den Fehler und erkläre an der Entropiebilanz, warum diese Rechnung sinnlos ist.\n\nDu kannst auch Schritt für Schritt antworten. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d0cebf18-8b2a-52d6-857d-ef18cd64541c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bebc3738-0be6-52cf-83db-f8b948f7cf7b"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d0cebf18-8b2a-52d6-857d-ef18cd64541c",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d0cebf18-8b2a-52d6-857d-ef18cd64541c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Höchste Arbeit**\n\nEnergiebilanz: Q_h = W + Q_c, also W = Q_h − Q_c.\n\nEntropiebilanz pro Umlauf (die Maschine selbst ändert ihre Entropie nicht):\n\n$$\\Delta S_\\text{ges}=\\frac{Q_c}{T_c}-\\frac{Q_h}{T_h}\\ge 0 \\quad\\Rightarrow\\quad Q_c\\ge Q_h\\cdot\\frac{T_c}{T_h}$$\n\n- Q_c ≥ 2000 J · 280/400 = **1400 J**\n- W ≤ 2000 J − 1400 J = **600 J**\n- η_max = W_max/Q_h = 1 − T_c/T_h = 1 − 280/400 = **0,30**\n\n**b) Gebaute Maschine**\n\nQ_c = 2000 J − 400 J = 1600 J\n\nΔS_ges = 1600 J/280 K − 2000 J/400 K = 5,714 J/K − 5,000 J/K = **0,714 J/K**\n\nFehlende Arbeit: 600 J − 400 J = 200 J. Es ist T_c · ΔS = 280 K · 0,714 J/K = 200 J, das passt.\n\nBegründung: Bei Irreversibilität entsteht zusätzliche Entropie. Die muss auch an den See abgeführt werden, denn die Maschine soll wieder im Anfangszustand sein. Dafür braucht es zusätzliche Abwärme T_c · ΔS. Bei gleichem Q_h bleibt so weniger für die Arbeit übrig, und η sinkt von 0,30 auf 400/2000 = 0,20.\n\n**c) Versprechen η = 0,36**\n\n1 − 280 K/T_h ≥ 0,36 ⇒ T_h ≥ 280 K/0,64 = 437,5 K\n\nAlso mindestens **438 K** (aufgerundet, weil es eine Untergrenze ist).\n\n**d) Fehler mit °C**\n\nEs müssen absolute Temperaturen in Kelvin eingesetzt werden: 127 °C ≈ 400 K und 7 °C ≈ 280 K, also η = 0,30 statt 0,94.\n\nDie Entropie Q/T gilt nur mit der absoluten Temperatur. Der Nullpunkt der Celsius-Skala ist willkürlich (bei 0 °C würde man sogar durch null teilen). Mit η = 0,94 wären es bei 2000 J etwa 1880 J Arbeit und nur 120 J Abwärme. Dann wäre ΔS_ges = 120/280 − 2000/400 = 0,43 J/K − 5,00 J/K = −4,57 J/K. Die Gesamtentropie würde sinken, das ist unmöglich.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, in allen vier Teilen:**\n\n- **a)** Du hast die Mindestabwärme aus der Entropiebilanz und die Höchstarbeit aus der Energiebilanz sauber hergeleitet.\n- **b)** 0,714 J/K und die 200 J fehlende Arbeit stimmen, und du erklärst gut, warum die zusätzliche Entropie Arbeit kostet.\n- **c)** 438 K ist korrekt, auch das Aufrunden ist richtig begründet.\n- **d)** Besonders stark ist, dass du mit der negativen Entropiebilanz zeigst, warum 0,94 unmöglich ist, statt nur auf Kelvin zu verweisen.\n\nDas Lernziel **„Carnot-Grenze aus Energie- und Entropiebilanz begründen“** ist nach meiner Einschätzung erreicht und gespeichert.\n\nAls Nächstes kommt **„Zweiten Hauptsatz auf Wärmekraftmaschinen anwenden“**. Dort geht es mehr ums anschauliche Erklären, warum ein Kraftwerk Abwärme abgeben muss. Wollen wir weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d0cebf18-8b2a-52d6-857d-ef18cd64541c",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d0cebf18-8b2a-52d6-857d-ef18cd64541c",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 9
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Du hast heute zwei Lernziele abgeschlossen, **Clausius-Ungleichung** und **Carnot-Grenze**, und beide sind gespeichert. Sehr gute Arbeit!\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zweiten Hauptsatz auf Wärmekraftmaschinen anwenden\n\nDie Carnot-Grenze hast du schon aus Energie- und Entropiebilanz begründet. Jetzt wendest du das an: Warum muss eine Wärmekraftmaschine Wärme ungenutzt abgeben, und was bedeutet das für ihren Wirkungsgrad?\n\n**Kaltes Wasser aus der Tiefsee**\n\nIn den Tropen ist das Meer an der Oberfläche etwa 300 K warm, in großer Tiefe nur etwa 278 K. Ein Meereswärmekraftwerk nimmt Wärme aus dem Oberflächenwasser auf und liefert Arbeit. Dafür pumpt es kaltes Tiefenwasser herauf. Beide Wassermengen sind so groß, dass ihre Temperaturen als fest gelten.\n\n- **a)** Das Oberflächenwasser enthält riesige Mengen innerer Energie. Erkläre mit dem zweiten Hauptsatz, warum das Kraftwerk trotzdem kaltes Wasser braucht.\n- **b)** Berechne die Carnot-Grenze und erkläre, warum sie so klein ist.\n- **c)** Jemand sagt: „Das kalte Wasser schützt die Maschine nur vor dem Überhitzen. Mit besserem Material könnte man es weglassen.“ Finde den Denkfehler.\n- **d)** Eine ganz andere Maschine gibt im reversiblen Grenzfall genau ein Viertel der aufgenommenen Wärme wieder ab. Was weißt du über ihre beiden Temperaturen? Nenne ein mögliches Paar. Kann eine wirkliche Maschine zwischen diesen Reservoiren weniger als ein Viertel der aufgenommenen Wärme abgeben?\n\nFang gern mit a) an, auch mit einer ersten, unfertigen Idee. Wenn du lieber erst eine Erklärung mit Beispiel möchtest oder an diesem Ziel schon etwas gelöst hast, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bebc3738-0be6-52cf-83db-f8b948f7cf7b"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich versuche gleich alle vier.\n\n**a)** Mit der Wärme Q_h aus dem Oberflächenwasser kommt auch die Entropie ΔS = Q_h/T_h in die Maschine. Arbeit nimmt keine Entropie mit. Die Maschine läuft periodisch und darf deshalb keine Entropie ansammeln, und vernichten kann man Entropie nach dem zweiten Hauptsatz nicht. Sie muss also mit einer Abwärme Q_k an etwas Kälteres abgegeben werden: Q_k/T_k ≥ Q_h/T_h. Ohne kaltes Wasser geht das nicht, egal wie viel innere Energie im Meer steckt.\n\n**b)** η_C = 1 − T_k/T_h = 1 − 278 K / 300 K = 22/300 ≈ 0,073, also etwa 7,3 %.\nSie ist so klein, weil beide Temperaturen fast gleich sind. Von der Entropie, die oben hereinkommt, muss alles unten wieder raus, und bei 278 K kostet das fast so viel Wärme (278/300 ≈ 93 %), wie man bei 300 K aufgenommen hat.\n\n**c)** Der Denkfehler ist, dass das kalte Wasser nur ein technischer Schutz wäre. Es nimmt die Entropie auf und ist deshalb grundsätzlich nötig. Auch eine ideale Maschine aus beliebig gutem Material braucht es. Ohne Temperaturunterschied (T_k = T_h) wäre η_C = 0.\n\n**d)** Reversibel gilt Q_k/Q_h = T_k/T_h = 1/4. Die heiße Temperatur ist also viermal so groß wie die kalte (in Kelvin), zum Beispiel T_h = 1200 K und T_k = 300 K. Die absoluten Werte sind damit nicht festgelegt, nur das Verhältnis.\nEine wirkliche Maschine kann nicht weniger als ein Viertel abgeben. Sie erzeugt zusätzlich Entropie, also ist Q_k/T_k > Q_h/T_h und damit Q_k > Q_h/4. Sonst läge ihr Wirkungsgrad über der Carnot-Grenze von 75 %.",
+   "coach": [
+    "Alle vier Teile stimmen. Nach meiner Einschätzung beherrschst du dieses Lernziel, und das ist gespeichert.\n\n- **a)** Deine Entropiebilanz ist vollständig: Die Entropie kommt mit Q_h herein, die periodisch laufende Maschine kann sie weder sammeln noch vernichten, also muss sie mit Abwärme wieder hinaus.\n- **b)** 7,3 % ist richtig, und du hast es sauber mit dem Verhältnis der absoluten Temperaturen begründet.\n- **c)** Du hast den Kern getroffen: Das kalte Wasser ist thermodynamisch nötig, nicht nur ein Schutz für das Material.\n- **d)** T_h = 4 · T_k passt. Du hast richtig erkannt, dass nur das Verhältnis festliegt und eine wirkliche Maschine wegen der zusätzlich erzeugten Entropie *mehr* als ein Viertel abgibt.\n\nAls Nächstes sind **2 Lernkarten dieser Einheit fällig**. Danach folgt „Wirkungsgrad und Carnot-Grenze quantitativ vergleichen“, also der Vergleich mit Messdaten.\n\nIst es für dich okay, mit den Karten weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73b5af24-7750-520a-bb16-43136ce19a5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73b5af24-7750-520a-bb16-43136ce19a5c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 8
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Zu dieser Einheit sind **2 Lernkarten** fällig. Übe sie in der Kartenansicht und melde dich danach, dann geht es mit „Wirkungsgrad und Carnot-Grenze quantitativ vergleichen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "3a0eafe5-0e54-5744-8b89-d011c34f4c17",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 21,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "73b5af24-7750-520a-bb16-43136ce19a5c",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "73b5af24-7750-520a-bb16-43136ce19a5c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirkungsgrad und Carnot-Grenze quantitativ vergleichen\n\nBisher hast du mit idealen Grenzen argumentiert. Jetzt prüfst du echte Messdaten dagegen, mitsamt ihren Unsicherheiten.\n\n**Ein Motor am Backofen**\n\nEin Motor soll die Abwärme eines großen Backofens nutzen. Er ist warmgelaufen, und alle Energien gehören zu denselben vollen Umläufen. Wärme, die nicht zu Arbeit wird, gelangt bei der Temperatur T_c in die Umgebung. Die Daten sind für diese Übung erfunden.\n\n| Größe | Messwert |\n|---|---|\n| Wärme Q_h | (20,0 ± 0,5) kJ |\n| Arbeit W | (6,4 ± 0,2) kJ |\n| heiß T_h | (500 ± 5) K |\n| kalt T_c | (300 ± 5) K |\n\n- **a)** Bestimme den Wirkungsgrad und die Carnot-Grenze, jeweils mit kleinstem und größtem möglichem Wert.\n- **b)** Berechne, welchen Anteil seiner Carnot-Grenze der Motor erreicht, auch hier mit kleinstem und größtem Wert. Berechne die neu entstandene Entropie aus den mittleren Messwerten und nenne zwei Ursachen, die dazu passen.\n- **c)** Eine zweite Gruppe misst am selben Aufbau W = (8,2 ± 0,3) kJ bei gleichem Q_h und gleichen Temperaturen. Sie schreibt: „Wir haben die Carnot-Grenze übertroffen.“ Beurteile das.\n- **d)** Eine dritte Gruppe meldet den Wirkungsgrad 0,50 ± 0,02 bei denselben Temperaturen. Nenne zwei Dinge, die du an ihrem Versuch prüfen würdest, und begründe deine Wahl.\n\nSchick mir deine Lösung, gern wieder alles auf einmal. Wenn du erst ein durchgerechnetes Beispiel zu den Fehlergrenzen sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73b5af24-7750-520a-bb16-43136ce19a5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bebc3738-0be6-52cf-83db-f8b948f7cf7b"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "73b5af24-7750-520a-bb16-43136ce19a5c",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73b5af24-7750-520a-bb16-43136ce19a5c",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wirkungsgrad und Carnot-Grenze**\n\nη = W/Q_h = 6,4/20,0 = 0,320\n- kleinster Wert: 6,2/20,5 ≈ 0,302\n- größter Wert: 6,6/19,5 ≈ 0,338\n\nη_C = 1 − T_c/T_h = 1 − 300/500 = 0,400\n- kleinster Wert (T_c groß, T_h klein): 1 − 305/495 ≈ 0,384\n- größter Wert (T_c klein, T_h groß): 1 − 295/505 ≈ 0,416\n\nAuch der größte Wert von η liegt unter dem kleinsten Wert von η_C. Das passt also zum zweiten Hauptsatz.\n\n**b) Anteil an der Carnot-Grenze und Entropie**\n\nη/η_C = 0,320/0,400 = 0,80\n- kleinster Wert: 0,302/0,416 ≈ 0,73\n- größter Wert: 0,338/0,384 ≈ 0,88\n\nQ_c = Q_h − W = 13,6 kJ\nS_erz = Q_c/T_c − Q_h/T_h = 13 600 J/300 K − 20 000 J/500 K = 45,3 J/K − 40,0 J/K ≈ 5,3 J/K (für die betrachteten Umläufe)\n\nZwei passende Ursachen sind Reibung im Motor und Wärmeleitung über ein endliches Temperaturgefälle, zum Beispiel weil das Arbeitsgas kälter als 500 K oder wärmer als 300 K ist.\n\n**c) Zweite Gruppe**\n\nη = 8,2/20,0 = 0,41, im Bereich 7,9/20,5 ≈ 0,385 bis 8,5/19,5 ≈ 0,436.\nDer mittlere Wert liegt zwar über 0,40, aber der Bereich überlappt mit dem der Carnot-Grenze (0,384 bis 0,416). Die Behauptung ist also nicht belegt, denn die Messung ist auch mit η ≤ η_C verträglich. Mit den Mittelwerten käme S_erz = 11 800/300 − 40 ≈ −0,7 J/K heraus. Das wäre verboten, liegt hier aber innerhalb der Unsicherheit. Die Gruppe sollte genauer messen. Verdächtig ist auch, dass der Motor dann praktisch reversibel laufen müsste.\n\n**d) Dritte Gruppe**\n\nη liegt zwischen 0,48 und 0,52 und damit auch unten deutlich über dem größten Wert 0,416. Das liegt nicht an den angegebenen Unsicherheiten, also stimmt etwas am Versuch oder an der Auswertung nicht. Ich würde prüfen:\n1. **Wird die ganze zugeführte Energie erfasst?** Wenn noch auf anderem Weg Wärme in den Motor kommt oder gespeicherte Energie genutzt wird (nicht richtig warmgelaufen, keine vollen Umläufe), ist Q_h zu klein angesetzt oder W stammt nicht nur aus Q_h. Dann wird η zu groß.\n2. **Sind die Temperaturen wirklich die der Reservoire?** Wenn das Thermometer die heiße Seite an einer zu kühlen Stelle misst, ist die echte Grenze höher. Bei T_c = 300 K bräuchte man für η = 0,48 mindestens T_h ≈ 577 K.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Die ganze Abgabe ist richtig. Nach meiner Einschätzung beherrschst du auch dieses Lernziel, und das ist gespeichert.\n\n- **a)** Alle sechs Werte stimmen, und du hast die ungünstigsten Kombinationen richtig gewählt.\n- **b)** Der Anteil von 0,80 (0,73 bis 0,88) und die erzeugte Entropie von etwa 5,3 J/K passen. Deine Ursachen nennst du zu Recht als *passend*, nicht als bewiesen.\n- **c)** Das ist der entscheidende Punkt: Der Mittelwert liegt über der Grenze, die Bereiche überlappen aber. Ein Widerspruch ist damit nicht nachgewiesen. Auch die leicht negative Entropie hast du richtig eingeordnet.\n- **d)** Beide Prüfpunkte sind gut begründet, und T_h ≈ 577 K stimmt. Entsprechend könntest du auch die kalte Seite prüfen: Ist sie in Wirklichkeit kälter als gemessen, liegt die echte Grenze ebenfalls höher.\n\nJetzt ist **1 Lernkarte dieser Einheit fällig**. Danach kannst du die Prüfungsaufgabe „Nachtstrom aus heißem Salz“ angehen, in der du Pläne und Messdaten eines Motors prüfst. Es stehen auch andere Themen zur Wahl, etwa zur Sonne oder zur Raumzeit.\n\nIst es für dich okay, mit der Karte weiterzumachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73b5af24-7750-520a-bb16-43136ce19a5c",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73b5af24-7750-520a-bb16-43136ce19a5c",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d4fd8ba7-339f-581b-9960-27689c3cb3fd"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 11
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** dieser Einheit fällig. Übe sie in der Kartenansicht und melde dich danach, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "3a0eafe5-0e54-5744-8b89-d011c34f4c17",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 24,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Prüfungsaufgabe geladen, hier ist sie vollständig.\n\nDein aktives Lernziel: Nachtstrom aus heißem Salz\n\nDu arbeitest wie in einer Klausur allein und gibst alle Teile einmal gemeinsam ab. Vorher gebe ich keine Hinweise und prüfe nichts. Maximal sind **12 Punkte** erreichbar.\n\n---\n\nTagsüber erwärmt Sonnenlicht das flüssige Salz in einem Solarkraftwerk. Nachts gibt das Salz Wärme an einen Motor ab. Im Motor durchläuft ein Gas Kreisprozesse. Das kalte Reservoir ist ein See. In den Teilen A bis C hat das Salz 750 K und der See 300 K. Beide Temperaturen bleiben fest. Alle Daten sind für diese Aufgabe erfunden.\n\n### A\nIm Motor sind 1,20 mol eines idealen Gases. In einem idealen Modell dehnt sich das Gas im Kontakt mit dem Salz bei 750 K reversibel auf das Dreifache seines Volumens aus. Nur in diesem Takt nimmt es Wärme aus dem Salz auf. Sonst kann es Wärme nur mit dem See austauschen. Eine Planerin sagt: „Beim Ausdehnen wird die ganze aufgenommene Wärme zu Arbeit. Wir wiederholen diesen Takt immer wieder und brauchen den See gar nicht.“ Die Gaskonstante ist R = 8,314 J/(mol·K).\n\n- Beurteile beide Sätze der Planerin einzeln.\n- Begründe dein Urteil über den ersten Satz mit der inneren Energie des Gases.\n- Stelle für den zweiten Satz die Summe aus der Clausius-Ungleichung für einen vollen Umlauf ohne See auf und deute ihr Vorzeichen.\n- Deute außerdem im Teilchenmodell, wie sich die Entropie des Gases beim Ausdehnen ändert.\n- Berechne, wie viel Wärme pro Umlauf mindestens in den See fließen muss.\n\n### B\nEin gebauter Motor nimmt pro Umlauf 30,0 kJ Wärme aus dem Salz auf und gibt 15,0 kJ an den See ab. Reibung ist vernachlässigbar. Die Wärmeabgabe an den See verläuft reversibel. Irreversibel ist allein der Wärmeübergang vom Salz zum Gas, denn das Gas hat während der Aufnahme eine feste, niedrigere Temperatur als das Salz. Bestimme diese Temperatur des Gases. Erkläre mit der Entropie, warum das Temperaturgefälle Arbeit kostet, obwohl keine Energie verloren geht. Gib an, wie viel Arbeit pro Umlauf gegenüber einem reversiblen Motor zwischen Salz und See fehlt.\n\n### C\nEin Ingenieur schlägt vor: „Ein kaltes Bad mit 250 K hebt die Carnot-Grenze. Wir halten so ein Bad mit einer Kältemaschine kalt und treiben sie mit einem Teil unserer Arbeit an. So gewinnen wir unter dem Strich mehr.“ Die Kältemaschine arbeitet wie ein Kühlschrank: Sie entzieht dem Bad die Wärme, die der Motor dort abgibt, und gibt Wärme an den See ab. Der Motor nimmt 30,0 kJ aus dem Salz auf.\n\n- Nimm zuerst an, dass Motor und Kältemaschine reversibel arbeiten.\n- Prüfe den Vorschlag mit einer Rechnung und vergleiche mit einem reversiblen Motor, der seine Abwärme direkt an den See abgibt.\n- Betrachte dann Motor, Bad und Kältemaschine zusammen als eine Anlage.\n- Leite aus ihrer Energiebilanz und ihrer Entropiebilanz her, wie viel Arbeit unter dem Strich höchstens übrig bleiben kann.\n- Begründe damit, ob eine andere Temperatur des Bades diese Obergrenze ändert.\n- Gib auch an, wie sich das Ergebnis deiner ersten Rechnung ändert, wenn die Kältemaschine irreversibel arbeitet.\n\n### D\nIn einem Testbetrieb läuft ein Motor zweimal über viele volle Umläufe. Vor dem zweiten Lauf ist das Salz abgekühlt. Während jedes Laufs bleiben die Temperaturen fest. Die Zahlen nach dem ± sind feste Fehlergrenzen.\n\n| Größe | erster Lauf | zweiter Lauf |\n|---|---|---|\n| Wärme aus dem Salz | (50,0 ± 1,0) MJ | (40,0 ± 1,0) MJ |\n| gelieferte Arbeit | (18,0 ± 0,3) MJ | (11,2 ± 0,3) MJ |\n| Temperatur des Salzes | (750 ± 5) K | (500 ± 5) K |\n| Temperatur des Sees | (300 ± 2) K | (300 ± 2) K |\n\nIm Bericht steht: „Im zweiten Lauf war der Wirkungsgrad kleiner. Also blieb der Motor dort weiter hinter dem Möglichen zurück als im ersten.“\n\n- Beurteile diese Aussage.\n- Bestimme dazu für beide Läufe den Wirkungsgrad und vergleiche ihn mit dem, was bei den jeweiligen Temperaturen höchstens möglich ist.\n- Prüfe, ob dein Urteil auch innerhalb der Messunsicherheiten gilt.\n- Gib an, ob die Daten zeigen, welche Art von Irreversibilität im ersten Lauf überwog.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Fotos von handschriftlichen Rechnungen gehen auch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "d4fd8ba7-339f-581b-9960-27689c3cb3fd",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4fd8ba7-339f-581b-9960-27689c3cb3fd"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "d4fd8ba7-339f-581b-9960-27689c3cb3fd",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d4fd8ba7-339f-581b-9960-27689c3cb3fd"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d4fd8ba7-339f-581b-9960-27689c3cb3fd",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d4fd8ba7-339f-581b-9960-27689c3cb3fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bebc3738-0be6-52cf-83db-f8b948f7cf7b"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d4fd8ba7-339f-581b-9960-27689c3cb3fd",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n*Satz 1 („die ganze Wärme wird zu Arbeit“):* Für diesen einen Takt stimmt er. Die innere Energie eines idealen Gases hängt nur von der Temperatur ab. Diese bleibt 750 K, also ist ΔU = 0. Nach dem ersten Hauptsatz ist damit die abgegebene Arbeit gleich der aufgenommenen Wärme:\n\nQ_h = W = nRT ln 3 = 1,20 · 8,314 · 750 · ln 3 J ≈ 8,22 kJ\n\n*Satz 2 („wir brauchen den See nicht“):* Er ist falsch. Zum Wiederholen muss das Gas in den Anfangszustand zurück. Ohne See wird Wärme nur im Kontakt mit dem Salz ausgetauscht, alle anderen Takte sind adiabatisch. Die Clausius-Summe für einen vollen Umlauf ist dann\n\n∑ Q/T = +8220 J / 750 K ≈ +11,0 J/K > 0\n\nNach Clausius muss aber ∑ Q/T ≤ 0 sein. Das positive Vorzeichen heißt: Entropie kommt herein und nichts trägt sie hinaus. So einen Umlauf kann es nicht geben.\n\n*Teilchenmodell:* Beim Ausdehnen hat jedes Teilchen dreimal so viel Platz. Die Geschwindigkeitsverteilung bleibt gleich, weil T gleich bleibt. Es gibt also viel mehr mögliche Anordnungen (Faktor 3^N) und die Entropie steigt, um ΔS = nR ln 3 ≈ 11,0 J/K.\n\n*Mindestwärme an den See:* Q_c/300 K ≥ Q_h/750 K, also Q_c ≥ 0,4 · 8,22 kJ ≈ **3,29 kJ** pro Umlauf (bei einem solchen Ausdehnungstakt je Umlauf).\n\n**B**\n\nAußer dem Übergang Salz → Gas ist alles reversibel. Für den Kreisprozess des Gases gilt daher Q_h/T_Gas = Q_c/T_c:\n\nT_Gas = 30,0 kJ · 300 K / 15,0 kJ = **600 K**\n\nEntropie: Das Salz gibt 30 000 J / 750 K = 40 J/K ab, der See nimmt 15 000 J / 300 K = 50 J/K auf. Neu entstanden sind also 10 J/K. Die Energie bleibt erhalten, aber diese zusätzliche Entropie muss auch in den See, und dafür braucht man Wärme: 300 K · 10 J/K = 3 kJ. Diese Energie fehlt bei der Arbeit.\n\nProbe: Reversibel wäre Q_c = 40 J/K · 300 K = 12 kJ und W = 18 kJ. Der Motor liefert 15 kJ, es **fehlen 3 kJ** pro Umlauf.\n\n**C**\n\nMotor mit Bad: η = 1 − 250/750 = 2/3, also W = 20 kJ und 10 kJ gehen ins Bad.\nKältemaschine: Sie holt die 10 kJ bei 250 K heraus und gibt an den See 10 kJ · 300/250 = 12 kJ ab. Sie braucht dafür 2 kJ Arbeit.\nNetto: 20 kJ − 2 kJ = **18 kJ**.\nDirekt mit See: 30 kJ · (1 − 300/750) = **18 kJ**. Es gibt keinen Gewinn.\n\nGanze Anlage: Das Bad ist nach jedem Umlauf unverändert. Wärme wird nur mit Salz (Q_h) und See (Q_S) ausgetauscht.\n- Energie: W_netto = Q_h − Q_S\n- Entropie: S_erz = Q_S/300 K − Q_h/750 K ≥ 0, also Q_S ≥ 0,4 Q_h\n- Daraus folgt: W_netto ≤ 0,6 Q_h = 18 kJ\n\nDie Badtemperatur kommt in dieser Grenze gar nicht vor. Eine andere Temperatur ändert sie also nicht.\n\nIst die Kältemaschine irreversibel, braucht sie mehr als 2 kJ Arbeit. Netto bleiben dann weniger als 18 kJ, der Vorschlag ist also schlechter als der direkte Weg.\n\n**D**\n\n| | Lauf 1 | Lauf 2 |\n|---|---|---|\n| η = W/Q | 0,360 | 0,280 |\n| η_C | 0,600 | 0,400 |\n| η/η_C | 0,60 | 0,70 |\n\nDie Aussage ist **falsch**. Der Wirkungsgrad ist im zweiten Lauf zwar kleiner, aber die Grenze ist noch stärker gesunken. Der Motor kommt im zweiten Lauf näher an das Mögliche heran (70 % statt 60 %).\n\nMit Unsicherheiten:\n\n| | Lauf 1 | Lauf 2 |\n|---|---|---|\n| η | 17,7/51 ≈ 0,347 bis 18,3/49 ≈ 0,373 | 10,9/41 ≈ 0,266 bis 11,5/39 ≈ 0,295 |\n| η_C | 1 − 302/745 ≈ 0,595 bis 1 − 298/755 ≈ 0,605 | 1 − 302/495 ≈ 0,390 bis 1 − 298/505 ≈ 0,410 |\n| η/η_C | 0,57 bis 0,63 | 0,65 bis 0,76 |\n\nDie Bereiche von η/η_C überlappen nicht, das Urteil gilt also auch mit den Fehlergrenzen.\n\n*Art der Irreversibilität:* Das zeigen die Daten nicht. Aus Q, W und den Reservoirtemperaturen folgt nur die gesamte erzeugte Entropie (Lauf 1: 32 MJ/300 K − 50 MJ/750 K = 40 kJ/K). Ob sie vor allem durch Reibung, durch Wärmeübergang über ein Temperaturgefälle oder durch Wärmelecks entstand, sieht man daran nicht. Dafür müsste man zum Beispiel die Temperaturen des Gases während der Takte oder ein p-V-Diagramm messen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten** (Bestehensgrenze 10). Nach meiner Einschätzung beherrschst du dieses Ziel, und das ist gespeichert.\n\n**A: 3 von 3**\n- Du hast den einzelnen Takt (ΔU = 0, also W = Q_h) sauber vom vollen Umlauf getrennt.\n- Die Clausius-Summe von +11,0 J/K zeigt, dass es den Umlauf ohne See nicht geben kann.\n- Die Deutung mit 3^N und die Mindestwärme von 3,29 kJ stimmen.\n\n**B: 3 von 3**\n- T_Gas = 600 K ist richtig.\n- Du erklärst die fehlenden 3 kJ mit den 10 J/K neu erzeugter Entropie und nicht mit verlorener Energie. Genau darauf kam es an.\n\n**C: 3 von 3**\n- Beide Wege liefern 18 kJ.\n- Die Obergrenze hast du aus Energie- und Entropiebilanz der ganzen Anlage hergeleitet. Die Badtemperatur kommt darin nicht vor.\n- Auch der irreversible Fall ist richtig beurteilt.\n\n**D: 3 von 3**\n- Die Anteile von 60 % und 70 % widerlegen den Bericht.\n- Die Bereiche 0,57 bis 0,63 und 0,65 bis 0,76 überlappen nicht.\n- Du sagst zu Recht, dass die Daten die Art der Irreversibilität nicht verraten.\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Wesentlichen. Bei D nennt sie noch eine gleichwertige Variante: Man vergleicht die Abstände zur Grenze, 0,24 im ersten und 0,12 im zweiten Lauf.\n\nAls Nächstes käme ein neues Thema zur Sonne: **„Sonnenradius aus Beobachtungsdaten abschätzen“**. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d4fd8ba7-339f-581b-9960-27689c3cb3fd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d4fd8ba7-339f-581b-9960-27689c3cb3fd",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d4fd8ba7-339f-581b-9960-27689c3cb3fd",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 23.1
+   }
+  }
+ ]
+}

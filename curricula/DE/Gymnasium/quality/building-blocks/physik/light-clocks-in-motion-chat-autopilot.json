@@ -1,0 +1,1052 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "1bc223f0-e594-5a47-8354-a3affe40618b",
+ "label": "light-clocks-in-motion",
+ "title": "Lichtuhren in Bewegung",
+ "taskId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+ "contentSha256": "sha256:ff70c76422cad4f0333c8a38e7c77f5afd87189724d0c0de27b557d04e22628a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": false,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b7ca9cb221d450892e94cab873197e701efdbc41623c2bd50f23bf9d755bfb7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e774aa1f",
+  "focus": "the selected building blocks",
+  "blocks": 2,
+  "sequence": [
+   "light-clocks-in-motion",
+   "position-and-time-in-different-frames-of-reference"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 41,
+  "conversations": 4,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-e774aa1f/autopilot/walk-autopilot-transcript-41.json",
+   "finalSha256": "sha256:8497f39868e1ab4d5ac37bb747b063b70d7863e281da903e043b5735ac71a704",
+   "sha256": "sha256:e4295ca31e82caeb8b21ce74b7141359ae53980d124e00246e7e03b93292c6c9",
+   "bytes": 137074,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 44,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "512f81af-1480-56a8-ae52-af3aa1a6a859",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "512f81af-1480-56a8-ae52-af3aa1a6a859",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+     "completed": true,
+     "turn": 6,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+     "completed": true,
+     "turn": 10,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1a6b0bb5caf21fbb128b56f563e02f4d8812cb5f20a734d6e55e8470a6534f33",
+    "rubricRevision": "sha256:d84cda1c949318c855a79f9d228bad3608e425ba0436642fd77e25db9bf830ba",
+    "fingerprint": "sha256:78792813ca583fc4c7bcc3ad9ea2ab4cfa5cd5e098c7074dbbd1414ef420bb5e",
+    "passedAt": "2026-12-28T01:44:16.429334Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 12,
+   "taskCoverage": 0.957,
+   "handedInTurn": 13,
+   "evaluatedInTurn": 13,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 13,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 13,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1a6b0bb5caf21fbb128b56f563e02f4d8812cb5f20a734d6e55e8470a6534f33",
+    "rubricRevision": "sha256:d84cda1c949318c855a79f9d228bad3608e425ba0436642fd77e25db9bf830ba",
+    "fingerprint": "sha256:78792813ca583fc4c7bcc3ad9ea2ab4cfa5cd5e098c7074dbbd1414ef420bb5e",
+    "passedAt": "2026-12-28T01:44:16.429334Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+   "toTitle": "Einstein-Synchronisation erläutern",
+   "to": {
+    "block": "position-and-time-in-different-frames-of-reference",
+    "unitId": "ee846d75-9b2f-5f00-8ce6-183a13abeeee"
+   },
+   "turn": 13,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "512f81af-1480-56a8-ae52-af3aa1a6a859",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 6
+  },
+  {
+   "turn": 13,
+   "goalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:40:36.888Z",
+   "endedAt": "2026-12-28T01:41:24.143Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:41:25.060Z",
+   "endedAt": "2026-12-28T01:44:22.954Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "512f81af-1480-56a8-ae52-af3aa1a6a859": "Michelson-Morley-Nullbefund historisch einordnen",
+  "a684bec1-ba59-59d0-98d2-4ca37236f64c": "Relativitätspostulate formulieren und erläutern",
+  "19aef2ed-eb46-55b1-9486-ee83f7520bb6": "Zeitdilatation erläutern",
+  "7d9a209c-b817-513c-bd84-8b5e55757d39": "Faktencheck für ein Drehbuch",
+  "a08e33db-d821-457b-86dd-870e7648c5f4": "Einstein-Synchronisation erläutern",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 0.7337,
+  "learnerUsd": 0.1265,
+  "totalUsd": 0.8602
+ },
+ "startedAt": "2026-12-28T01:40:36.888Z",
+ "finishedAt": "2026-12-28T01:44:22.954Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Michelson-Morley-Nullbefund historisch einordnen**\n\nEs geht darum, was ein berühmtes Experiment gezeigt hat, bei dem *nichts* zu sehen war, und was man daraus schließen darf und was nicht.\n\n**Die Ausgangslage:** Im 19. Jahrhundert wusste man, dass Licht sich wie eine Welle verhält. Schall braucht einen Träger wie die Luft, also vermutete man auch für Licht einen: den **Äther**. Nur ihm gegenüber sollte sich Licht genau mit c ausbreiten. Da die Erde mit etwa 30 km/s um die Sonne läuft, müsste man auf ihr einen „Ätherwind“ spüren, sofern der Äther gegenüber der Sonne ruht.\n\n**Zum Einstieg ein Vergleich:** Ein Boot fährt gegenüber dem Wasser immer 5 m/s. Der Fluss strömt mit 3 m/s. Das Boot fährt zweimal eine Rundfahrt:\n\n- **längs:** 120 m flussabwärts und wieder zurück,\n- **quer:** 120 m zum gegenüberliegenden Punkt und wieder zurück, wobei es schräg gegensteuert, um nicht abzutreiben.\n\n**Was meinst du: Dauern beide Rundfahrten gleich lang? Wenn nicht, welche dauert länger?** Schätze erst oder rechne gleich nach. Und was könnten Boot und Strömung beim Licht-Experiment darstellen?\n\nFalls dir das Thema noch ganz neu ist, sag einfach „erklär's mir“, dann gehen wir es zusammen Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "512f81af-1480-56a8-ae52-af3aa1a6a859",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a684bec1-ba59-59d0-98d2-4ca37236f64c"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "512f81af-1480-56a8-ae52-af3aa1a6a859",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "512f81af-1480-56a8-ae52-af3aa1a6a859",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Längsfahrt dauert länger, und habe nachgerechnet:\n\n- **Längs:** flussab 5 + 3 = 8 m/s, also 120/8 = 15 s. Zurück 5 − 3 = 2 m/s, also 60 s. Zusammen **75 s**.\n- **Quer:** Durch das Gegensteuern bleiben √(5² − 3²) = 4 m/s quer zum Fluss, also 240/4 = **60 s**.\n\nOhne Strömung wären beide 48 s. Das Boot wäre beim Experiment das Licht (mit c) und die Strömung der Ätherwind (30 km/s), also müsste das Licht längs etwas länger brauchen als quer.",
+   "coach": [
+    "Stimmt alles: 75 s längs, 60 s quer, ohne Strömung beide 48 s. Auch die Übertragung passt. Die Strömung macht **beide** Rundfahrten langsamer, die längs aber stärker. Dass man flussab Zeit gewinnt, gleicht den Verlust flussauf also nicht aus.\n\n**Nun zum echten Versuch (Michelson und Morley, 1887):**\n\n- Ein Lichtstrahl wird geteilt. Beide Teile laufen auf zueinander senkrechten Wegen zu Spiegeln und zurück, also „längs“ und „quer“.\n- Danach überlagern sie sich und erzeugen ein Muster aus hellen und dunklen Streifen.\n- So winzige Laufzeiten konnte man nicht direkt stoppen. Deshalb drehte man das ganze Gerät um 90°, sodass die Wege ihre Rollen tauschten. Ein Ätherwind müsste dabei die Streifen verschieben.\n\n**Erwartet** waren etwa **0,40 Streifen** Verschiebung. **Beobachtet** wurde **weniger als 0,02 Streifen**.\n\nJetzt bist du dran:\n\n1. **Was folgt daraus für den Ätherwind, und warum darf man das folgern?** Überlege auch, was man aus „nichts gesehen“ *nicht* schließen kann.\n2. Jemand behauptet: **„Damit hat das Experiment 1887 Einsteins Relativitätstheorie bewiesen.“** Was sagst du dazu? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "512f81af-1480-56a8-ae52-af3aa1a6a859",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Folgerung für den Ätherwind**\n\nErwartet waren 0,40 Streifen, gesehen wurden weniger als 0,02, also höchstens 1/20 davon. Den erwarteten Ätherwind von 30 km/s gab es also nicht. Das darf man folgern, weil das Gerät empfindlich genug war: Der erwartete Effekt wäre 20-mal so groß gewesen wie die Grenze.\n\n„Nichts gesehen“ heißt aber nicht „genau null“, sondern nur „kleiner als die Messgrenze“. Ich glaube, die Verschiebung wächst mit v², wie beim Boot, wo der Effekt bei kleiner Strömung sehr schnell klein wird. Dann wäre v < 30 km/s · √(0,02/0,40) = 30 · 0,22 ≈ **7 km/s**.\n\nMan kann auch nicht schließen, dass es gar keinen Äther gibt. Er könnte zum Beispiel von der Erde mitgeführt werden, sodass es hier unten keinen Wind gibt. Oder die Erde ruht zufällig gerade im Äther. Das könnte man aber ein halbes Jahr später prüfen, weil sie sich dann in die Gegenrichtung bewegt.\n\n**2. „1887 wurde die Relativitätstheorie bewiesen“**\n\nDas stimmt nicht.\n\n- Einstein hat die Theorie erst 1905 veröffentlicht. 1887 gab es also noch nichts, was man hätte prüfen können.\n- Der Nullbefund lässt sich auch anders erklären. Soweit ich weiß, hat Lorentz angenommen, dass sich der Arm in Bewegungsrichtung verkürzt. Dann wären beide Laufzeiten gleich, obwohl es einen Äther gibt.\n- Ein einzelnes Experiment kann eine Theorie nicht beweisen. Es passt zur Relativitätstheorie, weil dort c in jedem Inertialsystem gleich ist und deshalb keine Verschiebung auftreten darf. Es zeigt aber nicht, dass nur diese Theorie dazu passt.",
+   "coach": [
+    "Sehr gut. Nach meiner Einschätzung beherrschst du **„Michelson-Morley-Nullbefund historisch einordnen“**, und das ist jetzt gespeichert.\n\n- **Folgerung:** Du hast die erwartete Verschiebung mit der Messgrenze verglichen und daraus begründet, warum der Befund gegen den erwarteten Ätherwind spricht.\n- **Grenze:** Deine Abschätzung mit v < 7 km/s stimmt. Sie gilt für die angenommene Windrichtung, also in der Ebene des Geräts und anfangs längs zu einem Arm.\n- **Kein Beweis:** Lorentz' Verkürzung (vor ihm schon FitzGerald) zeigt, dass der Befund auch mit Äther erklärbar war. Und ein einzelner Versuch beweist keine Theorie.\n\n**Eine Präzisierung:** Dass die Theorie erst 1905 kam, reicht als Gegenargument allein nicht. Auch ein älteres Messergebnis kann eine spätere Theorie stützen. Deine beiden anderen Argumente sind die tragenden.\n\nAls Nächstes kämen die **Relativitätspostulate**, also die zwei Grundannahmen, mit denen Einstein ohne Äther auskommt. **Wollen wir damit weitermachen, oder hast du noch Fragen zu Michelson-Morley?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "512f81af-1480-56a8-ae52-af3aa1a6a859",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "512f81af-1480-56a8-ae52-af3aa1a6a859",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg ist gespeichert.\n\nWenn du weitermachen möchtest und die Lernsitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Relativitätspostulate formulieren und erläutern\n\nHeute geht es um die zwei Grundannahmen, auf denen die spezielle Relativitätstheorie aufbaut. Am Ende sollst du sie formulieren und erklären können, was sie für die Beschreibung physikalischer Vorgänge bedeuten.\n\n**Wie schnell ist das Licht eines schnellen Schiffs?**\n\nEin Raumschiff fliegt mit 60 % der Lichtgeschwindigkeit an einer Station vorbei, also mit 180 m/µs. Dabei sendet es einen Lichtblitz nach vorn. Licht läuft im Vakuum mit c = 300 m/µs.\n\nWas glaubst du:\n1. Welches Tempo misst die **Station** für den Blitz?\n2. Welches Tempo misst die **Besatzung an Bord** für denselben Blitz?\n\nBegründe kurz deine Vermutung. Sie darf auch falsch sein. Wenn dir das Thema neu ist, sag einfach „Erklär's mir“, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, beide messen 300 m/µs, weil ich mal gehört habe, dass Licht im Vakuum immer gleich schnell ist, egal wie schnell die Quelle ist. Komisch finde ich das aber schon, denn nach normaler Addition müsste die Station eigentlich 300 + 180 = 480 m/µs messen.",
+   "coach": [
+    "Deine Vermutung stimmt: **Beide messen 300 m/µs.** Und dass dir das komisch vorkommt, ist berechtigt.\n\n**Wo hakt die Addition?**\nEin Tempo ist Strecke durch Zeit. Beim Addieren von 300 + 180 nimmt man stillschweigend an, dass Station und Schiff dieselben Strecken und Zeiten messen. Bei Zügen und Bällen passt das sehr gut, bei Tempos nahe c aber nicht mehr. Die Station misst mit ihren Maßstäben und Uhren, die Besatzung mit ihren eigenen, und beide finden für den Blitz 300 m/µs.\n\n**Die zwei Grundannahmen (Postulate)**\n- **Relativitätsprinzip:** In allen Inertialsystemen gelten dieselben physikalischen Gesetze.\n- **Invarianz der Lichtgeschwindigkeit:** In jedem Inertialsystem hat Licht im Vakuum dasselbe Tempo c, unabhängig von der Bewegung der Quelle.\n\nEin **Inertialsystem** ist ein Bezugssystem, in dem ein kräftefreier Körper in Ruhe bleibt oder sich geradlinig mit konstantem Tempo bewegt.\n\n**Jetzt du, mit neuen Fällen:**\n\na) Ein Raumschiff fliegt mit 0,5 c **auf** eine Station **zu**. Die Station schickt ihm einen Laserpuls entgegen. Welches Tempo misst die Besatzung für den Puls, und warum?\n\nb) Lea sitzt in einem fensterlosen Raumschiff, das mit konstantem Tempo geradeaus fliegt. Sie sagt: „Ich messe, wie schnell ein Federpendel schwingt und wie schnell Licht nach vorn und nach hinten läuft. Daraus bestimme ich, wie schnell ich bin.“ Klappt das? Begründe.\n\nc) In einem gleichmäßig fahrenden Zug fällt eine Kugel senkrecht. Vom Bahnsteig aus beschreibt sie eine gekrümmte Bahn. Widerspricht das dem Relativitätsprinzip?\n\nd) Was ändert sich für Lea, wenn sie die Triebwerke zündet?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Besatzung misst 300 m/µs, also c. Sie ruht in einem Inertialsystem (konstantes Tempo), und dort hat Licht immer c, egal wie sich die Quelle relativ zu ihr bewegt. Die 150 m/µs vom Schiff darf man also nicht dazuaddieren (450 wäre falsch).\n\n**b)** Das klappt nicht. Ihr Schiff ist ein Inertialsystem, und nach dem Relativitätsprinzip gelten dort dieselben Gesetze wie in jedem anderen. Das Pendel schwingt also genauso, wie wenn das Schiff \"ruht\", und das Licht läuft nach vorn und nach hinten mit c. Kein Messwert hängt von ihrem Tempo ab. Sie könnte nur ein Tempo *relativ zu etwas* bestimmen, z. B. zu einer Station, und dafür müsste sie nach draußen schauen oder Signale austauschen.\n\n**c)** Kein Widerspruch. Das Prinzip sagt, dass die Gesetze gleich sind, nicht dass jede Bahn gleich aussieht. Im Zug startet die Kugel aus der Ruhe und fällt senkrecht. Vom Bahnsteig aus hat sie am Anfang schon das Zugtempo waagerecht, also ergibt sich eine Wurfparabel. In beiden Systemen wirkt nur die Gewichtskraft mit der Beschleunigung g nach unten, nur die Anfangsbedingungen sind verschieden.\n\n**d)** Dann wird das Schiff beschleunigt und ist kein Inertialsystem mehr. Das kann Lea auch ohne Fenster merken: Lose Gegenstände bewegen sich scheinbar von selbst nach hinten, und beim Federpendel (in Flugrichtung aufgehängt) verschiebt sich die Ruhelage. Sie kann also ihre Beschleunigung messen, aber trotzdem nicht, wie schnell sie ist.",
+   "coach": [
+    "**Sehr gut, alle vier Antworten stimmen.** Das Lernziel „Relativitätspostulate formulieren und erläutern“ ist aus meiner Sicht erreicht und als gemeistert gespeichert.\n\n- **a)** Du hast die Invarianz der Lichtgeschwindigkeit richtig angewendet und die Addition zu 450 m/µs zurückgewiesen.\n- **b)** Kein Versuch im Inneren verrät das Tempo, und ein Tempo ergibt nur *relativ zu etwas* Sinn. Das ist der Kern des Relativitätsprinzips.\n- **c)** Du hast sauber zwischen gleichen Gesetzen und verschiedenen Bahnen unterschieden. Die Parabel entsteht allein durch die andere Anfangsgeschwindigkeit (ohne Luftwiderstand).\n- **d)** Richtig: Beschleunigung kann Lea im Inneren messen, ein gleichförmiges Tempo nicht.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach geht es mit der **Zeitdilatation** weiter, also der Frage, warum bewegte Uhren anders gehen.\n\nIst es okay, wenn wir mit den Karten weitermachen, oder möchtest du noch bei den Postulaten bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es sind **2 Lernkarten** dieser Einheit fällig. Bearbeite sie in der Kartenansicht und schreib mir danach einfach „weiter“, dann geht es mit der Zeitdilatation los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "1bc223f0-e594-5a47-8354-a3affe40618b",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zeitdilatation erläutern\n\nJetzt wird es spannend: Du hast gesagt, dass Licht für alle Beobachter gleich schnell ist. Was heißt das für **Uhren**?\n\n**Gedankenexperiment: die Lichtuhr**\n\nIn einem Raumschiff liegen zwei Spiegel 600 m übereinander. Ein Lichtpuls läuft zwischen ihnen. Einmal hinauf und wieder hinunter ist ein „Tick“. Das Schiff fliegt mit 0,6 c an uns vorbei, quer zur Verbindungslinie der Spiegel.\n\nÜberleg dir:\n1. Welchen Weg nimmt der Lichtpuls **für die Besatzung**, und welchen **für uns**?\n2. Dauert ein Tick für uns kürzer, gleich lang oder länger als für die Besatzung? Begründe das mit dem, was du über das Licht weißt.\n\nDu kannst auch eine Skizze schicken. Rechnen musst du noch nicht, darfst es aber gern versuchen. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a08e33db-d821-457b-86dd-870e7648c5f4"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Für die Besatzung läuft der Puls senkrecht hinauf und hinunter (1200 m), für uns im Zickzack schräg, weil sich die Spiegel während des Flugs mit 180 m/µs weiterbewegen, und dieser Weg ist länger.\n2. Weil das Licht auch für uns nur 300 m/µs schnell ist, dauert ein Tick für uns länger: Mit Pythagoras, (300·t)² = (180·t)² + 600², komme ich auf t = 2,5 µs für den halben Tick, also 5 µs statt 4 µs an Bord.",
+   "coach": [
+    "**Genau richtig, und sauber gerechnet.** Der halbe Tick dauert 2,5 µs, der ganze 5 µs. Der Lichtweg ist für uns länger (1500 m statt 1200 m), das Tempo aber dasselbe. Also vergeht für uns mehr Zeit. Das ist die **Zeitdilatation**.\n\nEin Gedankenexperiment ist aber noch kein Beweis. **Zeigt die Natur das wirklich?**\n\n**Myonen aus der Höhe**\nMyonen sind Teilchen, die etwa 10 km über dem Boden entstehen. Ruhende Myonen leben im Mittel nur 2,2 µs. Die schnellen aus der Höhe fliegen mit etwa 0,995 c, und am Boden kommen trotzdem viele von ihnen an.\n\na) Warum ist das ohne Zeitdilatation erstaunlich? Eine grobe Abschätzung genügt.\n\nb) Wie erklärt die Zeitdilatation die Beobachtung? Welche Uhr misst dabei die 2,2 µs, und in welchem System gilt die längere Zeit?\n\nc) Tim meint: „Das Myon merkt, dass seine Zeit langsamer läuft, und lebt deshalb länger.“ Was sagst du dazu?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Mit 0,995 c = 298,5 m/µs kommt ein Myon in 2,2 µs nur etwa 298,5 · 2,2 ≈ 660 m weit. Für 10 km braucht es aber 10 000 / 298,5 ≈ 33,5 µs, also rund 15 mittlere Lebensdauern. Da der Zerfall exponentiell ist, bliebe nur etwa e⁻¹⁵ ≈ 3 · 10⁻⁷ übrig, also fast nichts.\n\n**b)** Die 2,2 µs misst eine Uhr, die mit dem Myon mitfliegt (Ruhesystem des Myons). Im System der Erde ist die Zeit länger. Wie bei der Lichtuhr mit Pythagoras gerechnet:\nΔt = 2,2 µs / √(1 − 0,995²) = 2,2 µs / √0,009975 ≈ 2,2 µs · 10 = 22 µs.\nDamit kommt das Myon im Mittel etwa 298,5 · 22 ≈ 6,6 km weit. Die 10 km sind nur noch 1,5 Lebensdauern, und e^(−1,5) ≈ 22 % kommen unten an. Das passt dazu, dass man viele misst.\n\n**c)** Tim liegt falsch. Das Myon ruht in seinem eigenen Inertialsystem, und dort gelten nach dem Relativitätsprinzip dieselben Gesetze. Seine Uhr läuft für es selbst ganz normal, und es lebt im Mittel 2,2 µs. Es merkt nichts. Nur von der Erde aus gemessen dauert sein Leben länger.\n\nEine Frage habe ich aber: Wenn das Myon für sich nur 2,2 µs lebt, wie schafft es dann aus seiner Sicht die 10 km bis zum Boden?",
+   "coach": [
+    "**Stark gelöst.** Das Lernziel „Zeitdilatation erläutern“ ist aus meiner Sicht erreicht und als gemeistert gespeichert.\n\n- **a)** Die Abschätzung stimmt: Ohne Zeitdilatation käme praktisch kein Myon unten an.\n- **b)** Du hast die Uhren richtig zugeordnet, und mit dem Faktor 10 passen die rund 22 % zur Beobachtung.\n- **c)** Richtig: Das Myon merkt nichts. Seine Zeit läuft für es selbst ganz normal.\n\n**Zu deiner Frage, die sehr gut ist:** Aus Sicht des Myons ist die Strecke kürzer. Es ruht, und die Erde kommt ihm mit 0,995 c entgegen. Die 10 km Atmosphäre, gemessen im Erdsystem, sind für das Myon nur etwa 10 km / 10 ≈ **1 km** lang.\n\nDer Boden erreicht es also nach etwa 1000 m / 298,5 m/µs ≈ 3,35 µs. Das sind wieder rund 1,5 Lebensdauern, also ebenfalls etwa 22 %.\n\nBeide Systeme sagen dasselbe Ergebnis voraus, begründen es aber verschieden: Für uns **lebt das Myon länger**, für das Myon **ist der Weg kürzer**. Das heißt **Längenkontraktion**.\n\nJetzt ist zuerst **1 Lernkarte** fällig. Danach kannst du dein nächstes Ziel wählen. Zu deiner Frage passt **Längenkontraktion erläutern** am besten. Außerdem stehen zur Wahl:\n- Einstein-Synchronisation erläutern\n- Minkowski-Diagramme nutzen\n- Lorentztransformationen anwenden\n- Relativistische Geschwindigkeitsaddition anwenden\n- Faktencheck für ein Drehbuch (eine Prüfung)\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7d9a209c-b817-513c-bd84-8b5e55757d39"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** fällig. Bearbeite sie in der Kartenansicht und schreib mir danach „weiter“, dann wählst du dein nächstes Ziel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "1bc223f0-e594-5a47-8354-a3affe40618b",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe gerade dein nächstes Ziel geladen. Der AutoPilot hat eine Prüfung ausgewählt, hier ist sie vollständig.\n\nDein aktives Lernziel: Faktencheck für ein Drehbuch\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie **einmal gesammelt** ab, ohne Zwischenkontrolle und ohne Hinweise. Wenn du lieber erst weiterlernen möchtest, etwa mit der Längenkontraktion, sag es einfach.\n\n---\n\nEin Filmteam bittet dich, vier Szenen physikalisch zu prüfen. Alle Messwerte sind für diese Aufgabe erfunden. Rechne in allen Teilen mit c = 3,0 · 10⁸ m/s = 300 m/µs. Die Raumstation in den Teilen B, C und D ist ein Inertialsystem.\n\n### A\n\nAuf einem fernen Planeten ist die Physik so weit wie auf der Erde um 1887. Der Planet umläuft seinen Stern auf einem Kreis mit 45 km/s. Der Stern bewegt sich gleichförmig. Forschende suchen dort den Ätherwind mit einem Gerät wie dem von Michelson und Morley. Die beiden zueinander senkrechten Lichtwege sind einfach je L = 8,0 m lang. Die Wellenlänge ist λ = 600 nm. Zu Beginn jeder Messung zeigt ein Lichtweg in die Bahnrichtung des Planeten. Dann dreht man das Gerät um 90° in der Ebene, in der die Bahnrichtung liegt. Tag zwei liegt einen halben Umlauf nach Tag eins.\n\n| Messung | Verschiebung beim Drehen in Streifen |\n|---|---|\n| Tag eins | 0,01 |\n| Tag zwei | 0,02 |\n\nDie Verschiebung lässt sich auf 0,02 Streifen genau ablesen. Im Äthermodell braucht das Licht für Hin- und Rückweg längs zum Wind etwas länger als quer zum Wind. In dieser Zusatzzeit läuft Licht die Strecke L v²/c². Dabei ist v das Tempo des Planeten gegenüber dem Äther. Der Äther ruht als Ganzes und wird vom Planeten nicht mitgenommen.\n\nEine Figur wendet ein: „Der Versuch sagt nichts. Vielleicht hat unser Planet an Tag eins zufällig gerade im Äther geruht.“\n\n- Berechne, welche Verschiebung dann an Tag zwei zu erwarten wäre. Beurteile damit den Einwand.\n- Gib an, ob die beiden Messungen für oder gegen den erwarteten Ätherwind sprechen.\n- Begründe auch, ob sie allein schon die beiden Postulate der speziellen Relativitätstheorie belegen.\n- Nenne außerdem den Grund, aus dem man in der Physik vor 1887 überhaupt einen Äther annahm.\n\n### B\n\nEin Schiff fliegt gleichförmig mit 0,60 c an der Station vorbei. Die Kadettin Lena sitzt in einer Kabine ohne Fenster. Sie schickt einen Lichtblitz nach vorn zu einem Spiegel in 24 m Entfernung und fängt ihn an der Startstelle wieder auf. Die Entfernung ist an Bord gemessen, in der Kabine ist Vakuum. Lena trägt einen Raumanzug.\n\nIm Drehbuch steht: „Lenas Uhr zeigt 24/120 µs + 24/480 µs = 0,25 µs. Lena ruft: Damit weiß ich, dass wir mit 0,60 c fliegen!“\n\n- Erkläre, wie das Drehbuch auf die Zahlen 120 und 480 kommt und was sie für die Station beschreiben.\n- Gib an, welches Tempo die Station für den Blitz selbst auf dem Hinweg und auf dem Rückweg misst.\n- Begründe, warum man die Zahlen 120 und 480 in der Rechnung des Drehbuchs nicht verwenden darf.\n- Berechne, was Lenas Uhr wirklich anzeigt.\n- Begründe mit beiden Postulaten, ob sie so das Tempo des Schiffs bestimmen kann.\n- Nenne außerdem eine Änderung des Flugs, die Lena in der Kabine ohne Blick nach draußen bemerken kann.\n\n### C\n\nZwei Baken P und Q ruhen gegenüber der Station. Die Station misst zwischen ihnen einen Abstand von 2400 m. Ein anderes Schiff fliegt gleichförmig von P nach Q. Zwischen den beiden Vorbeiflügen vergehen auf der Borduhr 6,0 µs. Der Pilot sagt: „2400 m in 6,0 µs, das sind 400 m/µs. Wir haben das Licht überholt!“\n\n- Erkläre den Fehler des Piloten.\n- Bestimme, wie lange der Flug für die Station dauert und welches Tempo das Schiff für sie hat.\n- Im Schiff steht auch eine Lichtuhr. Die Verbindungslinie ihrer beiden Spiegel liegt quer zur Flugrichtung. Vergleiche den Weg des Lichts während eines Ticks an Bord und für die Station. Erkläre damit, warum der Tick an Bord und für die Station nicht gleich lang dauert.\n\n### D\n\nNeben der Station fliegen Myonen mit 0,98 c durch zwei Zähler. Myonen sind instabile Teilchen. Mit der Zeit sind immer weniger Myonen aus der ursprünglichen Gruppe übrig, weil eines nach dem anderen zerfällt. Die Zähler ruhen gegenüber der Station und sind 1764 m voneinander entfernt. Von 1000 Myonen am ersten Zähler erreichen 570 den zweiten. Diese Zahl ist auf 20 Myonen genau. Verluste gibt es nur durch Zerfall.\n\nZum Vergleich hat man früher ruhende Myonen beobachtet:\n\n| verstrichene Zeit in µs | 0 | 1,2 | 2,4 | 3,6 | 4,8 | 6,0 |\n|---|---|---|---|---|---|---|\n| noch vorhandene Myonen von 1000 | 1000 | 580 | 335 | 194 | 112 | 65 |\n\nEine Figur sagt: „Der Flug dauert für die Station 6,0 µs. Also sind auch für die Myonen 6,0 µs vergangen. Dass so viele ankommen, liegt nur daran, dass schnelle Myonen haltbarer gebaut sind.“\n\n- Beurteile diese Aussage. Lies dazu aus Zählwert und Tabelle ab, wie viel Zeit für die Myonen vergangen ist, und vergleiche mit der Vorhersage der Zeitdilatation.\n- Begründe auch, warum die Tabelle für ruhende Myonen hier benutzt werden darf.\n- Stelle zum Schluss kurz gegenüber: Was vergleicht man in diesem Zählversuch miteinander, und was vergleicht man im Versuch von Michelson und Morley miteinander?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7d9a209c-b817-513c-bd84-8b5e55757d39"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7d9a209c-b817-513c-bd84-8b5e55757d39"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a08e33db-d821-457b-86dd-870e7648c5f4"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n*Zum Einwand:* Ruht der Planet an Tag eins im Äther, dann gleicht die Bewegung des Sterns die Bahnbewegung gerade aus, er hat also 45 km/s entgegengesetzt dazu. Einen halben Umlauf später ist die Bahnrichtung umgekehrt, und beide Tempos addieren sich: v = 90 km/s.\n\nBeim Drehen um 90° tauschen die Arme ihre Rollen, der Wegunterschied ändert sich also um 2 · L v²/c²:\n\nΔN = 2 L v² / (c² λ), mit v²/c² = (3·10⁻⁴)² = 9·10⁻⁸\nΔN = 2 · 8,0 m · 9·10⁻⁸ / 6,0·10⁻⁷ m = **2,4 Streifen**\n\nDas wäre bei 0,02 Streifen Ablesegenauigkeit deutlich zu sehen, gemessen wurden aber 0,02. Der Einwand ist damit widerlegt: An mindestens einem der beiden Tage hätte sich ein Ätherwind zeigen müssen.\n\n*Ergebnis:* Die Messungen sprechen **gegen** den erwarteten Ätherwind. Beide Werte sind im Rahmen der Genauigkeit mit null verträglich. (Selbst bei nur 45 km/s wären 0,6 Streifen zu erwarten.)\n\n*Postulate:* Allein belegen die Messungen sie nicht. Sie zeigen nur, dass sich beim Licht für Hin- und Rückweg keine Richtungsabhängigkeit nachweisen lässt. Sie prüfen weder, ob das Tempo von der Bewegung der Quelle unabhängig ist (die Quelle ruht im Gerät), noch ob *alle* physikalischen Gesetze in allen Inertialsystemen gleich sind.\n\n*Warum Äther:* Licht galt als Welle, und die bekannten Wellen (Schall, Wasserwellen) brauchen ein Medium. Also nahm man auch für Licht einen Träger an, gegenüber dem es das Tempo c hat.\n\n**B**\n\n*Zahlen:* 120 = 300 − 180 und 480 = 300 + 180 (in m/µs). Für die Station läuft auf dem Hinweg der Spiegel dem Blitz davon, der Abstand zwischen beiden schrumpft nur mit 120 m/µs. Auf dem Rückweg kommt die Startstelle dem Blitz entgegen, der Abstand schrumpft mit 480 m/µs.\n\n*Tempo des Blitzes:* Für die Station **300 m/µs auf dem Hinweg und auf dem Rückweg**.\n\n*Warum die Zahlen nicht passen:* 120 und 480 sind keine Lichttempos, sondern Änderungsraten eines Abstands im Stationssystem. Lenas Uhr und die 24 m gehören zum Bordsystem. Dort ruhen Spiegel und Startstelle, und das Licht läuft in beide Richtungen mit 300 m/µs. Das Drehbuch mischt also zwei Systeme.\n\n*Lenas Uhr:* t = 2 · 24 m / 300 m/µs = **0,16 µs**\n\n*Tempo bestimmen:* Nein. Nach dem Relativitätsprinzip gelten in ihrer Kabine dieselben Gesetze wie in jedem Inertialsystem, und nach der Invarianz der Lichtgeschwindigkeit ist das Licht dort hin und zurück c schnell. Die 0,16 µs kämen bei jedem Schiffstempo heraus und verraten darum nichts darüber.\n\n*Bemerkbare Änderung:* Wenn das Schiff beschleunigt, bremst oder eine Kurve fliegt. Dann bewegen sich z. B. lose Gegenstände scheinbar von selbst.\n\n**C**\n\n*Fehler:* 2400 m misst die Station, 6,0 µs misst die Borduhr. Ein Tempo muss aus Strecke und Zeit **desselben** Systems gebildet werden.\n\n*Flugdauer und Tempo:* Für die Station dauert der Flug Δt = γ · 6,0 µs, und es gilt v · Δt = 2400 m.\nv γ = 400 m/µs, also β/√(1−β²) = 4/3\nβ² = (16/9)(1−β²), also β² = 16/25 und β = 0,80\n**v = 240 m/µs = 0,80 c**, γ = 5/3, **Δt = 10 µs**\nProbe: 240 · 10 = 2400 ✓. Das Schiff ist also langsamer als das Licht.\n\n*Lichtuhr:* An Bord läuft das Licht senkrecht hinauf und hinunter (Weg 2h). Für die Station bewegen sich die Spiegel währenddessen weiter, das Licht läuft schräg im Zickzack und damit länger. Der Spiegelabstand quer zur Flugrichtung ist für beide gleich, und das Lichttempo ist für beide c. Längerer Weg bei gleichem Tempo heißt längere Zeit: Der Tick dauert für die Station länger, hier um den Faktor 5/3.\n\n**D**\n\n*Zeit für die Station:* 1764 m / (0,98 · 300 m/µs) = 1764 / 294 = 6,0 µs. Das stimmt.\n\n*Zeit für die Myonen:* In der Tabelle bleibt je 1,2 µs der Anteil 0,58 übrig. 570 liegt knapp unter 580, also etwas mehr als 1,2 µs:\nt = 1,2 µs · ln 0,570 / ln 0,580 ≈ **1,24 µs**\nMit ±20 (590 bis 550) ergibt das etwa 1,16 bis 1,32 µs.\n\n*Vorhersage:* γ = 1/√(1 − 0,98²) = 1/√0,0396 ≈ 5,03, also Eigenzeit 6,0 µs / 5,03 ≈ **1,19 µs**. Das liegt im Messbereich (entspricht etwa 582 Myonen).\n\n*Urteil:* Die Aussage ist falsch. Für die Myonen sind nicht 6,0 µs vergangen, sonst wären nach Tabelle nur etwa 65 übrig. Es sind nur rund 1,2 µs vergangen. Eine besondere Haltbarkeit braucht man nicht.\n\n*Warum die Tabelle gilt:* In ihrem eigenen Inertialsystem ruhen die schnellen Myonen. Nach dem Relativitätsprinzip gilt dort dasselbe Zerfallsgesetz wie für Myonen, die bei uns ruhen. \"Schnell\" ist keine Eigenschaft des Myons, sondern hängt vom Beobachter ab.\n\n*Gegenüberstellung:* Im Zählversuch vergleicht man die Zeit zwischen denselben zwei Ereignissen (Durchgang durch Zähler 1 und 2) in **zwei Systemen**: 6,0 µs für die Station und etwa 1,2 µs für die Myonen, die als eigene Uhr dienen. Bei Michelson und Morley vergleicht man in **einem Gerät** die Laufzeiten des Lichts auf zwei senkrechten Wegen (über die Interferenzstreifen), vor und nach dem Drehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist die Prüfung „Faktencheck für ein Drehbuch“ gemeistert, und das ist gespeichert. Das war eine sehr saubere Arbeit.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Ätherwind | 3 / 3 | 90 km/s und 2,4 Streifen richtig, Einwand widerlegt, die Grenzen des Nullbefunds benannt, Grund für den Äther genannt |\n| **B** Lenas Lichtblitz | 3 / 3 | 120 und 480 als Abstandsraten erkannt, 0,16 µs berechnet, mit beiden Postulaten begründet, bemerkbare Flugänderung genannt |\n| **C** „Überholtes Licht“ | 3 / 3 | Mischung der Systeme aufgedeckt, 10 µs und 0,80 c richtig, Lichtuhr klar erklärt |\n| **D** Myonen | 3 / 3 | Eigenzeit aus der Tabelle abgelesen, mit der Zeitdilatation verglichen, Verwendung der Tabelle begründet |\n\n**Zwei Ergänzungen aus der Musterlösung, ohne Punktabzug:**\n- **Zu A:** Auch ein Äthermodell, in dem Längen in Windrichtung schrumpfen, passt zum Nullbefund. Das ist ein besonders starkes Argument dafür, dass der Versuch allein die Postulate nicht belegt.\n- **Zu D:** Knapper lässt sich die Gegenüberstellung so sagen: Der Zählversuch vergleicht den Zerfall **bewegter** mit dem Zerfall **ruhender** Myonen und prüft so bewegte Uhren. Michelson und Morley vergleichen Lichtwege in **verschiedenen Richtungen** in einem Labor.\n\nAls Nächstes steht die **Einstein-Synchronisation** an: Wie stellt man zwei weit entfernte Uhren richtig ein, und was heißt dann „gleichzeitig“?\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 27.9
+   }
+  }
+ ]
+}

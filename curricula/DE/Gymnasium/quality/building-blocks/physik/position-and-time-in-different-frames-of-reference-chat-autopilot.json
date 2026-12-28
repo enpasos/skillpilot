@@ -1,0 +1,1788 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "ee846d75-9b2f-5f00-8ce6-183a13abeeee",
+ "label": "position-and-time-in-different-frames-of-reference",
+ "title": "Orte und Zeiten beim Wechsel des Bezugssystems",
+ "taskId": "011fe870-0538-5c2c-b214-4927f21c6cda",
+ "contentSha256": "sha256:3e61eee4b571c9e6c6c73bfb33b9ecdae1b14590df5cf2a2d5f945ff68d0bcf6",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": false,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:b7ca9cb221d450892e94cab873197e701efdbc41623c2bd50f23bf9d755bfb7f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-e774aa1f",
+  "focus": "the selected building blocks",
+  "blocks": 2,
+  "sequence": [
+   "light-clocks-in-motion",
+   "position-and-time-in-different-frames-of-reference"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 41,
+  "conversations": 4,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-e774aa1f/autopilot/walk-autopilot-transcript-41.json",
+   "finalSha256": "sha256:8497f39868e1ab4d5ac37bb747b063b70d7863e281da903e043b5735ac71a704",
+   "sha256": "sha256:e4295ca31e82caeb8b21ce74b7141359ae53980d124e00246e7e03b93292c6c9",
+   "bytes": 137074,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 44,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 14,
+   "firstGoalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+   "chosenBy": "backend",
+   "startedInTurn": 13
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+     "completed": true,
+     "turn": 16,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+     "completed": true,
+     "turn": 21,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+     "completed": true,
+     "turn": 27,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+     "completed": true,
+     "turn": 31,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+     "completed": true,
+     "turn": 35,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 22,
+   "conversation": 3,
+   "stoppedAtGoalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 23,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "011fe870-0538-5c2c-b214-4927f21c6cda",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:2de92e2fe59f7cedae7edde9544d076198e27d831e12d7ce880de1c74bc4e051",
+    "rubricRevision": "sha256:3c3395da368b106b21e73a5d2813ffbc830d1451eb27b4fd5be6dbc91b36d7ec",
+    "fingerprint": "sha256:92446c16e34051a7241061ec6227e6b85433077a5ba5e03333b021cdff0400da",
+    "passedAt": "2026-12-28T01:50:00.938886Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 37,
+   "taskCoverage": 1,
+   "handedInTurn": 38,
+   "evaluatedInTurn": 38,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 38,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 38,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:2de92e2fe59f7cedae7edde9544d076198e27d831e12d7ce880de1c74bc4e051",
+    "rubricRevision": "sha256:3c3395da368b106b21e73a5d2813ffbc830d1451eb27b4fd5be6dbc91b36d7ec",
+    "fingerprint": "sha256:92446c16e34051a7241061ec6227e6b85433077a5ba5e03333b021cdff0400da",
+    "passedAt": "2026-12-28T01:50:00.938886Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "443153d1-145c-5878-a270-64e895ec095e",
+   "toTitle": "Ein Myonenstrahl für einen langen Tunnel",
+   "to": {
+    "outside": true
+   },
+   "turn": 40,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 13,
+   "goalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 27,
+   "goalId": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 31,
+   "goalId": "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 37,
+   "goalId": "011fe870-0538-5c2c-b214-4927f21c6cda",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 1
+  },
+  {
+   "turn": 40,
+   "goalId": "443153d1-145c-5878-a270-64e895ec095e",
+   "preparedStart": false,
+   "by": "coachFocus",
+   "askedByLearner": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:44:24.138Z",
+   "endedAt": "2026-12-28T01:46:10.439Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T01:46:11.446Z",
+   "endedAt": "2026-12-28T01:50:42.898Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a08e33db-d821-457b-86dd-870e7648c5f4": "Einstein-Synchronisation erläutern",
+  "6ebb6182-f221-5f4c-b112-4ac72b104321": "Minkowski-Diagramme nutzen",
+  "0c305cf9-3923-51cf-a9ae-5849edc99c9f": "Längenkontraktion erläutern",
+  "57ec031c-9a91-5331-81a7-6ef900f7c63e": "Lorentztransformationen anwenden",
+  "2239cb67-82cb-585f-ab82-e1f2510eb4f7": "Relativistische Geschwindigkeitsaddition anwenden",
+  "011fe870-0538-5c2c-b214-4927f21c6cda": "Schnelle Schiffe an der Frachthalle",
+  "443153d1-145c-5878-a270-64e895ec095e": "Ein Myonenstrahl für einen langen Tunnel",
+  "7d9a209c-b817-513c-bd84-8b5e55757d39": "Faktencheck für ein Drehbuch",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4",
+  "bfea7a23-1ce1-4a42-badd-1fc9bf30124a": "Masse-Energie-Äquivalenz einordnen"
+ },
+ "cost": {
+  "coachUsd": 1.4548,
+  "learnerUsd": 0.315,
+  "totalUsd": 1.7698
+ },
+ "startedAt": "2026-12-28T01:44:24.138Z",
+ "finishedAt": "2026-12-28T01:50:42.898Z",
+ "transcript": [
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n*Zum Einwand:* Ruht der Planet an Tag eins im Äther, dann gleicht die Bewegung des Sterns die Bahnbewegung gerade aus, er hat also 45 km/s entgegengesetzt dazu. Einen halben Umlauf später ist die Bahnrichtung umgekehrt, und beide Tempos addieren sich: v = 90 km/s.\n\nBeim Drehen um 90° tauschen die Arme ihre Rollen, der Wegunterschied ändert sich also um 2 · L v²/c²:\n\nΔN = 2 L v² / (c² λ), mit v²/c² = (3·10⁻⁴)² = 9·10⁻⁸\nΔN = 2 · 8,0 m · 9·10⁻⁸ / 6,0·10⁻⁷ m = **2,4 Streifen**\n\nDas wäre bei 0,02 Streifen Ablesegenauigkeit deutlich zu sehen, gemessen wurden aber 0,02. Der Einwand ist damit widerlegt: An mindestens einem der beiden Tage hätte sich ein Ätherwind zeigen müssen.\n\n*Ergebnis:* Die Messungen sprechen **gegen** den erwarteten Ätherwind. Beide Werte sind im Rahmen der Genauigkeit mit null verträglich. (Selbst bei nur 45 km/s wären 0,6 Streifen zu erwarten.)\n\n*Postulate:* Allein belegen die Messungen sie nicht. Sie zeigen nur, dass sich beim Licht für Hin- und Rückweg keine Richtungsabhängigkeit nachweisen lässt. Sie prüfen weder, ob das Tempo von der Bewegung der Quelle unabhängig ist (die Quelle ruht im Gerät), noch ob *alle* physikalischen Gesetze in allen Inertialsystemen gleich sind.\n\n*Warum Äther:* Licht galt als Welle, und die bekannten Wellen (Schall, Wasserwellen) brauchen ein Medium. Also nahm man auch für Licht einen Träger an, gegenüber dem es das Tempo c hat.\n\n**B**\n\n*Zahlen:* 120 = 300 − 180 und 480 = 300 + 180 (in m/µs). Für die Station läuft auf dem Hinweg der Spiegel dem Blitz davon, der Abstand zwischen beiden schrumpft nur mit 120 m/µs. Auf dem Rückweg kommt die Startstelle dem Blitz entgegen, der Abstand schrumpft mit 480 m/µs.\n\n*Tempo des Blitzes:* Für die Station **300 m/µs auf dem Hinweg und auf dem Rückweg**.\n\n*Warum die Zahlen nicht passen:* 120 und 480 sind keine Lichttempos, sondern Änderungsraten eines Abstands im Stationssystem. Lenas Uhr und die 24 m gehören zum Bordsystem. Dort ruhen Spiegel und Startstelle, und das Licht läuft in beide Richtungen mit 300 m/µs. Das Drehbuch mischt also zwei Systeme.\n\n*Lenas Uhr:* t = 2 · 24 m / 300 m/µs = **0,16 µs**\n\n*Tempo bestimmen:* Nein. Nach dem Relativitätsprinzip gelten in ihrer Kabine dieselben Gesetze wie in jedem Inertialsystem, und nach der Invarianz der Lichtgeschwindigkeit ist das Licht dort hin und zurück c schnell. Die 0,16 µs kämen bei jedem Schiffstempo heraus und verraten darum nichts darüber.\n\n*Bemerkbare Änderung:* Wenn das Schiff beschleunigt, bremst oder eine Kurve fliegt. Dann bewegen sich z. B. lose Gegenstände scheinbar von selbst.\n\n**C**\n\n*Fehler:* 2400 m misst die Station, 6,0 µs misst die Borduhr. Ein Tempo muss aus Strecke und Zeit **desselben** Systems gebildet werden.\n\n*Flugdauer und Tempo:* Für die Station dauert der Flug Δt = γ · 6,0 µs, und es gilt v · Δt = 2400 m.\nv γ = 400 m/µs, also β/√(1−β²) = 4/3\nβ² = (16/9)(1−β²), also β² = 16/25 und β = 0,80\n**v = 240 m/µs = 0,80 c**, γ = 5/3, **Δt = 10 µs**\nProbe: 240 · 10 = 2400 ✓. Das Schiff ist also langsamer als das Licht.\n\n*Lichtuhr:* An Bord läuft das Licht senkrecht hinauf und hinunter (Weg 2h). Für die Station bewegen sich die Spiegel währenddessen weiter, das Licht läuft schräg im Zickzack und damit länger. Der Spiegelabstand quer zur Flugrichtung ist für beide gleich, und das Lichttempo ist für beide c. Längerer Weg bei gleichem Tempo heißt längere Zeit: Der Tick dauert für die Station länger, hier um den Faktor 5/3.\n\n**D**\n\n*Zeit für die Station:* 1764 m / (0,98 · 300 m/µs) = 1764 / 294 = 6,0 µs. Das stimmt.\n\n*Zeit für die Myonen:* In der Tabelle bleibt je 1,2 µs der Anteil 0,58 übrig. 570 liegt knapp unter 580, also etwas mehr als 1,2 µs:\nt = 1,2 µs · ln 0,570 / ln 0,580 ≈ **1,24 µs**\nMit ±20 (590 bis 550) ergibt das etwa 1,16 bis 1,32 µs.\n\n*Vorhersage:* γ = 1/√(1 − 0,98²) = 1/√0,0396 ≈ 5,03, also Eigenzeit 6,0 µs / 5,03 ≈ **1,19 µs**. Das liegt im Messbereich (entspricht etwa 582 Myonen).\n\n*Urteil:* Die Aussage ist falsch. Für die Myonen sind nicht 6,0 µs vergangen, sonst wären nach Tabelle nur etwa 65 übrig. Es sind nur rund 1,2 µs vergangen. Eine besondere Haltbarkeit braucht man nicht.\n\n*Warum die Tabelle gilt:* In ihrem eigenen Inertialsystem ruhen die schnellen Myonen. Nach dem Relativitätsprinzip gilt dort dasselbe Zerfallsgesetz wie für Myonen, die bei uns ruhen. \"Schnell\" ist keine Eigenschaft des Myons, sondern hängt vom Beobachter ab.\n\n*Gegenüberstellung:* Im Zählversuch vergleicht man die Zeit zwischen denselben zwei Ereignissen (Durchgang durch Zähler 1 und 2) in **zwei Systemen**: 6,0 µs für die Station und etwa 1,2 µs für die Myonen, die als eigene Uhr dienen. Bei Michelson und Morley vergleicht man in **einem Gerät** die Laufzeiten des Lichts auf zwei senkrechten Wegen (über die Interferenzstreifen), vor und nach dem Drehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist die Prüfung „Faktencheck für ein Drehbuch“ gemeistert, und das ist gespeichert. Das war eine sehr saubere Arbeit.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Ätherwind | 3 / 3 | 90 km/s und 2,4 Streifen richtig, Einwand widerlegt, die Grenzen des Nullbefunds benannt, Grund für den Äther genannt |\n| **B** Lenas Lichtblitz | 3 / 3 | 120 und 480 als Abstandsraten erkannt, 0,16 µs berechnet, mit beiden Postulaten begründet, bemerkbare Flugänderung genannt |\n| **C** „Überholtes Licht“ | 3 / 3 | Mischung der Systeme aufgedeckt, 10 µs und 0,80 c richtig, Lichtuhr klar erklärt |\n| **D** Myonen | 3 / 3 | Eigenzeit aus der Tabelle abgelesen, mit der Zeitdilatation verglichen, Verwendung der Tabelle begründet |\n\n**Zwei Ergänzungen aus der Musterlösung, ohne Punktabzug:**\n- **Zu A:** Auch ein Äthermodell, in dem Längen in Windrichtung schrumpfen, passt zum Nullbefund. Das ist ein besonders starkes Argument dafür, dass der Versuch allein die Postulate nicht belegt.\n- **Zu D:** Knapper lässt sich die Gegenüberstellung so sagen: Der Zählversuch vergleicht den Zerfall **bewegter** mit dem Zerfall **ruhender** Myonen und prüft so bewegte Uhren. Michelson und Morley vergleichen Lichtwege in **verschiedenen Richtungen** in einem Labor.\n\nAls Nächstes steht die **Einstein-Synchronisation** an: Wie stellt man zwei weit entfernte Uhren richtig ein, und was heißt dann „gleichzeitig“?\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch über die Prüfung sprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7d9a209c-b817-513c-bd84-8b5e55757d39",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9,
+    "learner": 27.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einstein-Synchronisation erläutern\n\nDie Frage dahinter: **Wann ist es an zwei Orten „gleich spät“?**\n\nStell dir zwei gleich gebaute Uhren A und B vor, die weit voneinander entfernt im selben Inertialsystem ruhen. A läuft schon, B soll passend dazu gestellt werden.\n\n- A sendet bei **t₁ = 1,0 µs** einen Lichtblitz los.\n- Bei B wirft ein Spiegel ihn sofort zurück.\n- Bei **t₃ = 9,0 µs** ist er wieder bei A.\n\n**Was sollte Uhr B im Moment der Reflexion anzeigen, und was musst du dabei über das Licht annehmen?**\n\nSag einfach, was du vermutest, auch wenn du unsicher bist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6ebb6182-f221-5f4c-b112-4ac72b104321"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, B sollte bei der Reflexion 5,0 µs anzeigen, also genau die Mitte zwischen t₁ und t₃. Dafür muss ich annehmen, dass das Licht hin und zurück gleich schnell ist und deshalb für beide Wege jeweils 4,0 µs braucht.",
+   "coach": [
+    "Genau, **5,0 µs** ist richtig, und du hast auch die nötige Annahme genannt: Hin- und Rückweg dauern gleich lange, hier je 4,0 µs. Zeigt B bei der Reflexion etwas anderes, wird sie um die Differenz verstellt.\n\nJetzt zwei Fragen zum Kern der Sache:\n\n**1. Der Einwand:** Jemand sagt: „Die gleiche Laufzeit muss man doch gar nicht annehmen. Man *misst* einfach, wie lange das Licht von A nach B braucht.“\nWas entgegnest du?\n\n**2. Zwei Lampen:** A und B sind jetzt synchronisiert. Bei B geht eine Lampe an, als die Uhr dort 12,0 µs zeigt. Du stehst bei A und siehst das Aufleuchten, wenn deine Uhr 16,0 µs zeigt. Genau in diesem Moment geht auch bei A eine Lampe an.\nGingen die beiden Lampen gleichzeitig an? Begründe, und erkläre dabei, was „gleichzeitig“ für zwei entfernte Orte hier überhaupt bedeutet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Einwand:** Um die Laufzeit nur von A nach B zu messen, muss ich die Startzeit an der Uhr A und die Ankunftszeit an der Uhr B ablesen und die Differenz bilden. Das ergibt aber nur dann etwas Sinnvolles, wenn A und B schon synchronisiert sind, und genau das will ich ja erst erreichen. Man dreht sich also im Kreis. Mit einer einzigen Uhr kann ich nur die Zeit für Hin- und Rückweg messen (hier 8,0 µs). Wie sie sich auf die beiden Wege verteilt, wird durch die Synchronisation festgelegt: je die Hälfte.\n\n**2. Zwei Lampen:** Nein, sie gingen nicht gleichzeitig an.\n\n- Das Licht braucht von B nach A: (9,0 µs − 1,0 µs) / 2 = 4,0 µs.\n- Lampe B ging an, als die Uhr B 12,0 µs zeigte. Ihr Licht kommt bei A um 12,0 µs + 4,0 µs = 16,0 µs an, das passt zur Beobachtung.\n- Lampe A ging erst um 16,0 µs an, also 4,0 µs später als Lampe B.\n\n„Gleichzeitig“ heißt für zwei entfernte Orte: Die synchronisierten Uhren, die jeweils direkt am Ort des Ereignisses stehen, zeigen dabei denselben Wert. Es heißt nicht, dass ich beides im selben Moment sehe. Dass ich bei A das Licht von B genau beim Einschalten von Lampe A sehe, liegt nur an der Laufzeit. Gleichzeitig wäre es gewesen, wenn Lampe A bei 12,0 µs angegangen wäre.",
+   "coach": [
+    "**Sehr gut, „Einstein-Synchronisation erläutern“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n- **Einwand:** Du hast den Zirkelschluss genau getroffen. Die Laufzeit in eine Richtung zu messen, setzt synchrone Uhren schon voraus. Mit einer Uhr bekommt man nur Hin- und Rückweg zusammen, und die Aufteilung in zwei gleiche Hälften wird festgelegt.\n- **Zwei Lampen:** Du hast die Lichtlaufzeit von 4,0 µs herausgerechnet und klar zwischen „gleichzeitig sehen“ und „gleichzeitig geschehen“ unterschieden.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach geht es mit **Minkowski-Diagrammen** weiter.\n\nIst es okay, wenn wir so weitermachen, oder möchtest du noch bei Fragen zur Synchronisation bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** aus dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir „fertig“, wenn du zurück bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "ee846d75-9b2f-5f00-8ce6-183a13abeeee",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 17,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: Minkowski-Diagramme nutzen\n\nDie neue Frage: **Ist das, was für eine Station gleichzeitig ist, auch für ein vorbeifliegendes Schiff gleichzeitig?**\n\n**Das Werkzeug**\n- Nach rechts trägt man den Ort x auf, nach oben ct, beides in Lichtsekunden (Ls) und im gleichen Maßstab.\n- Ein **Ereignis** ist ein Punkt (x | ct).\n- Die **Weltlinie** eines Objekts zeigt, wo es zu jeder Zeit ist.\n- Licht läuft in diesem Diagramm immer unter 45°.\n- Für die ruhende Station liegen gleichzeitige Ereignisse auf einer Waagerechten.\n\n**Dein erster Schritt**\nEine Station ruht bei x = 0. Eine Boje ruht bei x = 3 Ls. Ein Schiff fliegt mit v = 0,60 c nach rechts und passiert die Station bei O(0 | 0).\n\n1. Wie verlaufen die Weltlinien der Boje und des Schiffs? Nenne für jede zwei Punkte.\n2. Was vermutest du: Liegen die für das Schiff gleichzeitigen Ereignisse auch auf Waagerechten? Denk dabei an deine Einstein-Synchronisation.\n\nBei Frage 2 reicht eine Vermutung. Wenn du lieber erst ein durchgerechnetes Beispiel sehen möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0c305cf9-3923-51cf-a9ae-5849edc99c9f"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weltlinien**\n- **Boje:** Sie ruht, also ist x immer 3 Ls. Ihre Weltlinie ist eine Senkrechte, zum Beispiel durch (3 | 0) und (3 | 5).\n- **Schiff:** x = v·t = 0,60·ct. Seine Weltlinie ist eine schräge Gerade durch O(0 | 0) und (3 | 5), denn 0,60 · 5 Ls = 3 Ls. Sie ist steiler als die Lichtlinie (45°), das passt wegen v < c.\n\n**2. Vermutung:** Ich glaube nicht, dass sie auf Waagerechten liegen, sondern auf schrägen Linien. Von der Station aus gesehen fliegt bei der Synchronisation im Schiff die eine Uhr dem Lichtblitz davon oder ihm entgegen, sodass Hin- und Rückweg für die Station nicht gleich lang dauern und die Reflexion nicht „in der Mitte“ liegt.",
+   "coach": [
+    "**Beides stimmt.**\n- **Weltlinien:** Du hast sie richtig beschrieben und mit x = 0,60·ct begründet.\n- **Gleichzeitigkeit:** Deine Vermutung ist richtig, auch die Begründung. Von der Station aus laufen Hin- und Rückweg zwischen zwei mitfliegenden Uhren verschieden lang.\n\nJetzt kannst du selbst herausfinden, **wie schräg** diese Linien sind.\n\nDas Schiff (v = 0,60 c) sendet bei **S(−1,5 | −2,5)** einen Lichtblitz nach rechts. Er wird an einem Ereignis R reflektiert und kommt bei **E(1,5 | 2,5)** wieder beim Schiff an.\n\n1. **Bestimme R** mithilfe der 45°-Lichtlinien, zeichnerisch oder rechnerisch.\n2. S und E liegen für das Schiff zeitlich gleich weit vor und nach O. **Was folgt daraus für O und R?** Gib die Gleichung der Geraden durch O und R an.\n3. Ein Blitz geschieht bei **B(3 | 1)**. Kommt er für die Station vor oder nach O? Und für das Schiff?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Reflexionsereignis R**\n\nLichtlinien haben die Steigung ±1.\n\n- Hinweg von S nach rechts: x − (−1,5) = ct − (−2,5), also x = ct + 1.\n- Rückweg nach links, endet in E: x − 1,5 = −(ct − 2,5), also x = 4 − ct.\n- Gleichsetzen: ct + 1 = 4 − ct, also ct = 1,5 Ls und x = 2,5 Ls.\n\n**R(2,5 | 1,5)**\n\nProbe: Von S nach R sind es Δx = 4 und Δct = 4, von R nach E sind es Δx = −1 und Δct = 1. Beides liegt unter 45°.\n\n**2. O und R**\n\nO liegt auf der Schiffsweltlinie genau in der Mitte zwischen S und E. Die Schiffsuhr zeigt bei O also den Mittelwert aus Sende- und Empfangszeit. Nach der Einstein-Synchronisation ist die Reflexion R genau diesem Zeitpunkt zugeordnet. **O und R sind für das Schiff gleichzeitig**, obwohl R für die Station 1,5 s nach O liegt.\n\nGerade durch O und R: ct = (1,5 / 2,5) · x, also **ct = 0,60·x**.\n\nDie Steigung ist gerade v/c. Die Gleichzeitigkeitslinie ist damit die an der 45°-Linie gespiegelte Schiffsweltlinie (ct = x / 0,60).\n\n**3. Blitz B(3 | 1)**\n\n- **Station:** ct = 1 Ls > 0, der Blitz kommt also **nach** O.\n- **Schiff:** Die Gleichzeitigkeitslinie durch O hat bei x = 3 den Wert ct = 0,60 · 3 = 1,8 Ls. B liegt mit ct = 1 Ls darunter, der Blitz kommt also **vor** O.\n\nDie Reihenfolge von O und B hängt also vom Bezugssystem ab.",
+   "coach": [
+    "**Alles richtig.** Du hast R sauber aus den Lichtlinien bestimmt und daraus die Gleichzeitigkeitslinie ct = 0,60·x hergeleitet. Am Blitz B hast du gezeigt, dass sich die Reihenfolge zweier Ereignisse umkehren kann.\n\nJetzt ein neuer Fall: Ein **zweites Schiff fliegt mit v = 0,50 c nach links** und passiert die Station bei O. Seine Uhr zeigt dort null.\n\n1. **Schiffsuhr:** P ist das Ereignis auf seiner Weltlinie, das für die Station bei t = 4,0 s stattfindet. Gib P an. Was zeigt die Schiffsuhr dort? Kannst du diesen Wert einfach mit dem Lineal entlang der Weltlinie abmessen?\n2. **Gleichzeitig mit P:** Die Boje ruht bei x = 3 Ls. Bei welcher Stationszeit findet an der Boje das Ereignis statt, das für dieses Schiff gleichzeitig mit P ist?\n3. **Behauptung:** „Ein Schiff muss nur schnell genug sein, dann geschieht F(2 | 5) für das Schiff vor O.“ Prüfe das mit dem Diagramm."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Schiffsuhr**\n\n- Das Schiff fliegt nach links, also gilt x = −0,50·ct.\n- Bei t = 4,0 s ist ct = 4 Ls und x = −2 Ls. Also ist **P(−2 | 4)**.\n- Die Schiffsuhr ist bewegt und geht für die Station langsamer: τ = 4,0 s · √(1 − 0,50²) = 4,0 s · 0,866 ≈ **3,5 s**.\n\nMit dem Lineal kann ich das nicht einfach abmessen. Die Strecke OP wäre auf dem Papier √(2² + 4²) ≈ 4,47 Einheiten lang, also sogar länger als 4, obwohl die Uhr weniger als 4 s zeigt. Die schräge Weltlinie hat also einen anderen Maßstab als die ct-Achse.\n\n**2. Gleichzeitig mit P**\n\nFür dieses Schiff haben die Gleichzeitigkeitslinien die Steigung v/c = −0,50 (nach links geflogen, also andersherum geneigt).\n\n- Durch P: ct = −0,50·x + b, mit 4 = −0,50·(−2) + b folgt b = 3.\n- An der Boje (x = 3): ct = −1,5 + 3 = 1,5 Ls, also **t = 1,5 s**.\n\nFür die Station passiert das 2,5 s vor P.\n\n**3. Behauptung zu F(2 | 5)**\n\nDie Behauptung ist **falsch**.\n\n- Die Gleichzeitigkeitslinie eines Schiffs durch O ist ct = (v/c)·x.\n- F läge für das Schiff nur dann vor O, wenn F unter dieser Linie läge: 5 < (v/c)·2, also v > 2,5 c. Das geht nicht.\n- Selbst für v fast gleich c kommt die Linie bei x = 2 nur bis knapp 2 Ls, und F liegt bei 5 Ls. Fliegt das Schiff nach links, liegt F sogar noch weiter über der Linie.\n\nIm Diagramm liegt F oberhalb der 45°-Linie durch O (5 > 2). Ein Signal von O kann F also erreichen, sodass O die Ursache von F sein könnte. Deshalb bleibt die Reihenfolge für alle Schiffe gleich. Beim Blitz B(3 | 1) von vorhin ging die Umkehr nur, weil er unterhalb der Lichtlinie liegt (1 < 3).",
+   "coach": [
+    "**Stark, „Minkowski-Diagramme nutzen“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n- **Schiffsuhr:** P und die 3,5 s stimmen. Du hast auch erkannt, dass auf der schrägen Weltlinie ein anderer Maßstab gilt.\n- **Gleichzeitigkeit mit P:** Für das nach links fliegende Schiff hast du die Linie richtig geneigt und parallel durch P verschoben.\n- **Behauptung zu F:** Du hast sie richtig widerlegt. Weil F oberhalb der Lichtlinie durch O liegt, kann kein Schiff die Reihenfolge umkehren.\n\nAls Nächstes ist **1 Lernkarte** fällig, danach folgt die **Längenkontraktion**.\n\nIst es okay, so weiterzumachen, oder möchtest du noch Fragen zu den Diagrammen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 10
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine beiden heutigen Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest und diese Sitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Von dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "57ec031c-9a91-5331-81a7-6ef900f7c63e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "ee846d75-9b2f-5f00-8ce6-183a13abeeee",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 19,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Längenkontraktion erläutern\n\nWir starten mit einem Gedankenexperiment: **Wie lang ist ein fahrender Zug?**\n\nEin Zug ist in seinem Ruhesystem \\(900\\,\\mathrm{m}\\) lang. Er fährt mit \\(v = 0{,}60\\,c = 180\\,\\mathrm{m/\\mu s}\\) an einer Lampe am Bahnsteig vorbei.\n\n- **Im Zug** wandert die Lampe in \\(5{,}0\\,\\mu\\mathrm{s}\\) vom Bug (Spitze) zum Heck (Ende). Das liest man an zwei Uhren ab, eine vorn und eine hinten.\n- **Am Bahnsteig** misst eine einzige Uhr direkt an der Lampe, wie lange der Zug zum Vorbeifahren braucht.\n\n**Was vermutest du:** Zeigt die Bahnsteiguhr mehr, weniger oder genau \\(5{,}0\\,\\mu\\mathrm{s}\\) an? Und was folgt daraus für die Länge des Zuges, gemessen vom Bahnsteig aus?\n\nEine erste Idee mit kurzer Begründung genügt. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "57ec031c-9a91-5331-81a7-6ef900f7c63e"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Bahnsteiguhr zeigt weniger als 5,0 µs an, weil sie relativ zum Zug bewegt ist und deshalb wegen der Zeitdilatation langsamer geht (es ist die eine Uhr, die bei beiden Ereignissen vor Ort ist, misst also die Eigenzeit). Da v für beide gleich ist, müsste der Zug vom Bahnsteig aus dann auch kürzer als 900 m sein.",
+   "coach": [
+    "**Genau richtig, und gut begründet.** Entscheidend ist dein Hinweis, dass *eine* Uhr bei beiden Ereignissen dabei ist und deshalb die Eigenzeit misst. Aus dem gleichen \\(v\\) folgt dann die kürzere Länge:\n\n\\[\n\\Delta t_0 = 5{,}0\\,\\mu\\mathrm{s}\\cdot\\sqrt{1-0{,}60^2} = 4{,}0\\,\\mu\\mathrm{s}, \\qquad L = v\\,\\Delta t_0 = 720\\,\\mathrm{m}\n\\]\n\nDas ist die **Längenkontraktion**: \\(L = L_0\\sqrt{1-v^2/c^2}\\).\n\n**Und gibt es das wirklich? Ein Blick auf die Myonen**\n\nMyonen entstehen hoch in der Atmosphäre und fliegen mit etwa \\(0{,}995\\,c\\) nach unten. In ihrem Ruhesystem leben sie im Mittel nur \\(2{,}2\\,\\mu\\mathrm{s}\\). Trotzdem durchqueren viele eine Luftschicht, die vom Boden aus \\(6{,}6\\,\\mathrm{km}\\) dick ist.\n\n(Rechenhilfen: \\(c = 300\\,\\mathrm{m/\\mu s}\\) und \\(\\sqrt{1-0{,}995^2}\\approx 0{,}10\\).)\n\n1. Warum ist das ohne Relativitätstheorie erstaunlich?\n2. Wie erklärt man es **aus Sicht der Myonen**?\n3. Was wird bei so einem Versuch tatsächlich gemessen, und was wird über die Länge nur erschlossen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum erstaunlich?**\nOhne Relativitätstheorie käme ein Myon in seiner mittleren Lebensdauer nur so weit:\ns = v·τ = 0,995 · 300 m/µs · 2,2 µs ≈ 657 m\n\nFür 6,6 km braucht es t = 6600 m / 298,5 m/µs ≈ 22 µs, also etwa 10 mittlere Lebensdauern. Dann dürfte nur ein Anteil von ungefähr e⁻¹⁰ ≈ 0,005 % unten ankommen, also fast keins.\n\n**2. Aus Sicht der Myonen**\nDas Myon ruht und lebt ganz normal 2,2 µs. Die Luftschicht bewegt sich mit 0,995c auf es zu und ist deshalb verkürzt:\nL = 6,6 km · 0,10 = 660 m\n\nZum Vorbeiziehen braucht sie 660 m / 298,5 m/µs ≈ 2,2 µs. Das ist nur etwa eine Lebensdauer, also kommen ungefähr e⁻¹ ≈ 37 % an.\nKontrolle vom Boden aus: Dort lebt das Myon durch die Zeitdilatation 2,2 µs / 0,10 = 22 µs, was zu den 22 µs Flugzeit passt.\n\n**3. Gemessen und erschlossen**\nGemessen wird, wie viele Myonen pro Zeit oben und unten in den Detektoren ankommen. Dazu kommen der Höhenunterschied von 6,6 km, die Geschwindigkeit der Myonen und (aus einem anderen Versuch) die Lebensdauer ruhender Myonen.\nDie 660 m misst dagegen niemand, weil kein Maßstab mit dem Myon mitfliegt. Man schließt nur darauf, weil so viele unten ankommen, wie es zu einer Flugzeit von etwa 2,2 µs Eigenzeit passt.",
+   "coach": [
+    "**Sehr stark, alle drei Teile stimmen.** Du hast beide Sichtweisen sauber getrennt und mit der Kontrolle zusammengeführt: verkürzte Schicht für das Myon, verlängerte Lebensdauer für den Boden, dieselbe Zahl ankommender Myonen. Auch dass der Nachweis der Verkürzung indirekt ist, hast du klar benannt.\n\nEine Sache fehlt noch: Wie würde man eine Länge **direkt** messen, und was bedeutet die Verkürzung? Zurück zum Zug (\\(L_0 = 900\\,\\mathrm{m}\\), \\(v = 180\\,\\mathrm{m/\\mu s}\\), vom Bahnsteig aus \\(720\\,\\mathrm{m}\\)):\n\n1. Jemand am Bahnsteig markiert auf dem Boden, wo Bug und Heck sind. Das Heck markiert er aber \\(1{,}0\\,\\mu\\mathrm{s}\\) **nach** dem Bug. Welche „Länge“ erhält er, und wie müsste er es richtig machen?\n2. Eine Mitreisende sagt: „Wenn die Bewegung den Zug zusammendrückt, muss ich im Zug auch weniger als \\(900\\,\\mathrm{m}\\) messen, und der Bahnsteig müsste mir länger vorkommen.“ Was antwortest du ihr?\n3. Was passiert vom Bahnsteig aus gesehen mit Höhe und Breite des Zuges?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Markieren mit 1,0 µs Verzögerung**\nZur Zeit t = 0 ist das Heck bei x = 0 und der Bug bei x = 720 m. Der Bug wird also bei 720 m markiert. Bis zur zweiten Markierung ist das Heck um 180 m/µs · 1,0 µs = 180 m nach vorn gefahren.\nEr erhält also 720 m − 180 m = **540 m**.\nDas ist keine Länge des Zuges, weil er Bug und Heck zu verschiedenen Zeiten erfasst hat. Richtig ist es, beide Markierungen **gleichzeitig** zu setzen (gleichzeitig nach Bahnsteiguhren). Dann erhält er 720 m.\n\n**2. Antwort an die Mitreisende**\nSie ruht relativ zum Zug und misst deshalb die Eigenlänge von 900 m. Für sie bewegt sich der Bahnsteig mit 0,60c, also misst *sie* die Strecken am Bahnsteig **verkürzt** (Faktor 0,80), nicht verlängert. Keines der beiden Systeme ist bevorzugt.\nDer Zug wird auch nicht durch eine Kraft zusammengedrückt. Die Verkürzung kommt daher, wie man eine Länge misst: Beide Enden müssen gleichzeitig erfasst werden, und was am Bahnsteig gleichzeitig ist, ist es im Zug nicht. Aus ihrer Sicht hat der Mann am Bahnsteig das eine Ende früher markiert als das andere (ich glaube, den Bug später als das Heck wäre falsch herum, also: den Bug zuerst).\n\n**3. Höhe und Breite**\nBeide bleiben unverändert, weil nur die Abmessung in Bewegungsrichtung verkürzt wird.",
+   "coach": [
+    "**Alles richtig: die 540 m, die gleichzeitige Markierung, die Antwort an die Mitreisende und die unveränderte Höhe und Breite.** Auch dein letzter Gedanke stimmt: Aus Sicht des Zuges wird **zuerst der Bug** markiert, danach das Heck.\n\nDamit hast du „Längenkontraktion erläutern“ nach meiner Einschätzung sicher drauf, und das Ziel ist **als gemeistert gespeichert**.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig, danach folgt „Lorentztransformationen anwenden“. Wollen wir so weitermachen, oder hast du noch Fragen zur Längenkontraktion?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 7
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Von dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "ee846d75-9b2f-5f00-8ce6-183a13abeeee",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 21,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lorentztransformationen anwenden\n\nDu hast vorhin gesagt: Aus Sicht des Zuges markiert der Mann am Bahnsteig **zuerst den Bug**. Jetzt kannst du ausrechnen, *wie viel* früher.\n\n**Das Werkzeug**\n\nEin Ereignis hat am Bahnsteig (System \\(S\\)) die Koordinaten \\(x, t\\) und im Zug (System \\(S'\\)) die Koordinaten \\(x', t'\\). Der Zug fährt mit \\(v\\) in positive \\(x\\)-Richtung, und beide Nullpunkte fallen bei \\(t=t'=0\\) zusammen. Dann gilt:\n\n\\[\nx' = \\gamma\\,(x - \\beta\\, ct), \\qquad ct' = \\gamma\\,(ct - \\beta x)\n\\]\n\nmit \\(\\beta = v/c\\) und \\(\\gamma = 1/\\sqrt{1-\\beta^2}\\).\n\nNeu gegenüber dem Alltag ist vor allem das Glied \\(-\\beta x\\): Die Zeit im Zug hängt auch vom **Ort** ab.\n\n**Probier es aus**\n\nWieder ist \\(\\beta = 0{,}60\\). Die Bahnsteigmarkierungen geschehen beide bei \\(t = 0\\): das Heck bei \\(x = 0\\), der Bug bei \\(x = 720\\,\\mathrm{m}\\).\n\n1. Berechne \\(x'\\) und \\(t'\\) für beide Ereignisse (\\(c = 300\\,\\mathrm{m/\\mu s}\\)).\n2. Was sagen dir \\(x'\\) und das Vorzeichen von \\(t'\\) beim Bug?\n\nWenn du zuerst sehen möchtest, woher die Formeln kommen, erkläre ich dir die Herleitung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2239cb67-82cb-585f-ab82-e1f2510eb4f7"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Koordinaten im Zug**\nβ = 0,60, also γ = 1/√(1 − 0,36) = 1/0,8 = 1,25.\n\n*Heck* (x = 0, t = 0): x' = 0, t' = 0\n\n*Bug* (x = 720 m, t = 0):\nx' = 1,25 · (720 m − 0) = **900 m**\nct' = 1,25 · (0 − 0,60 · 720 m) = −540 m\nt' = −540 m / (300 m/µs) = **−1,8 µs**\n\n**2. Bedeutung**\nx' = 900 m ist genau die Eigenlänge: Der Bug sitzt im Zug bei 900 m und das Heck bei 0.\nDas negative t' heißt, dass aus Sicht des Zuges der Bug 1,8 µs **vor** dem Heck markiert wird, obwohl beides am Bahnsteig gleichzeitig ist.\n\n**Kontrolle aus Sicht des Zuges:** Die Markierungen haben dort nur den Abstand 720 m · 0,8 = 576 m. In den 1,8 µs rückt der Bahnsteig um 180 m/µs · 1,8 µs = 324 m nach hinten. Zusammen sind das 576 m + 324 m = 900 m, passt also.",
+   "coach": [
+    "**Alles richtig, und die Kontrolle war stark.** Du hast die 900 m auf zwei Wegen bekommen und damit gezeigt, dass Längenkontraktion und die verschiedene Gleichzeitigkeit zusammenpassen.\n\nJetzt ein neuer Fall, der auch den Rückweg braucht.\n\n**Signale zwischen Station und Kreuzer**\n\nEine Station ruht im System \\(S\\). Ein Kreuzer ruht im System \\(S'\\) und fliegt mit \\(v=0{,}80\\,c\\) in Richtung der positiven \\(x\\)-Achse. Er ruht bei \\(x'=0\\) und passiert die Station bei \\(t=t'=0\\). Dieses Treffen heißt \\(O\\). Orte stehen in Lichtsekunden, also ist \\(ct\\) in Lichtsekunden so groß wie \\(t\\) in Sekunden.\n\n**a)** Eine Lampe blitzt in \\(S\\) bei \\(x=10\\) und \\(ct=5\\). Berechne \\(x'\\) und \\(ct'\\).\n\n**b)** Deute das Ergebnis: Kam der Blitz vor oder nach dem Treffen \\(O\\)? Beantworte das für beide Systeme. Prüfe, ob ein Lichtsignal von \\(O\\) den Blitz ausgelöst haben kann.\n\n**c)** Im System des Kreuzers geschieht ein Ereignis bei \\(x'=3\\) und \\(ct'=6\\). Bestimme \\(x\\) und \\(ct\\).\n\n**d)** Für den Blitz aus Teil a) rechnet jemand \\(t'=t/\\gamma=5{,}0\\,\\mathrm{s}\\cdot0{,}60=3{,}0\\,\\mathrm{s}\\). Erkläre den Fehler. Bestimme den Ort \\(x\\), an dem ein Ereignis mit \\(ct=5\\) stattfinden müsste, damit diese Rechnung stimmt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** β = 0,80, γ = 1/√(1 − 0,64) = 1/0,6 = 5/3\n\nx' = γ(x − β·ct) = 5/3 · (10 − 0,8 · 5) = 5/3 · 6 = **10 Ls**\nct' = γ(ct − β·x) = 5/3 · (5 − 0,8 · 10) = 5/3 · (−3) = **−5 Ls**, also t' = −5 s\n\nKontrolle: (ct)² − x² = 25 − 100 = −75 und (ct')² − x'² = 25 − 100 = −75. Passt.\n\n**b)** In S ist t = +5 s, der Blitz kommt also **nach** dem Treffen O. In S' ist t' = −5 s, er kommt dort **vor** dem Treffen.\nEin Lichtsignal von O kommt in 5 s nur 5 Ls weit, die Lampe ist aber 10 Ls entfernt. O kann den Blitz also **nicht ausgelöst** haben. Deshalb ist es auch kein Widerspruch, dass die Reihenfolge in beiden Systemen verschieden ist: Zwischen den Ereignissen gibt es keine Ursache und Wirkung.\n\n**c)** Für den Rückweg wechselt das Vorzeichen von β, weil sich S von S' aus in negative Richtung bewegt:\nx = γ(x' + β·ct') = 5/3 · (3 + 0,8 · 6) = 5/3 · 7,8 = **13 Ls**\nct = γ(ct' + β·x') = 5/3 · (6 + 0,8 · 3) = 5/3 · 8,4 = **14 Ls**, also t = 14 s\n\nKontrolle: 14² − 13² = 27 und 6² − 3² = 27. Passt.\n\n**d)** Die Formel t' = t/γ ist die Zeitdilatation für eine Uhr, die im Kreuzer bei x' = 0 ruht. Sie gilt also nur für Ereignisse am Ort des Kreuzers. Der Blitz findet aber bei x = 10 Ls statt, und dort fehlt in der Rechnung das ortsabhängige Glied −βx.\n\nDamit die Rechnung stimmt, muss x = v·t sein:\nx = 0,8 · 5 Ls = **4 Ls**\n\nProbe: ct' = 5/3 · (5 − 0,8 · 4) = 5/3 · 1,8 = 3 Ls, also t' = 3 s. Außerdem ist x' = 5/3 · (4 − 4) = 0.",
+   "coach": [
+    "**Alle vier Teile sind richtig.**\n\n- **Transformation:** Du hast in beide Richtungen korrekt umgerechnet und mit dem Invarianten \\((ct)^2-x^2\\) selbst kontrolliert.\n- **Deutung:** Die vertauschte Reihenfolge ist unproblematisch, weil kein Signal von \\(O\\) den Blitz erreichen kann.\n- **Kurzform:** Du hast klar begründet, dass \\(t'=t/\\gamma\\) nur bei \\(x'=0\\) gilt, also für \\(x=vt\\).\n\n„Lorentztransformationen anwenden“ ist nach meiner Einschätzung damit gemeistert und **gespeichert**.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig, danach folgt „Relativistische Geschwindigkeitsaddition anwenden“. Wollen wir so weitermachen, oder hast du noch Fragen zu den Lorentztransformationen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Von dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "ee846d75-9b2f-5f00-8ce6-183a13abeeee",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 23,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Relativistische Geschwindigkeitsaddition anwenden\n\nDu hast gerade Orte und Zeiten umgerechnet. Jetzt geht es um Geschwindigkeiten: Ein Schiff fliegt mit \\(0{,}60\\,c\\) an einer Station vorbei und schießt eine Sonde mit \\(0{,}50\\,c\\) nach vorn ab. Einfaches Addieren gäbe \\(1{,}10\\,c\\), also schneller als das Licht.\n\nTeilt man die Lorentzformeln für \\(\\Delta x\\) und \\(\\Delta t\\) durcheinander, folgt stattdessen:\n\n\\[\nu = \\frac{u' + v}{1 + u'v/c^2}, \\qquad u' = \\frac{u - v}{1 - uv/c^2}\n\\]\n\n- \\(v\\): Bewegtes System gegenüber dem ruhenden\n- \\(u'\\): Objekt im bewegten System\n- \\(u\\): Objekt im ruhenden System\n\nFür die Sonde ergibt das etwa \\(0{,}846\\,c\\).\n\n**Ein Atomkern zerfällt im Flug**\n\nEin Atomkern fliegt mit \\(v=+0{,}25\\,c\\) durch ein Labor und zerfällt dabei. Alle Bewegungen liegen auf der Flugbahn des Kerns. Plus ist seine Flugrichtung. Das Kernsystem ist das Inertialsystem, in dem der Kern vor dem Zerfall ruht.\n\n**a)** Im Kernsystem wird ein Elektron mit dem Tempo \\(0{,}80\\,c\\) ausgesandt. Berechne seine Geschwindigkeit im Labor, einmal für die Richtung nach vorn und einmal für die Richtung nach hinten.\n\n**b)** Bei einem anderen Kern mit derselben Geschwindigkeit misst man im Labor für das Elektron \\(u=+0{,}70\\,c\\). Bestimme seine Geschwindigkeit im Kernsystem.\n\n**c)** Ein Elektron wird im Kernsystem mit \\(0{,}80\\,c\\) nach hinten ausgesandt. Bestimme die Geschwindigkeit, die der Kern haben müsste, damit das Elektron im Labor ruht. Begründe.\n\n**d)** Der Kern sendet auch Licht nach hinten aus. Jemand rechnet für das Labor: „\\(0{,}25\\,c-c=-0{,}75\\,c\\).“ Berichtige das mit der Formel und nenne den Grund für das Ergebnis."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** v = +0,25c, u = (u' + v)/(1 + u'v/c²)\n\nNach vorn (u' = +0,80c):\nu = (0,80 + 0,25)c / (1 + 0,80 · 0,25) = 1,05c / 1,20 = **+0,875c**\n\nNach hinten (u' = −0,80c):\nu = (−0,80 + 0,25)c / (1 − 0,80 · 0,25) = −0,55c / 0,80 ≈ **−0,688c**\n\nBeide Beträge liegen unter c. Das Minus heißt, dass das Elektron auch im Labor nach hinten fliegt.\n\n**b)** u' = (u − v)/(1 − uv/c²) = (0,70 − 0,25)c / (1 − 0,70 · 0,25) = 0,45c / 0,825 ≈ **+0,545c** (nach vorn)\n\nKontrolle: (0,545 + 0,25) / (1 + 0,545 · 0,25) = 0,795 / 1,136 ≈ 0,70. Passt.\n\n**c)** Das Elektron soll im Labor ruhen, also u = 0. Der Bruch ist null, wenn der Zähler null ist: u' + v = 0, also v = −u' = **+0,80c**.\nDer Nenner ist dabei 1 − 0,64 = 0,36 und damit nicht null. Anschaulich ruht das Elektron im Labor, wenn sich der Kern genauso schnell nach vorn bewegt, wie er das Elektron nach hinten aussendet.\n\n**d)** Für Licht nach hinten ist u' = −c:\nu = (−c + 0,25c) / (1 − 0,25) = −0,75c / 0,75 = **−c**\n\nDer Grund ist, dass die Lichtgeschwindigkeit im Vakuum in jedem Inertialsystem den Betrag c hat, unabhängig von der Bewegung der Quelle (Einsteins zweites Postulat). Das einfache Addieren lässt den Nenner weg und gilt nur näherungsweise, wenn u'v viel kleiner als c² ist.",
+   "coach": [
+    "**Alle vier Teile stimmen.** Vorzeichen und Systeme sind sauber zugeordnet, die Kontrolle bei b) passt, und bei c) und d) hast du richtig begründet. Auch die Näherung für kleine Geschwindigkeiten (\\(u'v\\ll c^2\\)) hast du schon genannt.\n\nOffen ist noch ein Grenzfall. Bisher hast du nur an einzelnen Zahlen gesehen, dass das Ergebnis unter \\(c\\) bleibt.\n\n1. Ein Schiff fliegt mit \\(0{,}99\\,c\\) und schießt eine Sonde mit \\(0{,}99\\,c\\) nach vorn ab. Wie schnell ist sie für die Station?\n2. Zeige **allgemein**: Sind \\(u'\\) und \\(v\\) beide kleiner als \\(c\\), dann kann auch \\(u\\) nie \\(c\\) erreichen. Betrachte dazu nur Bewegungen nach vorn."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zahlenbeispiel**\nu = (0,99 + 0,99)c / (1 + 0,99 · 0,99) = 1,98c / 1,9801 ≈ **0,99995c**\n\nAlso immer noch knapp unter c.\n\n**2. Allgemeiner Nachweis**\nIch setze a = u'/c und b = v/c, mit 0 ≤ a < 1 und 0 ≤ b < 1. Dann ist u/c = (a + b)/(1 + ab).\n\nIch schaue, wie viel bis 1 fehlt:\n\n1 − u/c = (1 + ab − a − b)/(1 + ab) = **(1 − a)(1 − b)/(1 + ab)**\n\nWegen a < 1 und b < 1 sind beide Klammern im Zähler positiv, und der Nenner ist es auch. Also ist 1 − u/c > 0 und damit **u < c**.\n\n**Kontrolle** mit dem Beispiel: 0,01 · 0,01 / 1,9801 ≈ 0,00005, und 1 − 0,00005 = 0,99995. Passt.\n\nu = c käme nur heraus, wenn a = 1 oder b = 1 wäre. Für a = 1 (Licht) ergibt sich u = c für jedes b < 1.",
+   "coach": [
+    "**Beides stimmt.** Deine Umformung \\(1-\\frac{u}{c}=\\frac{(1-a)(1-b)}{1+ab}\\) zeigt allgemein, dass \\(u<c\\) bleibt, nicht nur an einzelnen Zahlen.\n\n„Relativistische Geschwindigkeitsaddition anwenden“ ist nach meiner Einschätzung damit gemeistert und **gespeichert**. Stark gearbeitet, das waren drei Ziele in Folge.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach folgt die Prüfungsaufgabe „Schnelle Schiffe an der Frachthalle“, die du allein bearbeitest und einmal vollständig abgibst. Wollen wir so weitermachen, oder hast du noch Fragen zur Geschwindigkeitsaddition?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "011fe870-0538-5c2c-b214-4927f21c6cda"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 5.1
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Von dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "ee846d75-9b2f-5f00-8ce6-183a13abeeee",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 25,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Prüfung gestartet, hier kommt die vollständige Aufgabe.\n\nDein aktives Lernziel: Schnelle Schiffe an der Frachthalle\n\nDas ist eine Prüfung mit **maximal 15 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts vorab.\n\n---\n\nEine Frachthalle ruht im All in einem Inertialsystem \\(S\\). Ihr Einfahrtstor liegt bei \\(x=0\\), ihr Ausfahrtstor bei \\(x=360\\,\\mathrm{m}\\). Alle Schiffe fliegen gleichförmig entlang der \\(x\\)-Achse. Plus ist die Richtung von der Einfahrt zur Ausfahrt. Rechne mit \\(c=300\\,\\mathrm{m/\\mu s}\\). Alle Uhren der Halle laufen gleich schnell. In Teil A ist nur die Anzeige der Uhr am Ausfahrtstor verschoben. In den Teilen B bis E sind alle Uhren der Halle richtig synchronisiert.\n\n### A.\nAm Einfahrtstor wird ein Lichtblitz abgeschickt, als die Uhr dort \\(3{,}0\\,\\mu\\mathrm{s}\\) zeigt. Ein Spiegel am Ausfahrtstor wirft ihn ohne Verzögerung zurück. Bei \\(5{,}4\\,\\mu\\mathrm{s}\\) ist das Licht wieder am Einfahrtstor. Es bringt ein Bild der Uhr am Ausfahrtstor mit, aufgenommen im Moment der Reflexion. Das Bild zeigt \\(3{,}9\\,\\mu\\mathrm{s}\\). Ein Techniker sagt: „Ich sehe gleichzeitig \\(5{,}4\\,\\mu\\mathrm{s}\\) auf meiner Uhr und \\(3{,}9\\,\\mu\\mathrm{s}\\) auf der anderen. Die andere geht also \\(1{,}5\\,\\mu\\mathrm{s}\\) nach.“\n\n- Beurteile diese Aussage.\n- Ermittle mit Begründung, um wie viel die Uhr am Ausfahrtstor wirklich falsch geht.\n- Unterscheide dabei, was die Uhr am Einfahrtstor allein misst und was man nach Einstein festlegt.\n\nSpäter schließt jedes Tor, sobald seine eigene Uhr \\(9{,}0\\,\\mu\\mathrm{s}\\) zeigt. Die Uhren wurden vorher nicht verstellt.\n\n- Entscheide, welches Tor im System der Halle zuerst schließt.\n- Erkläre dazu, wann zwei Ereignisse an den beiden Toren im System der Halle gleichzeitig heißen.\n- Gib auch an, um wie viel früher das erste Tor schließt.\n\n### B.\nDrei Bojen entlang der Flugstrecke blitzen je einmal. Im Minkowski-Diagramm der Halle ist \\(x\\) nach rechts und \\(ct\\) nach oben aufgetragen, beides im gleichen Maßstab.\n\n| Blitz | \\(x\\) | \\(ct\\) |\n| --- | --- | --- |\n| \\(F\\) | \\(100\\,\\mathrm{m}\\) | \\(170\\,\\mathrm{m}\\) |\n| \\(G\\) | \\(400\\,\\mathrm{m}\\) | \\(50\\,\\mathrm{m}\\) |\n| \\(H\\) | \\(300\\,\\mathrm{m}\\) | \\(420\\,\\mathrm{m}\\) |\n\nIm System eines Beobachtungsschiffs geschehen \\(F\\) und \\(G\\) gleichzeitig.\n\n- Bestimme Tempo und Flugrichtung dieses Schiffs in der Halle.\n\nDas Schiff ist beim Blitz \\(F\\) genau am Ort dieses Blitzes.\n\n- Beschreibe, wie seine Weltlinie im Diagramm von \\(F\\) aus weitergeht.\n- Nenne einen weiteren Punkt auf ihr.\n- Entscheide außerdem mit einer Begründung am Diagramm, ob es ein Schiff gibt, für das \\(F\\) und \\(H\\) gleichzeitig geschehen.\n\n### C.\nEin Frachter fliegt mit dem Bug voran an einer Lichtschranke vorbei, die in der Halle ruht. Eine Uhr an der Lichtschranke misst vom Eintreffen des Bugs bis zum Eintreffen des Hecks \\(1{,}20\\,\\mu\\mathrm{s}\\). An Bord ruhen am Bug und am Heck zwei Uhren, die im System des Frachters synchronisiert sind. Mit ihnen misst die Besatzung, dass die Lichtschranke für den Weg vom Bug zum Heck \\(2{,}00\\,\\mu\\mathrm{s}\\) braucht. Tempo und Länge des Frachters fehlen im Protokoll.\n\n- Begründe, wie die beiden gemessenen Zeiten zusammenhängen.\n- Bestimme das Tempo, die Länge im System der Halle und die Ruhelänge.\n\nEine zweite Messung soll die Länge im System der Halle prüfen. Dazu wird in der Halle der Ort des Bugs markiert und der Ort des Hecks. Die beiden Marken liegen dort \\(264\\,\\mathrm{m}\\) auseinander. Nach den Uhren der Halle wurde das Heck aber \\(0{,}10\\,\\mu\\mathrm{s}\\) später markiert als der Bug.\n\n- Beurteile, ob diese Messung zu deiner berechneten Länge passt. Begründe dabei, warum es auf die Gleichzeitigkeit der beiden Marken ankommt.\n\n### D.\nEin Tanker mit der Ruhelänge \\(400\\,\\mathrm{m}\\) fliegt mit \\(+0{,}60\\,c\\) durch die Halle. Er ruht im System \\(S'\\). Sein Heck liegt bei \\(x'=0\\), sein Bug bei \\(x'=400\\,\\mathrm{m}\\). Das Heck passiert das Einfahrtstor bei \\(t=t'=0\\). Zur Hallenzeit \\(t=0{,}10\\,\\mu\\mathrm{s}\\) schließen beide Tore und öffnen sofort wieder. Im System der Halle ist der Tanker in diesem Augenblick ganz zwischen den Toren. Der Kapitän widerspricht: „In meinem System ist die Halle kürzer als mein Schiff. Also muss mindestens ein Tor mein Schiff getroffen haben.“\n\n- Berechne für beide Torschließungen Ort und Zeit im System des Tankers.\n- Beurteile damit die Folgerung des Kapitäns.\n- Gib auch an, wie weit das Ausfahrtstor beim Schließen vom Bug entfernt ist, gemessen im System des Tankers.\n\n### E.\nZwei Schiffe fliegen aufeinander zu. Im System der Halle hat das Kurierschiff \\(K\\) die Geschwindigkeit \\(+0{,}70\\,c\\) und das Lotsenschiff \\(M\\) die Geschwindigkeit \\(-0{,}50\\,c\\). Die Pilotin von \\(K\\) sagt: „In der Halle misst man, dass unser Abstand mit \\(1{,}20\\,c\\) schrumpft. Also kommt \\(M\\) in meinem System mit \\(1{,}20\\,c\\) auf mich zu.“\n\n- Beurteile beide Sätze und berechne die Geschwindigkeit von \\(M\\) im System von \\(K\\).\n\nNun sendet \\(K\\) ein Lichtsignal zu \\(M\\).\n\n- Gib mit einer kurzen Begründung an, welches Tempo das Licht im System von \\(M\\) hat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "011fe870-0538-5c2c-b214-4927f21c6cda",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "011fe870-0538-5c2c-b214-4927f21c6cda"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "011fe870-0538-5c2c-b214-4927f21c6cda",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "011fe870-0538-5c2c-b214-4927f21c6cda"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "011fe870-0538-5c2c-b214-4927f21c6cda",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "011fe870-0538-5c2c-b214-4927f21c6cda",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "011fe870-0538-5c2c-b214-4927f21c6cda",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfungsabgabe „Schnelle Schiffe an der Frachthalle“**\n\n## A. Torenuhren\n\n**Aussage des Technikers: falsch.** Er sieht zwar beides gleichzeitig, aber das Bild zeigt die andere Uhr in der Vergangenheit. Das Licht brauchte vom Ausfahrtstor noch die Laufzeit bis zu ihm. Die Differenz von 1,5 µs enthält also die Lichtlaufzeit.\n\n**Wirklicher Fehler:**\n- Die Einfahrtsuhr allein misst nur Aussendung (3,0 µs) und Rückkehr (5,4 µs), also die Hin- und Rücklaufzeit 2,4 µs. Das passt zu 2 · 360 m / 300 m/µs = 2,4 µs.\n- Wann reflektiert wurde, misst sie nicht. Nach Einstein legt man fest, dass Hin- und Rückweg gleich lang dauern: t = (3,0 + 5,4)/2 µs = 4,2 µs.\n- Die Ausfahrtsuhr zeigte dabei 3,9 µs. Sie **geht also 0,3 µs nach**.\n\n**Gleichzeitigkeit:** Zwei Ereignisse an den Toren sind im Hallensystem gleichzeitig, wenn die richtig synchronisierten Uhren an den jeweiligen Orten dieselbe Zeit zeigen. Gleichwertig: Lichtsignale von beiden Ereignissen treffen gleichzeitig in der Mitte (x = 180 m) ein.\n\n**Schließen:** Die Ausfahrtsuhr zeigt 9,0 µs erst bei der richtigen Zeit 9,3 µs. Das **Einfahrtstor schließt zuerst**, und zwar **0,3 µs früher**.\n\n## B. Bojen\n\n**Schiff:** Gleichzeitig im Schiffssystem heißt cΔt' = γ(cΔt − βΔx) = 0, also β = cΔt/Δx.\n\nβ = (50 − 170)/(400 − 100) = −120/300 = **−0,40**\n\nTempo 0,40c = 120 m/µs, Flugrichtung **negativ**, also zum Einfahrtstor hin.\n\n**Weltlinie:** Von F (100 | 170) geht sie als Gerade nach oben links: je 100 m in ct nach oben 40 m nach links (x = 100 m − 0,40 · (ct − 170 m)). Ein weiterer Punkt ist **x = 60 m, ct = 270 m**.\n\n**F und H:** β = (420 − 170)/(300 − 100) = 250/200 = 1,25. **Ein solches Schiff gibt es nicht.** Die Verbindungslinie FH ist steiler als die Lichtlinie (45°). Linien gleicher Zeit eines Schiffs haben die Steigung β und sind wegen |β| < 1 immer flacher als 45°.\n\n## C. Frachter\n\n**Zusammenhang:** Die Uhr an der Lichtschranke ist bei beiden Ereignissen am Ort, sie misst die Eigenzeit Δt₀ = 1,20 µs. Die Besatzung braucht zwei Uhren an verschiedenen Orten. Also gilt Δt' = γ · Δt₀.\n\n- γ = 2,00/1,20 = 5/3\n- β = √(1 − 0,36) = **0,80**, also v = 240 m/µs\n- Länge in der Halle: L = v · 1,20 µs = **288 m**\n- Ruhelänge: L₀ = v · 2,00 µs = **480 m**\n- Probe: 480 m · 0,6 = 288 m ✓\n\n**Zweite Messung:** Eine Länge ist der Abstand der beiden Enden **zur selben Zeit**. Sonst bewegt sich das Schiff zwischen den Marken, und dieser Weg verfälscht das Ergebnis. Hier rückt das Heck in den 0,10 µs um 240 m/µs · 0,10 µs = 24 m in Richtung Bugmarke vor. Der gemessene Abstand ist daher 24 m zu klein: 264 m + 24 m = 288 m. Die Messung **passt** also zur berechneten Länge.\n\n## D. Tanker\n\nβ = 0,60, γ = 1,25, ct = 300 m/µs · 0,10 µs = 30 m\n\nEs gilt x' = γ(x − β·ct) und ct' = γ(ct − β·x).\n\n**Einfahrtstor (x = 0):**\n- x' = 1,25 · (0 − 18 m) = **−22,5 m**\n- ct' = 1,25 · 30 m = 37,5 m, also **t' = +0,125 µs**\n\n**Ausfahrtstor (x = 360 m):**\n- x' = 1,25 · (360 m − 18 m) = **427,5 m**\n- ct' = 1,25 · (30 m − 216 m) = −232,5 m, also **t' = −0,775 µs**\n\n**Kapitän:** Er hat recht, dass die Halle für ihn kürzer ist (360 m · 0,8 = 288 m < 400 m). Seine Folgerung ist aber **falsch**. In seinem System schließen die Tore nicht gleichzeitig: zuerst das Ausfahrtstor, 0,90 µs später das Einfahrtstor. Dazwischen bewegt sich die Halle um 180 m/µs · 0,90 µs = 162 m nach hinten. Beide Schließungen liegen außerhalb des Schiffs (0 bis 400 m), also wird **kein Tor das Schiff treffen**.\n\n**Abstand zum Bug:** Das Ausfahrtstor ist beim Schließen 427,5 m − 400 m = **27,5 m** vor dem Bug.\n\nKontrolle in der Halle: Der Tanker ist 320 m lang und reicht bei t = 0,10 µs von 18 m bis 338 m, also liegt er zwischen den Toren ✓\n\n## E. Zwei Schiffe\n\n**Erster Satz: richtig.** Der Abstand schrumpft in der Halle mit 0,70c + 0,50c = 1,20c. Das ist aber nur die Änderungsrate eines Abstands zwischen zwei Objekten. Nichts und kein Signal bewegt sich dabei mit 1,20c.\n\n**Zweiter Satz: falsch.** Für das System von K muss man relativistisch umrechnen, mit v = +0,70c und u = −0,50c:\n\nu' = (u − v)/(1 − uv/c²) = (−0,50 − 0,70)c / (1 + 0,35) = −1,20c/1,35 ≈ **−0,889c**\n\nM kommt also mit etwa 0,89c auf K zu, unter c.\n\n**Licht:** Im System von M hat es das Tempo **c**. Die Vakuumlichtgeschwindigkeit ist in jedem Inertialsystem gleich, unabhängig von der Bewegung der Quelle K (zweites Postulat).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 15 von 15 Punkten: Prüfung bestanden\n\nSie ist nach meiner Bewertung gemeistert und **gespeichert**. Damit hast du alle 10 Ziele deines aktuellen Lernbereichs geschafft.\n\n| Teil | Punkte | Was überzeugt hat |\n| --- | --- | --- |\n| **A. Torenuhren** | 3 / 3 | Sehen und Geschehen getrennt, die Einstein-Festlegung klar von der gemessenen Gesamtlaufzeit unterschieden, 0,3 µs Nachgang und die Reihenfolge der Tore richtig |\n| **B. Bojen** | 3 / 3 | −0,40c aus der Gleichzeitigkeitslinie, Weltlinie mit Punkt (60 m, 270 m), für F und H sauber über die Steigung argumentiert |\n| **C. Frachter** | 3 / 3 | Eigenzeit richtig zugeordnet, 0,80c, 288 m und 480 m, die 24 m der zweiten Messung erklärt |\n| **D. Tanker** | 3 / 3 | Beide Ereignisse vollständig transformiert, den Kapitän über die fehlende Gleichzeitigkeit widerlegt, 27,5 m richtig |\n| **E. Zwei Schiffe** | 3 / 3 | Abstandsänderung von Relativgeschwindigkeit unterschieden, −0,89c und c für das Licht begründet |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege stimmen mit ihr überein. Sie ergänzt zwei Gedanken:\n\n- **Zu C:** Ohne Längenkontraktion lägen die Marken \\(480\\,\\mathrm{m} - 24\\,\\mathrm{m} = 456\\,\\mathrm{m}\\) auseinander, nicht \\(264\\,\\mathrm{m}\\). Die Messung unterscheidet also wirklich zwischen den beiden Vorhersagen.\n- **Zu D:** Der Fehler des Kapitäns lässt sich in einem Satz sagen: Er setzt stillschweigend voraus, dass die Tore auch in seinem System gleichzeitig schließen.\n\nMöchtest du jetzt den nächsten Lernbereich auswählen? Wenn du vorher noch Fragen zur Prüfung hast, klären wir die zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "011fe870-0538-5c2c-b214-4927f21c6cda",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "011fe870-0538-5c2c-b214-4927f21c6cda",
+      "expectedStateVersion": 27,
+      "earnedPoints": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "011fe870-0538-5c2c-b214-4927f21c6cda",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 24
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die beiden Ergänzungen, den Satz zum Fehler des Kapitäns merke ich mir. Ich habe heute noch Zeit und möchte gern weiterlernen, also lass uns den nächsten Lernbereich auswählen. Welchen empfiehlst du?",
+   "coach": [
+    "Ich empfehle **Spezielle Relativität**. Du bist gerade im Thema, und in diesem Bereich ist noch eine der drei Pflichtprüfungen offen: „Ein Myonenstrahl für einen langen Tunnel“. So kannst du ihn abschließen, solange alles frisch ist.\n\nDie anderen Möglichkeiten:\n\n- **Teilchensuche und Beschleuniger:** der größere Bereich, der die Spezielle Relativität mit einschließt. Gut, wenn du schon weiter Richtung Anwendungen willst.\n- **Eine Fahrt aus Messdaten vorhersagen:** passt, wenn du Abwechslung zur Relativität möchtest.\n- **Erweiterungen ohne festes Halbjahr, Sekundarstufe II oder ganz Physik:** breitere Bereiche, falls du dich noch nicht eng festlegen willst.\n\nSoll ich **Spezielle Relativität** einstellen, oder möchtest du lieber einen anderen Bereich?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 4,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, stell bitte **Spezielle Relativität** ein. Dann nehme ich die offene Prüfung „Ein Myonenstrahl für einen langen Tunnel“ gleich mit in Angriff.",
+   "coach": [
+    "Spezielle Relativität ist eingestellt, und die Prüfung ist gestartet.\n\nDein aktives Lernziel: Ein Myonenstrahl für einen langen Tunnel\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts vorab.\n\n---\n\nEine für diese Aufgabe erfundene Anlage beschleunigt positive Myonen mit der Ladung \\(+e\\). Danach fliegen die Myonen durch einen langen Tunnel. Myonen sind instabil. In dem System, in dem sie ruhen, leben sie im Mittel \\(2{,}20\\,\\mu\\mathrm{s}\\). Ihre Ruheenergie ist \\(m_0c^2=106\\,\\mathrm{MeV}\\). Rechne mit \\(c=3{,}00\\cdot10^8\\,\\mathrm{m/s}=300\\,\\mathrm{m/\\mu s}\\). Verluste durch Strahlung und Stöße sowie Zerfälle während der Beschleunigung bleiben außer Acht.\n\n### A.\nEin erster Bauplan sieht Röhren mit schmalen Spalten dazwischen vor. An jedem Spalt soll beim Durchflug dieselbe Spannung liegen und die Myonen beschleunigen. Die Myonen starten fast in Ruhe am ersten Spalt. In den Röhren gibt es kein Feld. Durch jede Röhre soll ein Myon genau \\(5{,}0\\,\\mathrm{ns}\\) lang fliegen. Umgepolt wird jeweils, während das Myon in einer Röhre ist. Die Flugzeit in den Spalten ist vernachlässigbar. Der Plan nennt diese Längen:\n\n| Röhre nach Spalt Nummer | \\(1\\) | \\(4\\) | \\(9\\) |\n|---|---|---|---|\n| Länge in \\(\\mathrm{m}\\) | \\(0{,}30\\) | \\(0{,}60\\) | \\(0{,}90\\) |\n\nZeige mit den Tabellenwerten, dass der Plan klassisch gerechnet ist. Bestimme die Spannung je Spalt, von der der Plan ausgeht. Bestimme auch den ersten Spalt, nach dem der Plan ein Tempo verlangt, das kein Myon erreichen kann. Begründe, welche Beziehung des klassischen Modells daran schuld ist und welche weiter gilt.\n\n### B.\nGebaut wird eine andere Anlage aus gleichen Modulen. Jedes Modul enthält mehrere Spalte. Für ein Myon addieren sich die Beschleunigungsspannungen in einem Modul zu \\(25\\,\\mathrm{MV}\\). Vor dem ersten Modul ist die kinetische Energie der Myonen vernachlässigbar. Hinter dem letzten Modul fliegen sie mit konstantem Tempo durch den feldfreien Tunnel. Er hat die Ruhelänge \\(1650\\,\\mathrm{m}\\). Eine gedachte Uhr, die mit einem Myon mitfliegt, soll für den Tunnel höchstens \\(2{,}20\\,\\mu\\mathrm{s}\\) anzeigen. Nimm zuerst an, dass sich die Energie der Myonen stufenlos einstellen lässt. Ermittle das kleinste Tempo, das dann reicht, und begründe deinen Ansatz. Gib an, wie lang der Tunnel im Ruhesystem der Myonen ist, wenn sie genau dieses kleinste Tempo haben. Bestimme danach die kleinste Anzahl ganzer Module, mit der die Anlage die Bedingung erfüllt.\n\n### C.\nDie Anlage läuft zuerst mit \\(12\\) Modulen und nach einem Ausbau mit \\(24\\) Modulen. Uhren, die im Tunnel ruhen, messen für die \\(1650\\,\\mathrm{m}\\) zuerst die Flugzeit \\(5{,}70\\,\\mu\\mathrm{s}\\) und nach dem Ausbau \\(5{,}56\\,\\mu\\mathrm{s}\\). Die Werte sind auf \\(0{,}01\\,\\mu\\mathrm{s}\\) gerundet. Ein Berater folgert: „Die Myonen sind kaum schneller geworden. Also ist die Energie der neuen Module größtenteils verloren gegangen. Auch der Impuls \\(p=m_0v\\) ist nur um gut \\(2\\,\\%\\) gewachsen. Und in ihrer mittleren Lebensdauer kommen die Myonen ebenfalls nur gut \\(2\\,\\%\\) weiter.“\n\n- Prüfe rechnerisch, ob die Flugzeiten dazu passen, dass alle Module ihre volle Energie an die Myonen abgeben. Prüfe ebenso rechnerisch, ob die Flugzeit nach dem Ausbau auch dazu passen würde, dass der größte Teil der neuen Energie verloren geht. Beurteile damit die Aussage über die verlorene Energie.\n- Nimm für die folgenden Rechnungen zu Impuls und Strecke an, dass alle Module ihre volle Energie an die Myonen abgeben. Berechne den Faktor, um den der Impuls durch den Ausbau wächst. Vergleiche ihn mit der Aussage des Beraters und erkläre, warum sein Ansatz für den Impuls hier versagt.\n- Berechne für \\(12\\) und für \\(24\\) Module die Strecke, die ein Myon im Tunnelsystem während seiner mittleren Lebensdauer zurücklegt, und begründe deinen Ansatz. Denk dir den Tunnel dafür lang genug. Beurteile damit die letzte Aussage des Beraters.\n\n### D.\nFür einen Versuch wird der Strahl so eingestellt, dass ein Myon im Tunnelsystem die Gesamtenergie \\(424\\,\\mathrm{MeV}\\) hat. Früher schrieb man den Impuls eines bewegten Teilchens als \\(p=m_{\\mathrm{rel}}v\\) und nannte \\(m_{\\mathrm{rel}}\\) „relativistische Masse“. Auf einer Infotafel steht:\n\n> „Satz eins: Das Myon hat im Beschleuniger Masse gewonnen und besitzt jetzt die vierfache Masse. Satz zwei: Auch eine mitfliegende Messstation würde diese vierfache Masse finden. Satz drei: Kommt das Myon in einem Metallblock zur Ruhe und zerfällt dort, haben alle Zerfallsprodukte zusammen deshalb die Energie \\(424\\,\\mathrm{MeV}\\).“\n\nLeite aus der früheren Schreibweise und den relativistischen Beziehungen für Impuls und Energie her, wie \\(m_{\\mathrm{rel}}\\) mit der Ruhemasse \\(m_0\\) und wie es mit der Gesamtenergie \\(E\\) zusammenhängt. Erkläre damit, was der Faktor vier bedeutet und in welchem Bezugssystem er gilt. Beurteile jeden der drei Sätze mit Begründung. Gib an, wie viel Energie das Myon beim Abbremsen abgibt und wie groß die gesamte Energie seiner Zerfallsprodukte im Ruhesystem des Blocks ist. Der Block bleibt praktisch in Ruhe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:fc547627-3e73-5d28-9e84-c85700b103a9"
+      ],
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74a74132-fa39-541c-8d3c-696cf228452d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bfea7a23-1ce1-4a42-badd-1fc9bf30124a"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "choose_skillpilot_completion_route",
+     "input": {
+      "choice": "Prüfung direkt versuchen: Ein Myonenstrahl für einen langen Tunnel",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "unavailable",
+       "activeGoalId": "443153d1-145c-5878-a270-64e895ec095e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "443153d1-145c-5878-a270-64e895ec095e",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.2,
+    "learner": 1.9
+   }
+  }
+ ]
+}

@@ -123,8 +123,9 @@ assert.equal(deckReferences, inventory.summary.deckReferences)
 // Quantum Q3 and Structure Q4 three more, the lower secondary deck two. Both languages use the same cards.
 // The mathematics deck on proofs and number theory adds one deck and two references.
 const circuitDecks = [
-  ['69f0038a-6e2b-55b5-8ff0-d2ea8852e793', 'fields_q1', Array.from({ length: 18 }, (_, i) =>
-    'physics_q1_c' + String(i + 1).padStart(2, '0'))],
+  // In the order of the course, with the cards of the extensions since 28 December 2026.
+  ['69f0038a-6e2b-55b5-8ff0-d2ea8852e793', 'fields_q1', [1, 2, 3, 4, 5, 33, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 34, 21, 40, 23, 25, 26, 27, 28, 29, 36, 37, 30, 31, 35, 38, 39]
+    .map(card => 'physics_q1_c' + String(card).padStart(2, '0'))],
   ['616e5896-9ad0-53a4-96ca-4c941aebe431', 'resistance_pairs', ['physics_resistance_pairs_state', 'physics_resistance_pairs_ammeter']],
   // The card review took cards 68 and 82 out before the deck was delivered; their numbers stay free.
   ['d01eab0c-35d5-5b3f-b683-4e591dc19b00', 'seki_core', Array.from({ length: 108 }, (_, i) =>

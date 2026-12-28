@@ -1,0 +1,1728 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "ace7e09e-e652-5f36-8aae-38c8ae48be1f",
+ "label": "energy-balance-in-alpha-decay",
+ "title": "Energiebilanz beim Alphazerfall",
+ "taskId": "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c",
+ "contentSha256": "sha256:657b7e6016e6718d5f7e617351a0d4cdeb05794eedb3c196459526f2ccb16ff1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:080486b17df8b470ff7f29ca6080812d9eb4f2febe137e119477ab152648fce4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-9804661a",
+  "focus": "the selected building blocks",
+  "blocks": 1,
+  "sequence": [
+   "energy-balance-in-alpha-decay"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 21,
+  "conversations": 2,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-9804661a/manual/walk-manual-transcript-21.json",
+   "finalSha256": "sha256:a235acd5c07afe73a8c4a2371941a395daffa0f4255b1d6436a415dc1486458b",
+   "sha256": "sha256:00ce6ad66621fe8d8492d3fb5147c7466c212a7baaee51024a7f425cbfd2e465",
+   "bytes": 75236,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 76,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "3b50255a-6b01-578b-8f5c-4383536a3221",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3b50255a-6b01-578b-8f5c-4383536a3221",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "64b30d2e-cbe1-55d8-915a-a050d736b96e",
+     "completed": true,
+     "turn": 4,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "cde9b548-2cf4-59ad-b5d4-a71872afbe56",
+     "completed": true,
+     "turn": 6,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6e7c35e0-7a38-5996-a42e-005038eff0db",
+     "completed": true,
+     "turn": 15,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "76bcbdcb-3003-5e6a-952e-aa36eb8f97ee",
+     "completed": true,
+     "turn": 17,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 6,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 8,
+   "conversation": 1,
+   "stoppedAtGoalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 9,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d2f7ab5032e788639e9f848c8f8fbbf89db442acd2ac6353643bca222c3cf978",
+    "rubricRevision": "sha256:2aacbbea7cae1198e4158efe421b3c47ec0a913cc0f3011ad0c864e6d6cf7636",
+    "fingerprint": "sha256:29e09ad00036ba9e4eea23b2814129eb1359e2b35508a23d28cfe8ba8f0c22c8",
+    "passedAt": "2026-12-28T02:49:08.416108Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 18,
+   "taskCoverage": 1,
+   "handedInTurn": 19,
+   "evaluatedInTurn": 19,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 19,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 19,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d2f7ab5032e788639e9f848c8f8fbbf89db442acd2ac6353643bca222c3cf978",
+    "rubricRevision": "sha256:2aacbbea7cae1198e4158efe421b3c47ec0a913cc0f3011ad0c864e6d6cf7636",
+    "fingerprint": "sha256:29e09ad00036ba9e4eea23b2814129eb1359e2b35508a23d28cfe8ba8f0c22c8",
+    "passedAt": "2026-12-28T02:49:08.416108Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+   "toTitle": "Ionisierende Strahlung mit geeigneten Detektoren nachweisen",
+   "to": {
+    "outside": true
+   },
+   "turn": 20,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "3b50255a-6b01-578b-8f5c-4383536a3221",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 3,
+   "goalId": "64b30d2e-cbe1-55d8-915a-a050d736b96e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 5,
+   "goalId": "cde9b548-2cf4-59ad-b5d4-a71872afbe56",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 7,
+   "goalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 13,
+   "goalId": "6e7c35e0-7a38-5996-a42e-005038eff0db",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 16,
+   "goalId": "76bcbdcb-3003-5e6a-952e-aa36eb8f97ee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 20,
+   "goalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:44:26.223Z",
+   "endedAt": "2026-12-28T02:46:39.284Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T02:46:39.973Z",
+   "endedAt": "2026-12-28T02:49:36.358Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3b50255a-6b01-578b-8f5c-4383536a3221": "Zerfallsreihen analysieren",
+  "64b30d2e-cbe1-55d8-915a-a050d736b96e": "Nuklidkarten und Zerfallsreihen auswerten",
+  "cde9b548-2cf4-59ad-b5d4-a71872afbe56": "Bindungsenergie und Massendefekt",
+  "5492f0e0-cbae-574e-a853-182616205ed3": "Kernreaktionen und Q-Werte",
+  "6e7c35e0-7a38-5996-a42e-005038eff0db": "Potenzialtopfmodell für Kerne",
+  "76bcbdcb-3003-5e6a-952e-aa36eb8f97ee": "α-Zerfall durch Tunneleffekt",
+  "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c": "Energiebilanz beim Alphazerfall",
+  "25d91cc0-d84c-5522-86b5-fdff73264f08": "Ionisierende Strahlung mit geeigneten Detektoren nachweisen",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4",
+  "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd": "Biologische Wirkungen ionisierender Strahlung einordnen"
+ },
+ "cost": {
+  "coachUsd": 1.2189,
+  "learnerUsd": 0.1761,
+  "totalUsd": 1.395
+ },
+ "startedAt": "2026-12-28T02:44:26.223Z",
+ "finishedAt": "2026-12-28T02:49:36.358Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Schön, dass du weitermachst! Zuerst: **1 Lernkarte dieser Einheit ist fällig.**\n\nDanach geht es mit **Zerfallsreihen analysieren** weiter. Dabei prüfst du, wie sich Massenzahl und Kernladungszahl von Zerfall zu Zerfall ändern.\n\nMöchtest du erst die Karte machen oder direkt mit den Zerfallsreihen starten?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3b50255a-6b01-578b-8f5c-4383536a3221"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zerfallsreihen analysieren\n\nDu kennst schon die Zerfallsgesetze. Jetzt geht es darum, eine ganze Kette zu prüfen: Passen die Kerne wirklich zueinander?\n\n**Die Regel:** Bei jedem Zerfall bleiben die gesamte Nukleonenzahl und die gesamte Ladung erhalten. Der neue Kern und die ausgesandten Teilchen haben zusammen so viel wie der alte Kern.\n\n| Zerfall | ausgesandt | $A$ | $Z$ | $N = A - Z$ |\n|---|---|---|---|---|\n| $\\alpha$ | Heliumkern | $-4$ | $-2$ | $-2$ |\n| $\\beta^-$ | Elektron und Antineutrino | $0$ | $+1$ | $-1$ |\n| $\\beta^+$ | Positron und Neutrino | $0$ | $-1$ | $+1$ |\n| $\\gamma$ | Photon | $0$ | $0$ | $0$ |\n\n**Beispiel:**\n\n$$\n{}^{210}_{82}\\mathrm{Pb}\\xrightarrow{\\beta^-}{}^{210}_{83}\\mathrm{Bi}\\xrightarrow{\\beta^-}{}^{210}_{84}\\mathrm{Po}\\xrightarrow{\\alpha}{}^{206}_{82}\\mathrm{Pb}\n$$\n\n- Erster Pfeil: Nukleonen $210 = 210 + 0$, Ladung $82 = 83 + (-1)$. Das passt.\n- Letzter Pfeil: Nukleonen $210 = 206 + 4$, Ladung $84 = 82 + 2$. Passt auch.\n\nPrüfe jeden Pfeil einzeln, denn zwei Fehler können sich ausgleichen.\n\n---\n\n**Jetzt du: Welcher Pfeil stimmt nicht?**\n\nIn einem Heft steht diese Zerfallsreihe. Genau ein Nuklid ist falsch notiert. Die Zerfallsarten stimmen.\n\n$$\n{}^{228}_{88}\\mathrm{Ra}\\xrightarrow{\\beta^-}{}^{228}_{89}\\mathrm{Ac}\\xrightarrow{\\beta^-}{}^{228}_{90}\\mathrm{Th}\\xrightarrow{\\alpha}{}^{226}_{88}\\mathrm{Ra}\n$$\n\n**a)** Prüfe jeden Schritt mit den Bilanzen für Nukleonenzahl und Ladung. Finde das falsche Nuklid und berichtige es.\n\n**b)** Jemand sagt zur berichtigten Reihe: „Am Ende steht wieder Radium. Die drei Zerfälle haben sich also aufgehoben.“ Nimm Stellung.\n\n**c)** Eine andere Reihe enthält nur $\\alpha$- und $\\beta^-$-Zerfälle. Vom Anfang bis zum Ende sinkt $A$ um $12$ und $Z$ um $4$. Wie viele Zerfälle jeder Art waren es?\n\nSchreib mir deine Überlegungen auf. Wenn dir etwas an der Regel unklar ist, frag einfach vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3b50255a-6b01-578b-8f5c-4383536a3221",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b50255a-6b01-578b-8f5c-4383536a3221",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cde9b548-2cf4-59ad-b5d4-a71872afbe56"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3b50255a-6b01-578b-8f5c-4383536a3221",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b50255a-6b01-578b-8f5c-4383536a3221",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich prüfe jeden Pfeil einzeln (links = neuer Kern + Teilchen):\n\n1. ²²⁸Ra → ²²⁸Ac + β⁻: A: 228 = 228 + 0, Z: 88 = 89 + (−1). Passt.\n2. ²²⁸Ac → ²²⁸Th + β⁻: A: 228 = 228 + 0, Z: 89 = 90 + (−1). Passt.\n3. ²²⁸Th → ²²⁶Ra + α: A: 228 ≠ 226 + 4 = 230, Z: 90 = 88 + 2. Die Nukleonenzahl passt nicht.\n\nFalsch ist also das letzte Nuklid. Richtig ist **²²⁴₈₈Ra**, denn 228 = 224 + 4.\n\n**b)** Die Aussage stimmt nicht. Nur die Kernladungszahl ist wieder 88, deshalb ist es wieder das Element Radium (−2 durch α und +2 durch zweimal β⁻). Die Massenzahl ist aber von 228 auf 224 gesunken, und die Neutronenzahl von 140 auf 136. Es ist also ein anderes Isotop mit einem anderen Kern. Außerdem sind vier Nukleonen als α-Teilchen weggeflogen und Energie wurde frei.\n\n**c)** Nur α ändert A, also ist die Zahl der α-Zerfälle 12 / 4 = **3**. Dadurch sinkt Z um 6. Es soll aber nur um 4 sinken, und jeder β⁻-Zerfall erhöht Z um 1. Also −6 + n = −4, das gibt n = **2** β⁻-Zerfälle.\n\nProbe: A: −3 · 4 = −12, Z: −3 · 2 + 2 = −4. Passt.",
+   "coach": [
+    "Sehr gut, alles ist richtig. Nach meiner Einschätzung beherrschst du das Lernziel **Zerfallsreihen analysieren**, und das ist gespeichert.\n\n- **a)** Du hast jeden Pfeil mit beiden Bilanzen geprüft, den Fehler gefunden und ihn richtig zu ²²⁴₈₈Ra berichtigt.\n- **b)** Du hast sauber zwischen gleichem Element und gleichem Nuklid unterschieden: $Z$ ist wieder 88, aber $A$ und $N$ sind kleiner.\n- **c)** Erst die α-Zerfälle aus $A$, dann die β⁻-Zerfälle aus $Z$ zu bestimmen, ist genau der richtige Weg. Auch die Probe stimmt.\n\n**1 Lernkarte dieser Einheit ist fällig.** Danach käme **Nuklidkarten und Zerfallsreihen auswerten**.\n\nIst es für dich okay, so weiterzumachen, oder hast du noch Fragen zu den Zerfallsreihen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3b50255a-6b01-578b-8f5c-4383536a3221",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3b50255a-6b01-578b-8f5c-4383536a3221",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "64b30d2e-cbe1-55d8-915a-a050d736b96e"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nuklidkarten und Zerfallsreihen auswerten\n\nBisher war die Zerfallsreihe vorgegeben. Jetzt baust du sie selbst aus einer Nuklidkarte zusammen.\n\n**Ein Ausschnitt** ($\\mathrm{a}$ steht für Jahr):\n\n| $Z$ | $N=128$ | $N=129$ | $N=130$ | $N=131$ | $N=132$ |\n|---|---|---|---|---|---|\n| 84 | | | Po, 0,16 ms, α | | |\n| 83 | | | | Bi, 20 min, β⁻ | |\n| 82 | Pb, 22 a, β⁻ | | | | Pb, 27 min, β⁻ |\n\n- **Feld lesen:** Hier nennt die Zeile $Z$ und die Spalte $N$. Im Feld stehen Element, Halbwertszeit und häufigste Zerfallsart. Die Massenzahl ist $A = Z + N$.\n- **Reihe folgen:** Start ist Pb-214 ($Z=82$, $N=132$). Mit β⁻ geht es zu Bi-214 ($83 \\mid 131$), mit β⁻ weiter zu Po-214 ($84 \\mid 130$) und dann mit α zu Pb-210 ($82 \\mid 128$).\n- **Rückwärts:** Um den Kern davor zu finden, kehrst du die Änderung um.\n- **Achtung:** Lies zuerst die Achsen, denn nicht jede Karte ist gleich aufgebaut. Manche Nuklide zerfallen auch auf mehrere Arten, dann verzweigt sich die Reihe.\n\n---\n\n**Jetzt du: Fünf Felder in der falschen Reihenfolge**\n\nDu tippst in einer digitalen Nuklidkarte fünf Felder an. Die App listet sie ungeordnet auf ($\\mathrm{d}$ steht für Tag).\n\n| Element | $Z$ | $N$ | Halbwertszeit | Zerfallsart |\n|---|---|---|---|---|\n| Francium | 87 | 134 | 4,8 min | α |\n| Radium | 88 | 137 | 15 d | β⁻ |\n| Bismut | 83 | 130 | 46 min | β⁻ |\n| Astat | 85 | 132 | 33 ms | α |\n| Actinium | 89 | 136 | 10 d | α |\n\n**a)** Berechne die fünf Massenzahlen. Ordne die Felder zu einer Zerfallsreihe, die mit Radium beginnt.\n\n**b)** Welcher Anteil einer reinen Radiumprobe ist nach 30 d noch nicht zerfallen? Jemand folgert aus der Tabelle: „Jeder Radiumkern lebt länger als jeder Actiniumkern.“ Prüfe das.\n\n**c)** Das Bismutnuklid aus der Tabelle kann auch durch einen β⁻-Zerfall entstehen. Bestimme $Z$, $N$ und $A$ des Kerns davor.\n\n**d)** Eine andere Karte trägt $Z$ nach rechts und $N$ nach oben auf. In welche Richtung führt dort ein β⁺-Schritt? Und in welche Richtung gehst du, wenn du einen α-Zerfall rückwärts verfolgst?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "64b30d2e-cbe1-55d8-915a-a050d736b96e",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "64b30d2e-cbe1-55d8-915a-a050d736b96e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cde9b548-2cf4-59ad-b5d4-a71872afbe56"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "64b30d2e-cbe1-55d8-915a-a050d736b96e",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "64b30d2e-cbe1-55d8-915a-a050d736b96e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Massenzahlen (A = Z + N):**\nFr: 87 + 134 = 221, Ra: 88 + 137 = 225, Bi: 83 + 130 = 213, At: 85 + 132 = 217, Ac: 89 + 136 = 225.\n\nIch starte bei Radium. β⁻ bedeutet Z + 1 und N − 1, α bedeutet Z − 2 und N − 2.\n\n²²⁵Ra (88|137) →β⁻→ ²²⁵Ac (89|136) →α→ ²²¹Fr (87|134) →α→ ²¹⁷At (85|132) →α→ ²¹³Bi (83|130) →β⁻→ (84|129), also ²¹³Po.\n\nAlle fünf Felder kommen genau einmal vor.\n\n**b)** 30 d sind bei T½ = 15 d genau zwei Halbwertszeiten. Noch nicht zerfallen ist also (1/2)² = **1/4 = 25 %**.\n\nDie Folgerung ist falsch. Die Halbwertszeit sagt nur, nach welcher Zeit im Mittel die Hälfte vieler Kerne zerfallen ist. Wann ein einzelner Kern zerfällt, ist zufällig. Ein Radiumkern kann also schon nach einer Minute zerfallen und ein Actiniumkern erst nach 50 d. Radiumkerne leben nur im Mittel länger (15 d gegenüber 10 d).\n\n**c)** Rückwärts kehre ich β⁻ um, also Z − 1 und N + 1:\n**Z = 82, N = 131, A = 213** (²¹³Pb).\nProbe: ²¹³₈₂Pb → ²¹³₈₃Bi + β⁻, mit 82 = 83 − 1. Passt.\n\n**d)** Hier ist Z die Rechts-Achse und N die Hoch-Achse.\n- β⁺: Z − 1 und N + 1, also **ein Feld nach links und ein Feld nach oben** (diagonal).\n- α rückwärts: Z + 2 und N + 2, also **zwei Felder nach rechts und zwei nach oben**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Nach meiner Einschätzung beherrschst du das Lernziel **Nuklidkarten und Zerfallsreihen auswerten**, und das ist gespeichert.\n\n- **a)** Alle Massenzahlen stimmen, und deine Reihe geht auf: ²²⁵Ra → ²²⁵Ac → ²²¹Fr → ²¹⁷At → ²¹³Bi → ²¹³Po.\n- **b)** 25 % ist richtig. Gut erklärt, warum die Halbwertszeit nichts darüber verrät, wann ein einzelner Kern zerfällt.\n- **c)** Du hast den β⁻-Schritt richtig umgekehrt: Der Kern davor ist ²¹³Pb.\n- **d)** Beide Richtungen stimmen, auch beim Rückwärtsverfolgen.\n\n**1 Lernkarte dieser Einheit ist fällig.** Danach käme **Bindungsenergie und Massendefekt**.\n\nIst es für dich okay, so weiterzumachen, oder möchtest du noch bei den Nuklidkarten bleiben und etwas fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "64b30d2e-cbe1-55d8-915a-a050d736b96e",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "64b30d2e-cbe1-55d8-915a-a050d736b96e",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cde9b548-2cf4-59ad-b5d4-a71872afbe56"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bindungsenergie und Massendefekt\n\nBisher hast du bei Zerfällen nur Nukleonen und Ladung bilanziert. Jetzt geht es um die Energie dahinter.\n\n**Der Kern ist leichter als seine Teile.** Um einen Heliumkern in zwei freie Protonen und zwei freie Neutronen zu zerlegen, muss man 28,3 MeV zuführen. Diese Energie steckt danach als zusätzliche Masse im System:\n\n- **Massendefekt:** Masse der freien Nukleonen minus Masse des Kerns. Es gilt $E_\\mathrm{B}=\\Delta m\\,c^2$ mit $1\\,\\mathrm{u}\\,c^2\\approx931{,}5\\,\\mathrm{MeV}$. Für Helium ist $\\Delta m\\approx0{,}0304\\,\\mathrm{u}$.\n- **Bindungsenergie $E_\\mathrm{B}$:** die Energie, die man zum vollständigen Zerlegen braucht. Sie steckt also *nicht* als Vorrat im Kern.\n- **Pro Nukleon:** Bei Helium sind es im Mittel rund 7,1 MeV, bei Eisen rund 8,8 MeV, bei Uran rund 7,6 MeV. Mittelschwere Kerne sind am stärksten gebunden.\n- **Reaktionen:** Bei der Fusion von Deuterium und Tritium zu Helium-4 und einem Neutron werden $28{,}3-(2{,}2+8{,}5)=17{,}6\\,\\mathrm{MeV}$ frei. Hier zählen die *gesamten* Bindungsenergien.\n\n---\n\n**Jetzt du: Welcher Kern bindet im Mittel stärker?**\n\nAlle Kerne sind Modellkerne mit frei gewählten Zahlen. Ein Kern mit 12 Nukleonen hat eine gesamte Bindungsenergie von 90 MeV. Bei einem zweiten Kern mit 16 Nukleonen sind es 112 MeV.\n\n**a)** Welcher Kern bindet seine Nukleonen im Mittel stärker?\n\n**b)** Erkläre, warum der Vergleich der Gesamtwerte allein täuschen kann.\n\n**c)** Ein dritter Kern hat 20 Nukleonen und eine mittlere Bindungsenergie von 8,00 MeV pro Nukleon. Bestimme seinen Massendefekt ($1\\,\\mathrm{u}\\,c^2=931{,}5\\,\\mathrm{MeV}$).\n\n**d)** Zwei gleiche Kerne mit je 8 Nukleonen verschmelzen zum Kern mit 16 Nukleonen. In den kleinen Kernen beträgt die mittlere Bindungsenergie 6,5 MeV pro Nukleon. Der große Kern ist der zweite Kern von oben. Jemand rechnet: „Frei werden $7{,}0\\,\\mathrm{MeV}-6{,}5\\,\\mathrm{MeV}=0{,}5\\,\\mathrm{MeV}$.“ Finde den Fehler und bestimme die Energie, die bei einer Verschmelzung frei wird. Die Zahlen der Protonen und Neutronen bleiben dabei gleich.\n\n**e)** Sind die beiden kleinen Kerne vor der Verschmelzung zusammen schwerer oder leichter als der große Kern danach? Begründe mit eigenen Worten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cde9b548-2cf4-59ad-b5d4-a71872afbe56",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cde9b548-2cf4-59ad-b5d4-a71872afbe56",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5492f0e0-cbae-574e-a853-182616205ed3"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cde9b548-2cf4-59ad-b5d4-a71872afbe56",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cde9b548-2cf4-59ad-b5d4-a71872afbe56",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich rechne die Bindungsenergie pro Nukleon:\n- Kern 1: 90 MeV / 12 = **7,5 MeV**\n- Kern 2: 112 MeV / 16 = **7,0 MeV**\n\nDer Kern mit 12 Nukleonen bindet seine Nukleonen im Mittel stärker.\n\n**b)** Der Gesamtwert hängt auch davon ab, wie viele Nukleonen der Kern hat. Kern 2 hat die größere Gesamtenergie (112 gegen 90 MeV), aber nur, weil er mehr Nukleonen hat. Wie fest ein Nukleon im Mittel gebunden ist, sieht man erst, wenn man durch A teilt.\n\n**c)**\nE_B = 20 · 8,00 MeV = 160 MeV\nΔm = E_B / c² = 160 / 931,5 u ≈ **0,172 u**\n\nProbe: 0,172 · 931,5 ≈ 160 MeV. Passt.\n\n**d)** Der Fehler ist, dass 0,5 MeV nur der Gewinn **pro Nukleon** ist. Es sind aber 16 Nukleonen beteiligt, man muss also die gesamten Bindungsenergien vergleichen:\n- vorher: 2 · 8 · 6,5 MeV = 104 MeV\n- nachher: 112 MeV\n- frei: 112 − 104 = **8 MeV**\n\nProbe: 16 · 0,5 MeV = 8 MeV.\n\n**e)** Die beiden kleinen Kerne sind zusammen **schwerer**. Vorher und nachher sind es dieselben 8 + 8 Nukleonen. Der große Kern ist aber stärker gebunden, sein Massendefekt ist also größer. Um ihn ganz zu zerlegen, braucht man 8 MeV mehr als für die zwei kleinen. Diese 8 MeV werden bei der Verschmelzung abgegeben, und dabei nimmt die Masse ab, um Δm = 8 / 931,5 u ≈ 0,0086 u.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Nach meiner Einschätzung beherrschst du das Lernziel **Bindungsenergie und Massendefekt**, und das ist gespeichert.\n\n- **a) und b)** 7,5 gegen 7,0 MeV pro Nukleon stimmt. Du hast klar begründet, warum erst der Mittelwert zeigt, wie fest die Nukleonen gebunden sind.\n- **c)** 160 MeV und damit Δm ≈ 0,172 u sind richtig.\n- **d)** Du hast den Fehler genau erkannt: 0,5 MeV ist der Gewinn pro Nukleon, insgesamt werden 8 MeV frei.\n- **e)** Gut begründet: Die Ausgangskerne sind zusammen um etwa 0,0086 u schwerer als der große Kern.\n\n**2 Lernkarten dieser Einheit sind fällig.** Danach käme **Kernreaktionen und Q-Werte**.\n\nIst es für dich okay, so weiterzumachen, oder hast du noch Fragen zur Bindungsenergie?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cde9b548-2cf4-59ad-b5d4-a71872afbe56",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cde9b548-2cf4-59ad-b5d4-a71872afbe56",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5492f0e0-cbae-574e-a853-182616205ed3"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kernreaktionen und Q-Werte\n\nEben hast du die frei werdende Energie aus Bindungsenergien berechnet. Jetzt geht es direkt über die Massen.\n\n**Beispiel:** 1919 berichtete Rutherford, dass Alphateilchen aus Stickstoffkernen ein leichtes Teilchen herausschlagen:\n\n$$\n{}^{14}_{7}\\mathrm{N}+{}^{4}_{2}\\mathrm{He}\\to{}^{17}_{8}\\mathrm{O}+{}^{A}_{Z}X\n$$\n\n- **Ergänzen:** Nukleonen $14+4=17+A$ und Ladung $7+2=8+Z$. Also ist $A=1$ und $Z=1$: ein Proton.\n- **Q-Wert:** $Q=(m_\\text{vorher}-m_\\text{nachher})\\,c^2$. Hier ist $Q=(18{,}00074-18{,}00202)\\,\\mathrm{u}\\,c^2\\approx-1{,}19\\,\\mathrm{MeV}$.\n- **Vorzeichen:** Bei $Q>0$ sinkt die Ruhemasse und Energie wird frei. Bei $Q<0$ wächst sie und Energie muss zugeführt werden, hier durch das schnelle Alphateilchen.\n- **Achtung:** $Q<0$ heißt nicht „unmöglich“. Und mische nie Kernmassen mit Atommassen.\n\n---\n\n**Jetzt du: Ein Proton trifft Lithium**\n\nBenutze diese Ruhemassen der Kerne und $1\\,\\mathrm{u}\\,c^2=931{,}5\\,\\mathrm{MeV}$.\n\n| Kern | Masse |\n|---|---|\n| ${}^{1}_{1}\\mathrm{H}$ | 1,00728 u |\n| ${}^{4}_{2}\\mathrm{He}$ | 4,00151 u |\n| ${}^{7}_{3}\\mathrm{Li}$ | 7,01436 u |\n| ${}^{9}_{4}\\mathrm{Be}$ | 9,00999 u |\n| ${}^{12}_{6}\\mathrm{C}$ | 11,99671 u |\n\n**a)** Ein Proton trifft einen Lithiumkern. Es entstehen zwei gleiche Kerne: ${}^{7}_{3}\\mathrm{Li}+{}^{1}_{1}\\mathrm{H}\\to2\\,{}^{A}_{Z}X$. Bestimme $X$.\n\n**b)** Berechne den $Q$-Wert und deute sein Vorzeichen.\n\n**c)** Die Reaktion ${}^{9}_{4}\\mathrm{Be}+{}^{4}_{2}\\mathrm{He}\\to{}^{12}_{6}\\mathrm{C}+{}^{1}_{0}\\mathrm{n}$ hat $Q=+5{,}70\\,\\mathrm{MeV}$. Bestimme daraus die Masse des Neutrons.\n\n**d)** Ein Neutron mit 5,0 MeV Bewegungsenergie trifft einen ruhenden Sauerstoffkern: ${}^{1}_{0}\\mathrm{n}+{}^{16}_{8}\\mathrm{O}\\to{}^{13}_{6}\\mathrm{C}+{}^{4}_{2}\\mathrm{He}$. Hier ist $Q=-2{,}2\\,\\mathrm{MeV}$. Es entsteht keine Gammastrahlung. Jemand sagt: „Die Produkte haben zusammen $-2{,}2\\,\\mathrm{MeV}$ Bewegungsenergie.“ Berichtige das."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6e7c35e0-7a38-5996-a42e-005038eff0db"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. **Kernreaktionen und Q-Werte** ist noch offen, du kannst beim nächsten Mal dort weitermachen. Starte dafür am besten auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Kernreaktionen und Q-Werte\n\n**2 Lernkarten dieser Einheit sind fällig.** Wenn du mit ihnen starten willst, sag „Karten“.\n\nOder wir steigen direkt ins Thema ein. Ernest Rutherford berichtete 1919, dass Alphateilchen aus Stickstoffkernen ein leichtes Teilchen herausschlagen:\n\n$$\n{}^{14}_{7}\\mathrm{N}+{}^{4}_{2}\\mathrm{He}\\to{}^{17}_{8}\\mathrm{O}+{}^{A}_{Z}X\n$$\n\n| Kern | Ruhemasse |\n|---|---|\n| Stickstoff-14 | 13,99923 u |\n| Helium-4 | 4,00151 u |\n| Sauerstoff-17 | 16,99474 u |\n| gesuchtes Teilchen X | 1,00728 u |\n\nProbier es erst einmal selbst:\n\n1. Welches Teilchen ist X, und woran erkennst du das?\n2. Was vermutest du: Wird bei der Reaktion Energie frei, oder muss man welche zuführen? Begründe mit den Massen.\n\nEine erste Idee reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6e7c35e0-7a38-5996-a42e-005038eff0db"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "X ist ein Proton (¹₁H), weil Massenzahl und Ladungszahl erhalten bleiben (A = 18 − 17 = 1, Z = 9 − 8 = 1) und auch die Masse 1,00728 u passt. Ich vermute, man muss Energie zuführen, denn nachher ist mit 18,00202 u mehr Masse da als vorher mit 18,00074 u (Differenz 0,00128 u, also etwa 1,2 MeV, die wohl aus der Bewegungsenergie des Alphateilchens kommen).",
+   "coach": [
+    "Richtig, und gut begründet. Beide Erhaltungssätze liefern dir das Proton, und die Massenbilanz stimmt. Mit Vorzeichen geschrieben:\n\n$$\nQ=(m_\\text{vorher}-m_\\text{nachher})\\,c^2\\approx-1{,}19\\,\\mathrm{MeV}\n$$\n\nDas negative Vorzeichen heißt, wie du sagst, dass Energie zugeführt werden muss. Das Alphateilchen braucht dafür sogar etwas mehr als 1,19 MeV, rund 1,5 MeV. Die Produkte müssen nämlich seinen Impuls weitertragen und können deshalb nicht ruhen.\n\nJetzt eine neue Reaktion für dich allein: **Ein Proton trifft Lithium.**\n\nBenutze diese Ruhemassen der Kerne und $1\\,\\mathrm{u}\\,c^2=931{,}5\\,\\mathrm{MeV}$.\n\n| Kern | Masse |\n|---|---|\n| ${}^{1}_{1}\\mathrm{H}$ | $1{,}00728\\,\\mathrm{u}$ |\n| ${}^{4}_{2}\\mathrm{He}$ | $4{,}00151\\,\\mathrm{u}$ |\n| ${}^{7}_{3}\\mathrm{Li}$ | $7{,}01436\\,\\mathrm{u}$ |\n| ${}^{9}_{4}\\mathrm{Be}$ | $9{,}00999\\,\\mathrm{u}$ |\n| ${}^{12}_{6}\\mathrm{C}$ | $11{,}99671\\,\\mathrm{u}$ |\n\n**a)** Ein Proton trifft einen Lithiumkern. Es entstehen zwei gleiche Kerne:\n$${}^{7}_{3}\\mathrm{Li}+{}^{1}_{1}\\mathrm{H}\\to2\\,{}^{A}_{Z}X$$\nBestimme $X$.\n\n**b)** Berechne den $Q$-Wert und deute sein Vorzeichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Massenzahl: 7 + 1 = 8 = 2A, also A = 4. Ladungszahl: 3 + 1 = 4 = 2Z, also Z = 2. X ist also **⁴₂He**, es entstehen zwei Alphateilchen.\n\n**b)**\n- vorher: 7,01436 u + 1,00728 u = 8,02164 u\n- nachher: 2 · 4,00151 u = 8,00302 u\n- Q = (8,02164 − 8,00302) u · c² = 0,01862 · 931,5 MeV ≈ **+17,34 MeV**\n\nQ ist positiv, die Reaktion ist also exotherm: Die fehlende Masse taucht als Bewegungsenergie der Produkte auf. Die beiden Alphateilchen haben zusammen 17,34 MeV plus die kinetische Energie, die das Proton mitgebracht hat. Wenn das Proton nur wenig Energie hat, sind das etwa 8,7 MeV pro Teilchen.\n\nKurze Probe: 0,02 u wären etwa 18,6 MeV, das passt von der Größenordnung.",
+   "coach": [
+    "Alles richtig. Du hast X aus beiden Bilanzen bestimmt, Q = +17,34 MeV sauber berechnet und das Vorzeichen richtig gedeutet. Auch dein Hinweis auf die zusätzliche Bewegungsenergie des Protons stimmt.\n\nAus meiner Sicht beherrschst du **Kernreaktionen und Q-Werte**, und das ist jetzt gespeichert.\n\nInzwischen sind **4 Lernkarten dieser Einheit fällig**. Ist es okay, wenn wir mit den Karten weitermachen und danach zum **Potenzialtopfmodell für Kerne** gehen, oder möchtest du noch bei Fragen zu den Q-Werten bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5492f0e0-cbae-574e-a853-182616205ed3",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "6e7c35e0-7a38-5996-a42e-005038eff0db"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine 4 Lernkarten sind bereit. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, sag wieder „weiter“, dann geht es zum **Potenzialtopfmodell für Kerne**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "ace7e09e-e652-5f36-8aae-38c8ae48be1f",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 17,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Potenzialtopfmodell für Kerne\n\nBisher hast du Energien aus Massen bilanziert. Jetzt fragen wir, wie fest ein **einzelnes** Teilchen im Kern sitzt. Um ein bestimmtes Neutron aus einem Kern zu holen, braucht man zum Beispiel mindestens 8 MeV.\n\n**Das Modell in Kürze:**\n\n- Die potenzielle Energie U eines Neutrons ist im Kerninneren niedriger als draußen. Über dem Ort gezeichnet sieht das wie ein Topf aus.\n- Unser Modelltopf ist **45 MeV tief**. Draußen setzen wir U = 0, am Boden gilt also U = −45 MeV.\n- Ein Neutron, das draußen gerade ruht, hat die Gesamtenergie E = 0. Das ist die **freie Schwelle**.\n- Ein gebundenes Neutron kann nur bestimmte Energien haben, die **Niveaus**.\n\n**Deine erste Idee ist gefragt:**\n\n1. Bei welcher Energie liegt das Niveau unseres Neutrons, und wie groß ist seine Bindungsenergie?\n2. Jemand sagt: „Der Topf ist 45 MeV tief, also braucht man 45 MeV, um das Neutron zu befreien.“ Was meinst du dazu?\n\nWenn dir das Modell noch zu neu ist, erkläre ich es dir erst ausführlicher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6e7c35e0-7a38-5996-a42e-005038eff0db"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6e7c35e0-7a38-5996-a42e-005038eff0db",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6e7c35e0-7a38-5996-a42e-005038eff0db",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "76bcbdcb-3003-5e6a-952e-aa36eb8f97ee"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6e7c35e0-7a38-5996-a42e-005038eff0db",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e7c35e0-7a38-5996-a42e-005038eff0db",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Das Niveau liegt bei E ≈ −8 MeV, die Bindungsenergie ist also 8 MeV, weil genau so viel bis zur freien Schwelle E = 0 fehlt.\n2. Das stimmt nicht, denn das Neutron sitzt nicht am Boden bei −45 MeV, sondern hat schon etwa 37 MeV kinetische Energie (−8 MeV − (−45 MeV)), sodass nur noch 8 MeV zugeführt werden müssen.",
+   "coach": [
+    "Beides stimmt. Die Bindungsenergie ist der Abstand vom Niveau zur freien Schwelle. Die Topftiefe beschreibt dagegen den Topf und nicht den Zustand des Neutrons. Auch deine 37 MeV kinetische Energie passen.\n\nBevor ich das Ziel abhake, noch eine neue Situation zum Übertragen:\n\n- **Kern 1:** Der Topf für Neutronen ist 40 MeV tief, draußen ist U = 0. Um ein Neutron aus dem obersten Niveau zu lösen, braucht man mindestens 7 MeV.\n- **Kern 2:** Der Topf ist 50 MeV tief, draußen ist wieder U = 0. Ein Neutron hat dort dieselbe Gesamtenergie wie das Neutron im obersten Niveau von Kern 1.\n\nJemand sagt: „Der Topf von Kern 2 ist tiefer, also ist dieses Neutron schwerer zu lösen.“\n\n**Prüfe das. Worin unterscheiden sich die beiden Neutronen wirklich?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e7c35e0-7a38-5996-a42e-005038eff0db",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Aussage stimmt nicht. Das Neutron in Kern 1 hat die Energie E = −7 MeV, weil man mindestens 7 MeV braucht, um es zu lösen. Das Neutron in Kern 2 hat dieselbe Gesamtenergie, also auch E = −7 MeV, und damit auch dieselbe Bindungsenergie: 0 − (−7 MeV) = **7 MeV**. Es ist also genauso schwer zu lösen.\n\nDer Unterschied liegt in der kinetischen Energie, also E − U am Boden:\n- Kern 1: −7 MeV − (−40 MeV) = **33 MeV**\n- Kern 2: −7 MeV − (−50 MeV) = **43 MeV**\n\nProbe: Kern 1: −40 + 33 = −7 MeV, Kern 2: −50 + 43 = −7 MeV. Das passt.\n\nDas Neutron in Kern 2 sitzt also höher über dem Topfboden und hat mehr kinetische Energie. Die 10 MeV, um die der Topf tiefer ist, werden dadurch genau ausgeglichen. Entscheidend für die Bindungsenergie ist nur der Abstand zur freien Schwelle, nicht die Topftiefe.",
+   "coach": [
+    "Richtig, und sehr klar begründet. Gleiche Gesamtenergie bei gleicher Schwelle bedeutet gleiche Bindungsenergie von 7 MeV. Die 10 MeV zusätzliche Topftiefe stecken vollständig in der höheren kinetischen Energie (43 statt 33 MeV).\n\nAus meiner Sicht beherrschst du das **Potenzialtopfmodell für Kerne**, und das ist jetzt gespeichert.\n\nAls Nächstes käme der **α-Zerfall durch Tunneleffekt**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zum Potenzialtopf bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6e7c35e0-7a38-5996-a42e-005038eff0db",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6e7c35e0-7a38-5996-a42e-005038eff0db",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "76bcbdcb-3003-5e6a-952e-aa36eb8f97ee"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: α-Zerfall durch Tunneleffekt\n\nIm Potenzialtopf hast du gesehen, dass ein Teilchen unterhalb der Schwelle gebunden ist. Beim α-Zerfall kommen aber Teilchen heraus, obwohl ihnen scheinbar ein Wall im Weg steht.\n\n| Kern | Zerfallsenergie Q | Breite der Barriere bei Q | Halbwertszeit |\n|---|---|---|---|\n| Uran-238 | 4,3 MeV | rund 50 fm | 4,5 · 10⁹ Jahre |\n| Polonium-212 | 9,0 MeV | rund 17 fm | 0,3 µs |\n\n**Die Ausgangslage:** Innen hält die Kernkraft das Alphateilchen fest. Dicht außerhalb stoßen sich Tochterkern und Alphateilchen elektrisch ab. Dadurch liegt um den Topf ein Wall, der hier bei beiden Kernen über 20 MeV hoch ist. Vereinfacht hat das Alphateilchen die Gesamtenergie E = Q, gezählt ab der freien Schwelle.\n\n**Deine erste Idee ist gefragt:**\n\n1. Was würde nach der klassischen Physik mit einem Alphateilchen von 4,3 MeV an diesem Wall passieren?\n2. Wie könnte es nach der Quantenphysik trotzdem herauskommen? Denk an die Wellenfunktion.\n3. Hast du eine Vermutung, warum Polonium so viel schneller zerfällt als Uran?\n\nEine Vermutung reicht. Wenn dir der Tunneleffekt neu ist, erkläre ich ihn dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "76bcbdcb-3003-5e6a-952e-aa36eb8f97ee",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 24
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "76bcbdcb-3003-5e6a-952e-aa36eb8f97ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "76bcbdcb-3003-5e6a-952e-aa36eb8f97ee",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76bcbdcb-3003-5e6a-952e-aa36eb8f97ee",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Klassisch käme das 4,3-MeV-Teilchen nie über den über 20 MeV hohen Wall und würde immer zurückprallen, quantenphysikalisch fällt die Wellenfunktion im Wall aber nur exponentiell ab und ist außen nicht null, sodass es mit kleiner Wahrscheinlichkeit durchtunneln kann.\n2. Ich vermute, Polonium zerfällt viel schneller, weil sein Alphateilchen mit 9,0 MeV nur eine schmalere (17 statt 50 fm) und oberhalb seiner Energie auch niedrigere Barriere durchqueren muss, und das wirkt sich wegen des exponentiellen Abfalls enorm aus.",
+   "coach": [
+    "Richtig gedeutet. Klassisch prallt das Teilchen immer zurück. Quantenphysikalisch bleibt hinter dem Wall ein kleiner Rest der Wellenfunktion, und damit eine kleine Austrittswahrscheinlichkeit. Auch dein Vergleich stimmt: Bei Polonium ist die Barriere schmaler und ragt weniger weit über die Energie hinaus. Wegen des exponentiellen Abfalls macht das den riesigen Unterschied der Halbwertszeiten aus.\n\nAus meiner Sicht beherrschst du den **α-Zerfall durch Tunneleffekt**, und das ist jetzt gespeichert.\n\nAls Nächstes käme die Abschlussprüfung der Einheit, **Energiebilanz beim Alphazerfall**. Die bearbeitest du allein und ohne Hilfen und gibst sie dann einmal komplett ab. Ist es okay, wenn wir damit starten, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "76bcbdcb-3003-5e6a-952e-aa36eb8f97ee",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "76bcbdcb-3003-5e6a-952e-aa36eb8f97ee",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Energiebilanz beim Alphazerfall\n\n**Prüfung, maximal 20 Punkte.** Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\nEin Lernprogramm spielt Kernzerfälle nach.\n\n- Prüfe vier unabhängige Szenen mit frei gewählten Modelldaten.\n- Begründe deine Entscheidungen.\n- Zeige Rechnungen mit Einheiten.\n\n### A1. Die verlorene Spur\n\nNach einem Alphazerfall und einem anschließenden $\\beta^-$-Zerfall landet die Markierung bei $Z=81$ und $N=124$. Der Verlauf ist gelöscht. Dieser Ausschnitt aus der digitalen Nuklidkarte zeigt die Halbwertszeiten. Die Zeilen geben die Protonenzahl $Z$ an, die Spalten die Neutronenzahl $N$. Für die leeren Felder werden keine Halbwertszeiten angezeigt.\n\n| $Z$ | $N=124$ | $N=125$ | $N=126$ | $N=127$ |\n|---|---|---|---|---|\n| $82$ | | | $18\\,\\mathrm{min}$ | $24\\,\\mathrm{min}$ |\n| $81$ | $7\\,\\mathrm{h}$ | | | |\n| $80$ | $45\\,\\mathrm{s}$ | $90\\,\\mathrm{s}$ | | |\n\nEin gespeicherter Kommentar nennt $45\\,\\mathrm{s}$ für den Zwischenkern.\n\n- Welche Felder muss das Programm vor dem Endfeld markieren und welche Halbwertszeiten muss es dort anzeigen?\n- Prüfe den Kommentar.\n- Gib für die gesamte Reihe Massenzahl und Kernladungszahl an.\n- Vervollständige für den ersten Schritt die Gleichung $X\\to Y+{}^{\\square}_{\\square}\\mathrm{He}$ einschließlich Massenzahl und Kernladungszahl von $X$ und $Y$.\n- Begründe beide Übergänge durch die Bilanz von Nukleonenzahl und Ladung.\n\n### A2. Zwei Zahlen für dieselbe Szene\n\nEin ruhender Kern mit $200$ Nukleonen zerfällt in einen Tochterkern und ein Alphateilchen. Die Anzeige nennt folgende Ruhemassen.\n\n- Alle Nukleonen des Mutterkerns einzeln und frei zusammen $201{,}6200\\,\\mathrm{u}$\n- Mutterkern $199{,}9600\\,\\mathrm{u}$\n- Tochterkern $195{,}9525\\,\\mathrm{u}$\n- Alphateilchen $4{,}0015\\,\\mathrm{u}$\n\nIm Modell gilt $1\\,\\mathrm{u}\\,c^2=931{,}5\\,\\mathrm{MeV}$.\n\n- Berechne die mittlere Bindungsenergie pro Nukleon im Mutterkern und den $Q$-Wert des Zerfalls.\n- Erkläre, was der Massendefekt des Mutterkerns und die mittlere Bindungsenergie bedeuten.\n- Warum liefern die beiden Rechnungen unterschiedliche Energien?\n- Was sagt das Vorzeichen von $Q$ über den Zerfall aus?\n\n### A3. Ein unerwarteter Treffer\n\nEin Alphateilchen startet im Kerninneren mit einer mechanischen Gesamtenergie von $4\\,\\mathrm{MeV}$. Die potenzielle Energie hängt nicht von der Zeit ab. Zwischen dem Kerninneren und dem freien Außenraum liegt eine endlich breite Barriere mit einem Maximum von $18\\,\\mathrm{MeV}$. Weit draußen fällt die potenzielle Energie auf null ab. Der Kern bleibt im Modell ortsfest. Es gibt keinen Energieaustausch mit der Umgebung.\n\nDas Programm meldet bei einigen Durchläufen das Teilchen weit draußen.\n\n- Entscheide, ob das klassisch und ob es quantenmechanisch möglich ist.\n- Erkläre den Mechanismus.\n- Sage voraus, welche Bewegungsenergie der Detektor dort messen müsste.\n\n### B. Die Beschriftung\n\nEin anderes Bild zeigt ein gebundenes Neutron im Potenzialtopf eines Kerns. Der Boden liegt bei $-27\\,\\mathrm{MeV}$, das besetzte Niveau bei $+3\\,\\mathrm{MeV}$ und die Schwelle für ein freies Neutron bei $+9\\,\\mathrm{MeV}$. Alle Werte beziehen sich auf denselben frei gewählten Nullpunkt.\n\nUnter dem Bild steht „Bindungsenergie des Neutrons“ neben der Rechnung $[9-(-27)]\\,\\mathrm{MeV}=36\\,\\mathrm{MeV}$.\n\n- Deute die Rechnung.\n- Prüfe die Beschriftung.\n- Begründe, wie viel Energie das Neutron mindestens aufnehmen muss, um frei zu werden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 2
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1. Die verlorene Spur**\n\nIch rechne vom Endfeld (Z = 81, N = 124) rückwärts.\n- Beim β⁻-Zerfall wird ein Neutron zum Proton (Z + 1, N − 1). Rückwärts heißt das Z − 1, N + 1, also war der Zwischenkern bei **Z = 80, N = 125**.\n- Beim α-Zerfall gehen 2 Protonen und 2 Neutronen weg. Rückwärts heißt das Z + 2, N + 2, also war der Startkern bei **Z = 82, N = 127**.\n\nDas Programm muss vor dem Endfeld diese Felder markieren:\n1. (Z = 82, N = 127) mit **24 min**\n2. (Z = 80, N = 125) mit **90 s**\n\nDanach folgt das Endfeld (Z = 81, N = 124) mit 7 h.\n\n**Kommentar:** Die 45 s sind falsch. Sie gehören zum Feld (Z = 80, N = 124). Von dort würde ein β⁻-Zerfall zu (81, 123) führen und nicht zum Endfeld. Der Zwischenkern hat 90 s.\n\n**Reihe (A = Z + N):**\n\n| Kern | A | Z |\n|---|---|---|\n| X (Blei) | 209 | 82 |\n| Y (Quecksilber) | 205 | 80 |\n| Endkern (Thallium) | 205 | 81 |\n\n**Gleichungen:**\n\n²⁰⁹₈₂Pb → ²⁰⁵₈₀Hg + ⁴₂He\n\n²⁰⁵₈₀Hg → ²⁰⁵₈₁Tl + ⁰₋₁e + ν̄ₑ\n\n**Bilanzen:**\n- α-Zerfall: Nukleonen 209 = 205 + 4, Ladung 82 = 80 + 2\n- β⁻-Zerfall: Nukleonen 205 = 205 + 0, Ladung 80 = 81 + (−1)\n\n**A2. Zwei Zahlen für dieselbe Szene**\n\nMassendefekt des Mutterkerns:\nΔm = 201,6200 u − 199,9600 u = 1,6600 u\nE_B = 1,6600 · 931,5 MeV = 1546,29 MeV\nE_B/A = 1546,29 MeV / 200 ≈ **7,73 MeV pro Nukleon**\n\nQ-Wert:\nΔm = 199,9600 u − (195,9525 u + 4,0015 u) = 0,0060 u\nQ = 0,0060 · 931,5 MeV ≈ **+5,59 MeV**\n\n**Bedeutung:** Der Massendefekt ist die Masse, um die der Kern leichter ist als seine einzelnen, freien Nukleonen zusammen. Δm · c² ist die Bindungsenergie, also die Energie, die man mindestens zuführen müsste, um den Kern vollständig in einzelne Nukleonen zu zerlegen. Sie wurde beim Zusammensetzen frei. Die mittlere Bindungsenergie ist dieser Wert geteilt durch 200. Sie ist ein Durchschnitt und nicht unbedingt die Energie, die man für ein bestimmtes Nukleon braucht.\n\n**Warum verschiedene Energien:** Beide Rechnungen vergleichen verschiedene Zustände. Bei der Bindungsenergie ist es der Kern gegenüber 200 freien Nukleonen. Bei Q ist es der Mutterkern gegenüber Tochterkern und Alphateilchen. Beim Zerfall wird der Kern nicht vollständig zerlegt, die Produkte bleiben in sich gebunden. Q ist nur der Unterschied zwischen den Bindungen vorher und nachher.\n\n**Vorzeichen:** Q > 0 heißt, dass Masse abnimmt und Energie frei wird, als Bewegungsenergie von Alphateilchen und Tochterkern. Der Zerfall ist also energetisch von selbst möglich. Wie schnell er abläuft, sagt Q allein nicht.\n\n**A3. Ein unerwarteter Treffer**\n\n**Klassisch: nicht möglich.** In der Barriere wäre E_kin = E − U, am Maximum also 4 MeV − 18 MeV = −14 MeV. Eine negative Bewegungsenergie gibt es klassisch nicht, das Teilchen wird reflektiert.\n\n**Quantenmechanisch: möglich (Tunneleffekt).** Die Wellenfunktion bricht an der Barriere nicht abrupt ab, sondern fällt in ihr exponentiell ab. Weil die Barriere endlich breit ist, bleibt am äußeren Rand ein kleiner Rest, und außen läuft die Welle weiter. Das Betragsquadrat gibt die Aufenthaltswahrscheinlichkeit an, deshalb wird das Teilchen mit kleiner Wahrscheinlichkeit draußen gefunden. Das passt dazu, dass es nur bei einigen Durchläufen passiert.\n\n**Vorhersage:** Die Gesamtenergie bleibt erhalten, weil U nicht von der Zeit abhängt und nichts mit der Umgebung ausgetauscht wird. Weit draußen ist U = 0, also\nE_kin = E − U = 4 MeV − 0 = **4 MeV**.\nDer Kern bleibt ortsfest und bekommt deshalb keine Rückstoßenergie. Das Teilchen verliert beim Tunneln keine Energie und muss auch nicht auf 18 MeV gebracht werden.\n\n**B. Die Beschriftung**\n\n**Deutung der Rechnung:** 9 MeV − (−27 MeV) = 36 MeV ist der Abstand vom Topfboden zur freien Schwelle, also die **Topftiefe**.\n\n**Beschriftung:** Sie ist falsch. Das Neutron sitzt nicht am Boden, sondern auf dem Niveau bei +3 MeV. Die Bindungsenergie ist\nE_B = 9 MeV − 3 MeV = **6 MeV**.\n\n**Mindestenergie:** Das Neutron muss mindestens **6 MeV** aufnehmen, um von +3 MeV auf die Schwelle bei +9 MeV zu kommen. Dass seine Energie positiv ist, heißt nicht, dass es frei ist. Das Vorzeichen hängt vom gewählten Nullpunkt ab, entscheidend ist, dass +3 MeV unter der Schwelle liegt.\n\nProbe: Über dem Boden hat es 3 − (−27) = 30 MeV kinetische Energie, und 30 MeV + 6 MeV = 36 MeV.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 20 von 20 Punkten.** Aus meiner Sicht beherrschst du die **Energiebilanz beim Alphazerfall**, und das ist jetzt gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A1** Spur | 5/5 | Beide Felder (24 min, 90 s) rückwärts erschlossen, den Kommentar begründet verworfen, Kernzahlen, Gleichung und beide Bilanzen vollständig |\n| **A2** Bilanzen | 5/5 | 7,73 MeV pro Nukleon und Q = +5,59 MeV richtig. Die vollständige Zerlegung und den Zerfall in zwei gebundene Kerne sauber getrennt |\n| **A3** Treffer | 5/5 | Klassisch mit −14 MeV ausgeschlossen, das Tunneln mit der Wellenfunktion erklärt, 4 MeV aus der Energieerhaltung gefolgert |\n| **B** Beschriftung | 5/5 | 36 MeV als Topftiefe erkannt und die Bindungsenergie von 6 MeV begründet |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt in allen Teilen damit überein. Eine Ergänzung zu A2: Dass Q positiv ist, heißt auch, dass Tochterkern und Alphateilchen zusammen stärker gebunden sind als der Mutterkern.\n\nDamit sind alle 18 Ziele dieser Einheit geschafft. Die Überprüfung ihrer Lernkarten öffnet morgen, weil du die Karten erst heute gelernt hast.\n\nMöchtest du jetzt das nächste Lerngebiet auswählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c",
+      "expectedStateVersion": 26,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bb75a4f0-f037-5b8f-b9b4-f0a14f6c717c",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 18.6
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Deine Ergänzung zu A2 leuchtet mir ein: Weil bei Q > 0 Masse verschwindet und die Nukleonenzahl gleich bleibt, müssen die beiden Produkte zusammen stärker gebunden sein als der Mutterkern. Zur Prüfung habe ich keine Fragen mehr.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Lass uns das nächste Lerngebiet nehmen, das du empfiehlst. Wenn du keins besonders empfiehlst, nehme ich das erste in deiner Liste.",
+   "coach": [
+    "Ich habe das Lerngebiet Kernphysik und Strahlenschutz und das erste Ziel darin ausgewählt. Jetzt öffne ich noch das Bild dazu.",
+    "Dein aktives Lernziel: Ionisierende Strahlung mit geeigneten Detektoren nachweisen\n\nIch habe **Kernphysik und Strahlenschutz** genommen. Es steht vorn in der Liste und schließt direkt an deine Einheit an.\n\nRadioaktive Strahlung kann man weder sehen noch spüren. Ein **Zählrohr** macht sie trotzdem nachweisbar. Es ist ein gasgefülltes Metallrohr mit einem positiv geladenen Draht in der Mitte und einem sehr dünnen Fenster vorn.\n\nIm Schullabor liegt noch **nichts** vor dem Rohr, und trotzdem zählt es in drei einzelnen Minuten 22, 17 und 21 Impulse.\n\n**Deine erste Idee ist gefragt:**\n\n1. Was passiert vermutlich im Rohr, bevor es einen Impuls zählt?\n2. Woher könnten die Impulse ohne Probe kommen?\n3. Wie würdest du prüfen, ob ein Stein aus der Sammlung wirklich strahlt?\n\nWenn dir das Zählrohr neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-physics-lk:structure:42252247-1a93-5249-b342-3c200fe6490b"
+      ],
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "25d91cc0-d84c-5522-86b5-fdff73264f08"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 29
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "25d91cc0-d84c-5522-86b5-fdff73264f08",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 2.7
+   }
+  }
+ ]
+}

@@ -2459,6 +2459,12 @@ public class LearnerService {
         if (national || !DECKS_WITHIN_CURRICULUM.contains(landscapeService.getLandscapeIdForGoal(deck))) return scope;
         var known = new HashSet<>(projection.visibleGoals().keySet());
         known.addAll(projection.canonicalPrerequisiteGoals().keySet());
+        // A view can still list the preparations of a task that is no target of the course. Nobody learns them there.
+        if (projection.learningScope() != null) {
+            var unused = new HashSet<>(projection.prerequisiteOnlyGoalIds());
+            unused.removeAll(projection.learningScope().learningAtomicGoalIds());
+            known.removeAll(unused);
+        }
         return scope.withinCurriculum(known);
     }
 

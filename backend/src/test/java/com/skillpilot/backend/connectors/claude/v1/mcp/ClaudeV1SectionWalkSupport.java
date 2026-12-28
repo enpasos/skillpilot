@@ -486,9 +486,10 @@ abstract class ClaudeV1SectionWalkSupport {
                     "bevor du die Kontrolle aufdeckst");
             assertThat(criteria).contains("inneren Punkt", "Anpassung und Kontrolle");
         } else {
-            assertThat(prompt).contains("1,75 cm/s", "2,2 cm/s", "alle vier Bereiche",
-                    "jede Geschwindigkeit zwischen den Grenzen");
-            assertThat(criteria).contains("Beide Grenzgeraden", "Geschwindigkeitsbereich", "Zwischenwerte");
+            assertThat(prompt).contains("$1{,}75\\,\\mathrm{cm/s}$", "$2{,}2\\,\\mathrm{cm/s}$", "jeden Bereich",
+                    "jede Geschwindigkeit zwischen deinen Grenzen");
+            assertThat(criteria).contains("alle vier Bereiche", "beide vorgeschlagenen Geschwindigkeiten",
+                    "alle Werte zwischen den Grenzen");
         }
         motionTrace.add(Map.of("step", "learning", "goal", activeId(lesson), "section", section));
         assertThat(learnerService.getClientState(learnerId, extension.deck()).lockedCardIds())

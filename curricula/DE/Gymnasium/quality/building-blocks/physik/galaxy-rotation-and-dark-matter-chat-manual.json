@@ -1,0 +1,1755 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "182d3d45-f918-5d0f-9dfe-94548134ac34",
+ "label": "galaxy-rotation-and-dark-matter",
+ "title": "Galaxienrotation und dunkle Materie",
+ "taskId": "284c3a56-91e3-5700-9bc0-8ae7ce54eee4",
+ "contentSha256": "sha256:b4de0ec7e11d3fc9f34186eb791d98369ba64bd05e7a6161303fc63e80eb30a9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:29c291579bb17da584bbbc6d32a2ea44f728ae35106ed2aaaa6c2a0c2e725e95"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-0404e8c4",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "from-detector-counts-to-radiation-dose",
+   "gravitational-waves-from-two-black-holes",
+   "galaxy-rotation-and-dark-matter",
+   "electrical-signals-at-the-surface-of-the-body"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-0404e8c4/manual/walk-manual-transcript-71.json",
+   "finalSha256": "sha256:39fce5c00d1fb307a63f5b42cda36fea95335be6349162f5bb4d28d301468f13",
+   "sha256": "sha256:93388ddaccde94868aa7920174b543db7abc4d3ae650d9e46645d4cde283c7fc",
+   "bytes": 272901,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 172,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 36,
+   "firstGoalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 35
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+     "completed": true,
+     "turn": 37,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+     "completed": true,
+     "turn": 41,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+     "completed": true,
+     "turn": 48,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3d466956-04fb-58d7-9008-ad8090f8706d",
+     "completed": true,
+     "turn": 52,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c53b3f0c-b4fe-5509-8803-a36c2883e5d6",
+     "completed": true,
+     "turn": 55,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 5,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 44,
+   "conversation": 5,
+   "stoppedAtGoalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 45,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "284c3a56-91e3-5700-9bc0-8ae7ce54eee4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:e87a6ffc8724d4ee3dfaa2e31e756b584f925863386979e582aa5c4d8e8fb5f2",
+    "rubricRevision": "sha256:a2c452e4a9001d1acb459e100c65919474617cb607306eca21957c3a30e67115",
+    "fingerprint": "sha256:66d23d827ae7c4db640dc4b79d61cb33b036babeb015168123b7374bdc34eeef",
+    "passedAt": "2026-12-28T02:36:48.728797Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 56,
+   "taskCoverage": 1,
+   "handedInTurn": 57,
+   "evaluatedInTurn": 57,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 57,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 57,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:e87a6ffc8724d4ee3dfaa2e31e756b584f925863386979e582aa5c4d8e8fb5f2",
+    "rubricRevision": "sha256:a2c452e4a9001d1acb459e100c65919474617cb607306eca21957c3a30e67115",
+    "fingerprint": "sha256:66d23d827ae7c4db640dc4b79d61cb33b036babeb015168123b7374bdc34eeef",
+    "passedAt": "2026-12-28T02:36:48.728797Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+   "toTitle": "Elektrische Dipolfelder mit dem EKG verknüpfen",
+   "to": {
+    "block": "electrical-signals-at-the-surface-of-the-body",
+    "unitId": "91d69801-252c-5b99-a7fd-f23d4a689a31"
+   },
+   "turn": 58,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 35,
+   "goalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 39,
+   "goalId": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 43,
+   "goalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 50,
+   "goalId": "3d466956-04fb-58d7-9008-ad8090f8706d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 53,
+   "goalId": "c53b3f0c-b4fe-5509-8803-a36c2883e5d6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 56,
+   "goalId": "284c3a56-91e3-5700-9bc0-8ae7ce54eee4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 58,
+   "goalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:31:13.716Z",
+   "endedAt": "2026-12-28T02:33:11.937Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:33:12.673Z",
+   "endedAt": "2026-12-28T02:37:06.536Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7": "Kosmische Strukturen einordnen",
+  "826af579-3e51-5ac9-bc2a-208d8a2fc99e": "Teleskope und Spektralbereiche zur Struktur der Milchstraße nutzen",
+  "f3dbcafa-1849-5ee1-8807-81e8d7fed73d": "Massen aus astronomischen Bahnbewegungen abschätzen",
+  "3d466956-04fb-58d7-9008-ad8090f8706d": "Dunkle Materie qualitativ einordnen",
+  "c53b3f0c-b4fe-5509-8803-a36c2883e5d6": "Dunkle Materie aus Galaxienrotationskurven erschließen",
+  "284c3a56-91e3-5700-9bc0-8ae7ce54eee4": "Galaxienrotation und dunkle Materie",
+  "e19fccd7-6a35-5c9e-86e1-dcca76481e9c": "Elektrische Dipolfelder mit dem EKG verknüpfen",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4",
+  "2825b528-00ee-52d0-870e-686890cb1195": "Nervenleitungs-Messverfahren physikalisch beurteilen"
+ },
+ "cost": {
+  "coachUsd": 1.3636,
+  "learnerUsd": 0.2491,
+  "totalUsd": 1.6127
+ },
+ "startedAt": "2026-12-28T02:31:13.716Z",
+ "finishedAt": "2026-12-28T02:37:06.536Z",
+ "transcript": [
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kosmische Strukturen einordnen\n\n**Worum geht es?** Die Schwerkraft hält Himmelskörper in Gruppen zusammen, und kleine Gruppen sind Teil von größeren. Heute ordnest du ein, was wohin gehört. Da du das vielleicht schon zum Teil kennst, probier es direkt. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid.\n\n**Die Milchstraße auf dem Sportplatz**\n\nBenutze: Ein Lichtjahr sind rund $63\\,000$ Astronomische Einheiten (AE). Die Scheibe der Milchstraße misst quer rund $100\\,000$ Lichtjahre. Die Sonne liegt rund $27\\,000$ Lichtjahre vom Zentrum entfernt.\n\n| Objekt | Beschreibung | Entfernung von der Sonne |\n|---|---|---|\n| Neptun | Planet | $30$ AE |\n| Proxima Centauri | Stern mit Planet | $4{,}25$ Lichtjahre |\n| Orionnebel | Gaswolke, in der Sterne entstehen | $1300$ Lichtjahre |\n| Große Magellansche Wolke | Milliarden Sterne, dazu Gas und Staub | $160\\,000$ Lichtjahre |\n\n**a)** Ordne jedes Objekt ein: Gehört es zum Sonnensystem, liegt es außerhalb des Sonnensystems in der Milchstraße, oder ist es eine eigene Galaxie? Begründe jeweils kurz.\n\n**b)** Verkleinere die Milchstraße in Gedanken auf eine Scheibe von $100\\,\\mathrm m$ Durchmesser. Wie breit ist darin die Neptunbahn, die in Wirklichkeit $60$ AE misst? Wie weit ist die Andromedagalaxie entfernt, die in Wirklichkeit $2{,}5$ Millionen Lichtjahre entfernt ist?\n\n**c)** Eine Schlagzeile lautet: „Neuer Planet am Rand unseres Sonnensystems entdeckt, er umkreist einen Stern in $40$ Lichtjahren Entfernung.“ Finde den Fehler, belege ihn mit einer Rechnung und schreib den Satz richtig auf.\n\n**d)** Beschreibe in zwei bis drei Sätzen, woraus eine Galaxie besteht und in welche größeren Strukturen Galaxien eingeordnet werden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e19fccd7-6a35-5c9e-86e1-dcca76481e9c"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Kosmische Strukturen einordnen**\n\nDie Schwerkraft hält Himmelskörper in Gruppen zusammen, und kleine Gruppen sind Teil von größeren:\n\n- **Sternsystem:** ein Stern oder wenige Sterne mit ihren Begleitern, etwa Planeten und Kometen. Unser Sonnensystem ist eines davon.\n- **Galaxie:** sehr viele Sterne samt Begleitern, dazu Gas und Staub. Unsere heißt Milchstraße.\n- **Galaxiengruppe und Galaxienhaufen:** mehrere bis Tausende Galaxien. Die Milchstraße gehört mit der Andromedagalaxie zur Lokalen Gruppe.\n\nFür die Entfernungen braucht man große Maße. Ein **Lichtjahr** ist die Strecke, die Licht in einem Jahr zurücklegt. Das sind rund 63 000 Astronomische Einheiten (AE), wobei 1 AE der Abstand zwischen Erde und Sonne ist.\n\n## Aufgabe: Die Milchstraße auf dem Sportplatz\n\nDie Scheibe der Milchstraße misst quer rund 100 000 Lichtjahre. Die Sonne liegt rund 27 000 Lichtjahre vom Zentrum entfernt.\n\n| Objekt | Beschreibung | Entfernung von der Sonne |\n|---|---|---|\n| Neptun | Planet | 30 AE |\n| Proxima Centauri | Stern mit Planet | 4,25 Lichtjahre |\n| Orionnebel | Gaswolke, in der Sterne entstehen | 1300 Lichtjahre |\n| Große Magellansche Wolke | Milliarden Sterne, dazu Gas und Staub | 160 000 Lichtjahre |\n\n**a)** Ordne jedes Objekt ein: Gehört es zum Sonnensystem, liegt es außerhalb des Sonnensystems in der Milchstraße, oder ist es eine eigene Galaxie? Begründe jeweils kurz.\n\n**b)** Verkleinere die Milchstraße in Gedanken auf eine Scheibe von 100 m Durchmesser. Wie breit ist darin die Neptunbahn, die in Wirklichkeit 60 AE misst? Wie weit ist die Andromedagalaxie entfernt, die in Wirklichkeit 2,5 Millionen Lichtjahre entfernt ist?\n\n**c)** Eine Schlagzeile lautet: „Neuer Planet am Rand unseres Sonnensystems entdeckt, er umkreist einen Stern in 40 Lichtjahren Entfernung.“ Finde den Fehler, belege ihn mit einer Rechnung und schreib den Satz richtig auf.\n\nProbier es einfach, auch mit einer ersten Idee zu nur einem Teil. Wenn du vorher etwas genauer erklärt haben möchtest, frag gern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e19fccd7-6a35-5c9e-86e1-dcca76481e9c"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Einordnen**\n- **Neptun:** gehört zum Sonnensystem. Er ist ein Planet der Sonne und nur 30 AE entfernt.\n- **Proxima Centauri:** liegt außerhalb des Sonnensystems, aber in der Milchstraße. Er ist selbst ein Stern mit Planet, also ein eigenes Sternsystem. 4,25 · 63 000 AE ≈ 268 000 AE, das ist viel weiter als Neptun.\n- **Orionnebel:** liegt in der Milchstraße. Die Sonne ist 27 000 Lj vom Zentrum weg und der Scheibenradius ist 50 000 Lj, bis zum nächsten Rand sind es also 23 000 Lj. 1300 Lj sind viel weniger.\n- **Große Magellansche Wolke:** ist eine eigene Galaxie. Innerhalb der Scheibe ist man höchstens 50 000 + 27 000 = 77 000 Lj von der Sonne entfernt, die Wolke ist aber 160 000 Lj weg. Außerdem hat sie selbst Milliarden Sterne, Gas und Staub.\n\n**b) Maßstab**\n100 000 Lj entsprechen 100 m, also 1000 Lj = 1 m und 1 Lj = 1 mm.\n- Neptunbahn: 60 AE / 63 000 = 0,00095 Lj, also 0,00095 mm ≈ **1 µm**. Das könnte man mit bloßem Auge nicht sehen.\n- Andromeda: 2 500 000 Lj ergeben 2 500 000 mm = **2,5 km**.\n\nKurze Probe: 2,5 Mio. Lj sind 25 Scheibendurchmesser, und 25 · 100 m = 2,5 km. Passt.\n\n**c) Schlagzeile**\nDer Fehler: Ein Planet, der einen anderen Stern umkreist, gehört nicht zu unserem Sonnensystem.\n40 Lj · 63 000 AE/Lj = 2 520 000 AE. Verglichen mit Neptun (30 AE) ist das 84 000-mal so weit.\n\nRichtig wäre: „Neuer Planet außerhalb unseres Sonnensystems entdeckt: Er umkreist einen anderen Stern unserer Milchstraße in 40 Lichtjahren Entfernung.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle drei Teile stimmen, auch die Rechnungen. **Aus meiner Sicht beherrschst du „Kosmische Strukturen einordnen“, und das ist gespeichert.**\n\n- **a)** Du hast alle vier Objekte richtig eingeordnet und jeweils mit Aufbau oder Entfernung begründet. Stark ist dein Argument zur Magellanschen Wolke: Sie ist weiter weg, als ein Punkt der Scheibe von der Sonne sein kann.\n- **b)** 1 µm und 2,5 km sind richtig, und deine Probe über die Scheibendurchmesser ist eine gute Kontrolle.\n- **c)** Du hast den Fehler erkannt, ihn mit dem Faktor 84 000 belegt und den Satz sauber korrigiert.\n\nIn dieser Einheit sind **2 Karteikarten fällig**. Danach wäre als nächstes Thema „Teleskope und Spektralbereiche zur Struktur der Milchstraße nutzen“ dran.\n\nSollen wir mit den Karten weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "826af579-3e51-5ac9-bc2a-208d8a2fc99e"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet: **2 Karten** zu „Galaxienrotation und dunkle Materie“. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder „weiter“, dann geht es mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "182d3d45-f918-5d0f-9dfe-94548134ac34",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 36,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Teleskope und Spektralbereiche zur Struktur der Milchstraße nutzen**\n\nWir sitzen selbst in der Milchstraße und können sie nicht von außen fotografieren. Ihr Aufbau muss also aus Messungen von innen erschlossen werden.\n\nDabei stört **Staub**. Viele Körner sind etwa so groß wie die Wellenlänge des sichtbaren Lichts und schlucken oder streuen es. Deutlich längere Wellen kommen viel besser durch. Deshalb schaut man in mehreren Bereichen:\n\n| Bereich | Teleskop | zeigt vor allem |\n|---|---|---|\n| Radio (21 cm) | große Schüssel am Boden | neutralen Wasserstoff |\n| nahes Infrarot | Spiegel auf Bergen oder im All | Sterne, oft auch hinter Staub |\n| sichtbares Licht | Linse oder Spiegel | Sterne, Staub als dunkle Flecken |\n| Röntgen | nur im All, weil die Luft die Strahlung schluckt | Gas mit Millionen Grad |\n\nErst zusammen mit **Entfernungsangaben** wird aus diesen Himmelsbildern ein räumliches Modell.\n\n## Aufgabe: Welche Form hat das Gas um uns herum?\n\nEin Team plant Beobachtungen in der Milchstraße. Alle Messwerte sind erfunden.\n\n**a)** Wähle zu jeder Frage ein Teleskop und begründe die Wahl. Wo liegt neutraler Wasserstoff? Wo gibt es Gas mit Millionen Grad? Welche Sterne stehen hinter einer Staubwolke?\n\n**b)** Durch eine Staubwolke kommen 4 % des sichtbaren Lichts und 70 % des nahen Infrarots. Welche Anteile bleiben hinter zwei gleichen Wolken? Erkläre den Unterschied zwischen beiden Bereichen.\n\n**c)** Das Team misst die Strahlung bei 21 cm in drei Richtungen. Der Winkel wird vom Band der Milchstraße aus gemessen. Das Signal ist hier proportional zur Länge des Wegs durch das Gas. Alle Werte sind Vielfache des Signals bei 90°.\n\n| Winkel | Messung | Modell Kugel, Sonne in der Mitte | Modell flache Schicht, Sonne darin |\n|---|---|---|---|\n| 90° | 1,0 | 1,0 | 1,0 |\n| 30° | 2,1 | 1,0 | 2,0 |\n| 10° | 5,6 | 1,0 | 5,8 |\n\nWelches Modell passt besser? Erkläre mit dem Weg durch das Gas, warum das Signal zum Band hin wächst. Nenne auch einen Bestandteil der Milchstraße, den diese Messung nicht erfasst, und ein Teleskop, das ihn ergänzt.\n\n**d)** Auf einem Poster steht: „Foto der Milchstraße von oben, aufgenommen mit einem Röntgenteleskop auf einem Berg.“ Finde zwei Fehler."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "826af579-3e51-5ac9-bc2a-208d8a2fc99e"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f3dbcafa-1849-5ee1-8807-81e8d7fed73d"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Teleskopwahl**\n- **Neutraler Wasserstoff:** Radioteleskop bei 21 cm, weil der Wasserstoff genau diese Wellenlänge aussendet und die langen Wellen kaum vom Staub gestört werden.\n- **Gas mit Millionen Grad:** Röntgenteleskop im All, weil so heißes Gas Röntgenstrahlung aussendet und die Luft diese schluckt.\n- **Sterne hinter der Staubwolke:** Teleskop für nahes Infrarot (auf einem Berg oder im All), weil es Sterne zeigt und viel besser durch Staub kommt als sichtbares Licht.\n\n**b) Zwei Wolken**\nJede Wolke lässt denselben Anteil von dem durch, was bei ihr ankommt, deshalb muss man multiplizieren:\n- sichtbar: 0,04 · 0,04 = 0,0016 = **0,16 %**\n- nahes IR: 0,70 · 0,70 = 0,49 = **49 %**\n\nDer Unterschied kommt von der Wellenlänge. Viele Staubkörner sind etwa so groß wie die Wellenlänge des sichtbaren Lichts und schlucken oder streuen es stark. Infrarot hat eine längere Wellenlänge und wird deshalb weniger gestört.\n\n**c) Form des Gases**\nDie **flache Schicht** passt besser: Sie sagt 2,0 und 5,8 voraus, gemessen sind 2,1 und 5,6. Die Kugel sagt überall 1,0 voraus.\n\nBegründung: Wenn die Sonne in der Mitte einer Schicht mit der halben Dicke h sitzt, ist der Weg bis zum Rand bei senkrechtem Blick gleich h. Beim Winkel β zum Band ist es die Hypotenuse s = h / sin β.\n- 30°: s = h / 0,5 = 2,0 h\n- 10°: s = h / 0,174 ≈ 5,8 h\n\nJe flacher man blickt, desto länger ist der Weg durch das Gas und desto stärker das Signal. Bei der Kugel mit der Sonne in der Mitte ist der Weg in jede Richtung gleich lang.\n\nNicht erfasst werden die **Sterne**, denn die Messung zeigt nur neutralen Wasserstoff. Ergänzen kann man sie mit einem Teleskop für nahes Infrarot.\n\n**d) Zwei Fehler auf dem Poster**\n1. Ein Foto der Milchstraße von oben gibt es nicht, weil wir selbst in ihr sitzen. So ein Bild kann nur ein Modell oder eine Zeichnung sein, die aus Messungen von innen und Entfernungsangaben erschlossen wurde.\n2. Ein Röntgenteleskop auf einem Berg funktioniert nicht, weil die Luft die Röntgenstrahlung schluckt. Es muss ins All.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Bei **c)** hast du sogar mehr gezeigt als verlangt: Mit s = h / sin β hast du die Modellwerte selbst hergeleitet. Auch bei **a)**, **b)** und **d)** stimmen die Begründungen.\n\nEines fehlt noch: Du sollst Daten aus **mehreren Bereichen zusammenführen** und daraus selbst den **Aufbau der Milchstraße** beschreiben. Dafür noch eine Aufgabe, wieder mit erfundenen Werten:\n\n| Beobachtung | Ergebnis |\n|---|---|\n| sichtbares Licht | Ein Sternenband läuft rings um den Himmel. Darin zählt man in Richtung A und in der Gegenrichtung B je etwa 100 Sterne pro Feld. |\n| nahes Infrarot | Dasselbe Band. In Richtung A sind es 900 Sterne pro Feld, in Richtung B 150. Um A herum ist das Band auch deutlich dicker. |\n| Radio (21 cm) mit Entfernungsbestimmung | Das Gas liegt in einer dünnen Schicht. Darin häuft es sich in mehreren langen, gebogenen Streifen, die sich um die Gegend in Richtung A winden. |\n\n**a)** Beschreibe den Aufbau der Milchstraße: ihre Form, ihre Mitte, die Anordnung des Gases und wo ungefähr wir sitzen. Gib zu jeder Aussage an, welche Beobachtung sie stützt.\n\n**b)** Jemand kennt nur die Daten im sichtbaren Licht und schließt: „Wir sitzen in der Mitte.“ Erkläre, warum dieser Schluss naheliegt und warum er falsch ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 8
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Aufbau der Milchstraße**\n- **Form: eine flache Scheibe, in der wir selbst sitzen.** Das Sternenband läuft rings um den Himmel (sichtbar und nahes IR). Blickt man entlang der Scheibe, liegen viele Sterne hintereinander. Dazu passt, dass auch das Gas in einer dünnen Schicht liegt (21 cm).\n- **Mitte: in Richtung A, mit einer Verdickung aus vielen Sternen.** Im nahen IR sind dort 900 Sterne pro Feld, in Richtung B nur 150, also 6-mal so viele in Richtung A. Außerdem ist das Band um A deutlich dicker, und die Gasstreifen winden sich um diese Gegend.\n- **Gas: in mehreren langen, gebogenen Streifen um die Mitte, also Spiralarmen.** Das zeigt die 21-cm-Messung mit Entfernungsbestimmung.\n- **Unser Platz: in der Scheibe, deutlich außerhalb der Mitte.** Die Zählung im nahen IR ist in A und B sehr verschieden, und die Gasstreifen winden sich um eine Gegend, die in Richtung A liegt und nicht um uns. Wie weit wir von der Mitte entfernt sind, kann man aus diesen Zählungen allein nicht ablesen.\n\n**b) „Wir sitzen in der Mitte“**\nDer Schluss liegt nahe, weil man im sichtbaren Licht in A und B gleich viele Sterne zählt (je 100). Wenn man bis zum Rand sehen könnte, hieße das: In beide Richtungen liegt etwa gleich viel, also sitzen wir in der Mitte.\n\nDiese Voraussetzung ist aber falsch. Der Staub in der Scheibe schluckt und streut das sichtbare Licht, sodass wir in beide Richtungen nur ungefähr gleich weit sehen, nämlich die näheren Sterne. Man zählt also nur unsere Umgebung. Das nahe IR kommt besser durch den Staub und zeigt in A 900 statt 100 Sterne. Dort war also viel verdeckt, und der Unterschied zwischen A und B wird erst so sichtbar.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Beides stimmt. **Aus meiner Sicht beherrschst du „Teleskope und Spektralbereiche zur Struktur der Milchstraße nutzen“, und das ist gespeichert.**\n\n- **a)** Du hast Scheibe, Mitte, Spiralarme und unseren Platz aus den drei Messungen zusammengesetzt und jede Aussage belegt. Gut ist auch deine Einschränkung, dass die Zählungen allein unseren Abstand zur Mitte nicht verraten.\n- **b)** Du hast die versteckte Voraussetzung gefunden: Gleiche Zählwerte sprechen nur dann für die Mitte, wenn man in beide Richtungen bis zum Rand sieht. Genau das verhindert der Staub.\n\nJetzt sind wieder **2 Karteikarten** dieser Einheit fällig. Danach wäre „Massen aus astronomischen Bahnbewegungen abschätzen“ dran.\n\nSollen wir mit den Karten weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f3dbcafa-1849-5ee1-8807-81e8d7fed73d"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet: **2 fällige Karten** zu „Galaxienrotation und dunkle Materie“. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib „weiter“, dann geht es mit den Massen aus Bahnbewegungen los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "182d3d45-f918-5d0f-9dfe-94548134ac34",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 40,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Massen aus astronomischen Bahnbewegungen abschätzen**\n\nEin Stern oder Planet auf einer Bahn verrät, wie stark an ihm gezogen wird, und daraus folgt, wie viel Masse dort zieht. So kann man Körper „wiegen“, die man nicht auf eine Waage legen kann.\n\nDu brauchst zwei Bausteine:\n- **Kreisbewegung:** Auch bei gleichbleibendem Tempo v ändert sich ständig die Richtung. Dafür ist eine Beschleunigung von v²/r zur Mitte nötig.\n- **Gravitation:** Eine Masse M in der Mitte erzeugt im Abstand r die Feldstärke GM/r².\n\nBei einer ausgedehnten, kugelsymmetrischen Verteilung musst du überlegen, welcher Teil der Masse für die Bahn zählt.\n\n## Aufgabe: Ein Sternhaufen, zwei Bahnen\n\nIn einem kugelsymmetrischen Modell umkreisen zwei Sterne die Mitte eines Sternhaufens auf Kreisbahnen. Die Werte sind erfunden. Benutze G = 4,30 · 10⁻⁶ kpc (km/s)² / M☉ (M☉ ist eine Sonnenmasse).\n\n| Stern | Radius | Tempo |\n|---|---|---|\n| innen | 0,0050 kpc | 12 km/s |\n| außen | 0,010 kpc | 11 km/s |\n\n**a)** Welche Masse liegt innerhalb der Bahn des inneren Sterns? Begründe deinen Ansatz: Welche Kraft liefert die Beschleunigung, die der Stern für seine Kreisbahn braucht?\n\n**b)** Wie viel Masse liegt zwischen den beiden Bahnen?\n\n**c)** Eine neue Messung ergibt für den inneren Stern ein um 20 % größeres Tempo. Der Radius bleibt gleich. Jemand schreibt: „20 % schneller, also 20 % mehr Masse.“ Finde den Fehler und berichtige den Satz.\n\n**d)** Jemand anderes erklärt das größere Tempo aus c) so: „Um den Haufen liegt eine gleichmäßige Kugelschale mit derselben Mitte. Sie liegt außerhalb der inneren Bahn und macht den inneren Stern schneller.“ Beurteile das.\n\nWenn du vorher erklärt haben möchtest, wie die Masse in Schalen wirkt, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f3dbcafa-1849-5ee1-8807-81e8d7fed73d"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3d466956-04fb-58d7-9008-ad8090f8706d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Die Aufgabe zum Sternhaufen kannst du beim nächsten Mal in Ruhe angehen. Wenn du weitermachen willst und diese Sitzung dann abgelaufen ist, starte auf [skillpilot.com](https://skillpilot.com/) einfach neu mit „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Massen aus astronomischen Bahnbewegungen abschätzen\n\n**Wie wiegt man etwas, das auf keine Waage passt?** Die Sonne, ein Schwarzes Loch oder das Innere einer Galaxie verraten ihre Masse durch das, was um sie kreist. Das ist auch der Weg zur Frage nach der dunklen Materie.\n\nNimm die Erde auf ihrer annähernd kreisförmigen Bahn um die Sonne. Angenommen, du kennst nur den Bahnradius $r$, das Bahntempo $v$ und die Gravitationskonstante $G$.\n\n**Deine erste Idee:** Wie könntest du daraus die Masse $M$ der Sonne bestimmen? Überlege, welche Kraft die Erde auf der Kreisbahn hält und welche Beschleunigung eine Kreisbewegung verlangt.\n\nEine Skizze in Worten oder ein halber Ansatz reicht. Wenn dir der Einstieg fehlt, erkläre ich es dir zuerst an diesem Beispiel. Hast du an dem Thema schon gearbeitet, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3d466956-04fb-58d7-9008-ad8090f8706d"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Die Gravitationskraft der Sonne hält die Erde auf der Kreisbahn, sie ist also die Zentripetalkraft: G·M·m/r² = m·v²/r. Die Erdmasse m kürzt sich heraus, und umgestellt folgt M = v²·r/G. Zur Probe: Mit r ≈ 1,5·10¹¹ m und v ≈ 3·10⁴ m/s komme ich auf M ≈ 9·10⁸ · 1,5·10¹¹ / 6,67·10⁻¹¹ ≈ 2·10³⁰ kg, und das passt zur Sonnenmasse.",
+   "coach": [
+    "**Das stimmt vollständig.** Du hast begründet, dass die Gravitation die nötige Zentripetalkraft liefert, richtig umgestellt und gezeigt, dass die Erdmasse herausfällt. Deine Probe passt auch: rund $2{,}0\\cdot10^{30}\\,\\mathrm{kg}$.\n\nBei der Sonne sitzt fast die ganze Masse in der Mitte. In Sternhaufen und Galaxien ist sie dagegen verteilt. Probier dein Modell daran aus:\n\n### Ein Sternhaufen, zwei Bahnen\n\nIn einem kugelsymmetrischen Modell umkreisen zwei Sterne die Mitte eines Sternhaufens auf Kreisbahnen. Die Werte sind erfunden. Benutze $G=4{,}30\\cdot10^{-6}\\,\\mathrm{kpc\\,(km/s)^2}/M_\\odot$.\n\n| Stern | Radius | Tempo |\n|---|---|---|\n| innen | $0{,}0050\\,\\mathrm{kpc}$ | $12\\,\\mathrm{km/s}$ |\n| außen | $0{,}010\\,\\mathrm{kpc}$ | $11\\,\\mathrm{km/s}$ |\n\n**a)** Welche Masse liegt innerhalb der Bahn des inneren Sterns? Begründe deinen Ansatz: Welche Kraft liefert die Beschleunigung, die der Stern für seine Kreisbahn braucht?\n\n**b)** Wie viel Masse liegt zwischen den beiden Bahnen?\n\n**c)** Eine neue Messung ergibt für den inneren Stern ein um $20\\,\\%$ größeres Tempo. Der Radius bleibt gleich. Jemand schreibt: „$20\\,\\%$ schneller, also $20\\,\\%$ mehr Masse.“ Finde den Fehler und berichtige den Satz.\n\n**d)** Jemand anderes erklärt das größere Tempo aus c) so: „Um den Haufen liegt eine gleichmäßige Kugelschale mit derselben Mitte. Sie liegt außerhalb der inneren Bahn und macht den inneren Stern schneller.“ Beurteile das.\n\nBei a) kannst du dich auf deine Begründung von eben berufen und direkt rechnen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Gravitation liefert die Zentripetalkraft, wie eben bei Sonne und Erde. Bei kugelsymmetrischer Verteilung wirkt nur die Masse innerhalb der Bahn, und zwar so, als säße sie in der Mitte. Also gilt M(r) = v²·r/G.\n\nM_innen = 12² · 0,0050 / 4,30·10⁻⁶ M☉ = 0,72 / 4,30·10⁻⁶ M☉ ≈ **1,67·10⁵ M☉**\n\n**b)** M_außen = 11² · 0,010 / 4,30·10⁻⁶ M☉ = 1,21 / 4,30·10⁻⁶ M☉ ≈ 2,81·10⁵ M☉\n\nZwischen den Bahnen liegen 2,81·10⁵ − 1,67·10⁵ ≈ **1,14·10⁵ M☉**. Der äußere Stern ist zwar langsamer, umschließt aber trotzdem mehr Masse, weil sein Radius doppelt so groß ist.\n\n**c)** Der Fehler: M ist bei festem r proportional zu v², nicht zu v. Mit 1,2² = 1,44 folgt richtig: „20 % schneller bei gleichem Radius bedeutet **44 % mehr** eingeschlossene Masse.“\nProbe: v = 14,4 km/s ergibt M ≈ 2,41·10⁵ M☉, und das ist 1,44 · 1,67·10⁵ M☉.\n\n**d)** Die Erklärung ist falsch. Im Inneren einer gleichmäßigen Kugelschale heben sich ihre Gravitationskräfte überall auf, nicht nur in der Mitte. Die näheren Teile der Schale ziehen zwar stärker, dafür liegt auf der Gegenseite mehr Masse. Eine Schale außerhalb der inneren Bahn ändert das Tempo des inneren Sterns also nicht. In diesem Modell muss die zusätzliche Masse **innerhalb** der inneren Bahn liegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, a) bis d).** Besonders gut sind die Differenz in b), das Argument mit $v^2$ samt Probe in c) und deine Begründung in d), dass sich die Schalenkräfte im ganzen Inneren aufheben, nicht nur in der Mitte.\n\nZum Lernziel fehlt noch ein Schritt: **Was darf man aus solchen Massen über ein Objekt schließen, und unter welchen Annahmen?** Dazu eine letzte Aufgabe mit erfundenen Werten, wieder mit $G=4{,}30\\cdot10^{-6}\\,\\mathrm{kpc\\,(km/s)^2}/M_\\odot$.\n\n**a) Das Zentrum einer Galaxie:** Ein Stern kreist bei $1{,}0\\cdot10^{-5}\\,\\mathrm{kpc}$ mit $1300\\,\\mathrm{km/s}$ um die Mitte, ein zweiter bei $4{,}0\\cdot10^{-5}\\,\\mathrm{kpc}$ mit $650\\,\\mathrm{km/s}$. Was folgt daraus für die Verteilung der Masse? Unter welchen Bedingungen darf man die berechnete Masse einem zentralen Schwarzen Loch zuschreiben?\n\n**b) Die äußere Scheibe einer Galaxie:** Weit außen ist das Bahntempo bei allen Radien etwa gleich, rund $200\\,\\mathrm{km/s}$. Was folgt daraus für $M(r)$ und für die Lage der Masse? Welche Annahmen stecken in dieser Schätzung, und wie belastbar ist sie bei einer flachen Scheibe?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zentrum der Galaxie**\n\nDie Gravitation liefert die Zentripetalkraft, also M(r) = v²·r/G.\n\n- innen: 1300² · 1,0·10⁻⁵ / 4,30·10⁻⁶ = 16,9 / 4,30·10⁻⁶ ≈ 3,9·10⁶ M☉\n- außen: 650² · 4,0·10⁻⁵ / 4,30·10⁻⁶ = 16,9 / 4,30·10⁻⁶ ≈ 3,9·10⁶ M☉\n\nBeide Bahnen schließen gleich viel Masse ein. Zwischen ihnen liegt also praktisch keine, und die Masse sitzt innerhalb der inneren Bahn. Dazu passt v ∼ 1/√r: vierfacher Radius, halbes Tempo.\n\nEin Schwarzes Loch ist damit noch **nicht bewiesen**. Die Daten zeigen nur, dass die Masse innerhalb von 1,0·10⁻⁵ kpc liegt, das sind etwa 2000 AE. Der Schwarzschildradius wäre rs = 2GM/c² ≈ 1,2·10¹⁰ m, also etwa 0,08 AE und damit rund 25 000-mal kleiner.\n\nZuschreiben darf man die Masse einem Schwarzen Loch erst, wenn andere Erklärungen wie ein dichter Haufen aus dunklen Sternresten ausgeschlossen sind. Dafür braucht man viel engere Bahnen oder weitere Beobachtungen. Außerdem müssen die Bahnen wirklich Kreise sein, allein durch Gravitation bestimmt, und die Tempi die vollen Bahngeschwindigkeiten.\n\n**b) Äußere Scheibe**\n\nM(r) = v²·r/G = 200² · r / 4,30·10⁻⁶ ≈ 9,3·10⁹ M☉ pro kpc · r\n\nDie eingeschlossene Masse wächst also proportional zu r, jedes weitere kpc bringt etwa 9,3·10⁹ M☉ dazu. Die Masse ist damit nicht in der Mitte konzentriert, sondern reicht weit nach außen. Im Kugelmodell nimmt die Dichte wie 1/r² ab. Wenn dort außen viel weniger sichtbare Materie liegt, ist das ein Hinweis auf dunkle Materie. Aus den Bahndaten allein folgt aber nicht, woraus die Masse besteht.\n\nAnnahmen: Kreisbahnen im Gleichgewicht, nur Newtonsche Gravitation, richtig bestimmte Neigung der Scheibe und kugelsymmetrische Massenverteilung.\n\nBei einer flachen Scheibe gilt die letzte Annahme nicht. Der Schalensatz ist dann nicht anwendbar: Auch Masse weiter außen zieht am Stern, und die innere Masse wirkt nicht genau wie in der Mitte vereint. v²r/G ist dann nur eine Abschätzung der Größenordnung. Für genauere Werte müsste man die Scheibenform mitrechnen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert.** 🎉\n\n- **Zentrum:** Du hast aus der gleichen eingeschlossenen Masse richtig auf eine Konzentration innerhalb der inneren Bahn geschlossen. Mit dem Vergleich zum Schwarzschildradius hast du gezeigt, warum das allein noch kein Schwarzes Loch beweist.\n- **Scheibe:** $M(r)\\propto r$ stimmt, ebenso die Grenze, dass der Schalensatz bei einer flachen Scheibe nicht gilt. Du hast auch sauber getrennt: Die Bahndaten zeigen Masse, aber nicht, woraus sie besteht.\n\nVor dem nächsten Thema ist **1 Lernkarte** aus dieser Einheit fällig. Danach würde „Dunkle Materie qualitativ einordnen“ folgen, das direkt an deine Aufgabe b) anschließt.\n\nIst es okay, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3d466956-04fb-58d7-9008-ad8090f8706d"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Übung zur fälligen Lernkarte ist gestartet. Bearbeite und bewerte sie direkt im Kartenfenster, nicht hier im Chat.\n\nWenn du fertig bist, schreib wieder „weiter“, dann geht es mit „Dunkle Materie qualitativ einordnen“ los. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "182d3d45-f918-5d0f-9dfe-94548134ac34",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 44,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Dunkle Materie qualitativ einordnen\n\nDie Karte ist für heute erledigt. Bisher hast du aus Bahnen auf Masse geschlossen. Jetzt geht es um die Frage, was es bedeutet, wenn diese Masse größer ist als alles, was man an Materie findet.\n\n**Ein Beispiel mit erfundenen Werten:** Ein Galaxienhaufen lenkt das Licht ferner Galaxien ab. Daraus erschließt man mit einem Gravitationsmodell seine Gesamtmasse: $1{,}0\\cdot10^{15}\\,M_\\odot$. In Sternen und heißem Gas findet man aber zusammen nur $1{,}5\\cdot10^{14}\\,M_\\odot$.\n\n**Deine erste Idee:** Wie könnte man diesen Widerspruch auflösen? Fällt dir vielleicht mehr als ein Ausweg ein?\n\nEine vorläufige Vermutung reicht. Wenn du lieber erst eine Erklärung hören willst, sag einfach „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3d466956-04fb-58d7-9008-ad8090f8706d"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3d466956-04fb-58d7-9008-ad8090f8706d",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 46
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3d466956-04fb-58d7-9008-ad8090f8706d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c53b3f0c-b4fe-5509-8803-a36c2883e5d6"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "3d466956-04fb-58d7-9008-ad8090f8706d",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d466956-04fb-58d7-9008-ad8090f8706d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Entweder gibt es im Haufen viel zusätzliche Materie, die nicht leuchtet und die wir deshalb nicht sehen (dunkle Materie), oder unser Gravitationsgesetz stimmt auf so großen Skalen nicht und die berechnete Gesamtmasse ist zu hoch. Denkbar wäre auch, dass gewöhnliche Materie übersehen wurde, etwa kaltes Gas oder dunkle Sternreste.",
+   "coach": [
+    "**Das ist eine starke Vermutung.** Du nennst beide grundsätzlichen Auswege: Es fehlt Masse in der Bilanz, oder das Gravitationsgesetz passt nicht. Auch die Möglichkeit, gewöhnliche Materie übersehen zu haben, muss man prüfen.\n\nEine Unterscheidung ist wichtig: Kaltes Gas oder Sternreste leuchten zwar kaum, bestehen aber aus **gewöhnlicher** Materie. Mit „dunkle Materie“ ist im Modell ein Bestandteil gemeint, der Masse hat und anzieht, aber nicht aus Atomen und deren Teilen aufgebaut ist.\n\nOb diese Annahme etwas erklärt, kannst du hier testen:\n\n### Zwei Haufen sind zusammengestoßen\n\nZwei Galaxienhaufen sind durcheinander hindurchgeflogen. Ihr heißes Gas hat sich gegenseitig abgebremst und liegt nun vor allem in der Mitte. Die Galaxien flogen weiter und stehen an den beiden Seiten. Die Werte sind erfunden.\n\n| Bereich | Masse der Sterne | Masse des Gases | Gesamtmasse aus der Lichtablenkung |\n|---|---|---|---|\n| Mitte | vernachlässigbar | $8{,}0\\cdot10^{13}\\,M_\\odot$ | $1{,}0\\cdot10^{14}\\,M_\\odot$ |\n| beide Seiten zusammen | $1{,}0\\cdot10^{13}\\,M_\\odot$ | $1{,}0\\cdot10^{13}\\,M_\\odot$ | $5{,}0\\cdot10^{14}\\,M_\\odot$ |\n\n**a)** Welcher Anteil der Gesamtmasse ist in jedem Bereich als gewöhnliche Materie bekannt?\n\n**b)** Wo liegt die meiste bekannte gewöhnliche Materie, wo die meiste Gesamtmasse? Erkläre, wie dunkle Materie zu diesem Befund passt.\n\n**c)** Jemand sagt: „An den Seiten liegt einfach viel Staub.“ Die Galaxien hinter den Seiten erscheinen aber im sichtbaren Licht nicht schwächer, als man es nach ihrem Infrarotlicht erwartet. Prüfe die Behauptung.\n\n**d)** Eine zweite Auswertung ergibt für die Seiten eine um $20\\,\\%$ kleinere Gesamtmasse. Braucht man dort immer noch zusätzliche Masse?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3d466956-04fb-58d7-9008-ad8090f8706d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Anteil der bekannten gewöhnlichen Materie (Sterne + Gas)**\n\n- Mitte: 8,0·10¹³ / 1,0·10¹⁴ = **80 %**\n- Seiten: (1,0 + 1,0)·10¹³ / 5,0·10¹⁴ = 2,0·10¹³ / 5,0·10¹⁴ = **4 %**\n\n**b) Wo liegt was?**\n\nDie meiste bekannte gewöhnliche Materie liegt in der Mitte (8·10¹³ gegen 2·10¹³ M☉). Die meiste Gesamtmasse liegt dagegen an den Seiten (5·10¹⁴ gegen 1·10¹⁴ M☉).\n\nDas passt zu dunkler Materie, wenn sie außer über die Gravitation (fast) nicht wechselwirkt. Dann wird sie beim Zusammenstoß nicht abgebremst wie das Gas, sondern fliegt wie die Galaxien einfach weiter und befindet sich jetzt an den Seiten.\n\nEin nur geändertes Gravitationsgesetz hätte es hier schwerer, denn man würde erwarten, dass die stärkste Anziehung dort liegt, wo die meiste Materie ist, also beim Gas. Damit sind aber nicht alle solchen Theorien widerlegt.\n\n**c) Staub an den Seiten?**\n\nStaub schluckt und streut sichtbares Licht stärker als Infrarotlicht. Läge dort viel Staub, müssten die Galaxien dahinter im Sichtbaren schwächer (und röter) erscheinen, als man nach dem Infrarotlicht erwartet. Das ist nicht so, also spricht der Befund gegen viel Staub. Er müsste ja den größten Teil der fehlenden 4,8·10¹⁴ M☉ liefern, das 24-Fache der bekannten Materie dort.\n\nAusgeschlossen ist damit nur der Staub, nicht jede andere Art unsichtbarer gewöhnlicher Materie, zum Beispiel kompakte dunkle Objekte. Die müsste man getrennt prüfen.\n\n**d) 20 % kleinere Gesamtmasse**\n\n0,80 · 5,0·10¹⁴ = 4,0·10¹⁴ M☉. Bekannt sind 2,0·10¹³ M☉, das sind nur 5 %. Es fehlen noch 3,8·10¹⁴ M☉, also 95 %.\n\nJa, man braucht weiterhin zusätzliche Masse. Die Gesamtmasse müsste um 96 % zu hoch sein, damit die bekannte Materie reicht. Auch liegt an den Seiten immer noch mehr Gesamtmasse als in der Mitte (4·10¹⁴ gegen 1·10¹⁴ M☉).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a) und b):** 80 % und 4 % stimmen. Dein Kernargument trägt: Die dunkle Materie wurde kaum abgebremst, flog mit den Galaxien weiter und liefert die Anziehung an den Seiten. Du hast auch vorsichtig formuliert, dass damit nicht jede geänderte Gravitationstheorie widerlegt ist.\n- **c):** Richtig. Staub würde das sichtbare Licht stärker schwächen als das Infrarotlicht, und andere unsichtbare Objekte müsste man getrennt prüfen.\n- **d):** Die 95 % Lücke stimmen. Nur ein Satz ist schief formuliert: Damit die bekannte Materie reicht, müsste die wahre Gesamtmasse **96 % kleiner** sein als im ersten Wert. Der erste Wert wäre also nicht „96 % zu hoch“, sondern 25-mal so groß wie die wahre Masse.\n\nAls Nächstes steht „Dunkle Materie aus Galaxienrotationskurven erschließen“ an. Dort vergleichst du eine gemessene Kurve mit der aus der sichtbaren Materie erwarteten.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Zusammenstoß der Haufen bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3d466956-04fb-58d7-9008-ad8090f8706d",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3d466956-04fb-58d7-9008-ad8090f8706d",
+      "savedMastery": 1,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c53b3f0c-b4fe-5509-8803-a36c2883e5d6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Dunkle Materie aus Galaxienrotationskurven erschließen\n\nEine **Rotationskurve** gibt für jeden Abstand $r$ vom Zentrum das Kreisbahntempo $v$ an. Gemessen wird sie an der Dopplerverschiebung von Spektrallinien. Aus der sichtbaren Materie lässt sich berechnen, welches Tempo man bei jedem Abstand erwarten würde. Entscheidend ist der Vergleich beider Werte beim selben Abstand.\n\nDein Werkzeug dafür kennst du schon, deshalb kannst du direkt loslegen. Wenn du erst ein Beispiel sehen möchtest, sag es.\n\n### Fehlt in jeder Galaxie Masse?\n\nDie Tabelle zeigt erfundene Daten zu zwei Galaxien. Das erwartete Tempo folgt allein aus der sichtbaren Masse. Rechne mit Kreisbahnen und ungefähr kugelsymmetrischer Masse.\n\n| Galaxie | Abstand vom Zentrum | erwartetes Tempo | beobachtetes Tempo |\n|---|---|---|---|\n| P | $4{,}0\\,\\mathrm{kpc}$ | $95\\,\\mathrm{km/s}$ | $100\\,\\mathrm{km/s}$ |\n| P | $16\\,\\mathrm{kpc}$ | $60\\,\\mathrm{km/s}$ | $120\\,\\mathrm{km/s}$ |\n| Q | $4{,}0\\,\\mathrm{kpc}$ | $128\\,\\mathrm{km/s}$ | $128\\,\\mathrm{km/s}$ |\n| Q | $16\\,\\mathrm{kpc}$ | $64\\,\\mathrm{km/s}$ | $67\\,\\mathrm{km/s}$ |\n\n**a)** Jemand schreibt zu P bei $16\\,\\mathrm{kpc}$: „Das Tempo ist doppelt so groß wie erwartet. Also ist die Hälfte der Masse nicht sichtbar.“ Finde den Fehler und bestimme den richtigen Anteil.\n\n**b)** Das beobachtete Tempo von Q bei $16\\,\\mathrm{kpc}$ kann um bis zu $4\\,\\mathrm{km/s}$ nach oben oder unten falsch sein. Verlangen die Daten dort zusätzliche Masse?\n\n**c)** In einer dritten Galaxie R beträgt das erwartete Tempo an einer Stelle $70\\,\\mathrm{km/s}$. Innerhalb dieser Bahn verlangt die Beobachtung neunmal so viel Masse, wie man sieht. Welches Tempo wurde bei einem Stern an dieser Stelle beobachtet?\n\n**d)** Der Stern aus R läuft in Wahrheit auf einer langgestreckten Bahn. Dort ist er nahe am Zentrum schneller und weit außen langsamer als auf einem Kreis mit demselben Abstand. Gemessen wurde er an seinem fernsten Punkt. War die Masse aus der Kreisformel zu groß oder zu klein?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c53b3f0c-b4fe-5509-8803-a36c2883e5d6",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c53b3f0c-b4fe-5509-8803-a36c2883e5d6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e19fccd7-6a35-5c9e-86e1-dcca76481e9c"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c53b3f0c-b4fe-5509-8803-a36c2883e5d6",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c53b3f0c-b4fe-5509-8803-a36c2883e5d6",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Galaxie P bei 16 kpc**\n\nDer Fehler: Bei festem Radius ist M = v²·r/G, die Masse wächst also mit v², nicht mit v.\n\nM_benötigt / M_sichtbar = (120/60)² = 4\n\nSichtbar ist also nur 1/4 der nötigen Masse, **3/4 (75 %) sind nicht sichtbar**. Das gilt für die Masse innerhalb von 16 kpc.\n\n**b) Galaxie Q bei 16 kpc**\n\nDas beobachtete Tempo liegt zwischen 63 und 71 km/s, und die erwarteten 64 km/s liegen in diesem Bereich. Die Daten **verlangen dort also keine zusätzliche Masse**.\n\nSie schließen sie aber auch nicht aus: (71/64)² ≈ 1,23, bis zu etwa 23 % mehr als die sichtbare Masse wären noch verträglich. Aus Q folgt außerdem, dass nicht jede Galaxie in diesem Bereich eine deutliche Lücke zeigen muss. Über größere Abstände sagen die Daten nichts.\n\n**c) Galaxie R**\n\nNeunmal so viel Masse bei gleichem Radius heißt v² neunmal so groß, also v dreimal so groß:\n\nv = √9 · 70 km/s = **210 km/s**\n\nProbe: (210/70)² = 9.\n\n**d) Langgestreckte Bahn**\n\nAm fernsten Punkt ist der Stern langsamer als auf einem Kreis mit demselben Abstand, also v² < G·M/r. Die Kreisformel M = v²·r/G liefert deshalb eine **zu kleine** Masse. Die wahre Masse innerhalb dieses Abstands ist größer, in R also sogar mehr als das Neunfache der sichtbaren. Die fehlende Masse lässt sich hier also nicht durch die Bahnform wegerklären.\n\nAm nächsten Punkt wäre es umgekehrt, dort käme eine zu große Masse heraus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, a) bis d).** Du vergleichst beim selben Radius über $v^2$, wertest die Fehlergrenzen in beide Richtungen aus und erkennst in d), in welche Richtung die Kreisformel danebenliegt.\n\nOffen ist noch ein Punkt: Bisher hast du einzelne Stellen verglichen, aber noch nicht den **Verlauf einer ganzen Kurve** gedeutet. Dazu eine letzte Aufgabe mit erfundenen Werten:\n\n### Galaxie S\n\n| Abstand | aus sichtbarer Materie erwartet | beobachtet |\n|---|---|---|\n| $5\\,\\mathrm{kpc}$ | $150\\,\\mathrm{km/s}$ | $160\\,\\mathrm{km/s}$ |\n| $10\\,\\mathrm{kpc}$ | $115\\,\\mathrm{km/s}$ | $150\\,\\mathrm{km/s}$ |\n| $20\\,\\mathrm{kpc}$ | $82\\,\\mathrm{km/s}$ | $140\\,\\mathrm{km/s}$ |\n\n**a)** Jemand sagt: „Die beobachtete Kurve fällt nach außen, also fehlt keine Masse.“ Vergleiche die beiden Kurven und prüfe die Aussage.\n\n**b)** Was sagt der Verlauf darüber, wo die zusätzliche Masse liegt? Wie deutest du sie, und was lässt sich aus der Kurve **nicht** schließen?\n\n**c)** Später stellt sich heraus: Wir sehen die Scheibe stärker „von oben“, als angenommen war. Wie ändern sich die beobachteten Tempi und dein Schluss?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c53b3f0c-b4fe-5509-8803-a36c2883e5d6",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vergleich der Kurven**\n\nDie beobachtete Kurve fällt zwar leicht (160 → 140 km/s), die erwartete fällt aber viel stärker (150 → 82 km/s). Entscheidend ist der Vergleich beim selben Radius, nicht ob die Kurve fällt. Mit M ∼ v² bei festem r:\n\n| r | M_nötig / M_sichtbar | nicht sichtbarer Anteil |\n|---|---|---|\n| 5 kpc | (160/150)² ≈ 1,14 | ca. 12 % |\n| 10 kpc | (150/115)² ≈ 1,70 | ca. 41 % |\n| 20 kpc | (140/82)² ≈ 2,91 | ca. 66 % |\n\nDie Aussage ist also falsch. Es fehlt Masse, und nach außen anteilig immer mehr.\n\n**b) Wo liegt die zusätzliche Masse?**\n\nMit M(r) = v²·r/G und G = 4,30·10⁻⁶:\n\n| r | M nötig | M sichtbar | Differenz |\n|---|---|---|---|\n| 5 kpc | 3,0·10¹⁰ M☉ | 2,6·10¹⁰ M☉ | 0,4·10¹⁰ M☉ |\n| 10 kpc | 5,2·10¹⁰ M☉ | 3,1·10¹⁰ M☉ | 2,2·10¹⁰ M☉ |\n| 20 kpc | 9,1·10¹⁰ M☉ | 3,1·10¹⁰ M☉ | 6,0·10¹⁰ M☉ |\n\nDie sichtbare Masse wächst ab 10 kpc kaum noch, die nötige dagegen weiter. Die zusätzliche Masse ist also nicht im Zentrum gebündelt, sondern weit verteilt, und ein großer Teil liegt außerhalb von 5 kpc. Ich deute das als ausgedehnten Halo aus dunkler Materie, der über die sichtbare Scheibe hinausreicht.\n\nNicht schließen kann man aus der Kurve:\n- woraus die Masse besteht,\n- welche genaue Form der Halo hat,\n- wie weit er jenseits von 20 kpc reicht und wie groß die Gesamtmasse ist,\n- dass dunkle Materie die einzige Erklärung ist, denn ein geändertes Gravitationsgesetz wäre auch zu prüfen.\n\nDie Zahlen sind außerdem nur Näherungen, weil eine Scheibe nicht kugelsymmetrisch ist.\n\n**c) Scheibe stärker „von oben“**\n\nGemessen wird per Doppler nur der Anteil der Geschwindigkeit in Sichtrichtung, v_los = v·sin i (i = 0° heißt genau von oben). Die Messwerte selbst bleiben gleich. Ist i aber kleiner als angenommen, dann ist sin i kleiner und das wahre Bahntempo v = v_los/sin i **größer**. Alle beobachteten Tempi in der Tabelle steigen um denselben Faktor, falls die Scheibe überall gleich geneigt ist.\n\nDie nötige Masse wächst mit dem Quadrat dieses Faktors. Wenn die erwartete Kurve gleich bleibt, wird die Lücke also noch größer, und mein Schluss auf fehlende Masse wird verstärkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a):** Du hast die Kurven beim selben Radius verglichen. Die Anteile von etwa 12 %, 41 % und 66 % stimmen.\n- **b):** Aus den Massendifferenzen hast du richtig auf eine weit verteilte Zusatzmasse geschlossen und die Grenzen dieses Schlusses klar benannt.\n- **c):** Die Messwerte bleiben gleich, aber die daraus berechneten Bahntempi werden größer. Damit wächst auch die Lücke, sofern die erwartete Kurve unverändert bleibt.\n\nAls Nächstes steht die Abschlussaufgabe der Einheit an, **„Galaxienrotation und dunkle Materie“**. Sie ist eine Prüfung: Du bearbeitest alle Teile allein, ohne Hinweise, und gibst einmal vollständig ab. Danach bekommst du Punkte und Rückmeldung. Falls Zeichnungen verlangt werden, brauchst du Papier und am besten eine Kamera zum Hochladen.\n\nIst es okay, mit der Prüfung zu starten, oder möchtest du vorher noch Fragen zum Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c53b3f0c-b4fe-5509-8803-a36c2883e5d6",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c53b3f0c-b4fe-5509-8803-a36c2883e5d6",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "284c3a56-91e3-5700-9bc0-8ae7ce54eee4"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Galaxienrotation und dunkle Materie\n\nDies ist die Prüfung, maximal **20 Punkte**. Bearbeite alle Teile allein und gib einmal vollständig ab.\n\n---\n\nEine Sternwarte prüft drei Beiträge für ihren Galaxienatlas. Alle Messdaten sind erfunden. Für A und B gelten das newtonsche Gravitationsgesetz, Kreisbahnen und näherungsweise kugelsymmetrische Massenverteilungen. Vernachlässige Messfehler. Die Bahngeschwindigkeiten sind bereits um die Neigung der Bahnen korrigiert. Verwende $G=4{,}30\\cdot10^{-6}\\,\\mathrm{kpc}\\,(\\mathrm{km/s})^2/M_\\odot$. Dabei steht $\\mathrm{kpc}$ für Kiloparsec und $M_\\odot$ für eine Sonnenmasse.\n\n### A · Die äußeren Bahnen von Nera\n\nDie Sternwarte hat die bekannte gewöhnliche Materie aus Sternen, Gas und Staub unabhängig von der Rotation erfasst.\n\n| Abstand vom Zentrum | Bahngeschwindigkeit der Sterne | Bekannte Masse innerhalb dieses Abstands |\n|---|---|---|\n| $8{,}6\\,\\mathrm{kpc}$ | $200\\,\\mathrm{km/s}$ | $7{,}2\\cdot10^{10}\\,M_\\odot$ |\n| $17{,}2\\,\\mathrm{kpc}$ | $200\\,\\mathrm{km/s}$ | $8{,}0\\cdot10^{10}\\,M_\\odot$ |\n\n**A1.**\n- Welche Masse setzt die beobachtete Bewegung innerhalb jeder Bahn voraus?\n- Begründe deinen Ansatz physikalisch.\n- Berechne auch die Bahngeschwindigkeiten, die allein aus der bekannten Masse folgen.\n- Gib alle vier Ergebnisse mit Einheit an.\n- Vergleiche, wie sich die Werte der beiden Rotationskurven vom inneren zum äußeren Messpunkt ändern.\n\n**A2.**\n- Könnte ein einziges übersehenes Objekt im Zentrum die Daten beider Bahnen erklären?\n- Belege dein Urteil mit Zahlen.\n- Erkläre, welche Rolle dunkle Materie hier spielen könnte und was sich aus diesen Daten allein über ihre Natur sagen lässt.\n- Benenne eine Annahme, deren Verletzung den Schluss aus den Bahndaten verändern könnte.\n- Erläutere die Auswirkung.\n\n### B · Der beschädigte Eintrag zu Luma\n\nFür einen Stern in einer anderen Galaxie ist eine Bahngeschwindigkeit von $100\\,\\mathrm{km/s}$ vermerkt. Als Ergebnis der Bahnauswertung steht dort eine eingeschlossene Masse von $2{,}0\\cdot10^9\\,M_\\odot$.\n\n- Rekonstruiere den verlorenen Bahnradius mit Rechnung und Einheit.\n- Unter welcher Bedingung darf der Atlas diese Masse näherungsweise einem einzelnen Schwarzen Loch im Zentrum zuschreiben?\n- Prüfe, ob der Eintrag dafür ausreicht.\n\n### C · Eine Lücke in der Milchstraße?\n\nEin Team zählt Sterne in zwei gleich großen Himmelsfeldern. Feld Z liegt in Richtung des staubreichen galaktischen Zentrums, das Vergleichsfeld V abseits davon. In jedem Spektralbereich gelten für beide Felder dieselben Auswahlregeln. Das Team notiert die Verhältnisse der Anzahlen nachgewiesener Sterne in Z zu denen in V.\n\n- Optisches Teleskop im sichtbaren Licht: $120/600=0{,}2$\n- Infrarotteleskop im nahen Infrarot: $1800/900=2$\n\nEin Radioteleskop kartiert zusätzlich neutralen Wasserstoff bei $21\\,\\mathrm{cm}$. Mit Entfernungsdaten rekonstruiert das Team daraus eine ausgedehnte dünne Gasschicht, in der auch die Sonne liegt.\n\n- Erkläre, was die Verhältnisse $0{,}2$ und $2$ aussagen.\n- Prüfe die Bildunterschrift „In Richtung Zentrum gibt es nur ein Fünftel so viele Sterne“.\n- Erkläre, warum die Teleskope zu verschiedenen Befunden kommen können.\n- Beschreibe aus allen drei Beobachtungen ein plausibles Bild der Milchstraße.\n- Ergänze aus deinem Vorwissen, wie sich unser Sonnensystem von der ganzen Galaxie unterscheidet und wo es in ihr liegt.\n\n---\n\nDu kannst schriftlich oder gesprochen antworten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "284c3a56-91e3-5700-9bc0-8ae7ce54eee4",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "284c3a56-91e3-5700-9bc0-8ae7ce54eee4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e19fccd7-6a35-5c9e-86e1-dcca76481e9c"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "284c3a56-91e3-5700-9bc0-8ae7ce54eee4",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.3
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1 · Nera**\n\nDie Gravitation liefert die Zentripetalkraft: G·M·m/r² = m·v²/r. Bei kugelsymmetrischer Verteilung wirkt nur die Masse innerhalb der Bahn, so als säße sie in der Mitte. Also gilt M(r) = v²·r/G, und aus bekannter Masse folgt v = √(G·M/r).\n\n| r | nötige Masse | Tempo nur aus bekannter Masse | beobachtet |\n|---|---|---|---|\n| 8,6 kpc | 200²·8,6/4,30·10⁻⁶ = **8,0·10¹⁰ M☉** | √(4,30·10⁻⁶·7,2·10¹⁰/8,6) = √36000 ≈ **190 km/s** | 200 km/s |\n| 17,2 kpc | **1,6·10¹¹ M☉** | √(4,30·10⁻⁶·8,0·10¹⁰/17,2) = √20000 ≈ **141 km/s** | 200 km/s |\n\nDie beobachtete Kurve bleibt zwischen den Punkten gleich (200 → 200 km/s). Die aus der bekannten Masse folgende fällt um etwa 48 km/s, also rund 25 % (190 → 141 km/s).\n\n**A2 · Ein Objekt im Zentrum?**\n\nEs fehlen innen 8,0·10¹⁰ − 7,2·10¹⁰ = 0,8·10¹⁰ M☉ (10 % der nötigen Masse) und außen 16·10¹⁰ − 8,0·10¹⁰ = 8,0·10¹⁰ M☉ (50 %).\n\nEin zentrales Objekt liegt innerhalb beider Bahnen und würde beiden **dieselbe** Zusatzmasse geben. Nötig ist außen aber das Zehnfache von innen. Also: **Nein.**\n\n- Mit 0,8·10¹⁰ M☉ im Zentrum passt innen, außen kämen aber nur √(4,30·10⁻⁶·8,8·10¹⁰/17,2) ≈ 148 km/s heraus.\n- Mit 8,0·10¹⁰ M☉ passt außen, innen kämen aber √(4,30·10⁻⁶·15,2·10¹⁰/8,6) ≈ 276 km/s heraus.\n\nZwischen den Bahnen müssen 8,0·10¹⁰ M☉ liegen, bekannt sind dort nur 0,8·10¹⁰ M☉. Dunkle Materie in einem ausgedehnten Halo könnte die fehlenden 7,2·10¹⁰ M☉ liefern. Über ihre Natur sagen die Daten allein nichts, nur dass sie gravitativ wirkt und in der Bestandsaufnahme der gewöhnlichen Materie nicht vorkommt.\n\nAnnahme: Es gilt Newtons Gravitationsgesetz auch auf diesen Abständen. Ist das verletzt und die Gravitation weit außen stärker als nach Newton, dann könnte schon die bekannte Masse 200 km/s erzeugen. Die berechneten 1,6·10¹¹ M☉ wären dann zu groß und dunkle Materie vielleicht ganz oder teilweise unnötig.\n\n**B · Luma**\n\nr = G·M/v² = 4,30·10⁻⁶·2,0·10⁹/100² kpc = **0,86 kpc**\nProbe: 100²·0,86/4,30·10⁻⁶ = 2,0·10⁹ ✓ (Kreisbahn, kugelsymmetrisch angenommen)\n\nEinem Schwarzen Loch darf man die Masse näherungsweise nur zuschreiben, wenn innerhalb der Bahn alles andere (Sterne, Gas, dunkle Materie) vernachlässigbar ist und unabhängig belegt ist, dass die Masse so kompakt ist, dass andere Objekte wie ein dichter Haufen ausscheiden.\n\nDer Eintrag reicht dafür **nicht**. 0,86 kpc sind etwa 2,7·10¹⁹ m. Der Schwarzschildradius 2GM/c² wäre nur etwa 5,9·10¹² m, also rund 4 Millionen Mal kleiner. In diesem großen Gebiet können sehr viele Sterne und andere Materie liegen.\n\n**C · Milchstraße**\n\n- **Verhältnisse:** Im Sichtbaren werden in Z nur 0,2-mal so viele Sterne nachgewiesen wie in V, im nahen Infrarot doppelt so viele.\n- **Bildunterschrift:** Sie ist falsch. Gezählt werden nachgewiesene Sterne, nicht vorhandene. Das Infrarotbild zeigt in Richtung Zentrum sogar mehr. Der Faktor 2 muss auch nicht das wahre Verhältnis sein, weil auch Infrarot etwas geschwächt wird und dicht stehende Sterne schwer zu trennen sind.\n- **Warum verschieden:** Staub absorbiert und streut sichtbares Licht viel stärker als Infrarotlicht. Deshalb fehlen im Sichtbaren in Z viele Sterne. Die absoluten Zahlen der beiden Teleskope darf man nicht direkt vergleichen, weil sie verschieden empfindlich sein können. Die 21-cm-Strahlung geht fast ungehindert durch den Staub, zeigt aber neutralen Wasserstoff und keine Sterne.\n- **Bild:** Die Milchstraße ist eine flache Scheibe aus Sternen, Gas und Staub, und wir sitzen mitten darin. Zum Zentrum hin stehen mehr Sterne, die im Sichtbaren großenteils vom Staub verdeckt werden.\n- **Vorwissen:** Unser Sonnensystem besteht aus einem einzigen Stern, der Sonne, mit Planeten und kleineren Körpern. Die Milchstraße enthält einige hundert Milliarden Sterne, dazu Gas, Staub und nach heutigem Modell einen Halo aus dunkler Materie. Ihre Scheibe hat rund 30 kpc Durchmesser. Das Sonnensystem ist darin winzig und liegt etwa 8 kpc (rund 26 000 Lichtjahre) vom Zentrum entfernt in der Scheibe, in einem Seitenarm der Spiralstruktur (Orionarm), also nicht in der Mitte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 20 von 20 Punkten, bestanden\n\n**Die Prüfung ist nach meiner Bewertung bestanden und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A1** | 5/5 | Ansatz mit eingeschlossener Masse begründet, beide Massen ($8{,}0\\cdot10^{10}$ und $1{,}6\\cdot10^{11}\\,M_\\odot$) und beide Tempi (190 und 141 km/s) richtig. Du hast die fallende Vorhersage den gleichen Messwerten gegenübergestellt. |\n| **A2** | 5/5 | Ein zentrales Objekt mit Zahlen in beide Richtungen ausgeschlossen, die Natur der dunklen Materie offengelassen und die Annahme „Newton gilt auch dort“ samt Folge erläutert. |\n| **B** | 5/5 | $r=0{,}86\\,\\mathrm{kpc}$ rekonstruiert und begründet, warum eine einzelne Bahn kein Schwarzes Loch belegt. |\n| **C** | 5/5 | Die Verhältnisse als Nachweise gedeutet, die Bildunterschrift zurückgewiesen, den Staubeffekt erklärt und ein stimmiges Bild mit dem Ort der Sonne gezeichnet. |\n\n**Vergleich mit der Musterlösung:** Dein Weg entspricht ihr im Kern. In A2 nennt sie als Beispiel für eine Grenze des Schlusses, dass die Gasmasse unterschätzt sein könnte. Deine Wahl, das Gravitationsgesetz, ist eine andere gültige Grenze. In B bist du mit dem Schwarzschildradius über das Verlangte hinausgegangen. Der Faktor zwischen beiden Längen ist eher 4,5 Millionen als 4 Millionen, was an deinem Schluss nichts ändert.\n\nStark fand ich in C den Hinweis, dass man die absoluten Zahlen verschiedener Teleskope nicht direkt vergleichen darf.\n\nDamit ist die Einheit abgeschlossen. Als Nächstes wird **„Elektrische Dipolfelder mit dem EKG verknüpfen“** vorgeschlagen.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "284c3a56-91e3-5700-9bc0-8ae7ce54eee4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "284c3a56-91e3-5700-9bc0-8ae7ce54eee4",
+      "expectedStateVersion": 50,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "284c3a56-91e3-5700-9bc0-8ae7ce54eee4",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e19fccd7-6a35-5c9e-86e1-dcca76481e9c"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 22.1
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Elektrische Dipolfelder mit dem EKG verknüpfen\n\nJetzt beginnt eine neue Einheit über elektrische Körpersignale.\n\n**Das Modell:** Ein elektrischer Dipol besteht aus zwei gleich starken Quellen mit entgegengesetztem Vorzeichen, einer positiven und einer negativen, dicht beieinander. Den Dipolpfeil zeichnen wir von minus nach plus. Das Potenzial an einem Punkt ist die Summe der Beiträge beider Quellen. Punkte mit gleichem Potenzial bilden **Äquipotenziallinien**.\n\n**Die Frage:** An einem Modellkörper mit künstlichem Herzen kleben zwei Elektroden, eine links und eine rechts. Das Gerät zeigt erst $2{,}0\\,\\mathrm{mV}$, kurz darauf null.\n\n**Deine erste Idee:** Ist das Herzsignal dann weg? Oder wie könnte sonst eine Spannung von null zustande kommen, obwohl die Quelle noch aktiv ist?\n\nEine Vermutung mit kurzer Begründung reicht. Wenn du lieber zuerst ein durchgerechnetes Beispiel zu den Äquipotenziallinien sehen möchtest, sag es."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2825b528-00ee-52d0-870e-686890cb1195"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e19fccd7-6a35-5c9e-86e1-dcca76481e9c",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.6
+   }
+  }
+ ]
+}

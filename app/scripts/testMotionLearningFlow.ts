@@ -419,7 +419,7 @@ function checkAccelerationPractice(find: (prefix: string) => LearningGoal, goal:
     assert(extension.every(part => part.startsWith(lang === 'de'
       ? 'Angeleitete Weiterarbeit zur Flugweite' : 'Guided practice on range')))
     const [gravity] = values(pass.prompt, 'm/s²')
-    const [, , horizontal, vertical] = values(pass.prompt, 'm/s')
+    const [horizontal, vertical] = values(pass.prompt, 'm/s')
     assert.deepEqual([gravity, horizontal, vertical], [10, 8, 6])
     const flight = 2 * vertical / gravity
     const launchSpeed = Math.hypot(horizontal, vertical)
@@ -958,8 +958,8 @@ function checkEarlyMotion(root: string, catalog: SkillLandscape[], graph: UnitGr
         assert.match(exercise.prompt, lang === 'de' ? /ungünstigsten Fall etwa \$0\{,\}2\\,\\mathrm\{s\}\$/u
           : /worst-case uncertainty is about \$0\.2\\,\\mathrm\{s\}\$/u)
       } else {
-        assert.match(exercise.prompt, lang === 'de' ? /1,75 cm\/s.*jede Geschwindigkeit/u : /1\.75 cm\/s.*every velocity/u)
-        assert.match(exercise.evidenceCriteria!.join(' '), lang === 'de' ? /Zwischenwerte/u : /intermediate value/u)
+        assert.match(plainUnits(exercise.prompt), lang === 'de' ? /1,75 cm\/s.*jede Geschwindigkeit/u : /1\.75 cm\/s.*every (?:speed|velocity)/u)
+        assert.match(exercise.evidenceCriteria!.join(' '), lang === 'de' ? /alle Werte zwischen den Grenzen/u : /(?:every|all) (?:the )?(?:value|speed)s? between the limits/u)
       }
       const path = gym + '/memory-decks/de_gymnasium_physics_flashcards_motion_' + ext.name + '.' + lang + '.json'
       const deck: { deckId: string; cards: Card[] } = JSON.parse(readFileSync(resolve(root, path), 'utf8'))

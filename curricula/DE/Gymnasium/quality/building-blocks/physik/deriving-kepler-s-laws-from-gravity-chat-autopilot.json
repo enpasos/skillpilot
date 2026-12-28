@@ -1,0 +1,1005 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "518c19e6-b80a-5996-90c0-745dcd7965b6",
+ "label": "deriving-kepler-s-laws-from-gravity",
+ "title": "Keplers Gesetze aus der Gravitation",
+ "taskId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+ "contentSha256": "sha256:2fd0e074d2df877cb123ac8cff255adb41f27d0974b75d91dbd795c9bdbf9102",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:04e2e432656cf45419d93e3a72261885a8b9ff2b4bd109954e7648e2ce75cdc1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-512078bf",
+  "focus": "Himmelsbeobachtung und Planetenbahnen",
+  "blocks": 4,
+  "sequence": [
+   "finding-your-way-around-the-sky-with-a-star-chart",
+   "the-moon-s-orbit-and-the-tides",
+   "deriving-kepler-s-laws-from-gravity",
+   "from-the-retrograde-motion-of-mars-to-gravity"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 78,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-512078bf/autopilot/walk-autopilot-transcript-78.json",
+   "finalSha256": "sha256:4820fadc72f639beed3efa1314115c26639844cbd80734c4f5c86c8d8d680d2d",
+   "sha256": "sha256:cdbd9a7acf5f9dc44e6ec509e6d34ed113c8a238fbd7fef69bec5de1b62ffd28",
+   "bytes": 256487,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 122,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 40,
+   "firstGoalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+   "chosenBy": "backend",
+   "startedInTurn": 39
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+     "completed": true,
+     "turn": 42,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+     "completed": true,
+     "turn": 47,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 43,
+   "conversation": 5,
+   "stoppedAtGoalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 44,
+   "newLearningSession": true,
+   "resumedAtGoalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e609707c81e7a4924943b6139945ace9841eb70a466dad34aa3e8f33d1518197",
+    "rubricRevision": "sha256:e6f9692de4ccafae2054124723f873c474ad36815c65f343a0bbb16097ee25d5",
+    "fingerprint": "sha256:c5d989d1611b891a6dcdf084267c85f5e2e9cd980b5ded61960b9a7bc0d05e61",
+    "passedAt": "2026-12-28T01:13:14.870327Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 49,
+   "taskCoverage": 1,
+   "handedInTurn": 50,
+   "evaluatedInTurn": 50,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 50,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 50,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e609707c81e7a4924943b6139945ace9841eb70a466dad34aa3e8f33d1518197",
+    "rubricRevision": "sha256:e6f9692de4ccafae2054124723f873c474ad36815c65f343a0bbb16097ee25d5",
+    "fingerprint": "sha256:c5d989d1611b891a6dcdf084267c85f5e2e9cd980b5ded61960b9a7bc0d05e61",
+    "passedAt": "2026-12-28T01:13:14.870327Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+   "toTitle": "Astronomische Weltbilder zeitlich einordnen",
+   "to": {
+    "block": "from-the-retrograde-motion-of-mars-to-gravity",
+    "unitId": "075b6063-fef6-5b5a-8522-bb4c9f8d8dda"
+   },
+   "turn": 50,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 39,
+   "goalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 42,
+   "goalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 49,
+   "goalId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 3
+  },
+  {
+   "turn": 50,
+   "goalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:10:40.339Z",
+   "endedAt": "2026-12-28T01:11:19.901Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:11:20.709Z",
+   "endedAt": "2026-12-28T01:13:19.975Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "16caf92e-2800-57d1-946c-5b92ce848a96": "2. Kepler-Gesetz aus Drehimpulserhaltung herleiten",
+  "89cadf81-143b-5f6b-82bd-29ba20d92a1b": "3. Kepler-Gesetz per Skalierungsargument herleiten",
+  "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf": "Stimmt die Physik im Weltraumspiel?",
+  "15b56a1e-3eec-52ca-82fa-b4df9ce88415": "Astronomische Weltbilder zeitlich einordnen",
+  "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003": "Mondbahn und Gezeiten",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 0.6904,
+  "learnerUsd": 0.1199,
+  "totalUsd": 0.8103
+ },
+ "startedAt": "2026-12-28T01:10:40.339Z",
+ "finishedAt": "2026-12-28T01:13:19.975Z",
+ "transcript": [
+  {
+   "index": 39,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A1\n\n**Keplersche Gesetze für P und Q**\n1. P und Q laufen auf Ellipsen, in deren einem Brennpunkt die Sonne steht.\n2. Die Verbindungslinie Sonne–Asteroid überstreicht in gleichen Zeiten gleich große Flächen (gilt für jede Bahn einzeln).\n3. T_P²/T_Q² = a_P³/a_Q³\n\n**Geschwindigkeit von P:** Am sonnennächsten Punkt ist die Verbindungslinie kurz. Um in gleicher Zeit die gleiche Fläche zu überstreichen, muss P dort schneller sein. Am sonnenfernsten Punkt ist P am langsamsten. Für diese beiden Punkte gilt v_nah · r_nah = v_fern · r_fern.\n\n**Halbachse von Q:** T_Q = 8 T_P, also a_Q = a_P · 8^(2/3) = 4 a_P = **6,0 · 10¹¹ m**.\n\n## A2\n\nM = 4π²a³/(G·T²)\na³ = 3,375 · 10³³ m³, T² = 9,99 · 10¹⁴ s²\nM = 1,332 · 10³⁵ / 6,66 · 10⁴ kg ≈ **2,00 · 10³⁰ kg**\n\n**Annahmen:**\n- Nur die Gravitation zwischen Sonne und P wirkt, Störungen durch Planeten oder andere Körper sind vernachlässigbar.\n- Die Masse von P ist winzig gegenüber der Sonnenmasse. Eigentlich liefert die Formel M_Sonne + m_P.\n- 1,50 · 10¹¹ m ist die wahre große Halbachse der Bahn von P relativ zur Sonne.\n\n## A3\n\na = 240 · 1,60 · 10⁶ m = 3,84 · 10⁸ m\nM = 4π²a³/(G·T²) = 2,235 · 10²⁷ / 371,5 kg ≈ **6,02 · 10²⁴ kg**\n\nDas ist die **Summe aus Erd- und Mondmasse**.\n\n**Modell:** Erde und Mond bilden ein abgeschlossenes Zweikörpersystem und kreisen beide um den gemeinsamen Schwerpunkt. Die Bilder zeigen die Relativbahn, für die das 3. Kepler-Gesetz mit M_E + M_M gilt. Störungen, vor allem durch die Sonne, werden vernachlässigt, deshalb ist der Wert eine Näherung.\n\n**Schild:** So stimmt es nicht. Die Bilder liefern nur die Gesamtmasse. Für die Erdmasse allein bräuchte man zusätzlich die Mondmasse oder das Massenverhältnis, z. B. aus der Bewegung der Erde um den Schwerpunkt vor dem Sternhintergrund. In Bildern relativ zum Erdmittelpunkt sieht man diese Bewegung nicht. Außerdem braucht man neben den Bildern noch G und den Maßstab (Meter pro Pixel).\n\n**1 % größerer Maßstab:** a ist 1 % größer, und M ∝ a³. Also 1,01³ ≈ 1,030: Die Masse ist rund **3 % größer**, etwa 6,20 · 10²⁴ kg.\n\n## B\n\n**Deutung der Rechnung:** Ich zähle nach rechts (zum Mond) positiv. Der Mond zieht nach rechts, die Sonne nach links. Berechnet wird die Beschleunigung am **linken Rand relativ zur Erdmitte**:\n- Mond: +32,1 − (+33,2) = −1,1 u. Der ferne Rand wird schwächer zum Mond gezogen und bleibt zurück.\n- Sonne: −5930,5 − (−5930,0) = −0,5 u. Der nahe Rand wird stärker zur Sonne gezogen und eilt voraus.\n- Zusammen: −1,6 u = −1,6 · 10⁻⁶ m/s²\n\nDas Minus heißt: Die Relativbeschleunigung zeigt nach links, also von der Erdmitte weg. In der Rechnung am Rand entsteht das Minus vor der Sonnenklammer dadurch, dass die Sonne in die Gegenrichtung zieht.\n\n**Zwei Flutberge:** Am rechten Rand ergibt sich\n(34,3 − 33,2) − (5929,5 − 5930,0) = +1,1 + 0,5 = +1,6 u.\nDas zeigt nach rechts, also ebenfalls von der Erdmitte weg. Auf beiden Seiten wird das Wasser relativ zur Erde nach außen gezogen, daher gibt es zwei Flutberge. Die ganze Erde „fällt“ mit der Beschleunigung der Erdmitte mit, deshalb zählen nur die Unterschiede. Das Wasser wird dabei nicht einfach angehoben, dafür ist die Erdanziehung viel zu stark. Es strömt vor allem seitlich zu diesen beiden Bereichen hin und fehlt dann dazwischen.\n\n**Behauptung:** Der erste Teil stimmt: Die Sonne zieht rund 180-mal stärker an (5930 u gegen 33,2 u). Die Folgerung ist falsch. Über den Erdradius ändert sich die Sonnenanziehung nur um 0,5 u, die des Mondes um 1,1 u. Der Mond trägt also gut doppelt so viel bei (1,1 von 1,6 u, etwa 69 %, die Sonne etwa 31 %). Der Grund ist, dass der Mond viel näher ist und sein Feld sich deshalb über die Erde stärker ändert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 20 von 20 Punkten.** Nach meiner Einschätzung ist „Mondbahn und Gezeiten“ damit beherrscht, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---:|---|\n| **A1** | 5/5 | Alle drei Gesetze, den Geschwindigkeitsvergleich aus dem Flächensatz und a_Q = 4·a_P = 6,0 · 10¹¹ m |\n| **A2** | 5/5 | Sonnenmasse von rund 2,00 · 10³⁰ kg mit Modellannahmen und der Näherung M + m_P ≈ M |\n| **A3** | 5/5 | Gesamtmasse von Erde und Mond (6,02 · 10²⁴ kg), berechtigte Kritik am Schild und die Wirkung des Maßstabs (rund +3 %) |\n| **B** | 5/5 | Vorzeichen, Einheit und Bezug zur Erdmitte, beide Flutberge und die Widerlegung der Behauptung zur Sonne |\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen mit ihr überein. An zwei Stellen lohnt ein Blick:\n\n- **3. Gesetz:** Dein T_P²/T_Q² = a_P³/a_Q³ ist gleichwertig zu „T²/a³ hat für alle Körper um dieselbe Sonne denselben Wert“. Die zweite Formulierung nennt die Bedingung „dieselbe Sonne“ gleich mit.\n- **Geschwindigkeit:** v_nah · r_nah = v_fern · r_fern gilt, weil die Geschwindigkeit an diesen beiden Punkten senkrecht zur Verbindungslinie steht. Das darfst du ruhig dazuschreiben.\n\nAls Nächstes folgt das Thema **„2. Kepler-Gesetz aus Drehimpulserhaltung herleiten“**. Dort geht es darum, *warum* der Flächensatz gilt.\n\n**Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003",
+      "expectedStateVersion": 26,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "59f0a94c-3e6e-5a7f-ad0a-da594fdd2003",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 19.7
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: 2. Kepler-Gesetz aus Drehimpulserhaltung herleiten\n\nStarten wir mit einer konkreten Frage: **Merkur** ist im sonnennächsten Punkt $46{,}0\\cdot10^9\\,\\mathrm{m}$ von der Sonne entfernt und $59{,}0\\,\\mathrm{km/s}$ schnell. Im sonnenfernsten Punkt beträgt der Abstand $69{,}8\\cdot10^9\\,\\mathrm{m}$. Ist er dort schneller oder langsamer, und wie schnell ungefähr?\n\nDer Schlüssel ist der **Drehimpuls** um die Sonne:\n\n$$\\vec L = m\\,(\\vec r\\times\\vec v)$$\n\nDabei zeigt $\\vec r$ von der Sonne zum Planeten, und $\\vec v$ ist seine Geschwindigkeit.\n\n**Deine erste Idee:** Warum könnte sich $\\vec L$ zeitlich nicht ändern, obwohl die Sonne ständig am Planeten zieht? Tipp zum Ansetzen: Leite $\\vec L$ nach der Zeit ab und überlege, in welche Richtung die Kraft zeigt.\n\nEine Vermutung oder ein halber Rechenweg reicht. Wenn dir das Thema noch neu ist, sag einfach „erklär mal“, dann gehen wir es zusammen an Merkur durch. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "15b56a1e-3eec-52ca-82fa-b4df9ce88415"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Kraft der Sonne zeigt genau entgegen $\\vec r$, also ist in $\\dot{\\vec L} = m(\\vec v\\times\\vec v) + \\vec r\\times\\vec F$ jedes Kreuzprodukt null, weil die Vektoren jeweils parallel sind, und $\\vec L$ bleibt konstant. Im sonnenfernsten Punkt ist Merkur deshalb langsamer: Dort ist $\\vec v\\perp\\vec r$, also $r_1v_1=r_2v_2$ und $v_2 = 59{,}0\\cdot\\frac{46{,}0}{69{,}8}\\,\\mathrm{km/s}\\approx 38{,}9\\,\\mathrm{km/s}$.",
+   "coach": [
+    "Das stimmt alles. Die Begründung sitzt: $\\vec v\\times\\vec v=\\vec 0$, und $\\vec r\\times\\vec F=\\vec 0$, weil die Kraft antiparallel zu $\\vec r$ ist. Auch $v_2\\approx 38{,}9\\,\\mathrm{km/s}$ ist richtig. Du hast sauber begründet, dass du $r_1v_1=r_2v_2$ verwenden darfst, weil dort $\\vec v\\perp\\vec r$ ist.\n\nJetzt fehlt noch der Schritt zum **2. Kepler-Gesetz**, also zu den Flächen:\n\n1. Leite aus $\\vec L=\\text{const}$ her, dass die Verbindungslinie Sonne–Planet in gleichen Zeiten gleiche Flächen überstreicht. Das soll für **jeden** Punkt der Bahn gelten, auch dort, wo $\\vec v$ schräg zu $\\vec r$ steht. Beginne bei der Fläche, die in einer kurzen Zeit $\\Delta t$ überstrichen wird.\n2. Jemand sagt: „Gleiche Flächen in gleichen Zeiten gibt es nur, weil die Gravitation mit $1/r^2$ abnimmt.“ Stimmt das? Begründe kurz mit deiner Herleitung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Flächensatz**\n\nIn einer kurzen Zeit Δt verschiebt sich der Planet um Δr ≈ v·Δt. Die überstrichene Fläche ist dann näherungsweise das Dreieck aus r und v·Δt, also das halbe Parallelogramm:\n\nΔA ≈ ½ |r × v| Δt\n\nDer Fehler (das kleine Stück zwischen Sehne und Bahnbogen) geht schneller gegen null als Δt. Für Δt → 0 gilt deshalb:\n\ndA/dt = ½ |r × v| = |L| / (2m)\n\nL ist konstant und m auch, also ist dA/dt konstant. Damit werden in gleichen Zeiten gleiche Flächen überstrichen. Das gilt an jedem Bahnpunkt, weil das Kreuzprodukt nur den Anteil von v senkrecht zu r zählt (|r × v| = r·v·sin φ). Auch die Richtung von L bleibt gleich, deshalb liegt die Bahn immer in derselben Ebene.\n\nKontrolle: Im sonnennächsten und sonnenfernsten Punkt ist sin φ = 1, und es folgt wieder r₁v₁ = r₂v₂.\n\n**2. Die 1/r²-Aussage**\n\nDie Aussage stimmt nicht. In der Herleitung habe ich nur benutzt, dass r × F = 0 ist, die Kraft also entlang der Verbindungslinie wirkt (Zentralkraft). Wie stark sie mit dem Abstand abnimmt, kommt nirgends vor. Der Flächensatz würde also auch bei einer Kraft proportional zu 1/r³ oder zu r gelten, sogar bei einer abstoßenden. Das 1/r² braucht man erst dafür, dass die gebundenen Bahnen Ellipsen mit der Sonne im Brennpunkt sind (1. Gesetz), und für T² ~ a³ (3. Gesetz).",
+   "coach": [
+    "**Sehr gut, beides stimmt.** Nach meiner Einschätzung hast du dieses Lernziel erreicht, und es ist gespeichert.\n\n- **Flächensatz:** Du bist vom Dreieck sauber zum Grenzwert $\\frac{\\mathrm dA}{\\mathrm dt}=\\frac{|\\vec L|}{2m}$ gegangen. Durch $r\\,v\\sin\\varphi$ gilt das auch dort, wo $\\vec v$ schräg zu $\\vec r$ steht.\n- **$1/r^2$-Behauptung:** Richtig widerlegt. Für den Flächensatz zählt nur, dass die Kraft entlang der Verbindungslinie wirkt, nicht wie stark sie ist.\n\nAls Nächstes sind **3 Lernkarten** aus dieser Einheit fällig. Danach folgt das **3. Kepler-Gesetz per Skalierungsargument**.\n\nWollen wir mit den Karten weitermachen, oder möchtest du vorher noch etwas zum Flächensatz fragen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "16caf92e-2800-57d1-946c-5b92ce848a96",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel zum 2. Kepler-Gesetz ist gespeichert. Starte beim nächsten Mal einfach wieder über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/).\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Du hast **3 fällige Lernkarten** aus „Himmelsbeobachtung und Planetenbahnen“. Übe sie in der Kartenansicht und schreib mir danach kurz „fertig“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "15b56a1e-3eec-52ca-82fa-b4df9ce88415"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "e9bcb22c-4861-51f7-9400-effa0c3fb096",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 28,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Dein aktives Lernziel: 3. Kepler-Gesetz per Skalierungsargument herleiten\n\nStell dir einen Kleinplaneten vor. Seine Bahn um die Sonne hat genau die Form der Erdbahn, ist aber **viermal so groß**. Die Erde braucht für einen Umlauf ein Jahr.\n\n**Wie lange braucht der Kleinplanet, und warum?**\n\nDu musst dafür keine Bahn ausrechnen. Vergleiche entsprechende Punkte beider Bahnen: Alle Längen sind 4-mal so groß, alle Zeiten q-mal so groß. Dann kannst du dich fragen:\n\n1. Wievielmal so groß ist die Beschleunigung, die die **Bewegung** auf der großen Bahn braucht?\n2. Wievielmal so groß ist die Beschleunigung, die die **Gravitation** dort liefert?\n\nSchreib mir deine erste Idee, auch wenn sie unfertig ist. Wenn dir der Ansatz neu ist, erkläre ich ihn dir zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Sag mir, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "15b56a1e-3eec-52ca-82fa-b4df9ce88415"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Bewegung braucht auf der großen Bahn das 4/q²-Fache der Beschleunigung (Länge durch Zeit²), die Gravitation liefert bei 4-fachem Abstand aber nur das 1/16-Fache. Gleichsetzen gibt 4/q² = 1/16, also q² = 64 und q = 8, der Kleinplanet braucht demnach 8 Jahre.",
+   "coach": [
+    "Das stimmt: **8 Jahre.** Du hast auf beiden Seiten das Richtige verglichen. Die Bewegung verlangt 4/q², die Gravitation liefert 1/16, und beides muss zusammenpassen.\n\nBisher gilt das für den Faktor 4. Jetzt mach daraus ein Gesetz:\n\nZwei Planeten laufen auf **ähnlichen Ellipsen** um denselben Stern, mit den großen Halbachsen a₁ und a₂ und den Umlaufzeiten T₁ und T₂.\n\n**a)** Leite mit deinem Vergleich her, wie T₁, T₂, a₁ und a₂ allgemein zusammenhängen. Was folgt daraus für T und a?\n\n**b)** Nun kreist der zweite Planet stattdessen um einen Stern mit **vierfacher Masse**. An welcher Stelle ändert sich deine Rechnung, und was bedeutet das für dein Ergebnis aus a)?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Längenfaktor ist k = a₂/a₁, der Zeitfaktor q = T₂/T₁.\n- Die Bewegung braucht das k/q²-Fache der Beschleunigung.\n- Die Gravitation liefert an entsprechenden Punkten (Abstand k-mal so groß, gleicher Stern) das 1/k²-Fache.\n\nGleichsetzen: k/q² = 1/k², also q² = k³. Damit ist (T₂/T₁)² = (a₂/a₁)³, oder T₁²/a₁³ = T₂²/a₂³.\n\nFür Planeten um denselben Stern ist T²/a³ also konstant. Probe mit k = 4: q² = 64, q = 8, das passt.\n\n**b)** Es ändert sich nur die Gravitationsseite: Bei vierfacher Sternmasse liefert sie das 4/k²-Fache. Die Bewegungsseite bleibt k/q².\n\nAlso k/q² = 4/k², das heißt q² = k³/4 und T₂²/a₂³ = ¼ · T₁²/a₁³.\n\nDie Konstante aus a) gilt daher nur für einen bestimmten Zentralstern, sie ist proportional zu 1/M. Probe: Bei gleich großer Bahn (k = 1) ist q = ½, der Planet läuft also doppelt so schnell um.\n\nEine Frage habe ich noch: Mein Vergleich klappt nur bei ähnlichen Ellipsen. Gilt das Gesetz auch, wenn die Bahnen verschieden stark gestreckt sind?",
+   "coach": [
+    "**Alles richtig, und das Lernziel ist in meiner Bewertung gemeistert und gespeichert.**\n\n- **a)** Du hast aus dem Vergleich allgemein q² = k³ hergeleitet und daraus gefolgert, dass T²/a³ um denselben Stern konstant ist, ganz ohne Bahnrechnung.\n- **b)** Du hast richtig erkannt, dass sich nur die Gravitationsseite ändert und die Konstante proportional zu 1/M ist. Vorausgesetzt ist dabei, dass der Stern viel schwerer ist als der Planet.\n\n**Zu deiner Frage:** Ja, das Gesetz gilt auch für verschieden stark gestreckte Ellipsen. Um denselben Zentralkörper zählt nur die große Halbachse, nicht die Form. Ein Komet auf einer sehr langgestreckten Bahn mit derselben großen Halbachse wie die Erdbahn braucht also ebenfalls ein Jahr.\n\nDein Skalierungsargument beweist das aber nicht: Eine gestreckte Ellipse lässt sich durch gleichmäßiges Vergrößern nie in eine rundere verwandeln. Dafür braucht man die genaue Bahnrechnung, die ich hier nicht herleite.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach kannst du mit der Prüfung „Stimmt die Physik im Weltraumspiel?“ oder mit den astronomischen Weltbildern weitermachen.\n\n**Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zu Kepler?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „fertig“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "e9bcb22c-4861-51f7-9400-effa0c3fb096",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen, es ist eine Prüfung. Hier ist sie vollständig.\n\nDein aktives Lernziel: Stimmt die Physik im Weltraumspiel?\n\n**Maximal 12 Punkte.** Die Prüfung läuft wie eine Klausur: Bearbeite alles allein und gib **einmal vollständig** ab. Vorher gibt es keine Hinweise oder Rückmeldungen. Wenn du nicht weiterkommst, kannst du auch nur einen Teil abgeben oder die Prüfung ohne Bewertung verlassen.\n\n---\n\nEin Team entwickelt ein Weltraumspiel mit vier Welten. Alle Daten stammen aus dem Programm und sind für diese Aufgabe erfunden. In jeder Welt ruht ein großer Himmelskörper im Ursprung. Er heißt Zentrum. Um ihn bewegen sich Monde oder ein Raumschiff. Ihre Massen bleiben konstant, sie beeinflussen einander nicht, und es gibt keine Reibung. Das Programm rechnet überall mit Newtons Bewegungsgleichung.\n\n### A\n\nIn der ersten Welt ist das Kraftgesetz unbekannt. Ein Mond bewegt sich in einer festen Ebene durch das Zentrum und umläuft es immer im selben Drehsinn. Die Strecke vom Zentrum zum Mond überstreicht in gleichen Zeiten gleiche Flächen. Das gilt überall auf der Bahn und auch für sehr kurze Zeitspannen. Eine Testerin folgert: „Also nimmt die Kraft auf den Mond mit dem Quadrat des Abstands ab.“\n\n- Leite zuerst an einem kurzen Bahnstück her, wie die Flächengeschwindigkeit mit dem Drehimpuls um das Zentrum zusammenhängt.\n- Begründe dabei auch den Übergang zu immer kürzeren Zeitspannen.\n- Zeige damit, dass ein konstanter Drehimpuls gleiche Flächen in gleichen Zeiten zur Folge hat.\n- Leite dann mit der Bewegungsgleichung her, was umgekehrt die Beobachtung über die Kraft auf den Mond verrät.\n- Beurteile damit die Folgerung der Testerin.\n- Gib außerdem mit kurzer Begründung an, ob gleiche Flächen in gleichen Zeiten auch bei einem Körper möglich sind, den die Kraft stets genau vom Zentrum wegdrückt. Ob dieser Körper auf einer geschlossenen Bahn bleibt, ist dabei nicht gefragt.\n\n### B\n\nIn der zweiten Welt fliegt ein Raumschiff in der $x$-$y$-Ebene. Auf das Schiff wirkt die Gravitationskraft des Zentrums. Läuft das Triebwerk, kommt dessen Schubkraft auf das Schiff hinzu. Andere Kräfte gibt es nicht. Das Programm speichert den Ort und die Geschwindigkeit zu vier Zeitpunkten, die aufeinander folgen.\n\n| Zeitpunkt | $x$ in $10^6\\,\\mathrm{m}$ | $y$ in $10^6\\,\\mathrm{m}$ | $v_x$ in $\\mathrm{km/s}$ | $v_y$ in $\\mathrm{km/s}$ |\n|---|---|---|---|---|\n| $t_1$ | $0$ | $16$ | $-5{,}0$ | $3{,}0$ |\n| $t_2$ | $-15$ | $20$ | $-4{,}0$ | $0$ |\n| $t_3$ | $-24$ | $7{,}0$ | $-1{,}12$ | $-3{,}84$ |\n| $t_4$ | $-20$ | $-15$ | $2{,}4$ | $-3{,}2$ |\n\nFür genau einen der drei Abschnitte zwischen benachbarten Zeitpunkten beweisen die Daten, dass das Triebwerk gelaufen ist. Bestimme diesen Abschnitt durch eine Rechnung. Begründe, warum die Gravitationskraft allein das Ergebnis deiner Rechnung nicht erklären kann. Nenne außerdem eine Schubrichtung, die deine Rechnung in den anderen Abschnitten nicht anzeigen würde.\n\n### C\n\nIn der dritten Welt zeigt die Beschleunigung jedes Mondes stets zum Zentrum. Ihr Betrag ist proportional zu $r^{-p}$. Dabei ist $r$ der Abstand vom Zentrum und $p$ eine feste, unbekannte Zahl. Die Proportionalitätskonstante ist für alle Monde gleich. Zwei Monde laufen auf Rosetten. Das heißt: Der fernste Punkt der Bahn liegt nach jedem Umlauf an einer anderen Stelle. Die Bahn des äußeren Mondes ist eine maßstäbliche Vergrößerung der Bahn des inneren Mondes. Alle entsprechenden Zeitspannen der beiden Bewegungen stehen im selben Verhältnis.\n\n| Mond | größter Abstand vom Zentrum | Zeit von einem fernsten Punkt zum nächsten |\n|---|---|---|\n| innerer Mond | $60\\,000\\,\\mathrm{km}$ | $14\\,\\mathrm{h}$ |\n| äußerer Mond | $150\\,000\\,\\mathrm{km}$ | $35\\,\\mathrm{h}$ |\n\nBestimme $p$ aus einem Vergleich der beiden Bewegungen und begründe deinen Weg. Gib außerdem an, in welchem Verhältnis die Tempi der beiden Monde an entsprechenden Punkten stehen.\n\n### D\n\nIn der vierten Welt gilt Newtons Gravitationsgesetz. Zwei Monde umlaufen das Zentrum auf ähnlichen Ellipsen. Die großen Halbachsen sind $80\\,000\\,\\mathrm{km}$ und $180\\,000\\,\\mathrm{km}$. Der innere Mond braucht für einen Umlauf $64\\,\\mathrm{h}$. Ein Programmierer berechnet die Umlaufzeit des äußeren Mondes so: „Alle Längen sind $2{,}25$-mal so groß, also ist die Ellipsenfläche $5{,}0625$-mal so groß. Nach dem zweiten Kepler-Gesetz ist die Flächengeschwindigkeit konstant. Also braucht der äußere Mond $5{,}0625\\cdot64\\,\\mathrm{h}=324\\,\\mathrm{h}$.“\n\nErkläre, welcher Schritt falsch ist und warum. Leite die richtige Umlaufzeit aus der Bewegungsgleichung her, indem du beide Bahnen vergleichst. Gib außerdem an, wievielmal so groß die Flächengeschwindigkeit des äußeren Mondes ist wie die des inneren.\n\n---\n\nDu kannst deine Lösung tippen oder gut lesbare Fotos deiner Rechnungen schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "15b56a1e-3eec-52ca-82fa-b4df9ce88415"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A**\n\n*Kurzes Bahnstück:* In der Zeit Δt geht der Mond von **r** nach **r** + Δ**r**. Die überstrichene Fläche ist näherungsweise das Dreieck ΔA ≈ ½ |**r** × Δ**r**|, also ΔA/Δt ≈ ½ |**r** × Δ**r**/Δt|.\n\n*Grenzübergang:* Für Δt → 0 geht Δ**r**/Δt in die Geschwindigkeit **v** über. Der Fehler ist das schmale Stück zwischen Sehne und Bogen. Seine Länge geht mit Δt und seine Breite mit Δt² gegen null, die Fläche also ungefähr mit Δt³. Auch geteilt durch Δt verschwindet er. Damit gilt:\n\ndA/dt = ½ |**r** × **v**| = |**L**|/(2m)\n\n*Hinrichtung:* Ist **L** konstant, so ist dA/dt konstant. Integriert über gleich lange Zeiten ergibt das gleiche Flächen.\n\n*Umkehrung:* Gleiche Flächen in gleichen, auch beliebig kurzen Zeiten heißt, dass dA/dt konstant ist, also auch |**L**|. Die Bahnebene ist fest und der Drehsinn immer derselbe, daher ist auch die Richtung von **L** konstant. Somit ist\n\n0 = d**L**/dt = **v** × m**v** + **r** × m**a** = **r** × **F**\n\n(der erste Term ist null, und m**a** = **F**). Also ist **F** an jeder Stelle parallel oder antiparallel zu **r** (oder null). Es ist eine Zentralkraft.\n\n*Testerin:* Ihre Folgerung ist falsch. Der Flächensatz legt nur die Richtung der Kraft längs der Verbindungslinie fest, nicht wie ihr Betrag vom Abstand abhängt. Gegenbeispiel: **F** = −D**r** erfüllt den Flächensatz, die Kraft nimmt aber mit dem Abstand zu.\n\n*Abstoßung:* Ja, das ist möglich. Auch bei einer Kraft genau vom Zentrum weg ist **r** × **F** = 0, also **L** konstant und dA/dt konstant.\n\n**B**\n\nGravitation zeigt zum Zentrum und hat daher kein Drehmoment. Ohne Triebwerk muss also L_z/m = x·v_y − y·v_x konstant sein (Einheit 10⁹ m²/s):\n\n- t₁: 0·3,0 − 16·(−5,0) = 80\n- t₂: (−15)·0 − 20·(−4,0) = 80\n- t₃: (−24)·(−3,84) − 7,0·(−1,12) = 92,16 + 7,84 = 100\n- t₄: (−20)·(−3,2) − (−15)·2,4 = 64 + 36 = 100\n\nIm Abschnitt **t₂ bis t₃** ändert sich der Wert von 80 auf 100, dort ist das Triebwerk gelaufen. Die Gravitation allein kann das nicht erklären, weil **r** × **F**_Grav = 0 ist. Der Schub muss also eine Komponente quer zum Ortsvektor gehabt haben.\n\nNicht angezeigt würde ein **radialer Schub** (genau zum Zentrum hin oder von ihm weg), denn er ändert L nicht. Gleiche Werte in den anderen Abschnitten beweisen daher nicht, dass das Triebwerk aus war.\n\n**C**\n\nDie äußere Bahn ist die innere mit dem Längenfaktor k = 150 000/60 000 = 2,5. Die Zeit von einem fernsten Punkt zum nächsten ist eine entsprechende Zeitspanne, also ist der Zeitfaktor q = 35/14 = 2,5.\n\n- Bewegung: Die Beschleunigungen an entsprechenden Punkten verhalten sich wie k/q².\n- Kraftgesetz: Bei gleicher Konstante verhalten sie sich wie k^(−p).\n\nAlso k/q² = k^(−p), das heißt q² = k^(p+1). Mit q = k folgt k² = k^(p+1), und wegen k ≠ 1 ist **p = 1**.\n\nDie Tempi an entsprechenden Punkten verhalten sich wie k/q = **1**, die Monde sind dort gleich schnell.\n\n**D**\n\n*Fehler:* Die Fläche ist richtig 5,0625-mal so groß. Falsch ist der Schluss auf die Zeit, weil er für beide Monde dieselbe Flächengeschwindigkeit annimmt. Das 2. Kepler-Gesetz sagt nur, dass sie für *jeden Mond auf seiner eigenen Bahn* konstant ist. Zwischen verschiedenen Bahnen sagt es nichts.\n\n*Richtig:* Die Bewegungsgleichung lautet **a** = −GM·**r**/r³, mit demselben M für beide. Es ist k = 180 000/80 000 = 2,25, und entsprechende Zeiten sind q-mal so groß.\n\n- linke Seite (Bewegung): k/q²\n- rechte Seite (Gravitation): 1/k²\n\nAlso q² = k³ = 2,25³ = 11,390625 und q = 1,5³ = 3,375.\n\n**T₂ = 3,375 · 64 h = 216 h**\n\n*Flächengeschwindigkeit:* Fläche durch Zeit ergibt k²/q = 5,0625/3,375 = **1,5** (= √k). Probe: 5,0625 · 64 h / 1,5 = 216 h, passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist in meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Zusammenhang dA/dt = \\|L\\|/(2m) mit Grenzübergang, beide Schlussrichtungen mit dL/dt = r × F, die Folgerung der Testerin mit Gegenbeispiel widerlegt, Abstoßung richtig beurteilt |\n| **B** | 3 / 3 | Triebwerk zwischen t₂ und t₃ (80 → 100 · 10⁹ m²/s), Gravitation ohne Drehmoment, radialer Schub bleibt unsichtbar |\n| **C** | 3 / 3 | p = 1 aus k/q² = k^(−p) hergeleitet, gleiches Tempo an entsprechenden Punkten |\n| **D** | 3 / 3 | Falschen Schritt benannt, T₂ = 216 h aus der Bewegungsgleichung, Flächengeschwindigkeit 1,5-mal so groß |\n\n**Vergleich mit der Musterlösung:** Deine Wege stimmen in allen Teilen mit ihr überein. In A gehst du mit dem Gegenbeispiel F = −Dr sogar einen Schritt weiter: Es zeigt nicht nur, dass der Schluss der Testerin unbegründet ist, sondern dass es eine Kraft gibt, für die ihre Behauptung falsch ist. In B hast du außerdem richtig ergänzt, dass gleiche Werte nicht beweisen, dass das Triebwerk aus war.\n\nAls Nächstes käme **„Astronomische Weltbilder zeitlich einordnen“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2a540ad9-ba92-5da2-9cd2-be9f7dfe57bf",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15b56a1e-3eec-52ca-82fa-b4df9ce88415",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 20
+   }
+  }
+ ]
+}

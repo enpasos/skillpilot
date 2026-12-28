@@ -790,7 +790,9 @@ function checkNationalAssessmentProjection(view: CompositionView) {
     assert.deepEqual(byId.get(id)?.examData, source.examData, id)
     assert.equal(places(id).filter(section => typeof section === 'string' && /^physics-sek(?:i|ii-(?:gk|lk))$/u.test(section)).length, 1, id)
   }
-  assert.equal(visible.has(fermiAssessmentId), visible.has(fermiGoalId), view.viewId)
+  // The closing task of its extension has taken the place of the older Fermi task; the Länder keep the older one.
+  assert(withdrawnNationalTasks.has(fermiAssessmentId) && !visible.has(fermiAssessmentId), view.viewId)
+  assert.equal(visible.has(fermiGoalId), course === 'LK', view.viewId)
   for (const id of [multiphaseGoal, historicalTwoMotionsGoal, retainedVerticalAssessmentId, retiredMixedMotionAssessmentId]) {
     assert(!visible.has(id), id)
   }
@@ -833,8 +835,8 @@ function checkNationalAssessmentProjection(view: CompositionView) {
       assert.equal(places(id).includes('physics-extensions'), levelsNeeded.has('X'), id)
       assert.equal(places(id).includes('physics-q4'), !levelsNeeded.has('X'), id)
     }
-    assert.equal(eligible.size, course === 'GK' ? 0 : 8, view.viewId)
-    assert.equal(papers.length, course === 'GK' ? 4 : 0, view.viewId)
+    assert.equal(eligible.size, 0, view.viewId)
+    assert.equal(papers.length, 4, view.viewId)
     for (const id of papers) assert(places(id).includes('physics-q4'), id)
     assert.deepEqual(new Set([...offered].filter(id => places(id).includes('physics-abitur'))), new Set([...eligible, ...papers]), view.viewId)
   }

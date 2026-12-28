@@ -116,7 +116,7 @@ class MotionCardCourseIntegrationTest extends ClaudeV1CompletionRouteTestSupport
         var ids = batch.cards().stream().map(VerifiedRecallPromptCard::cardId).toList();
         assertThat(ids).containsExactlyInAnyOrderElementsOf(CARDS);
         assertThat(batch.eligibleCards()).isEqualTo(4);
-        assertThat(batch.totalCards()).isEqualTo(72);
+        assertThat(batch.totalCards()).isEqualTo(88);
         var request = new VerifiedRecallBatchAnswerRequest(DECK, batch.configuredBatchSize(), ids, batch.issuedAt());
         var results = new VerifiedRecallBatchResultRequest(DECK, batch.configuredBatchSize(), ids, batch.issuedAt(),
                 ids.stream().map(id -> new VerifiedRecallBatchCardResult(id, true)).toList());

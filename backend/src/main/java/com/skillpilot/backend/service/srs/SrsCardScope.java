@@ -106,7 +106,8 @@ public record SrsCardScope(boolean wholeDeck, Set<String> cards, Set<String> joi
 
     /**
      * A shared deck grows with every course that uses it. A card none of whose goals occurs in the learner's
-     * curriculum, not even as a preparation, is neither asked nor counted there. A card without a goal stays.
+     * curriculum, not even as a preparation that a goal of the course needs, is neither asked nor counted there.
+     * A card without a goal stays.
      */
     public SrsCardScope withinCurriculum(Set<String> goals) {
         return new SrsCardScope(wholeDeck, cards, jointOrigins, countedOrigins, preparations,

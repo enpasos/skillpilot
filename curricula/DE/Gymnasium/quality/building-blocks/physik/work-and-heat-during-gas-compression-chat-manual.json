@@ -1,0 +1,1951 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "0753afd3-4bb2-54eb-b9c2-bbbd77df2f10",
+ "label": "work-and-heat-during-gas-compression",
+ "title": "Arbeit und Wärme beim Verdichten eines Gases",
+ "taskId": "cc2f2c29-48d1-57b7-a90d-949cd1f885a8",
+ "contentSha256": "sha256:f532e374c782fc76e0b8ffa0ca085c9bdf9599ac5293458cd1a24f1115e7d7ad",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:adf5faf445dbe0bd9ba344c1d6239d87e89da4956024d1a5490d93690acd86f9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-cc27972b",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "locating-signals-in-an-mri-scanner",
+   "work-and-heat-during-gas-compression",
+   "the-lifetime-and-fate-of-a-star",
+   "from-an-oscillating-circuit-to-a-transmitting-aerial"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-cc27972b/manual/walk-manual-transcript-71.json",
+   "finalSha256": "sha256:37dc58a8543fc60322f4cb83e78dcb800f9d4c50d731ce8158ef945b32cd6a2c",
+   "sha256": "sha256:f322f4ed30919d5f21ec25d5f422a4c6ff5c081257a2ebd575d145367da46148",
+   "bytes": 269517,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 122,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+     "completed": true,
+     "turn": 13,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fb73c94b-6a23-5351-8fef-db2c2533e361",
+     "completed": true,
+     "turn": 17,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7982cd8e-2151-59e7-858d-c1361c5d249e",
+     "completed": true,
+     "turn": 21,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+     "completed": true,
+     "turn": 27,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "23c5382a-4b0f-5715-84b5-cf87b8323152",
+     "completed": true,
+     "turn": 29,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7fe3022f-fad0-5f41-af1c-d55ff214ebc6",
+     "completed": true,
+     "turn": 32,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 6,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 24,
+   "conversation": 3,
+   "stoppedAtGoalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+   "masteredBlockGoals": 3,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 25,
+   "newLearningSession": true,
+   "resumedAtGoalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cc2f2c29-48d1-57b7-a90d-949cd1f885a8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:343bf4a913c7e4d6aabccd9f432adeb5570620b6202be8fd11c4d7bb5486a0a5",
+    "rubricRevision": "sha256:4ce6a133ce6e26f3f98e55ae95e1f27a57fc1d24e127188934d499a96134d37d",
+    "fingerprint": "sha256:987a8aa1a5579c88fee4ccae1ac3b45d9c2e0e5ea1462d6e0e88355ea2b9815c",
+    "passedAt": "2026-12-28T02:30:13.587347Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 33,
+   "taskCoverage": 1,
+   "handedInTurn": 34,
+   "evaluatedInTurn": 34,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 34,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 34,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:343bf4a913c7e4d6aabccd9f432adeb5570620b6202be8fd11c4d7bb5486a0a5",
+    "rubricRevision": "sha256:4ce6a133ce6e26f3f98e55ae95e1f27a57fc1d24e127188934d499a96134d37d",
+    "fingerprint": "sha256:987a8aa1a5579c88fee4ccae1ac3b45d9c2e0e5ea1462d6e0e88355ea2b9815c",
+    "passedAt": "2026-12-28T02:30:13.587347Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+   "toTitle": "Stabilität astronomischer Objekte beurteilen",
+   "to": {
+    "block": "the-lifetime-and-fate-of-a-star",
+    "unitId": "00cede0f-40c4-59bc-b956-c557c1f7fd86"
+   },
+   "turn": 35,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 15,
+   "goalId": "fb73c94b-6a23-5351-8fef-db2c2533e361",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 19,
+   "goalId": "7982cd8e-2151-59e7-858d-c1361c5d249e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 23,
+   "goalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 28,
+   "goalId": "23c5382a-4b0f-5715-84b5-cf87b8323152",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 30,
+   "goalId": "7fe3022f-fad0-5f41-af1c-d55ff214ebc6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3
+  },
+  {
+   "turn": 33,
+   "goalId": "cc2f2c29-48d1-57b7-a90d-949cd1f885a8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  },
+  {
+   "turn": 35,
+   "goalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 4
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:24:46.914Z",
+   "endedAt": "2026-12-28T02:27:18.137Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:27:18.915Z",
+   "endedAt": "2026-12-28T02:30:38.319Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "cd1903a5-d70a-5320-9124-b6b24917ba14": "Zustandsgrößen und ideales Gasgesetz anwenden",
+  "fb73c94b-6a23-5351-8fef-db2c2533e361": "Isochore, isobare und isotherme Zustandsänderungen berechnen",
+  "7982cd8e-2151-59e7-858d-c1361c5d249e": "Prozessarbeit bei Volumenänderungen bestimmen",
+  "93ece389-78c5-5141-9ef1-c68bd558306e": "Wärmemengen mit C_V und C_P berechnen",
+  "23c5382a-4b0f-5715-84b5-cf87b8323152": "Ersten Hauptsatz in Prozessen quantitativ bilanzieren",
+  "7fe3022f-fad0-5f41-af1c-d55ff214ebc6": "Adiabatische Zustandsänderungen",
+  "cc2f2c29-48d1-57b7-a90d-949cd1f885a8": "Ein Luftzylinder als Energiespeicher",
+  "da3169ae-c72a-5782-ad95-408167a5c6da": "Stabilität astronomischer Objekte beurteilen",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "946ecf7b-0fcf-5776-9fb6-d397423c2f12": "Hauptreihenzeiten mit der Masse-Leuchtkraft-Beziehung abschätzen"
+ },
+ "cost": {
+  "coachUsd": 1.6745,
+  "learnerUsd": 0.2137,
+  "totalUsd": 1.8882
+ },
+ "startedAt": "2026-12-28T02:24:46.914Z",
+ "finishedAt": "2026-12-28T02:30:38.319Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zustandsgrößen und ideales Gasgesetz anwenden\n\nJetzt geht es um die Frage, wie viel Gas in einem Behälter steckt. Dafür verknüpft das ideale Gasgesetz $pV=nRT$ Druck, Volumen, Stoffmenge und absolute Temperatur.\n\nDu bist sicher im Rechnen, deshalb schlage ich direkt eine Anwendung vor. Wenn du lieber erst eine Erklärung möchtest, sag es einfach.\n\n### Wie viel Luft steckt im Reifen?\n\nBehandle Luft als ideales Gas mit $R=8{,}314\\,\\mathrm{J/(mol\\,K)}$. Alle Drücke sind Absolutdrücke, keine Überdrücke. Ein Liter ist $1\\,\\mathrm{L}=10^{-3}\\,\\mathrm{m^3}$.\n\n**a)** Ein Autoreifen hat innen das Volumen $30\\,\\mathrm{L}$. Die Luft darin hat $15\\,^\\circ\\mathrm{C}$ und den Druck $3{,}2\\cdot10^5\\,\\mathrm{Pa}$. Berechne die Stoffmenge der Luft.\n\n**b)** Du pumpst Luft nach, bis der Druck $3{,}6\\cdot10^5\\,\\mathrm{Pa}$ beträgt. Volumen und Temperatur bleiben gleich. Erkläre mit den Teilchen, warum der Druck steigt. Berechne, wie viel Mol Luft dazugekommen sind.\n\n**c)** Lina rechnet für einen prall aufgepumpten Fahrradreifen. Er enthält $0{,}30\\,\\mathrm{mol}$ Luft in $1{,}5\\,\\mathrm{L}$ bei $15\\,^\\circ\\mathrm{C}$. Sie erhält $p\\approx2{,}5\\cdot10^4\\,\\mathrm{Pa}$. Der Luftdruck außen beträgt $1{,}0\\cdot10^5\\,\\mathrm{Pa}$. Begründe ohne neue Rechnung, warum ihr Ergebnis nicht stimmen kann. Zeige dann mit einer Rechnung, welcher Fehler beim Einsetzen ihr Ergebnis erklären kann. Berechne auch den richtigen Druck.\n\n**d)** Der Autoreifen aus a) enthält wieder $4{,}0\\,\\mathrm{mol}$ Luft in $30\\,\\mathrm{L}$. Nach einer Fahrt beträgt der Druck $3{,}5\\cdot10^5\\,\\mathrm{Pa}$. Bestimme die Temperatur der Luft und prüfe, ob sie plausibel ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da3169ae-c72a-5782-ad95-408167a5c6da"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zustandsgrößen und ideales Gasgesetz anwenden\n\nEs gehört zum Abschnitt über Arbeit und Wärme beim Verdichten eines Gases. Bevor es um Arbeit und Wärme geht, brauchst du eine Beziehung, die den Zustand des Gases beschreibt.\n\n**Stell dir eine Fahrradpumpe vor:** Du hältst die Öffnung zu und drückst den Kolben langsam hinein, bis die Luft nur noch das halbe Volumen hat. Die Temperatur bleibt dabei gleich, und es entweicht keine Luft.\n\n**Was passiert deiner Meinung nach mit dem Druck, und wie erklärst du das mit den Luftteilchen?**\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, sag einfach „erklär es mir“, dann gehen wir die vier Größen und \\(pV = nRT\\) zuerst gemeinsam an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da3169ae-c72a-5782-ad95-408167a5c6da"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Druck verdoppelt sich, weil gleich viele Teilchen jetzt nur noch halb so viel Platz haben. Da sie bei gleicher Temperatur im Mittel gleich schnell sind, stoßen sie doppelt so oft gegen die Wände.",
+   "coach": [
+    "**Richtig, und gut begründet.** Gleich viele Teilchen auf halbem Raum treffen jedes Wandstück bei gleicher mittlerer Geschwindigkeit doppelt so oft, also verdoppelt sich der Druck. Das passt zu \\(pV = nRT\\): Bleiben \\(n\\) und \\(T\\) gleich, bleibt auch das Produkt \\(pV\\) gleich.\n\nJetzt rechnest du selbst. Behandle die Luft als ideales Gas mit \\(R = 8{,}314\\,\\mathrm{J/(mol\\,K)}\\). Es ist \\(1\\,\\mathrm{L} = 10^{-3}\\,\\mathrm{m^3}\\).\n\n**Wie viel Luft steckt im Reifen?**\nEin Autoreifen hat innen das Volumen \\(30\\,\\mathrm{L}\\). Die Luft darin hat \\(15\\,^\\circ\\mathrm{C}\\) und den Absolutdruck \\(3{,}2\\cdot 10^5\\,\\mathrm{Pa}\\).\n\n1. Berechne die Stoffmenge der Luft.\n2. Zeige mit den Einheiten, dass wirklich Mol herauskommt.\n3. Begründe mit einem kurzen Überschlag, ob die Größenordnung deines Ergebnisses plausibel ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stoffmenge**\n\nIch rechne zuerst in SI-Einheiten um: V = 30 L = 0,030 m³ und T = 15 + 273,15 = 288,15 K.\n\npV = nRT, also n = pV / (RT)\n\nn = (3,2·10⁵ Pa · 0,030 m³) / (8,314 J/(mol·K) · 288,15 K)\nn = 9600 J / 2396 J/mol ≈ **4,0 mol**\n\n**2. Einheiten**\n\nPa · m³ = (N/m²) · m³ = N·m = J\nIm Nenner: J/(mol·K) · K = J/mol\nAlso J / (J/mol) = mol.\n\n**3. Überschlag**\n\nEin Mol Gas nimmt bei etwa 1 bar und Raumtemperatur ungefähr 24 L ein. Bei 3,2 bar sind es nur etwa 24 L / 3,2 = 7,5 L. In 30 L passen also 30 / 7,5 = 4 mol. Das passt zum Ergebnis.",
+   "coach": [
+    "**Alle drei Teile stimmen.**\n\n- **Stoffmenge:** Du hast Volumen und Temperatur sauber umgerechnet und \\(n \\approx 4{,}0\\,\\mathrm{mol}\\) richtig bestimmt.\n- **Einheiten:** Deine Herleitung von \\(\\mathrm{Pa \\cdot m^3 = J}\\) bis zum Mol ist lückenlos.\n- **Überschlag:** Über das Volumen je Mol bei 3,2 bar prüfst du das Ergebnis, ohne die Rechnung einfach zu wiederholen.\n\nZusammen mit deiner Teilchenerklärung zum halbierten Volumen ist das Lernziel „Zustandsgrößen und ideales Gasgesetz anwenden“ nach meiner Einschätzung erreicht und gespeichert.\n\nIn dieser Einheit sind **5 Karteikarten fällig**. Danach käme als nächstes Thema „Isochore, isobare und isotherme Zustandsänderungen berechnen“.\n\n**Möchtest du jetzt mit den Karten weitermachen?** Du kannst auch erst noch Fragen zum Gasgesetz stellen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cd1903a5-d70a-5320-9124-b6b24917ba14",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fb73c94b-6a23-5351-8fef-db2c2533e361"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Übung mit deinen **5 fälligen Karten** zu „Arbeit und Wärme beim Verdichten eines Gases“ ist gestartet. Beantworte und bewerte die Karten direkt im Kartenfenster.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit den isochoren, isobaren und isothermen Zustandsänderungen weiter. Falls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "0753afd3-4bb2-54eb-b9c2-bbbd77df2f10",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 17,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Isochore, isobare und isotherme Zustandsänderungen berechnen\n\nBisher hast du einen Zustand mit \\(pV = nRT\\) beschrieben. Jetzt geht es darum, was beim **Übergang** von einem Zustand in einen anderen passiert, wenn die Stoffmenge gleich bleibt.\n\n**Stell dir eine verschlossene Spritze mit Luft vor**, die du langsam in warmes Wasser legst:\n\n1. Einmal ist der Kolben **festgeklemmt**.\n2. Einmal kann der Kolben **frei und reibungsfrei gleiten**, und außen drückt nur die Luft.\n\n**Welche Größe bleibt jeweils gleich, was ändert sich, und wie hängt das mit \\(pV = nRT\\) zusammen?**\n\nEine erste Idee reicht. Wenn du die drei Fälle (isochor, isobar, isotherm) lieber erst an einem Beispiel erklärt bekommen möchtest, sag „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fb73c94b-6a23-5351-8fef-db2c2533e361"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fb73c94b-6a23-5351-8fef-db2c2533e361",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 23
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb73c94b-6a23-5351-8fef-db2c2533e361",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da3169ae-c72a-5782-ad95-408167a5c6da"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fb73c94b-6a23-5351-8fef-db2c2533e361",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb73c94b-6a23-5351-8fef-db2c2533e361",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Bei festgeklemmtem Kolben bleibt das Volumen gleich (isochor), also steigen mit der Temperatur der Druck (p/T = nR/V = konstant). Beim frei gleitenden Kolben bleibt der Druck gleich dem Außendruck (isobar), dafür wächst das Volumen proportional zur Temperatur in Kelvin (V/T = nR/p = konstant).",
+   "coach": [
+    "**Beides stimmt, und du hast es direkt aus \\(pV = nRT\\) begründet.** Bei festem \\(V\\) ist \\(p/T\\) konstant, bei festem \\(p\\) ist es \\(V/T\\). Offen sind noch der isotherme Fall und das Rechnen.\n\n**Drei Schritte und zurück zum Anfang**\nIn einem Modellmotor ist eine feste Stoffmenge eines idealen Gases eingeschlossen. Das Gas durchläuft nacheinander die Zustände P, Q und R und kehrt dann zu P zurück.\n\n| Zustand | \\(V\\) in \\(\\mathrm{cm^3}\\) | \\(p\\) in \\(10^5\\,\\mathrm{Pa}\\) | \\(T\\) in \\(\\mathrm{K}\\) |\n|---|---|---|---|\n| P | 400 | 1,50 | 300 |\n| Q | 400 | 2,00 | gesucht |\n| R | gesucht | 2,00 | 300 |\n\nIn jedem der drei Schritte bleibt eine der Größen \\(V\\), \\(p\\) und \\(T\\) durchgehend fest.\n\n- **a)** Gib für jeden Schritt (P→Q, Q→R, R→P) an, welche Größe fest bleibt und wie der Schritt heißt.\n- **b)** Berechne die beiden gesuchten Werte und begründe jeweils, welcher Zusammenhang dabei konstant ist.\n- **c)** Prüfe dein \\(V_R\\) zusätzlich über den Schritt R→P. Begründe auch dort, warum der verwendete Zusammenhang gilt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb73c94b-6a23-5351-8fef-db2c2533e361",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Welche Größe bleibt fest?**\n\n- P→Q: V bleibt fest (400 cm³ vorher und nachher), also **isochor**.\n- Q→R: p bleibt fest (2,00·10⁵ Pa), also **isobar**.\n- R→P: T bleibt fest (300 K), also **isotherm**. Gleiche Temperatur am Anfang und Ende allein würde dafür nicht reichen. Laut Aufgabe bleibt aber in jedem Schritt eine Größe durchgehend fest, und V und p ändern sich hier beide, also kann es nur T sein.\n\n**b) Gesuchte Werte**\n\n*T_Q (Schritt P→Q):* Aus pV = nRT folgt p/T = nR/V. Das ist konstant, weil n und V fest sind.\n\np_P / T_P = p_Q / T_Q\nT_Q = 300 K · (2,00 / 1,50) = **400 K**\n\n*V_R (Schritt Q→R):* Hier ist V/T = nR/p konstant, weil n und p fest sind.\n\nV_Q / T_Q = V_R / T_R\nV_R = 400 cm³ · (300 K / 400 K) = **300 cm³**\n\n**c) Probe über R→P**\n\nBei festem n und T ist die rechte Seite von pV = nRT konstant, also auch p·V.\n\np_R · V_R = p_P · V_P\nV_R = (1,50·10⁵ Pa · 400 cm³) / (2,00·10⁵ Pa) = **300 cm³**\n\nDas passt zu b). Die cm³ muss ich hier nicht umrechnen, weil sich die Einheiten im Verhältnis herauskürzen.\n\nKurz zur Plausibilität: Von P nach Q steigt bei gleichem Volumen der Druck, also muss das Gas wärmer werden. Von Q nach R kühlt es bei gleichem Druck ab, also wird das Volumen kleiner. Von R nach P dehnt es sich bei gleicher Temperatur wieder aus, und der Druck sinkt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig und sauber begründet.**\n\n- **Zuordnung:** Du hast alle drei Schritte richtig erkannt. Besonders gut: Gleiche Temperatur in R und P reicht allein nicht für „isotherm“, erst die Angabe, dass eine Größe durchgehend fest bleibt, entscheidet das.\n- **Rechnungen:** \\(T_Q = 400\\,\\mathrm{K}\\) und \\(V_R = 300\\,\\mathrm{cm^3}\\) stimmen, jeweils mit passend begründetem Zusammenhang.\n- **Probe:** Über \\(pV = \\text{konstant}\\) kommst du unabhängig wieder auf \\(300\\,\\mathrm{cm^3}\\). Damit ist auch der isotherme Fall abgedeckt.\n\nDas Lernziel „Isochore, isobare und isotherme Zustandsänderungen berechnen“ ist nach meiner Einschätzung erreicht und gespeichert.\n\nIn dieser Einheit sind jetzt **3 Karteikarten fällig**. Danach käme „Prozessarbeit bei Volumenänderungen bestimmen“.\n\n**Möchtest du mit den Karten weitermachen**, oder hast du erst noch Fragen zu den Zustandsänderungen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fb73c94b-6a23-5351-8fef-db2c2533e361",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fb73c94b-6a23-5351-8fef-db2c2533e361",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7982cd8e-2151-59e7-858d-c1361c5d249e"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Übung mit **3 fälligen Karten** ist gestartet. Beantworte und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit der Prozessarbeit bei Volumenänderungen weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "0753afd3-4bb2-54eb-b9c2-bbbd77df2f10",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 24,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Prozessarbeit bei Volumenänderungen bestimmen\n\nBisher ging es darum, wie sich \\(p\\), \\(V\\) und \\(T\\) bei einer Zustandsänderung verhalten. Jetzt fragst du, **wie viel Energie dabei durch Arbeit** in das Gas hinein- oder aus ihm herausgeht.\n\n**Stell dir wieder einen Zylinder mit Gas vor:** Du schiebst den Kolben langsam hinein. Gleichzeitig wird das Gas so gekühlt, dass sein Druck \\(p\\) gleich bleibt.\n\n**Wie könntest du die dabei verrichtete Arbeit aus Druck und Volumenänderung bestimmen, und bekommt das Gas Energie oder gibt es welche ab?**\n\nTipp zum Start: Bei konstanter Kraft in Wegrichtung gilt „Arbeit = Kraft mal Weg“. Für das Vorzeichen zählen wir \\(W\\) positiv, wenn das Gas durch Arbeit Energie bekommt.\n\nEine erste Idee reicht. Wenn du es lieber zuerst an einem Beispiel erklärt bekommen möchtest, sag „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7982cd8e-2151-59e7-858d-c1361c5d249e"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7982cd8e-2151-59e7-858d-c1361c5d249e",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7982cd8e-2151-59e7-858d-c1361c5d249e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "93ece389-78c5-5141-9ef1-c68bd558306e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7982cd8e-2151-59e7-858d-c1361c5d249e",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7982cd8e-2151-59e7-858d-c1361c5d249e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mit F = p·A und Weg s ist W = p·A·s = p·|ΔV|, mit meinem Vorzeichen also W = −p·ΔV, solange der Druck konstant bleibt. Beim Hineinschieben ist ΔV negativ, also ist W positiv und das Gas bekommt durch die Arbeit Energie (auch wenn es gleichzeitig durch Kühlen Wärme abgibt).",
+   "coach": [
+    "**Genau richtig.** Du hast \\(W = -p\\,\\Delta V\\) aus Kraft und Weg hergeleitet und das Vorzeichen richtig gedeutet. Auch die Trennung stimmt: Arbeit kommt hinein, während durch Kühlen Wärme hinausgeht.\n\nJetzt kommt das \\(p\\)-\\(V\\)-Diagramm dazu.\n\n**Eine Hebebühne mit Luft**\nEine kleine Hebebühne steht auf dem Kolben eines Luftzylinders. Alle Vorgänge laufen quasistatisch und ohne Reibung. \\(W\\) ist positiv, wenn die Luft durch Arbeit Energie bekommt. Es ist \\(1\\,\\mathrm{L}=10^{-3}\\,\\mathrm{m^3}\\).\n\n**a)** Die Luft wird erwärmt und hebt die Bühne. Ihr Druck bleibt bei \\(2{,}5\\cdot10^5\\,\\mathrm{Pa}\\), ihr Volumen wächst von \\(0{,}80\\,\\mathrm{L}\\) auf \\(1{,}40\\,\\mathrm{L}\\). Berechne \\(W\\) und begründe das Vorzeichen. Beschreibe die zugehörige Fläche im \\(p\\)-\\(V\\)-Diagramm. Was gibt ihr Inhalt an?\n\n**b)** Nun sinkt das Volumen von \\(1{,}40\\,\\mathrm{L}\\) auf \\(0{,}80\\,\\mathrm{L}\\). Der Druck steigt dabei im \\(p\\)-\\(V\\)-Diagramm auf einer geraden Strecke von \\(1{,}0\\cdot10^5\\,\\mathrm{Pa}\\) auf \\(2{,}2\\cdot10^5\\,\\mathrm{Pa}\\). Berechne \\(W\\).\n\n**c)** Ein zweiter Lauf beginnt und endet an denselben Messpunkten wie in b). Dazwischen wird bei \\(1{,}10\\,\\mathrm{L}\\) ein Druck von \\(1{,}4\\cdot10^5\\,\\mathrm{Pa}\\) gemessen. Verbinde die drei Messpunkte der Reihe nach durch gerade Strecken und schätze die Arbeit, indem du die Flächen der beiden Streifen addierst.\n\n**d)** Der Kolben wird bei \\(1{,}40\\,\\mathrm{L}\\) festgeklemmt. Die Luft kühlt ab, ihr Druck sinkt von \\(2{,}5\\cdot10^5\\,\\mathrm{Pa}\\) auf \\(1{,}5\\cdot10^5\\,\\mathrm{Pa}\\). Jemand rechnet \\(1{,}0\\cdot10^5\\,\\mathrm{Pa}\\cdot1{,}40\\cdot10^{-3}\\,\\mathrm{m^3}=140\\,\\mathrm{J}\\) und nennt das die Arbeit. Beurteile diese Rechnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7982cd8e-2151-59e7-858d-c1361c5d249e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Heben bei konstantem Druck**\n\nΔV = 1,40 L − 0,80 L = 0,60 L = 0,60·10⁻³ m³\n\nW = −p·ΔV = −2,5·10⁵ Pa · 0,60·10⁻³ m³ = **−150 J**\n\nW ist negativ, weil sich die Luft ausdehnt. Sie schiebt den Kolben hoch und gibt dabei durch Arbeit Energie ab.\n\nIm p-V-Diagramm ist das die Rechteckfläche unter der waagrechten Strecke bei 2,5·10⁵ Pa, von 0,80 L bis 1,40 L, bis hinunter zur V-Achse (p = 0). Ihr Inhalt gibt den Betrag der Arbeit an, also 150 J. Das Vorzeichen folgt aus der Richtung: Wenn V wächst, ist W < 0.\n\n**b) Gerade Strecke**\n\nDie Fläche unter der Strecke ist ein Trapez. Ich kann also mit dem mittleren Druck rechnen:\n\np_m = (1,0 + 2,2)/2 · 10⁵ Pa = 1,6·10⁵ Pa\n\nW = +1,6·10⁵ Pa · 0,60·10⁻³ m³ = **+96 J**\n\nDas Vorzeichen ist positiv, weil das Volumen abnimmt und die Luft Energie bekommt.\n\n**c) Drei Messpunkte, zwei Streifen**\n\n- Streifen 1 (1,40 L bis 1,10 L, Druck von 1,0 auf 1,4·10⁵ Pa): 1,2·10⁵ Pa · 0,30·10⁻³ m³ = 36 J\n- Streifen 2 (1,10 L bis 0,80 L, Druck von 1,4 auf 2,2·10⁵ Pa): 1,8·10⁵ Pa · 0,30·10⁻³ m³ = 54 J\n\nW ≈ 36 J + 54 J = **+90 J**\n\nKontrolle: Das ist etwas weniger als in b). Das passt, weil auf der geraden Strecke bei 1,10 L ein Druck von 1,6·10⁵ Pa läge, gemessen sind aber nur 1,4·10⁵ Pa. Die Arbeit hängt also vom Weg ab, auch wenn Anfang und Ende gleich sind. Die 90 J sind nur eine Schätzung, weil ich den Verlauf zwischen den Messpunkten nicht kenne.\n\n**d) Festgeklemmter Kolben**\n\nDie Rechnung ist falsch. Das Volumen ändert sich nicht (ΔV = 0), der Kolben legt keinen Weg zurück, also ist **W = 0**. Im p-V-Diagramm ist der Vorgang eine senkrechte Strecke, unter der keine Fläche liegt.\n\nGerechnet wurde Δp·V. Das ergibt zwar auch die Einheit Joule, ist aber keine Arbeit. Die Luft gibt beim Abkühlen trotzdem Energie ab, nur eben als Wärme und nicht durch Arbeit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig.**\n\n- **a)** \\(-150\\,\\mathrm{J}\\) stimmt, mit passender Begründung des Vorzeichens. Du hast auch klar getrennt: Die Fläche liefert den Betrag, die Richtung liefert das Vorzeichen.\n- **b)** Mit dem Trapez und dem mittleren Druck kommst du richtig auf \\(+96\\,\\mathrm{J}\\).\n- **c)** Die beiden Streifen ergeben \\(+90\\,\\mathrm{J}\\). Stark ist der Vergleich mit b) und der Hinweis, dass das nur eine Schätzung ist.\n- **d)** Du hast den Fehler genau erkannt: \\(\\Delta p \\cdot V\\) hat zwar die Einheit Joule, ist aber keine Arbeit.\n\nDas Lernziel „Prozessarbeit bei Volumenänderungen bestimmen“ ist nach meiner Einschätzung erreicht und gespeichert.\n\nIn dieser Einheit ist jetzt **1 Karteikarte fällig**. Danach käme „Wärmemengen mit \\(C_V\\) und \\(C_P\\) berechnen“.\n\n**Möchtest du mit der Karte weitermachen**, oder hast du erst noch Fragen zur Arbeit im \\(p\\)-\\(V\\)-Diagramm?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7982cd8e-2151-59e7-858d-c1361c5d249e",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7982cd8e-2151-59e7-858d-c1361c5d249e",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "93ece389-78c5-5141-9ef1-c68bd558306e"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Übung mit **1 fälligen Karte** ist gestartet. Beantworte und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit den Wärmemengen mit \\(C_V\\) und \\(C_P\\) weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "0753afd3-4bb2-54eb-b9c2-bbbd77df2f10",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 29,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wärmemengen mit C_V und C_P berechnen\n\nDie Arbeit kennst du jetzt, nun kommt die **Wärme** dazu.\n\n**Stell dir zwei gleiche Gasmengen vor**, die beide um \\(30\\,\\mathrm{K}\\) erwärmt werden sollen:\n\n- Die eine steckt in einem **starren Behälter**.\n- Die andere sitzt unter einem **frei gleitenden Kolben** mit fester Last und dehnt sich beim Erwärmen aus.\n\n**Braucht man für beide gleich viel Wärme? Falls nicht: Welche braucht mehr, und warum?**\n\nDu kannst dabei an deine Ergebnisse zur Arbeit anknüpfen. Eine erste Idee reicht. Wenn du \\(C_V\\) und \\(C_P\\) lieber zuerst an einem Zahlenbeispiel erklärt bekommen möchtest, sag „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "93ece389-78c5-5141-9ef1-c68bd558306e"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fe3022f-fad0-5f41-af1c-d55ff214ebc6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Die heute erreichten Lernziele sind gespeichert. „Wärmemengen mit \\(C_V\\) und \\(C_P\\) berechnen“ ist noch offen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wärmemengen mit C_V und C_P berechnen\n\nEs gehört zum Abschnitt „Arbeit und Wärme beim Verdichten eines Gases“. Du hast die Berechnung isochorer, isobarer und isothermer Zustandsänderungen schon nachgewiesen, daran knüpfen wir an.\n\n**Die Frage für heute:** Du willst n = 0,200 mol Luft um ΔT = 30 K erwärmen.\n\n- **Fall 1:** Die Luft steckt in einem starren Behälter.\n- **Fall 2:** Die Luft hebt beim Erwärmen langsam einen frei gleitenden Kolben mit fester Last.\n\n**Was vermutest du: Braucht man beide Male gleich viel Wärme? Und warum?**\n\nEine erste Idee genügt, auch eine unsichere. Du kannst dir das Thema auch zuerst erklären lassen. Falls du schon an diesem Ziel gearbeitet hast, schreib mir kurz dazu, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fe3022f-fad0-5f41-af1c-d55ff214ebc6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, im zweiten Fall braucht man mehr Wärme. Die Luft muss dort nicht nur wärmer werden, sondern beim Ausdehnen auch Arbeit am Kolben mit der Last verrichten, während im starren Behälter alles in die innere Energie geht.",
+   "coach": [
+    "Deine Vermutung stimmt, und die Begründung trifft den Kern. Bei gleichem ΔT steigt die innere Energie des idealen Gases in beiden Fällen gleich stark. Unter dem Kolben muss die Wärme zusätzlich die Ausdehnungsarbeit liefern.\n\nIn der Rechnung steckt dieser Unterschied in der molaren Wärmekapazität, also der Wärme pro Mol und Kelvin:\n\n**Q = n · C · ΔT**\n\nDabei ist C je nach Bedingung C_V (festes Volumen) oder C_P (fester Druck).\n\nJetzt bist du dran:\n\n**Stickstoff in der Flasche und im Beutel**\n\nJe 2,0 mol Stickstoff stecken in einer starren Stahlflasche und in einem schlaffen, dichten Folienbeutel. Der Beutel dehnt sich frei aus, sodass sein Gas stets den Druck der Außenluft hat. Rechne mit C_V = 20,8 J/(mol·K) und C_P = 29,1 J/(mol·K). Betrachte nur das Gas, nicht die Hüllen.\n\n**a)** Beide Gasmengen werden von 10 °C auf 35 °C erwärmt. Berechne für jede die nötige Wärme.\n\n**b)** Erkläre, warum sich die beiden Ergebnisse unterscheiden. Gib an, wie viel Energie das Gas im Beutel durch Arbeit an die Umgebung abgibt.\n\n**c)** Danach gibt das Gas im Beutel 873 J als Wärme ab. Bestimme seine Endtemperatur in Grad Celsius.\n\n**d)** In einem dritten Behälter sind 1,5 mol Stickstoff. Das Gas nimmt 936 J Wärme auf und wird dabei um 30 K wärmer. Entweder blieb das Volumen fest oder der Druck. Entscheide und begründe mit einer Rechnung.\n\nSchreib deine Rechenwege mit auf. Du kannst alles auf einmal schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** ΔT = 35 °C − 10 °C = 25 K\n\n- Flasche (Volumen fest, also C_V): Q = 2,0 mol · 20,8 J/(mol·K) · 25 K = **1040 J**\n- Beutel (Druck fest, also C_P): Q = 2,0 mol · 29,1 J/(mol·K) · 25 K = 1455 J ≈ **1,46 kJ**\n\n**b)** Die innere Energie steigt in beiden Gasen gleich stark, weil Stoffmenge und ΔT gleich sind, nämlich um 1040 J. In der starren Flasche wird keine Arbeit verrichtet, die ganze Wärme geht also in die innere Energie. Der Beutel dehnt sich beim Erwärmen aus und schiebt dabei die Außenluft weg. Dafür braucht er zusätzliche Wärme.\n\nAbgegebene Arbeit: 1455 J − 1040 J = **415 J**\n\nProbe: n · R · ΔT = 2,0 · 8,314 · 25 J ≈ 416 J. Das passt bis auf Rundung.\n\n**c)** Der Druck im Beutel bleibt gleich, also gilt C_P. Das Gas gibt Wärme ab, deshalb ist Q = −873 J.\n\nΔT = Q / (n · C_P) = −873 J / (2,0 mol · 29,1 J/(mol·K)) = −15 K\n\nEndtemperatur: 35 °C − 15 K = **20 °C**\n\n**d)** C = Q / (n · ΔT) = 936 J / (1,5 mol · 30 K) = 20,8 J/(mol·K)\n\nDas ist genau C_V, also **blieb das Volumen fest**. Bei festem Druck wären 1,5 · 29,1 · 30 J ≈ 1310 J nötig gewesen. Mit 936 J wäre das Gas dann nur um etwa 21 K wärmer geworden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, stark gelöst.** „Wärmemengen mit C_V und C_P berechnen“ ist damit gemeistert und gespeichert.\n\n- **a) und c):** Du hast jeweils die passende Wärmekapazität gewählt und bei der Wärmeabgabe das Vorzeichen richtig gesetzt.\n- **b):** Du hast den Unterschied sauber mit der Ausdehnungsarbeit erklärt und die 415 J mit n·R·ΔT gegengeprüft.\n- **d):** Deine Entscheidung ist gut begründet, und die Gegenrechnung für festen Druck stützt sie zusätzlich.\n\nEin kleiner Zusatz zu b): Die innere Energie steigt in beiden Fällen gleich stark, weil sie beim idealen Gas bei fester Stoffmenge **nur von der Temperatur** abhängt. Diesen Satz solltest du in einer Klausur mit hinschreiben.\n\nIn dieser Einheit sind jetzt **2 Lernkarten fällig**. Danach würde als nächstes Thema „Ersten Hauptsatz in Prozessen quantitativ bilanzieren“ passen.\n\n**Möchtest du zuerst die 2 Karten machen? Du kannst auch direkt zum nächsten Thema gehen oder noch Fragen zu diesem stellen.**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "93ece389-78c5-5141-9ef1-c68bd558306e",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "23c5382a-4b0f-5715-84b5-cf87b8323152"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ersten Hauptsatz in Prozessen quantitativ bilanzieren\n\nDen ersten Hauptsatz und die einzelnen Bausteine (Arbeit, Wärme mit C_V und C_P) hast du schon nachgewiesen. Jetzt setzt du alles zu einer vollständigen Energiebilanz zusammen:\n\n**ΔU = Q + W** (positiv ist, was ins Gas hineingeht)\n\nEin nützlicher Punkt dabei: **ΔU = n · C_V · ΔT** gilt beim idealen Gas für *jeden* Vorgang, auch wenn sich das Volumen ändert.\n\n**Eine Runde im Heißluftmotor**\n\nIm Zylinder eines kleinen Heißluftmotors sind 0,40 mol Luft. Sie ist ein ideales Gas mit C_V = 20,8 J/(mol·K), und es ist R = 8,314 J/(mol·K). Alle Vorgänge sind quasistatisch. Q und W zählen positiv, wenn die Luft Energie bekommt. Runde auf ganze Joule.\n\nDie Luft durchläuft drei Abschnitte:\n\n1. Sie wird isobar von 300 K auf 360 K erwärmt.\n2. Sie wird isochor auf 300 K abgekühlt.\n3. Sie wird isotherm verdichtet, bis der Anfangszustand wieder erreicht ist. Dabei wird an ihr die Arbeit 182 J verrichtet.\n\n**a)** Bestimme ΔU, W und Q für den ersten Abschnitt.\n\n**b)** Bestimme ΔU, W und Q für den zweiten und den dritten Abschnitt.\n\n**c)** Addiere die Werte für die ganze Runde. Deute die Vorzeichen der Summen von Q und W.\n\n**d)** Jemand sagt: „Nach einer Runde ist die Luft wieder im selben Zustand. Also muss auch die gesamte Wärme null sein.“ Beurteile diese Aussage mit deinen Zahlen.\n\nSchick mir deine Rechenwege mit. Wenn du vorher ein Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "23c5382a-4b0f-5715-84b5-cf87b8323152",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "23c5382a-4b0f-5715-84b5-cf87b8323152",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fe3022f-fad0-5f41-af1c-d55ff214ebc6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "23c5382a-4b0f-5715-84b5-cf87b8323152",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "23c5382a-4b0f-5715-84b5-cf87b8323152",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Isobare Erwärmung (300 K → 360 K, ΔT = +60 K)**\n\n- ΔU = n · C_V · ΔT = 0,40 mol · 20,8 J/(mol·K) · 60 K = 499,2 J ≈ **+499 J**\n- W = −p · ΔV = −n · R · ΔT = −0,40 · 8,314 · 60 J = −199,5 J ≈ **−200 J** (die Luft dehnt sich aus und gibt Arbeit ab)\n- Q = ΔU − W = 499,2 J + 199,5 J = 698,7 J ≈ **+699 J**\n\nProbe: C_P = C_V + R = 29,11 J/(mol·K), und 0,40 · 29,11 · 60 J ≈ 699 J. Passt.\n\n**b) Abschnitt 2: isochore Abkühlung (360 K → 300 K)**\n\n- W = **0 J**, weil sich das Volumen nicht ändert\n- ΔU = 0,40 · 20,8 · (−60) J ≈ **−499 J**\n- Q = ΔU − W = **−499 J** (Wärme wird abgegeben)\n\n**Abschnitt 3: isotherme Verdichtung bei 300 K**\n\n- ΔU = **0 J**, weil die Temperatur gleich bleibt und U beim idealen Gas nur von T abhängt\n- W = **+182 J** (an der Luft verrichtet)\n- Q = ΔU − W = **−182 J**\n\nProbe: Nach Abschnitt 1 ist das Volumen 1,2-mal so groß wie am Anfang. Damit ist W = n · R · T · ln 1,2 = 0,40 · 8,314 · 300 · 0,1823 J ≈ 182 J. Passt.\n\n**c) Ganze Runde**\n\n- ΔU = 499 J − 499 J + 0 J = **0 J**\n- W = −200 J + 0 J + 182 J = **−18 J**\n- Q = 699 J − 499 J − 182 J = **+18 J**\n\nDie Summe von W ist negativ: Die Luft gibt pro Runde netto 18 J Arbeit an die Umgebung ab. Die Summe von Q ist positiv: Sie nimmt netto 18 J Wärme auf. Es gilt ΔU = Q + W = 18 J − 18 J = 0.\n\n**d) Die Aussage ist falsch.**\n\nRichtig ist nur, dass ΔU nach einer Runde null ist, denn die innere Energie ist eine Zustandsgröße und der Zustand (also T) ist wieder derselbe. Q und W sind dagegen keine Zustandsgrößen, sondern hängen vom Weg ab. Aus ΔU = 0 folgt nur Q = −W, nicht Q = 0. Hier ist Q = +18 J: Die Luft nimmt 699 J auf und gibt 499 J + 182 J = 681 J wieder ab. Die Differenz ist die abgegebene Arbeit, und genau deshalb kann das als Motor laufen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Vollständig richtig.** „Ersten Hauptsatz in Prozessen quantitativ bilanzieren“ ist damit gemeistert und gespeichert.\n\n- **a) und b):** ΔU, W und Q stimmen in allen drei Abschnitten, auch die Vorzeichen. Deine Proben mit C_P und mit n·R·T·ln 1,2 bestätigen die Werte.\n- **c):** Du hast die Summen richtig gedeutet: Pro Runde nimmt die Luft netto 18 J Wärme auf und gibt 18 J als Arbeit ab.\n- **d):** Du trennst klar zwischen der Zustandsgröße U und den wegabhängigen Größen Q und W. Das ist der Kern der Sache.\n\nEin kleiner Hinweis zum Motor: Von den 699 J aufgenommener Wärme werden nur 18 J zu Nutzarbeit, das sind knapp 3 %. „Netto 18 J Wärme“ und „699 J zugeführte Wärme“ solltest du deshalb auseinanderhalten, sobald es um Wirkungsgrade geht.\n\nJetzt sind **3 Lernkarten** dieser Einheit fällig. Danach wäre „Adiabatische Zustandsänderungen“ das nächste Thema.\n\n**Möchtest du zuerst die Karten machen? Du kannst auch direkt weitergehen oder noch Fragen stellen.**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "23c5382a-4b0f-5715-84b5-cf87b8323152",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "23c5382a-4b0f-5715-84b5-cf87b8323152",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fe3022f-fad0-5f41-af1c-d55ff214ebc6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe dein neues Lernziel geladen, und es kann losgehen.\n\nDein aktives Lernziel: Adiabatische Zustandsänderungen\n\nBisher hast du Vorgänge mit festem Volumen, Druck oder fester Temperatur gerechnet. Jetzt geht es um den Fall, dass **keine Wärme** über die Systemgrenze fließt (Q = 0). So etwas heißt **adiabatisch**, näherungsweise etwa bei sehr schnellen Vorgängen.\n\n**Dein Einstieg:** Du hältst die Öffnung einer Fahrradpumpe zu und drückst den Kolben ruckartig hinein. Die eingeschlossene Luft wird dabei deutlich wärmer.\n\n**Warum wird sie heiß, obwohl ihr niemand Wärme zuführt? Und was passiert vermutlich, wenn sich ein Gas adiabatisch ausdehnt?**\n\nVersuch es mit dem ersten Hauptsatz. Wenn du lieber erst eine Erklärung oder ein durchgerechnetes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7fe3022f-fad0-5f41-af1c-d55ff214ebc6",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7fe3022f-fad0-5f41-af1c-d55ff214ebc6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da3169ae-c72a-5782-ad95-408167a5c6da"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7fe3022f-fad0-5f41-af1c-d55ff214ebc6",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7fe3022f-fad0-5f41-af1c-d55ff214ebc6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da3169ae-c72a-5782-ad95-408167a5c6da"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fe3022f-fad0-5f41-af1c-d55ff214ebc6",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Beim ruckartigen Hineindrücken ist Q ≈ 0, aber ich verrichte Arbeit an der Luft, also wird ΔU = W > 0 und damit steigt die Temperatur. Dehnt sich ein Gas adiabatisch aus, verrichtet es selbst Arbeit auf Kosten seiner inneren Energie (ΔU = W < 0), deshalb kühlt es sich vermutlich ab.",
+   "coach": [
+    "Genau richtig, und das mit dem ersten Hauptsatz sauber begründet. Die Luft wird nicht durch Wärme heiß, sondern durch die Arbeit, die du an ihr verrichtest. Beim Ausdehnen läuft es umgekehrt, deine Vermutung stimmt.\n\nOffen ist noch, wie so ein Vorgang im p-V-Diagramm aussieht und worin er sich vom isothermen unterscheidet.\n\n**a)** In einem Zylinder dehnt sich Luft zweimal quasistatisch aus, jeweils vom selben Anfangszustand mit 300 K. Ein Lauf ist isotherm, der andere adiabatisch.\n\n| V in L | 1,00 | 1,50 | 2,00 |\n|---|---|---|---|\n| Lauf X, p in 10⁵ Pa | 1,50 | 1,00 | 0,75 |\n| Lauf Y, p in 10⁵ Pa | 1,50 | 0,85 | 0,57 |\n\nEntscheide mit Begründung, welche Zeile zum adiabatischen Lauf gehört. Bestimme für ihn die Temperatur bei 2,00 L.\n\n**b)** Nun wird die Luft vom selben Anfangszustand aus auf 0,50 L verdichtet, einmal isotherm und einmal adiabatisch. Skizziere beide Kurven in ein p-V-Diagramm und begründe ihre Lage zueinander.\n\nZeichne die Skizze am besten auf Papier und lade ein Foto davon hoch."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fe3022f-fad0-5f41-af1c-d55ff214ebc6",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Lauf Y ist der adiabatische.**\n\nBei der isothermen Ausdehnung muss p·V gleich bleiben, weil p·V = n·R·T ist. Ich rechne mit 1 L = 10⁻³ m³:\n\n| V in L | 1,00 | 1,50 | 2,00 |\n|---|---|---|---|\n| X: p·V in J | 150 | 150 | 150 |\n| Y: p·V in J | 150 | 127,5 | 114 |\n\nBei X ist p·V konstant, also ist X isotherm. Bei Y sinkt p·V, also sinkt die Temperatur. Das passt zu adiabatisch: Q = 0, das Gas verrichtet Arbeit, und U nimmt ab.\n\nTemperatur bei 2,00 L (n bleibt gleich, also ist T proportional zu p·V):\n\nT = 300 K · 114 J / 150 J = **228 K** (etwa −45 °C)\n\n**b) Verdichten auf 0,50 L**\n\nEin Foto habe ich nicht, deshalb beschreibe ich meine Skizze:\n\n- V nach rechts von 0 bis 1,2 L, p nach oben von 0 bis 4,5 · 10⁵ Pa\n- Beide Kurven starten im Punkt A (1,00 L | 1,50 · 10⁵ Pa) und steigen nach links immer steiler an.\n- Die Isotherme endet bei (0,50 L | 3,00 · 10⁵ Pa), denn halbes Volumen bedeutet bei gleichem T doppelten Druck.\n- Die Adiabate verläuft links von A **oberhalb** der Isotherme und endet höher als 3,00 · 10⁵ Pa. Den genauen Endwert kenne ich noch nicht, ich habe ihn bei etwa 4 · 10⁵ Pa eingezeichnet.\n\nBegründung: Beim adiabatischen Verdichten ist Q = 0, also ΔU = W > 0, und das Gas wird wärmer. Beim isothermen Verdichten bleibt T bei 300 K, weil die zugeführte Arbeit als Wärme abfließt. Bei gleichem Volumen hat das wärmere Gas wegen p = n·R·T/V den höheren Druck.\n\nRechts von A, also beim Ausdehnen, ist es umgekehrt: Dort liegt die Adiabate unter der Isotherme, wie in der Tabelle. Die Adiabate ist also in A steiler als die Isotherme.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut.** „Adiabatische Zustandsänderungen“ ist damit gemeistert und gespeichert.\n\n- **Einstieg:** Du hast Erwärmung und Abkühlung richtig über die Arbeit bei Q = 0 erklärt.\n- **a):** Der Test mit p·V ist ein sauberer Weg, den adiabatischen Lauf zu erkennen, und T = 228 K stimmt.\n- **b):** Deine Beschreibung legt beide Kurven eindeutig fest, und die Begründung über die höhere Temperatur passt.\n\nDein geschätzter Endwert von etwa 4 · 10⁵ Pa trifft sehr gut: Für Luft ergeben sich rund 3,96 · 10⁵ Pa. Dahinter steckt p · V^κ = konstant mit κ = C_P / C_V ≈ 1,4.\n\nJetzt sind **4 Lernkarten** dieser Einheit fällig. Danach käme die Abschlussprüfung **„Ein Luftzylinder als Energiespeicher“**. Du wertest darin Protokolle eines Versuchszylinders aus. Sie läuft wie eine Klausur: Du arbeitest allein, ohne Hinweise, und gibst einmal vollständig ab. Verlangt eine Teilaufgabe eine Zeichnung, brauchst du ein Foto davon.\n\n**Möchtest du zuerst die Karten machen? Du kannst auch direkt zur Prüfung gehen oder noch Fragen zu den Adiabaten stellen.**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7fe3022f-fad0-5f41-af1c-d55ff214ebc6",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7fe3022f-fad0-5f41-af1c-d55ff214ebc6",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "cc2f2c29-48d1-57b7-a90d-949cd1f885a8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Luftzylinder als Energiespeicher\n\nDas ist jetzt die Prüfung mit maximal **15 Punkten**. Du arbeitest allein und gibst **einmal alles zusammen** ab. Vorher prüfe oder bespreche ich nichts.\n\n---\n\nEine Arbeitsgruppe will Energie in verdichteter Luft speichern. Sie untersucht dafür einen Zylinder mit Kolben. Alle Messwerte sind für diese Aufgabe erfunden. Behandle sie als genau.\n\nFür alle Teile gilt: Die Luft ist ein ideales Gas. Ihre molaren Wärmekapazitäten sind C_V ≈ 20,8 J/(mol·K) und C_P ≈ 29,1 J/(mol·K). Das sind gerundete Tabellenwerte. Rechne mit ihnen im ganzen untersuchten Bereich als festen Werten. Es ist R = 8,314 J/(mol·K) und 1 L = 10⁻³ m³. Rechne Celsiuswerte mit 273 in Kelvin um. Alle Drücke sind Absolutdrücke, keine Überdrücke. Der Kolben gleitet ohne Reibung. Q und W zählen positiv, wenn die Luft dadurch Energie bekommt. Die Teile sind voneinander unabhängig. Jeder Lauf beginnt mit einer neuen Füllung. In den Teilen B bis E bleibt die Stoffmenge während eines Laufs fest.\n\n### A\nDer Zylinder steht über Nacht mit festgeklemmtem Kolben. Das Volumen der Luft ist 12,0 L. Am Abend hat sie 17 °C und 2,90 · 10⁵ Pa. Am Morgen hat sie 7 °C und 2,66 · 10⁵ Pa. Im Protokoll steht: „Der Druck ist nur gesunken, weil es nachts kälter wurde. Es ist keine Luft entwichen.“\n\n- Berechne die Stoffmenge am Abend.\n- Prüfe mit einer Rechnung, ob das Abkühlen allein den Druckabfall erklärt.\n- Begründe damit dein Urteil über die Behauptung.\n- Prüfe zum Schluss die berechnete Stoffmenge auf zwei Arten.\n  - Leite erstens ihre Einheit aus den eingesetzten Einheiten her.\n  - Prüfe zweitens ihre Größenordnung mit einem Überschlag. Benutze dafür, dass ein Mol Gas bei Zimmertemperatur und 1,0 · 10⁵ Pa etwa 24 L einnimmt.\n\n### B\nIn zwei Läufen sind je 1,50 mol Luft mit 290 K und 12,0 L im Zylinder. Eine Heizung führt der Luft jedes Mal 1248 J als Wärme zu. Im ersten Lauf ist der Kolben festgeklemmt. Im zweiten trägt er eine feste Last und kann sich frei bewegen. Dort wird die Luft so langsam erwärmt, dass die Kräfte auf den Kolben praktisch im Gleichgewicht bleiben.\n\n- Berechne für beide Läufe, um wie viel Kelvin die Luft wärmer wird.\n- Erkläre mit einer Energiebilanz, warum die Ergebnisse trotz gleicher Wärme verschieden sind.\n\nNun soll die Luft unter dem beweglichen Kolben dieselbe Endtemperatur erreichen wie die Luft im ersten Lauf.\n\n- Berechne, wie viel Wärme die Heizung ihr dafür vom Anfangszustand aus insgesamt zuführen muss.\n- Berechne auch das Volumen, das die Luft bei dieser Endtemperatur hat.\n\n### C\nDer Zylinder steht in einem Wasserbad. Der Kolben wird sehr langsam hineingeschoben. Dabei werden vier Zustände notiert. Dazwischen folgt der Druck einer glatten Kurve ohne Sprünge.\n\n| V in L | 12,0 | 10,0 | 8,0 | 6,0 |\n|---|---|---|---|---|\n| p in 10⁵ Pa | 2,00 | 2,40 | 3,00 | 4,00 |\n\nIm Protokoll steht: „Die Temperatur war in allen vier Zuständen gleich. Also hat die Luft keine Wärme abgegeben. Die ganze Arbeit steckt jetzt als innere Energie in der Luft.“\n\n- Prüfe mit der Tabelle, ob der erste Satz stimmt.\n- Bestimme aus der Fläche im p-V-Diagramm näherungsweise die Arbeit W.\n- Verbinde dafür benachbarte Messpunkte durch gerade Strecken.\n- Beurteile damit die beiden Folgerungen und gib die Wärme Q mit Vorzeichen an.\n\n### D\nIn einem weiteren Lauf sind 1,00 mol Luft im Zylinder. Die Luft gibt insgesamt 1052 J als Wärme ab. Trotzdem ist ihre Temperatur am Ende um 10,0 K höher als am Anfang. Der Vorgang läuft quasistatisch. Im p-V-Diagramm ist sein Weg eine gerade Strecke. Der Druck steigt dabei von 1,50 · 10⁵ Pa auf 2,50 · 10⁵ Pa. Die Volumenmessung ist ausgefallen.\n\n- Bestimme aus diesen Angaben, um wie viel Liter sich das Volumen geändert hat und ob es größer oder kleiner wurde.\n- Erkläre in einem Satz, wie die Luft wärmer werden kann, obwohl sie Wärme abgibt.\n\n### E\nZuletzt sind 12,0 L Luft bei 1,50 · 10⁵ Pa und 290 K im Zylinder. Der Kolben wird rasch auf 8,0 L geschoben und dort festgeklemmt. Während des Hubs ist der Druck im Gas in jedem Moment überall gleich, und die Wärmeabgabe ist vernachlässigbar. Direkt nach dem Hub beträgt der Druck 2,65 · 10⁵ Pa. Danach sinkt er langsam auf 2,25 · 10⁵ Pa und bleibt dann gleich. Der Raum hat 290 K.\n\n- Skizziere die Vorgänge in einem p-V-Diagramm.\n- Gib eine beschriftete Textskizze ab oder beschreibe deine Skizze in Worten.\n- Zeige den Hub, das anschließende Abkühlen und die Isotherme durch den Anfangszustand.\n- Gib an, welcher weitere Zustand auf dieser Isothermen liegt.\n- Nenne unabhängig von der Darstellungsform für alle drei Zustände jeweils Volumen und Druck.\n- Nenne für den Hub und für das Abkühlen die Richtung des Wegs.\n- Die Form der Wege und ihre Lage zueinander müssen klar werden.\n- Begründe mit Arbeit und innerer Energie, warum der Weg des Hubs nicht auf der Isothermen liegt.\n\nEine zweite Gruppe kennt nur die Messwerte des Anfangszustands und des letzten Zustands.\n\n- Beurteile, ob sie allein daraus erkennen kann, dass der Kolben rasch geschoben wurde.\n- Begründe dein Urteil."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "cc2f2c29-48d1-57b7-a90d-949cd1f885a8",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cc2f2c29-48d1-57b7-a90d-949cd1f885a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "da3169ae-c72a-5782-ad95-408167a5c6da"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc2f2c29-48d1-57b7-a90d-949cd1f885a8",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Prüfung: Ein Luftzylinder als Energiespeicher\n\n## A\n\n**Stoffmenge am Abend** (T = 290 K):\n\nn = p·V / (R·T) = (2,90·10⁵ Pa · 12,0·10⁻³ m³) / (8,314 J/(mol·K) · 290 K) = **1,44 mol**\n\n**Reicht das Abkühlen als Erklärung?** Bei festem V und festem n wäre p proportional zu T:\n\np = 2,90·10⁵ Pa · 280 K / 290 K = 2,80·10⁵ Pa\n\nGemessen wurden aber 2,66·10⁵ Pa.\n\n**Urteil:** Die Behauptung ist falsch. Das Abkühlen erklärt nur 0,10·10⁵ Pa des Abfalls von 0,24·10⁵ Pa. Am Morgen ist n = 3192 J / (8,314 · 280 J/mol) = 1,37 mol. Es sind also etwa 0,07 mol (rund 5 %) entwichen.\n\n**Einheit:** Pa·m³ / (J/(mol·K) · K) = (N/m²)·m³ / (J/mol) = N·m·mol/J = mol ✓\n\n**Überschlag:** Bei 1,0·10⁵ Pa wären 12 L etwa 12/24 = 0,5 mol. Bei 2,9-fachem Druck sind es etwa 1,45 mol ✓\n\n## B\n\n**Festgeklemmter Kolben:** ΔT = Q/(n·C_V) = 1248 J / (1,50 · 20,8 J/K) = **40,0 K**\n\n**Beweglicher Kolben (p fest):** ΔT = Q/(n·C_P) = 1248 J / (1,50 · 29,1 J/K) = **28,6 K**\n\n**Energiebilanz** ΔU = Q + W:\n- Lauf 1: W = 0, also ΔU = Q = 1248 J.\n- Lauf 2: ΔU = 1,50 · 20,8 · 28,59 J = 892 J, also W = ΔU − Q = −356 J.\n\nIm zweiten Lauf gibt die Luft beim Ausdehnen 356 J als Arbeit ab. Es bleibt weniger für die innere Energie, deshalb wird sie weniger warm.\n\n**Gleiche Endtemperatur** (330 K, ΔT = 40 K):\n\nQ = n·C_P·ΔT = 1,50 · 29,1 · 40 J = **1746 J**\n\nBei festem Druck gilt V proportional zu T:\n\nV = 12,0 L · 330/290 = **13,7 L**\n\n## C\n\n**Erster Satz:** p·V beträgt in allen vier Zuständen 2400 J (2,00·12 = 2,40·10 = 3,00·8 = 4,00·6 = 24, jeweils mal 100 J). Wegen T = p·V/(n·R) und festem n ist die Temperatur gleich. **Der Satz stimmt** für die vier Zustände.\n\n**Arbeit** (Trapeze):\n- 12 → 10 L: 2,20·10⁵ Pa · 2·10⁻³ m³ = 440 J\n- 10 → 8 L: 2,70·10⁵ Pa · 2·10⁻³ m³ = 540 J\n- 8 → 6 L: 3,50·10⁵ Pa · 2·10⁻³ m³ = 700 J\n\n**W ≈ +1680 J** (an der Luft verrichtet). Der Wert ist etwas zu groß, weil die gekrümmte Kurve unter den geraden Strecken liegt.\n\n**Folgerungen:** Bei gleicher Temperatur am Anfang und Ende ist ΔU = 0. Also ist **Q = −W ≈ −1680 J**. Beide Folgerungen sind falsch: Die Luft hat Wärme an das Wasserbad abgegeben, und zwar so viel, wie an Arbeit hineinging. In der inneren Energie steckt nichts zusätzlich.\n\n## D\n\nΔU = n·C_V·ΔT = 1,00 · 20,8 · 10,0 J = +208 J\n\nW = ΔU − Q = 208 J − (−1052 J) = +1260 J\n\nW ist positiv, also wird die Luft verdichtet. Bei einer geraden Strecke ist die Fläche ein Trapez:\n\n|ΔV| = W / ((p₁ + p₂)/2) = 1260 J / (2,00·10⁵ Pa) = 6,30·10⁻³ m³\n\n**Das Volumen wurde um 6,30 L kleiner.**\n\n**Erklärung:** Die Luft bekommt durch die Verdichtung mehr Energie als Arbeit (1260 J), als sie als Wärme abgibt (1052 J), und der Rest von 208 J erhöht ihre innere Energie und damit ihre Temperatur.\n\n## E\n\n**Die drei Zustände**\n\n| Zustand | V | p |\n|---|---|---|\n| A (Anfang) | 12,0 L | 1,50·10⁵ Pa |\n| B (direkt nach dem Hub) | 8,0 L | 2,65·10⁵ Pa |\n| C (nach dem Abkühlen) | 8,0 L | 2,25·10⁵ Pa |\n\n**Textskizze** (V nach rechts, p nach oben):\n\n```\np in 10^5 Pa\n2,65 |  B\n     |  |\\\n     |  | \\      Hub A -> B (nach links oben)\n2,25 |  C  \\\n     |    ·. \\\n     |       ·.\\\n     |          ·.\\\n1,50 |              A      ··· Isotherme 290 K (A bis C)\n     +--+-------------+----- V in L\n        8,0          12,0\n```\n\n- **Hub A → B:** nach links oben, eine gekrümmte Kurve (Adiabate), die nach links immer steiler wird. Sie liegt über der Isotherme und ist steiler als diese.\n- **Abkühlen B → C:** senkrecht nach unten bei 8,0 L.\n- **Isotherme durch A:** gekrümmte Kurve mit p·V = 1800 J. Auf ihr liegt auch **C**, denn 1,50·12,0/8,0 = 2,25.\n\n**Warum liegt der Hub nicht auf der Isothermen?** Beim raschen Schieben ist Q ≈ 0 und an der Luft wird Arbeit verrichtet. Also ist ΔU = W > 0, und die Temperatur steigt (bei B auf 290 K · 2,65/2,25 ≈ 342 K). Bei gleichem Volumen hat das wärmere Gas den höheren Druck.\n\n**Zweite Gruppe:** Sie **kann es nicht erkennen**. A und C liegen beide bei 290 K auf derselben Isothermen. Ein sehr langsames, isothermes Verdichten hätte von A genau zum selben Zustand C geführt. p, V, T und U sind Zustandsgrößen und sagen nichts über den Weg. Unterscheiden könnte man die Vorgänge nur mit Angaben zum Verlauf, etwa dem Zwischenzustand B oder den Werten von W und Q.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 15 von 15 Punkten\n\n„Ein Luftzylinder als Energiespeicher“ ist gemeistert und gespeichert. Zum Bestehen waren 12,5 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Nachtabkühlung | 3 / 3 | n ≈ 1,44 mol, Vergleich mit dem erwarteten Druck von 2,80 · 10⁵ Pa in Kelvin, klares Urteil, Einheit und Überschlag |\n| **B** Gleiche Wärme | 3 / 3 | 40,0 K und 28,6 K, Erklärung über die Ausdehnungsarbeit, 1746 J und 13,7 L |\n| **C** Wasserbad | 3 / 3 | p·V konstant belegt, W ≈ 1680 J, Q ≈ −1680 J, beide Folgerungen verworfen |\n| **D** Fehlende Volumenmessung | 3 / 3 | W = +1260 J richtig erschlossen, Volumen um 6,30 L kleiner, Erklärung in einem Satz |\n| **E** Rascher Hub | 3 / 3 | Lage und Richtung der Wege, alle drei Zustände, Begründung über ΔU = W, Zustand gegen Weg |\n\n**Stark:** In C hast du erkannt, dass die geraden Strecken die Arbeit leicht überschätzen. Das war nicht verlangt.\n\n**Eine Feinheit zu E (ohne Abzug):** Der Zwischenzustand B würde der zweiten Gruppe zeigen, dass die Luft vorübergehend wärmer war. Wie rasch der Kolben bewegt wurde, belegt er aber nicht, dafür bräuchte man die Dauer des Hubs.\n\n**Zur Musterlösung bei B:** Die 1746 J lassen sich auch über die Bilanz ΔU + n·R·ΔT ≈ 1747 J erhalten. Der Unterschied kommt nur von den gerundeten Wärmekapazitäten.\n\nJetzt sind **4 Lernkarten** fällig. Danach wäre „Stabilität astronomischer Objekte beurteilen“ das nächste Thema.\n\n**Möchtest du zuerst die Karten machen? Du kannst auch direkt weitergehen oder noch Fragen zur Prüfung stellen.**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cc2f2c29-48d1-57b7-a90d-949cd1f885a8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc2f2c29-48d1-57b7-a90d-949cd1f885a8",
+      "expectedStateVersion": 37,
+      "language": "de",
+      "earnedPoints": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc2f2c29-48d1-57b7-a90d-949cd1f885a8",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "da3169ae-c72a-5782-ad95-408167a5c6da"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 23.7
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stabilität astronomischer Objekte beurteilen\n\nJetzt wechseln wir zur Astrophysik. Die Leitfrage: Die Gravitation zieht in einem Stern alles zur Mitte. Warum fällt er trotzdem nicht in sich zusammen?\n\n**Die Idee:** Betrachte ein kleines Gasstück im Stern.\n\n- **Gravitation** zieht es nach innen.\n- Ist der **Druck** an seiner inneren Seite höher als an der äußeren, entsteht daraus eine Kraft nach außen, die **Druckgradientkraft**. Es zählt also der Druck*unterschied*.\n- Sind beide Kräfte gleich groß, herrscht Gleichgewicht.\n\nDer Druck kann verschiedene Ursachen haben: **Gasdruck** (Teilchenstöße), **Strahlungsdruck** (Licht) und **Entartungsdruck** (extrem dicht gepackte Elektronen oder Neutronen, ein Quanteneffekt).\n\n**Was passiert, wenn das Feuer ausgeht?**\n\nEin flaches Stück Gas liegt im Inneren eines Modellsterns. Es hat die Masse 4,0 kg. Seine innere und seine äußere Seite haben je 0,50 m² Fläche. Die Gravitation des Sterns zieht dort mit 1500 N an jedem Kilogramm. Kräfte nach außen zählen positiv.\n\n**a)** Der Druck ist an der inneren Seite um 14 000 N/m² höher als an der äußeren. Berechne beide Kräfte und die Gesamtkraft. Sag, wohin das Gasstück beschleunigt wird.\n\n**b)** Welcher Druckunterschied wäre für ein Gleichgewicht nötig?\n\n**c)** Zwei andere Körper sind im Gleichgewicht. Auf ein Stück in ihrem Inneren wirken jeweils 6000 N nach innen und nach außen. Körper G wird vom Gasdruck getragen, Körper W ist ein Weißer Zwerg. Nun halbiert sich in Gedanken die Temperatur, die Größe ist zunächst unverändert. Die Druckgradientkraft beträgt danach bei G 3000 N und bei W 5990 N. Berechne beide Gesamtkräfte. Erkläre den Unterschied mit der Art des Drucks.\n\n**d)** Ein Modellstern wird in Gedanken ein wenig ausgedehnt und dann aus der Ruhe losgelassen. Er beginnt sofort, sich wieder zusammenzuziehen. Was folgt daraus für die beiden Kräfte direkt nach dem Loslassen? Jemand schließt: „Der Stern bleibt also für alle Zeit stabil.“ Beurteile das.\n\nWenn du zuerst ein durchgerechnetes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 39
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "946ecf7b-0fcf-5776-9fb6-d397423c2f12"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da3169ae-c72a-5782-ad95-408167a5c6da",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 1.9
+   }
+  }
+ ]
+}

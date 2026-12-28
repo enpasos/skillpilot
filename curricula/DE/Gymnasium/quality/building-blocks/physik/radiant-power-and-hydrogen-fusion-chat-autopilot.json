@@ -1,0 +1,840 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "306e9b8b-4100-5d65-8862-3f3611848e4d",
+ "label": "radiant-power-and-hydrogen-fusion",
+ "title": "Strahlungsleistung und Wasserstofffusion",
+ "taskId": "c86a227b-fa26-5565-9d82-9f9713d82941",
+ "contentSha256": "sha256:6b40b179218ac8ce9bfe61fc962973d16ceda478e9cd41f6c3b33d4593851f7e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c419a727a4a83b5faa65269827d9f4742b8f836bbab17da1ab1bd55ae410e9b8"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-f19955cc",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "radiant-power-and-hydrogen-fusion",
+   "sunspots-and-space-weather",
+   "gravity-and-satellite-clocks",
+   "gravitational-waves-from-two-black-holes",
+   "galaxy-rotation-and-dark-matter",
+   "the-age-of-the-expanding-universe"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 101,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-f19955cc/autopilot/walk-autopilot-transcript-101.json",
+   "finalSha256": "sha256:656918eb5cb4f658ee8605e6818aa398e98aa1427c450cb3936fb205d4e3744d",
+   "sha256": "sha256:0eacb24312dbcd6cc96a1eab2a084780ea2cdea8582d852d54116470aaedbed0",
+   "bytes": 348827,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 106,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "9851bd02-ca48-5ce4-8e9f-9ec4af1c43b8",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9851bd02-ca48-5ce4-8e9f-9ec4af1c43b8",
+     "completed": true,
+     "turn": 1,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+     "completed": true,
+     "turn": 5,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 2,
+   "conversation": 1,
+   "stoppedAtGoalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 3,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c86a227b-fa26-5565-9d82-9f9713d82941",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d01744653ecc0970b52c53c2d40eed6c509146e670e6f74a7eed65aec95486ac",
+    "rubricRevision": "sha256:6809acd1b410672ffbcc4ac780f51a700cda7a554ca0b6b1fa6a6583ee2eff48",
+    "fingerprint": "sha256:89191b94ea51311023c5883f91fb557cff178844bc82f7aefb748e1023d52d43",
+    "passedAt": "2026-12-28T01:01:51.347453Z"
+   },
+   "earnedPoints": 20,
+   "maxPoints": 20,
+   "passingPoints": 17,
+   "presentedInTurn": 7,
+   "taskCoverage": 1,
+   "handedInTurn": 8,
+   "evaluatedInTurn": 8,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 8,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 20,
+   "savedInTurn": 8,
+   "receipt": {
+    "earnedPoints": 20,
+    "maxPoints": 20,
+    "passingPoints": 17,
+    "taskRevision": "sha256:d01744653ecc0970b52c53c2d40eed6c509146e670e6f74a7eed65aec95486ac",
+    "rubricRevision": "sha256:6809acd1b410672ffbcc4ac780f51a700cda7a554ca0b6b1fa6a6583ee2eff48",
+    "fingerprint": "sha256:89191b94ea51311023c5883f91fb557cff178844bc82f7aefb748e1023d52d43",
+    "passedAt": "2026-12-28T01:01:51.347453Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+   "toTitle": "Sonnenradius aus Beobachtungsdaten abschätzen",
+   "to": {
+    "block": "sunspots-and-space-weather",
+    "unitId": "a3fd69c0-eccf-51ca-afe1-66deee9d01fa"
+   },
+   "turn": 8,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "9851bd02-ca48-5ce4-8e9f-9ec4af1c43b8",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 1,
+   "goalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 7,
+   "goalId": "c86a227b-fa26-5565-9d82-9f9713d82941",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 8
+  },
+  {
+   "turn": 8,
+   "goalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T00:59:37.088Z",
+   "endedAt": "2026-12-28T01:00:12.139Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:00:13.072Z",
+   "endedAt": "2026-12-28T01:02:00.266Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9851bd02-ca48-5ce4-8e9f-9ec4af1c43b8": "Sonnenleuchtkraft aus Solarkonstante und Entfernung abschätzen",
+  "4c5c7cb1-f238-52c8-b82c-159c6c299c0e": "Energieumwandlung in der Sonne",
+  "c86a227b-fa26-5565-9d82-9f9713d82941": "Strahlungsleistung und Wasserstofffusion",
+  "bebc3738-0be6-52cf-83db-f8b948f7cf7b": "Sonnenradius aus Beobachtungsdaten abschätzen",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4"
+ },
+ "cost": {
+  "coachUsd": 0.5627,
+  "learnerUsd": 0.0667,
+  "totalUsd": 0.6294
+ },
+ "startedAt": "2026-12-28T00:59:37.088Z",
+ "finishedAt": "2026-12-28T01:02:00.266Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sonnenleuchtkraft aus Solarkonstante und Entfernung abschätzen\n\nWie kann man wissen, wie viel Leistung die Sonne insgesamt abstrahlt, wenn wir nur den winzigen Teil messen, der bei uns ankommt?\n\n**Zwei Größen**\n- Die **Leuchtkraft** $L$ (in W) ist die gesamte Leistung, die eine Quelle abstrahlt.\n- Die **Bestrahlungsstärke** $S$ (in W/m²) ist die Leistung, die am Messort pro Fläche senkrecht ankommt.\n\n**Die Idee am Beispiel einer Lampe**\n\nEine Lampe strahlt $12\\,\\mathrm W$ gleichmäßig in alle Richtungen ab. Denk dir um sie eine Kugel mit $r = 2{,}0\\,\\mathrm m$. Geht unterwegs nichts verloren, verteilen sich die $12\\,\\mathrm W$ auf die ganze Kugelfläche $4\\pi r^2 \\approx 50{,}3\\,\\mathrm{m^2}$:\n\n$$S = \\frac{L}{4\\pi r^2} \\approx 0{,}24\\,\\mathrm{W/m^2}$$\n\n**Jetzt du, mit der Sonne**\n\nAußerhalb der Lufthülle misst man im mittleren Abstand der Erde die **Solarkonstante** $S \\approx 1361\\,\\mathrm{W/m^2}$. Der Abstand Sonne–Erde beträgt $r \\approx 1{,}50 \\cdot 10^{11}\\,\\mathrm m$.\n\n1. Schätze die Leuchtkraft der Sonne ab und schreib deinen Rechenweg dazu.\n2. Was davon wurde gemessen, was nur erschlossen? Welche Annahmen brauchst du dafür?\n\nWenn dir etwas unklar ist, etwa warum gerade eine Kugelfläche, frag einfach. Ich erkläre es dir dann genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9851bd02-ca48-5ce4-8e9f-9ec4af1c43b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4c5c7cb1-f238-52c8-b82c-159c6c299c0e"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9851bd02-ca48-5ce4-8e9f-9ec4af1c43b8",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9851bd02-ca48-5ce4-8e9f-9ec4af1c43b8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.9
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rechnung**\n\nIch lege eine Kugel um die Sonne, deren Radius der Abstand Sonne–Erde ist. Durch diese Kugelfläche muss die gesamte abgestrahlte Leistung hindurch. Deshalb stelle ich die Formel nach L um:\n\n$$L = S \\cdot 4\\pi r^2$$\n\n$$A = 4\\pi \\cdot (1{,}50\\cdot10^{11}\\,\\mathrm m)^2 = 4\\pi \\cdot 2{,}25\\cdot10^{22}\\,\\mathrm{m^2} \\approx 2{,}83\\cdot10^{23}\\,\\mathrm{m^2}$$\n\n$$L = 1361\\,\\mathrm{W/m^2} \\cdot 2{,}83\\cdot10^{23}\\,\\mathrm{m^2} \\approx 3{,}85\\cdot10^{26}\\,\\mathrm W$$\n\nProbe: Die Einheiten passen (W/m² · m² = W). Überschlag: 1,4·10³ · 2,8·10²³ ≈ 3,9·10²⁶, das passt auch.\n\n**2. Gemessen oder erschlossen?**\n\n- **Gemessen** ist S, und zwar außerhalb der Lufthülle an der Stelle, wo die Erde ist.\n- Der **Abstand r** wurde auch bestimmt, aber nicht in dieser Messung. Ich nehme ihn als bekannt. Soweit ich weiß, bekommt man ihn z. B. über Radarmessungen zur Venus und die Keplerschen Gesetze.\n- **Erschlossen** ist L, denn die gesamte Leistung der Sonne misst niemand direkt.\n\n**Annahmen:**\n- Die Sonne strahlt in alle Richtungen gleich stark, also auch „nach oben und unten“ so wie zur Erde hin.\n- Zwischen Sonne und Messort geht nichts verloren (im Weltraum wird nichts Nennenswertes absorbiert).\n- Die Messfläche steht senkrecht zur Strahlung.\n\nAm unsichersten finde ich die erste Annahme, weil wir ja nur ungefähr aus der Ebene der Erdbahn messen.",
+   "coach": [
+    "Sehr gut, dein Ergebnis von $L \\approx 3{,}85 \\cdot 10^{26}\\,\\mathrm W$ stimmt. Der Literaturwert ist etwa $3{,}83 \\cdot 10^{26}\\,\\mathrm W$; der kleine Unterschied kommt vor allem vom gerundeten Abstand.\n\n- **Rechenweg:** Du hast die Kugelfläche begründet, richtig nach $L$ umgestellt und mit Einheiten und Überschlag geprüft.\n- **Gemessen und erschlossen:** Du hast sauber getrennt, dass $S$ am Ort der Erde gemessen wird, $r$ aus anderen Messungen stammt und $L$ erst aus dem Modell folgt.\n- **Annahmen:** Dass du die gleichmäßige Abstrahlung als wackligsten Punkt nennst, ist gut gedacht. Sonden wie *Ulysses* sind zwar über die Pole der Sonne geflogen, die Annahme bleibt aber Teil des Modells. Als Näherung trägt sie für diese Abschätzung gut.\n\nNach meiner Einschätzung beherrschst du dieses Lernziel, und es ist gespeichert.\n\nAls Nächstes käme **„Energieumwandlung in der Sonne“**: woher die Sonne diese enorme Leistung nimmt. Wollen wir damit weitermachen, oder hast du noch Fragen zur Leuchtkraft?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9851bd02-ca48-5ce4-8e9f-9ec4af1c43b8",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9851bd02-ca48-5ce4-8e9f-9ec4af1c43b8",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine Sonnenleuchtkraft ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald! ☀️"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Energieumwandlung in der Sonne**\n\nAm Ende kannst du erklären, wie die Sonne in der Proton-Proton-Kette aus Wasserstoffkernen Helium macht und woher dabei die Energie kommt.\n\nWir beginnen mit einem Rätsel aus dem Zentrum der Sonne. Ein Deuteriumkern (1 Proton, 1 Neutron) nimmt ein Proton auf, und es entsteht ein Helium-3-Kern (2 Protonen, 1 Neutron). Dabei wird auch ein Photon ausgesandt, also Strahlung ohne Ruhemasse.\n\n| | Ruhemasse |\n|---|---|\n| Deuteriumkern | 3,34358 · 10⁻²⁷ kg |\n| Proton | 1,67262 · 10⁻²⁷ kg |\n| Helium-3-Kern danach | 5,00641 · 10⁻²⁷ kg |\n\nVorher wie nachher sind es drei Kernbausteine.\n\n**Was meinst du: Stimmt die Massenbilanz? Und was könnte ein Unterschied mit der Energie der Sonne zu tun haben?**\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, sag einfach „Erklär es mir“, dann gehen wir es gemeinsam an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bebc3738-0be6-52cf-83db-f8b948f7cf7b"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, die Bilanz geht nicht auf: Vorher sind es 3,34358 + 1,67262 = 5,01620 · 10⁻²⁷ kg, nachher nur 5,00641 · 10⁻²⁷ kg, es fehlen also etwa 9,79 · 10⁻³⁰ kg. Ich vermute, diese fehlende Masse steckt nach E = mc² als Energie im Photon (und in der Bewegung des Helium-3-Kerns), und daraus stammt die Energie der Sonne.",
+   "coach": [
+    "**Ja, genau richtig.** Du hast die Differenz sauber berechnet und richtig gedeutet: Die Summe der Ruhemassen sinkt, und die entsprechende Energie E = Δm·c² (hier etwa 8,81 · 10⁻¹³ J) steckt im Photon und in der Bewegung des Helium-3-Kerns.\n\nZum „Warum“: Die Kernbausteine sind im Helium-3 **stärker gebunden**. Man müsste Energie zuführen, um sie wieder zu trennen. Es geht also kein Teilchen verloren, aber das gebundene System hat weniger Ruhemasse.\n\nDeine Rechnung war nur ein Schritt der **Proton-Proton-Kette**. Ihr häufigster Zweig sieht so aus:\n\n| Schritt | Reaktion |\n|---|---|\n| 1 | ¹H + ¹H → ²H + e⁺ + ν |\n| 2 | ²H + ¹H → ³He + γ |\n| 3 | ³He + ³He → ⁴He + ¹H + ¹H |\n\n(e⁺: Positron, ν: Neutrino, γ: Photon; die hochgestellte Zahl gibt die Anzahl der Kernbausteine an.)\n\n**Jetzt bist du dran:**\n\n1. Wie oft muss jeder Schritt ablaufen, damit **ein** Helium-4-Kern entsteht?\n2. Wie lautet die Nettobilanz, also was wird insgesamt verbraucht und was entsteht?\n3. Erläutere in eigenen Worten, wie dabei aus Wasserstoff Helium wird. Was passiert insbesondere mit den Protonen, aus denen Neutronen werden?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Wie oft:** Schritt 3 läuft einmal ab und braucht zwei ³He-Kerne. Deshalb muss Schritt 2 zweimal ablaufen. Dafür braucht man zwei ²H, also läuft auch Schritt 1 zweimal ab.\n\n2. **Nettobilanz:** Ich zähle alles links und rechts zusammen (2 × Schritt 1, 2 × Schritt 2, 1 × Schritt 3):\n - links: 4 ¹H + 2 ¹H + 2 ²H + 2 ³He\n - rechts: 2 ²H + 2 e⁺ + 2 ν + 2 ³He + 2 γ + ⁴He + 2 ¹H\n\n Nach dem Kürzen bleibt: **4 ¹H → ⁴He + 2 e⁺ + 2 ν + 2 γ** (plus Energie).\n\n Kontrolle: Die Ladung ist links +4 und rechts +2 (Helium) + 2 (Positronen) = +4. Kernbausteine sind es links und rechts 4.\n\n3. **In eigenen Worten:** Erst verschmelzen zwei Protonen, und dabei wird eines davon zu einem Neutron. Die positive Ladung geht mit dem Positron weg, außerdem entsteht ein Neutrino. So bekommt man Deuterium. Das fängt noch ein Proton ein und wird zu ³He. Zwei ³He-Kerne bilden dann ⁴He und geben zwei Protonen zurück. Von sechs eingesetzten Protonen bleiben also netto vier verbraucht, und zwei davon sind jetzt Neutronen. Das ⁴He ist stärker gebunden, deshalb hat alles zusammen weniger Ruhemasse, und die Differenz wird als Energie frei.\n\nEine kurze Frage dazu: Ein Neutron ist doch schwerer als ein Proton. Warum kann bei Schritt 1 trotzdem Energie frei werden?",
+   "coach": [
+    "**Stark gelöst, das Lernziel „Energieumwandlung in der Sonne“ hast du erreicht und es ist gespeichert.** Du hast selbst hergeleitet, wie oft jeder Schritt läuft, richtig gekürzt, die Ladung und die Kernbausteine kontrolliert und die Energie mit der kleineren Summe der Ruhemassen erklärt. Ergänzend: Die beiden Positronen treffen in der Sonne bald auf Elektronen und zerstrahlen, was zusätzlich Energie liefert.\n\n**Zu deiner Frage:** Du hast recht, ein freies Neutron ist schwerer als ein Proton. Bei Schritt 1 entsteht aber kein freies Neutron, sondern eines, das im Deuteriumkern **gebunden** ist. Entscheidend ist die Summe aller Ruhemassen vorher und nachher:\n\n| | Ruhemasse |\n|---|---|\n| vorher: 2 Protonen | 3,34524 · 10⁻²⁷ kg |\n| nachher: Deuteriumkern | 3,34358 · 10⁻²⁷ kg |\n| nachher: Positron | 0,00091 · 10⁻²⁷ kg |\n| **Differenz** | **0,00075 · 10⁻²⁷ kg** |\n\nDas Neutrino ist so leicht, dass es hier nicht zählt. Frei werden also 7,5 · 10⁻³¹ kg · c² ≈ 6,8 · 10⁻¹⁴ J.\n\nDie Bindung im Deuteriumkern senkt die Masse stärker, als die Umwandlung in ein Neutron und das Positron sie erhöhen. Ein einzelnes Proton könnte sich dagegen nicht von selbst in ein Neutron umwandeln, denn dafür fehlt die Energie.\n\nBevor es mit einem neuen Thema weitergeht, ist noch **1 Karteikarte** aus dieser Einheit fällig.\n\n**Ist es für dich in Ordnung, mit der Karte weiterzumachen, oder möchtest du noch bei Fragen zur Sonne bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c86a227b-fa26-5565-9d82-9f9713d82941"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Karteikarte** aus dieser Einheit fällig. Übe sie im Kartenfenster und schreib mir danach „fertig“, dann machen wir mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "306e9b8b-4100-5d65-8862-3f3611848e4d",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Die Karte ist erledigt, ich habe den nächsten Schritt gestartet: eine Prüfung.\n\n**Dein aktives Lernziel: Strahlungsleistung und Wasserstofffusion**\n\nDas läuft wie eine Klausur mit **maximal 20 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Bis dahin gebe ich keine Hinweise und prüfe keine Zwischenergebnisse. Wenn du nicht weiterkommst, kannst du auch nur einen Teil abgeben (er wird so bewertet, wie er ist) oder die Prüfung ohne Bewertung verlassen.\n\n---\n\nFür eine Ausstellung der Sternwarte prüfst du zwei Messprotokolle.\n- Zeige deine Rechnungen mit Einheiten und begründe deine Schlüsse.\n\n### A. Die Sonne\n\nEine astronomische Einheit entspricht hier $1\\,\\mathrm{au}=1{,}496\\cdot10^{11}\\,\\mathrm{m}$. In diesem Abstand vom Sonnenmittelpunkt beträgt die Bestrahlungsstärke im Modell $1361\\,\\mathrm{W/m^2}$. Zwei Raumsonden messen bei senkrechtem Lichteinfall über alle Wellenlängen. Im Modell strahlt die Sonne gleichmäßig in alle Richtungen. Unterwegs geht keine Strahlung verloren. Verwende $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$.\n\n**A1.** Sonde 1 meldet im doppelten Abstand $680{,}5\\,\\mathrm{W/m^2}$. Sonde 2 meldet im halben Abstand $5444\\,\\mathrm{W/m^2}$.\n- Prüfe mit dem Abstandsgesetz, welcher Messwert zum Modell passt.\n- Berechne aus diesem Messwert die Leuchtkraft der Sonne.\n- Erkläre, wie du von der gemessenen Größe auf die Leuchtkraft schließt.\n\n**A2.**\n- Welchen Masseverlust der Sonne pro Sekunde kannst du aus der Leuchtkraft aus A1 erschließen?\n- Berücksichtige nur elektromagnetische Strahlung.\n- Erläutere, ob dein Ergebnis zugleich angibt, wie viel Wasserstoff die Sonne pro Sekunde umsetzt.\n\n**A3.**\n- Wie läuft die im Sonnenkern vorherrschende Form der Wasserstofffusion ab?\n- Beschreibe an einem Reaktionsweg die Zwischenkerne und die Nettobilanz der Kerne.\n- Begründe anhand der beteiligten Teilchen, warum Energie frei wird.\n\n### B. Ein anderer Stern\n\nIn zwei gleich langen Aufnahmen registriert derselbe Detektor über alle Wellenlängen zuerst $0{,}80\\,\\mathrm{mJ}$ und dann $0{,}60\\,\\mathrm{mJ}$. Der Detektor erfasst die gesamte Energie, die ihn erreicht. Die erste Aufnahme entstand ohne Filter. Für die zweite fehlt der Eintrag. Ein eingesetzter Filter lässt bei jeder Wellenlänge $60\\,\\%$ der einfallenden Energie durch. Nur die Leuchtkraft des gleichmäßig in alle Richtungen strahlenden Sterns und die Filterstellung können sich geändert haben.\n\nIm Protokoll steht $1-0{,}60/0{,}80=0{,}25$. Darunter steht „Während der zweiten Aufnahme strahlt der Stern im Mittel ein Viertel weniger Energie pro Sekunde ab.“\n- Deute die Rechnung.\n- Prüfe die Aussage für beide möglichen Filterstellungen der zweiten Aufnahme und beziffere jeweils die Änderung der mittleren Leuchtkraft.\n\n---\n\nDu kannst deine Lösung als Text schreiben oder gut lesbare Fotos deiner Rechnungen schicken."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "c86a227b-fa26-5565-9d82-9f9713d82941",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c86a227b-fa26-5565-9d82-9f9713d82941"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "c86a227b-fa26-5565-9d82-9f9713d82941",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c86a227b-fa26-5565-9d82-9f9713d82941"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c86a227b-fa26-5565-9d82-9f9713d82941",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c86a227b-fa26-5565-9d82-9f9713d82941",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bebc3738-0be6-52cf-83db-f8b948f7cf7b"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c86a227b-fa26-5565-9d82-9f9713d82941",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A1. Welcher Messwert passt?**\n\nDie Strahlungsleistung L verteilt sich auf eine Kugeloberfläche 4πr², also ist E = L/(4πr²) und damit E ∼ 1/r².\n\n- Doppelter Abstand: 1361/4 = 340,25 W/m². Sonde 1 (680,5 W/m²) passt **nicht**, denn das ist nur halbiert, wie bei 1/r.\n- Halber Abstand: 1361 · 4 = 5444 W/m². **Sonde 2 passt.**\n\nLeuchtkraft mit r = 0,748 · 10¹¹ m:\nL = 4πr² · E = 4π · (0,748 · 10¹¹ m)² · 5444 W/m² ≈ **3,83 · 10²⁶ W**\n\nGemessen wird die Leistung pro Quadratmeter an einem Ort. Weil die Sonne gleichmäßig strahlt und nichts verloren geht, kommt dieser Wert überall auf der Kugel mit Radius r an. Mal Kugelfläche ergibt das die gesamte abgestrahlte Leistung.\n\nKontrolle: Mit 1 au und 1361 W/m² kommt dasselbe heraus.\n\n**A2. Masseverlust**\n\nAus E = mc² folgt pro Sekunde:\nΔm/Δt = L/c² = 3,83 · 10²⁶ W / (3,00 · 10⁸ m/s)² ≈ **4,25 · 10⁹ kg/s**\n\nDas ist **nicht** die Menge an umgesetztem Wasserstoff. Nur ein kleiner Teil der Ruhemasse wird zu Energie, der Rest steckt danach im Helium. Zur Abschätzung (Massen aus meinem Schulwissen):\n4 Protonen: 6,6905 · 10⁻²⁷ kg, He-4-Kern: 6,6447 · 10⁻²⁷ kg, Unterschied 0,0458 · 10⁻²⁷ kg, also rund 0,69 % (mit Zerstrahlung der Positronen an Elektronen).\nWasserstoffumsatz ≈ 4,25 · 10⁹ / 0,0069 ≈ 6,2 · 10¹¹ kg/s.\nWeil ich nur die Strahlung zähle und die Neutrinos auch Energie wegtragen, sind beide Werte etwas zu klein.\n\n**A3. Fusion im Sonnenkern**\n\nVorherrschend ist die Proton-Proton-Kette. Im heißen, dichten Kern stoßen Protonen so heftig zusammen, dass sie sich trotz der Abstoßung manchmal nahe genug kommen (mit Tunneleffekt).\n\n1. (2×) ¹H + ¹H → ²H + e⁺ + ν (ein Proton wird zum Neutron)\n2. (2×) ²H + ¹H → ³He + γ\n3. (1×) ³He + ³He → ⁴He + 2 ¹H\n\nZwischenkerne sind ²H und ³He.\nNetto: **4 ¹H → ⁴He + 2 e⁺ + 2 ν + 2 γ**\n\nEnergie wird frei, weil die Produkte zusammen weniger Ruhemasse haben als die vier Protonen. Im ⁴He-Kern sind die 2 Protonen und 2 Neutronen stark gebunden. Δm = (6,6905 − 6,6447 − 2 · 0,0009) · 10⁻²⁷ kg = 0,0440 · 10⁻²⁷ kg, also etwa 4,0 · 10⁻¹² J. Dazu kommt die Zerstrahlung der Positronen.\n\n**B. Der andere Stern**\n\nDie Rechnung 1 − 0,60/0,80 = 0,25 bedeutet: In der zweiten Aufnahme hat der **Detektor** 25 % weniger Energie registriert. Über die Leuchtkraft sagt das erst etwas, wenn man die Filterstellung kennt. Bei gleichem Abstand, gleichem Detektor und gleicher Dauer ist die am Detektor einfallende Energie proportional zur mittleren Leuchtkraft.\n\n- **Ohne Filter:** einfallend 0,60 mJ. L₂/L₁ = 0,60/0,80 = 0,75, also **25 % weniger**. Die Aussage stimmt.\n- **Mit Filter:** 0,60 mJ sind nur 60 % des Einfallenden, also einfallend 0,60 mJ / 0,60 = 1,00 mJ. L₂/L₁ = 1,00/0,80 = 1,25, also **25 % mehr**. Die Aussage ist falsch.\n\nSchluss: Ohne den fehlenden Eintrag lässt sich nicht entscheiden, ob der Stern schwächer oder stärker geworden ist. Die Aussage im Protokoll ist so nicht belegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 20 von 20 Punkten.** Nach meiner Bewertung ist „Strahlungsleistung und Wasserstofffusion“ damit gemeistert, und das ist gespeichert. Es ist deine erste bestandene Pflichtprüfung.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A1 | 5 / 5 | Beide Messwerte mit 1/r² geprüft, Sonde 2 gewählt, L ≈ 3,83 · 10²⁶ W berechnet und den Schluss über die Kugelfläche begründet |\n| A2 | 5 / 5 | Δm/Δt ≈ 4,25 · 10⁹ kg/s berechnet und erklärt, dass der größte Teil der Masse im Helium bleibt |\n| A3 | 5 / 5 | Proton-Proton-Kette mit ²H und ³He, richtige Nettobilanz, Energie aus der kleineren Summe der Ruhemassen |\n| B | 5 / 5 | Registrierte Energie von Leuchtkraft unterschieden, beide Filterfälle beziffert (−25 % und +25 %) |\n\nDeine Lösung stimmt im Kern mit der Musterlösung überein. Besonders gut ist die Kontrolle mit den Werten bei 1 au.\n\n**Zwei Feinheiten ohne Punktabzug, beide in A2:**\n- Deine Zusatzabschätzung nennt „mit Zerstrahlung der Positronen“, rechnet aber ohne die zwei Elektronen, die dabei mit verschwinden. Mit ihnen fehlen 0,0476 · 10⁻²⁷ kg, also rund 0,71 %. Der Wasserstoffumsatz läge dann bei etwa 6,0 · 10¹¹ kg/s.\n- Die 4,25 · 10⁹ kg/s sind genau der gefragte Masseverlust durch Strahlung. Durch die Neutrinos sind nur der *gesamte* Masseverlust und der Wasserstoffumsatz größer.\n\nAls Nächstes wäre **„Sonnenradius aus Beobachtungsdaten abschätzen“** dran: wie man mit einem Loch im Karton die Größe der Sonne bestimmt.\n\n**Passt es für dich, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c86a227b-fa26-5565-9d82-9f9713d82941",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c86a227b-fa26-5565-9d82-9f9713d82941",
+      "expectedStateVersion": 12,
+      "earnedPoints": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c86a227b-fa26-5565-9d82-9f9713d82941",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.3,
+    "learner": 15.6
+   }
+  }
+ ]
+}

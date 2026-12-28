@@ -1,0 +1,1413 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "a3fd69c0-eccf-51ca-afe1-66deee9d01fa",
+ "label": "sunspots-and-space-weather",
+ "title": "Sonnenflecken und Weltraumwetter",
+ "taskId": "22e330cf-80d2-5ff1-9d05-16879850b214",
+ "contentSha256": "sha256:73a3895878636581ca9150f217a1876e30d1b67c380ba3381b7a1a3b7b3a15fd",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:882931dea937354d64ee3a631472fabe8617a1738401bfa75fc1bc3341bf4a01"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-29e1811b",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "entropy-in-the-particle-model",
+   "the-carnot-efficiency-limit-for-a-heat-engine",
+   "sunspots-and-space-weather",
+   "gravity-and-satellite-clocks"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-29e1811b/manual/walk-manual-transcript-71.json",
+   "finalSha256": "sha256:ac1beb22c73b0d7ce2740b9dc8fd4e0efa4255a64d7ee928a07ae97419e7e053",
+   "sha256": "sha256:b978fbe2bbd3725170538b742d16b2fba24137c598259cb3cdedf8ed14746749",
+   "bytes": 248728,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 152,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 39,
+   "firstGoalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 38
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+     "completed": true,
+     "turn": 41,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+     "completed": true,
+     "turn": 48,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4e823349-b60c-5d2a-b96f-d3f23ae50e3a",
+     "completed": true,
+     "turn": 52,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 44,
+   "conversation": 5,
+   "stoppedAtGoalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 45,
+   "newLearningSession": true,
+   "resumedAtGoalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "22e330cf-80d2-5ff1-9d05-16879850b214",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 18,
+    "maxPoints": 18,
+    "passingPoints": 15,
+    "taskRevision": "sha256:8f43fd44d2e8e9326c135ccb0ef1d00dd40d47fb815f2c2c635fb693169c0ee1",
+    "rubricRevision": "sha256:4dfa91f1e07dd1771a4ed2649ce3a4894cac24027fcdba8899eb955f01afc7c7",
+    "fingerprint": "sha256:5e723d1d52bfc73bd8c40a2737e91a9b02a509727490be95618f83441c710c75",
+    "passedAt": "2026-12-28T02:35:08.035301Z"
+   },
+   "earnedPoints": 18,
+   "maxPoints": 18,
+   "passingPoints": 15,
+   "presentedInTurn": 54,
+   "taskCoverage": 0.978,
+   "handedInTurn": 55,
+   "evaluatedInTurn": 55,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 55,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 18,
+   "savedInTurn": 55,
+   "receipt": {
+    "earnedPoints": 18,
+    "maxPoints": 18,
+    "passingPoints": 15,
+    "taskRevision": "sha256:8f43fd44d2e8e9326c135ccb0ef1d00dd40d47fb815f2c2c635fb693169c0ee1",
+    "rubricRevision": "sha256:4dfa91f1e07dd1771a4ed2649ce3a4894cac24027fcdba8899eb955f01afc7c7",
+    "fingerprint": "sha256:5e723d1d52bfc73bd8c40a2737e91a9b02a509727490be95618f83441c710c75",
+    "passedAt": "2026-12-28T02:35:08.035301Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+   "toTitle": "Gravitation als Geometrie der Raumzeit erläutern",
+   "to": {
+    "block": "gravity-and-satellite-clocks",
+    "unitId": "ea604eb0-9a20-5330-a5d2-1425dfb6b252"
+   },
+   "turn": 56,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 38,
+   "goalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 43,
+   "goalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 50,
+   "goalId": "4e823349-b60c-5d2a-b96f-d3f23ae50e3a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 54,
+   "goalId": "22e330cf-80d2-5ff1-9d05-16879850b214",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 56,
+   "goalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:31:11.386Z",
+   "endedAt": "2026-12-28T02:32:14.919Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:32:15.674Z",
+   "endedAt": "2026-12-28T02:35:25.547Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bebc3738-0be6-52cf-83db-f8b948f7cf7b": "Sonnenradius aus Beobachtungsdaten abschätzen",
+  "23335a89-f8e6-5c22-8705-d71193aeac96": "Rotationsdauer der Sonne aus Beobachtungsreihen abschätzen",
+  "4e823349-b60c-5d2a-b96f-d3f23ae50e3a": "Sonnenaktivität und Weltraumwetter fachlich beurteilen",
+  "22e330cf-80d2-5ff1-9d05-16879850b214": "Sonnenflecken und Weltraumwetter",
+  "14d99a65-8d58-5647-88ab-02137b96d55b": "Gravitation als Geometrie der Raumzeit erläutern",
+  "266b6cf8-d49d-5197-862c-9998fcf179a5": "Lernkarten - Q4",
+  "a9169a74-de19-54a9-a8ac-a2ce43c7342e": "GPS und Relativitätstheorie"
+ },
+ "cost": {
+  "coachUsd": 0.9994,
+  "learnerUsd": 0.182,
+  "totalUsd": 1.1814
+ },
+ "startedAt": "2026-12-28T02:31:11.386Z",
+ "finishedAt": "2026-12-28T02:35:25.547Z",
+ "transcript": [
+  {
+   "index": 38,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sonnenradius aus Beobachtungsdaten abschätzen\n\nJetzt geht es zur Sonne. Du kennst schon das Bogenmaß und die astronomischen Größenordnungen. Wenn du erst ein vorgerechnetes Beispiel möchtest, sag Bescheid.\n\n### Ein Loch, drei Abstände\n\nEine Gruppe fängt das Sonnenbild hinter einem runden Loch auf Papier auf. Das Loch ist 1,0 mm breit. Die Gruppe schaut nur auf das Papier, nie in die Sonne. Sie misst immer die äußere Breite des Lichtflecks. Wir nehmen an, dass das Licht geradlinig läuft und nur das Loch den Rand unscharf macht. Die Messwerte sind für diese Übung erfunden.\n\n| Abstand l vom Loch zum Papier | Breite b des Lichtflecks |\n|---|---|\n| 1,00 m | 10,3 mm |\n| 2,00 m | 19,6 mm |\n| 3,00 m | 28,9 mm |\n\n**a)** Berechne für jede Zeile b/l. Jemand sagt: „Der Winkeldurchmesser der Sonne hängt davon ab, wo das Papier steht.“ Was spricht dagegen?\n\n**b)** Erkläre, wie das Loch die Werte aus a) verfälscht. Bestimme den Winkeldurchmesser ohne diesen Fehler.\n\n**c)** Der Zuwachs der Fleckbreite von der ersten zur letzten Zeile ist um höchstens 0,6 mm unsicher. In welchem Bereich liegt der Winkeldurchmesser? Anfang Januar ist die Erde der Sonne näher als Anfang Juli. Der Winkeldurchmesser ist dann um rund 3 % größer. Könnte die Gruppe diesen Unterschied mit zwei solchen Messungen sicher nachweisen?\n\n**d)** Eine andere Gruppe misst nur bei einem einzigen Abstand. Sie zieht die Lochbreite richtig ab. Die Breite des Sonnenbilds ist dann noch um höchstens 0,5 mm unsicher. Die Abstände zum Papier und zur Sonne gelten als genau bekannt. Wie weit muss das Papier mindestens entfernt sein, damit die Bildbreite den Sonnenradius um höchstens 1 % unsicher macht? Benutze deinen Winkel aus b).\n\n**e)** Zusatzfrage von mir: Schätze mit deinem Bereich aus c) den Sonnenradius samt Unsicherheit ab. Die Entfernung zur Sonne ist d = 1,50 · 10¹¹ m. Erkläre kurz das geometrische Modell, das du dabei benutzt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "23335a89-f8e6-5c22-8705-d71193aeac96"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sonnenradius aus Beobachtungsdaten abschätzen\n\nDie Leitfrage: **Wie kann man die Größe der Sonne mit einem Stück Karton und einem Blatt Papier abschätzen?**\n\nDu stichst mit einer Nadel ein kleines Loch in den Karton. Das Sonnenlicht fällt hindurch und trifft 2,00 m dahinter senkrecht auf weißes Papier. Dort entsteht ein runder Lichtfleck, ein Bild der Sonne, mit 19 mm Durchmesser. Die Sonnenmitte ist etwa 1,50 · 10¹¹ m entfernt.\n\n⚠️ Falls du das selbst ausprobierst: Stell dich mit dem Rücken zur Sonne und schau nur auf das Papier, nie in die Sonne, auch nicht durch das Loch.\n\n**Deine erste Idee:** Wie würdest du aus diesen Angaben den Radius der Sonne abschätzen? Überlege, welchen Weg die Lichtstrahlen vom linken und vom rechten Sonnenrand durch das Loch nehmen.\n\nEine grobe Idee oder Skizze reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel. Und falls du hier früher schon etwas gerechnet hast, sag mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "23335a89-f8e6-5c22-8705-d71193aeac96"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Die Strahlen vom linken und rechten Sonnenrand kreuzen sich im Loch. Dadurch entstehen zwei ähnliche Dreiecke, also müsste Sonnendurchmesser : Abstand zur Sonne = Fleckdurchmesser : Abstand Loch–Papier gelten, und der Radius ist dann die Hälfte des Durchmessers.",
+   "coach": [
+    "Ja, das trägt. Die Strahlen kreuzen sich im Loch, deshalb sind die Winkel auf beiden Seiten gleich und die Dreiecke ähnlich:\n\n$$\\frac{D_\\text{Sonne}}{d} = \\frac{b}{l}, \\qquad R = \\frac{D_\\text{Sonne}}{2}$$\n\nDas Verhältnis $b/l$ ist, im Bogenmaß und für so kleine Winkel, gerade der **Winkeldurchmesser** $\\theta$ der Sonne. Damit wird $R \\approx \\dfrac{d\\cdot\\theta}{2}$.\n\n**Jetzt du, mit neuen Messwerten** (für die Übung erfunden):\n\n- Abstand Loch–Papier: $l = 3{,}00\\,\\mathrm m$\n- Fleckdurchmesser: $b = 27{,}8\\,\\mathrm{mm}$, unsicher um höchstens $\\pm 1{,}0\\,\\mathrm{mm}$\n- Entfernung zur Sonnenmitte: $d = 1{,}50\\cdot10^{11}\\,\\mathrm m$\n- $l$ und $d$ gelten als genau bekannt.\n\n1. Bestimme den Winkeldurchmesser und daraus den Sonnenradius.\n2. In welchem Bereich liegt der Radius wegen der Messunsicherheit?\n3. Der Literaturwert ist $6{,}96\\cdot10^8\\,\\mathrm m$. Passt deine Messung dazu, und was kannst du aus der Übereinstimmung schließen?\n\nSchreib deinen Rechenweg kurz mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Winkeldurchmesser und Radius**\n\nθ = b/l = 0,0278 m / 3,00 m ≈ 9,27 · 10⁻³ rad (etwa 0,53°)\n\nR = d·θ/2 = 1,50 · 10¹¹ m · 9,27 · 10⁻³ / 2 = **6,95 · 10⁸ m**\n\n**2. Bereich**\n\n- b = 26,8 mm: θ = 8,93 · 10⁻³, also R = 6,70 · 10⁸ m\n- b = 28,8 mm: θ = 9,60 · 10⁻³, also R = 7,20 · 10⁸ m\n\nDer Radius liegt also zwischen 6,70 · 10⁸ m und 7,20 · 10⁸ m, das sind (6,95 ± 0,25) · 10⁸ m oder etwa ± 3,6 %. Probe: 1,0 / 27,8 ≈ 3,6 %, passt.\n\n**3. Vergleich**\n\nDer Literaturwert 6,96 · 10⁸ m liegt in meinem Bereich, die Messung ist also damit verträglich. Daraus schließe ich, dass das Modell mit den ähnlichen Dreiecken für diese Genauigkeit taugt.\n\nIch kann aber nicht schließen, dass meine Messung auf 0,01 · 10⁸ m genau ist. Dass die Werte so nah beieinander liegen, ist angesichts der ± 0,25 · 10⁸ m eher Glück. Außerdem macht das Loch selbst den Fleck etwas größer, ungefähr um den Lochdurchmesser. Bei 1 mm Loch wäre das so viel wie meine ganze Messunsicherheit und müsste eigentlich abgezogen werden.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Sonnenradius aus Beobachtungsdaten abschätzen“ ist damit erreicht und gespeichert.**\n\n- **Modell und Rechnung:** Die ähnlichen Dreiecke hast du selbst aufgestellt, und θ sowie R stimmen.\n- **Unsicherheit:** Die Randwerte und die ± 3,6 % sind richtig, ebenso die Probe über die relative Unsicherheit.\n- **Bewertung:** Du unterscheidest sauber zwischen „verträglich“ und „so genau gemessen“. Die Übereinstimmung stützt das Modell im Rahmen von ± 3,6 %, beweist es aber nicht genauer.\n\nDein Hinweis zum Loch ist wichtig, denn dieser Fehler ist **systematisch**: Er verschiebt den Wert immer in dieselbe Richtung. Wäre das Loch 1 mm breit und in den 27,8 mm noch enthalten, ergäbe sich mit 26,8 mm nur R ≈ 6,70 · 10⁸ m. Der Bereich wäre dann etwa 6,45 bis 6,95 · 10⁸ m, und der Literaturwert läge knapp außerhalb.\n\nAus dieser Einheit ist außerdem **1 Karteikarte fällig**. Danach wäre als Nächstes „Rotationsdauer der Sonne aus Beobachtungsreihen abschätzen“ dran.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Sonnenradius?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "23335a89-f8e6-5c22-8705-d71193aeac96"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Übung mit deiner fälligen Karte gestartet. Bearbeite und bewerte sie direkt im Kartenfenster.\n\nSchreib mir danach einfach „weiter“, dann geht es mit der Rotationsdauer der Sonne weiter. Falls kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "a3fd69c0-eccf-51ca-afe1-66deee9d01fa",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 39,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rotationsdauer der Sonne aus Beobachtungsreihen abschätzen\n\nJetzt nutzt du die Sonnenflecken als Markierungen: **Wie lange braucht die Sonne für eine Drehung?** Dafür nehmen wir bereitgestellte Bilder, du musst also nicht selbst zur Sonne schauen.\n\nStell dir vor, eine Fleckengruppe steht genau in der Mitte zwischen linkem und rechtem Sonnenrand. **27 Tage später** steht dieselbe Gruppe zum ersten Mal wieder dort. Die Erde läuft in dieser Zeit auf ihrer Bahn weiter, im gleichen Drehsinn wie die Sonne.\n\n**Deine erste Idee:** Hat sich die Sonne in diesen 27 Tagen, gegenüber den Sternen betrachtet, genau einmal, mehr als einmal oder weniger als einmal gedreht? Begründe kurz und schätze, wenn du magst, die Dauer einer Drehung.\n\nEine Skizze im Kopf von oben auf Sonne und Erde hilft. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "23335a89-f8e6-5c22-8705-d71193aeac96"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4e823349-b60c-5d2a-b96f-d3f23ae50e3a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rotationsdauer der Sonne aus Beobachtungsreihen abschätzen\n\nAm Ende kannst du aus Sonnenbildern abschätzen, wie lange eine Drehung der Sonne dauert, und beurteilen, wie verlässlich dein Wert ist. Das gehört zum Abschnitt „Sonnenflecken und Weltraumwetter“.\n\n**Zum Einstieg:** Eine große Fleckengruppe steht auf einem Sonnenbild genau in der Mitte zwischen linkem und rechtem Rand. 27 Tage später steht dieselbe Gruppe wieder dort. Die Bilder wurden von der Erde aus aufgenommen.\n\n**Hat sich die Sonne in dieser Zeit genau einmal um sich selbst gedreht, mehr als einmal oder weniger? Warum?**\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, sag es, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4e823349-b60c-5d2a-b96f-d3f23ae50e3a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Sie hat sich mehr als einmal gedreht. Die Erde ist in den 27 Tagen auf ihrer Bahn ein Stück in derselben Richtung weitergewandert, deshalb muss sich die Sonne etwas über eine volle Drehung hinaus drehen, bis der Fleck von uns aus wieder in der Mitte steht.",
+   "coach": [
+    "**Richtig, und gut begründet.** Die Sonne hat sich etwas mehr als einmal gedreht. Die Erde läuft pro Tag etwa 1° weiter, in 27 Tagen also rund 27°. Gegenüber den Sternen sind es deshalb etwa 387°. Die 27 Tage, die wir von der Erde aus messen, heißen **synodische Rotationsdauer**.\n\nJetzt bestimmst du diese Dauer selbst, ohne eine volle Drehung abzuwarten.\n\n**Aufgabe (simulierte Aufnahmen):** Norden ist oben, die Bilder sind nicht gespiegelt, und die Neigung der Drehachse vernachlässigen wir.\n\n| Aufnahme | Fleck(en) | Breite | Lage im Bild |\n|---|---|---|---|\n| Tag 0 | großer Fleck mit kleinem Begleiter | 15° Nord | 250 Bildpunkte **links** der Mitte |\n| Tag 6, Objekt A | großer Fleck mit kleinem Begleiter | 15° Nord | 383 Bildpunkte **rechts** der Mitte |\n| Tag 6, Objekt B | einzelner Fleck | 30° Süd | 100 Bildpunkte **rechts** der Mitte |\n\nAuf 15° Breite sind es von der Bildmitte (Zentralmeridian) bis zum Sonnenrand 500 Bildpunkte.\n\n**Schätze die synodische Rotationsdauer.** Schreib deinen Rechenweg auf und begründe, welches Objekt du verwendest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich verwende **Objekt A**. Es liegt auf derselben Breite (15° Nord) wie der Fleck von Tag 0 und hat auch den kleinen Begleiter, also ist es sehr wahrscheinlich dieselbe Gruppe. Objekt B liegt auf 30° Süd, und ein Fleck wandert nicht einfach so auf die andere Halbkugel.\n\n**Rechnung:** Die Sonne ist eine Kugel, deshalb ist der Abstand von der Mitte im Bild x = R · sin λ (λ ist der Winkel vom Zentralmeridian, R = 500 Bildpunkte).\n\n- Tag 0: sin λ₀ = −250/500 = −0,5, also λ₀ = −30°\n- Tag 6: sin λ₆ = 383/500 = 0,766, also λ₆ = +50°\n- Drehung: Δλ = 80° in 6 Tagen, also 13,3° pro Tag\n- T_syn = 360° / (13,33°/d) = **27 Tage**\n\n**Kontrolle:** Das passt zu den 27 Tagen aus dem Einstieg. Hätte ich die Bildpunkte einfach linear genommen (633 Bildpunkte in 6 Tagen, ein halber Umlauf = 1000 Bildpunkte), käme ich auf etwa 19 Tage. Das wäre falsch, weil die Bewegung am Rand im Bild verkürzt erscheint.\n\n**Verlässlichkeit:** Wenn ich die Lage auf etwa ±5 Bildpunkte genau ablese, sind das bei Tag 0 etwa ±0,7° und bei Tag 6 etwa ±0,9°. Im ungünstigsten Fall sind das ±1,6° von 80°, also 2 %, und damit ungefähr **T = (27 ± 0,5) Tage**. Der Wert gilt aber nur für 15° Breite, weil die Sonne nicht überall gleich schnell rotiert.",
+   "coach": [
+    "**Sehr gut, das ist vollständig richtig.** Du hast die Gruppe an Breite und Begleiter erkannt, erst in Winkel umgerechnet und dann die Dauer bestimmt. Auch deine Fehlerabschätzung stimmt: Am Ende zählt die volle Streuung von ±1,6° auf 80°.\n\nOffen ist noch, was passiert, wenn sich die Flecken selbst verändern. Dazu eine zweite Messreihe.\n\n**Aufgabe:** Die Längen sind schon aus den Bildern umgerechnet. Alle Flecken liegen etwa auf 40° Nord.\n\n| Aufnahme | großer Fleck | mittlerer Fleck | winziger Fleck |\n|---|---|---|---|\n| Tag 0 | −20° | −16° | nicht vorhanden |\n| Tag 4 | +26° | +30° | +37° |\n\nJemand bestimmt an jedem Tag die durchschnittliche Länge aller sichtbaren Flecken und rechnet daraus die Rotationsdauer aus.\n\n1. Was stimmt an diesem Verfahren hier nicht, und welche Dauer ergibt sich, wenn du es besser machst?\n2. Dein Wert weicht von den 27 Tagen auf 15° Breite ab. Ist eine der beiden Messungen deshalb falsch? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was stimmt nicht?**\nAm Tag 4 ist ein winziger Fleck dabei, den es am Tag 0 noch nicht gab. Er liegt ganz vorne (+37°) und zieht den Durchschnitt nach vorne, obwohl sich dadurch nichts gedreht hat. Man vergleicht also zwei verschiedene Fleckenmengen.\n\n- Falsches Verfahren: Der Mittelwert ist am Tag 0 −18° und am Tag 4 (26° + 30° + 37°)/3 = +31°. Das sind 49° in 4 Tagen, also 12,25°/d und **T ≈ 29,4 Tage**.\n- Besser ist es, nur Flecken zu verfolgen, die auf beiden Bildern zu sehen sind:\n  - großer Fleck: von −20° auf +26°, also 46°\n  - mittlerer Fleck: von −16° auf +30°, also 46°\n  - 46° / 4 d = 11,5°/d\n  - T_syn = 360° / (11,5°/d) ≈ **31,3 Tage**\n\n**Kontrolle:** Beide Flecken ergeben unabhängig voneinander denselben Wert. Bei etwa ±1° je Ablesung ist die Verschiebung im ungünstigsten Fall um ±2° unsicher, das sind gut 4 %. Damit ist T = (31 ± 1,5) Tage.\n\n**2. Ist eine Messung falsch?**\nNein. Die Sonne ist kein starrer Körper, sondern besteht aus Plasma und rotiert differentiell: am Äquator schneller, zu den Polen hin langsamer. Deshalb passt eine längere Dauer auf 40° (etwa 31 Tage) zu einer kürzeren auf 15° (etwa 27 Tage). Der Unterschied von rund 4 Tagen ist auch größer als die Unsicherheiten der beiden Messungen. Man muss also zu jeder Rotationsdauer die Breite angeben.",
+   "coach": [
+    "**Alles richtig.** Du hast erkannt, dass der neu entstandene Fleck eine zusätzliche Drehung vortäuscht, und nur die Flecken verfolgt, die auf beiden Bildern zu sehen sind: rund 31,3 statt 29,4 Tage. Auch die Erklärung mit der differentiellen Rotation passt.\n\nDas Lernziel **„Rotationsdauer der Sonne aus Beobachtungsreihen abschätzen“** ist damit gemeistert und gespeichert. Du hast Flecken wiedererkannt, die Projektion berücksichtigt, die Dauer bestimmt und die Grenzen der Schätzung erklärt.\n\nIn diesem Abschnitt sind **2 Lernkarten fällig**. Danach wäre als nächstes Thema **„Sonnenaktivität und Weltraumwetter fachlich beurteilen“** dran.\n\n**Möchtest du mit den Lernkarten weitermachen, oder hast du erst noch Fragen zur Sonnenrotation?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "23335a89-f8e6-5c22-8705-d71193aeac96",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4e823349-b60c-5d2a-b96f-d3f23ae50e3a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet, **2 sind heute fällig**. Bearbeite und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann geht es mit der Sonnenaktivität und dem Weltraumwetter weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "a3fd69c0-eccf-51ca-afe1-66deee9d01fa",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 42,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sonnenaktivität und Weltraumwetter fachlich beurteilen\n\nDie Drehung der Sonne hilft dir hier weiter: Mit ihr lässt sich abschätzen, wann eine Fleckengruppe zur Erde zeigt. Jetzt geht es darum, was von dort kommen kann und wie verlässlich man davor warnen kann.\n\n**Zum Einstieg:** Der Betreiber eines Stromnetzes will Geld sparen. Er sagt:\n\n> „Sonnenstürme kommen von Sonnenflecken. In Jahren mit sehr wenigen Flecken können wir die Überwachung des Weltraumwetters abschalten.“\n\n**Was hältst du davon? Und was, glaubst du, verbindet Sonnenflecken mit einem Sturm auf der Erde?**\n\nEine erste Einschätzung reicht. Wenn dir das Thema neu ist, erkläre ich dir zuerst die Zusammenhänge."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4e823349-b60c-5d2a-b96f-d3f23ae50e3a"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4e823349-b60c-5d2a-b96f-d3f23ae50e3a",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4e823349-b60c-5d2a-b96f-d3f23ae50e3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "14d99a65-8d58-5647-88ab-02137b96d55b"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "4e823349-b60c-5d2a-b96f-d3f23ae50e3a",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e823349-b60c-5d2a-b96f-d3f23ae50e3a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich halte das für riskant: Weniger Flecken heißt wahrscheinlich seltener Stürme, aber nicht gar keine, deshalb würde ich die Überwachung nicht abschalten. Ich vermute, die Verbindung sind die starken Magnetfelder in den Fleckengruppen, wo es zu Ausbrüchen kommen kann, die geladene Teilchen ins All schleudern, und wenn die die Erde treffen, stören sie ihr Magnetfeld.",
+   "coach": [
+    "**Guter Start.** „Seltener, aber nicht gar nicht“ ist der entscheidende Punkt, und mit den starken Magnetfeldern hast du die richtige Verbindung. Jetzt prüfst du das an Informationen.\n\n## Kann man die Überwachung in ruhigen Jahren abschalten?\n\nEin Netzbetreiber will Geld sparen und liest drei Quellen. Die Texte und Zahlen sind für diese Übung erfunden.\n\n**Quelle 1, Jahrbuch einer Sternwarte.** Die Fleckenzahl ist ein Mittelwert über das Jahr. Ein Sturmtag ist ein Tag mit geomagnetischem Sturm.\n\n| Jahr | mittlere Fleckenzahl | Sturmtage |\n|---|---|---|\n| 1 | 10 | 4 |\n| 3 | 80 | 14 |\n| 5 | 140 | 22 |\n| 7 | 90 | 25 |\n| 9 | 40 | 15 |\n| 11 | 8 | 5 |\n\n**Quelle 2, Bericht einer Messstation.** Am Montag um 6:00 Uhr verließ eine Plasmawolke die Sonne. Am Mittwoch um 14:00 Uhr traf sie die Erde. Der Weg betrug 1,50 · 10⁸ km.\n\n**Quelle 3, Beitrag in einem Forum.** „Je größer die mittlere Fleckenzahl eines Jahres ist, desto mehr Sturmtage hat es. Die Flecken lösen die Stürme aus. In Jahren mit einer mittleren Fleckenzahl unter 20 kann man die Überwachung abschalten.“\n\n**a)** Welches der aufgeführten Jahre passt nach seiner mittleren Fleckenzahl am ehesten zum Aktivitätsmaximum? Prüfe den ersten Satz aus Quelle 3 an der Tabelle.\n\n**b)** Prüfe den zweiten Satz aus Quelle 3. Was kann die Tabelle zeigen und was nicht? Erkläre, was Flecken und Stürme miteinander verbindet.\n\n**c)** Bestimme das mittlere Tempo der Wolke aus Quelle 2. Das Licht braucht rund 500 s bis zur Erde. Wie viel Vorlauf hatte der Netzbetreiber höchstens?\n\n**d)** Beurteile den Vorschlag im dritten Satz aus Quelle 3 für den Netzbetreiber. Nutze Zahlen aus den Quellen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4e823349-b60c-5d2a-b96f-d3f23ae50e3a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Maximum und Satz 1**\n\nAm ehesten passt **Jahr 5** zum Aktivitätsmaximum, weil es mit 140 die höchste mittlere Fleckenzahl hat.\n\nSatz 1 („je mehr Flecken, desto mehr Sturmtage“) stimmt so streng nicht:\n- Jahr 5 hat 140 Flecken und 22 Sturmtage, Jahr 7 nur 90 Flecken, aber 25 Sturmtage.\n- Jahr 3 hat 80 Flecken und 14 Sturmtage, Jahr 9 nur 40 Flecken, aber 15 Sturmtage.\n\nEs gibt nur einen groben Trend: In den fleckenarmen Jahren 1 und 11 gibt es deutlich weniger Sturmtage (4 und 5).\n\n**b) Satz 2: Lösen die Flecken die Stürme aus?**\n\nDie Tabelle zeigt nur, dass Fleckenzahl und Sturmtage ungefähr zusammen steigen und fallen, also eine Korrelation. Eine Ursache kann sie nicht belegen. Sie sagt auch nicht, von welcher Stelle der Sonne ein bestimmter Sturm kam.\n\nDie Verbindung ist das Magnetfeld. Flecken sind Stellen mit sehr starkem Magnetfeld, das den Energietransport von unten hemmt, deshalb sind sie kühler und dunkler. In solchen aktiven Regionen kann sich das Feld plötzlich umordnen. Dabei entstehen Flares und oft auch Plasmawolken (koronale Massenauswürfe). Der Fleck selbst ist also eher ein Anzeichen als der Auslöser. Einen Sturm gibt es vor allem, wenn die Wolke die Erde trifft und ihr Magnetfeld passend gerichtet ist (entgegen dem Erdfeld).\n\nSoweit ich weiß, kann auch schneller Sonnenwind aus koronalen Löchern Stürme auslösen, ganz ohne Flecken. Das könnte die vielen Sturmtage in Jahr 7 erklären, aus der Tabelle folgt es aber nicht.\n\n**c) Tempo und Vorlauf**\n\nVon Montag 6:00 bis Mittwoch 14:00 sind es 56 h = 201 600 s.\n\nv = 1,50 · 10⁸ km / 201 600 s ≈ **744 km/s**\n\nDen Start der Wolke sieht man frühestens, wenn das Licht bei uns ist, also nach 500 s (gut 8 min). Der höchste Vorlauf ist damit 201 600 s − 500 s = 201 100 s ≈ **55,9 h**.\n\nKontrolle: Das Licht ist rund 400-mal so schnell wie die Wolke (300 000 / 744), das passt zu 201 600 / 500. In der Praxis ist der Vorlauf kleiner, weil man erst auswerten muss, ob die Wolke Richtung Erde fliegt.\n\n**d) Abschalten bei Fleckenzahl unter 20?**\n\nDavon rate ich ab.\n- Unter 20 liegen Jahr 1 und Jahr 11. Dort gab es trotzdem **4 und 5 Sturmtage**, also immerhin etwa ein Sechstel bis ein Fünftel des Höchstwerts von 25.\n- Die Fleckenzahl ist ein Jahresmittel und sagt nichts darüber, ob an einem bestimmten Tag ein Sturm kommt.\n- Die Tabelle zählt nur Sturmtage und nicht ihre Stärke. Schon ein einziger starker Sturm kann Ströme im Netz erzeugen, die Transformatoren schädigen.\n- Die Warnung lohnt sich, weil man bei einer Wolke wie in Quelle 2 bis zu etwa zwei Tage Zeit hat, das Netz vorzubereiten.\n\nMan könnte in ruhigen Jahren höchstens den Personalaufwand verringern, aber eine laufende Überwachung mit Alarmierung sollte bleiben. Die Daten sind außerdem erfunden und umfassen nur sechs Jahre aus einem Zyklus, daraus würde ich keine feste Schwelle ableiten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut, alle vier Teile stimmen.**\n\n- **a)** Du hast Jahr 5 richtig zugeordnet und die feste Regel mit passenden Gegenbeispielen widerlegt.\n- **b)** Du trennst Korrelation und Ursache sauber und erklärst die Verbindung über das Magnetfeld. Auch der Hinweis auf den schnellen Sonnenwind aus koronalen Löchern ist richtig. Als Erklärung für Jahr 7 bleibt er eine Vermutung, wie du selbst sagst.\n- **c)** 744 km/s und höchstens rund 55,9 h Vorlauf sind korrekt. Gut ist auch dein Hinweis, dass die Auswertung in der Praxis Zeit kostet.\n- **d)** Dein Urteil ist mit Zahlen begründet und nennt die Grenzen der Daten.\n\nDas Lernziel **„Sonnenaktivität und Weltraumwetter fachlich beurteilen“** ist damit gemeistert und gespeichert.\n\nIn diesem Abschnitt sind **4 Lernkarten fällig**. Danach käme die Abschlussaufgabe **„Sonnenflecken und Weltraumwetter“**. Sie ist eine Prüfung, die du allein bearbeitest und einmal vollständig abgibst.\n\n**Möchtest du mit den Lernkarten weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4e823349-b60c-5d2a-b96f-d3f23ae50e3a",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4e823349-b60c-5d2a-b96f-d3f23ae50e3a",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "22e330cf-80d2-5ff1-9d05-16879850b214"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 14.2
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet, **4 sind heute fällig**. Bearbeite und bewerte sie im Kartenfenster.\n\nWenn du fertig bist, schreib **„weiter“**. Dann kommt die Abschlussaufgabe **„Sonnenflecken und Weltraumwetter“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "266b6cf8-d49d-5197-862c-9998fcf179a5",
+      "practiceScopeId": "a3fd69c0-eccf-51ca-afe1-66deee9d01fa",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 46,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sonnenflecken und Weltraumwetter\n\nDas ist eine Prüfung mit maximal **18 Punkten**. Bearbeite sie allein und gib alle Teile zusammen in einer Antwort ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nEine Sternwarte bereitet einen Film für eine Ausstellung vor. Alle Messwerte und Zählungen stammen aus einer Simulation. Begründe deine Antworten und gib Rechenwege und Einheiten an.\n\n### A. Der Maßstab (5 Punkte)\n\nAuf einer Aufnahme beträgt der volle Winkeldurchmesser der Sonne $(0{,}532 \\pm 0{,}004)^\\circ$. Die Abweichung gibt die Grenzen der Messung an. Der Abstand zum Sonnenzentrum gilt mit 150 Millionen Kilometern als genau bekannt. Schätze den Sonnenradius und seinen möglichen Wertebereich. Erläutere dein geometrisches Modell.\n\n### B. Die Lücke im Film (6 Punkte)\n\nZwei Bildstreifen zeigen denselben schmalen Breitenbereich der Sonne von der Erde aus. Das Archiv hat die Bilder auf ein Längengitter übertragen. Jede Spalte gibt die Lage der jeweiligen Gruppenmitte relativ zum Zentralmeridian bei $0^\\circ$ an. Jeder Punkt steht für einen Fleck. Die erste Zeile zeigt Tag 0, die zweite Tag 6.\n\n| $-52^\\circ$ | $-26^\\circ$ | $0^\\circ$ | $+26^\\circ$ | $+52^\\circ$ |\n|:---:|:---:|:---:|:---:|:---:|\n| ●●● | | | ● | |\n| | ●● | | ●●● | |\n\nVerfolge die Dreiergruppe in den beiden Bildern. Schätze die Rotationsdauer aus Sicht der Erde für diese Breite. Ein Bild dazwischen hat seinen Zeitstempel verloren. Darauf steht die Mitte der Dreiergruppe genau auf dem Zentralmeridian. Wann entstand das Bild? Nenne die Annahmen für deine Rechnung.\n\nErkläre, was die Genauigkeit und die Übertragbarkeit deiner Schätzung begrenzt. Gehe auf die ursprüngliche Abbildung der Sonnenkugel als Scheibe, mögliche Veränderungen der Gruppe und andere Sonnenbreiten ein.\n\n### C. Die Schlagzeile (7 Punkte)\n\nFür eine andere Filmsequenz hat die Redaktion zwei Quellen ausgewertet.\n\n- Die NASA beschreibt Sonnenflecken als kühlere Stellen, an denen das Magnetfeld aus dem Sonneninneren hervortritt. Um das Aktivitätsmaximum sind Flecken häufig.\n- Laut dem Weltraumwetterdienst der NOAA trägt eine bei einem koronalen Massenauswurf ausgestoßene Plasmawolke ein Magnetfeld mit sich. Geomagnetische Stürme können die Satellitennavigation stören.\n\nIn zwei gleich langen Filmabschnitten zählt die Redaktion die Durchgänge von Fleckengruppen durch den Zentralmeridian. In Abschnitt I sind es 20, davon 2 mit einem Massenauswurf aus der jeweiligen Region am Tag des Durchgangs. In Abschnitt II sind es 80, davon 8 mit einem solchen Auswurf. Die Beobachtungsbedingungen sind gleich.\n\nIm Schnittprotokoll steht $8/2 = 4$. Die Schlagzeile lautet „Vierfaches Ausbruchsrisiko pro Durchgang in Abschnitt II! Der nächste beobachtete Durchgang bringt der Erde sicher einen Magnetsturm.“\n\nDeute die Rechnung und prüfe beide Aussagen. Welcher Abschnitt passt eher zur aktiveren Phase? Erkläre mithilfe der Quellen und deines Fachwissens den Zusammenhang zwischen Flecken und Ausbrüchen und grenze die Energiequelle eines solchen Ausbruchs von der des stetigen Sonnenlichts ab. Begründe an einer konkreten weiteren Messung, was die laufende Überwachung für die Satellitennavigation leisten kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "22e330cf-80d2-5ff1-9d05-16879850b214"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "22e330cf-80d2-5ff1-9d05-16879850b214",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "22e330cf-80d2-5ff1-9d05-16879850b214",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "14d99a65-8d58-5647-88ab-02137b96d55b"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22e330cf-80d2-5ff1-9d05-16879850b214",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Der Maßstab**\n\n*Modell:* Die Sonne ist eine Kugel, und ich beobachte von einem Punkt aus. Die Sehstrahlen zum Sonnenrand sind Tangenten an die Kugel. Der Radius steht im Berührpunkt senkrecht auf der Tangente. Im rechtwinkligen Dreieck aus Beobachter, Sonnenzentrum und Randpunkt ist die Entfernung D zum Zentrum die Hypotenuse und θ der volle Winkeldurchmesser:\n\nR = D · sin(θ/2)\n\n- Mittelwert: R = 1,50 · 10⁸ km · sin(0,266°) ≈ **696 400 km**\n- Untergrenze: 1,50 · 10⁸ km · sin(0,264°) ≈ 691 100 km\n- Obergrenze: 1,50 · 10⁸ km · sin(0,268°) ≈ 701 600 km\n\n**R ≈ (6,96 ± 0,05) · 10⁵ km**\n\n*Kontrolle:* 0,004/0,532 ≈ 0,75 %, und 0,75 % von 696 000 km sind etwa 5 200 km. Das passt. D ist laut Aufgabe genau, die Unsicherheit kommt also nur vom Winkel.\n\n**B. Die Lücke im Film**\n\n*Zuordnung:* Die Dreiergruppe steht am Tag 0 bei −52° und am Tag 6 bei +26°. Sie hat in beiden Bildern drei Flecken.\n\n- Der Einzelfleck (+26° am Tag 0) wäre nach 6 Tagen bei etwa +104°, also hinter dem Rand.\n- Die Zweiergruppe (−26° am Tag 6) wäre am Tag 0 bei etwa −104° gewesen, also noch nicht sichtbar. Das passt zusammen.\n- Wäre die Zweiergruppe die alte Dreiergruppe, käme man auf nur 26° in 6 Tagen und über 80 Tage Rotationsdauer. Das ist unplausibel.\n\n*Rechnung:* ω = 78° / 6 d = 13°/d, also **T_syn = 360° / (13°/d) ≈ 27,7 Tage**.\n\n*Zwischenbild:* t = 52° / (13°/d) = **4,0 Tage**, es entstand also an Tag 4. Kontrolle: 4 d · 13°/d = 52°.\n\n*Annahmen:* Es ist dieselbe Gruppe, sie dreht sich gleichmäßig, ihre Mitte verschiebt sich nicht von selbst, und es liegt keine zusätzliche volle Drehung dazwischen.\n\n*Grenzen:*\n- **Ablesen:** Nehme ich ±1° je Position an (eine eigene Annahme), sind das ±2° von 78°, also etwa ±2,6 % oder ±0,7 Tage.\n- **Projektion:** Auf der Scheibe ist x = R · cos φ · sin λ (φ Breite, λ Länge). Gleiche Winkelschritte sehen am Rand kürzer aus, und dort ist auch das Ablesen ungenauer. Würde man die Bildabstände linear in Winkel umrechnen, wäre das falsch: (sin 52° + sin 26°) · 90° ≈ 110° in 6 Tagen, also nur rund 20 Tage. Das Längengitter berücksichtigt das schon.\n- **Veränderungen:** Flecken können entstehen, vergehen oder sich gegeneinander bewegen. Dann verschiebt sich die Gruppenmitte, ohne dass das von der Rotation kommt.\n- **Andere Breiten:** Die Sonne rotiert differentiell, zu den Polen hin langsamer. Die 27,7 Tage gelten nur für diesen Breitenstreifen und aus Sicht der Erde.\n\n**C. Die Schlagzeile**\n\n*Rechnung:* 8/2 = 4 vergleicht nur die **Anzahl** der Durchgänge mit Auswurf. In Abschnitt II gab es viermal so viele solche Ereignisse, aber auch viermal so viele Durchgänge. Pro Durchgang gilt:\n\n- I: 2/20 = 10 %\n- II: 8/80 = 10 %\n\n**Aussage 1 ist falsch:** Das Risiko pro Durchgang ist gleich. Vervierfacht hat sich die Zahl der Ereignisse in gleicher Zeit. Außerdem sind 2 Ereignisse eine sehr kleine Stichprobe.\n\n**Aussage 2 ist falsch:**\n- Nur bei etwa 10 % der Durchgänge gab es am Durchgangstag einen Auswurf.\n- Selbst ein Auswurf muss die Erde nicht treffen.\n- Trifft er sie, hängt die Stärke unter anderem von Tempo und Richtung des mitgeführten Magnetfelds ab. Ein starker Sturm entsteht vor allem, wenn es dem Erdfeld entgegengerichtet (südwärts) ist.\n\n*Aktivere Phase:* **Abschnitt II**, weil bei gleichen Bedingungen und gleicher Dauer viel mehr Gruppen durchziehen (80 statt 20). Laut NASA sind Flecken um das Maximum häufig. Dass II genau im Maximum liegt, folgt daraus aber nicht.\n\n*Flecken und Ausbrüche:* An Flecken tritt ein starkes Magnetfeld aus dem Inneren hervor. Es hemmt die Konvektion, deshalb sind die Stellen kühler. In solchen Regionen kann das Feld verdrillt sein und sich plötzlich neu verbinden (Rekonnexion). Dabei wird Energie frei, es kommt zu Flares und manchmal zu Massenauswürfen. Flecken zeigen also Regionen an, in denen Ausbrüche möglich sind. Sie garantieren keinen.\n\n*Energiequellen:* Der Ausbruch speist sich aus der **im Magnetfeld gespeicherten Energie** über der Oberfläche. Das stetige Sonnenlicht stammt aus der **Kernfusion** von Wasserstoff zu Helium im Kern, deren Energie langsam nach außen transportiert wird.\n\n*Weitere Messung:* Eine Sonde etwa 1,5 Millionen km vor der Erde in Richtung Sonne misst Magnetfeldrichtung, Tempo und Dichte der ankommenden Plasmawolke. Bei beispielsweise 750 km/s bleiben dann noch 1,5 · 10⁶ km / (750 km/s) = 2 000 s, also **rund 33 Minuten**.\n\nDamit kann man konkreter warnen: Ein Sturm stört die Ionosphäre, die Laufzeit der Navigationssignale ändert sich, und es entstehen Positionsfehler. Nutzer wie Flugverkehr oder Vermessung können dann empfindliche Arbeiten verschieben oder andere Verfahren nutzen. Die Überwachung kann den Sturm nicht verhindern und den genauen Positionsfehler nicht sicher vorhersagen. Koronagraphenbilder liefern schon früher, aber ungenauer, einen Hinweis, ob eine Wolke Richtung Erde fliegt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 18 von 18 Punkten\n\n**A. Der Maßstab (5/5)**\n- **Modell und Radius (4/4):** Du hast die Tangentengeometrie mit halbem Winkel erklärt und R ≈ 696 400 km bestimmt.\n- **Wertebereich (1/1):** Die Grenzen 691 100 km und 701 600 km stimmen.\n\n**B. Die Lücke im Film (6/6)**\n- **Rotationsdauer (5/5):** Du hast die Dreiergruppe begründet zugeordnet und T ≈ 27,7 Tage erhalten. Dass du die anderen Zuordnungen ausgeschlossen hast, geht über die Musterlösung hinaus.\n- **Zeitstempel und Grenzen (1/1):** Tag 4 ist richtig. Projektion, Veränderung der Gruppe und differentielle Rotation hast du alle erklärt.\n\n**C. Die Schlagzeile (7/7)**\n- **Kern (6/6):** Du hast Anzahlen und Anteile (je 10 %) sauber getrennt, beide Aussagen widerlegt und eine konkrete Messung mit ihrem Nutzen für die Navigation begründet.\n- **Aktivere Phase (0,5/0,5):** Abschnitt II ist richtig, mit der passenden Einschränkung, dass er nicht im Maximum liegen muss.\n- **Energiequellen (0,5/0,5):** Du hast die magnetische Energie klar von der Kernfusion unterschieden.\n\n**Vergleich mit der Musterlösung:** Als weitere Messung nennt sie eine Bilderfolge der Sonnenumgebung, aus der man die Flugrichtung der Wolke abschätzt. Das warnt früher. Deine Sonde vor der Erde warnt später, liefert aber die Magnetfeldrichtung. Beides ergänzt sich, und du hast beides genannt.\n\nDie Abschlussaufgabe **„Sonnenflecken und Weltraumwetter“** ist damit gemeistert und gespeichert.\n\nAls nächstes Thema käme **„Gravitation als Geometrie der Raumzeit erläutern“**. **Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "22e330cf-80d2-5ff1-9d05-16879850b214",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "22e330cf-80d2-5ff1-9d05-16879850b214",
+      "expectedStateVersion": 51,
+      "earnedPoints": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "22e330cf-80d2-5ff1-9d05-16879850b214",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "14d99a65-8d58-5647-88ab-02137b96d55b"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 26.4
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gravitation als Geometrie der Raumzeit erläutern\n\nVon der Sonne geht es jetzt zu der Frage, was Schwerkraft eigentlich ist.\n\n**Zum Einstieg ein Vergleich:** Zwei Schiffe starten am Äquator, 100 km voneinander entfernt. Beide fahren genau nach Norden, und keines lenkt. Trotzdem kommen sie sich immer näher.\n\nEtwas Ähnliches passiert, wenn du zwei Steine weit über der Erde nebeneinander loslässt (ohne Luft und Erddrehung): Beim Fallen rücken sie zusammen.\n\n**Warum nähern sich die Schiffe, obwohl keine Kraft sie zueinander zieht? Und was könnte das mit den beiden Steinen und der Schwerkraft zu tun haben?**\n\nEine erste Idee reicht. Wenn dir das neu ist, erkläre ich dir zuerst, was mit „Raumzeit“ gemeint ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a9169a74-de19-54a9-a8ac-a2ce43c7342e"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.7
+   }
+  }
+ ]
+}

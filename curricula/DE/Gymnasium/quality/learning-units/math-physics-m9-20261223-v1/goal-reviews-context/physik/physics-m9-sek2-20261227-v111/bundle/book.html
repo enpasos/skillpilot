@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="skillpilot-goal-book-renderer" content="goal-book-renderer-v2">
+  <meta name="skillpilot-goal-book-print-profile" content="{&quot;version&quot;:&quot;chromium-canvas-bounded-atlas-v1&quot;,&quot;maxWidthPixels&quot;:1200,&quot;maxHeightPixels&quot;:800,&quot;jpegQuality&quot;:0.76,&quot;webpQuality&quot;:0.82,&quot;maxBytes&quot;:100000}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Physik-Erweiterungen: fünf noch einmal geschärfte Zieltexte</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      --goal-visualization-row-height: 106mm;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #e7edf5; color: #172238; }
+    body { counter-reset: goal-page; }
+    .front-matter-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 16mm 11mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+      print-color-adjust: exact;
+    }
+    .cover-page {
+      grid-template-rows: auto auto auto 1fr auto auto;
+      gap: 6mm;
+      padding: 23mm 19mm 14mm;
+      background: linear-gradient(145deg, #f7fbff 0%, #fff 58%, #eef7fc 100%);
+    }
+    .cover-rule { width: 26mm; height: 2.2mm; border-radius: 2mm; background: #0878b9; }
+    .cover-kicker { margin: 10mm 0 0; color: #0871aa; font-size: 13pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cover-page h1 { max-width: 164mm; margin: 0; color: #132036; font-size: 32pt; line-height: 1.12; hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+    .cover-view { margin: 0; color: #435a78; font-size: 17pt; line-height: 1.3; }
+    .cover-facts { align-self: end; margin: 0; display: grid; gap: 3mm; }
+    .cover-facts div { display: grid; grid-template-columns: minmax(45mm, auto) minmax(0, 1fr); gap: 5mm; padding-top: 2.5mm; border-top: 0.3mm solid #c6d8e8; }
+    .cover-facts dt, .cover-facts dd { margin: 0; color: #4b617d; font-size: 8.5pt; }
+    .cover-facts dt { font-weight: 700; }
+    .cover-facts dd { min-width: 0; overflow-wrap: anywhere; }
+    .cover-facts .cover-license dd { line-height: 1.35; overflow-wrap: break-word; }
+    .cover-contents-link { justify-self: start; padding: 2.5mm 4mm; border-radius: 2mm; background: #0878b9; color: #fff; font-size: 10pt; font-weight: 700; text-decoration: none; }
+    .contents-page { grid-template-rows: auto minmax(0, 1fr) auto; gap: 4mm; }
+    .contents-header { min-width: 0; }
+    .contents-title { margin: 0; color: #132036; font-size: 23pt; font-weight: 700; line-height: 1.12; }
+    .contents-header > p:not(.contents-title) { max-width: 168mm; margin: 2.5mm 0 0; color: #54647c; font-size: 8pt; line-height: 1.3; }
+    .toc-tree { min-width: 0; min-height: 0; display: grid; align-content: start; gap: 0.65mm; }
+    .toc-entry { min-width: 0; margin: 0; padding: 1.15mm 1.5mm 1.15mm calc((var(--toc-depth) * 5mm) + 1.5mm); border-bottom: 0.2mm solid #d7e2ec; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3mm; color: #16304e; font-size: 8.2pt; line-height: 1.14; }
+    .toc-entry-heading { min-width: 0; margin: 0; color: inherit; font: inherit; }
+    .toc-entry-heading > a { color: inherit; text-decoration: none; }
+    .toc-entry-label { min-width: 0; font-weight: 700; hyphens: none; overflow-wrap: anywhere; word-break: normal; }
+    .toc-entry-meta { align-self: start; display: flex; gap: 2.5mm; color: #5a6c82; font-size: 6.5pt; font-weight: 400; white-space: nowrap; }
+    .front-matter-footer { align-self: end; padding-top: 2mm; border-top: 0.25mm solid #d6dee9; display: flex; justify-content: space-between; gap: 4mm; color: #5b6a80; font-size: 6.5pt; }
+    .front-matter-footer a { color: #075c9d; font-weight: 700; }
+    .goal-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 10mm 6mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 3mm;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: auto;
+      counter-increment: goal-page;
+      print-color-adjust: exact;
+    }
+    .goal-page:last-child { break-after: auto; page-break-after: auto; }
+    .goal-header { min-width: 0; }
+    .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 2mm 0 0; padding: 0; list-style: none; color: #54647c; font-size: 9pt; }
+    .breadcrumbs a { color: inherit; text-decoration-color: #a9b9ca; text-underline-offset: 0.5mm; }
+    .breadcrumbs li:not(:last-child)::after { content: "›"; padding-left: 1.5mm; }
+    .goal-title { margin: 0; padding-right: 4mm; font-size: 23pt; line-height: 1.12; color: #132036; }
+    .goal-self-link { color: inherit; text-decoration: none; }
+    .goal-id { margin: 1mm 0 0; color: #4d5e77; font-size: 7pt; }
+    .goal-id span { font-weight: 700; }
+    code { overflow-wrap: anywhere; font: inherit; font-family: "Courier New", Courier, monospace; }
+    .goal-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--goal-visualization-row-height) auto minmax(0, 1fr);
+      grid-template-areas: "visual" "description" "relations";
+      gap: 3mm;
+    }
+    .goal-visualization {
+      grid-area: visual;
+      height: var(--goal-visualization-row-height);
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .goal-visualization img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .goal-visualization--missing { color: #66768c; font-size: 12pt; border: 0.35mm dashed #ccd7e5; border-radius: 3mm; }
+    .goal-description { grid-area: description; min-width: 0; }
+    .section-heading { margin: 0 0 0.8mm; color: #243956; font-size: 9pt; font-weight: 700; }
+    .section-heading--small { margin: 1mm 0 0.5mm; font-size: 7.5pt; }
+    .goal-description p { margin: 0; font-size: 11pt; line-height: 1.3; hyphens: auto; }
+    /* KaTeX stacks can extend below the final line box in Chromium. */
+    .goal-description > p:last-child:has(.katex .vlist) { padding-bottom: 1.5mm; }
+    /* The same stacks reach a little past the text edge when a formula ends a line. */
+    .goal-description > p:has(.katex .vlist) { padding-right: 1mm; }
+    .goal-applicability { margin-top: 1.2mm; }
+    .goal-description .goal-applicability .section-heading { margin: 0 0 0.5mm; font-size: 7.5pt; line-height: 1.1; }
+    .goal-applicability ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35mm; }
+    .goal-applicability li { color: #425875; font-size: 6.6pt; line-height: 1.12; }
+    .goal-applicability strong { color: #243956; }
+    .goal-applicability .applicability-more { font-style: italic; }
+    .goal-applicability > a { color: #075c9d; font-size: 6.2pt; font-weight: 700; }
+    .goal-relations { grid-area: relations; min-width: 0; min-height: 0; align-self: stretch; display: grid; align-content: start; gap: 1mm; }
+    .reference-list, .external-references ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(43mm, 1fr)); gap: 0.7mm; }
+    .reference-list a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.2mm 1mm;
+      padding: 0.55mm 1mm;
+      color: #074f8c;
+      border: 0.25mm solid #bdd5e8;
+      border-radius: 1.5mm;
+      text-decoration: none;
+      background: #f6fbff;
+      font-size: 7.2pt;
+      line-height: 1.08;
+    }
+    .reference-list a span:first-child { font-weight: 700; }
+    .reference-list a > span:first-child, .external-references li { overflow-wrap: anywhere; }
+    .reference-list a code { grid-column: 1; color: #52657d; font-size: 4.8pt; line-height: 1.05; }
+    .reference-page { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; font-size: 7pt; }
+    .empty-reference-list { margin: 0; color: #63728a; font-size: 7.5pt; }
+    .external-references li { color: #52657d; font-size: 6.5pt; line-height: 1.1; }
+    .external-references code { font-size: 4.8pt; }
+    .external-references a { color: #075c9d; text-decoration: underline; }
+    .goal-page--dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .reference-list a { padding: 0.4mm 0.7mm; font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .reference-list a code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-list a code { display: none; }
+    .goal-page--dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .external-references li { font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .external-references code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-page { font-size: 5.8pt; }
+    .goal-page--very-dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .goal-relations { gap: 0.4mm; }
+    .goal-page--very-dense-relations .reference-list a { padding: 0.2mm 0.4mm; font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-list a code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .external-references li { font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .section-heading--small { margin: 0.4mm 0 0.3mm; font-size: 6pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-page { font-size: 4.2pt; }
+    /* Keep the diagram, text and link identifiers intact when the description leaves little space. */
+    .goal-relations { container: relations / size; }
+    @container relations (max-height: 30mm) {
+      .goal-relations .section-heading { margin-bottom: 0; font-size: 8pt; }
+      .reference-list a { padding-block: 0.2mm; }
+    }
+    .goal-footer {
+      min-width: 0;
+      padding-top: 1mm;
+      border-top: 0.25mm solid #d6dee9;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 2mm;
+      align-items: center;
+      color: #5b6a80;
+      font-size: 5pt;
+    }
+    .goal-footer span { min-width: 0; overflow-wrap: anywhere; }
+    .goal-footer a { color: #075c9d; font-weight: 700; white-space: nowrap; }
+    @media print {
+      html, body { background: #fff; }
+      .front-matter-page,
+      .goal-page { margin: 0; overflow: hidden; }
+    }
+  </style>
+  
+</head>
+<body>
+<section class="front-matter-page cover-page" id="book-cover" data-front-matter-page="1" aria-labelledby="book-title">
+    <div class="cover-rule" aria-hidden="true"></div>
+    <p class="cover-kicker">Lernzielbuch</p>
+    <h1 id="book-title">Physik-Erweiterungen: fünf noch einmal geschärfte Zieltexte</h1>
+    <p class="cover-view">Kanonische Kapitelsicht</p>
+    <dl class="cover-facts">
+      <div><dt>5 atomare Lernziele</dt><dd>1 Kapitel</dd></div>
+      <div><dt>curricular-atomic-v1</dt><dd><code>sha256:72273a1c17a8c2f7860a6ba3cdd89e39b846f3dc70d2fa5f494ff8ab107e3e65</code></dd></div>
+      <div class="cover-license"><dt>Lizenz</dt><dd>Offene Bildungsressource (OER) unter CC BY 4.0 (creativecommons.org/licenses/by/4.0): kostenlos nutzen, weitergeben und bearbeiten, auch kommerziell, mit Quellenangabe und Kennzeichnung von Änderungen. Das gilt für die Inhalte von SkillPilot; amtliche Originalquellen und Zitate behalten ihre eigenen Bedingungen.</dd></div>
+      <div class="cover-license"><dt>Quellenangabe</dt><dd>SkillPilot — Physik-Erweiterungen: fünf noch einmal geschärfte Zieltexte, curricular-atomic-v1, skillpilot.com/lernzielbuch, CC BY 4.0</dd></div>
+      <div class="cover-license"><dt>Bilder</dt><dd>Die Visualisierungen sind KI-generiert und von SkillPilot kuratiert. Das ist eine Herkunftsangabe; soweit an den Bildern Rechte bestehen, gilt auch für sie CC BY 4.0.</dd></div>
+      <div class="cover-license"><dt>Offene Daten</dt><dd>Die Lehrplandaten liegen bearbeitbar als JSON vor: github.com/enpasos/skillpilot</dd></div>
+    </dl>
+    <a class="cover-contents-link" href="#contents">Zur Gliederung</a>
+    <footer class="front-matter-footer"><span>Vorspann 1 von 2</span></footer>
+  </section>
+<section class="front-matter-page contents-page" data-front-matter-page="2" aria-labelledby="contents">
+        <header class="contents-header">
+          <p class="contents-title" id="contents">Gliederung</p>
+          <p>Die Gliederung dient der Navigation. Die Lernzielseiten bleiben didaktisch nach ihren Voraussetzungen geordnet und bilden daher keine künstlichen Kapitelblöcke.</p>
+        </header>
+        <nav class="toc-tree" aria-label="Gliederung"><div class="toc-entry" style="--toc-depth:0" data-chapter-id="structure:physics-m9-context-20261224-v1-scope-all" data-chapter-depth="0">
+          <h2 class="toc-entry-heading" id="chapter-bf2b45ba169bcb09769350a6" aria-label="Physik"><a href="#goal-239aac49-1137-5df5-b197-49e72292e40c"><span class="toc-entry-label">Physik</span></a></h2>
+          <span class="toc-entry-meta"><span>5 Lernziele</span><span>erste zugehörige Lernzielseite 1</span></span>
+        </div></nav>
+        <footer class="front-matter-footer">
+          <a href="#book-cover">Zum Titel</a>
+          <span>Vorspann 2 von 2</span>
+        </footer>
+      </section>
+<article class="goal-page" id="goal-239aac49-1137-5df5-b197-49e72292e40c" data-goal-id="239aac49-1137-5df5-b197-49e72292e40c" data-page-number="1" data-chapter-ids="structure:physics-m9-context-20261224-v1-scope-all" aria-labelledby="goal-239aac49-1137-5df5-b197-49e72292e40c-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-239aac49-1137-5df5-b197-49e72292e40c-title"><a class="goal-self-link" href="#goal-239aac49-1137-5df5-b197-49e72292e40c">Warum die Energieerhaltung die Prozessrichtung nicht festlegt</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>239aac49-1137-5df5-b197-49e72292e40c</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-bf2b45ba169bcb09769350a6">Physik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:dfc3ce22976f3a73d97622b146aae5c0e87da19e95ac16889a6e0f967220b963" data-rendered-digest="sha256:35d15393226143506a47d1c3b8cabb0c1bb841aaa854afc72042187fb141ff0f" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/physik/239aac49-1137-5df5-b197-49e72292e40c/239aac49-1137-5df5-b197-49e72292e40c.m9-20261227.png" alt="Die Überschrift fragt „Warum läuft Wärme spontan von heiß nach kalt?“. Beide Felder zeigen denselben Start in einer wärmedichten Kiste. Links berührt ein orangefarbener Block mit der Aufschrift „heiß“ einen blauen Block rechts mit der Aufschrift „kalt“. Im linken Feld „Spontan beobachtet“ zeigt der Wärmepfeil nach rechts. Der heiße Block gibt 4 kJ ab, der kalte nimmt 4 kJ auf. Im rechten Feld „Nur gedacht“ zeigt der Pfeil nach links, der kalte Block gibt 4 kJ ab und der heiße nimmt 4 kJ auf. Die innere Energie beider Blöcke zusammen ändert sich in beiden Fällen um 0 kJ, daher legt die Energiebilanz allein die Richtung nicht fest.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-239aac49-1137-5df5-b197-49e72292e40c-description-heading">
+        <p class="section-heading" id="goal-239aac49-1137-5df5-b197-49e72292e40c-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann am Wärmeaustausch zweier Körper zeigen, dass die Energiebilanz in beiden Richtungen aufgeht, obwohl Wärme spontan nur vom heißen zum kalten Körper fließt. Daraus begründet sie, warum ein weiteres Prinzip die Richtung festlegen muss.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-239aac49-1137-5df5-b197-49e72292e40c-requires-heading">
+          <p class="section-heading" id="goal-239aac49-1137-5df5-b197-49e72292e40c-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-239aac49-1137-5df5-b197-49e72292e40c-reverse-heading">
+          <p class="section-heading" id="goal-239aac49-1137-5df5-b197-49e72292e40c-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-239aac49-1137-5df5-b197-49e72292e40c-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-239aac49-1137-5df5-b197-49e72292e40c-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-5f17e992-fd07-56ee-80a0-567f45bbd10c" rel="noreferrer noopener"><span>Ersten Hauptsatz verstehen und mit Formel angeben</span> <code>5f17e992-fd07-56ee-80a0-567f45bbd10c</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-0de2ca8c-7272-59ed-9c89-0971d6ce2f47" rel="noreferrer noopener"><span>Reversible, irreversible und quasistatische Prozesse unterscheiden</span> <code>0de2ca8c-7272-59ed-9c89-0971d6ce2f47</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-239aac49-1137-5df5-b197-49e72292e40c-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-239aac49-1137-5df5-b197-49e72292e40c-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-e713dc34-beeb-5807-8a90-f872e049aa4e" rel="noreferrer noopener"><span>Entropieänderung über einen reversiblen Ersatzweg bestimmen</span> <code>e713dc34-beeb-5807-8a90-f872e049aa4e</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-b61d233a-1902-526b-a9b5-6b3d553f4013" rel="noreferrer noopener"><span>Makrozustand und Mikrozustände unterscheiden</span> <code>b61d233a-1902-526b-a9b5-6b3d553f4013</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 1 von 5</span>
+      <span>Buch-Digest <code>sha256:72273a1c17a8c2f7860a6ba3cdd89e39b846f3dc70d2fa5f494ff8ab107e3e65</code></span>
+      <span>Ziel-Fingerprint <code>sha256:bbda35369d9dad50dbe41b4518e6b6bb14d3f64cef51b15c5a3d3f5bed4f344a</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=physics-m9-sek2-20261227-v111-book&amp;edition=curricular-atomic-v1&amp;goalId=239aac49-1137-5df5-b197-49e72292e40c&amp;goalFingerprint=sha256%3Abbda35369d9dad50dbe41b4518e6b6bb14d3f64cef51b15c5a3d3f5bed4f344a&amp;pageFingerprint=sha256%3A7a8e2000bed32cb5659ecdd5b8008eea4e126aef6ac65f3829b02a438d4f14b7&amp;bookDigest=sha256%3A72273a1c17a8c2f7860a6ba3cdd89e39b846f3dc70d2fa5f494ff8ab107e3e65&amp;page=1" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913" data-goal-id="c2b6acd8-b298-4e4e-aa7a-553a8a65f913" data-page-number="2" data-chapter-ids="structure:physics-m9-context-20261224-v1-scope-all" aria-labelledby="goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913-title"><a class="goal-self-link" href="#goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913">Geschichtliche Entwicklung von Modellvorstellungen des Lichts beschreiben</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>c2b6acd8-b298-4e4e-aa7a-553a8a65f913</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-bf2b45ba169bcb09769350a6">Physik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:76415121ac7fc6c15e236101e6de55271ce43948f35c86568e9ec0447c60c898" data-rendered-digest="sha256:7b6e2e5ed6c18057807d4a954af4d4b83d8c01f7280fe94b676cbdf5ad7acf70" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/physik/c2b6acd8-b298-4e4e-aa7a-553a8a65f913/c2b6acd8-b298-4e4e-aa7a-553a8a65f913.jpg" alt="Unter der Überschrift „Modelle des Lichts“ zeigt ein breiter Pfeil mit der Aufschrift „Entwicklung“ nach rechts. Darunter stehen fünf Felder in einer Reihe. Von links nach rechts zeigt „Strahl“ einen Lichtstrahl, der auf einen schrägen Spiegel trifft. In „Teilchen“ treffen Teilchen von links oben auf eine waagerechte Fläche und prallen nach rechts oben ab. „Welle“ zeigt gebogene Wellenfronten. Rechts im Feld überlagern sich Wellen von zwei Ausgangspunkten. Daneben ist ein Interferenzmuster aus hellen und dunklen Streifen zu sehen. „EM-Welle“ zeigt das elektrische Feld E und das magnetische Feld B als Wellen. Beide Felder schwingen senkrecht zueinander und zur Ausbreitungsrichtung. In „Photon“ steht ein kurzer Wellenzug mit einem Pfeil nach rechts als Symbol für ein Photon.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913-description-heading">
+        <p class="section-heading" id="goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann das Strahlenmodell, klassische Teilchen- und Wellenvorstellungen, die elektromagnetische Wellentheorie und das Photonenmodell geschichtlich einordnen und zu jedem Modell an einem Phänomen erläutern, was es beschreibt oder erklärt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913-requires-heading">
+          <p class="section-heading" id="goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913-reverse-heading">
+          <p class="section-heading" id="goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-8ad305d2-bde0-4223-9477-517b2943148b" rel="noreferrer noopener"><span>Strahlenmodell und Wellenmodell des Lichts vergleichen</span> <code>8ad305d2-bde0-4223-9477-517b2943148b</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-c2b6acd8-b298-4e4e-aa7a-553a8a65f913-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-8b401c75-9f28-5e7f-8bda-d9122a11ce5c" rel="noreferrer noopener"><span>Ein Lichtpuls im Labor</span> <code>8b401c75-9f28-5e7f-8bda-d9122a11ce5c</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-a94f9b05-ecb1-5a13-8364-44c1c98be8e4" rel="noreferrer noopener"><span>Q3-Klausuraufgaben Physik selbstständig lösen</span> <code>a94f9b05-ecb1-5a13-8364-44c1c98be8e4</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 2 von 5</span>
+      <span>Buch-Digest <code>sha256:72273a1c17a8c2f7860a6ba3cdd89e39b846f3dc70d2fa5f494ff8ab107e3e65</code></span>
+      <span>Ziel-Fingerprint <code>sha256:5c17c2920b9474c0a3424e090443cb3e59e98ff13868dc0ad5c5aede11e839cc</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=physics-m9-sek2-20261227-v111-book&amp;edition=curricular-atomic-v1&amp;goalId=c2b6acd8-b298-4e4e-aa7a-553a8a65f913&amp;goalFingerprint=sha256%3A5c17c2920b9474c0a3424e090443cb3e59e98ff13868dc0ad5c5aede11e839cc&amp;pageFingerprint=sha256%3A600be5f37ca004c8062adbcd3e41de3bf930a0bc8e04afb1ce6889359ad58ae9&amp;bookDigest=sha256%3A72273a1c17a8c2f7860a6ba3cdd89e39b846f3dc70d2fa5f494ff8ab107e3e65&amp;page=2" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-8ac61062-f63e-5935-96ae-84014906c368" data-goal-id="8ac61062-f63e-5935-96ae-84014906c368" data-page-number="3" data-chapter-ids="structure:physics-m9-context-20261224-v1-scope-all" aria-labelledby="goal-8ac61062-f63e-5935-96ae-84014906c368-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-8ac61062-f63e-5935-96ae-84014906c368-title"><a class="goal-self-link" href="#goal-8ac61062-f63e-5935-96ae-84014906c368">Schalldruckpegel und Hörrisiken quantitativ beurteilen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>8ac61062-f63e-5935-96ae-84014906c368</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-bf2b45ba169bcb09769350a6">Physik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:f32e408fdeb9d2e91c986e4cc580b5358d4e207fd6cba59c78c97ef05ea2943c" data-rendered-digest="sha256:205cd7957711e42f31496107d189b25af63d9f97e7958f1b45749db35b72b323" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/physik/8ac61062-f63e-5935-96ae-84014906c368/8ac61062-f63e-5935-96ae-84014906c368.m9-20261227.png" alt="Links unter „Vom Gespräch zum Laubbläser“ steht die Formel für den unbewerteten Schalldruckpegel in Dezibel: 20 mal der Zehnerlogarithmus des Verhältnisses von effektivem Schalldruck zu Bezugsdruck (0,000020 Pa). Die Tabelle ordnet 60, 70, 80 und 90 dB die Schalldrücke 0,020, 0,063, 0,20 und 0,63 Pa zu, vom Gespräch bei 60 dB bis zum Laubbläser bei rund 90 dB. Gegenüber dem Gespräch beträgt die Lautheit bei ähnlichen Spektren geschätzt das 1-, 2-, 4- und 8-Fache. Für frei laufende Wellen im selben Medium wächst die Intensität unter vergleichbaren Bedingungen mit dem Quadrat des Schalldrucks und beträgt entsprechend das 1-, 10-, 100- und 1000-Fache. Rechts unter „Zeit bis zur gleichen Schalldosis“ werden für den Laubbläser gesondert konstante 90 dB(A) am Ohr bei sonst ruhigem Tag angenommen, weil der A-Pegel auch vom Spektrum abhängt. Der lange Balken zeigt 8 Stunden beim beruflichen Vergleichswert der Lektion von 85 dB(A), der kurze rund 2,5 Stunden beim Laubbläser: 5 dB mehr ergeben die 3,16-fache Dosis pro Stunde, sodass 8 Stunden geteilt durch 3,16 für dieselbe Modelldosis reichen. Daraus folgt keine individuell sichere Dauer.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-8ac61062-f63e-5935-96ae-84014906c368-description-heading">
+        <p class="section-heading" id="goal-8ac61062-f63e-5935-96ae-84014906c368-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann aus dem effektiven Schalldruck den Schalldruckpegel berechnen. Aus dem Pegelunterschied zweier Geräusche folgert sie, wie viel lauter das eine bei ähnlichem Klang empfunden wird und um welchen Faktor es die Zeit bis zu einem Vergleichswert der Lärmbelastung verkürzt. Damit beurteilt sie Geräusche im Alltag und das Hörrisiko.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-8ac61062-f63e-5935-96ae-84014906c368-requires-heading">
+          <p class="section-heading" id="goal-8ac61062-f63e-5935-96ae-84014906c368-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-8ac61062-f63e-5935-96ae-84014906c368-reverse-heading">
+          <p class="section-heading" id="goal-8ac61062-f63e-5935-96ae-84014906c368-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-8ac61062-f63e-5935-96ae-84014906c368-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-8ac61062-f63e-5935-96ae-84014906c368-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&amp;edition=curricular-atomic-v1#goal-3c1d6ce7-099e-4267-9ff2-3d1526209a89" rel="noreferrer noopener"><span>Logarithmus definieren und einfache Werte bestimmen</span> <code>3c1d6ce7-099e-4267-9ff2-3d1526209a89</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-da0837c7-95a7-5a6a-81db-f33cb7f42d85" rel="noreferrer noopener"><span>Lärmbelastung des Gehörs beurteilen</span> <code>da0837c7-95a7-5a6a-81db-f33cb7f42d85</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-8ac61062-f63e-5935-96ae-84014906c368-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-8ac61062-f63e-5935-96ae-84014906c368-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-3efcce48-2a2d-5d81-958c-aa216eccaea3" rel="noreferrer noopener"><span>Prüfungsaufgabe: Schalldruck, bedingte Lautheit und Exposition unterscheiden</span> <code>3efcce48-2a2d-5d81-958c-aa216eccaea3</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-9d69d89d-59d0-525f-b090-db78f61873ed" rel="noreferrer noopener"><span>Schallortung und Hörbelastung</span> <code>9d69d89d-59d0-525f-b090-db78f61873ed</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 3 von 5</span>
+      <span>Buch-Digest <code>sha256:72273a1c17a8c2f7860a6ba3cdd89e39b846f3dc70d2fa5f494ff8ab107e3e65</code></span>
+      <span>Ziel-Fingerprint <code>sha256:5ab9f48de708320a391a79c01b419dc343845df1a4be710020bd0d876a1b620a</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=physics-m9-sek2-20261227-v111-book&amp;edition=curricular-atomic-v1&amp;goalId=8ac61062-f63e-5935-96ae-84014906c368&amp;goalFingerprint=sha256%3A5ab9f48de708320a391a79c01b419dc343845df1a4be710020bd0d876a1b620a&amp;pageFingerprint=sha256%3Ab31554989e568333e3c9ee4698d73defc0c50ca0f3b1513d4abd3aa3b3d58c5c&amp;bookDigest=sha256%3A72273a1c17a8c2f7860a6ba3cdd89e39b846f3dc70d2fa5f494ff8ab107e3e65&amp;page=3" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-0172ca41-cc42-51d6-94ad-f0f4680059e4" data-goal-id="0172ca41-cc42-51d6-94ad-f0f4680059e4" data-page-number="4" data-chapter-ids="structure:physics-m9-context-20261224-v1-scope-all" aria-labelledby="goal-0172ca41-cc42-51d6-94ad-f0f4680059e4-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-0172ca41-cc42-51d6-94ad-f0f4680059e4-title"><a class="goal-self-link" href="#goal-0172ca41-cc42-51d6-94ad-f0f4680059e4">Resonator und Moden eines Lasers erläutern</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>0172ca41-cc42-51d6-94ad-f0f4680059e4</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-bf2b45ba169bcb09769350a6">Physik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:a388f39cabd0be0f0c9f8bd4cc218007fac9b20f2baee53313b8f999b3039142" data-rendered-digest="sha256:7c38b7c6b9f17e08617b76f260adfe247250cf55faf152ca78df298c22daebce" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/physik/0172ca41-cc42-51d6-94ad-f0f4680059e4/0172ca41-cc42-51d6-94ad-f0f4680059e4.m9-20261227.png" alt="Oben zeigt eine nicht maßstäbliche Skizze fünf Halbwellen zwischen dem linken und dem rechten Spiegel. Die durchgezogene blaue Kurve zeigt das elektrische Feld zu einem Zeitpunkt, die gestrichelte eine halbe Periode später. Die Ausschläge haben sich umgekehrt, die Knoten liegen weiterhin an denselben Stellen, auch an beiden Spiegeln. Unten sind für einen Spiegelabstand von 0,30 m drei Zeilen auf derselben Frequenzskala ausgerichtet. Der grüne Balken „Verstärkungsbereich“ reicht von −750 bis +750 MHz relativ zur Linienmitte. Die blauen Striche der Zeile „Resonatormoden“ liegen von links nach rechts bei −1000, −500, 0, +500 und +1000 MHz. In der Zeile „Mögliche Laserlinien“ bleiben die drei Striche bei −500, 0 und +500 MHz.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-0172ca41-cc42-51d6-94ad-f0f4680059e4-description-heading">
+        <p class="section-heading" id="goal-0172ca41-cc42-51d6-94ad-f0f4680059e4-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann erklären, wie die Spiegel eines Laserresonators Licht zurückführen und warum sich bei den Frequenzen der Moden die Beiträge aufeinanderfolgender Umläufe phasengleich überlagern. Sie erläutert, wann die Verstärkung im Lasermedium die Verluste einer Mode pro Umlauf ausgleicht oder übertrifft.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-0172ca41-cc42-51d6-94ad-f0f4680059e4-requires-heading">
+          <p class="section-heading" id="goal-0172ca41-cc42-51d6-94ad-f0f4680059e4-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-0172ca41-cc42-51d6-94ad-f0f4680059e4-reverse-heading">
+          <p class="section-heading" id="goal-0172ca41-cc42-51d6-94ad-f0f4680059e4-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-0172ca41-cc42-51d6-94ad-f0f4680059e4-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-0172ca41-cc42-51d6-94ad-f0f4680059e4-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-904670af-8e4c-543e-bc9b-e6248d87a10d" rel="noreferrer noopener"><span>Emission, Absorption und Linienspektren</span> <code>904670af-8e4c-543e-bc9b-e6248d87a10d</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-0172ca41-cc42-51d6-94ad-f0f4680059e4-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-0172ca41-cc42-51d6-94ad-f0f4680059e4-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-1a25d455-2f6a-51d9-9646-331c850e6df8" rel="noreferrer noopener"><span>Eine Laserdiode auf dem Prüfstand</span> <code>1a25d455-2f6a-51d9-9646-331c850e6df8</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-23530be9-66b6-57d7-9ff8-0c55dd5b1295" rel="noreferrer noopener"><span>Erweiterte Spektralanalyse und Laser</span> <code>23530be9-66b6-57d7-9ff8-0c55dd5b1295</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-a94f9b05-ecb1-5a13-8364-44c1c98be8e4" rel="noreferrer noopener"><span>Q3-Klausuraufgaben Physik selbstständig lösen</span> <code>a94f9b05-ecb1-5a13-8364-44c1c98be8e4</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51" rel="noreferrer noopener"><span>Lässt sich aus Wasserstoff ein Laser bauen?</span> <code>c0d6ff8b-b9dc-52c6-970a-700bb9c5dd51</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 4 von 5</span>
+      <span>Buch-Digest <code>sha256:72273a1c17a8c2f7860a6ba3cdd89e39b846f3dc70d2fa5f494ff8ab107e3e65</code></span>
+      <span>Ziel-Fingerprint <code>sha256:5055a1d5db89df98df0c2e9355f50fe4acd684a657bec10675c7812062feaf28</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=physics-m9-sek2-20261227-v111-book&amp;edition=curricular-atomic-v1&amp;goalId=0172ca41-cc42-51d6-94ad-f0f4680059e4&amp;goalFingerprint=sha256%3A5055a1d5db89df98df0c2e9355f50fe4acd684a657bec10675c7812062feaf28&amp;pageFingerprint=sha256%3Ac9653b55d44914197073a77931c865d17666435ff607e7d26bc089bc0e4fa40f&amp;bookDigest=sha256%3A72273a1c17a8c2f7860a6ba3cdd89e39b846f3dc70d2fa5f494ff8ab107e3e65&amp;page=4" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-43adaa0b-1f37-5d55-a496-6900555274a1" data-goal-id="43adaa0b-1f37-5d55-a496-6900555274a1" data-page-number="5" data-chapter-ids="structure:physics-m9-context-20261224-v1-scope-all" aria-labelledby="goal-43adaa0b-1f37-5d55-a496-6900555274a1-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-43adaa0b-1f37-5d55-a496-6900555274a1-title"><a class="goal-self-link" href="#goal-43adaa0b-1f37-5d55-a496-6900555274a1">Potentialverläufe und Atombindung quantenmechanisch plausibilisieren</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>43adaa0b-1f37-5d55-a496-6900555274a1</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-bf2b45ba169bcb09769350a6">Physik</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization" data-original-digest="sha256:2a9828893887605d1c87952e7ce9151e664ef282fc215380b791042d02680c37" data-rendered-digest="sha256:7d2f96be6d4fad94563d8f387a3ec9daa338bf743915aaadf9e94ad84da50f64" data-render-profile="chromium-canvas-bounded-atlas-v1">
+        <img src="/assets/goal-visualizations/physik/43adaa0b-1f37-5d55-a496-6900555274a1/43adaa0b-1f37-5d55-a496-6900555274a1.m9-20261227.png" alt="Links zeigt „Ein Elektron in zwei Kästen“ zwei Wellenfunktionen, jeweils auf ihren größten Betrag skaliert. Auf der Achse „Ort“ liegt die gestrichelte Barriere bei x/a = 0, die Außenwände liegen bei −1 und 1, und von der Barriere bis zu jeder Außenwand beträgt die Breite eines einzelnen Kastens a = 0,18 nm. Beide Kurven verschwinden an den Außenwänden. Die blaue Kurve des tieferen Zustands hat zwei gleich hohe positive Bögen und bleibt in der Mitte positiv, die braune Kurve des höheren Zustands verläuft links positiv, geht in der Mitte durch null und ist rechts spiegelbildlich negativ. Rechts zeigt „Gesamtenergie beim Annähern“ die grüne Modellkurve für den tiefsten Zustand, mit dem Kernabstand r in Einheiten des Gleichgewichtsabstands r₀ und der Gesamtenergie E in Einheiten der Tiefe D des Minimums. Von großen Abständen ausgehend sinkt E/D vom Grenzwert 0 für getrennte Teilchen auf −1 bei r/r₀ = 1. Bei noch kleinerem Abstand steigt die Kurve steil an und überschreitet die Nulllinie.">
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-43adaa0b-1f37-5d55-a496-6900555274a1-description-heading">
+        <p class="section-heading" id="goal-43adaa0b-1f37-5d55-a496-6900555274a1-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in Simulationen einfacher Potentialverläufe vergleichen, wie sich Wellenfunktionen und Energieniveaus eines Elektrons mit der Breite und Höhe der Barriere zwischen zwei Potentialtöpfen ändern. Damit erklärt sie, wie eine Atombindung möglich wird: Nähern sich zwei Atomrümpfe, kann die Elektronenenergie so weit sinken, dass die Gesamtenergie trotz der Abstoßung der Rümpfe niedriger liegt als bei weit getrennten Partnern.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-43adaa0b-1f37-5d55-a496-6900555274a1-requires-heading">
+          <p class="section-heading" id="goal-43adaa0b-1f37-5d55-a496-6900555274a1-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-43adaa0b-1f37-5d55-a496-6900555274a1-reverse-heading">
+          <p class="section-heading" id="goal-43adaa0b-1f37-5d55-a496-6900555274a1-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-43adaa0b-1f37-5d55-a496-6900555274a1-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-43adaa0b-1f37-5d55-a496-6900555274a1-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-ef6d5067-96b0-5388-87dd-5ac4e6a3e313" rel="noreferrer noopener"><span>Grenzen des Potentialtopf-Modells</span> <code>ef6d5067-96b0-5388-87dd-5ac4e6a3e313</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-43adaa0b-1f37-5d55-a496-6900555274a1-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-43adaa0b-1f37-5d55-a496-6900555274a1-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a&amp;edition=curricular-atomic-v1#goal-9d3963b7-5e69-54bc-97c9-83cafdede839" rel="noreferrer noopener"><span>Elektronen an schmalen Barrieren</span> <code>9d3963b7-5e69-54bc-97c9-83cafdede839</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 5 von 5</span>
+      <span>Buch-Digest <code>sha256:72273a1c17a8c2f7860a6ba3cdd89e39b846f3dc70d2fa5f494ff8ab107e3e65</code></span>
+      <span>Ziel-Fingerprint <code>sha256:49d38833e9d1926ccad8072ffa5566606f7bb6db14ddb82627dd4b246644ad50</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=physics-m9-sek2-20261227-v111-book&amp;edition=curricular-atomic-v1&amp;goalId=43adaa0b-1f37-5d55-a496-6900555274a1&amp;goalFingerprint=sha256%3A49d38833e9d1926ccad8072ffa5566606f7bb6db14ddb82627dd4b246644ad50&amp;pageFingerprint=sha256%3A08c3012e795baa125481bb9da8b3ce42e107a5e4d4d53cb92acc677742dcf686&amp;bookDigest=sha256%3A72273a1c17a8c2f7860a6ba3cdd89e39b846f3dc70d2fa5f494ff8ab107e3e65&amp;page=5" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+</body>
+</html>

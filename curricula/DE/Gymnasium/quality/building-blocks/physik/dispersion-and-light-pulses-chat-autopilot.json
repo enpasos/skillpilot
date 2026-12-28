@@ -1,0 +1,1359 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "47938dae-3f17-5a28-bfae-01151e6b4f3d",
+ "label": "dispersion-and-light-pulses",
+ "title": "Dispersion und Lichtpulse",
+ "taskId": "8b401c75-9f28-5e7f-8bda-d9122a11ce5c",
+ "contentSha256": "sha256:b2f22c3877186f854ac64a94a6079b9489bbbc1a760aa703173d6b7c1e7f5001",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "dacecae7c4c3ed1be07e234262fb5741ffe7007a",
+  "backendBuild": "dacecae7c4c3ed1be07e234262fb5741ffe7007a",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:4904e5414f00200cc12b6d165abc9fc69f372522ed68dd7633f6dae0b96a64b2"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:db753aad04f5b99e7fbae6cc4394ae225917f1c03050b7a13060c11ff17669c6",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:ed943753836e34866fdd5669b76a088bd0ec88b690f80743838437bac462d7f8"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-2d7afeba",
+  "focus": "the selected building blocks",
+  "blocks": 2,
+  "sequence": [
+   "dispersion-and-light-pulses",
+   "maximum-power-output-of-a-solar-cell"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 38,
+  "conversations": 4,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-2d7afeba/autopilot/walk-autopilot-transcript-38.json",
+   "finalSha256": "sha256:122e97e612bbf2f161659ce983f13247e68b83c2118d31003a2440b8c704cd3e",
+   "sha256": "sha256:ac16980ee72e0760788869f6946a3553e636fed47622518a8a68e9767c0026c0",
+   "bytes": 125199,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 135,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+     "completed": true,
+     "turn": 6,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+     "completed": true,
+     "turn": 13,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+     "completed": true,
+     "turn": 17,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 7,
+   "conversation": 1,
+   "stoppedAtGoalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 8,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8b401c75-9f28-5e7f-8bda-d9122a11ce5c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:34147bd4b15ee5c15193d42094e8f8a96902b9c758b729e2b47cd33910ef431e",
+    "rubricRevision": "sha256:afe7b1710e43f6ed75ee06141351e9238fb341d2a646cd55c3012165c0d1a294",
+    "fingerprint": "sha256:d89d63af11bc9a6178f094bcf3d150ffde1f9d8a53537fc0ca86bfeed0920711",
+    "passedAt": "2026-12-28T05:16:09.576549Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 19,
+   "taskCoverage": 0.97,
+   "handedInTurn": 20,
+   "evaluatedInTurn": 20,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 20,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 20,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:34147bd4b15ee5c15193d42094e8f8a96902b9c758b729e2b47cd33910ef431e",
+    "rubricRevision": "sha256:afe7b1710e43f6ed75ee06141351e9238fb341d2a646cd55c3012165c0d1a294",
+    "fingerprint": "sha256:d89d63af11bc9a6178f094bcf3d150ffde1f9d8a53537fc0ca86bfeed0920711",
+    "passedAt": "2026-12-28T05:16:09.576549Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+   "toTitle": "Wie funktionieren Solarzellen und Lichtsensoren?",
+   "to": {
+    "block": "maximum-power-output-of-a-solar-cell",
+    "unitId": "01456621-bb7c-59c9-ade5-f9776c01ffc3"
+   },
+   "turn": 20,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 2,
+   "goalId": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 6,
+   "goalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 19,
+   "goalId": "8b401c75-9f28-5e7f-8bda-d9122a11ce5c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 3
+  },
+  {
+   "turn": 20,
+   "goalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T05:11:19.482Z",
+   "endedAt": "2026-12-28T05:12:59.538Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T05:13:00.251Z",
+   "endedAt": "2026-12-28T05:16:16.269Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0693f68f-1bd4-50a9-ba2b-af95b1c949ee": "Dispersion elektromagnetischer Wellen",
+  "1c430e0a-b63e-5729-8715-a96a5a68740f": "Wellenpakete",
+  "8ad305d2-bde0-4223-9477-517b2943148b": "Strahlenmodell und Wellenmodell des Lichts vergleichen",
+  "c2b6acd8-b298-4e4e-aa7a-553a8a65f913": "Geschichtliche Entwicklung von Modellvorstellungen des Lichts beschreiben",
+  "8b401c75-9f28-5e7f-8bda-d9122a11ce5c": "Ein Lichtpuls im Labor",
+  "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6": "Wie funktionieren Solarzellen und Lichtsensoren?",
+  "341ec911-6624-529c-8799-b5a5113ee907": "Lernkarten - Q3"
+ },
+ "cost": {
+  "coachUsd": 0.9471,
+  "learnerUsd": 0.1881,
+  "totalUsd": 1.1352
+ },
+ "startedAt": "2026-12-28T05:11:19.482Z",
+ "finishedAt": "2026-12-28T05:16:16.269Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Dispersion elektromagnetischer Wellen\n\nDie Leitfrage: **Warum macht ein Prisma, also ein Glaskeil, aus weißem Licht bunte Farben?**\n\nWeißes Licht fällt aus Luft auf Glas, unter 60° zum Lot (der Senkrechten auf der Glasfläche). Das Glas hat nicht für jede Farbe dieselbe Brechzahl \\(n\\):\n\n| Farbe | Wellenlänge im Vakuum | Brechzahl im Glas |\n|---|---|---|\n| Rot | 700 nm | 1,513 |\n| Violett | 400 nm | 1,531 |\n\n**Was vermutest du:** Welche der beiden Farben ist im Glas langsamer, und welche wird stärker zum Lot hin gebrochen? Und warum trennen sie sich dadurch?\n\nEine erste Idee reicht, sie muss nicht perfekt sein. Wenn das Thema neu für dich ist, sag einfach „erklär mal“. Dann gehen wir Brechzahl, Phasengeschwindigkeit und Brechungsgesetz an diesem Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1c430e0a-b63e-5729-8715-a96a5a68740f"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Violett ist im Glas langsamer, weil es die größere Brechzahl hat (c = c₀/n), und wird deshalb auch stärker zum Lot hin gebrochen. Weil beide Farben dann in leicht verschiedenen Winkeln weiterlaufen, gehen sie im Glas auseinander und man sieht sie getrennt.",
+   "coach": [
+    "Richtig, und gut begründet: Violett hat die größere Brechzahl, ist deshalb nach \\(v = c/n\\) langsamer und wird stärker zum Lot gebrochen. Die verschiedenen Winkel fächern das Licht auf. Diese Frequenz- bzw. Wellenlängenabhängigkeit von \\(n\\) heißt **Dispersion**.\n\nJetzt wende das selbst an, an Wasser statt Glas. Neu dabei ist das \\(k\\)-\\(\\omega\\)-Diagramm. Darin ist \\(\\omega = 2\\pi f\\) die Kreisfrequenz und \\(k = 2\\pi/\\lambda\\) die Kreiswellenzahl, mit der Wellenlänge \\(\\lambda\\) *im Stoff*.\n\n### Licht trifft auf Wasser\n\nEin schmales Lichtbündel fällt aus Luft auf eine ruhige Wasserfläche. Der Winkel zum Lot beträgt in Luft \\(50{,}0^\\circ\\). Für Luft gilt \\(n\\approx1\\). Benutze \\(c=3{,}00\\cdot10^8\\,\\mathrm{m/s}\\). Die Tabelle nennt Brechzahlen von Wasser.\n\n| \\(\\lambda_0\\) im Vakuum | 656 nm | 589 nm | 486 nm | 405 nm |\n|---|---|---|---|---|\n| \\(n\\) | 1,331 | 1,333 | 1,337 | 1,343 |\n\n**a)** Berechne die Phasengeschwindigkeit im Wasser für 656 nm und für 405 nm. Entscheide, ob die beiden zugehörigen Punkte im \\(k\\)-\\(\\omega\\)-Diagramm auf derselben Geraden durch den Ursprung liegen.\n\n**b)** Berechne für beide Wellenlängen den Winkel zum Lot im Wasser. Welche Farbe wird stärker gebrochen?\n\n**c)** Für einfarbiges Licht misst man im Wasser den Winkel \\(35{,}00^\\circ\\). Zwischen welchen beiden Tabellenwerten liegt seine Wellenlänge im Vakuum?\n\n**d)** Jemand sagt: „Rotes Licht mit 656 nm hat im Wasser nur noch die Wellenlänge 493 nm. Beim Tauchen sieht man es deshalb blaugrün.“ Finde den Fehler.\n\nSchick mir deine Rechenwege und Begründungen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** v = c/n\n- 656 nm: v = 3,00·10⁸ / 1,331 = 2,25·10⁸ m/s\n- 405 nm: v = 3,00·10⁸ / 1,343 = 2,23·10⁸ m/s\n\nIm k-ω-Diagramm ist ω = v·k, die Steigung der Ursprungsgeraden ist also die Phasengeschwindigkeit. Weil die beiden v verschieden sind, liegen die Punkte **nicht** auf derselben Ursprungsgeraden. Der Punkt für Rot liegt auf der etwas steileren.\n\n**b)** sin α = n · sin β, also sin β = sin 50,0° / n = 0,7660 / n\n- 656 nm: sin β = 0,7660 / 1,331 = 0,5755, also β = 35,14°\n- 405 nm: sin β = 0,7660 / 1,343 = 0,5704, also β = 34,78°\n\nViolett (405 nm) wird stärker gebrochen, weil der Winkel zum Lot kleiner ist. Der Unterschied ist mit etwa 0,36° aber klein.\n\n**c)** n = sin 50,0° / sin 35,00° = 0,7660 / 0,5736 = 1,3356\n\nDas liegt zwischen 1,333 und 1,337, die Wellenlänge im Vakuum also **zwischen 486 nm und 589 nm**. Das passt auch zu b), weil 35,00° zwischen den beiden Winkeln dort liegt.\n\n**d)** Die Zahl stimmt: λ = λ₀/n = 656 nm / 1,331 = 493 nm. Der Fehler ist der Schluss auf die Farbe. Die Farbe hängt an der Frequenz, und die ändert sich beim Übergang ins Wasser nicht: f = c/λ₀ = 3,00·10⁸ / 656·10⁻⁹ = 4,57·10¹⁴ Hz. Im Wasser werden v und λ kleiner, f bleibt gleich. Das Licht wird also weiterhin als rot gesehen. Dass es in größerer Tiefe blaugrün aussieht, liegt meines Wissens daran, dass Wasser rotes Licht stärker absorbiert, und nicht an der kürzeren Wellenlänge.",
+   "coach": [
+    "Alles richtig, a) bis d). Besonders gut:\n- Du hast die Phasengeschwindigkeit als Steigung der Ursprungsgeraden im \\(k\\)-\\(\\omega\\)-Diagramm gedeutet.\n- In c) hast du rückwärts von der Brechung auf die Wellenlänge geschlossen und das mit b) gegengeprüft.\n- In d) hast du die Frequenz als das erkannt, was die Farbe festlegt. Auch dein Hinweis zur Tiefe stimmt: Wasser absorbiert rotes Licht stärker.\n\nDamit ist **„Dispersion elektromagnetischer Wellen“** aus meiner Sicht gemeistert und gespeichert.\n\nAls Nächstes sind **7 Lernkarten** dieser Einheit fällig. Danach folgt das Thema **„Wellenpakete“**: Wie schnell läuft eine ganze Wellengruppe, und warum wird sie durch Dispersion breiter?\n\n**Sollen wir mit den Karten weitermachen, oder hast du noch Fragen zur Dispersion?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Für diese Einheit sind **7 Lernkarten** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann geht es mit den Wellenpaketen los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "47938dae-3f17-5a28-bfae-01151e6b4f3d",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 9,
+      "dueCards": 7
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 7,
+    "storedRatings": 7,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wellenpakete\n\nBisher ging es um einzelne, einfarbige Wellen. Jetzt geht es um eine kurze **Wellengruppe**, etwa einen Lichtpuls. Sie entsteht, wenn sich viele Wellen mit ähnlicher Kreiswellenzahl \\(k\\) überlagern. Die gedachte Linie über ihre Berge heißt **Hüllkurve**.\n\n**Ein kleines Rätsel:** Eine solche Gruppe läuft über eine Strecke. In 2,0 s rückt ihre Mitte 4,0 m weiter, ein einzelner Wellenberg aber nur 3,0 m.\n\n**Was vermutest du:** Wie passt das zusammen? Was würdest du sehen, wenn du neben der Mitte der Gruppe herläufst?\n\nRate ruhig. Oder sag „erklär mal“, dann leiten wir gemeinsam her, wie schnell die Hüllkurve läuft (die **Gruppengeschwindigkeit**) und warum Dispersion das Paket breiter macht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8ad305d2-bde0-4223-9477-517b2943148b"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die einzelnen Wellenberge laufen mit 1,5 m/s langsamer als die ganze Gruppe mit 2,0 m/s. Läuft man neben der Mitte her, müssten die Berge also nach hinten durch die Gruppe wandern, hinten verschwinden und vorne neue auftauchen.",
+   "coach": [
+    "Genau so ist es. Relativ zur Mitte bewegen sich die Berge mit \\(1{,}5 - 2{,}0 = -0{,}5\\) m/s, also nach hinten. Am hinteren Ende verschwinden sie, und vorne entstehen neue.\n\nDas Werkzeug dazu: Ein Berg läuft mit der **Phasengeschwindigkeit** \\(v = \\omega/k\\), die Hüllkurve mit der **Gruppengeschwindigkeit** \\(v_\\mathrm{g} = \\omega'(k)\\), also mit der Ableitung. Hängt \\(v_\\mathrm{g}\\) von \\(k\\) ab, laufen verschiedene Teile eines Pakets verschieden schnell. Probier das selbst aus:\n\n### Wellengruppen in zwei Kanälen\n\nIn einem langen Kanal gilt für kleine Wellen das Modell \\(\\omega(k)=5{,}0\\,\\mathrm{m/s}\\cdot k-0{,}20\\,\\mathrm{m^2/s}\\cdot k^2\\). Eine schmalbandige Wellengruppe hat in der Mitte ihres Bereichs \\(k=5{,}0\\,\\mathrm{m^{-1}}\\).\n\n**a)** Berechne die Phasengeschwindigkeit und die Gruppengeschwindigkeit bei diesem \\(k\\). Wie weit kommen ein Berg und die Hüllkurve in \\(4{,}0\\,\\mathrm{s}\\)? Beschreibe, was jemand sieht, der neben der Hüllkurve herläuft.\n\n**b)** Denk dir die Gruppe aus schmalbandigen Teilgruppen zusammengesetzt. Ihre mittleren Kreiswellenzahlen reichen von \\(k=4{,}5\\,\\mathrm{m^{-1}}\\) bis \\(k=5{,}5\\,\\mathrm{m^{-1}}\\). Die Mitten aller Teilgruppen starten zusammen. Wie weit sind die Mitten der beiden äußersten Teilgruppen nach \\(4{,}0\\,\\mathrm{s}\\) auseinander? Welche läuft vorn?\n\n**c)** In einem zweiten Kanal liegt die Mitte einer Gruppe erst bei \\(2{,}0\\,\\mathrm{m}\\) und \\(3{,}0\\,\\mathrm{s}\\) später bei \\(11{,}0\\,\\mathrm{m}\\). Ein Berg legt in dieser Zeit \\(12{,}0\\,\\mathrm{m}\\) zurück. Die Breite der Gruppe wurde nur am Anfang und am Ende gemessen. Beide Werte sind im Rahmen der Messgenauigkeit gleich. Beschreibe einen möglichst einfachen Verlauf des Graphen von \\(\\omega(k)\\) im benutzten Bereich, der zu diesen Daten passt. Erkläre auch, warum die Daten diesen Verlauf nicht beweisen.\n\n**d)** Im ersten Kanal startet eine Gruppe, bei der die kurzen Wellen vorn und die langen hinten liegen. Jemand sagt: „Dispersion macht jede Gruppe von Anfang an breiter.“ Beurteile das für diese Gruppe.\n\nSchreib bei b) bitte noch dazu, was dein Ergebnis für die **Breite und Form** des ganzen Pakets bedeutet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Phase: v = ω/k = 5,0 − 0,20·5,0 = **4,0 m/s**\n- Gruppe: v_g = ω'(k) = 5,0 − 0,40·5,0 = **3,0 m/s**\n- In 4,0 s kommt ein Berg **16 m** weit, die Hüllkurve **12 m**.\n\nWer neben der Hüllkurve herläuft, sieht die Berge mit 1,0 m/s nach vorn durch die Gruppe wandern. Sie tauchen hinten auf und verschwinden vorne, also umgekehrt wie in deinem Rätsel.\n\n**b)**\n- v_g(4,5) = 5,0 − 1,8 = 3,2 m/s\n- v_g(5,5) = 5,0 − 2,2 = 2,8 m/s\n- Abstand der Mitten: 0,4 m/s · 4,0 s = **1,6 m**, vorn läuft die Teilgruppe mit **k = 4,5 m⁻¹** (längere Wellen).\n\nFür das ganze Paket heißt das: Die Teilgruppen laufen auseinander, es wird also breiter. Weil sich die Energie auf eine längere Strecke verteilt, wird es auch flacher. In der Form sitzen dann die längeren Wellen eher vorn und die kürzeren eher hinten. Die 1,6 m sind aber nur der Abstand der Mitten und nicht genau die Breite, denn die hängt auch von der Anfangsbreite ab.\n\n**c)**\n- v_g = (11,0 m − 2,0 m) / 3,0 s = 3,0 m/s\n- v = 12,0 m / 3,0 s = 4,0 m/s\n\nDie Breite bleibt gleich, also ist v_g im benutzten Bereich offenbar (fast) konstant. Am einfachsten ist ω(k) dort eine **Gerade mit Steigung 3,0 m/s**: ω = 3,0 m/s · k + b. Weil ω/k = 4,0 m/s größer als die Steigung ist, muss b = 1,0 m/s · k₀ > 0 sein (k₀ ist die mittlere Kreiswellenzahl). Verlängert ginge die Gerade also nicht durch den Ursprung.\n\nBewiesen ist das nicht:\n- Eine schwache Krümmung könnte die Breite so wenig ändern, dass man es in 3,0 s nicht messen kann.\n- Die Breite wurde nur am Anfang und am Ende gemessen. Die Gruppe könnte dazwischen erst schmaler und dann wieder breiter geworden sein.\n- Über k außerhalb des benutzten Bereichs sagen die Daten nichts.\n\n**d)** Die Aussage stimmt für diese Gruppe nicht. Im ersten Kanal ist v_g = 5,0 − 0,40·k (in SI-Einheiten), kurze Wellen (großes k) sind also langsamer. Hier liegen die langsamen vorn und die schnellen langen hinten. Die hinteren holen auf, und die Gruppe wird **zuerst schmaler**. Erst nachdem die langen Wellen die kurzen überholt haben, wird sie wieder breiter.",
+   "coach": [
+    "Alles richtig, a) bis d). Besonders stark:\n- **a)** Du hast gemerkt, dass die Berge hier *nach vorn* wandern, anders als im Rätsel. Das Vorzeichen von \\(v - v_\\mathrm{g}\\) entscheidet.\n- **b)** Du hast den Abstand der Mitten sauber von der tatsächlichen Breite unterschieden.\n- **c)** Gerade mit Steigung 3,0 m/s und positivem Achsenabschnitt, dazu gute Gründe, warum das kein Beweis ist.\n- **d)** Du hast richtig begründet, warum die Gruppe zuerst schmaler wird.\n\nDamit ist **„Wellenpakete“** aus meiner Sicht gemeistert und gespeichert.\n\nJetzt ist noch **1 Lernkarte** dieser Einheit fällig. Danach folgt **„Strahlenmodell und Wellenmodell des Lichts vergleichen“**.\n\n**Sollen wir weitermachen, oder hast du noch Fragen zu den Wellenpaketen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 12.6
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Deine beiden heutigen Lernziele sind gespeichert.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) mit **„Lernen starten“**. Bis bald und gute Arbeit heute!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Aus der Einheit „Dispersion und Lichtpulse“ ist heute **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "47938dae-3f17-5a28-bfae-01151e6b4f3d",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 17,
+      "dueCards": 1
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "confirmed": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "8ad305d2-bde0-4223-9477-517b2943148b",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strahlenmodell und Wellenmodell des Lichts vergleichen\n\nEs geht darum, wann es reicht, Licht als gerade Strahlen zu zeichnen, und wann du Wellen brauchst.\n\n**Zum Einstieg:** Paralleles Laserlicht mit λ = 600 nm trifft senkrecht auf eine Blende mit einem Spalt. 2,0 m dahinter steht parallel zur Blende ein Schirm. Der Spalt ist zuerst 6,0 mm breit, dann nur 0,030 mm.\n\nWas vermutest du: **Wie breit ist der helle Streifen auf dem Schirm jeweils ungefähr, und warum?**\n\nEine erste Idee reicht, sie darf auch falsch sein. Wenn dir das Thema neu ist, sag einfach „erklär mir das“, dann gehe ich es mit dir an diesem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Beim 6-mm-Spalt ist der Streifen etwa 6 mm breit, weil das Licht einfach geradeaus geht und der Spalt wie eine Schablone wirkt. Beim 0,030-mm-Spalt wird er viel breiter statt schmaler, ungefähr ein paar Zentimeter, weil das Licht am engen Spalt als Welle gebeugt wird.",
+   "coach": [
+    "**Deine Vermutung passt in beiden Fällen.** Beim engen Spalt sind es rund 8 cm, und du hast richtig erkannt, dass der Streifen breiter statt schmaler wird. Licht ist aber auch am 6-mm-Spalt eine Welle. Warum man das dort kaum merkt, kannst du gleich selbst begründen.\n\nJetzt genauer, an einem neuen Fall:\n\n**Ein Spalt für die Lichtschranke**\nParalleles Licht mit λ = 500 nm trifft senkrecht auf eine Blende mit einem Spalt. Es leuchtet den Spalt gleichmäßig aus und ist überall im Spalt im Takt. Der Empfänger ist eine breite, flache Platte. Er steht 1,5 m dahinter, parallel zur Blende. Der Spalt ist 0,10 mm breit.\n\n**a)** Sage die Breite des hellen Streifens am Empfänger mit dem Strahlenmodell und mit dem Wellenmodell voraus. Im Wellenmodell zählt der Abstand zwischen den ersten dunklen Stellen links und rechts der Mitte. Erkläre mit den Wegen der Wellen aus dem Spalt, warum es an diesen Stellen dunkel ist.\n\nSchreib deine Rechnung und Begründung in deinen Worten auf. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Strahlenmodell:** Das Licht läuft parallel und geradeaus durch den Spalt. Der Streifen ist also genauso breit wie der Spalt, **0,10 mm**.\n\n**Wellenmodell:** Von jeder Stelle im Spalt geht eine Elementarwelle aus, alle im Takt. In Richtung α hat die Welle vom einen Rand zur Welle vom anderen Rand den Gangunterschied Δs = b·sin α.\n\nDunkel wird es zum ersten Mal bei Δs = λ. Dann teile ich den Spalt in zwei Hälften. Die oberste Welle der ersten Hälfte und die oberste Welle der zweiten Hälfte haben den Gangunterschied λ/2. Berg trifft also auf Tal und sie löschen sich aus. Das gilt genauso für das nächste Paar und alle weiteren im Abstand b/2. Deshalb hat jede Welle einen Partner, der sie auslöscht.\n\n**Rechnung:**\nsin α = λ/b = 500·10⁻⁹ m / 1,0·10⁻⁴ m = 0,0050, also α ≈ 0,29°\n\nAbstand der ersten dunklen Stelle von der Mitte:\nx = 1,5 m · tan α ≈ 1,5 m · 0,0050 = 7,5 mm\n\nBreite des hellen Streifens: 2x = **15 mm**\n\n**Kontrolle:** Das ist 150-mal so breit wie der Spalt. Das Strahlenmodell liegt hier also völlig daneben. Die 0,10 mm Spaltbreite selbst kann man gegenüber den 15 mm vernachlässigen.",
+   "coach": [
+    "**a) ist vollständig richtig.** Beide Vorhersagen stimmen, und die Paarbildung zwischen den beiden Spalthälften erklärt die Dunkelheit sauber.\n\nWeiter an derselben Lichtschranke (λ = 500 nm, Empfänger 1,5 m hinter dem Spalt):\n\n**b)** Der Streifen soll am Empfänger 30 mm breit sein. Welche Spaltbreite unter 0,10 mm ist dafür nötig?\n\n**c)** Jemand sagt: „Der Spalt mit 0,10 mm ist 200 Wellenlängen breit. Das ist riesig, also genügt das Strahlenmodell.“ Du hast schon gesehen, dass die Folgerung hier nicht stimmt. Erkläre nun, **wo der Denkfehler liegt**: Womit müsste man stattdessen vergleichen, um zu entscheiden, ob das Strahlenmodell genügt? Belege es mit einer Rechnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**b) Nötige Spaltbreite**\n\n30 mm Gesamtbreite heißt, dass die erste dunkle Stelle x = 15 mm neben der Mitte liegt.\n\ntan α = 15 mm / 1500 mm = 0,010, der Winkel ist klein, also sin α ≈ 0,010.\n\nb = λ / sin α = 500·10⁻⁹ m / 0,010 = 5,0·10⁻⁵ m = **0,050 mm**\n\nKontrolle: Der Spalt ist halb so breit wie vorher und der Streifen doppelt so breit. Das passt.\n\n**c) Der Denkfehler**\n\n\"200 Wellenlängen\" sagt nur, dass der Beugungswinkel klein ist (sin α = 1/200). Auch ein kleiner Winkel macht aber auf einer langen Strecke viel aus. Man muss die **Verbreiterung am Schirm**, ungefähr 2x ≈ 2λL/b, mit der **Spaltbreite b** vergleichen. Es kommt also auch auf den Abstand L an.\n\nDas Strahlenmodell genügt, wenn 2λL/b viel kleiner als b ist, also b² ≫ 2λL.\n\nHier ist 2λL = 2 · 500·10⁻⁹ m · 1,5 m = 1,5·10⁻⁶ m², also √(2λL) ≈ 1,2 mm.\n\n- b = 0,10 mm ist viel kleiner als 1,2 mm: 2x = 15 mm ≫ 0,10 mm, also braucht man das Wellenmodell.\n- Zum Vergleich b = 6,0 mm: 2λL/b = 0,25 mm, das sind nur etwa 4 % von 6 mm. Hier genügt das Strahlenmodell.\n\nBeim breiten Spalt ist die Formel für die dunklen Stellen eigentlich nicht mehr genau, weil der Schirm dafür zu nah ist. Ich nutze die 0,25 mm deshalb nur als Abschätzung, wie groß die Beugung ungefähr ist.",
+   "coach": [
+    "**b) und c) sind richtig.** Dein Vergleich b² ≫ 2λL ist bis auf den Faktor 2 derselbe wie „L viel kleiner als b²/λ“. Bei so einer Abschätzung spielt der Faktor keine Rolle. Gut ist auch, dass du die 0,25 mm nur als Abschätzung nimmst.\n\nJetzt fehlt noch die zweite Seite des Vergleichs: die Farben.\n\n**d)** Für einen zweiten Versuch beleuchtet die Gruppe ein Prisma mit einem Bündel aus rotem und blauem Licht. Beide Farben treffen aus Luft unter demselben schrägen Winkel auf die erste Glasfläche.\n\n1. Welche Angabe über das Glas brauchst du für jede Farbe?\n2. Erkläre mit dem Brechungsgesetz, welcher Strahl im Glas näher am Lot verläuft.\n3. Welche Wirkung des Glases auf einen kurzen Lichtpuls zeigt eine solche Strahlzeichnung nicht?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**d)**\n\n**1. Nötige Angabe:** Ich brauche die Brechzahl des Glases für jede Farbe einzeln, also n_rot und n_blau. Sie ist nicht für alle Farben gleich (Dispersion).\n\n**2. Brechungsgesetz:** Aus Luft (n ≈ 1) ins Glas gilt sin α = n · sin β, also sin β = sin α / n.\n\nα ist für beide Farben gleich. In normalem Glas ist n_blau > n_rot. Damit ist sin β für Blau kleiner, und **der blaue Strahl verläuft näher am Lot**.\n\nKontrolle mit angenommenen Werten für α = 45°:\n- Rot, n = 1,514: sin β = 0,707 / 1,514 = 0,467, also β ≈ 27,8°\n- Blau, n = 1,528: sin β = 0,707 / 1,528 = 0,463, also β ≈ 27,6°\n\nDer Unterschied ist klein, aber die Richtung stimmt.\n\n**3. Was die Zeichnung nicht zeigt:** Sie zeigt nur die Wege, nicht die Zeiten. Ein kurzer Lichtpuls besteht aus vielen Frequenzen, die im Glas verschieden schnell sind. Deshalb **wird der Puls beim Durchgang zeitlich länger**, weil in normalem Glas die roteren Anteile vorauslaufen und die blaueren zurückbleiben.",
+   "coach": [
+    "**d) ist richtig, damit hast du das Lernziel erreicht. Es ist als gemeistert gespeichert.**\n\n- Du hast die Streifenbreite mit beiden Modellen vorhergesagt und die Auslöschung mit den Wegunterschieden erklärt.\n- Du hast die nötige Spaltbreite berechnet und gezeigt, dass es nicht auf die Zahl der Wellenlängen allein ankommt, sondern auch auf den Abstand.\n- Du hast erklärt, dass das Strahlenmodell die Brechzahl je Farbe als Vorgabe braucht und über die Pulsbreite nichts sagt.\n\nEine kleine Ergänzung zu d3: Dass der Puls länger wird, gilt für einen Puls, bei dem anfangs alle Frequenzen gleichzeitig starten. Laufen die blauen Anteile schon vorher voraus, kann das Glas ihn auch erst einmal verkürzen.\n\nAls Nächstes sind **2 Lernkarten** aus dieser Einheit fällig, danach folgt die geschichtliche Entwicklung der Lichtmodelle. **Wollen wir so weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8ad305d2-bde0-4223-9477-517b2943148b",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt sind **2 Lernkarten** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "47938dae-3f17-5a28-bfae-01151e6b4f3d",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 19,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geschichtliche Entwicklung von Modellvorstellungen des Lichts beschreiben\n\nStrahlen und Wellen kennst du jetzt. Nun geht es darum, wie man über die Jahrhunderte auf verschiedene Antworten zur Frage „Was ist Licht?“ kam und welche Beobachtungen dabei den Ausschlag gaben.\n\n**Ein Einstieg:** Um 1700 standen sich zwei Vorstellungen gegenüber. Newton dachte an schnelle Teilchen, Huygens an eine Welle.\n\n**Welche Beobachtung würdest du heranziehen, um zwischen den beiden zu entscheiden? Und welche weiteren Lichtmodelle kennst du, davor oder danach?**\n\nStichworte reichen. Wenn du die Geschichte lieber erst erklärt bekommen möchtest, sag „erklär mir das“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Beugung und Interferenz heranziehen, z. B. den Doppelspalt: Dass Licht plus Licht Dunkelheit ergeben kann, spricht für Huygens' Welle und lässt sich mit Teilchen schwer erklären. Davor gab es in der Antike die Idee von Sehstrahlen, danach kamen Maxwells elektromagnetische Welle, Einsteins Photonen und die Quantenphysik.",
+   "coach": [
+    "**Gut begründet:** „Licht plus Licht ergibt Dunkelheit“ ist genau das starke Argument für die Welle, und deine Reihenfolge stimmt im Groben.\n\nJetzt füllst du die Stufen aus.\n\n**Fünf Karten für eine Ausstellung**\n\nEine Klasse bereitet eine Ausstellung über Licht vor:\n\n- **Karte P:** „Licht gibt seine Energie in Portionen ab.“\n- **Karte Q:** „Licht besteht aus schnellen Teilchen, die das Wasser anzieht.“\n- **Karte R:** „Licht läuft auf geraden Linien.“\n- **Karte S:** „Im Licht schwingen ein elektrisches und ein magnetisches Feld.“\n- **Karte T:** „Licht breitet sich wie eine Welle aus und kann sich auslöschen.“\n\n**a)** Beschreibe für die Ausstellung in eigenen Worten, wie sich die Lichtmodelle entwickelt haben. Ordne jeder Stufe ihre Karte zu. Nenne für jedes Modell eine Beobachtung, die es erklären konnte. Zeige bei T und S, wie der Befund den Übergang zum jeweiligen Modell stützte.\n\nUngefähre Jahreszahlen oder Jahrhunderte helfen bei der Einordnung. Ein paar Sätze pro Karte genügen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Entwicklung der Lichtmodelle** (Reihenfolge R → Q → T → S → P)\n\n**Karte R: Strahlenmodell** (Antike, Euklid ca. 300 v. Chr.; um 1000 Alhazen)\nLicht läuft auf geraden Linien. In der Antike dachte man teils an Sehstrahlen aus dem Auge, Alhazen dagegen an Licht, das von den Gegenständen ins Auge gelangt. Damit erklärbar sind **Schatten** und die Reflexion am Spiegel.\n\n**Karte Q: Teilchenmodell** (Newton, um 1700)\nLicht besteht aus schnellen Teilchen. Die **Brechung zum Lot hin** wird so erklärt: Das Wasser zieht die Teilchen an und macht sie senkrecht zur Oberfläche schneller. Danach müsste Licht in Wasser schneller sein als in Luft. Huygens hatte schon 1690 ein Wellenmodell vorgeschlagen, Newtons Vorstellung setzte sich aber zunächst stärker durch.\n\n**Karte T: Wellenmodell** (Huygens 1690, Young um 1801, Fresnel um 1818)\nLicht breitet sich als Welle aus. Erklärbar sind **Beugung und Interferenz**.\n*Befund und Übergang:* Young sah beim Doppelspalt helle und dunkle Streifen. Mit nur einem offenen Spalt ist es an einer dunklen Stelle hell, mit beiden dunkel. Zwei Teilchenströme sollten sich addieren, Wellen können sich bei einem Gangunterschied von λ/2 auslöschen. Zusätzlich maß Foucault 1850, dass Licht in Wasser **langsamer** ist. Das passt zur Welle und widerspricht Newton.\n\n**Karte S: elektromagnetische Welle** (Maxwell um 1865, Hertz um 1887)\nIm Licht schwingen elektrisches und magnetisches Feld. Erklärbar ist, dass Licht auch **durch Vakuum** kommt und sich **polarisieren** lässt (Querwelle).\n*Befund und Übergang:* Maxwell berechnete aus elektrischen und magnetischen Konstanten die Geschwindigkeit elektromagnetischer Wellen: c = 1/√(ε₀·μ₀) ≈ 3,0·10⁸ m/s. Das stimmte mit der gemessenen Lichtgeschwindigkeit überein, also lag nahe, dass Licht so eine Welle ist. Hertz erzeugte dann elektromagnetische Wellen und zeigte, dass sie wie Licht reflektiert und gebrochen werden und interferieren.\n\n**Karte P: Photonenmodell** (Planck 1900, Einstein 1905)\nLicht gibt seine Energie in Portionen E = h·f ab. Erklärbar ist der **Photoeffekt**: Elektronen werden erst ab einer Grenzfrequenz ausgelöst, und heller machen hilft darunter nicht.\n\nDas Wellenbild wurde damit nicht weggeworfen. Für die Ausbreitung und Interferenz braucht man weiter die Welle, für die Energieabgabe die Portionen. Die Quantenphysik verbindet beides.",
+   "coach": [
+    "**a) ist vollständig. Damit ist auch dieses Lernziel gemeistert und gespeichert.**\n\n- Du hast alle fünf Modelle richtig eingeordnet und jedem eine passende Beobachtung gegeben.\n- Bei beiden Übergängen hast du gezeigt, warum der Befund trägt: bei der Welle die Auslöschung und Foucaults Messung, bei der elektromagnetischen Welle die übereinstimmende Geschwindigkeit und Hertz' Versuche.\n\nEine Feinheit: Die Polarisation hatte Fresnel schon vor Maxwell mit Querwellen erklärt. Für den Schritt zu Karte S sind deshalb die Geschwindigkeit und Hertz die entscheidenden Belege, so wie du es begründet hast.\n\nJetzt sind **4 Lernkarten** dieser Einheit fällig. Danach kannst du zum Beispiel die Prüfung „Ein Lichtpuls im Labor“ angehen oder mit Solarzellen weitermachen. **Wollen wir mit den Karten weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 4,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8b401c75-9f28-5e7f-8bda-d9122a11ce5c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 11
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt sind **4 Lernkarten** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "341ec911-6624-529c-8799-b5a5113ee907",
+      "practiceScopeId": "47938dae-3f17-5a28-bfae-01151e6b4f3d",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 22,
+      "dueCards": 4
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 4,
+    "storedRatings": 4,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Lichtpuls im Labor\n\nDas ist eine **Prüfung** mit maximal **12 Punkten**. Du arbeitest allein und gibst einmal alles zusammen ab. Vorher gebe ich keine Hinweise und prüfe keine Teile. Wenn du irgendwo nicht weiterkommst, gib ab, was du hast.\n\n---\n\nIn einem Labor untersucht eine Gruppe Licht mit Glas, einem Spalt und einer Metallplatte. Die Messwerte sind für diese Aufgabe erfunden. Benutze c = 3,00·10⁸ m/s und für Luft n ≈ 1. Alle Wellenlängen λ gelten für das Vakuum.\n\n### A\n\nEin Glaskeil besteht aus einer der drei Glassorten in der Tabelle. Ein Bündel aus rotem und blauem Licht trifft senkrecht auf seine erste Fläche. Im Glas treffen beide Farben unter 30,0° zum Lot auf die zweite Fläche und treten dort in Luft aus. Für Rot misst man hinter dieser Fläche den Winkel 53,9° zum Lot.\n\n| Glassorte | n für Rot, λ = 656 nm | n für Blau, λ = 486 nm |\n|---|---|---|\n| K | 1,514 | 1,522 |\n| F | 1,615 | 1,632 |\n| S | 1,721 | 1,746 |\n\nBestimme die Glassorte. Sage den Winkel voraus, den die beiden Farben hinter dem Keil miteinander einschließen. Erkläre mit den Phasengeschwindigkeiten im Glas, welche Farbe stärker abgelenkt wird. Nenne außerdem die Angabe, ohne die das Strahlenmodell die Trennung der Farben nicht vorhersagen kann, und begründe, warum es sie nicht selbst liefert.\n\n### B\n\nEin schmalbandiger roter Lichtpuls soll einen 10,0 mm langen Block aus einem anderen Glas so kurz wie möglich verlassen. In diesem Glas gilt im benutzten Bereich das Modell\n\n**ω(k) = 0,191 µm/fs · k − 3,40·10⁻⁴ µm²/fs · k²**\n\nDabei ist 1 fs = 10⁻¹⁵ s. Behandle die Zahlen im Modell als exakt. Denk dir den Puls aus schmalbandigen Teilgruppen zusammengesetzt. Ihre mittleren Kreiswellenzahlen im Glas reichen von k = 15,0 µm⁻¹ bis k = 16,0 µm⁻¹. In Luft laufen alle Teilgruppen gleich schnell. Ein Gerät vor dem Block kann jede Teilgruppe passend verzögern, auch alle zwischen den beiden äußersten.\n\nErmittle, welche der beiden äußersten Teilgruppen zuerst in den Block eintreten muss und um wie viele Femtosekunden früher als die andere. Gemeint ist jeweils der Eintritt der Mitte einer Teilgruppe. Begründe die Wahl der Geschwindigkeit, mit der du rechnest. Direkt an den ersten Block schließt ein zweiter Block derselben Art und Länge an. Beschreibe, wie sich die Dauer des Pulses im zweiten Block ändert, und begründe das.\n\n### C\n\nParalleles Licht mit λ = 650 nm trifft senkrecht auf eine Blende mit einem Spalt. Es leuchtet den Spalt gleichmäßig aus und ist überall im Spalt im Takt. Auf einem Schirm 1,60 m dahinter, parallel zur Blende, liegt ein heller Streifen. Im Protokoll steht nur seine Breite, 10,4 mm. Gemeint ist der Abstand der sichtbaren Ränder. Falls die Beugung die Breite des Streifens bestimmt, zählen als Ränder die ersten dunklen Stellen links und rechts der Mitte. Die Spaltbreite fehlt. Jemand ergänzt: „Das Licht ist parallel, also war der Spalt 10,4 mm breit.“\n\nBeurteile diesen Schluss. Bestimme dazu zwei sehr verschiedene Spaltbreiten, die ungefähr zum Protokoll passen. Begründe für jede mit einer Rechnung, warum das von dir benutzte Modell dort taugt. Gib an, wie sich der Streifen in beiden Fällen ändert, wenn man den Spalt etwas enger stellt.\n\n### D\n\nEine Metallplatte steht im Vakuum. Rotes Licht mit λ = 650 nm löst aus ihr keine Elektronen, auch nicht bei zehnfacher Helligkeit. Blaues Licht mit λ = 486 nm löst Elektronen aus, selbst wenn es schwach ist. Auf einem Aushang daneben steht:\n\n> „Erst galt Licht als Strahl, dann als Teilchen, dann als Welle. Heute weiß man, dass es doch aus Teilchen besteht. Newton hatte also recht, und das Wellenmodell ist überholt.“\n\nNimm an, dass ein Elektron seine Energie von einem einzigen Photon bekommt. Benutze h = 6,63·10⁻³⁴ J s.\n\n1. Grenze zuerst aus beiden Befunden ein, wie viel Energie ein Elektron mindestens braucht, um diese Platte zu verlassen. Gib eine untere und eine obere Grenze an.\n2. Erkläre außerdem, was sich bei den Photonen durch die zehnfache Helligkeit ändert und warum das bei Rot nicht hilft.\n3. Korrigiere dann den Aushang. Schreib dazu eine kurze Modellfolge vom Strahl bis heute. Auf dem Aushang fehlt zwischen der Welle und den heutigen Teilchen eine Stufe. Füge sie ein. Deine Modellfolge soll außerdem Folgendes enthalten:\n   - einen geschichtlichen Befund, der gegen Newtons Teilchen sprach,\n   - einen Grund, der damals für die fehlende Stufe sprach,\n   - einen Unterschied zwischen Newtons Teilchen und Photonen,\n   - eine Erscheinung, für deren Erklärung man das Wellenmodell bis heute braucht.\n4. Beurteile damit die beiden Behauptungen im letzten Satz des Aushangs."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "8b401c75-9f28-5e7f-8bda-d9122a11ce5c",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8b401c75-9f28-5e7f-8bda-d9122a11ce5c"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8b401c75-9f28-5e7f-8bda-d9122a11ce5c",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8b401c75-9f28-5e7f-8bda-d9122a11ce5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8b401c75-9f28-5e7f-8bda-d9122a11ce5c",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A: Glaskeil**\n\n**Glassorte:** Beim Austritt gilt n · sin 30,0° = 1 · sin β.\nFür Rot: n = sin 53,9° / sin 30,0° = 0,808 / 0,500 = 1,616. Das passt zu **Glas F** (n_rot = 1,615).\n\n**Winkel zwischen den Farben:**\n- Rot: sin β = 1,615 · 0,5 = 0,8075, also β ≈ 53,85°\n- Blau: sin β = 1,632 · 0,5 = 0,8160, also β ≈ 54,69°\n\nDie Farben schließen etwa **0,84°** ein.\n\n**Welche Farbe wird stärker abgelenkt?** Die Phasengeschwindigkeit ist v = c/n:\n- Rot: 1,86·10⁸ m/s\n- Blau: 1,84·10⁸ m/s\n\nAn der ersten Fläche wird wegen des senkrechten Einfalls nichts abgelenkt. An der zweiten gilt sin β = (c/v) · sin 30°. **Blau** ist im Glas langsamer. Der Geschwindigkeitssprung zur Luft ist also größer, und Blau wird stärker vom Lot weg gebrochen.\n\n**Nötige Angabe:** die Brechzahl n des Glases für jede Wellenlänge. Das Strahlenmodell beschreibt nur die Wege und benutzt n als Vorgabe. Es sagt nichts darüber, wie das Material auf die verschiedenen Frequenzen wirkt. Deshalb muss man n messen oder aus einer Tabelle nehmen.\n\n**B: Lichtpuls**\n\n**Welche Geschwindigkeit?** Es geht um die Mitte einer Teilgruppe, also um die Einhüllende. Diese läuft mit der Gruppengeschwindigkeit v_g = dω/dk, nicht mit der Phasengeschwindigkeit ω/k.\n\nv_g = 0,191 µm/fs − 2 · 3,40·10⁻⁴ µm²/fs · k\n\n- k = 15: v_g = 0,18080 µm/fs, also t = 10 000 µm / v_g = 55 310 fs\n- k = 16: v_g = 0,18012 µm/fs, also t = 55 519 fs\n\n**Die Teilgruppe mit k = 16,0 µm⁻¹ muss zuerst eintreten, etwa 209 fs früher**, weil sie langsamer ist. Dann kommen beide gleichzeitig am Ende des Blocks an. v_g fällt gleichmäßig mit k, deshalb lassen sich auch alle Gruppen dazwischen passend verzögern, sodass alle gemeinsam ankommen.\n\n**Zweiter Block:** Die Gruppen starten dort gemeinsam, sind aber weiter verschieden schnell. Die Gruppe mit k = 15 läuft voraus. **Der Puls wird also wieder länger.** Am Ende liegen die Mitten der äußersten Gruppen wieder 209 fs auseinander, diesmal mit k = 15 vorn.\n\n**C: Spalt**\n\nDer Schluss ist **nicht zwingend**. Auch paralleles Licht wird gebeugt, und zwei sehr verschiedene Spalte passen zum Protokoll.\n\n**Breiter Spalt, b ≈ 10,4 mm (Strahlenmodell):**\nDie Beugung macht ungefähr 2λL/b = 2 · 650 nm · 1,60 m / 10,4 mm = 0,20 mm aus. Das sind nur etwa 2 % der Breite, also taugt das Strahlenmodell. Anders gesagt: b²/λ ≈ 166 m ≫ 1,60 m.\n\n**Schmaler Spalt (Wellenmodell):**\nDie erste dunkle Stelle liegt bei x = 5,2 mm. sin α ≈ 5,2/1600 = 0,00325, also b = λ / sin α = **0,20 mm**.\nDas Modell taugt hier, weil b²/λ = 0,062 m ≪ 1,60 m ist. Der Schirm ist also weit genug weg, und die Wege vom Spalt sind fast parallel. Außerdem sind die 0,20 mm klein gegen 10,4 mm.\n\n**Spalt etwas enger:**\n- Breiter Spalt: Der Streifen wird **schmaler**, etwa so wie der Spalt (10,0 mm Spalt gibt rund 10 mm Streifen).\n- Schmaler Spalt: Der Streifen wird **breiter** (0,18 mm Spalt gibt 2λL/b ≈ 11,6 mm).\n\n**D: Metallplatte**\n\n**1. Grenzen:** E = h·c/λ\n- Rot: 3,06·10⁻¹⁹ J, löst nichts aus\n- Blau: 4,09·10⁻¹⁹ J, löst aus\n\nDie nötige Mindestenergie W liegt also bei **3,06·10⁻¹⁹ J < W ≤ 4,09·10⁻¹⁹ J** (etwa 1,9 eV bis 2,6 eV).\n\n**2. Zehnfache Helligkeit:** Es treffen pro Sekunde zehnmal so viele Photonen auf, aber jedes hat dieselbe Energie. Ein Elektron bekommt seine Energie nur von einem Photon, und ein rotes reicht nicht.\n\n**3. Korrigierter Aushang:**\n1. **Strahl** (Antike bis Alhazen): Schatten, Spiegelung.\n2. **Newtons Teilchen** (um 1700), daneben schon Huygens' Wellenidee (1690): Reflexion, Brechung.\n3. **Welle** (Young um 1801, Fresnel): Interferenz, Beugung. Gegen Newton sprach, dass Foucault 1850 Licht in Wasser **langsamer** fand als in Luft. Newtons Modell verlangte schneller.\n4. **Elektromagnetische Welle** (Maxwell um 1865, Hertz um 1887), die fehlende Stufe: Die berechnete Geschwindigkeit elektromagnetischer Wellen stimmte mit der gemessenen Lichtgeschwindigkeit überein.\n5. **Photonen und Quantenphysik** (ab 1900/1905): Photoeffekt.\n\n**Unterschied:** Newtons Teilchen sind kleine Körper, die von Materie angezogen und dadurch im Wasser schneller werden. Photonen haben keine Masse und tragen eine Energie E = h·f, die von der Frequenz abhängt.\n\n**Wellenmodell bis heute nötig:** zum Beispiel für die Beugung am Spalt wie in Teil C.\n\n**4. Beurteilung:**\n- „Newton hatte also recht“ ist **falsch**. Photonen sind nicht Newtons Teilchen, und seine Vorhersage zur Geschwindigkeit in Wasser war falsch.\n- „Das Wellenmodell ist überholt“ ist auch **falsch**. Interferenz und Beugung beschreibt man weiter mit Wellen, die Energieabgabe mit Photonen. Die Quantenphysik verbindet beides.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nDie Bestehensgrenze lag bei 10 Punkten. Die Prüfung ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** Glaskeil | 3 / 3 | Glas F bestimmt, etwa 0,8° Winkel zwischen den Farben, Blau über die kleinere Phasengeschwindigkeit erklärt. Außerdem begründet, warum das Strahlenmodell n nicht selbst liefert. |\n| **B** Lichtpuls | 3 / 3 | Mit der Gruppengeschwindigkeit gerechnet und das begründet, k = 16,0 µm⁻¹ etwa 209 fs früher, Verbreiterung im zweiten Block erklärt. |\n| **C** Spalt | 3 / 3 | Den Schluss zurückgewiesen, 10,4 mm und 0,20 mm bestimmt, beide Modelle mit Rechnung abgesichert, beide Änderungen beim Verengen richtig. |\n| **D** Metallplatte | 3 / 3 | Beide Grenzen, die Wirkung der Helligkeit, eine vollständige Modellfolge mit allen vier Angaben und beide Behauptungen widerlegt. |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. Zwei Ergänzungen, ohne Abzug:\n\n- **Zu D3:** Auch Youngs Interferenz sprach schon gegen Newtons Teilchen, nicht erst Foucaults Messung.\n- **Zu D3:** Für die elektromagnetische Welle spricht außerdem, dass sich Hertz' Wellen wie Licht polarisieren ließen.\n\nAls Nächstes käme **„Wie funktionieren Solarzellen und Lichtsensoren?“**, der Einstieg in die Quantenphysik über Alltagsanwendungen. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8b401c75-9f28-5e7f-8bda-d9122a11ce5c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8b401c75-9f28-5e7f-8bda-d9122a11ce5c",
+      "expectedStateVersion": 27,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8b401c75-9f28-5e7f-8bda-d9122a11ce5c",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 26.4
+   }
+  }
+ ]
+}

@@ -1,0 +1,2019 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "d633cd5d-c7fe-542f-b3ba-6e00f52388a5",
+ "label": "entropy-change-between-two-states",
+ "title": "Entropie zwischen zwei Zuständen",
+ "taskId": "070e2529-ee90-540d-9b40-9900a477a56a",
+ "contentSha256": "sha256:48a3d3d5194c7fe3bdadc212db4009501cf13aaa08e6e7c28dbf53f47481d042",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendBuild": "b500cf4445becae16e248eebdb1638613681667f",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:67f8aa42fe2714c175e224c7b2316e9d5a00eeb9dc1af742ba2fdfc98a808496"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:5b040a009e78a367ab7027098c851ca21ce2433d5e611a018e2a6ae635124b6d",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:0cf4e307b2d67b1f6dd50dc53b32c84fae9d283ad4eb0894af9380d038a207ae",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-79d0e935",
+  "focus": "the selected building blocks",
+  "blocks": 3,
+  "sequence": [
+   "the-gyroscopic-effect-on-a-bicycle",
+   "entropy-change-between-two-states",
+   "electrical-conduction-at-low-temperatures"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 64,
+  "conversations": 6,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-79d0e935/autopilot/walk-autopilot-transcript-64.json",
+   "finalSha256": "sha256:21309c60a3a66f6f2a3842ba872198f424777568164006e09f2e8aa6765b29cd",
+   "sha256": "sha256:12b43b73c923d778c37d18e5290f5a0d2219165cd3fa0f0e80e10a3e8ba8f62f",
+   "bytes": 212768,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 142,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 14,
+   "firstGoalId": "36c4590c-6032-5a37-b660-f15951dee076",
+   "chosenBy": "backend",
+   "startedInTurn": 13
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "36c4590c-6032-5a37-b660-f15951dee076",
+     "completed": true,
+     "turn": 16,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+     "completed": true,
+     "turn": 20,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "239aac49-1137-5df5-b197-49e72292e40c",
+     "completed": true,
+     "turn": 23,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d",
+     "completed": true,
+     "turn": 25,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+     "completed": true,
+     "turn": 30,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6e79ef4a-2666-5f7a-885c-b175954506f8",
+     "completed": true,
+     "turn": 34,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "741e7056-69e4-59be-a159-0e2583d748d1",
+     "completed": true,
+     "turn": 36,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+     "completed": true,
+     "turn": 40,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 8,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 26,
+   "conversation": 3,
+   "stoppedAtGoalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+   "masteredBlockGoals": 4,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 27,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "070e2529-ee90-540d-9b40-9900a477a56a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:3e89900da6244fcb422c040575d511ba4721003140c24a96f336c863e19a8384",
+    "rubricRevision": "sha256:379f9b20016e8eebfff0cc1cd8078214f07cbb4ce0b0af70c751506285330da7",
+    "fingerprint": "sha256:dcafa06a63b0fc8eba6fa981d6ada1ba719d252abaa899ec00eca4f85e5bed29",
+    "passedAt": "2026-12-28T02:31:59.748288Z"
+   },
+   "earnedPoints": 15,
+   "maxPoints": 15,
+   "passingPoints": 12.5,
+   "presentedInTurn": 42,
+   "taskCoverage": 1,
+   "handedInTurn": 43,
+   "evaluatedInTurn": 43,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 43,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 15,
+   "savedInTurn": 43,
+   "receipt": {
+    "earnedPoints": 15,
+    "maxPoints": 15,
+    "passingPoints": 12.5,
+    "taskRevision": "sha256:3e89900da6244fcb422c040575d511ba4721003140c24a96f336c863e19a8384",
+    "rubricRevision": "sha256:379f9b20016e8eebfff0cc1cd8078214f07cbb4ce0b0af70c751506285330da7",
+    "fingerprint": "sha256:dcafa06a63b0fc8eba6fa981d6ada1ba719d252abaa899ec00eca4f85e5bed29",
+    "passedAt": "2026-12-28T02:31:59.748288Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+   "toTitle": "Bändermodell und Dotierung",
+   "to": {
+    "block": "electrical-conduction-at-low-temperatures",
+    "unitId": "ba65cf2c-b332-5563-a896-656a9359aaf1"
+   },
+   "turn": 43,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 13,
+   "goalId": "36c4590c-6032-5a37-b660-f15951dee076",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "239aac49-1137-5df5-b197-49e72292e40c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 25,
+   "goalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 30,
+   "goalId": "6e79ef4a-2666-5f7a-885c-b175954506f8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 34,
+   "goalId": "741e7056-69e4-59be-a159-0e2583d748d1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 36,
+   "goalId": "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 42,
+   "goalId": "070e2529-ee90-540d-9b40-9900a477a56a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 2
+  },
+  {
+   "turn": 43,
+   "goalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T02:25:43.225Z",
+   "endedAt": "2026-12-28T02:28:06.732Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T02:28:07.564Z",
+   "endedAt": "2026-12-28T02:32:05.382Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "36c4590c-6032-5a37-b660-f15951dee076": "Zustandsgrößen und Prozessgrößen unterscheiden",
+  "0de2ca8c-7272-59ed-9c89-0971d6ce2f47": "Reversible, irreversible und quasistatische Prozesse unterscheiden",
+  "239aac49-1137-5df5-b197-49e72292e40c": "Warum die Energieerhaltung die Prozessrichtung nicht festlegt",
+  "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d": "Zweiten Hauptsatz verstehen und mit Entropie-Formulierung angeben",
+  "e713dc34-beeb-5807-8a90-f872e049aa4e": "Entropieänderung über einen reversiblen Ersatzweg bestimmen",
+  "6e79ef4a-2666-5f7a-885c-b175954506f8": "Einheit und Bedeutung der Entropie deuten",
+  "741e7056-69e4-59be-a159-0e2583d748d1": "Entropieänderung bei Wärmereservoir und Phasenübergang berechnen",
+  "eaef821b-4dbe-52a4-a0e2-574e5ce2040d": "Entropieänderung idealer Gase berechnen",
+  "070e2529-ee90-540d-9b40-9900a477a56a": "Gas und Wärme an Bord eines kleinen Satelliten",
+  "df010b2b-b182-5f7e-bbe4-49b72e48c27a": "Bändermodell und Dotierung",
+  "0455432d-87db-5c7f-a002-a63bdaee008b": "Ein Lieferzweirad ohne Fahrer",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 1.6282,
+  "learnerUsd": 0.2922,
+  "totalUsd": 1.9204
+ },
+ "startedAt": "2026-12-28T02:25:43.225Z",
+ "finishedAt": "2026-12-28T02:32:05.382Z",
+ "transcript": [
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Radius der Kurve**\n\n**Kräfte:**\n- Gewichtskraft 785 N nach unten, am Schwerpunkt\n- Normalkraft an den Aufstandspunkten nach oben. Vertikal gibt es keine Beschleunigung, also N = 785 N.\n- Haftreibung F an den Reifen, waagrecht nach links zur Kreismitte. Ohne Antrieb, Bremsen und Luftwiderstand gibt es keine Längskraft. F ist also die einzige waagrechte Kraft und damit die Zentripetalkraft.\n\n**Momente um den Schwerpunkt:** N greift 0,27 m rechts vom Schwerpunkt an und F 0,90 m darunter. Beide drehen entgegengesetzt und heben sich auf:\n\nN · 0,27 m = F · 0,90 m, also F = 785 N · 0,30 = 235,5 N\n\n**Radius:** F = m·v²/r, also r = 80 · 6,0² / 235,5 m ≈ **12,2 m**\n\n**Haftung:** 235,5 N < 400 N, **die Reifen haften.**\n\n**B) Prüfstand**\n\n**Drehimpuls:** Das Rad dreht rückwärts, also zeigt L nach **rechts** (beim Vorwärtsrollen wäre es links).\n\n**Drehmoment:** Das Rad übt auf die Gabel ein Moment aus, das die Vorderseite nach rechts schwenkt. Dieser Momentvektor zeigt nach unten. Nach actio = reactio wirkt von der Gabel auf das Rad ein Moment **nach oben**.\n\n**Änderung:** ΔL = M·Δt zeigt ebenfalls nach oben. Die nach rechts zeigende Spitze von L hebt sich also. Das rechte Achsende geht nach oben und das linke nach unten. **Die Gabel wurde nach links gekippt.**\n\n**Winkelgeschwindigkeit:**\n- Kippgeschwindigkeit: Ω = 0,10 rad / 0,20 s = 0,50 rad/s\n- M = L·Ω, also L = 1,2 / 0,50 = 2,4 N·m·s\n- ω = L/I = 2,4 / 0,080 = **30 rad/s**\n\nProbe: ΔL = 2,4 · 0,10 = 0,24 N·m·s = 1,2 N·m · 0,20 s ✓\n\n**C) Drallrad an der Schranke**\n\n**Kippmoment:** M = 785 N · 0,020 m = 15,7 N·m, nach rechts, um die Aufstandslinie. In 3,0 s sind das ΔL = 47,1 N·m·s um die Längsachse.\n\n**Mindestdrehzahl:** Diesen Drehimpuls muss das Rad als Längskomponente aufnehmen. Die Achse startet senkrecht, es stehen also 0,25 rad in eine Richtung zur Verfügung.\n\nL · sin 0,25 ≈ L · 0,25 = 47,1 N·m·s, also L = 188 N·m·s\n\nω = L/I = 188,4 / 0,25 ≈ **754 rad/s** (etwa 7200 Umdrehungen pro Minute)\n\n**Warum es nicht kippt:** Der Motor schwenkt die Achse so, dass sich die Längskomponente von L pro Sekunde um 15,7 N·m·s ändert, und zwar im Sinn des Kippmoments. Dafür braucht das Rad vom Rahmen ein Moment von 15,7 N·m nach rechts. Der Rahmen bekommt vom Rad das Gegenmoment von 15,7 N·m nach links. Es hebt das Moment der Gewichtskraft auf. Das Gesamtmoment auf das Zweirad ist null, und weil es anfangs nicht kippt, bleibt es so. Die Schwenkgeschwindigkeit ist 15,7/188 ≈ 0,083 rad/s, in 3 s also 0,25 rad ✓.\n\n**Warum nicht beliebig lange:** Das Gewichtsmoment wirkt ständig zur selben Seite, die Längskomponente muss also immer weiter wachsen. Sie ist aber durch L·sin 0,25 begrenzt (selbst ohne Anschlag höchstens durch L). Danach gibt es kein Gegenmoment mehr. Einfach zurückschwenken geht auch nicht, denn das Moment vom Rad auf den Rahmen würde dann ebenfalls nach rechts kippen.\n\n**D) Aussagen des Teammitglieds**\n\n**Satz 1 ist falsch.**\n- Der Drehimpuls eines Rads bleibt nur erhalten, wenn das resultierende Drehmoment auf das Rad um seine Mitte null ist.\n- Dann würde die Achse während der Kurve immer in dieselbe Raumrichtung zeigen. Nach einer Viertelkurve läge sie in Fahrtrichtung, und das Rad stünde quer zur Bahn.\n- Wirklich dreht sich die Achse mit dem Zweirad mit und bleibt quer zur Fahrtrichtung. Die waagrechte Komponente von L ändert also ständig ihre Richtung (nur der Betrag bleibt gleich). Dafür muss über Gabel und Rahmen ein Drehmoment auf das Rad wirken.\n\n**Satz 2 ist falsch.**\n- Die Bahn wird durch die **Haftreibung** der Fahrbahn auf die Reifen gekrümmt, hier 235,5 N zur Kreismitte. Gewichts- und Normalkraft sind senkrecht und heben sich auf.\n- Eine Kreiselwirkung ist ein Drehmoment und keine äußere waagrechte Kraft. Sie kann die Bewegungsrichtung des Schwerpunkts nicht selbst ändern.\n- Fahrt R passt dazu: Auf nasser Fahrbahn reicht die Reibung nicht, und die Bahn wird weiter, obwohl die Räder sich genauso drehen wie bei P.\n\n**Vergleich:** Geprüft wird mit **P und Q**, denn sie unterscheiden sich nur im Gesamtdrehimpuls der Räder. Q bleibt auch bei null auf demselben Kreis. Der Gesamtdrehimpuls ist also nicht nötig, um diese Kurve zu fahren. Dass der Computer öfter nachlenkt, deutet darauf hin, dass die Kreiselwirkung beim Lenken und Stabilisieren mithilft. Die Zentripetalkraft liefert sie aber nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung hast du **„Ein Lieferzweirad ohne Fahrer“** gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| A | 3 / 3 | F = 235,5 N aus dem Momentengleichgewicht, r ≈ 12 m, Vergleich mit 400 N |\n| B | 3 / 3 | Vorzeichen sauber über L, M und ΔL hergeleitet: nach links gekippt, ω = 30 rad/s |\n| C | 3 / 3 | ω ≥ 754 rad/s, Gegenmoment am Rahmen, Grenze durch den Schwenkbereich |\n| D | 3 / 3 | Bedingung für die Drehimpulserhaltung, Haftreibung als Ursache der Krümmung, Vergleich von P und Q |\n\n**Zur Musterlösung**, sie geht denselben Weg wie du. Zwei Feinheiten:\n- **Zu C:** Ohne die Kleinwinkelnäherung, also mit sin 0,25, braucht man etwa 762 rad/s. Deine 754 rad/s sind mit der erlaubten Näherung richtig. Für eine reale Auslegung würde man aufrunden.\n- **Zu D:** Der Vergleich von P und Q zeigt nur, dass der **Gesamt**drehimpuls aller Räder für diese Kurve nicht nötig ist. Über die Wirkung eines einzelnen Rads sagt er nichts, denn auch in Q dreht sich jedes Rad.\n\nAls Nächstes käme **„Zustandsgrößen und Prozessgrößen unterscheiden“**, der Einstieg in die Einheit zur Entropie.\n\nWollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0455432d-87db-5c7f-a002-a63bdaee008b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0455432d-87db-5c7f-a002-a63bdaee008b",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0455432d-87db-5c7f-a002-a63bdaee008b",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36c4590c-6032-5a37-b660-f15951dee076",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36c4590c-6032-5a37-b660-f15951dee076",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 31.3
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zustandsgrößen und Prozessgrößen unterscheiden\n\nDie Leitfrage lautet: **Ein Gas soll von einem Zustand in einen anderen kommen. Ist es egal, auf welchem Weg?**\n\nIn einem Zylinder mit Kolben ist eine feste Menge Luft, die wir als ideales Gas behandeln:\n\n| Zustand | $p$ | $V$ | $T$ |\n|---|---|---|---|\n| Anfang $A$ | $1{,}00\\cdot10^5\\,\\mathrm{Pa}$ | $2{,}00\\cdot10^{-3}\\,\\mathrm{m^3}$ | $300\\,\\mathrm{K}$ |\n| Ende $B$ | $1{,}20\\cdot10^5\\,\\mathrm{Pa}$ | $2{,}50\\cdot10^{-3}\\,\\mathrm{m^3}$ | $450\\,\\mathrm{K}$ |\n\n- **Weg 1:** Zuerst erwärmst du bei festem Druck, die Luft dehnt sich aus. Danach erwärmst du bei festem Volumen weiter.\n- **Weg 2:** Zuerst erwärmst du bei festem Volumen, der Druck steigt. Danach dehnt sich die Luft beim höheren Druck aus.\n\n**Was vermutest du?**\n1. Gibt die Luft auf beiden Wegen gleich viel Arbeit ab?\n2. Ändert sich ihre innere Energie $U$ auf beiden Wegen gleich stark?\n\nBegründe kurz, so wie du es dir gerade denkst. Eine Vermutung reicht. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann gehen wir das Beispiel zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "36c4590c-6032-5a37-b660-f15951dee076",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "36c4590c-6032-5a37-b660-f15951dee076",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36c4590c-6032-5a37-b660-f15951dee076",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Arbeit ist verschieden, weil sich die Luft auf Weg 2 beim höheren Druck ausdehnt und dabei stärker gegen den Kolben drücken muss. Die innere Energie sollte sich auf beiden Wegen gleich ändern, weil sie beim idealen Gas nur von der Temperatur abhängt und die beide Male von 300 K auf 450 K steigt.",
+   "coach": [
+    "**Beides stimmt, und auch deine Begründungen.** Auf Weg 2 dehnt sich die Luft beim höheren Druck um dasselbe Volumen aus und gibt deshalb mehr Arbeit ab. Beim idealen Gas hängt $U$ bei fester Gasmenge nur von $T$ ab.\n\nJetzt wendest du das auf einen neuen Fall an. Dazu kommt die **Entropie** $S$: Sie hat wie $U$ in jedem Zustand einen festen Wert. Das teile ich dir ohne Beweis mit; was sie misst, kommt später.\n\n**Drei Wege zum selben Zustand**\n\nEine feste Menge Stickstoff kommt auf drei Wegen vom Zustand $K$ in den Zustand $L$. Beide Zustände sind Gleichgewichte. Aufgenommene Energie zählt positiv.\n\n| Weg | $Q$ | $W$ |\n|---|---|---|\n| erster | $430\\,\\mathrm{J}$ | $-160\\,\\mathrm{J}$ |\n| zweiter | gesucht | $-90\\,\\mathrm{J}$ |\n| dritter | $0\\,\\mathrm{J}$ | gesucht |\n\na) Berechne $\\Delta U$ und die beiden fehlenden Werte.\n\nb) Auf dem ersten Weg steigt die Entropie des Stickstoffs um $1{,}3\\,\\mathrm{J/K}$. Wie groß ist $\\Delta S$ auf den beiden anderen Wegen? Begründe.\n\nc) Nun geht der Stickstoff von $L$ nach $K$ zurück. Dabei wird an ihm die Arbeit $200\\,\\mathrm{J}$ verrichtet. Bestimme $\\Delta U$, $Q$ und $\\Delta S$ für diesen Rückweg.\n\nd) Jemand sagt: „Auf dem dritten Weg kam keine Wärme hinein. Also enthält der Stickstoff danach weniger Wärme als nach dem ersten Weg.“ Finde den Fehler.\n\ne) Sortiere $p$, $V$, $T$, $U$, $S$, $Q$ und $W$ in zwei Gruppen. Erkläre, worin sich die Gruppen unterscheiden.\n\nDu kannst alles in einer Nachricht schicken, kurze Rechnungen und Sätze reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "36c4590c-6032-5a37-b660-f15951dee076",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Es gilt ΔU = Q + W.\n- Erster Weg: ΔU = 430 J − 160 J = **270 J**. Das gilt für alle drei Wege, weil Anfangs- und Endzustand gleich sind.\n- Zweiter Weg: Q = ΔU − W = 270 J + 90 J = **360 J** (Probe: 360 − 90 = 270)\n- Dritter Weg: W = ΔU − Q = 270 J − 0 J = **270 J**. Hier wird also Arbeit am Gas verrichtet.\n\n**b)** Auf beiden anderen Wegen ist ΔS = **1,3 J/K**. S hat in jedem Zustand einen festen Wert, also ist ΔS = S(L) − S(K), egal auf welchem Weg. Das gilt auch beim dritten Weg, obwohl dort Q = 0 ist.\n\n**c)** Der Rückweg geht von L nach K, deshalb drehen sich die Vorzeichen der Zustandsänderungen um:\n- ΔU = **−270 J**\n- ΔS = **−1,3 J/K**\n- Q = ΔU − W = −270 J − 200 J = **−470 J**, das Gas gibt also Wärme ab. (Probe: −470 + 200 = −270)\n\n**d)** Ein Gas „enthält“ keine Wärme. Wärme ist nur die Energie, die während eines Vorgangs wegen eines Temperaturunterschieds übertragen wird. Im Zustand L hat der Stickstoff nach jedem Weg dieselbe innere Energie. Beim dritten Weg kam die Energie eben nur als Arbeit hinein.\n\n**e)**\n- **Zustandsgrößen:** p, V, T, U, S. Sie haben in jedem Zustand einen festen Wert, und ihre Änderung hängt nur von Anfang und Ende ab.\n- **Prozessgrößen:** Q, W. Sie beschreiben die Übertragung von Energie, hängen vom Weg ab und gehören nicht zu einem einzelnen Zustand.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, a) bis e).** Damit ist „Zustandsgrößen und Prozessgrößen unterscheiden“ nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Rechnungen:** Du hast $\\Delta U = 270\\,\\mathrm{J}$ aus dem ersten Weg bestimmt und auf die anderen Wege übertragen. Auch alle Vorzeichen stimmen.\n- **Rückweg:** Nur $\\Delta U$ und $\\Delta S$ kehren einfach ihr Vorzeichen um. $Q$ hast du neu berechnet ($-470\\,\\mathrm{J}$, nicht $-430\\,\\mathrm{J}$). Genau das ist richtig, weil $Q$ vom Weg abhängt.\n- **Begriffe:** Du hast klar erklärt, dass ein Gas keine Wärme „enthält“.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach geht es mit „Reversible, irreversible und quasistatische Prozesse unterscheiden“ weiter. Dort klären wir, ob du deine Arbeit vollständig zurückbekommst, wenn du einen Kolben ganz langsam hineinschiebst und wieder zurücklässt.\n\n**Wollen wir mit den Karten weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "36c4590c-6032-5a37-b660-f15951dee076",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "36c4590c-6032-5a37-b660-f15951dee076",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es sind **2 Lernkarten** dieser Einheit fällig. Übe sie jetzt in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "d633cd5d-c7fe-542f-b3ba-6e00f52388a5",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 16,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reversible, irreversible und quasistatische Prozesse unterscheiden\n\nEben ging es darum, ob der Weg eine Rolle spielt. Jetzt lautet die Frage: **Kann man einen Vorgang so rückgängig machen, dass nirgends etwas verändert bleibt?**\n\n**Der Versuch:** Du schiebst einen Kolben ganz langsam $2{,}0\\,\\mathrm{cm}$ in einen langen, mit Gas gefüllten Zylinder. Dann lässt du ihn genauso langsam zurück. An der Zylinderwand **reibt** der Kolben.\n\n**Was vermutest du?**\n1. Bekommst du auf dem Rückweg deine hineingesteckte Arbeit vollständig wieder? Warum?\n2. Würde es etwas ändern, wenn du zehnmal so langsam schiebst?\n\nEine kurze Vermutung mit Begründung reicht. Wenn dir die Begriffe „quasistatisch“ und „reversibel“ noch nicht klar sind, sag „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung:\n\n1. Nein, ich bekomme nicht alles zurück. Die Reibung wirkt beim Hin- und beim Rückweg gegen die Bewegung, deshalb muss ich beim Hineinschieben mehr Arbeit aufwenden, als ich beim Zurücklassen wiederbekomme. Der Unterschied wird als Wärme an Zylinder und Umgebung abgegeben.\n2. Zehnmal langsamer zu schieben ändert daran wohl kaum etwas, weil die Reibungsarbeit „Reibungskraft mal Weg“ ist und der Weg gleich bleibt (vorausgesetzt, die Reibungskraft hängt nicht von der Geschwindigkeit ab).",
+   "coach": [
+    "**Beides stimmt.** Die Reibung bremst in beide Richtungen, deshalb fehlt am Ende Arbeit. Bei gleichbleibender Reibungskraft hilft auch langsameres Schieben nicht.\n\nDamit hast du zwei Begriffe gebraucht, die man sauber trennen muss:\n\n- **Quasistatisch:** Das System ist in jedem Moment praktisch im Gleichgewicht.\n- **Reversibel:** System *und* Umgebung lassen sich ohne bleibende Änderung in den Anfangszustand zurückführen.\n\n**Jetzt drei neue Fälle.** Entscheide jeweils getrennt, ob der Vorgang quasistatisch ist und ob er reversibel ist, und begründe kurz.\n\n**a)** Tee mit $350\\,\\mathrm{K}$ kühlt in einer guten Thermoskanne über viele Stunden ab. Im Tee ist die Temperatur dabei praktisch überall gleich, der Raum hat $293\\,\\mathrm{K}$. Beurteile, ob der Tee selbst quasistatisch abkühlt und ob die Wärmeübertragung an den Raum reversibel ist.\n\n**b)** Gas schießt durch ein geöffnetes Ventil in eine leere Flasche.\n\n**c)** Ein Gas wird ohne Reibung in winzigen Schritten verdichtet. Es hat dabei immer praktisch dieselbe Temperatur wie das Wasserbad um den Zylinder.\n\n**Und zum Schluss:**\n\n**d)** Lässt sich der Vorgang aus c) in Wirklichkeit genau so durchführen? Begründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Tee in der Thermoskanne**\n- **Quasistatisch: ja.** Er kühlt sehr langsam ab und hat überall praktisch dieselbe Temperatur, ist also in jedem Moment fast im Gleichgewicht.\n- **Wärmeübertragung reversibel: nein.** Die Wärme fließt bei einem deutlichen Temperaturunterschied (350 K gegen 293 K) von selbst nur vom Tee zum Raum. Man könnte den Tee zwar wieder aufheizen, bräuchte dafür aber z. B. Strom, und dann bliebe in der Umgebung etwas verändert.\n\n**b) Gas strömt in die leere Flasche**\n- **Quasistatisch: nein.** Das Gas schießt und wirbelt, Druck und Dichte sind währenddessen nicht überall gleich.\n- **Reversibel: nein.** Von selbst strömt es nicht zurück. Zurückdrücken kostet Arbeit, und das hinterlässt Änderungen in der Umgebung.\n\n**c) Langsames Verdichten ohne Reibung im Wasserbad**\n- **Quasistatisch: ja**, wegen der winzigen Schritte ist das Gas immer im Gleichgewicht.\n- **Reversibel: ja.** Es gibt keine Reibung und praktisch keinen Temperaturunterschied. Lässt man das Gas in denselben Schritten zurück, bekommt man die Arbeit wieder, und die Wärme fließt aus dem Wasserbad zurück ins Gas.\n\na) zeigt also, dass quasistatisch nicht automatisch reversibel heißt.\n\n**d)** Nein, nicht genau so. Ein bisschen Reibung gibt es immer. Außerdem fließt Wärme nur, wenn es einen Temperaturunterschied gibt. Macht man ihn immer kleiner, dauert es immer länger, im Grenzfall unendlich lange. c) ist also ein Idealfall, dem man nur nahekommen kann.",
+   "coach": [
+    "**Alle vier Fälle stimmen, und die Begründungen auch.** Damit ist „Reversible, irreversible und quasistatische Prozesse unterscheiden“ nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Tee:** Du hast sauber getrennt zwischen dem Tee selbst (quasistatisch) und der Wärmeübertragung an den Raum (irreversibel). Entscheidend ist, dass Umgebung und System nicht *beide* ohne Änderung zurückkommen.\n- **Freie Expansion:** Weder quasistatisch noch reversibel, richtig begründet.\n- **Grenzfall:** Keine Reibung und kein Temperaturunterschied sind nur angenähert erreichbar. Genau das macht Reversibilität zum Idealfall.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach folgt „Warum die Energieerhaltung die Prozessrichtung nicht festlegt“: Warum fließt Wärme von selbst nur von heiß nach kalt, obwohl die Energiebilanz auch andersherum aufgehen würde?\n\n**Wollen wir weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "239aac49-1137-5df5-b197-49e72292e40c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "239aac49-1137-5df5-b197-49e72292e40c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** dieser Einheit fällig. Übe sie jetzt in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "d633cd5d-c7fe-542f-b3ba-6e00f52388a5",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 19,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "239aac49-1137-5df5-b197-49e72292e40c",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "239aac49-1137-5df5-b197-49e72292e40c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Warum die Energieerhaltung die Prozessrichtung nicht festlegt\n\nBei Reibung und freier Expansion hast du gesagt: Von selbst läuft das nicht zurück. Jetzt fragen wir, ob der **Energieerhaltungssatz** das erklären kann.\n\n**Der Versuch:** Zwei gleiche Metallblöcke berühren sich in einer wärmedichten Kiste. Der eine hat $350\\,\\mathrm{K}$, der andere $300\\,\\mathrm{K}$. Um einen Block um $1\\,\\mathrm{K}$ zu erwärmen, braucht man $400\\,\\mathrm{J}$.\n\n1. Was passiert von selbst? Es sollen $4000\\,\\mathrm{J}$ als Wärme übergehen. Welche Temperaturen haben die Blöcke danach, und wie ändert sich jeweils die innere Energie $U$?\n2. Denk dir nun vom selben Anfang aus den **umgekehrten** Ablauf: $4000\\,\\mathrm{J}$ gehen vom kalten zum heißen Block. Verbietet der erste Hauptsatz das? Zeig es mit Zahlen.\n3. Was folgerst du daraus für die Frage, wer die Richtung festlegt?\n4. Ein Kühlschrank transportiert doch Wärme von kalt nach warm. Ist das ein Widerspruch dazu, was du unter 1 beschrieben hast?\n\nWenn du irgendwo hängst, sag „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "239aac49-1137-5df5-b197-49e72292e40c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "239aac49-1137-5df5-b197-49e72292e40c",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "239aac49-1137-5df5-b197-49e72292e40c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was von selbst passiert:** Die Wärme fließt vom heißen zum kalten Block. Die Temperaturänderung ist ΔT = 4000 J / (400 J/K) = 10 K.\n- Heißer Block: 350 K → **340 K**, ΔU = **−4000 J**\n- Kalter Block: 300 K → **310 K**, ΔU = **+4000 J**\n- Zusammen: ΔU = 0\n\n**2. Umgekehrter Ablauf:**\n- Heißer Block: 350 K → **360 K**, ΔU = **+4000 J**\n- Kalter Block: 300 K → **290 K**, ΔU = **−4000 J**\n- Zusammen: ΔU = 0\n\nDer erste Hauptsatz verbietet das also **nicht**. Die Kiste ist wärmedicht, und die Gesamtenergie bleibt genauso erhalten wie bei 1.\n\n**3. Folgerung:** Die Energieerhaltung sagt nur, dass die Bilanz stimmen muss, aber nicht, in welche Richtung etwas abläuft. Dafür braucht es ein zusätzliches Gesetz. Ich vermute, das hat mit der Entropie zu tun.\n\n**4. Kühlschrank:** Das ist kein Widerspruch, weil er die Wärme nicht *von selbst* von kalt nach warm bringt. Er braucht dafür Strom, also Arbeit von außen. Dadurch bleibt in der Umgebung etwas verändert. Bei 1 und 2 sind die Blöcke dagegen sich selbst überlassen.",
+   "coach": [
+    "**Alles richtig.** Damit ist „Warum die Energieerhaltung die Prozessrichtung nicht festlegt“ nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Beide Richtungen:** Du hast mit Zahlen gezeigt, dass die Summe der $\\Delta U$ jedes Mal null ist. Der erste Hauptsatz kann die Richtung also nicht festlegen, dafür braucht es ein weiteres Gesetz.\n- **Kühlschrank:** Du hast den entscheidenden Punkt getroffen: Er bringt die Wärme nicht *von selbst* von kalt nach warm, sondern braucht Arbeit von außen.\n\nDeine Vermutung zur Entropie prüfen wir als Nächstes im Thema **„Zweiten Hauptsatz verstehen und mit Entropie-Formulierung angeben“**. Dort siehst du, wie sich die beiden Abläufe deiner Blöcke unterscheiden lassen.\n\n**Wollen wir weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "239aac49-1137-5df5-b197-49e72292e40c",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "239aac49-1137-5df5-b197-49e72292e40c",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zweiten Hauptsatz verstehen und mit Entropie-Formulierung angeben\n\nJetzt prüfen wir deine Vermutung. Du kennst die beiden Abläufe mit den Blöcken: Sie starten bei $350\\,\\mathrm{K}$ und $300\\,\\mathrm{K}$, und $4000\\,\\mathrm{J}$ gehen über. Wie man Entropieänderungen berechnet, kommt später; hier bekommst du die Werte in $\\mathrm{J/K}$:\n\n| Ablauf | $\\Delta S$ heißer Block | $\\Delta S$ kalter Block |\n|---|---|---|\n| von heiß nach kalt (beobachtet) | $-11{,}6$ | $+13{,}1$ |\n| von kalt nach heiß (nur gedacht) | $+11{,}3$ | $-13{,}6$ |\n\nDie Kiste mit beiden Blöcken ist ein **isoliertes System**: Weder Stoff noch Energie überquert ihre Grenze.\n\n**Finde die Regel:**\n1. Welche Größe unterscheidet den beobachteten Ablauf vom nur gedachten? Rechne sie für beide aus.\n2. Formuliere als Vermutung eine Regel: Was darf in einem isolierten System mit der gesamten Entropie $S_{\\mathrm{ges}}$ passieren und was nicht?\n3. Was würde diese Regel für einen **reversiblen** Vorgang bedeuten? Versuch es zu begründen.\n\nEin erster Versuch reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die unterscheidende Größe ist die gesamte Entropieänderung** ΔS_ges = ΔS_heiß + ΔS_kalt:\n- Von heiß nach kalt (beobachtet): −11,6 J/K + 13,1 J/K = **+1,5 J/K**\n- Von kalt nach heiß (nur gedacht): +11,3 J/K − 13,6 J/K = **−2,3 J/K**\n\nDie Gesamtentropie nimmt also beim beobachteten Ablauf zu und würde beim gedachten abnehmen. Die Energie ist dagegen beide Male erhalten.\n\n**2. Vermutete Regel:** In einem isolierten System kann S_ges zunehmen oder höchstens gleich bleiben, aber nie abnehmen: **ΔS_ges ≥ 0**. Ein einzelner Teil darf dabei Entropie verlieren (wie der heiße Block), wenn der andere mindestens so viel gewinnt.\n\n**3. Reversibler Vorgang:** Dafür müsste **ΔS_ges = 0** sein. Begründung: Reversibel heißt, dass man alles ohne bleibende Änderung zurückführen kann. Wäre S_ges beim Hinweg gestiegen, müsste sie auf dem Rückweg wieder sinken, weil S eine Zustandsgröße ist. Das verbietet die Regel im isolierten System. Also darf sie schon beim Hinweg nicht steigen. Ein irreversibler Vorgang hat dann ΔS_ges > 0.",
+   "coach": [
+    "**Stark, deine Vermutung ist genau der zweite Hauptsatz:** Für ein isoliertes Gesamtsystem gilt $\\Delta S_{\\mathrm{ges}} \\ge 0$. Damit ist das Thema nach meiner Einschätzung gemeistert und gespeichert.\n\n- **Richtung:** Du hast mit $+1{,}5$ und $-2{,}3\\,\\mathrm{J/K}$ begründet, warum nur der Weg von heiß nach kalt von selbst abläuft.\n- **Reversibel und irreversibel:** Dein Umkehrargument ist sauber: Wäre $S_{\\mathrm{ges}}$ auf dem Hinweg gestiegen, müsste sie zurück sinken. Also gilt reversibel $\\Delta S_{\\mathrm{ges}}=0$ und irreversibel $\\Delta S_{\\mathrm{ges}}>0$.\n\nErgänzend: Eine Zunahme heißt nur, dass ein Vorgang *erlaubt* ist. Ob und wie schnell er abläuft, sagt der Satz nicht.\n\nAls Nächstes sind **2 Lernkarten** dieser Einheit fällig. Danach folgt „Entropieänderung über einen reversiblen Ersatzweg bestimmen“, wo du solche $\\Delta S$-Werte selbst berechnest.\n\n**Wollen wir weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Deine Erfolge sind gespeichert.\n\nWenn du weitermachen möchtest, schreib einfach „weiter“. Ist dein Zugang inzwischen abgelaufen (er gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) erneut „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind **2 Lernkarten fällig**. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist. Dann machen wir mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "df010b2b-b182-5f7e-bbe4-49b72e48c27a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "d633cd5d-c7fe-542f-b3ba-6e00f52388a5",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 22,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Entropieänderung über einen reversiblen Ersatzweg bestimmen\n\n**Die Frage dahinter:** In der ersten Lektion kam Luft auf zwei Wegen von A nach B. Einmal flossen 300 J Wärme hinein, einmal 310 J. Die Wärme hängt also vom Weg ab. Teilt man aber jede kleine Wärmeportion durch die Temperatur, bei der sie fließt, und addiert dann, kommt auf beiden Wegen dasselbe heraus:\n\n$$\\Delta S=\\int_A^B\\frac{\\delta Q_{\\mathrm{rev}}}{T}$$\n\nDabei müssen die Wege reversibel sein.\n\n**Und jetzt ein Knackpunkt:** Ein Metallblock ist wärmedicht verpackt. Du erwärmst ihn nur durch Reiben von 300 K auf 310 K. Es fließt also keine Wärme hinein (Q = 0).\n\n**Was meinst du: Ändert sich seine Entropie, und wie könntest du das herausfinden?**\n\nEine erste Vermutung reicht. Wenn dir das noch neu ist, sag „erklär mal“, dann gehe ich es mit dir an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "df010b2b-b182-5f7e-bbe4-49b72e48c27a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Entropie nimmt zu, obwohl Q = 0 ist, weil der Block hinterher wärmer ist und Reiben nicht umkehrbar ist. Man könnte sich einen Ersatzweg denken, bei dem man ihn reversibel mit Wärme von 300 K auf 310 K bringt, und dafür δQ/T aufaddieren.",
+   "coach": [
+    "Deine Vermutung stimmt, und der Plan auch: Du ersetzt das Reiben durch ein reversibles Erwärmen mit demselben Anfangs- und Endzustand und addierst dort δQ/T. Das Q = 0 gehört zum wirklichen Vorgang. In die Formel kommt nur die Wärme des Ersatzwegs.\n\nJetzt rechnest und begründest du selbst:\n\n**Wasser auf der heißen Platte**\n\nEin Kilogramm Wasser braucht 4190 J pro Kelvin Erwärmung. Dieser Wert soll fest sein.\n\n**a)** Das Wasser wird von 290 K auf 330 K erwärmt. Berechne ΔS für das Wasser.\n\n**b)** In Wirklichkeit steht das Wasser auf einer Heizplatte mit 500 K. Dieser Vorgang ist irreversibel. Beschreibe einen reversiblen Ersatzweg. Begründe, warum dein Ergebnis aus a) trotzdem gilt.\n\n**c)** Jemand rechnet für das Wasser ΔS = 167 600 J / (500 K) ≈ 335 J/K. Erkläre, woher die 167 600 J kommen. Finde dann den Fehler.\n\n**d)** Ein zweites Kilogramm Wasser beginnt ebenfalls bei 290 K. Es ist wärmedicht eingeschlossen und wird nur kräftig gerührt. Seine Entropie steigt um 150 J/K. Bestimme die Endtemperatur. Erkläre, warum die Entropie ohne Wärmezufuhr steigen kann.\n\nDu kannst alles auf einmal oder Schritt für Schritt schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** T ändert sich beim Erwärmen, deshalb muss ich integrieren. Mit δQ_rev = C·dT und C = 4190 J/K:\n\nΔS = C·∫dT/T = C·ln(T_E/T_A) = 4190 J/K · ln(330/290) = 4190 · 0,1292 J/K ≈ **541 J/K**\n\n**b)** Ersatzweg: Ich bringe das Wasser nacheinander mit sehr vielen Wärmebädern in Kontakt, deren Temperaturen in winzigen Schritten von 290 K bis 330 K steigen. Das Bad ist dabei immer nur minimal wärmer als das Wasser, also ist der Vorgang (im Grenzfall) reversibel.\nDas Ergebnis gilt trotzdem, weil die Entropie eine Zustandsgröße ist. ΔS des Wassers hängt nur vom Anfangs- und Endzustand ab, und die sind auf der Heizplatte und beim Ersatzweg gleich (290 K und 330 K).\n\n**c)** Die 167 600 J sind die zugeführte Wärme: Q = C·ΔT = 4190 J/K · 40 K.\nDer Fehler ist, dass durch die 500 K der Heizplatte geteilt wird. In die Formel gehört die Temperatur beim reversiblen Ersatzweg, also die des Wassers, und die läuft von 290 K bis 330 K.\nKontrolle: 167 600 J / 310 K ≈ 541 J/K, das passt zu a).\n\n**d)** 150 J/K = 4190 J/K · ln(T_E / 290 K)\nln(T_E / 290 K) = 150/4190 = 0,0358\nT_E = 290 K · e^0,0358 ≈ **300,6 K**\n\nDie Entropie kann ohne Wärme steigen, weil beim Rühren Arbeit zugeführt wird, die durch Reibung im Wasser zu innerer Energie wird. Das ist irreversibel, man bekommt die Rührarbeit nicht von selbst zurück. Dabei wird Entropie erzeugt. Der Endzustand ist derselbe, als hätte man das Wasser reversibel auf 300,6 K erwärmt, und auf diesem Ersatzweg fließt Wärme. ΔS = ∫δQ/T darf man eben nicht mit dem Q = 0 des wirklichen Vorgangs ausrechnen.",
+   "coach": [
+    "**Dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert.** Alle vier Teile stimmen:\n\n- **a)** Richtig integriert: ΔS ≈ 541 J/K.\n- **b)** Dein Ersatzweg mit vielen Wärmebädern passt. Du hast auch sauber begründet, dass nur Anfangs- und Endzustand übereinstimmen müssen, weil S eine Zustandsgröße ist.\n- **c)** Du hast den Fehler gefunden: Die 500 K der Platte sind nicht die Temperatur des Wassers auf dem Ersatzweg. Deine Kontrolle mit 310 K als mittlerer Temperatur ist eine gute Näherung.\n- **d)** T_E ≈ 300,6 K stimmt. Du hast auch klar getrennt zwischen Q = 0 beim Rühren und der Wärme auf dem Ersatzweg.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach folgt das Thema **„Einheit und Bedeutung der Entropie deuten“**.\n\nWollen wir so weitermachen, oder hast du noch Fragen zum Ersatzweg?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e713dc34-beeb-5807-8a90-f872e049aa4e",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6e79ef4a-2666-5f7a-885c-b175954506f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e79ef4a-2666-5f7a-885c-b175954506f8",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte fällig**. Übe sie in der Kartenansicht und schreib mir danach „weiter“. Dann geht es mit der Einheit und Bedeutung der Entropie weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "d633cd5d-c7fe-542f-b3ba-6e00f52388a5",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 25,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "6e79ef4a-2666-5f7a-885c-b175954506f8",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "6e79ef4a-2666-5f7a-885c-b175954506f8",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einheit und Bedeutung der Entropie deuten\n\nDu hast gerade ΔS auf Ersatzwegen berechnet. Jetzt geht es darum, was die Zahl und ihre Einheit J/K eigentlich bedeuten.\n\nBleibt die Temperatur beim reversiblen Zuführen von Wärme konstant, wird aus dem Integral ein einfacher Quotient:\n\n$$\\Delta S=\\frac{Q_{\\mathrm{rev}}}{T}$$\n\n**Stell dir drei Körper vor:** Jeder nimmt 600 J Wärme reversibel auf und behält dabei seine Temperatur, nämlich 400 K, 300 K oder 200 K.\n\n**Bei welchem Körper wächst die Entropie am stärksten? Und warum ist es physikalisch sinnvoll, dass es nicht bei allen gleich ist?** Tipp für das Warum: Überlege, was passiert, wenn Wärme von selbst von einem heißen zu einem kalten Körper fließt.\n\nEin erster Gedanke reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6e79ef4a-2666-5f7a-885c-b175954506f8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "eaef821b-4dbe-52a4-a0e2-574e5ce2040d"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "6e79ef4a-2666-5f7a-885c-b175954506f8",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e79ef4a-2666-5f7a-885c-b175954506f8",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Am stärksten wächst die Entropie beim 200-K-Körper: ΔS = 600 J / 200 K = 3 J/K, bei 300 K sind es 2 J/K und bei 400 K nur 1,5 J/K. Das ist sinnvoll, weil bei Wärmefluss von heiß nach kalt der kalte Körper dann mehr Entropie gewinnt, als der heiße verliert, sodass die Gesamtentropie zunimmt, so wie es bei einem Vorgang sein muss, der von selbst abläuft und nicht umkehrbar ist.",
+   "coach": [
+    "Richtig: Du hast alle drei Werte berechnet und das „Warum“ mit dem zweiten Hauptsatz begründet. Zum Beispiel verliert ein 400-K-Körper beim Abgeben von 600 J nur 1,5 J/K, ein 300-K-Körper gewinnt dabei 2 J/K. Zusammen sind das +0,5 J/K.\n\nOffen ist noch die Bedeutung der Einheit. Dazu ein Fall aus dem Kältelabor:\n\nEine Probe in flüssigem Helium nimmt 1,0 J Wärme reversibel auf. Ihre Temperatur bleibt fest bei 4,2 K. Für die Entropiezunahme ergibt sich etwa 0,24 J/K.\n\nJemand liest das so: **„Man braucht 0,24 J, um die Probe um ein Kelvin zu erwärmen.“**\n\n**Erkläre, was daran falsch ist, und deute die Einheit J/K in diesem Fall richtig.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6e79ef4a-2666-5f7a-885c-b175954506f8",
+    "masteredBlockGoals": 5,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Falsch daran ist, dass die Temperatur der Probe gar nicht steigt. Sie bleibt bei 4,2 K, und trotzdem nimmt die Entropie zu. Die 0,24 J sind auch nicht die zugeführte Wärme, das ist 1,0 J. Die Person verwechselt die Entropieänderung mit der Wärmekapazität C = Q/ΔT. Beide haben die Einheit J/K, bedeuten aber etwas Verschiedenes, und hier wäre ΔT = 0.\n\nRichtig gedeutet: ΔS = Q_rev/T = 1,0 J / 4,2 K ≈ 0,24 J/K. Die Probe gewinnt pro Kelvin ihrer Temperatur, *bei der* die Wärme fließt, 0,24 J an reversibel aufgenommener Wärme. Das „pro Kelvin“ bezieht sich also auf die absolute Temperatur und nicht auf eine Temperaturerhöhung. Die 0,24 J/K sind die Menge, um die die Zustandsgröße Entropie der Probe wächst. Dieselbe Wärme von 1,0 J bei 300 K würde nur etwa 0,0033 J/K bringen, bei tiefer Temperatur „zählt“ sie also viel mehr.",
+   "coach": [
+    "**Auch dieses Lernziel ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Rechnung und Begründung:** Du hast gezeigt, dass dieselbe Wärme bei tieferer Temperatur mehr Entropie bringt, und das mit dem Wärmefluss von heiß nach kalt begründet.\n- **Einheit:** Du hast sauber zwischen ΔS und Wärmekapazität unterschieden. Beide haben die Einheit J/K, aber das Kelvin steht hier für die Temperatur, *bei der* die Wärme fließt, nicht für eine Erwärmung.\n- **Vergleich:** Auch dein Wert für 300 K (etwa 0,0033 J/K) stimmt.\n\nAls Nächstes käme **„Entropieänderung bei Wärmereservoir und Phasenübergang berechnen“**. Wollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6e79ef4a-2666-5f7a-885c-b175954506f8",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6e79ef4a-2666-5f7a-885c-b175954506f8",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "741e7056-69e4-59be-a159-0e2583d748d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "741e7056-69e4-59be-a159-0e2583d748d1",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Entropieänderung bei Wärmereservoir und Phasenübergang berechnen\n\nBleibt die Temperatur eines Körpers fest, brauchst du kein Integral. Das ist in zwei Fällen so:\n\n- **Wärmereservoir:** Es ist so groß, dass sich seine Temperatur praktisch nicht ändert. Dann gilt ΔS = Q/T.\n- **Phasenübergang** (z. B. Schmelzen oder Erstarren am Schmelzpunkt): Dann gilt ΔS = L/T. L ist dabei die gesamte Umwandlungswärme der betrachteten Stoffmenge in Joule.\n\nQ und L sind positiv, wenn der betrachtete Körper Wärme aufnimmt, und negativ, wenn er sie abgibt. **Jeder Körper wird mit seiner eigenen absoluten Temperatur gerechnet.**\n\n**Ein Metall schmilzt im Wasserbad**\n\nDas Metall Gallium schmilzt schon bei 303 K. Für ein Kilogramm braucht man dabei 80,2 kJ. Ein Stück mit 0,0500 kg hat bereits 303 K. Es liegt in einem großen Wasserbad mit 313 K und schmilzt vollständig. Die Temperatur des Bades bleibt praktisch fest.\n\n**a)** Berechne die aufgenommene Wärme und die Entropieänderung des Galliums.\n\n**b)** Berechne die Entropieänderung des Bades und die Summe. Was sagt die Summe über den Vorgang?\n\n**c)** In einem anderen großen Bad schmilzt ein gleiches Stück. Die Entropie dieses Bades sinkt dabei um 11,8 J/K. Bestimme seine Temperatur. Liegt dieser Vorgang näher am reversiblen Grenzfall als der erste?\n\n**d)** Das flüssige Gallium mit 303 K erstarrt nun in einem Raum mit 293 K. Jemand schreibt: „Die Temperatur des Galliums bleibt beim Erstarren fest. Also ändert sich seine Entropie nicht.“ Finde den Fehler. Stelle die richtige Bilanz auf.\n\nProbier es gern direkt. Wenn du vorher ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "741e7056-69e4-59be-a159-0e2583d748d1",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "741e7056-69e4-59be-a159-0e2583d748d1",
+    "masteredBlockGoals": 6,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Aufgenommene Wärme: Q = m · 80,2 kJ/kg = 0,0500 kg · 80 200 J/kg = **4010 J**\nDas Gallium bleibt beim Schmelzen bei 303 K:\nΔS_Ga = 4010 J / 303 K ≈ **+13,23 J/K**\n\n**b)** Das Bad gibt dieselbe Wärme ab und wird mit seiner eigenen Temperatur gerechnet:\nΔS_Bad = −4010 J / 313 K ≈ **−12,81 J/K**\nSumme: ΔS_ges ≈ **+0,42 J/K**\nDie Summe ist positiv, also läuft der Vorgang von selbst ab und ist irreversibel.\n\n**c)** ΔS_Bad = −Q/T, also T = 4010 J / 11,8 J/K ≈ **340 K**\nSumme: 13,23 J/K − 11,8 J/K ≈ +1,43 J/K\nDieser Vorgang liegt **weiter weg** vom reversiblen Grenzfall als der erste. Der Temperaturunterschied ist größer (37 K statt 10 K), und es wird mehr Entropie erzeugt. Reversibel wäre es im Grenzfall, wenn das Bad nur winzig wärmer als 303 K wäre. Dann ginge die Summe gegen null.\n\n**d)** Der Fehler: Eine feste Temperatur heißt nicht, dass keine Wärme fließt. Beim Erstarren gibt das Gallium die 4010 J ab, obwohl seine Temperatur gleich bleibt. Konstant wäre die Entropie nur, wenn reversibel keine Wärme flösse.\nΔS_Ga = −4010 J / 303 K ≈ −13,23 J/K\nΔS_Raum = +4010 J / 293 K ≈ +13,69 J/K\nSumme: ≈ **+0,45 J/K**\nDie Entropie des Galliums sinkt also. Der Raum gewinnt aber mehr, als das Gallium verliert, deshalb passt das zum zweiten Hauptsatz.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, und das Lernziel ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a) und b):** Q ≈ 4010 J, ΔS_Ga ≈ +13,23 J/K, ΔS_Bad ≈ −12,81 J/K. Die positive Summe zeigt, dass der Vorgang irreversibel ist.\n- **c):** T ≈ 340 K stimmt, und du hast richtig geschlossen, dass mehr erzeugte Entropie weiter weg vom reversiblen Grenzfall bedeutet.\n- **d):** Du hast den Fehler klar benannt und die Bilanz mit etwa +0,45 J/K richtig aufgestellt.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach folgt **„Entropieänderung idealer Gase berechnen“**.\n\nWollen wir so weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "741e7056-69e4-59be-a159-0e2583d748d1",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "741e7056-69e4-59be-a159-0e2583d748d1",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“. Dann geht es mit der Entropieänderung idealer Gase weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "d633cd5d-c7fe-542f-b3ba-6e00f52388a5",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 28,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Entropieänderung idealer Gase berechnen\n\nFür eine feste Stoffmenge eines idealen Gases gilt je nach festgehaltener Größe:\n\n| fest | ΔS |\n|---|---|\n| Temperatur T | n R ln(V₂/V₁) |\n| Volumen V | n C_V ln(T₂/T₁) |\n| Druck p | n C_P ln(T₂/T₁) |\n\nDabei ist n die Stoffmenge, R die Gaskonstante, V₁ und V₂ sind Anfangs- und Endvolumen, T₁ und T₂ die absoluten Temperaturen.\n\n**Argon im Zylinder**\n\nEin Zylinder enthält 0,250 mol Argon. Rechne es als ideales Gas mit R = 8,314 J/(mol·K), C_V = 12,5 J/(mol·K) und C_P = 20,8 J/(mol·K).\n\n**a)** Das Argon wird bei 290 K isotherm von 6,0·10⁻³ m³ auf 1,5·10⁻³ m³ zusammengedrückt. Berechne ΔS des Argons. Erkläre, warum das Vorzeichen dem zweiten Hauptsatz nicht widerspricht.\n\n**b)** Danach wird das Argon bei festem Volumen auf 435 K erwärmt. Berechne ΔS für diesen Schritt.\n\n**c)** Ein anderer Zylinder enthält ebenfalls 0,250 mol Argon in 1,5·10⁻³ m³. Das Gas dehnt sich frei in einen leeren Raum aus. Am Ende hat es dieselbe Temperatur wie am Anfang. Seine Entropie ist um 1,27 J/K gestiegen. Welches Volumen füllt es am Ende?\n\n**d)** Jemand erwärmt 0,250 mol Argon bei festem Druck von 290 K auf 435 K. Das Volumen wächst dabei auf das 1,5-Fache. Er rechnet ΔS = n R ln 1,5 ≈ 0,843 J/K. Finde den Fehler und berechne den richtigen Wert.\n\nVersuch es gern direkt. Wenn du vorher ein vorgerechnetes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "df010b2b-b182-5f7e-bbe4-49b72e48c27a"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** T ist fest, also ΔS = nR ln(V₂/V₁):\n\nΔS = 0,250 mol · 8,314 J/(mol·K) · ln(1,5/6,0) = 2,0785 J/K · (−1,386) ≈ **−2,88 J/K**\n\nDas widerspricht dem zweiten Hauptsatz nicht, weil das Argon nicht abgeschlossen ist. Beim isothermen Zusammendrücken gibt es Wärme an die Umgebung ab. Deren Entropie steigt mindestens um 2,88 J/K (genau so viel im reversiblen Fall), sodass die Summe nicht negativ ist.\n\n**b)** V ist fest:\n\nΔS = nC_V ln(T₂/T₁) = 0,250 · 12,5 J/K · ln(435/290) = 3,125 J/K · 0,4055 ≈ **+1,27 J/K**\n\n**c)** Bei der freien Expansion fließt keine Wärme, und sie ist irreversibel. Anfangs- und Endtemperatur sind aber gleich, deshalb kann ich als Ersatzweg eine reversible isotherme Expansion nehmen:\n\n1,27 J/K = 2,0785 J/K · ln(V₂/V₁)\nln(V₂/V₁) = 0,611, also V₂/V₁ = 1,84\nV₂ = 1,84 · 1,5·10⁻³ m³ ≈ **2,76·10⁻³ m³**\n\n**d)** Der Fehler: nR ln(V₂/V₁) gilt nur bei fester Temperatur. Hier ist der Druck fest, und die Temperatur steigt von 290 K auf 435 K. Richtig ist:\n\nΔS = nC_P ln(T₂/T₁) = 0,250 · 20,8 J/K · ln 1,5 = 5,2 J/K · 0,4055 ≈ **2,11 J/K**\n\nKontrolle über zwei Schritte: erst bei festem Volumen erwärmen (1,27 J/K wie in b), dann isotherm auf das 1,5-Fache ausdehnen (0,84 J/K). Zusammen sind das 2,11 J/K, das passt. Die Person hat also nur den zweiten Anteil gerechnet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile sind richtig, auch deine Kontrolle in d) über zwei Schritte. Du hast die Vorzeichen physikalisch gedeutet und erkannt, an welcher festen Größe jede Formel hängt.\n\nBevor ich das Lernziel abschließe, fehlt mir noch eins: Die Temperaturbedingung hast du geprüft, die übrigen Voraussetzungen von **ΔS = nR ln(V₂/V₁)** aber noch nicht.\n\nJemand will die Formel in zwei Fällen anwenden. In beiden bleibt die Temperatur gleich:\n\n1. Wasserdampf wird bei 373 K und normalem Luftdruck auf das halbe Volumen zusammengedrückt.\n2. Aus einem Gefäß mit Argon entweicht durch ein Leck ein Teil des Gases. Die Person setzt für V₁ und V₂ das Gefäßvolumen vor und nach einer gleichzeitigen Verkleinerung des Gefäßes ein, und für n die Stoffmenge vom Anfang.\n\n**Darf sie das jeweils? Begründe kurz, welche Voraussetzung verletzt ist.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+    "masteredBlockGoals": 7,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Fall 1: Nein.** Bei 373 K und normalem Luftdruck ist Wasserdampf gerade gesättigt, das ist ja der Siedepunkt. Drückt man ihn bei dieser Temperatur zusammen, steigt der Druck nicht, sondern ein Teil kondensiert, im Gleichgewicht etwa die Hälfte. Damit sind zwei Voraussetzungen verletzt:\n- Die Stoffmenge des **Gases** bleibt nicht gleich.\n- Es gibt einen Phasenübergang. Der Stoff verhält sich hier nicht wie ein ideales Gas, denn das kann nicht kondensieren.\n\nFür den kondensierten Anteil müsste man zusätzlich die Kondensationswärme berücksichtigen (−L/T). nR ln(1/2) allein würde also eine viel zu kleine Entropieabnahme liefern.\n\n**Fall 2: Nein.** Die Formel gilt nur für eine **feste Stoffmenge**, also für ein abgeschlossenes Stück Gas ohne Leck. Hier entweicht Argon. Im Gefäß ist am Ende weniger als n, und V₂ ist nicht das Volumen, auf das sich die ursprüngliche Menge verteilt, weil ein Teil draußen ist. Anfangs- und Endzustand gehören also nicht zur selben Gasmenge. Man müsste entweder das gesamte Gas betrachten (drinnen und entwichen, jeder Teil mit seinem eigenen Endzustand) oder nur den Anteil, der die ganze Zeit im Gefäß bleibt, mit seiner eigenen Stoffmenge und seinem eigenen Anfangs- und Endvolumen.",
+   "coach": [
+    "**Beide Fälle stimmen, und das Lernziel ist nach meiner Einschätzung erreicht und gespeichert.** Du hast die feste Stoffmenge und das ideale Gas (ohne Phasenübergang) als Voraussetzungen erkannt.\n\nEine kleine Präzisierung zu Fall 1: Die Kondensationswärme kommt nicht *zusätzlich* zu nR ln(1/2). Der restliche Dampf hat pro Mol noch denselben Zustand. Die gesamte Änderung ist daher ΔS = −L/T mit der Kondensationswärme L des verflüssigten Anteils. Beides zu addieren, würde doppelt zählen.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach kannst du wählen:\n\n- **„Gas und Wärme an Bord eines kleinen Satelliten“**: eine Prüfung, die du allein bearbeitest und einmal vollständig abgibst.\n- **„Bändermodell und Dotierung“**: ein neues Lernthema.\n\n**Womit möchtest du nach der Karte weitermachen?** Wenn du zum Ersatzweg oder zu den Gasformeln noch Fragen hast, stell sie gern vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "070e2529-ee90-540d-9b40-9900a477a56a"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht.\n\nSchreib mir danach, womit du weitermachen möchtest: mit der Prüfung **„Gas und Wärme an Bord eines kleinen Satelliten“** oder mit **„Bändermodell und Dotierung“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "d633cd5d-c7fe-542f-b3ba-6e00f52388a5",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 30,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Prüfung ist jetzt gestartet, ich zeige dir die vollständige Aufgabe.\n\nDein aktives Lernziel: Gas und Wärme an Bord eines kleinen Satelliten\n\n**Prüfung, maximal 15 Punkte.** Du bearbeitest alle Teile allein und gibst sie **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts und gebe keine Hinweise.\n\n---\n\nAn Bord eines kleinen Satelliten gibt es Gastanks, Metallplatten und einen Wärmespeicher. Alle Daten sind für diese Aufgabe erfunden. Die Gase verhalten sich ideal, und kein Gas entweicht. Rechne mit $R=8{,}314\\,\\mathrm{J/(mol\\,K)}$. Aufgenommene Energie zählt für jeden Körper positiv. Jeder Teil lässt sich ohne die anderen lösen.\n\n### A\n\nEin Tank mit verstellbarem Volumen enthält $0{,}800\\,\\mathrm{mol}$ Stickstoff mit dem festen Wert $C_V=20{,}8\\,\\mathrm{J/(mol\\,K)}$. Die Bodenstation empfängt nur zwei Datensätze. Am Anfang füllt der Stickstoff $2{,}00\\cdot10^{-3}\\,\\mathrm{m^3}$ bei $280\\,\\mathrm{K}$. Am Ende füllt er $5{,}00\\cdot10^{-3}\\,\\mathrm{m^3}$ bei $350\\,\\mathrm{K}$. Beide Zustände sind Gleichgewichte. Was dazwischen geschah, ist unbekannt.\n\nEntscheide für jede der vier Größen $\\Delta U$, $\\Delta S$, $Q$ und $W$ des Stickstoffs, ob sie sich aus diesen Daten bestimmen lässt. Begründe deine Entscheidung. Berechne die Größen, die sich bestimmen lassen. Beschreibe den Weg, mit dem du die Entropieänderung berechnest, und begründe, warum er vom wirklichen Ablauf abweichen darf. Wähle einen Abschnitt deines Weges aus. Gib für ihn die kleine Wärmeportion $\\delta Q_{\\mathrm{rev}}$ an, die der Stickstoff bei der Temperatur $T$ aufnimmt, und zeige, wie daraus der Entropiebeitrag dieses Abschnitts folgt. Ist dein Abschnitt isotherm, kannst du stattdessen die gesamte auf diesem Abschnitt reversibel aufgenommene Wärme $Q_{\\mathrm{rev}}$ bestimmen und durch die feste absolute Temperatur $T$ teilen.\n\n### B\n\nEin starrer Tank mit $1{,}20\\cdot10^{-3}\\,\\mathrm{m^3}$ enthält $0{,}300\\,\\mathrm{mol}$ Helium bei $290\\,\\mathrm{K}$. Ein geschlossenes Ventil verbindet ihn mit einem starren leeren Tank mit $3{,}00\\cdot10^{-3}\\,\\mathrm{m^3}$. Die Tanks leiten Wärme gut untereinander, sind aber nach außen vollständig gedämmt. Nun wird das Ventil nur ganz wenig geöffnet. Nach vielen Stunden ist der Druck in beiden Tanks gleich, und das Helium hat wieder $290\\,\\mathrm{K}$. Ein Teammitglied schreibt: „Das Gas strömt so langsam, dass jeder Tank für sich ständig praktisch im Gleichgewicht ist. Der Vorgang ist also reversibel. Deshalb bleibt die Entropie des Heliums gleich.“\n\nDanach wird die Dämmung entfernt. Ein Kolben im großen Tank schiebt das ganze Helium sehr langsam durch das nun weit geöffnete Ventil in den kleinen Tank zurück. Ein großes Wärmebad hält das Helium dabei bei $290\\,\\mathrm{K}$. Der Kolben reibt merklich an der Wand.\n\n- Berechne die Entropieänderung des Heliums beim Ausströmen.\n- Erkläre, welche Änderung nach Hinweg und Rückweg beim Antrieb des Kolbens und beim Wärmebad selbst dann bliebe, wenn der Kolben nicht reiben würde.\n- Beurteile damit und mit deiner Rechnung, was das Teammitglied über die Reversibilität und über die Entropie des Heliums schreibt.\n- Entscheide außerdem, ob der Rückweg mit dem reibenden Kolben für sich genommen reversibel ist.\n- Nenne eine mechanische und eine thermische Bedingung, unter denen er sich einem reversiblen Vorgang nähert.\n- Erkläre, warum ein wirklicher Kolben diesen Grenzfall nicht genau erreicht.\n\n### C\n\nEin Wärmespeicher enthält $0{,}450\\,\\mathrm{kg}$ festes Paraffin. Es hat bereits seine Schmelztemperatur $318\\,\\mathrm{K}$. Um ein Kilogramm davon zu schmelzen, braucht man $210\\,\\mathrm{kJ}$. Das Paraffin soll vollständig schmelzen und dabei $318\\,\\mathrm{K}$ behalten. Die Wärme kommt allein von einer großen Metallplatte, deren Temperatur praktisch fest bleibt. Paraffin und Platte sind zusammen isoliert. Eine Entwurfsregel verlangt: Die Entropie von Paraffin und Platte zusammen darf beim Schmelzen um höchstens $12{,}0\\,\\mathrm{J/K}$ zunehmen.\n\nBestimme die höchste Plattentemperatur in ganzen Kelvin, bei der die Regel eingehalten wird. Erkläre außerdem mit der Entropie, warum das Paraffin nicht schmelzen kann, wenn die Platte kälter als $318\\,\\mathrm{K}$ ist.\n\n### D\n\nDrei große Metallplatten haben feste Temperaturen. Ein Gerät kann Wärme zwischen ihnen übertragen. Nach jedem Durchlauf ist es wieder in seinem Anfangszustand. Platten und Gerät sind zusammen isoliert. Das Team schlägt zwei Durchläufe vor. Die Tabelle nennt die Wärme, die jede Platte aufnimmt.\n\n| Vorschlag | Platte mit $320\\,\\mathrm{K}$ | Platte mit $290\\,\\mathrm{K}$ | Platte mit $250\\,\\mathrm{K}$ |\n|---|---|---|---|\n| eins | $+320\\,\\mathrm{J}$ | $-1160\\,\\mathrm{J}$ | $+840\\,\\mathrm{J}$ |\n| zwei | $+960\\,\\mathrm{J}$ | $-1160\\,\\mathrm{J}$ | $+200\\,\\mathrm{J}$ |\n\nEin Prüfprogramm meldet zu beiden Vorschlägen: „Die Energiebilanz stimmt. Die Entropie hat die Einheit $\\mathrm{J/K}$, also Joule je Kelvin Erwärmung. Keine Platte erwärmt sich. Also ändert sich keine Entropie, und der Vorgang ist möglich.“\n\nPrüfe für beide Vorschläge die Energiebilanz. Entscheide mit einer Rechnung für jeden Vorschlag, ob die Physik ihn erlaubt. Beurteile damit die Meldung. Erkläre dabei, wofür das Kelvin in der Einheit $\\mathrm{J/K}$ hier wirklich steht und ob eine richtige Energiebilanz als Prüfung genügt.\n\nNun berühren sich die Platten mit $290\\,\\mathrm{K}$ und $250\\,\\mathrm{K}$ direkt, ohne das Gerät. Formuliere die Frage zur Richtung, die eine Energiebilanz hier offenlässt. Beantworte sie mit Zahlen für ein einzelnes Joule.\n\n### E\n\nEin Kolben verdichtet $0{,}500\\,\\mathrm{mol}$ Stickstoff. Am Anfang füllt das Gas $3{,}00\\cdot10^{-3}\\,\\mathrm{m^3}$. Am Anfang und am Ende ist es im Gleichgewicht und hat $290\\,\\mathrm{K}$. Es tauscht Wärme nur mit einer großen Metallplatte aus, die fest bei $290\\,\\mathrm{K}$ bleibt. Diese Platte nimmt während des Verdichtens insgesamt $1450\\,\\mathrm{J}$ Wärme auf, und zwar allein vom Stickstoff. Stickstoff, Platte, Kolben und Antrieb sind zusammen isoliert. Kolben und Antrieb ändern ihre Entropie nicht. Die Entropie des Stickstoffs ist am Ende um $4{,}00\\,\\mathrm{J/K}$ kleiner als am Anfang. Der Bordrechner meldet: „Entropie gesunken. Der zweite Hauptsatz ist verletzt. Messfehler!“\n\nBeurteile diese Meldung mit einer Rechnung. Entscheide auch, ob das Verdichten reversibel war. Bestimme das Volumen des Stickstoffs am Ende."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "070e2529-ee90-540d-9b40-9900a477a56a",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "070e2529-ee90-540d-9b40-9900a477a56a"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "070e2529-ee90-540d-9b40-9900a477a56a",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "070e2529-ee90-540d-9b40-9900a477a56a"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "070e2529-ee90-540d-9b40-9900a477a56a",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "070e2529-ee90-540d-9b40-9900a477a56a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "df010b2b-b182-5f7e-bbe4-49b72e48c27a"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "070e2529-ee90-540d-9b40-9900a477a56a",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 28.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "## A\n\n**Was sich bestimmen lässt**\n\n- **ΔU: ja.** U ist eine Zustandsgröße und hängt beim idealen Gas nur von T ab.\n  ΔU = n·C_V·ΔT = 0,800 · 20,8 J/K · 70 K ≈ **+1165 J**\n- **ΔS: ja.** S ist auch eine Zustandsgröße, und Anfangs- und Endzustand sind bekannte Gleichgewichte.\n- **Q und W: nein.** Beide hängen vom Weg ab, und der ist unbekannt. Festgelegt ist nur die Summe Q + W = ΔU ≈ 1165 J.\n\n**Ersatzweg**\n\n1. Bei festem V = 2,00·10⁻³ m³ reversibel von 280 K auf 350 K erwärmen (mit vielen Wärmebädern in kleinen Stufen).\n2. Bei 350 K isotherm und reversibel auf 5,00·10⁻³ m³ ausdehnen.\n\nEr darf vom wirklichen Ablauf abweichen, weil ΔS nur von Anfangs- und Endzustand abhängt.\n\n**Abschnitt 1:** δQ_rev = n·C_V·dT, also\nΔS₁ = ∫δQ_rev/T = n·C_V·∫dT/T = n·C_V·ln(350/280) = 16,64 J/K · 0,2231 ≈ 3,71 J/K\n\n**Abschnitt 2:** ΔS₂ = n·R·ln(5,00/2,00) = 6,651 J/K · 0,9163 ≈ 6,09 J/K\n\n**ΔS ≈ +9,81 J/K**\n\n## B\n\n**Ausströmen:** Am Ende füllt das Helium beide Tanks, V₂ = 4,20·10⁻³ m³, bei 290 K. Ersatzweg ist eine reversible isotherme Expansion:\nΔS = n·R·ln(4,20/1,20) = 2,494 J/K · ln 3,5 ≈ **+3,12 J/K**\n\n**Rückweg ohne Reibung:** Das ist eine reversible isotherme Verdichtung auf 1,20·10⁻³ m³.\nW = n·R·T·ln 3,5 = 3,125 J/K · 290 K ≈ 906 J\n\nDer Antrieb gibt also 906 J Arbeit ab. Das Bad nimmt 906 J Wärme auf, und seine Entropie steigt um 906 J / 290 K ≈ 3,12 J/K. Das Helium ist wieder im Anfangszustand (ΔS = −3,12 J/K), aber diese Änderungen in der Umgebung bleiben.\n\n**Urteil über die Aussage:** Sie ist falsch. Dass jeder Tank für sich fast im Gleichgewicht ist, reicht nicht. Am Ventil besteht ein endlicher Druckunterschied, und das Gas strömt von selbst nur in eine Richtung, ohne dabei Arbeit zu verrichten. Langsam ist also nicht gleich reversibel. Selbst mit dem bestmöglichen Rückweg bleibt eine Spur in der Umgebung. Die Entropie des Heliums bleibt auch nicht gleich, sondern steigt um 3,12 J/K. Dass wegen der Dämmung keine Wärme von außen kommt, ändert daran nichts.\n\n**Rückweg mit Reibung:** Er ist **nicht reversibel**. Ein Teil der Antriebsarbeit wird durch Reibung zu innerer Energie und landet als Wärme im Bad. Diese zusätzliche Entropie wird erzeugt, und beim Umkehren der Bewegung bekommt man die Arbeit nicht zurück, die Reibung kostet dann nochmals Arbeit.\n\n**Bedingungen für den reversiblen Grenzfall**\n\n- Mechanisch: keine Reibung, und die Kolbenkraft ist nur winzig größer als die Druckkraft des Gases (sehr langsam, auch kein Druckabfall am Ventil).\n- Thermisch: Gas und Bad haben nur einen winzigen Temperaturunterschied.\n\n**Warum nicht exakt:** Ein wirklicher Kolben hat immer etwas Reibung, und die verschwindet auch bei langsamer Bewegung nicht. Außerdem muss er in endlicher Zeit fertig werden, und Wärme fließt nur bei einem endlichen Temperaturunterschied mit endlicher Geschwindigkeit.\n\n## C\n\nQ = 0,450 kg · 210 kJ/kg = 94 500 J\nΔS_Paraffin = 94 500 J / 318 K ≈ 297,17 J/K\nΔS_Platte = −94 500 J / T\n\nBedingung: 297,17 J/K − 94 500 J / T ≤ 12,0 J/K\n94 500 J / T ≥ 285,17 J/K, also T ≤ 331,4 K\n\n**Höchste Plattentemperatur: 331 K**\n\nProbe: Bei 331 K ist die Summe 11,7 J/K (erlaubt), bei 332 K ist sie 12,5 J/K (zu viel).\n\n**Platte kälter als 318 K:** Würde das Paraffin schmelzen, müsste es Wärme von der Platte aufnehmen. Wegen T < 318 K wäre dann 94 500/T größer als 94 500/318, die Summe also negativ (bei 300 K etwa −17,8 J/K). In einem isolierten System kann die Entropie nicht abnehmen.\n\n## D\n\n**Energiebilanz** (das Gerät ist danach unverändert):\n\n- eins: +320 − 1160 + 840 = 0 J, stimmt\n- zwei: +960 − 1160 + 200 = 0 J, stimmt\n\n**Entropiebilanz** (das Gerät trägt nichts bei):\n\n- eins: 320/320 − 1160/290 + 840/250 = 1,00 − 4,00 + 3,36 = **+0,36 J/K**, erlaubt (irreversibel)\n- zwei: 960/320 − 1160/290 + 200/250 = 3,00 − 4,00 + 0,80 = **−0,20 J/K**, verboten\n\n**Zur Meldung:** Sie ist falsch. Das Kelvin in J/K steht hier nicht für eine Erwärmung, sondern für die absolute Temperatur, *bei der* die Wärme aufgenommen oder abgegeben wird. Die Entropie der Platten ändert sich, obwohl sie sich nicht erwärmen. Eine richtige Energiebilanz genügt nicht: Vorschlag zwei erfüllt sie und ist trotzdem unmöglich.\n\n**Direkte Berührung:** Die Energiebilanz lässt offen: Fließt Wärme von selbst von der 290-K-Platte zur 250-K-Platte oder umgekehrt?\n\n- 1 J von 290 K nach 250 K: ΔS = −1/290 + 1/250 = −0,003448 + 0,004000 ≈ **+0,00055 J/K**, möglich\n- 1 J von 250 K nach 290 K: ΔS ≈ **−0,00055 J/K**, unmöglich\n\nDie Wärme fließt also von heiß nach kalt.\n\n## E\n\nΔS_N₂ = −4,00 J/K\nΔS_Platte = +1450 J / 290 K = +5,00 J/K\nSumme (Kolben und Antrieb 0): **+1,00 J/K**\n\nDie Meldung ist falsch. Der zweite Hauptsatz verbietet eine Abnahme nur für die Entropie des isolierten Gesamtsystems. Der Stickstoff allein ist nicht isoliert, seine Entropie darf sinken. Weil die Summe größer als null ist, war das Verdichten **nicht reversibel**.\n\n**Endvolumen:** Anfangs- und Endtemperatur sind gleich:\n−4,00 J/K = 0,500 · 8,314 J/K · ln(V₂/V₁) = 4,157 J/K · ln(V₂/V₁)\nln(V₂/V₁) = −0,9622, also V₂/V₁ = 0,382\n**V₂ ≈ 1,15·10⁻³ m³**\n\n(Hier muss man ΔS des Gases verwenden und nicht 1450 J / 290 K, denn die 1450 J stammen aus dem wirklichen, irreversiblen Vorgang.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 15 von 15 Punkten, bestanden\n\nDie Prüfung ist nach meiner Einschätzung gemeistert und gespeichert. Sehr starke Arbeit.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Zustands- und Prozessgrößen | 3/3 | ΔU ≈ 1,16 kJ und ΔS ≈ 9,81 J/K stimmen. Q und W hast du als wegabhängig erkannt, den Ersatzweg begründet und δQ_rev sauber integriert. |\n| **B** Ausströmen und Rückweg | 3/3 | ΔS ≈ 3,12 J/K. Du hast beide Behauptungen widerlegt, die bleibende Änderung mit 906 J beziffert und beide Grenzfallbedingungen genannt. |\n| **C** Paraffin | 3/3 | 331 K ist richtig abgerundet und mit Probe abgesichert. Auch die Begründung für T < 318 K stimmt. |\n| **D** Drei Platten | 3/3 | +0,36 J/K ist erlaubt, −0,20 J/K verboten. Die Meldung und die Bedeutung des Kelvins hast du klar erklärt. |\n| **E** Verdichten | 3/3 | Gesamtbilanz +1,00 J/K, also irreversibel. V₂ ≈ 1,15·10⁻³ m³ stimmt. |\n\n**Zum Vergleich mit der Musterlösung:**\n- In **A** dehnt sie zuerst isotherm aus und erwärmt dann. Du hast es umgekehrt gemacht. Beides ist gleichwertig, weil S eine Zustandsgröße ist.\n- In **B** nennt sie auch den Druckunterschied zwischen den Tanks als Grund für die Irreversibilität, genau wie du.\n- Deine Schlussbemerkung in **E** ist ein guter Punkt: 1450 J / 290 K beschreibt die Entropieänderung der Platte. Beim Stickstoff muss man wissen, ob die Wärme reversibel übertragen wurde, und hier wurde sie es nicht.\n\nAls Nächstes käme **„Bändermodell und Dotierung“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "070e2529-ee90-540d-9b40-9900a477a56a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "070e2529-ee90-540d-9b40-9900a477a56a",
+      "expectedStateVersion": 32,
+      "language": "de",
+      "earnedPoints": 15
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "070e2529-ee90-540d-9b40-9900a477a56a",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df010b2b-b182-5f7e-bbe4-49b72e48c27a",
+    "masteredBlockGoals": 8,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 26.9
+   }
+  }
+ ]
+}

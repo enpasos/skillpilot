@@ -767,7 +767,7 @@ test('the test program rates the opened cards in the place of the component', as
     return `event: message\ndata: ${JSON.stringify({ jsonrpc: '2.0', id: 1, result })}\n\n`
   })
   const opened = { learningSessionId: SESSION, goalId: 'deck', expectedStateVersion: 7, language: 'de' }
-  assert.deepEqual(await client.componentCardPractice('token', { opened, rating: 'known', maxCards: 2 }), { cardsRated: 2, completed: false })
+  assert.deepEqual(await client.componentCardPractice('token', { opened, rating: 'known', maxCards: 2 }), { cardsRated: 2, completed: false, dueAfter: null })
   assert.ok(requests.every(({ method, path, body }) => method === 'POST' && path === '/internal/connectors/claude/v1/mcp' && body.method === 'tools/call'))
   const [start, ...reviews] = requests.map(({ body }) => body.params)
   assert.deepEqual(start, { name: 'start_skillpilot_memory_practice', arguments: opened })
@@ -790,7 +790,7 @@ test('the component goes on with the next set until no card is due or the learne
       return `event: message\ndata: ${JSON.stringify({ jsonrpc: '2.0', id: 1, result: { content: [], _meta: { skillpilotMemoryCard: component } } })}\n\n`
     })
     const opened = { learningSessionId: SESSION, goalId: 'deck', practiceScopeId: 'unit', expectedStateVersion: 7 }
-    assert.deepEqual(await client.componentCardPractice('token', { opened, rating: 'known', maxCards }), { cardsRated: rated, completed })
+    assert.deepEqual(await client.componentCardPractice('token', { opened, rating: 'known', maxCards }), { cardsRated: rated, completed, dueAfter: 5 - rated })
     const opening = requests.map(({ body }) => body.params).filter(({ name }) => name === 'start_skillpilot_memory_practice')
     assert.deepEqual(opening.map(call => call.arguments), [7, 9, 11].slice(0, starts).map(expectedStateVersion => ({ ...opened, expectedStateVersion })))
   }

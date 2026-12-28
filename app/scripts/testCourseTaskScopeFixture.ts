@@ -157,7 +157,11 @@ for (const [subjectName, counts] of [
       assert.equal(task.nodeKind, 'exam')
       assert.equal(task.examData?.reviewStatus, 'released')
       assert.deepEqual(task.examData?.coveredGoalIds?.slice().sort(), [...block.goalIds].sort())
-      assert(task.requires.every(id => block.goalIds.includes(id)))
+      // Whatever else the exam builds on is taught in another block of the course and carries its tag.
+      for (const id of task.requires.filter(id => !block.goalIds.includes(id))) {
+        assert(goalInCourse(source.get(id)!, profile))
+        assert(blocks.some(other => other.goalIds.includes(id) && (profile === 'LK' || ['I', 'E', 'G'].includes(other.level))))
+      }
       return [{ block, task }]
     })
     if (subjectName === 'physik' && profile === 'GK') {
@@ -185,6 +189,22 @@ for (const [subjectName, counts] of [
         assert(!goalMatchesFilters(source.get(id)!, profile))
         assert(!goalMatchesFilters(structuredClone(goal), profile), 'the scope is not serialized')
         assert(!goalInCourse(goal, profile), 'a reviewed teaching target does not change catalog membership')
+      }
+    }
+    if (subjectName === 'physik' && profile === 'GK') {
+      // This goal carries both course tags, but only an LK block teaches it. A closing exam that asked for it would leave the GK.
+      const gravitationalPotential = 'a42f91a4'
+      const taught = blocks.filter(block => block.goalIds.some(id => id.startsWith(gravitationalPotential)))
+      assert.deepEqual(taught.map(block => block.level), ['L'])
+      const required = taught[0].goalIds.find(id => id.startsWith(gravitationalPotential))!
+      assert(goalInCourse(source.get(required)!, 'GK') && goalInCourse(source.get(required)!, 'LK'))
+      const changed = structuredClone(catalog)
+      changed.goals.find(goal => goal.id === lightDetection)!.requires.push(required)
+      for (const file of ['gym-physics-gk', 'gym-sekii-physics-gk']) {
+        const view = read(`curricula/DE/Gymnasium/composition-views/physik/de-de-${file}.view.json`)
+        const offered = (landscape: SkillLandscape) =>
+          Object.hasOwn(projectSourceViewUnitsBoth(landscape, view, { materials: [], courseProfile: 'GK' }).learner.targetNodeIds, lightDetection)
+        assert(offered(catalog) && !offered(changed), file)
       }
     }
     if (!review) continue

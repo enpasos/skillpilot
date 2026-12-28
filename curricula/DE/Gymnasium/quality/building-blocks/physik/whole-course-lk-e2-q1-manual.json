@@ -1,0 +1,993 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "E2-Q1",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "lk",
+ "contentSha256": "sha256:a2dbf02aef2e0f63d4ad2a20d832eecca8b9ef161ca80436e90b4c7844382856",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "E2",
+ "to": "Q1",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:a2dbf02aef2e0f63d4ad2a20d832eecca8b9ef161ca80436e90b4c7844382856"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 360,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 6
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+   "title": "Radialsymmetrische elektrische Felder beschreiben",
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+     "title": "Radialsymmetrische elektrische Felder beschreiben",
+     "savedInTurn": 11
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+     "title": "Radialsymmetrische elektrische Felder beschreiben",
+     "savedInTurn": 11
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "97e8dd86-f012-5801-9629-b3778743eb42",
+   "title": "Die Klimabilanz einer Heizung",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:168ab761b2fee0f89cf420895a33bfe74119589c2a67162376e3ce6825a5f95f",
+    "rubricRevision": "sha256:e030d7ff88b7efccc60c98ffc7a9000525a4aaeb58b7a74e89949837c46edcbe",
+    "fingerprint": "sha256:4c7a32b365e04768926c6fe78b75b22757f09be28ad5b741a8c594248a0b9a10",
+    "passedAt": "2026-12-28T01:20:17.369431Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+    "toTitle": "Radialsymmetrische elektrische Felder beschreiben",
+    "to": {
+     "block": "electric-fields-and-superposition",
+     "unitId": "12781377-efe3-5680-8040-01d87124cc17"
+    },
+    "turn": 9,
+    "by": "coach",
+    "chosenBy": "learner in chat",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 5
+  },
+  {
+   "turn": 6,
+   "goalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T01:17:28.301Z",
+   "endedAt": "2026-12-28T01:22:08.330Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "97e8dd86-f012-5801-9629-b3778743eb42": "Soll das Theater seine Heizung umbauen?",
+  "d848a3f7-b4a8-51f4-8488-709ed645a82e": "Eine Bewegung vorhersagen: der rollende Wagen",
+  "eb19a416-1df6-5016-b7ef-1f0b99d42c46": "Wo muss die Kamera starten?",
+  "98e42cda-9e5d-5910-b2c0-3e631fd20c78": "Radialsymmetrische elektrische Felder beschreiben",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "1730c01d-8c85-57df-b031-c11e2a0511b1": "Arbeit, Spannung und Potenzial im E-Feld",
+  "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe": "Superposition elektrischer Felder"
+ },
+ "cost": {
+  "coachUsd": 0.8278,
+  "learnerUsd": 0.1555,
+  "totalUsd": 0.9833
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/physik-lk-e2-q1/manual/walk-manual-transcript-12.json",
+  "finalSha256": "sha256:d4ee2bd93a106f292ad90003a2d34a821508fcdd71838e7b86c4a8737502d6de",
+  "sha256": "sha256:69f96fd7c91f2a2ef1b1147ed411f4fbe3e97687346bb9243a192c59b2e53ec4",
+  "bytes": 71432,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-28T01:17:28.301Z",
+ "finishedAt": "2026-12-28T01:22:08.330Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel gestartet, jetzt geht es direkt los.\n\nDein aktives Lernziel: Eine Bewegung vorhersagen: der rollende Wagen\n\n**Die Szene:** Ein Wagen rollt neben einem Maßband. Du schaust kurz weg. Danach steht er wieder an derselben Marke.\n\n**Die Frage:** Kann der Wagen in dieser Zeit drei Meter gefahren sein?\n\nIn dieser Einheit bestimmst du aus gemessenen Orten und Zeiten die Geschwindigkeit und prüfst, ob der Wagen gleichförmig fährt. Am Geschwindigkeitsdiagramm erklärst du dann, wo er nach einer Umkehr ankommt und wie weit er gefahren ist. Das hilft dir später beim freien Fall.\n\nWas vermutest du? Eine Bauchantwort reicht, hier wird nichts bewertet. Du kannst auch eine Frage stellen oder einfach „weiter“ sagen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d848a3f7-b4a8-51f4-8488-709ed645a82e"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97e8dd86-f012-5801-9629-b3778743eb42"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 16.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, ich glaube schon: Er könnte drei Meter gefahren sein, zum Beispiel anderthalb Meter hin und wieder zurück. Dann steht er an derselben Marke, obwohl er sich die ganze Zeit bewegt hat.",
+   "coach": [
+    "Das ist ein starkes Bild: **anderthalb Meter hin und anderthalb Meter zurück.** Der Wagen ist dann drei Meter gefahren, steht aber wieder dort, wo er angefangen hat.\n\nDamit trennst du zwei Dinge, um die es in der Einheit geht:\n\n- **Wo er ist:** Anfangs- und Endort verraten nur, wie sich seine Lage insgesamt geändert hat, hier gar nicht.\n- **Wie weit er gefahren ist:** Dafür musst du wissen, was unterwegs passiert ist, etwa durch Messungen zu mehreren Zeitpunkten, zum Beispiel aus einem Handyvideo.\n\nAls Nächstes kannst du der Frage nachgehen, wie schnell und in welche Richtung der Wagen rollt und wie sich daraus sein nächster Ort vorhersagen lässt.\n\nHast du dazu noch eine Frage, oder sollen wir den Einstieg abschließen und weitermachen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 2.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind **5 Lernkarten** fällig. Womit möchtest du weitermachen?\n\n1. **Die 5 Lernkarten üben** (mein erster Vorschlag)\n2. **„Wo muss die Kamera starten?“**, die Abschlussprüfung dieser Einheit. Du misst selbst eine Fahrt aus, erklärst Messgrenzen und Geschwindigkeiten im Diagramm und bestimmst den Startort einer Kamera. Du bearbeitest sie ohne Hilfen und gibst sie einmal komplett ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "eb19a416-1df6-5016-b7ef-1f0b99d42c46"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wo muss die Kamera starten?\n\nDas ist eine Prüfung mit **maximal 60 Punkten**. Du arbeitest allein und gibst einmal alles zusammen ab. Vorher bespreche oder prüfe ich keinen Teil. Wenn du nicht weiterkommst, kannst du auch nur abgeben, was du hast, oder ohne Bewertung aussteigen.\n\n---\n\nFür eine Filmszene soll ein Kamerawagen vor einer Absperrung umkehren und am Schluss auf Höhe des Schauspielers sein. Ihr testet die Messung im Kleinen und prüft dann verschiedene Aufnahmen auf einer geraden Schiene. In den Studioaufnahmen B bis D nehmen die Ortswerte nach rechts zu. Begründe deine Antworten. Im Chat genügt für jedes Diagramm eine eindeutige Beschreibung mit Achsen, Einheiten, Punkten und Verlauf.\n\n### A. Deine Messung (20 Punkte)\nNutze dein eigenes unverändertes Protokoll aus der Übung oder nimm die Fahrt eines Gegenstands auf einer geraden Bahn selbst auf. Fahre in eine Richtung, halte kurz an und fahre zurück. Erfasse mindestens acht Zeit-Ort-Paare, darunter Start, Anfang und Ende der Pause und Fahrtende. Beschreibe Messgeräte, Zeitbasis, den beobachteten Punkt, Nullpunkt, positive Richtung und die Auflösung für Zeit und Ort.\n\nZeichne dein Zeit-Ort-Diagramm. Begründe daran die beiden Fahrtrichtungen und die Pause. Bestimme für Hinfahrt, Pause und Rückfahrt jeweils die mittlere gerichtete Geschwindigkeit aus deinen Messwerten. Stelle die drei Werte über ihren jeweiligen Zeitintervallen dar. Gib für Hin- und Rückfahrt auch die Geschwindigkeitsbeträge an. Vergleiche das Tempo anhand der Steigungen. Was kannst du bei deiner Messgenauigkeit tatsächlich unterscheiden? Zeige die Grenze an zwei eigenen Ablesungen.\n\n### B. Ruhige Kamerafahrt (10 Punkte)\nDie Zeitmarken sind genau. Jeder Ortswert kann um bis zu 1 cm abweichen.\n\n| Zeit in s | 0 | 2 | 3 | 5 |\n|---|---|---|---|---|\n| Ort in cm | 57 | 38 | 27 | 6 |\n\nZeichne die vier Messpunkte. Passt eine gleichförmige Fahrt zu allen Messungen? Zeige, wie du das prüfst. Welche gerichtete Geschwindigkeit wäre dann möglich und was bedeutet sie? Wie sicher kennst du den Verlauf zwischen den Messzeitpunkten?\n\n### C. Die Tachoanzeige fehlt (10 Punkte)\nFür eine andere Aufnahme von 0 bis 4 s zeigt das Zeit-Ort-Diagramm eine glatte Kurve durch (0 | 10), (2 | 8) und (4 | 6). Die eingezeichnete Tangente bei 2 s geht durch die Hilfspunkte (1 | 9,5) und (3 | 6,5). Die Zeit steht in Sekunden waagerecht, der Ort in Metern senkrecht.\n\nBestimme die mittlere Geschwindigkeit über die ganze Aufnahme, die gerichtete Geschwindigkeit bei 2 s und die damalige Tachoanzeige in m/s. Erkläre den Vergleich an den Geraden im Diagramm. Kannst du die Tachoanzeige schon aus den drei Kurvenpunkten allein bestimmen? Was steht damit fest?\n\n### D. Der Dreh (10 Punkte)\nDer Geschwindigkeitsgraph verbindet die Punkte (0 | 3), (2 | 3), (7 | −2) und (10 | −2) geradlinig. Waagerecht steht die Zeit in Sekunden, senkrecht die gerichtete Geschwindigkeit in m/s. Nach 10 s soll die Kamera beim Schauspieler an der Ortsmarke 1,5 m sein.\n\nWo muss sie starten? Wann und wo kehrt sie um? Erreicht sie die Absperrung bei 10 m? Erkläre am Diagramm, welche Flächen zu welcher Ortsänderung beitragen und wie die Einheit entsteht. Was zeigt der bei Drehbeginn auf null gestellte Streckenzähler am Ende und warum?\n\n### E. Am Schneidetisch (10 Punkte)\nVon einem weiteren Versuch liegen die Bilder 1 bis 51 lückenlos vor. Zwischen zwei aufeinanderfolgenden Aufnahmezeitpunkten liegt jeweils 1/25 s. Pia notiert für die Zeit vom ersten bis zum letzten Aufnahmezeitpunkt 51/25 s = 2,04 s. Erkläre, was Pia zählt, und beurteile ihren Eintrag. Für welche Zeitspanne würde ihr Wert passen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97e8dd86-f012-5801-9629-b3778743eb42"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe zu „Wo muss die Kamera starten?“**\n\n## A. Meine Messung\n\n**Aufbau:** Ich habe ein Spielzeugauto mit der Hand an einem Maßband auf dem Tisch entlanggeschoben und mit dem Handy (30 Bilder/s) von oben gefilmt. Beobachtet habe ich die vordere Stoßstange. Der Nullpunkt ist die 0 des Maßbands, positiv ist nach rechts.\n**Auflösung:** Zeit 1 Bild ≈ 0,033 s, Ort: cm-Striche, also etwa ±0,5 cm.\n**Was schiefging:** Beim ersten Video habe ich das Handy in der Hand gehalten und es ist mitgewandert. Beim zweiten lag es fest auf einem Bücherstapel. Die Werte stammen aus dem zweiten.\n\n| t in s | 0,0 | 0,5 | 1,0 | 1,5 | 2,0 | 2,5 | 3,0 | 3,5 | 4,0 | 4,5 | 5,0 |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| x in cm | 10 | 22 | 35 | 47 | 60 | 60 | 60 | 49 | 39 | 30 | 20 |\n\nStart bei 0 s, Pause von 2,0 bis 3,0 s, Ende bei 5,0 s.\n\n**t-x-Diagramm:** waagerecht t in s (0 bis 5), senkrecht x in cm (0 bis 70), Punkte wie in der Tabelle. Sie steigen annähernd geradlinig von (0|10) bis (2|60), verlaufen waagerecht bis (3|60) und fallen annähernd geradlinig bis (5|20).\nSteigend heißt, x nimmt zu (Fahrt nach rechts). Waagerecht heißt, der Ort ändert sich nicht (Pause). Fallend heißt, Fahrt nach links.\n\n**Mittlere Geschwindigkeiten:**\n- Hin: (60 − 10) cm / 2,0 s = +25 cm/s, Betrag 25 cm/s\n- Pause: 0 cm / 1,0 s = 0 cm/s\n- Rück: (20 − 60) cm / 2,0 s = −20 cm/s, Betrag 20 cm/s\n\n**t-v-Diagramm:** waagerecht t in s, senkrecht v in cm/s. Waagerechte Strecke bei +25 von 0 bis 2 s, bei 0 von 2 bis 3 s, bei −20 von 3 bis 5 s. Die Sprünge sind idealisiert, weil es Mittelwerte sind.\n\n**Tempo:** Die Hinfahrt ist im t-x-Diagramm steiler (Betrag der Steigung 25 gegen 20), also war sie schneller.\n\n**Messgrenze:**\n- Ablesungen x(0,5 s) = 22 ± 0,5 cm und x(1,0 s) = 35 ± 0,5 cm: Δx = 13 ± 1 cm, also v = 26 ± 2 cm/s.\n- x(1,0 s) = 35 ± 0,5 cm und x(1,5 s) = 47 ± 0,5 cm: v = 24 ± 2 cm/s.\n\nDie Bereiche (24 bis 28 und 22 bis 26 cm/s) überlappen. Ich kann also nicht sagen, ob das Auto dort wirklich langsamer wurde.\nÜber die ganzen 2 s gilt: hin 25 ± 0,5 cm/s, zurück 20 ± 0,5 cm/s (nur Ortsfehler). Auch mit ±2 Bildern bei der Dauer bleiben etwa 23,7 bis 26,4 und 18,9 bis 21,2 cm/s. Der Unterschied ist also echt.\n\n## B. Ruhige Kamerafahrt\n\n**Diagramm:** waagerecht t in s, senkrecht x in cm, Punkte (0|57), (2|38), (3|27), (5|6), jeweils mit Fehlerbalken ±1 cm. Sie liegen fast auf einer fallenden Geraden.\n\n**Prüfung:** Es muss eine Gerade durch alle vier Balken geben. Für jedes Punktepaar berechne ich die erlaubten Steigungen in cm/s:\n\n| Paar (Zeiten) | 0–2 | 0–3 | 0–5 | 2–3 | 2–5 | 3–5 |\n|---|---|---|---|---|---|---|\n| von | −10,5 | −10,67 | −10,6 | −13 | −11,33 | −11,5 |\n| bis | −8,5 | −9,33 | −9,8 | −9 | −10 | −9,5 |\n\nGemeinsam ist **−10,5 bis −10 cm/s**. Beispiel: x = 57,5 cm − 10,2 cm/s · t ergibt 57,5 / 37,1 / 26,9 / 6,5 cm, alle innerhalb ±1 cm.\n\nEine gleichförmige Fahrt **passt** also. Die Kamera fährt dann mit 10 bis 10,5 cm/s nach links (Minuszeichen).\nZwischen den Messzeiten weiß ich nichts sicher. Die Gerade ist nur ein passendes Modell, die Kamera könnte dazwischen ruckeln oder kurz anhalten.\n\n## C. Die Tachoanzeige fehlt\n\n- Mittlere Geschwindigkeit: (6 − 10) m / 4 s = **−1 m/s**\n- Bei 2 s (Tangente): (6,5 − 9,5) m / (3 − 1) s = **−1,5 m/s**\n- Tacho: **1,5 m/s** (Betrag, ohne Richtung)\n\nDie Gerade durch (0|10) und (4|6) (Sekante) hat die Steigung −1. Die Tangente in (2|8) fällt steiler. Bei 2 s war die Kamera also schneller als im Durchschnitt.\n\n**Nur aus den drei Punkten** kann ich die Anzeige nicht bestimmen. Sie liegen zwar auf einer Geraden, aber dazwischen sind viele Kurven möglich, mit verschiedenen Steigungen bei 2 s. Fest stehen nur die Orte zu diesen Zeiten und die mittleren Geschwindigkeiten: −1 m/s für 0–2 s, 2–4 s und 0–4 s.\n\n## D. Der Dreh\n\n**Diagramm:** v = 3 m/s von 0 bis 2 s, dann linear fallend bis −2 m/s bei 7 s, dann konstant bis 10 s. Die Nullstelle liegt bei 5 s (pro Sekunde 1 m/s weniger).\n\n**Flächen** zwischen Graph und Zeitachse (oberhalb positiv, unterhalb negativ):\n- 0–2 s, Rechteck: 3 m/s · 2 s = +6 m\n- 2–5 s, Dreieck: ½ · 3 s · 3 m/s = +4,5 m\n- 5–7 s, Dreieck: ½ · 2 s · (−2 m/s) = −2 m\n- 7–10 s, Rechteck: 3 s · (−2 m/s) = −6 m\n\nEinheit: m/s · s = m.\n\nΔx = 10,5 m − 8 m = +2,5 m\n**Start:** 1,5 m − 2,5 m = **−1,0 m** (1 m links vom Nullpunkt)\n**Umkehr:** bei **t = 5 s**, weil v dort das Vorzeichen wechselt. Ort: −1 m + 10,5 m = **9,5 m**.\n**Absperrung:** wird **nicht** erreicht, es bleiben 0,5 m.\n**Streckenzähler:** 10,5 m + 8 m = **18,5 m**, weil er Hin- und Rückweg beide positiv zählt (Beträge der Flächen).\nProbe: −1 + 6 + 4,5 − 2 − 6 = 1,5 m ✓\n\n## E. Am Schneidetisch\n\nPia zählt die **Bilder** (51), für die Zeitspanne zählen aber die **Abstände** dazwischen. Das sind 50. Also t = 50 · 1/25 s = **2,00 s**, ihr Eintrag ist um 0,04 s zu groß.\n2,04 s wären 51 Abstände, also die Zeit vom ersten bis zu einem 52. Aufnahmezeitpunkt. Es wäre auch die Abspieldauer, wenn jedes der 51 Bilder 1/25 s lang gezeigt wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 60 von 60 Punkten\n\nZum Bestehen waren 51 Punkte nötig. Das Ziel „Wo muss die Kamera starten?“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| A: Messung | 10/10 | Aufbau, Auflösungen, 11 eigene Wertepaare, Diagramm und eine Messgrenze an eigenen Ablesungen |\n| A: Geschwindigkeiten | 10/10 | Drei Mittelwerte mit Vorzeichen, Beträge, Vergleich über die Steigungen und Prüfung gegen die Messgenauigkeit |\n| B: Modell | 10/10 | Gemeinsamer Steigungsbereich, Kontrollgerade durch alle Fehlerbalken und die Grenze der Aussage zwischen den Messzeiten |\n| C: Tacho | 10/10 | Sekante, Tangente und Betrag sauber getrennt, mit Begründung, warum drei Punkte nicht reichen |\n| D: Dreh | 10/10 | Start bei −1,0 m, Umkehr bei 5 s an der Marke 9,5 m, Strecke 18,5 m, alles an den Flächen erklärt |\n| E: Schneidetisch | 10/10 | 50 Abstände statt 51 Bilder, und eine passende Deutung für 2,04 s |\n\n**Vergleich mit der Musterlösung**\n- **B:** Die Musterlösung zeigt nur eine passende Gerade mit −10 cm/s. Du hast den ganzen Bereich von −10,5 bis −10 cm/s bestimmt und gehst damit weiter.\n- **C bis E:** Deine Ergebnisse stimmen mit ihr überein.\n\n**Zwei Tipps, ohne Punktabzug**\n- **B:** Sag ausdrücklich, was „gleichförmig“ heißt: in gleichen Zeiten gleiche Ortsänderungen, also eine konstante Steigung.\n- **A:** Begründe kurz, warum du bei der Dauer mit ±2 Bildern rechnest. Sonst wirkt die Zahl gesetzt.\n\nIn dieser Einheit sind **5 Lernkarten** fällig, die ich dir zuerst vorschlage. Danach käme die Prüfung „Soll das Theater seine Heizung umbauen?“.\n\nIst es für dich in Ordnung, mit den Lernkarten weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+      "expectedStateVersion": 12,
+      "earnedPoints": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "97e8dd86-f012-5801-9629-b3778743eb42"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 27.9,
+    "learner": 33.1
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind geöffnet: **5 Karten** sind fällig. Bearbeite und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir „weiter“. Dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-motion-cart",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Soll das Theater seine Heizung umbauen?\n\nDas ist wieder eine Prüfung, diesmal mit **maximal 12 Punkten**. Du arbeitest allein und gibst alle Teile zusammen einmal ab.\n\n---\n\nDas Stadttheater überlegt, ob eine elektrische Wärmepumpe seinen alten Heizkessel ersetzen soll. Alle Daten sind erfunden. Die Emissionen sind in CO₂-Äquivalenten angegeben. Begründe deine Antworten und gib bei Rechnungen Einheiten an.\n\n### A. Ein Winter im Betrieb\nDas Haus braucht in einem Winter 48 MWh Heizwärme. Der Kessel macht 80 Prozent der Brennstoffenergie zu Heizwärme. Je MWh Brennstoff entstehen bei Bereitstellung und Verbrennung 240 kg Emissionen. Je MWh Strom entstehen bei Erzeugung und Verteilung 720 kg. Die Arbeitszahl der Wärmepumpe sagt, wie viel Heizwärme sie je MWh Strom liefert. In einem sehr kalten Winter ist sie 2,0, in einem milden 3,0.\n\nLege zuerst offen, auf welche gelieferte Menge du beide Heizungen beziehst und welche Emissionen du mitzählst. Ab welcher Arbeitszahl senkt der Wechsel die Emissionen des Betriebs? Was folgt daraus für die beiden Winter?\n\n### B. Die Rechnung im Rat\nDie Stadt kauft inzwischen anderen Strom. Im Betrieb spart die Wärmepumpe damit gegenüber einem neuen Kessel je nach Winter zwischen 3,6 t und 7,2 t. Der kleinere Wert gehört zu einem sehr kalten, der größere zu einem milden Winter. Bohrungen, neue Heizflächen und die Anlage selbst verursachen dafür einmalig 36 t mehr als ein neuer Kessel. Ein Ratsmitglied rechnet: „In der Mitte liegen 5,4 t im Jahr. Nach acht Wintern sind das 8 · 5,4 = 43,2 Tonnen, also mehr als 36. Nach acht Wintern ist die Wärmepumpe auf jeden Fall im Vorteil.“\n\nPrüfe Rechnung und Schluss. Ab wann ist der Vorteil sicher?\n\n### C. Die Nachbarschaft\nEin Probebetrieb zeigt, dass die Wärmepumpe den Saal auch bei starkem Frost warm hält. Die Nachbarschaft zweifelt daran nicht. Sie lehnt den Umbau trotzdem ab, weil die Anlage nachts zu hören wäre. Der Rat beschließt daraufhin, einen Wärmespeicher zu bauen, damit die Anlage nachts stillstehen kann. Das Geld dafür fehlt nun für die neue Probebühne der Jugendgruppe. Jetzt unterstützt die Nachbarschaft den Umbau. In der Zeitung steht: „Das Ergebnis des Probebetriebs ist jetzt besser belegt, denn mehr Menschen stimmen dem Umbau zu.“\n\nPrüfe den Satz. Erkläre dazu, was der Beschluss verändert hat und was gleich geblieben ist.\n\n### D. Deine Empfehlung\nEmpfiehl dem Rat, ob das Theater umbauen soll. Wäge mindestens einen Nutzen gegen eine Belastung aus diesem Fall ab und sage, wen beides trifft."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97e8dd86-f012-5801-9629-b3778743eb42"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "98e42cda-9e5d-5910-b2c0-3e631fd20c78"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Abgabe zu „Soll das Theater seine Heizung umbauen?“**\n\n## A. Ein Winter im Betrieb\n\n**Bezug:** Beide Heizungen liefern dieselbe Menge, nämlich **48 MWh Heizwärme** in einem Winter. Gezählt werden nur die Betriebsemissionen: beim Kessel Bereitstellung und Verbrennung des Brennstoffs, bei der Wärmepumpe Erzeugung und Verteilung des Stroms. Herstellung und Einbau sind nicht dabei.\n\n**Kessel:** Brennstoff = 48 MWh / 0,8 = 60 MWh. Emissionen = 60 MWh · 240 kg/MWh = 14 400 kg = **14,4 t**\n\n**Wärmepumpe:** Strom = 48 MWh / AZ. Emissionen = (48 / AZ) MWh · 720 kg/MWh = 34,56 t / AZ\n\n**Grenze:** 34,56 t / AZ = 14,4 t, also **AZ = 2,4**. Erst oberhalb von 2,4 sinken die Emissionen.\n\n- Sehr kalter Winter (AZ 2,0): 24 MWh Strom, 17,28 t, also **2,88 t mehr** als mit dem Kessel\n- Milder Winter (AZ 3,0): 16 MWh Strom, 11,52 t, also **2,88 t weniger**\n\nBei diesem Strom hängt es also vom Winter ab, ob der Wechsel hilft.\n\n## B. Die Rechnung im Rat\n\nHier gilt der andere Strom und der Vergleich mit einem *neuen* Kessel.\n\n8 · 5,4 t = 43,2 t ist richtig gerechnet, der Schluss „auf jeden Fall“ aber falsch. 5,4 t ist nur die Mitte zwischen den Randwerten. Niemand garantiert, dass die Winter im Schnitt so ausfallen.\n\n- Ungünstigster Fall: 8 · 3,6 t = 28,8 t. Das sind noch **7,2 t weniger als 36 t**, die Wärmepumpe ist dann im Nachteil.\n- Günstigster Fall: 36 / 7,2 = 5. Nach 5 Wintern kann schon Gleichstand sein.\n- Sicher: 36 / 3,6 = 10. **Nach 10 Wintern** ist mindestens Gleichstand erreicht, **ab dem 11. Winter** ist der Vorteil sicher (39,6 t > 36 t).\n\nDas gilt nur, wenn die Einsparung in jedem Winter im genannten Bereich bleibt (Strom, Anlage) und die Anlage so lange läuft.\n\n## C. Die Nachbarschaft\n\nDer Satz ist **falsch**. Ob die Anlage den Saal bei Frost warm hält, wird durch die Messung im Probebetrieb belegt, nicht durch Zustimmung. Die Nachbarschaft hat das Ergebnis auch nie bezweifelt, ihr ging es um den Lärm.\n\n**Verändert:** Es kommt ein Wärmespeicher dazu, die Anlage soll nachts stillstehen, die Jugendgruppe bekommt das Geld für die Probebühne nicht, und die Nachbarschaft stimmt jetzt zu.\n**Gleich geblieben:** die Messergebnisse des Probebetriebs und damit, wie gut sie belegt sind.\n\nAußerdem lief der Probebetrieb, bevor die Änderung beschlossen wurde. Ob der Saal auch mit Speicher und Nachtpause bei starkem Frost warm bleibt, muss man neu prüfen.\n\n## D. Meine Empfehlung\n\nIch empfehle den **Umbau, aber mit Bedingungen**.\n\n**Nutzen:** Mit dem neuen Strom spart das Theater im Betrieb 3,6 bis 7,2 t pro Winter gegenüber einem neuen Kessel. Die 36 t Mehraufwand sind spätestens nach 10 Wintern ausgeglichen. Das nützt der Allgemeinheit, vor allem den Jüngeren, die länger mit den Klimafolgen leben.\n**Belastung:** Die Jugendgruppe verliert vorerst ihre neue Probebühne, sie trägt also die Kosten des Lärmschutzes. Die Nachbarschaft könnte trotz Speicher tagsüber Geräusche hören.\n\nMir ist die dauerhafte Einsparung wichtiger als der Aufschub der Bühne. Das ist eine Wertung und folgt nicht allein aus den Zahlen.\n\n**Bedingungen:** Die Anlage läuft voraussichtlich deutlich länger als 10 Winter, der Betrieb mit Nachtpause wird bei Frost getestet, der Lärm wird gemessen, und die Jugendgruppe wird beteiligt und bekommt einen Ersatzraum und einen Termin für ihre Bühne.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. Die Prüfung „Soll das Theater seine Heizung umbauen?“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| A: Betrieb | 3/3 | Gleiche Heizwärme als Bezug, klare Bilanzgrenze, Grenze bei Arbeitszahl 2,4 und die Folgen für beide Winter |\n| B: Rechnung im Rat | 3/3 | „Auf jeden Fall“ mit acht sehr kalten Wintern widerlegt, Vorteil sicher ab dem 11. Winter |\n| C: Nachbarschaft | 3/3 | Zustimmung und Beleg sauber getrennt und den Zeitungssatz zurückgewiesen |\n| D: Empfehlung | 3/3 | Nutzen gegen Belastung abgewogen, Betroffene benannt und die Wertung als solche gekennzeichnet |\n\n**Vergleich mit der Musterlösung**\n- **A bis C:** Deine Ergebnisse stimmen mit ihr überein. Dein Hinweis, den Betrieb mit Speicher und Nachtpause neu zu testen, geht darüber hinaus.\n- **D:** Sie empfiehlt ebenfalls den Umbau und hält auch einen Aufschub für gut begründbar. Sie weist außerdem darauf hin, dass für die **Herstellung des Wärmespeichers** Angaben fehlen. In deinen „spätestens 10 Wintern“ ist er deshalb nicht sicher enthalten. Das wäre eine gute weitere Bedingung an den Rat gewesen, kostet aber keine Punkte.\n\nAls Nächstes sind **33 Lernkarten** dieser Einheit fällig, die ich dir zuerst vorschlage. Danach käme „Radialsymmetrische elektrische Felder beschreiben“.\n\nIst es für dich in Ordnung, mit den Lernkarten weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+      "expectedStateVersion": 19,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "97e8dd86-f012-5801-9629-b3778743eb42",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 33,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "98e42cda-9e5d-5910-b2c0-3e631fd20c78"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 14.9,
+    "learner": 16.1
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind geöffnet: **33 Karten** sind fällig. Bearbeite und bewerte sie direkt in der Kartenansicht. Du musst nicht alle auf einmal schaffen.\n\nWenn du zurückkommst, schreib mir „weiter“. Dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-e2",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 33
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 33,
+    "storedRatings": 33,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Radialsymmetrische elektrische Felder beschreiben\n\n**Die Kernidee:** Um eine geladene Kugel ist der Raum in einem besonderen Zustand. Bringst du eine kleine Probeladung q dorthin, wirkt auf sie eine Kraft. Diesen Zustand nennt man **elektrisches Feld**. Seine Stärke ist die Kraft je Ladung:\n\n$$\\vec E = \\frac{\\vec F_{el}}{q} \\quad \\text{in N/C}$$\n\n*Beispiel:* Wirken auf +5 nC an einem Ort 35 nN nach rechts, beträgt die Feldstärke dort 7 N/C nach rechts.\n\n**Die Form des Feldes:** Ist die Ladung kugelsymmetrisch verteilt, zeigt das Feld außerhalb radial: bei positiver Quelle nach außen, bei negativer nach innen. Feldlinien geben die Kraftrichtung auf eine positive Probe an. Je dichter sie liegen, desto stärker ist das Feld.\n\n**Warum wird es nach außen schwächer?** Denk dir Kugelflächen um die Quelle. Durch jede gehen dieselben Linien, aber die Flächen werden nach außen größer.\n\n## Probier es selbst: Die Lücke im Bild\n\nEine einzelne negative Kugel ist gleichmäßig geladen. Außerhalb, im Mittelpunktabstand 11 cm, beträgt die Feldstärke 54 N/C. Ein zweiter Punkt liegt dreimal so weit vom Mittelpunkt entfernt in einer Lücke zwischen gezeichneten Feldlinien.\n\n1. Bestimme Richtung und Stärke des Feldes dort und begründe beides.\n2. Folgt ein seitlich gestartetes Teilchen einer dieser Linien?\n3. An den ersten Punkt bringst du eine kleine Probeladung von +2 nC, danach ersetzt du sie durch eine doppelt so große. Was wird aus der Kraft, was aus der Feldstärke? Gib für beide Proben die Werte an.\n4. Was bleibt an diesem Ort, wenn du die Probe wegnimmst? Erkläre damit in eigenen Worten, was ein elektrisches Feld ist.\n\nDu kannst auch erst nachfragen, wenn etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "98e42cda-9e5d-5910-b2c0-3e631fd20c78"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1730c01d-8c85-57df-b031-c11e2a0511b1"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 21.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Richtung und Stärke bei 33 cm**\n- Das Feld zeigt radial **nach innen**, zum Kugelmittelpunkt, weil die Kugel negativ ist und eine positive Probe angezogen würde.\n- Durch jede gedachte Kugelfläche gehen gleich viele Linien, und die Fläche wächst mit r². Bei dreifachem Abstand ist sie 9-mal so groß, also E = 54 N/C / 9 = **6 N/C**.\n- Die Lücke ändert nichts. Die Linien sind nur eine Auswahl im Bild, und das Feld ist auch dazwischen da.\n\n**2. Seitlich gestartetes Teilchen**\nNein, im Allgemeinen nicht. Die Feldlinie gibt nur die Richtung der Kraft an (bei negativer Ladung genau entgegengesetzt), nicht die Richtung der Geschwindigkeit. Das Teilchen behält seinen seitlichen Schwung und wird gleichzeitig radial abgelenkt, fliegt also eine gekrümmte Bahn.\n\n**3. Proben bei 11 cm**\n- +2 nC: F = q · E = 2 · 10⁻⁹ C · 54 N/C = **108 nN** nach innen, E = **54 N/C**\n- +4 nC: F = 4 · 10⁻⁹ C · 54 N/C = **216 nN** nach innen, E = **54 N/C**\n\nDie Kraft verdoppelt sich, die Feldstärke bleibt gleich, weil F/q dasselbe ergibt. Dabei nehme ich an, dass die Probe so klein ist, dass sie die Ladungsverteilung der Kugel nicht verschiebt.\n\n**4. Ohne Probe**\nEs bleibt das Feld: 54 N/C, nach innen. Ein elektrisches Feld ist eine Eigenschaft des Raums um eine Ladung. Es legt an jedem Ort fest, welche Kraft pro Ladung eine Probe dort erfahren *würde*, auch wenn gerade keine da ist.",
+   "coach": [
+    "**Alles richtig.** Du hast 6 N/C nach innen sauber mit den Kugelflächen begründet, Kraft und Feldstärke klar getrennt und das Feld treffend erklärt. Gut auch, dass du an die Rückwirkung der Probe auf die Kugel gedacht hast.\n\nEine Sache fehlt noch, nämlich die **Punktladung**:\n\nErsetze die Kugel durch eine winzige Ladung im früheren Kugelmittelpunkt. Sie trägt dieselbe Gesamtladung, ist aber jetzt **positiv**.\n\n- Wie sehen ihre Feldlinien aus, und wie groß und wohin gerichtet ist die Feldstärke bei 11 cm und bei 33 cm?\n- Vergleiche mit der Kugel: Was ist außerhalb gleich, was anders, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Punktladung (positiv, Betrag der Ladung wie bei der Kugel)**\n\n**Feldlinien:** Sie sind gerade, gleichmäßig in alle Richtungen verteilt und laufen radial von der Ladung **nach außen**. Im Raum sind sie nach allen Seiten verteilt, nicht nur in der Zeichenebene.\n\n**Feldstärke:**\n- bei 11 cm: **54 N/C nach außen**\n- bei 33 cm: 54 N/C / 3² = **6 N/C nach außen**\n\n**Vergleich mit der Kugel (außerhalb)**\n- **Gleich:** die Beträge, die radiale Form, die Liniendichte und die Abnahme mit 1/r². Eine kugelsymmetrisch verteilte Ladung wirkt außerhalb so, als säße sie ganz im Mittelpunkt. Durch jede Kugelfläche um die Ladung gehen bei gleichem Ladungsbetrag gleich viele Linien.\n- **Anders:** die Richtung. Sie zeigt jetzt nach außen statt nach innen, weil eine positive Probe von der positiven Ladung abgestoßen wird. Das liegt am Vorzeichen, nicht daran, dass die Ladung jetzt winzig ist.\n\nIm früheren Kugelinneren wäre es aber nicht gleich. Bei der Punktladung wird das Feld zur Mitte hin immer stärker. Bei der Kugel gilt das 1/r²-Gesetz dort nicht, und wie das Feld innen aussieht, hängt davon ab, wie die Ladung verteilt ist.",
+   "coach": [
+    "**Richtig, und damit sitzt das Ziel.** Ich habe „Radialsymmetrische elektrische Felder beschreiben“ als gemeistert gespeichert.\n\n- Du hast die Kugel außerhalb korrekt durch eine Punktladung im Mittelpunkt ersetzt.\n- Du hast Vorzeichen (Richtung) und Ausdehnung der Ladung sauber auseinandergehalten.\n- Dein Hinweis zum Inneren zeigt, dass du die Gültigkeitsgrenze kennst.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach käme „Superposition elektrischer Felder“.\n\nIst es für dich in Ordnung, mit der Lernkarte weiterzumachen, oder hast du noch Fragen zum Feld?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 6.3
+   }
+  }
+ ]
+}

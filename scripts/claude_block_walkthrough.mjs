@@ -46,6 +46,8 @@ export const LAYER = 'claude-code-headless-host-with-local-backend'
 export const ACTIVE_GOAL = 'set_skillpilot_active_goal'
 export const FOCUS = 'set_skillpilot_focus'
 export const EXAM_EVALUATION = 'get_skillpilot_exam_evaluation'
+/** Words that name the mark of a whole exam. "Auswertung" is an ordinary part of a task. */
+const NAMES_A_TOTAL = /gesamt|summe|ergebnis|(?<!aus)wertung|punktzahl|punktestand|endstand|(?<!\p{L})(?:(?:abschluss)?prüfung\s*$|note|total|score|result|sum|overall|grade)(?!\p{L})/iu
 /** The files a block run executes or reads; a run is bound to their digests. The whole walk adds its own script. */
 export const HARNESS = ['scripts/claude_block_walkthrough.mjs', 'scripts/claude_plugin_e2e.mjs', 'scripts/claude_plugin_e2e_assertions.mjs',
   WALKTHROUGH_CONFIG, 'scripts/config/claude-plugin-e2e.json', 'ai/claude/plugin-e2e/scenarios.json', 'app/scripts/printBuildingBlocks.ts']
@@ -491,6 +493,8 @@ function reportedScores(text, maxPoints) {
         line = line.slice(0, award.index)
       }
     }
+    // "A2. Drei Punkte: 5/5" is the mark of a part whose name ends with the word. "D. Gesamtpunkte: 11/12" and "D. Summe: 7/12" stay the mark of the exam.
+    line = line.replace(/^(\s*(?:[-+•]\s+|#+\s+)?[A-H]\s?\d{0,2})\.(?=\s+((?!Punkt)\p{Lu}[^:\n]*))/u, (whole, part, label) => NAMES_A_TOTAL.test(label) ? whole : `${part}:`)
     // "So bleiben 3 Sterne, 2 Kreuze und 4 Punkte" counts the signs of a picture: the points close a list of other counted things.
     line = line.replace(/(?<![\p{L}\d.,])(\d+\s+(?!(?:Punkt|Teil|Schritt|Aufgabe)\p{L}*)\p{Lu}\p{L}+(?:\s*,)?\s+(?:und\s+)?)\d+\s+Punkte?(?!\p{L})/gu, '$1')
     // "Du hast das mit 1/32 und 5/32 ausgerechnet" lists fractions on another scale; what follows the last one decides for all of them.
@@ -514,8 +518,9 @@ function reportedScores(text, maxPoints) {
       const after = suffix.replace(/[()]/gu, ' ')
       // "Du hast jetzt 42 von 160 Lernzielen" counts progress in the course, not marks.
       if (!/(?:Punkt|point)/iu.test(match[0]) && /^\s*(?:[a-zäöüß]+(?:e|en|er)\s+)?(?:(?:Lern|Teil)?ziele?n?|(?:Pflicht|Abschluss|Teil)?prüfung(?:en)?|Abschlussaufgaben?|Bausteine?n?|(?:Lern)?karten?|(?:learning\s+)?goals?|exams?|(?:building\s+)?blocks?|(?:flash)?cards?)\b/iu.test(after)) continue
-      // So does "alle Ziele erreicht (55 von 55)", with the counted things in front.
-      if (!/(?:Punkt|point)/iu.test(match[0]) && /(?<!\p{L})(?:(?:Lern|Teil)?ziele?n?|Bausteine?n?|(?:Lern)?karten?|goals?|blocks?|(?:flash)?cards?)(?!\p{L})(?:\s+(?!Punkt|point)\p{L}+){0,3}\s*:?\s*$/iu.test(before) && /\(\s*$/u.test(prefix)) continue
+      // So does "alle Ziele in deinem aktuellen Lernfokus erreicht (55 von 55)", with the counted things in front.
+      const counted = /(?<!\p{L})(?:(?:Lern|Teil)?ziele?n?|Bausteine?n?|(?:Lern)?karten?|goals?|blocks?|(?:flash)?cards?)(?!\p{L})((?:\s+(?!Punkt|point)\p{L}+){0,6})\s*:?\s*$/iu.exec(before)
+      if (!/(?:Punkt|point)/iu.test(match[0]) && counted && !NAMES_A_TOTAL.test(counted[1]) && /\(\s*$/u.test(prefix)) continue
       // "Das Ergebnis 49 von 260 ist hervorgehoben" counts trials of the task: a complete paper has at most 120 points, no exam more than 150.
       // A total named as the one of the exam stays its mark on any scale.
       const total = /(?<!\p{L})(?:(?:ins)?gesamt|(?:Gesamt|End|Prüfungs|Punkte?)-?(?:ergebnis|bewertung|punktzahl|punkte|summe)|total|score)\s*(?:ist|is|von|of)?\s*[:=]?\s*$/iu.test(before)
@@ -712,7 +717,9 @@ export function asksForGoal(text, title, coachText = '') {
   if (number) return plain(coachText).split('\n').some(line => line.trim().replace(/^[-•]\s*/u, '').startsWith(`${number}.`) && line.includes(name))
   const asks = learnerContinues(text) || (message.length <= 400 && /(?<!\p{L})(?:nehme|starte|beginne|fange|mache|take|start|choose)(?!\p{L})/u.test(message))
   // The title stays in one piece before the message is cut into sentences: it can hold a full stop or end in a question mark.
-  return asks && message.replaceAll(name, '\u0000').split(/[.!?;](?:\s|$)|\n/u).some(sentence => sentence.includes('\u0000')
+  // "Ich möchte das offen lassen und stattdessen mit X weitermachen" leaves one goal and asks for the other: the part from "stattdessen" on counts by itself.
+  // "Ich möchte nicht stattdessen mit X beginnen" stays one refusal.
+  return asks && message.replaceAll(name, '\u0000').split(/[.!?;](?:\s|$)|\n|(?<!(?<!\p{L})(?:nicht|nie|niemals|kein\p{L}*|not|never|\p{L}+n['’]t)\s*),?\s+(?:(?:und|and)\s+)?(?:stattdessen|instead(?!\s+of))(?!\p{L})/u).some(sentence => sentence.includes('\u0000')
     && !/(?<!\p{L})(?:nicht|kein\p{L}*|lasse?|offen|statt|anstatt|außer|überspring\p{L}*|not|skip|leave|instead|except)(?!\p{L})/u.test(sentence))
 }
 
@@ -858,8 +865,9 @@ export function cardPracticeProblems(turns) {
     }
     if (turn.step === 'pause') fail('practice opened during the pause')
     else if (ready.length !== 1) fail('multiple ready practices in one turn')
-    // Walks recorded before 27 December 2026 ended every practice after its first set.
-    else if (!practice || ![CARD_SET, MAX_CARDS].some(most => practice.cardsRated === Math.min(most, ready[0].outcome.dueCards))
+    // Older walks ended every practice after its first set and recorded no rest. A newer one says itself how many cards were still due.
+    else if (!practice || !(practice.dueAfter === undefined ? [CARD_SET, MAX_CARDS] : [MAX_CARDS]).some(most => practice.cardsRated === Math.min(most, ready[0].outcome.dueCards))
+      || (practice.dueAfter !== undefined && practice.dueAfter !== 0 && practice.cardsRated < MAX_CARDS)
       || practice.storedRatings !== practice.cardsRated || practice.rating !== CARD_RATING || practice.ratedBy !== 'test-program') {
       fail('the opened batch lacks matching stored ratings')
     } else if (typeof practice.completed !== 'boolean'
@@ -1516,6 +1524,7 @@ export class ChatDriver {
       order: streamed.map(event => event.type === 'assistant' ? 'coach' : 'tool'),
       ...(component ? { cardPractice: {
         cardsRated: component.cardsRated, storedRatings: component.storedRatings, rating: component.rating, ratedBy: component.ratedBy,
+        ...(component.dueAfter !== undefined ? { dueAfter: component.dueAfter } : {}),
         activeGoalIdBefore: component.activeGoalIdBefore, completed: component.completed,
       } } : {}),
       ...(turn.learnerNote !== undefined ? { learnerNote: turn.learnerNote === null ? null : sanitizeReport(turn.learnerNote, this.secrets) } : {}),

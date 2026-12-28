@@ -1580,7 +1580,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
             for key, former, title in renamed:
                 for row in walk(original['rootNodes']):
                     if 'children' in row and row['id'].endswith(key):
-                        row['label'] = row['label'].replace(title, former)
+                        # One title can contain the other, for example without a former suffix. The longer match is the one it has.
+                        if title == max((t for t in (former, title) if t in row['label']), key=len, default=None):
+                            row['label'] = row['label'].replace(title, former)
             self.assertEqual(hashlib.sha256(encode(original).encode()).hexdigest(), digest, path)
             places_by_view[view['viewId']] = authored_places(before_physics, published)
         rows = [row for values in policy['views'].values() for row in values]

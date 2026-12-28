@@ -176,10 +176,12 @@ class CourseTaskScopeIntegrationTest {
                 assertThat(learnerService.resolveLearningPlanGoalIds(id, subject, List.of(block)))
                         .contains(closingExam, "5476480f-7ff2-529f-aade-968198c782a9").doesNotContain(oldTask);
             } else if (PHYSICS.equals(subject) && "LK".equals(course)) {
-                String closingExam = "0431e342-b9d3-5167-b6db-a3a8e124c82e";
+                String closingExam = "f1033521-8bff-5fbc-8a83-1f985f7eac96";
                 String block = "composition:" + review.views().get(stage) + ":structure:a204357f-627b-5886-b05f-fe1f649714ae";
-                assertThat(learningScope(id).seedAtomicGoalIds()).contains(closingExam);
-                assertThat(targets(id)).contains(closingExam)
+                // This closing exam also builds on a goal of an earlier block that belongs to both courses.
+                String unequalStars = "306c6c2f-8a81-5968-82b9-4ccf08d5609d";
+                assertThat(learningScope(id).seedAtomicGoalIds()).contains(closingExam, unequalStars);
+                assertThat(targets(id)).contains(closingExam, unequalStars)
                         .doesNotContain("dfeda6e5-3256-557c-a706-bec0d0c89ff4", "092017a7-1ce1-54b7-a14c-1658b72d70a7");
                 assertThat(learnerService.resolveLearningPlanGoalIds(id, subject, List.of(block)))
                         .contains(closingExam, "6a73cacc-e86d-5248-a180-fd3da8454b0f", "3a4b2f86-5c59-5429-8fb4-75d9b2589cb5");
@@ -961,11 +963,13 @@ class CourseTaskScopeIntegrationTest {
         List<SrsCard> cards = deckCards(target, deck);
         SrsCardRelease counting = ReflectionTestUtils.invokeMethod(target, "deckCardRelease", projection, deck, SrsCardRelease.all());
         List<SrsCard> counted = counting.countedCards(cards);
-        // Measured on 24 December 2026: 12 of the deck's 18 cards count for the Grundkurs; the deck stays completable.
-        // The cards c17 and c18 belong to goals outside the Hessian course, so they are neither asked nor counted.
-        Set<String> outsideHesse = Set.of("physics_q2_c17", "physics_q2_c18");
-        assertThat(cards).hasSize(18);
-        assertThat(counted).hasSize(12);
+        // Counted against the Hessian views on 28 December 2026: 20 of the deck's 46 cards count for the Grundkurs; the deck
+        // stays completable. Fourteen cards belong to goals outside the Hessian course, so they are neither asked nor counted.
+        Set<String> outsideHesse = Set.of("physics_q2_c17", "physics_q2_c18", "physics_q2_c19", "physics_q2_c22",
+                "physics_q2_c24", "physics_q2_c25", "physics_q2_c35", "physics_q2_c38", "physics_q2_c39", "physics_q2_c40",
+                "physics_q2_c42", "physics_q2_c49", "physics_q2_c50", "physics_q2_c51");
+        assertThat(cards).hasSize(46);
+        assertThat(counted).hasSize(20);
         Set<String> countedOrigins = ReflectionTestUtils.invokeMethod(target, "countedCardOriginGoals", projection);
         for (SrsCard card : cards) {
             if (counted.contains(card) || outsideHesse.contains(card.id())) continue;
@@ -984,7 +988,68 @@ class CourseTaskScopeIntegrationTest {
         // The Leistungskurs counts every card of a goal that Hesse teaches.
         Object advanced = projection(learner(PHYSICS, "DE-HE", "SekII", null, "LK"));
         SrsCardRelease all = ReflectionTestUtils.invokeMethod(target, "deckCardRelease", advanced, deck, SrsCardRelease.all());
-        assertThat(all.countedCards(cards)).hasSize(16);
+        assertThat(all.countedCards(cards)).hasSize(32);
+    }
+
+    @Test
+    void aDeckAsksOnlyCardsWhoseGoalTheCourseTeaches() throws Exception {
+        // 27 December 2026: many views still list the preparations of a task that is no target of their course, for
+        // example the final stages of stars. Such a goal is never learned there, so its cards were released untaught.
+        String stars = "69280706-5af6-5788-85b7-93287c2ffe74";
+        Object target = AopTestUtils.getUltimateTargetObject(learnerService);
+        Map<String, List<String>> decksOf = Map.of(
+                PHYSICS, List.of("d01eab0c-35d5-5b3f-b683-4e591dc19b00", "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+                        "69f0038a-6e2b-55b5-8ff0-d2ea8852e793", Q2_DECK, "341ec911-6624-529c-8799-b5a5113ee907",
+                        "266b6cf8-d49d-5197-862c-9998fcf179a5"),
+                MATHEMATICS, List.of("4eefbd04-9e49-41ea-a087-9ad6ac71ec5a", "77259806-add7-5fcb-b89c-376e1b0c88d6",
+                        "ca708087-71f8-5fae-91c5-b80721a4208f", "bd55594a-3e06-5097-8324-4f2f1349fd2a",
+                        "ffbdd7a9-45c6-54f1-988c-58256ca05eeb"));
+        List<String> untaught = new java.util.ArrayList<>();
+        for (String subject : List.of(PHYSICS, MATHEMATICS)) {
+            for (String land : List.of("DE-NW", "DE-HE", "DE-BY", "DE-SN")) {
+                for (String course : List.of("GK", "LK")) {
+                    Object projection = projection(learner(subject, land, "CrossStage", null, course));
+                    Set<String> targets = invoke(projection, "targetGoalIds");
+                    Set<String> taught = ReflectionTestUtils.invokeMethod(target, "countedCardOriginGoals", projection);
+                    assertThat(taught.contains(stars)).as("%s %s", land, course)
+                            .isEqualTo(subject.equals(PHYSICS) && land.equals("DE-BY") && course.equals("GK"));
+                    for (String id : decksOf.get(subject)) {
+                        if (!targets.contains(id)) continue;
+                        LearningGoal deck = landscapes.getGoalDefinition(id);
+                        deckCardRelease(target, projection, deck, SrsCardRelease.all()).countedCards(deckCards(target, deck))
+                                .stream().filter(card -> card.understandingGoalIds().stream().noneMatch(taught::contains))
+                                .forEach(card -> untaught.add(land + " " + course + " " + card.id()));
+                    }
+                }
+            }
+        }
+        assertThat(untaught).isEmpty();
+    }
+
+    @Test
+    void everyDeckOfferedInALandKeepsACardThatCounts() throws Exception {
+        // A deck without a counted card could never be passed, and one that was passed before would open again.
+        Object target = AopTestUtils.getUltimateTargetObject(learnerService);
+        List<String> empty = new java.util.ArrayList<>();
+        int measured = 0;
+        for (String subject : List.of(PHYSICS, MATHEMATICS)) {
+            for (String land : List.of("DE-BB", "DE-BE", "DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-HH", "DE-MV",
+                    "DE-NI", "DE-NW", "DE-RP", "DE-SH", "DE-SL", "DE-SN", "DE-ST", "DE-TH")) {
+                for (String course : List.of("GK", "LK")) {
+                    Object projection = projection(learner(subject, land, "CrossStage", null, course));
+                    Set<String> targets = invoke(projection, "targetGoalIds");
+                    for (String id : targets) {
+                        LearningGoal deck = landscapes.getGoalDefinition(id);
+                        if (deck == null || !CompletionProfileCompiler.isMemory(deck)) continue;
+                        measured++;
+                        if (deckCardRelease(target, projection, deck, SrsCardRelease.all())
+                                .countedCards(deckCards(target, deck)).isEmpty()) empty.add(land + " " + course + " " + id);
+                    }
+                }
+            }
+        }
+        assertThat(measured).isGreaterThan(200);
+        assertThat(empty).isEmpty();
     }
 
     @Test

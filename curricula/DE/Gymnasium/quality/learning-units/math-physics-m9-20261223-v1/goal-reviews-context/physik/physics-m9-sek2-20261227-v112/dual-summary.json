@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:f4cd1cff1545b150b1ba82dceda6f62c6e900c630a92f92ac3dfa4bd85228ef9",
+  "reviewInputFingerprint": "sha256:efff54bec72502f1687de5ce52b14f3c359c36d75537ea0a73031e3d807030ea",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "physics-m9-sek2-20261227-v112-a",
+      "roundId": "physics-m9-sek2-20261227-v112-first-pass-a",
+      "independenceGroupId": "physics-m9-sek2-20261227-v112-independent-a",
+      "runIds": [
+        "physics-m9-sek2-20261227-v112-first-pass-a.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::gpt-6.2-sol::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "physics-m9-sek2-20261227-v112-b",
+      "roundId": "physics-m9-sek2-20261227-v112-first-pass-b",
+      "independenceGroupId": "physics-m9-sek2-20261227-v112-independent-b",
+      "runIds": [
+        "physics-m9-sek2-20261227-v112-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::gpt-6.2-astra::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI Codex"
+    ],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "8ac61062-f63e-5935-96ae-84014906c368",
+      "firstRecordId": "physics-m9-sek2-20261227-v112-first-pass-a.batch-001-codex-8ac61062-f63e-5935-96ae-84014906c368",
+      "secondRecordId": "physics-m9-sek2-20261227-v112-first-pass-b.batch-001-codex-8ac61062-f63e-5935-96ae-84014906c368",
+      "firstRunId": "physics-m9-sek2-20261227-v112-first-pass-a.batch-001-codex",
+      "secondRunId": "physics-m9-sek2-20261227-v112-first-pass-b.batch-001-codex",
+      "firstDecision": "revise",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

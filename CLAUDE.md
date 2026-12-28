@@ -33,8 +33,8 @@ Mathematics, Physics, Chemistry and Biology go to **M9 as whole courses**: grade
 and LK, each without a Land. The orders are the GitHub issues #668 (Chemistry), #669 (Biology), #670 (Mathematics)
 and #671 (Physics). Read the issue of your subject completely, then its working plan:
 [Chemistry](docs/dev/m9-chemie.md), [Biology](docs/dev/m9-biologie.md),
-[Mathematics and Physics](docs/dev/m9-mathematik-physik.md). In Mathematics all three courses have M8 and M9
-(27 December 2026).
+[Mathematics and Physics](docs/dev/m9-mathematik-physik.md). In Mathematics and Physics all three courses have M8
+and M9 (28 December 2026).
 
 **Finished as whole courses:** Chemistry (27 December 2026) and Biology (27 December 2026). A change of a title,
 question, place, order or prerequisite there takes M8 and M9 back. Renew both readings and the run through the

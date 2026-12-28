@@ -6,22 +6,26 @@
       "goalId": "3aaac6ad-948e-502a-9d49-ce40db0f2ca3",
       "de": {
         "title": "Nach dem Ausschalten",
-        "prompt": "An einem einzelnen passiven Modellabschnitt wird der zusätzliche Strom abgeschaltet. Die Spannungsänderung gegenüber der Ruhe sinkt mit einer Zeitkonstante von 4 ms von 12 mV auf null. Wie viel bleibt nach 8 ms übrig und warum wird die Kurve immer flacher?",
-        "hint": "Welche Spannung treibt den Strom durch den Leckwiderstand, während der Kondensator Ladung abgibt?",
-        "solution": "Nach dem Ausschalten entlädt sich der Kondensator über den Leckwiderstand. Mit der Spannung nimmt auch der Strom ab. Der Kondensator gibt pro Millisekunde immer weniger Ladung ab. Nach zwei Zeitkonstanten bleiben $U(8\\,\\mathrm{ms})=12\\,\\mathrm{mV}\\cdot e^{-8/4}$ übrig, also rund 1,62 mV.",
+        "prompt": "An einem einzelnen passiven Modellsegment wird ein Strom abgeschaltet. $U$ ist die Abweichung vom Ruhewert. Alle Werte sind erfunden.\n\n**a)** Beim Abschalten ist $U=12\\,\\mathrm{mV}$. Die Zeitkonstante beträgt $4{,}0\\,\\mathrm{ms}$. Wie groß ist $U$ nach $8{,}0\\,\\mathrm{ms}$?\n\n**b)** Erkläre mit dem Strom durch den Membranwiderstand, warum die Kurve immer flacher wird.\n\n**c)** Ein anderes einzelnes Segment zeigt beim Abschalten $15\\,\\mathrm{mV}$ und $3{,}0\\,\\mathrm{ms}$ später $6{,}0\\,\\mathrm{mV}$. Gib eine Gleichung für $U(t)$ an und berechne den Wert nach $6{,}0\\,\\mathrm{ms}$.\n\n**d)** In einer Kette fließt lange ein konstanter Strom in das Segment P. Dann zeigt P $12\\,\\mathrm{mV}$ und das entferntere Segment Q $8{,}0\\,\\mathrm{mV}$. Nun wird abgeschaltet. $4{,}0\\,\\mathrm{ms}$ später zeigt Q noch $2{,}0\\,\\mathrm{mV}$. Jemand sagt: „Von P nach Q bleibt nur ein Sechstel des Signals.“ Finde den Fehler. Gib den Bruchteil für die räumliche Abschwächung im Endzustand und den Bruchteil für das zeitliche Abklingen an Q an.",
+        "hint": "Frage dich zuerst, wie viele Zeitkonstanten vergangen sind. Achte in d) darauf, was sich zwischen zwei Messwerten ändert: der Ort, die Zeit oder beides.",
+        "solution": "**a)** Es sind zwei Zeitkonstanten vergangen. Damit ist $U=12\\,\\mathrm{mV}\\cdot e^{-8{,}0/4{,}0}\\approx1{,}6\\,\\mathrm{mV}$.\n\n**b)** Der Kondensator entlädt sich über den Membranwiderstand. Der Strom ist $I=U/R_\\mathrm m$. Sinkt $U$, sinkt auch dieser Strom. Der Kondensator verliert dann je Millisekunde weniger Ladung. Deshalb nimmt die Spannung immer langsamer ab.\n\n**c)** Nach $3{,}0\\,\\mathrm{ms}$ ist der Bruchteil $6{,}0/15=0{,}40$ übrig. Also gilt $U(t)=15\\,\\mathrm{mV}\\cdot0{,}40^{t/(3{,}0\\,\\mathrm{ms})}$. Nach $6{,}0\\,\\mathrm{ms}$ sind es $15\\,\\mathrm{mV}\\cdot0{,}40^2=2{,}4\\,\\mathrm{mV}$.\n\n**d)** Der Vergleich von $12\\,\\mathrm{mV}$ mit $2{,}0\\,\\mathrm{mV}$ ändert Ort und Zeit zugleich. Für die räumliche Abschwächung vergleichst du beide Orte im Endzustand vor dem Abschalten: $8{,}0/12=2/3$. Für das zeitliche Abklingen vergleichst du denselben Ort Q zu zwei Zeiten: $2{,}0/8{,}0=1/4$. Das Sechstel ist das Produkt $2/3\\cdot1/4=1/6$ und vermischt beide Wirkungen.",
         "evidenceCriteria": [
-          "Die Rechnung setzt die verstrichene Zeit ins Verhältnis zur Zeitkonstante und bestimmt die verbleibende Spannung.",
-          "Die Erklärung verbindet die flacher werdende Kurve mit dem sinkenden Entladestrom."
+          "Setze die vergangene Zeit ins Verhältnis zur Zeitkonstante und berechne die übrige Spannung.",
+          "Erkläre das Abflachen mit dem sinkenden Entladestrom.",
+          "Stelle aus zwei Messwerten eine Exponentialgleichung auf.",
+          "Trenne den Vergleich zweier Orte vom Vergleich zweier Zeiten."
         ]
       },
       "en": {
         "title": "After switching off",
-        "prompt": "The extra current at a single passive model segment is switched off. The voltage change from rest decays from 12 mV towards zero with a time constant of 4 ms. How much remains after 8 ms and why does the curve become flatter?",
-        "hint": "What voltage drives the current through the leakage resistor as the capacitor loses charge?",
-        "solution": "After switch-off the capacitor discharges through the leakage resistor. As the voltage falls, so does the current. The capacitor releases less and less charge per millisecond. After two time constants the remaining voltage is $U(8\\,\\mathrm{ms})=12\\,\\mathrm{mV}\\cdot e^{-8/4}$, about 1.62 mV.",
+        "prompt": "A current into a single passive model segment is switched off. $U$ is the deviation from the resting value. All values are invented.\n\n**a)** At switch-off $U=12\\,\\mathrm{mV}$. The time constant is $4.0\\,\\mathrm{ms}$. What is $U$ after $8.0\\,\\mathrm{ms}$?\n\n**b)** Use the current through the membrane resistance to explain why the curve becomes flatter and flatter.\n\n**c)** A different single segment reads $15\\,\\mathrm{mV}$ at switch-off and, $3.0\\,\\mathrm{ms}$ later, $6.0\\,\\mathrm{mV}$. Give an equation for $U(t)$ and calculate the value after $6.0\\,\\mathrm{ms}$.\n\n**d)** In a chain, a constant current flows into segment P for a long time. P then reads $12\\,\\mathrm{mV}$ and the more distant segment Q reads $8.0\\,\\mathrm{mV}$. Now the current is switched off. After $4.0\\,\\mathrm{ms}$ the reading at Q is down to $2.0\\,\\mathrm{mV}$. Someone says: “Only one sixth of the signal is left on the way from P to Q.” Find the mistake. Give the fraction that describes the spatial attenuation in the final state and the fraction that describes the decay over time at Q.",
+        "hint": "First ask yourself how many time constants have passed. In d), look at what changes between two readings: the place, the time or both.",
+        "solution": "**a)** Two time constants have passed. Hence $U=12\\,\\mathrm{mV}\\cdot e^{-8.0/4.0}\\approx1.6\\,\\mathrm{mV}$.\n\n**b)** The capacitor discharges through the membrane resistance. The current is $I=U/R_\\mathrm m$. As $U$ falls, so does this current. The capacitor then loses less charge per millisecond. The voltage therefore falls more and more slowly.\n\n**c)** After $3.0\\,\\mathrm{ms}$ the fraction $6.0/15=0.40$ is left. So $U(t)=15\\,\\mathrm{mV}\\cdot0.40^{t/(3.0\\,\\mathrm{ms})}$. After $6.0\\,\\mathrm{ms}$ the value is $15\\,\\mathrm{mV}\\cdot0.40^2=2.4\\,\\mathrm{mV}$.\n\n**d)** Comparing $12\\,\\mathrm{mV}$ with $2.0\\,\\mathrm{mV}$ changes place and time at once. For the spatial attenuation you compare the two places in the final state before switch-off: $8.0/12=2/3$. For the decay over time you compare the same place Q at two times: $2.0/8.0=1/4$. The one sixth is the product $2/3\\cdot1/4=1/6$ and mixes the two effects.",
         "evidenceCriteria": [
-          "The calculation relates elapsed time to the time constant and determines the remaining voltage.",
-          "The explanation connects the flattening of the curve with the decreasing discharge current."
+          "Relate the elapsed time to the time constant and calculate the remaining voltage.",
+          "Explain the flattening by the falling discharge current.",
+          "Set up an exponential equation from two readings.",
+          "Separate the comparison of two places from the comparison of two times."
         ]
       }
     }

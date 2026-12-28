@@ -1,0 +1,994 @@
+{
+ "schemaVersion": 1,
+ "kind": "whole-course-chat-part",
+ "criterion": "walk",
+ "part": "Q1-Q2",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "lk",
+ "contentSha256": "sha256:45ffb06eae94f4ca023099395414c64cedbee5a8da26f883de25b8aca56bf299",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "from": "Q1",
+ "to": "Q2",
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:45ffb06eae94f4ca023099395414c64cedbee5a8da26f883de25b8aca56bf299"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; no learning focus set; an experiment it reports was not carried out",
+  "restoredResults": 408,
+  "restored": "a signed backup with learning results only: everything the course teaches before this part",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every task and goal; a goal outside the seam that it cannot finish in chat it leaves open",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+  "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "693647d2-6a90-5821-b050-8a025022e717",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 6
+  },
+  "assessment": {
+   "observed": true
+  },
+  "feedback": {
+   "observed": true
+  },
+  "nextStep": {
+   "observed": true,
+   "goalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+   "title": "Momentane resultierende Kraft aus der Steigung im Impuls-Zeit-Diagramm bestimmen",
+   "turn": 9,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true,
+   "learned": [
+    {
+     "goalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+     "title": "Momentane resultierende Kraft aus der Steigung im Impuls-Zeit-Diagramm bestimmen",
+     "savedInTurn": 11
+    }
+   ]
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+     "title": "Momentane resultierende Kraft aus der Steigung im Impuls-Zeit-Diagramm bestimmen",
+     "savedInTurn": 11
+    }
+   ]
+  }
+ },
+ "tasks": [
+  {
+   "taskId": "693647d2-6a90-5821-b050-8a025022e717",
+   "title": "Magnetfelder mit dem Hall-Effekt messen",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ad88d29fccc28def423521ae144d95ea771723f6561dd55adbfeac16aee41554",
+    "rubricRevision": "sha256:945b3167699055f782ba735ea261d836c2d9e1a396da0ebe6fef2f1ec51cea5e",
+    "fingerprint": "sha256:c3770be644a167e20a81bf77e64044fe05e70474276821cf457c82bbd435ba9a",
+    "passedAt": "2026-12-28T01:20:18.603146Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 6,
+   "taskCoverage": 1,
+   "handedInTurn": 7,
+   "evaluatedInTurn": 7,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 7,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": [],
+   "transition": {
+    "toGoalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+    "toTitle": "Momentane resultierende Kraft aus der Steigung im Impuls-Zeit-Diagramm bestimmen",
+    "to": {
+     "block": "total-momentum-during-a-collision",
+     "unitId": "e7d0ec49-eeb6-561c-9f19-a4f4057d5dbf"
+    },
+    "turn": 9,
+    "by": "coach",
+    "chosenBy": "learner in chat",
+    "holds": true
+   }
+  }
+ ],
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 5
+  },
+  {
+   "turn": 6,
+   "goalId": "693647d2-6a90-5821-b050-8a025022e717",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T01:17:31.276Z",
+   "endedAt": "2026-12-28T01:21:17.157Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "693647d2-6a90-5821-b050-8a025022e717": "Was misst die Sonde am Magnetverschluss?",
+  "d848a3f7-b4a8-51f4-8488-709ed645a82e": "Eine Bewegung vorhersagen: der rollende Wagen",
+  "eb19a416-1df6-5016-b7ef-1f0b99d42c46": "Wo muss die Kamera starten?",
+  "059c1adc-e4d2-5222-a923-15abc417d59f": "Momentane resultierende Kraft aus der Steigung im Impuls-Zeit-Diagramm bestimmen",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase",
+  "69f0038a-6e2b-55b5-8ff0-d2ea8852e793": "Lernkarten - Q1",
+  "a522c8c0-f3a4-5568-acae-3010ed9feb87": "Bewegungsinduktion und Ladungstrennung",
+  "f524f05c-4456-4fc3-a1f7-f40741fc1f16": "Impulserhaltung aus Newtonschen Axiomen (LK)"
+ },
+ "cost": {
+  "coachUsd": 0.7929,
+  "learnerUsd": 0.1389,
+  "totalUsd": 0.9318
+ },
+ "transcriptFile": {
+  "file": "tmp/claude-block-walkthrough/walks/physik-lk-q1-q2/manual/walk-manual-transcript-12.json",
+  "finalSha256": "sha256:b232d7af4b6db9c90d58f283dd87aac7c1b0f8e4cb64b082c690d65b450393fd",
+  "sha256": "sha256:b4afe0da8b322706ccf9e3f5ca0f314757cb3d7a7e97e1bf87e23d3f721c8788",
+  "bytes": 69854,
+  "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+ },
+ "startedAt": "2026-12-28T01:17:31.276Z",
+ "finishedAt": "2026-12-28T01:21:17.157Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Ich habe dein nächstes Lernziel ausgewählt und starte jetzt den Einstieg.\n\n**Dein aktives Lernziel: Eine Bewegung vorhersagen: der rollende Wagen**\n\nStell dir vor: Ein Wagen rollt neben einem Maßband. Du schaust kurz weg. Danach steht er wieder an derselben Marke.\n\n**Kann der Wagen in dieser Zeit drei Meter gefahren sein?**\n\nIn diesem Abschnitt bestimmst du aus gemessenen Orten und Zeiten die Geschwindigkeit und prüfst, ob der Wagen gleichförmig fährt. Am Geschwindigkeitsdiagramm erklärst du dann, wo er nach einer Umkehr ankommt und wie weit er gefahren ist. Das hilft dir später beim freien Fall.\n\nWas vermutest du? Du musst nichts vorwissen, und es wird nichts bewertet. Du kannst auch eine Frage stellen oder einfach sagen, dass du weitermachen möchtest."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d848a3f7-b4a8-51f4-8488-709ed645a82e"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "orientActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "693647d2-6a90-5821-b050-8a025022e717"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 18.7
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, das kann sein: Der Wagen könnte 1,5 m hingerollt, umgekehrt und 1,5 m zurückgerollt sein. Dann steht er wieder an derselben Marke, obwohl er 3 m gefahren ist.",
+   "coach": [
+    "Genau so kann es gewesen sein. Deine Idee trennt zwei Dinge, die man leicht verwechselt:\n\n- **Wo der Wagen steht:** Er ist wieder an derselben Marke, seine Position hat sich also unterm Strich nicht geändert (0 m).\n- **Wie weit er gefahren ist:** 1,5 m hin und 1,5 m zurück ergeben 3 m.\n\nAnfangs- und Endort allein verraten deshalb nicht, was dazwischen passiert ist. Er könnte auch die ganze Zeit stillgestanden haben. Um das zu unterscheiden, braucht man Messungen **zwischendurch**, etwa weil ein Handy die Fahrt filmt und man zu mehreren Zeitpunkten den Ort abliest. Daraus lässt sich dann auch die Geschwindigkeit samt Richtung bestimmen.\n\nHast du dazu noch eine Frage? Oder wollen wir den Einstieg abschließen und weitermachen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Der Einstieg ist abgeschlossen und gespeichert.\n\nWie möchtest du weitermachen?\n\n1. **Karteikarten:** 5 Karten aus dieser Einheit sind fällig.\n2. **Prüfungsaufgabe „Wo muss die Kamera starten?“:** der Abschluss der Einheit. Du bearbeitest sie selbstständig, und bewertet wird erst nach deiner vollständigen Abgabe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d848a3f7-b4a8-51f4-8488-709ed645a82e",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "eb19a416-1df6-5016-b7ef-1f0b99d42c46"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wo muss die Kamera starten?**\n\nDas ist eine Prüfungsaufgabe mit maximal **60 Punkten**. Bearbeite sie selbstständig und gib alle Teile **zusammen in einer Abgabe** ab. Vorher prüfe oder bespreche ich nichts davon.\n\n---\n\nFür eine Filmszene soll ein Kamerawagen vor einer Absperrung umkehren und am Schluss auf Höhe des Schauspielers sein. Ihr testet die Messung im Kleinen und prüft dann verschiedene Aufnahmen auf einer geraden Schiene. In den Studioaufnahmen B bis D nehmen die Ortswerte nach rechts zu. Begründe deine Antworten. Im Chat genügt für jedes Diagramm eine eindeutige Beschreibung mit Achsen, Einheiten, Punkten und Verlauf.\n\n### A. Deine Messung (20 Punkte)\n\nNutze dein eigenes unverändertes Protokoll aus der Übung oder nimm die Fahrt eines Gegenstands auf einer geraden Bahn selbst auf. Fahre in eine Richtung, halte kurz an und fahre zurück. Erfasse mindestens acht Zeit-Ort-Paare, darunter Start, Anfang und Ende der Pause und Fahrtende. Beschreibe Messgeräte, Zeitbasis, den beobachteten Punkt, Nullpunkt, positive Richtung und die Auflösung für Zeit und Ort.\n\nZeichne dein Zeit-Ort-Diagramm. Begründe daran die beiden Fahrtrichtungen und die Pause. Bestimme für Hinfahrt, Pause und Rückfahrt jeweils die mittlere gerichtete Geschwindigkeit aus deinen Messwerten. Stelle die drei Werte über ihren jeweiligen Zeitintervallen dar. Gib für Hin- und Rückfahrt auch die Geschwindigkeitsbeträge an. Vergleiche das Tempo anhand der Steigungen. Was kannst du bei deiner Messgenauigkeit tatsächlich unterscheiden? Zeige die Grenze an zwei eigenen Ablesungen.\n\n### B. Ruhige Kamerafahrt (10 Punkte)\n\nDie Zeitmarken sind genau. Jeder Ortswert kann um bis zu 1 cm abweichen.\n\n| Zeit in s | 0 | 2 | 3 | 5 |\n| --- | --- | --- | --- | --- |\n| Ort in cm | 57 | 38 | 27 | 6 |\n\nZeichne die vier Messpunkte. Passt eine gleichförmige Fahrt zu allen Messungen? Zeige, wie du das prüfst. Welche gerichtete Geschwindigkeit wäre dann möglich und was bedeutet sie? Wie sicher kennst du den Verlauf zwischen den Messzeitpunkten?\n\n### C. Die Tachoanzeige fehlt (10 Punkte)\n\nFür eine andere Aufnahme von 0 bis 4 s zeigt das Zeit-Ort-Diagramm eine glatte Kurve durch (0 | 10), (2 | 8) und (4 | 6). Die eingezeichnete Tangente bei 2 s geht durch die Hilfspunkte (1 | 9,5) und (3 | 6,5). Die Zeit steht in Sekunden waagerecht, der Ort in Metern senkrecht.\n\nBestimme die mittlere Geschwindigkeit über die ganze Aufnahme, die gerichtete Geschwindigkeit bei 2 s und die damalige Tachoanzeige in m/s. Erkläre den Vergleich an den Geraden im Diagramm. Kannst du die Tachoanzeige schon aus den drei Kurvenpunkten allein bestimmen? Was steht damit fest?\n\n### D. Der Dreh (10 Punkte)\n\nDer Geschwindigkeitsgraph verbindet die Punkte (0 | 3), (2 | 3), (7 | −2) und (10 | −2) geradlinig. Waagerecht steht die Zeit in Sekunden, senkrecht die gerichtete Geschwindigkeit in m/s. Nach 10 s soll die Kamera beim Schauspieler an der Ortsmarke 1,5 m sein.\n\nWo muss sie starten? Wann und wo kehrt sie um? Erreicht sie die Absperrung bei 10 m? Erkläre am Diagramm, welche Flächen zu welcher Ortsänderung beitragen und wie die Einheit entsteht. Was zeigt der bei Drehbeginn auf null gestellte Streckenzähler am Ende und warum?\n\n### E. Am Schneidetisch (10 Punkte)\n\nVon einem weiteren Versuch liegen die Bilder 1 bis 51 lückenlos vor. Zwischen zwei aufeinanderfolgenden Aufnahmezeitpunkten liegt jeweils 1/25 s. Pia notiert für die Zeit vom ersten bis zum letzten Aufnahmezeitpunkt 51/25 s = 2,04 s.\n\nErkläre, was Pia zählt, und beurteile ihren Eintrag. Für welche Zeitspanne würde ihr Wert passen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "693647d2-6a90-5821-b050-8a025022e717"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: „Wo muss die Kamera starten?“**\n\n## A. Meine Messung\n\n**Aufbau:** Ich habe ein Spielzeugauto auf dem Boden an einem Maßband entlang von Hand geschoben und mit dem Handy von oben gefilmt.\n- **Zeitbasis:** Video mit 30 Bildern/s, Auflösung 1/30 s ≈ 0,033 s\n- **Ort:** abgelesen an der vorderen Stoßstange, Maßband mit mm-Teilung. Wegen Unschärfe und schrägem Blick schätze ich die Ablesung auf ±0,5 cm.\n- **Nullpunkt:** Anfang des Maßbands\n- **Positive Richtung:** vom Nullpunkt weg\n\n| t in s | 0 | 0,5 | 1,0 | 1,5 | 2,0 | 2,5 | 3,0 | 3,5 | 4,0 | 4,5 | 5,0 |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| x in cm | 10 | 22 | 35 | 47 | 60 | 60 | 60 | 51 | 41 | 32 | 23 |\n\nStart ist bei 0 s, die Pause geht von 2,0 bis 3,0 s, das Fahrtende ist bei 5,0 s.\n\n**Zeit-Ort-Diagramm:** t in s waagerecht, x in cm senkrecht, die elf Punkte aus der Tabelle. Sie steigen annähernd geradlinig von (0|10) bis (2|60), verlaufen waagerecht bis (3|60) und fallen annähernd geradlinig bis (5|23).\n\n- Steigend: x nimmt zu, also Fahrt in positive Richtung.\n- Waagerecht: x bleibt gleich, also Pause.\n- Fallend: x nimmt ab, also Rückfahrt.\n\n**Mittlere Geschwindigkeiten (v = Δx/Δt):**\n- Hin: (60 − 10) cm / 2 s = **+25 cm/s**, Betrag 25 cm/s\n- Pause: (60 − 60) cm / 1 s = **0 cm/s**\n- Rück: (23 − 60) cm / 2 s = **−18,5 cm/s**, Betrag 18,5 cm/s\n\n**Zeit-Geschwindigkeits-Diagramm:** t in s waagerecht, v in cm/s senkrecht. Waagerechte Strecken bei +25 (0 bis 2 s), 0 (2 bis 3 s) und −18,5 (3 bis 5 s). Das sind Mittelwerte. Die Übergänge dazwischen habe ich nicht aufgelöst.\n\n**Tempo:** Die Gerade der Hinfahrt ist steiler als die der Rückfahrt, also war ich hin schneller. Jeder Ort hat ±0,5 cm, eine Differenz also höchstens ±1 cm. Über 2 s sind das ±0,5 cm/s. 25 und 18,5 cm/s sind damit klar unterscheidbar.\n\n**Grenze:**\n- 0,5 bis 1,0 s: (35 − 22)/0,5 = 26 cm/s, mit ±2 cm/s also 24 bis 28\n- 1,0 bis 1,5 s: (47 − 35)/0,5 = 24 cm/s, also 22 bis 26\n\nDie Bereiche überlappen. Ob das Auto im zweiten Abschnitt wirklich langsamer war, kann ich nicht sagen.\n\n## B. Ruhige Kamerafahrt\n\n**Diagramm:** t in s waagerecht, x in cm senkrecht, Punkte (0|57), (2|38), (3|27), (5|6), jeweils mit Fehlerbalken ±1 cm.\n\n**Prüfung:** Die Abschnittsgeschwindigkeiten sind −9,5, −11 und −10,5 cm/s. Sie sind nicht gleich, wegen der Unsicherheit muss man aber prüfen, ob *eine* Gerade durch alle Fehlerbalken geht.\n\nIch probiere x = 57 cm − 10 cm/s · t. Das ergibt 57, 37, 27, 7 cm mit den Abweichungen 0, 1, 0, 1 cm. Alle liegen innerhalb von 1 cm, also **passt eine gleichförmige Fahrt**.\n\n**Möglicher Bereich:**\n- Von 0 bis 5 s: (−51 ± 2)/5, also v zwischen −10,6 und −9,8 cm/s\n- Von 0 bis 2 s: (−19 ± 2)/2, also v zwischen −10,5 und −8,5 cm/s\n- Von 2 bis 5 s: (−32 ± 2)/3, also v zwischen −11,3 und −10,0 cm/s\n\nGemeinsam bleibt **−10,5 bis −10,0 cm/s**. Die Grenze −10,5 klappt mit x₀ = 58 cm.\n\nDas Minus bedeutet, dass der Wagen nach links fährt (zu kleineren Ortswerten), mit etwa 10 cm in jeder Sekunde.\n\n**Zwischen den Messzeitpunkten** weiß ich nichts Sicheres. Die gleichförmige Fahrt ist mit den Daten verträglich, aber nicht bewiesen. Der Wagen könnte dazwischen gestockt und wieder aufgeholt haben.\n\n## C. Tachoanzeige\n\n- **Mittlere Geschwindigkeit:** (6 − 10) m / 4 s = **−1 m/s**\n- **Bei 2 s (Tangentensteigung):** (6,5 − 9,5) m / (3 − 1) s = **−1,5 m/s**\n- **Tacho** (nur der Betrag): **1,5 m/s**\n\nDie Gerade durch Anfangs- und Endpunkt (Sekante) ist flacher als die Tangente bei 2 s. Die Kamera war in diesem Moment also schneller als im Durchschnitt.\n\n**Nur aus den drei Punkten** kann man die Anzeige nicht bestimmen. Sie liegen zwar auf einer Geraden, aber dazwischen kann die Kurve beliebig steiler oder flacher sein. Fest steht nur: Die mittlere Geschwindigkeit ist von 0 bis 2 s und von 2 bis 4 s jeweils −1 m/s.\n\n## D. Der Dreh\n\n**Diagramm:** wie angegeben. v ist bis 2 s konstant 3 m/s, fällt dann bis 7 s auf −2 m/s (1 m/s pro Sekunde) und bleibt bis 10 s bei −2 m/s. Die Nullstelle liegt bei **t = 5 s**.\n\n**Flächen** (über der t-Achse positive, darunter negative Ortsänderung):\n- 0 bis 2 s: Rechteck 3 m/s · 2 s = +6 m\n- 2 bis 5 s: Dreieck ½ · 3 s · 3 m/s = +4,5 m\n- 5 bis 7 s: Dreieck ½ · 2 s · (−2 m/s) = −2 m\n- 7 bis 10 s: Rechteck −2 m/s · 3 s = −6 m\n\nDie Einheit ist Höhe mal Breite: m/s · s = m.\n\n- **Ortsänderung:** 6 + 4,5 − 2 − 6 = +2,5 m\n- **Start:** 1,5 m − 2,5 m = **−1,0 m**\n- **Umkehr:** bei **t = 5 s**, weil v dort das Vorzeichen wechselt. Ort: −1,0 + 10,5 = **9,5 m**\n- **Absperrung:** Sie wird **nicht erreicht**, es fehlen 0,5 m (bezogen auf den Punkt der Kamera, dessen Ort angegeben wird).\n- **Probe:** 9,5 − 8 = 1,5 m ✓\n- **Streckenzähler:** 6 + 4,5 + 2 + 6 = **18,5 m**. Er zählt alle Beträge positiv, auch den Rückweg.\n\n## E. Am Schneidetisch\n\nPia zählt die **Bilder** (51), man braucht aber die **Abstände** zwischen ihnen. Das sind 50. Die Zeit vom ersten bis zum letzten Aufnahmezeitpunkt ist 50 · 1/25 s = **2,00 s**. Ihr Eintrag ist also um 1/25 s zu groß.\n\n2,04 s wären 51 Abstände, also die Zeit vom 1. bis zu einem 52. Bild.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 60 von 60 Punkten: bestanden\n\nDie Aufgabe ist damit nach meiner Bewertung beherrscht und gespeichert.\n\n| Kriterium | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A: Messung | 10/10 | 11 Wertepaare mit Pause, nachvollziehbarer Aufbau, Diagramm mit begründeten Richtungen, Grenze an eigenen Ablesungen |\n| A: Geschwindigkeiten | 10/10 | +25, 0 und −18,5 cm/s mit Beträgen, Vergleich über die Steigungen samt Messunsicherheit |\n| B: Ruhige Kamerafahrt | 10/10 | Eine Gerade trifft alle vier Bereiche; zwischen den Messungen bleibt der Verlauf offen |\n| C: Tachoanzeige | 10/10 | −1 m/s, −1,5 m/s und 1,5 m/s; begründet, warum drei Punkte nicht reichen |\n| D: Der Dreh | 10/10 | Start bei −1,0 m, Umkehr bei 5 s und 9,5 m, Strecke 18,5 m |\n| E: Schneidetisch | 10/10 | 50 Abstände statt 51 Bilder, also 2,00 s |\n\n**Vergleich mit der Musterlösung:**\n- **B:** Die Musterlösung zeigt nur eine passende Gerade mit −10 cm/s. Du hast zusätzlich den möglichen Bereich von −10,5 bis −10,0 cm/s bestimmt, und er stimmt. Du hast dafür drei Punktepaare gezeigt. Allgemein muss man alle sechs Paare prüfen oder nachweisen, dass die Grenzgeraden alle Bereiche treffen. Hier ändert das am Ergebnis nichts.\n- **E:** Für Pias 2,04 s nennt die Musterlösung neben deinem 52. Bild auch die Wiedergabedauer aller 51 Bilder, wenn jedes 1/25 s lang gezeigt wird.\n\nIn dieser Einheit sind **5 Karteikarten** fällig. Danach käme die Prüfungsaufgabe „Was misst die Sonde am Magnetverschluss?“.\n\nMöchtest du mit den Karten weitermachen, oder hast du noch Fragen zur Bewertung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+      "expectedStateVersion": 12,
+      "earnedPoints": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb19a416-1df6-5016-b7ef-1f0b99d42c46",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 5,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "693647d2-6a90-5821-b050-8a025022e717"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 23.8,
+    "learner": 29.7
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karteikarten sind gestartet: **5 Karten** warten im Kartenfenster auf dich. Decke sie dort auf und bewerte selbst, wie gut du sie konntest.\n\nWenn du fertig bist, schreib einfach **„weiter“**, dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "physics-motion-cart",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 5
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 5,
+    "storedRatings": 5,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Was misst die Sonde am Magnetverschluss?**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite sie selbstständig und gib alle Teile **zusammen in einer Abgabe** ab. Vorher prüfe oder bespreche ich nichts davon.\n\n---\n\nBeim Prüfen von Magnetverschlüssen liegt das Hall-Plättchen flach vor dir. Gemessen wird unten gegen oben, positive Feldwerte zeigen aus dem Blatt und der technische Strom fließt außer in D nach rechts.\n\n### A\n\nEin stärkerer Verschluss erhöht das senkrechte Feld einer idealen Probe auf 0,39 T. Weshalb fließt nur vorübergehend weitere Ladung zur Seite, obwohl der Längsstrom gleich bleibt? Bestimme den neuen Spannungsbetrag zwischen den Rändern. Das unveränderte Drifttempo beträgt 7,5 m/s, der Randabstand 4,8 mm.\n\n### B\n\nEine andere Probe hat eine bewegliche Trägersorte mit |q| = 1,60 · 10⁻¹⁹ C, die Dicke 0,375 mm und den Strom 18 mA. Bei +0,09 T zeigt sie unten gegen oben +2,44 mV an, bei +0,34 T dagegen −3,56 mV. Die Anzeige ist linear mit konstantem Nullpunktfehler. Bestimme aus beiden Messungen die Trägerdichte. Eine Ersatzprobe soll bei gleichem Strom, gleicher Dicke und gleicher Trägerladung pro Feldänderung mehr Spannung liefern. Braucht sie mehr oder weniger Träger pro Volumen? Begründe.\n\n### C\n\nNach einem Anschlusswechsel am Messgerät ist bei derselben Probe der konstante Nullpunktfehler unbekannt, die Messrichtung unten gegen oben bleibt gleich. Am unbewegten Verschluss liest du bei 9 mA den Wert −2,72 mV und bei 36 mA den Wert +2,32 mV. Nur der Strom wurde verändert. Rekonstruiere das vorzeichenbehaftete Feld und den neuen Nullpunktfehler. Verwende die Kalibrierung aus B. Die Anzeigen sind auf 0,01 mV gerundet, deshalb genügen Näherungswerte.\n\n### D\n\nFür eine weitere Probe mit einer einzigen beweglichen Trägersorte wurde der Nullpunktfehler bereits abgezogen. Hier fließt der technische Strom nach links, das Feld zeigt aus dem Blatt. Unten gegen oben ist die Hall-Spannung negativ. „Ein negatives Vorzeichen zeigt hier Elektronen an.“ Prüfe diese Zuordnung, indem du erklärst, welche Ladung sich an welcher Seite sammelt. Was würde allein das Vertauschen der beiden Messkontakte an der Anzeige ändern?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "693647d2-6a90-5821-b050-8a025022e717"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "693647d2-6a90-5821-b050-8a025022e717",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 19
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "693647d2-6a90-5821-b050-8a025022e717",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "059c1adc-e4d2-5222-a923-15abc417d59f"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "693647d2-6a90-5821-b050-8a025022e717",
+    "passed": 0
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Abgabe: „Was misst die Sonde am Magnetverschluss?“**\n\n## A\n\n**Warum nur vorübergehend:** Vorher herrscht Kräftegleichgewicht, die elektrische Querkraft |q|·E hebt die Lorentzkraft |q|·v·B auf. Wird B größer, wächst die Lorentzkraft sofort, das Querfeld ist aber noch das alte. Deshalb werden weitere Träger zur Seite abgelenkt. Dadurch wächst die Randladung und mit ihr das Querfeld, bis wieder E = v·B gilt. Dann heben sich die Querkräfte auf, und die Träger laufen wieder geradeaus. Der Längsstrom kann dabei gleich bleiben.\n\n**Spannung:**\n|U_H| = v·B·b = 7,5 m/s · 0,39 T · 0,0048 m = 0,01404 V ≈ **14,0 mV**\n\n## B\n\nAnzeige: U = U_H + U₀, mit U_H proportional zu B. In der Differenz fällt U₀ weg.\n\n- Steigung: ΔU/ΔB = (−3,56 − 2,44) mV / (0,34 − 0,09) T = −6,00 mV / 0,25 T = −24 mV/T\n- Aus |U_H| = I·B/(n·|q|·d) folgt n = I / (|q|·d·|ΔU/ΔB|)\n- n = 0,018 A / (1,60·10⁻¹⁹ C · 3,75·10⁻⁴ m · 0,024 V/T) = **1,25·10²² m⁻³**\n\nProbe: U₀ = 2,44 mV + 24 mV/T · 0,09 T = 4,60 mV, und 4,60 − 24 · 0,34 = −3,56 ✓\n\n**Ersatzprobe:** Sie braucht **weniger** Träger pro Volumen, denn ΔU/ΔB ist proportional zu 1/n. Bei gleichem Strom und gleichem Querschnitt müssen weniger Träger schneller driften (I = n·|q|·A·v). Dadurch ist die Lorentzkraft größer, und es braucht ein stärkeres Querfeld zum Ausgleich.\n\n## C\n\nDie Hall-Spannung ist proportional zu I·B. Ich nehme an, dass der Nullpunktfehler U₀′ nicht vom Strom abhängt.\n\nAus B: bei 18 mA sind es −24 mV/T. Also bei 9 mA −12 mV/T und bei 36 mA −48 mV/T.\n\n- I: −2,72 mV = −12 mV/T · B + U₀′\n- II: +2,32 mV = −48 mV/T · B + U₀′\n- II − I: 5,04 mV = −36 mV/T · B, also **B = −0,14 T**\n- Aus I: U₀′ = −2,72 mV − 1,68 mV = **−4,40 mV**\n\nProbe in II: −48 · (−0,14) − 4,40 = 6,72 − 4,40 = 2,32 ✓\n\nDas Minus beim Feld bedeutet, dass es **ins Blatt** zeigt. Durch die Rundung auf 0,01 mV ändert sich B nur um weniger als 0,001 T.\n\n## D\n\nDer technische Strom fließt nach links, B zeigt aus dem Blatt.\n\n- **Falls Elektronen:** Sie driften nach rechts. v × B zeigt dann nach unten, wegen der negativen Ladung geht die Kraft nach **oben**. Oben wird es negativ, unten bleibt positiver Überschuss. Unten gegen oben wäre **positiv**.\n- **Falls positive Träger:** Sie driften nach links. v × B zeigt nach **oben**. Oben sammelt sich positive Ladung, unten fehlt sie. Unten gegen oben ist **negativ**.\n\nGemessen wird ein negativer Wert. Die Zuordnung ist also **falsch**: Hier sind die beweglichen Träger **positiv** (zum Beispiel Löcher). Oben ist der positive Rand, unten der negative. Das Vorzeichen allein sagt ohne Stromrichtung, Feldrichtung und Kontaktbelegung nichts über die Trägerart.\n\n**Kontakte vertauschen:** Die korrigierte Anzeige wechselt nur das Vorzeichen (dann positiv), der Betrag bleibt gleich. An den Ladungen an den Rändern und an der Trägerart ändert sich nichts. Den Nullpunktfehler müsste man für die neue Belegung passend berücksichtigen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 12 von 12 Punkten: bestanden\n\nDie Aufgabe ist damit nach meiner Bewertung beherrscht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| A: Einpendeln | 3/3 | Die Ladungstrennung endet, sobald das Querfeld die stärkere Lorentzkraft ausgleicht. U_H ≈ 14,0 mV |\n| B: Trägerdichte | 3/3 | Nullpunktfehler durch Differenzbildung beseitigt, n = 1,25 · 10²² m⁻³, begründet weniger Träger |\n| C: Unbekannter Nullpunkt | 3/3 | Stromabhängigkeit genutzt: B ≈ −0,14 T (ins Blatt), U₀′ ≈ −4,40 mV |\n| D: Polung | 3/3 | Beide Trägerarten durchgespielt, positive Träger nachgewiesen, Vertauschen dreht nur das Vorzeichen |\n\n**Vergleich mit der Musterlösung:** Dein Lösungsweg stimmt in allen vier Teilen mit ihr überein. Zusätzlich hast du in B die Gegenprobe gerechnet und in C den Einfluss der Rundung abgeschätzt. Merkenswert aus D: Ein negatives Vorzeichen allein verrät die Trägerart nicht. Dafür braucht man auch Stromrichtung, Feldrichtung und Kontaktbelegung.\n\nIn dieser Einheit ist **1 Karteikarte** fällig. Danach käme „Momentane resultierende Kraft aus der Steigung im Impuls-Zeit-Diagramm bestimmen“.\n\nMöchtest du mit der Karte weitermachen, oder hast du noch Fragen zur Bewertung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "693647d2-6a90-5821-b050-8a025022e717",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "693647d2-6a90-5821-b050-8a025022e717",
+      "expectedStateVersion": 19,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "693647d2-6a90-5821-b050-8a025022e717",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "059c1adc-e4d2-5222-a923-15abc417d59f"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 19.5
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karte ist gestartet: **1 Karte** wartet im Kartenfenster auf dich. Decke sie dort auf und bewerte, wie gut du sie konntest.\n\nSchreib danach **„weiter“**, dann geht es mit dem Impuls-Zeit-Diagramm weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "69f0038a-6e2b-55b5-8ff0-d2ea8852e793",
+      "practiceScopeId": "cb96cf3d-b9e7-52cd-8b19-0cbf61bcf25a",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Momentane resultierende Kraft aus der Steigung im Impuls-Zeit-Diagramm bestimmen**\n\nEin Rangierwagen fester Masse rollt auf geradem Gleis nach Osten (positive Richtung, das Gleis ist das Inertialsystem). Im Diagramm steht die Zeit waagerecht und der Impuls senkrecht. Die Kurve ist glatt, und bei t = 0,75 s hat der Wagen einen Impuls von 480 kg·m/s.\n\n**Wie würdest du aus dem Diagramm die resultierende Kraft genau in diesem Moment bestimmen? Und reicht dafür die Angabe 480 kg·m/s?**\n\nSag einfach deine Idee. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, ist das genauso gut."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "059c1adc-e4d2-5222-a923-15abc417d59f"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a522c8c0-f3a4-5568-acae-3010ed9feb87"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde bei t = 0,75 s die Tangente an die Kurve legen und ihre Steigung Δp/Δt bestimmen. Das wäre die resultierende Kraft, denn kg·m/s pro s ergibt N. Die 480 kg·m/s allein reichen nicht, weil sie nur sagen, wie groß der Impuls gerade ist, aber nicht, wie schnell er sich ändert.",
+   "coach": [
+    "Genau richtig: Die Kraft steckt in der **Steigung der Tangente** an dieser Stelle, F_res = dp/dt, und nicht in der Höhe des Punktes. Auch deine Einheitenprobe passt.\n\nProbier das jetzt an Zahlen aus:\n\n### Welche Kraft wirkt im Augenblick des Stillstands?\n\nEin Wagen fester Masse rollt geradlinig. Das ruhende Gleis ist das Inertialsystem, Osten zählt positiv. Im Diagramm steht die Zeit waagerecht und der Impuls senkrecht. Bei **1,35 s ist der Impuls null**. Die dort eingezeichnete Tangente hat\n\n- bei 1,25 s die Höhe −39 kg·m/s,\n- bei 1,45 s die Höhe +39 kg·m/s.\n\nJede Höhe ist auf ±2 kg·m/s ablesbar, die Zeiten sind fest.\n\n**Prüfe mit einem Kraftbereich und einer Richtungsangabe die Behauptung, im Augenblick des Stillstands sei der Wagen kräftefrei.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+    "passed": 1
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Behauptung ist **falsch**: Der Wagen steht in diesem Augenblick, ist aber nicht kräftefrei.\n\n**Rechnung** (Steigung der Tangente bei 1,35 s):\nF_res = Δp/Δt = (39 − (−39)) kg·m/s / (1,45 − 1,25) s = 78 / 0,20 N = **390 N**\n\n**Bereich:** Jede Höhe ist auf ±2 kg·m/s ablesbar, die Differenz also auf ±4 kg·m/s.\n- kleinste Steigung: (37 − (−37)) / 0,20 s = 370 N\n- größte Steigung: (41 − (−41)) / 0,20 s = 410 N\n\nAlso **370 N ≤ F_res ≤ 410 N**, in positive Richtung, also **nach Osten**. Null liegt nicht im Bereich.\n\n**Deutung:** p = 0 heißt nur, dass der Wagen gerade keine Geschwindigkeit hat. Die Kraft hängt davon ab, wie schnell sich p ändert. Vorher war p negativ (Fahrt nach Westen), danach positiv (Fahrt nach Osten). Der Wagen kehrt also gerade um, und dafür braucht es eine Kraft nach Osten.",
+   "coach": [
+    "Stark, das stimmt vollständig: **390 N nach Osten**, mit dem Bereich 370 N bis 410 N. Du hast beide Ablesefehler in die ungünstige Richtung genommen, gezeigt, dass null nicht im Bereich liegt, und erklärt, warum p = 0 nicht „kräftefrei“ bedeutet.\n\nDas Lernziel ist damit nach meiner Bewertung beherrscht und gespeichert.\n\nIn der neuen Einheit ist **1 Karteikarte** fällig. Danach käme „Impulserhaltung aus Newtonschen Axiomen (LK)“.\n\nMöchtest du mit der Karte weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "059c1adc-e4d2-5222-a923-15abc417d59f",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f524f05c-4456-4fc3-a1f7-f40741fc1f16"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "passed": 2
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 5
+   }
+  }
+ ]
+}

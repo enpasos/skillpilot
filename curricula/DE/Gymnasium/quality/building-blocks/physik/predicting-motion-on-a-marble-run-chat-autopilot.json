@@ -1,0 +1,1198 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+ "unitId": "45bba9ee-8538-5222-8926-0d5cd4777dca",
+ "label": "predicting-motion-on-a-marble-run",
+ "title": "Bahnvorhersagen auf einer Kugelbahn",
+ "taskId": "77403909-4564-510d-b85e-4a2647b1f246",
+ "contentSha256": "sha256:e38242278a85981df282eb8268596f6a53f0ff2180376c11880f3446de00e07e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "order predicting-motion-on-a-marble-run: goals outside the block became active before its closing task: 7837d03e-8ab8-5b59-bb0b-db4eb3f83e91"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendBuild": "c24b481074940f67c988d6ec0a3c9d91591265c0",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:1737c52916b3697747bee754582f8910dabfff84076647b93171f6938d760a77"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:96c86dcb053d42278ee493b05ea9204f1e9ed3552e6a9f97249c4c3a49b176fa",
+    "scripts/claude_plugin_e2e.mjs": "sha256:fb628c582b40fdb288683c2a1a4f69f1479883e66cb0be2b26cfddb520ef3c06",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:3af930f068c96e7eca89590b09e8700dff3bf7e0a3aa7875187790d801ab5687",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:192384b2a61dd94a24a30da787e1b8d60977c0a5823afda530573b50a5d7da03",
+    "app/scripts/printBuildingBlocks.ts": "sha256:13890fb529980c265d042bdf0710babde9eb0149a829c99100ea50093aa93f74",
+    "scripts/claude_course_walk.mjs": "sha256:6e57aa435c6957bf0795206dfda93a0e33f7b9ec39071d225ed8b65e0ba76c53"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-018f07cc",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "the-release-angle-of-a-basketball-free-throw",
+   "conservation-of-energy-in-a-force-field",
+   "predicting-motion-on-a-marble-run",
+   "collisions-in-the-centre-of-mass-frame",
+   "grip-when-cornering",
+   "angular-momentum-and-energy-in-a-pirouette",
+   "the-gyroscopic-effect-on-a-bicycle"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 93,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/physik-blocks-018f07cc/autopilot/walk-autopilot-transcript-93.json",
+   "finalSha256": "sha256:a2071f01fe78298416f33e88c32c9ce393f3416a7ca9e4d6d38c02b10c57030b",
+   "sha256": "sha256:9a25ffd59953312bea4e2fd9c416f089a8aafc1e31bcd69acce3b156aeca41a9",
+   "bytes": 327921,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 137,
+  "restoredOpenings": [
+   "5c44b9ba-9b05-4774-95d5-073230d3fc4f"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 21,
+   "firstGoalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+   "chosenBy": "backend",
+   "startedInTurn": 20
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+     "completed": true,
+     "turn": 23,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "76fd0ab2-079a-516e-a33b-170355336d40",
+     "completed": true,
+     "turn": 30,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": [
+    "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91"
+   ]
+  },
+  "pause": {
+   "observed": true,
+   "turn": 27,
+   "conversation": 5,
+   "stoppedAtGoalId": "76fd0ab2-079a-516e-a33b-170355336d40",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 28,
+   "newLearningSession": true,
+   "resumedAtGoalId": "76fd0ab2-079a-516e-a33b-170355336d40",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "77403909-4564-510d-b85e-4a2647b1f246",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7abc7420dfffe0c9a60346ba9df3fa87dfabb4650da3d453388bba6a4c2ef537",
+    "rubricRevision": "sha256:6c8661abb6322f2c4f6152d28815771fb5c21fdb24c57fd5d4dfbbe97768c492",
+    "fingerprint": "sha256:c1a38b3cab85408cfbdf9137260d2c3485656203ae5af3beec33062280b4f005",
+    "passedAt": "2026-12-28T01:10:10.637988Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 32,
+   "taskCoverage": 1,
+   "handedInTurn": 33,
+   "evaluatedInTurn": 33,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 33,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 33,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7abc7420dfffe0c9a60346ba9df3fa87dfabb4650da3d453388bba6a4c2ef537",
+    "rubricRevision": "sha256:6c8661abb6322f2c4f6152d28815771fb5c21fdb24c57fd5d4dfbbe97768c492",
+    "fingerprint": "sha256:c1a38b3cab85408cfbdf9137260d2c3485656203ae5af3beec33062280b4f005",
+    "passedAt": "2026-12-28T01:10:10.637988Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+   "toTitle": "Elastische Stöße im Schwerpunktsystem analysieren",
+   "to": {
+    "block": "collisions-in-the-centre-of-mass-frame",
+    "unitId": "9bd16780-5478-51b4-9739-fce25b01bebc"
+   },
+   "turn": 33,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 20,
+   "goalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 25,
+   "goalId": "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 6
+  },
+  {
+   "turn": 26,
+   "goalId": "76fd0ab2-079a-516e-a33b-170355336d40",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 32,
+   "goalId": "77403909-4564-510d-b85e-4a2647b1f246",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 5
+  },
+  {
+   "turn": 33,
+   "goalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T01:04:51.004Z",
+   "endedAt": "2026-12-28T01:07:07.136Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T01:08:08.397Z",
+   "endedAt": "2026-12-28T01:10:17.538Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fb45c7a0-61e2-553b-aeac-5c815b1870b7": "Mögliche Geschwindigkeiten mit Grenzgeraden eingrenzen",
+  "76fd0ab2-079a-516e-a33b-170355336d40": "Grenzen der Vorhersagbarkeit bei Chaos erklären",
+  "77403909-4564-510d-b85e-4a2647b1f246": "Sprungrampe und Pfostenfeld auf der Luftkissenbahn",
+  "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91": "Passt die Geschwindigkeitsanzeige zur Fahrt?",
+  "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2": "Elastische Stöße im Schwerpunktsystem analysieren",
+  "66c61d2c-5740-5e4e-8385-a0776cba971c": "Eine Raumsonde fliegt an einem Planeten vorbei",
+  "3bf7cf08-daa9-556b-9f02-7c83914be8f6": "Lernkarten zu Grenzgeraden",
+  "9f2f5ab8-0ae4-5792-b831-82a05af5895c": "Lernkarten - E-Phase"
+ },
+ "cost": {
+  "coachUsd": 0.9402,
+  "learnerUsd": 0.1989,
+  "totalUsd": 1.1391
+ },
+ "startedAt": "2026-12-28T01:04:51.004Z",
+ "finishedAt": "2026-12-28T01:10:17.538Z",
+ "transcript": [
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A: Energiebilanz in P**\n\n$$\\frac{dE}{dt}=\\frac{d}{dt}\\left(\\tfrac12 m\\,\\vec u\\cdot\\vec u\\right)+\\frac{dU}{dt}=m\\,\\vec u\\cdot\\frac{d\\vec u}{dt}+\\nabla U\\cdot\\vec u$$\n\n- Im ersten Term brauche ich $m=$ konstant (Ableitung ohne $\\frac{dm}{dt}$, und Newton in der Form $m\\vec a=\\vec F$).\n- Beim zweiten Term brauche ich, dass $U$ in P nur vom Ort abhängt und nicht explizit von $t$. Das stimmt, weil der Planet im Ursprung ruht: $U=-GMm/|\\vec x|$.\n\nMit $m\\dfrac{d\\vec u}{dt}=-\\nabla U+\\vec F_\\mathrm R$ folgt\n\n$$\\frac{dE}{dt}=\\vec u\\cdot(-\\nabla U+\\vec F_\\mathrm R)+\\nabla U\\cdot\\vec u=\\vec F_\\mathrm R\\cdot\\vec u$$\n\n$E$ bleibt genau dann erhalten, wenn durchgehend $\\vec F_\\mathrm R\\cdot\\vec u=0$ ist.\n\n**B: Abschnitt im Gas**\n\nIch rechne $E/m=\\tfrac12u^2-GM/r$ in $(\\mathrm{km/s})^2$. Dabei ist $GM/r=200$ bei $r=6\\cdot10^8$ m und $600$ bei $r=2\\cdot10^8$ m.\n\n| Punkt | $\\tfrac12u^2$ | $E/m$ |\n|---|---|---|\n| 1 | 249,98 | 49,98 |\n| 2 | 650,16 | 50,16 |\n| 3 | 640,10 | 40,10 |\n| 4 | 240,02 | 40,02 |\n\nNur von 2 nach 3 ändert sich $E/m$ deutlich, um etwa $-10\\,(\\mathrm{km/s})^2$. Die anderen Unterschiede (höchstens 0,18) liegen im Rundungsfehler, denn $u\\,\\Delta u\\approx36\\cdot0{,}005=0{,}18$. Die Sonde war also **zwischen 2 und 3** im Gas.\n\n$$\\Delta E=400\\,\\mathrm{kg}\\cdot(-1{,}0\\cdot10^7\\,\\mathrm{m^2/s^2})=-4{,}0\\cdot10^9\\,\\mathrm J$$\n\nWeil $\\vec F_\\mathrm R$ gegen $\\vec u$ zeigt, ist $\\Delta E=\\int\\vec F_\\mathrm R\\cdot\\vec u\\,dt=-\\int F_\\mathrm R\\,ds=-\\bar F_\\mathrm R\\,s$. Damit ist\n\n$$\\bar F_\\mathrm R=\\frac{4{,}0\\cdot10^9\\,\\mathrm J}{2{,}0\\cdot10^8\\,\\mathrm m}=20\\,\\mathrm N$$\n\n**C: Zweiter Vorbeiflug** (alles in km/s)\n\n- Wechsel nach P: $\\vec u_\\text{vor}=\\vec v-\\vec V=(-6;\\,8)$, also $u=10$.\n- **Energieerhaltung in P** (kein Gas, vorher und nachher $U=0$): $u_\\text{nach}=10$.\n- Richtung $(3;4)$, Länge 5: $\\vec u_\\text{nach}=(6;\\,8)$.\n- Zurück nach S: $\\vec v_\\text{nach}=\\vec u_\\text{nach}+\\vec V=(19;\\,8)$ km/s.\n\n$$\\Delta E_\\mathrm k=\\tfrac12\\cdot400\\,\\mathrm{kg}\\cdot\\big[(19^2+8^2)-(7^2+8^2)\\big]\\cdot10^6\\,\\mathrm{m^2/s^2}=200\\cdot(425-113)\\cdot10^6\\,\\mathrm J=+6{,}24\\cdot10^{10}\\,\\mathrm J$$\n\n**D: Beurteilung**\n\nDie Argumentation ist falsch. Richtig ist, dass beide Systeme inertial sind, dass $\\vec F=-\\nabla U$ gilt und dass sich $U$ am Ort der Sonde in beiden ändert. Die Annahme aus der Herleitung verlangt aber nicht, dass $U$ entlang der Bahn konstant ist. Sie verlangt, dass $U$ **an einem festen Ort** nicht von der Zeit abhängt ($\\partial U/\\partial t=0$).\n\n- **P:** Der Planet ruht und $U=U(\\vec x)$. $U$ ändert sich nur, weil die Sonde den Ort wechselt. Das hebt sich gegen die Änderung von $E_\\mathrm k$ auf, also **bleibt $E$ erhalten**.\n- **S:** Der Planet bewegt sich und $U(\\vec x,t)=-GMm/|\\vec x-\\vec x_0-\\vec Vt|$. Es folgt $\\dfrac{dE}{dt}=\\dfrac{\\partial U}{\\partial t}=-\\vec V\\cdot\\nabla U=\\vec V\\cdot\\vec F$. Das ist im Allgemeinen nicht null, also **bleibt $E$ nicht erhalten**.\n\nBeleg: Vorher und nachher ist $U=0$, also $E=E_\\mathrm k$. Vorher sind das $200\\cdot113\\cdot10^6=2{,}26\\cdot10^{10}$ J, nachher $200\\cdot425\\cdot10^6=8{,}50\\cdot10^{10}$ J. $E$ wächst also um $6{,}24\\cdot10^{10}$ J.\n\nGegenprobe: $\\int\\vec V\\cdot\\vec F\\,dt=\\vec V\\cdot m\\,\\Delta\\vec v=13\\,000\\cdot400\\cdot12\\,000\\,\\mathrm J=6{,}24\\cdot10^{10}$ J. Das passt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfung bestanden: 12 von 12 Punkten 🎉\n\n**Nach meiner Einschätzung ist das Ziel erreicht und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Energiebilanz | 3 / 3 | Du hast $\\dfrac{\\mathrm dE}{\\mathrm dt}=\\vec F_\\mathrm R\\cdot\\vec u$ sauber hergeleitet, beide Annahmen an der richtigen Stelle genannt und die Erhaltungsbedingung angegeben. |\n| **B** Gas-Abschnitt | 3 / 3 | Du hast $E/m$ statt nur die Tempi verglichen, die Rundung mit $u\\,\\Delta u$ abgeschätzt und $\\bar F_\\mathrm R = 20\\,\\mathrm N$ richtig berechnet. |\n| **C** Vorbeiflug | 3 / 3 | Du hast nach P gewechselt, dort die Energieerhaltung benutzt und zurücktransformiert: $\\vec v=(19;\\,8)\\,\\mathrm{km/s}$ und $\\Delta E_\\mathrm k = 6{,}24\\cdot10^{10}\\,\\mathrm J$. |\n| **D** Argumentation | 3 / 3 | Du hast die Änderung von $U$ entlang der Bahn von der am festen Ort unterschieden, für beide Systeme richtig entschieden und S belegt. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Es gibt eine Abkürzung. Bei den Punkten 2 und 3 ist $r$ und damit $U$ gleich. Der Tempoabfall von $0{,}28\\,\\mathrm{km/s}$ zeigt den Energieverlust also direkt.\n- **D:** Deine Formel $\\dfrac{\\partial U}{\\partial t}=\\vec V\\cdot\\vec F$ und die Gegenprobe über $\\vec V\\cdot m\\,\\Delta\\vec v$ gehen über die Musterlösung hinaus.\n- **Woher kommt die Energie in S?** Aus der Bewegung des Planeten. Er wird dabei unmerklich langsamer. Das ist das Prinzip des Swing-by-Manövers.\n\nAls Nächstes folgt **„Mögliche Geschwindigkeiten mit Grenzgeraden eingrenzen“**: Welche Geschwindigkeiten passen zu Messwerten mit Ableseunsicherheit?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "66c61d2c-5740-5e4e-8385-a0776cba971c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "66c61d2c-5740-5e4e-8385-a0776cba971c",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "66c61d2c-5740-5e4e-8385-a0776cba971c",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 20.9
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mögliche Geschwindigkeiten mit Grenzgeraden eingrenzen\n\nDu willst vorhersagen, wie eine Kugel auf der Kugelbahn läuft. Dafür musst du wissen, wie schnell sie ist. Eine Ablesung ist aber nie ganz genau, deshalb passt nicht nur *eine* Geschwindigkeit zu den Messdaten.\n\n**Unser Beispiel:** Eine Kugel rollt durch einen geraden, waagerechten Anlauf. Die Zeitmarken sind genau, jeder abgelesene Ort kann um höchstens 1 cm vom wirklichen Ort abweichen.\n\n| Zeit t | abgelesener Ort x |\n| --- | --- |\n| 0 s | 10 cm |\n| 1 s | 32 cm |\n| 3 s | 72 cm |\n\nIm Zeit-Ort-Diagramm wird aus jeder Ablesung ein **senkrechter Strich**, der alle möglichen Orte abdeckt. Bei konstanter Geschwindigkeit muss eine Gerade jeden dieser Striche treffen (Berühren zählt). Ihre Steigung ist die Geschwindigkeit.\n\n**Deine erste Idee:** Betrachte zunächst nur die Zeitmarken 0 s und 1 s.\n\n1. Von wo bis wo reichen die beiden Striche?\n2. Wie legst du eine Gerade, die möglichst **wenig** steigt und trotzdem beide trifft? Und wie eine, die möglichst **stark** steigt?\n3. Welche beiden Geschwindigkeiten ergeben sich daraus?\n\nEin Versuch oder eine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst. Und falls du hier schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "76fd0ab2-079a-516e-a33b-170355336d40"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Strich bei 0 s reicht von 9 cm bis 11 cm, der bei 1 s von 31 cm bis 33 cm.\n2. Am flachsten ist die Gerade, wenn sie beim ersten Strich oben (11 cm) startet und beim zweiten unten (31 cm) ankommt. Am steilsten ist sie von unten (9 cm) nach oben (33 cm).\n3. v_min = (31 cm − 11 cm) / 1 s = 20 cm/s und v_max = (33 cm − 9 cm) / 1 s = 24 cm/s.\n\nKurze Probe: Aus den abgelesenen Werten direkt folgt (32 − 10) / 1 s = 22 cm/s, das liegt genau in der Mitte.",
+   "coach": [
+    "**Alles richtig.** Du hast die beiden Grenzgeraden sauber gewählt, immer von einem Strichende zum gegenüberliegenden. Deine Probe passt auch: 22 cm/s liegt in der Mitte zwischen 20 und 24 cm/s.\n\nSpannend wird es, wenn mehr als zwei Striche **gleichzeitig** getroffen werden müssen. Da du den Anfang sicher kannst, probier das gleich selbst an einer neuen Situation. Eine Skizze im Zeit-Ort-Diagramm hilft dabei.\n\n### Wie schnell fährt der Spielzeugzug?\n\nEin Spielzeugzug fährt auf einem geraden Gleis in positive Richtung. Die Zeitmarken sind genau. Jeder abgelesene Ort weicht um höchstens 1 cm vom wirklichen Ort ab. Die Daten sind für diese Übung erfunden.\n\n| Zeit in s | 0 | 2 | 3 | 4 |\n| --- | --- | --- | --- | --- |\n| abgelesener Ort in cm | 4 | 6 | 9 | 11 |\n\n**a)** Gib die vier Ortsbereiche an. Bestimme die kleinste und die größte konstante Geschwindigkeit, die zu allen Ablesungen passt. Zeige, dass beide Grenzgeraden jeden Bereich treffen.\n\n**b)** Passt eine gleichförmige Fahrt mit 1,75 cm/s? Passt eine mit 2,2 cm/s? Begründe auch, warum jede Geschwindigkeit zwischen deinen Grenzen möglich ist.\n\n**c)** Lina rechnet nur mit dem ersten und dem letzten Bereich. Sie erhält 1,25 bis 2,25 cm/s. Zeige, an welcher Zeitmarke ihre beiden Grenzgeraden scheitern.\n\n**d)** Der Zug fährt gleichförmig weiter. Bei 6 s wird sein Ort noch einmal abgelesen, wieder mit höchstens 1 cm Abweichung. Welche Ablesungen passen zu einer gleichförmigen Fahrt durch alle fünf Bereiche?\n\nSchick mir deinen Lösungsweg, gern auch Teil für Teil. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ansatz:** Gerade x(t) = x₀ + v·t, die jeden Ortsbereich trifft.\n\n**a) Bereiche und Grenzen**\n\n| t in s | 0 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| Bereich in cm | 3 bis 5 | 5 bis 7 | 8 bis 10 | 10 bis 12 |\n\nIch habe für jedes Paar von Strichen die flachste und die steilste Gerade berechnet (in cm/s):\n\n| Zeitpaar | 0–2 | 0–3 | 0–4 | 2–3 | 2–4 | 3–4 |\n|---|---|---|---|---|---|---|\n| v von … bis | 0 bis 2 | 1 bis 2,33 | 1,25 bis 2,25 | 1 bis 5 | 1,5 bis 3,5 | 0 bis 4 |\n\nAlle Bedingungen müssen gleichzeitig gelten. Also zählt die größte Untergrenze und die kleinste Obergrenze: **v_min = 1,5 cm/s** (aus 2 s und 4 s) und **v_max = 2 cm/s** (aus 0 s und 2 s).\n\nProbe mit den Grenzgeraden:\n\n| t in s | 0 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| x = 4 + 1,5t | 4 | 7 | 8,5 | 10 |\n| x = 3 + 2t | 3 | 7 | 9 | 11 |\n\nAlle Werte liegen in den Bereichen.\n\n**b)**\n- **1,75 cm/s passt**, zum Beispiel mit x = 3,25 + 1,75t. Das ergibt 3,25 / 6,75 / 8,5 / 10,25 cm, alles liegt in den Bereichen.\n- **2,2 cm/s passt nicht.** Bei 0 s ist x₀ mindestens 3 cm, bei 2 s wäre der Ort dann mindestens 3 + 4,4 = 7,4 cm. Erlaubt sind höchstens 7 cm.\n- **Alle Werte dazwischen:** Ich kann die beiden Grenzgeraden \"mischen\", also zu jeder Zeit einen Punkt im selben Verhältnis zwischen ihnen nehmen. Das ist wieder eine Gerade. Ihre Steigung liegt im selben Verhältnis zwischen 1,5 und 2. Weil beide Punkte in einem Strich liegen, liegt auch der Punkt dazwischen im Strich. So kommt jede Geschwindigkeit von 1,5 bis 2 cm/s vor.\n\n**c) Lina**\n- Ihre flache Gerade geht von (0 s; 5 cm) nach (4 s; 10 cm): x = 5 + 1,25t. Bei 2 s ergibt das 7,5 cm, also mehr als 7 cm.\n- Ihre steile Gerade geht von (0 s; 3 cm) nach (4 s; 12 cm): x = 3 + 2,25t. Bei 2 s ergibt das auch 7,5 cm.\n\nBeide scheitern an der **Zeitmarke 2 s**. Bei 3 s passen sie noch (8,75 cm und 9,75 cm).\n\n**d) Ablesung bei 6 s**\n\nGesucht ist, welche wirklichen Orte x(6) = x₀ + 6v möglich sind.\n- **Größter Wert:** Wegen der Marke 2 s gilt x₀ ≤ 7 − 2v, also x(6) ≤ 7 + 4v. Mit v ≤ 2 sind das höchstens 15 cm (Gerade 3 + 2t).\n- **Kleinster Wert:** Wegen der Marke 4 s gilt x₀ ≥ 10 − 4v, also x(6) ≥ 10 + 2v. Mit v ≥ 1,5 sind das mindestens 13 cm (Gerade 4 + 1,5t).\n\nDer wirkliche Ort liegt also zwischen 13 und 15 cm, durch Mischen ist jeder Wert dazwischen möglich. Mit ±1 cm Ablesefehler passt **jede Ablesung von 12 cm bis 16 cm**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst, alle vier Teile stimmen.** Das Lernziel „Mögliche Geschwindigkeiten mit Grenzgeraden eingrenzen“ ist damit gemeistert und gespeichert.\n\n- **a)** Du hast alle sechs Paare geprüft und richtig kombiniert: 1,5 bis 2 cm/s. Die beiden Grenzen kommen aus verschiedenen Strichpaaren.\n- **b)** Deine Begründung durch das „Mischen“ der Grenzgeraden ist vollständig. Sie erklärt, warum wirklich *jeder* Wert dazwischen vorkommt.\n- **c)** Du hast richtig erkannt, dass die mittlere Messung bei 2 s Linas Geraden ausschließt.\n- **d)** Hier hast du sauber zwischen wirklichem Ort (13 bis 15 cm) und Ablesung (12 bis 16 cm) unterschieden. Das wird leicht übersehen.\n\nAls Nächstes ist in dieser Einheit **1 Karteikarte** fällig, die würde ich zuerst machen. Danach passt zum Beispiel die Prüfung **„Passt die Geschwindigkeitsanzeige zur Fahrt?“**, du kannst aber auch ein anderes Thema wählen.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen zu den Grenzgeraden?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fb45c7a0-61e2-553b-aeac-5c815b1870b7",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 17.8
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Karteikarte** dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "3bf7cf08-daa9-556b-9f02-7c83914be8f6",
+      "practiceScopeId": "45bba9ee-8538-5222-8926-0d5cd4777dca",
+      "expectedStateVersion": 20,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 20,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten sind erledigt, ich habe die nächste Aufgabe geladen.\n\nDein aktives Lernziel: Passt die Geschwindigkeitsanzeige zur Fahrt?\n\nDas ist eine **Prüfung mit maximal 12 BE**. Du arbeitest allein und gibst einmal vollständig ab, Hinweise oder Zwischenkontrollen gibt es vorher nicht.\n\n---\n\nEin Wagen fährt geradeaus in positiver Richtung. Sein Display zeigt durchgehend 4,4 cm/s an. Eine zweite Messung liefert folgende Werte. Die Zeiten sind exakt. Jede Ortsangabe weicht höchstens 1 cm vom tatsächlichen Ort ab. Prüfe das Modell einer gleichförmigen Fahrt.\n\n| Zeit in s | 0 | 2 | 4 | 8 |\n| --- | --- | --- | --- | --- |\n| Ort in cm | 10 | 20 | 27 | 46 |\n\n**A. Eigene Schätzung.** Stelle die Messbereiche im Zeit-Ort-Diagramm dar. Schätze aus den Ortsmessungen unabhängig von der Anzeige die mittlere Geschwindigkeit. Begründe deine Wahl der Ausgleichsgeraden.\n\n**B. Untere Grenze.** Wie flach kann die Gerade sein? Begründe deine Grenze und prüfe die Gerade an allen vier Messbereichen.\n\n**C. Obere Grenze.** Wie steil kann die Gerade sein? Begründe deine Grenze und prüfe auch diese Gerade an allen vier Messbereichen.\n\n**D. Urteil.** Gib den möglichen Geschwindigkeitsbereich an und begründe, ob alle Zwischenwerte möglich sind. Lässt sich die Anzeige ausschließen? Begründe, was du über die tatsächliche Fahrt sagen kannst.\n\nIm Chat genügt eine Beschreibung mit Achsen und Einheiten. Du kannst jede Gerade durch zwei Punkte, eine Gleichung oder die vier zugehörigen Orte angeben. Bei einer Zeichnung beschreibe die entscheidenden Berührungen. Ein Upload ist freiwillig. Jeder Teil zählt 3 BE.\n\n---\n\nSchick mir deine Lösung, wenn sie vollständig ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91",
+      "expectedStateVersion": 21,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 22
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "76fd0ab2-079a-516e-a33b-170355336d40"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Eigene Schätzung**\n\nIm Diagramm liegt t (in s) auf der Rechtsachse und x (in cm) auf der Hochachse. Jede Messung ist ein senkrechter Strich:\n\n| t in s | 0 | 2 | 4 | 8 |\n|---|---|---|---|---|\n| Bereich in cm | 9 bis 11 | 19 bis 21 | 26 bis 28 | 45 bis 47 |\n\nAls Ausgleichsgerade nehme ich die Gerade durch den Schwerpunkt der Messpunkte (3,5 s; 25,75 cm), bei der die Summe der quadrierten Abweichungen am kleinsten ist:\n\nv = Σ(Δt·Δx) / Σ(Δt²) = 155,5 / 35 ≈ 4,44 cm/s, also x ≈ 10,2 cm + 4,44 cm/s · t\n\nSie ergibt 10,2 / 19,1 / 28,0 / 45,7 cm. Die Abweichungen der Messwerte davon sind −0,2 / +0,9 / −1,0 / +0,3 cm. Die Gerade trifft also alle Striche, und die Punkte streuen ohne klaren Trend um sie. **Schätzung: etwa 4,4 cm/s.**\n\n**B. Untere Grenze: 4,25 cm/s**\n\nVon 0 s bis 8 s muss der Wagen mindestens von 11 cm (höchstens möglicher Start) nach 45 cm (tiefstes Ende) kommen: v ≥ (45 − 11)/8 = 4,25 cm/s. Flacher geht es also nicht.\n\nGerade x = 11 + 4,25t:\n\n| t in s | 0 | 2 | 4 | 8 |\n|---|---|---|---|---|\n| x in cm | 11 | 19,5 | 28 | 45 |\n\nAlle vier Werte liegen in den Bereichen, die Grenze wird also wirklich erreicht.\n\n**C. Obere Grenze: 4,5 cm/s**\n\nVon 2 s bis 4 s darf der Wagen höchstens von 19 cm nach 28 cm kommen: v ≤ (28 − 19)/2 = 4,5 cm/s. Steiler geht es nicht.\n\nGerade x = 10 + 4,5t:\n\n| t in s | 0 | 2 | 4 | 8 |\n|---|---|---|---|---|\n| x in cm | 10 | 19 | 28 | 46 |\n\nAlle vier Werte liegen in den Bereichen.\n\nDie anderen Zeitpaare geben schwächere Grenzen. Untergrenzen sind 4 (0–2), 3,75 (0–4), 2,5 (2–4), 4 (2–8) und 4,25 (4–8). Obergrenzen sind 6 (0–2), 4,75 (0–4), 4,75 (0–8), 4,67 (2–8) und 5,25 (4–8).\n\n**D. Urteil**\n\n**Möglich ist 4,25 cm/s ≤ v ≤ 4,5 cm/s.**\n\nAlle Zwischenwerte sind möglich: Mische ich die beiden Grenzgeraden zu jeder Zeit im selben Verhältnis, entsteht wieder eine Gerade. Ihre Steigung liegt zwischen 4,25 und 4,5, und ihre Punkte bleiben in den Strichen.\n\nDie Anzeige von 4,4 cm/s **lässt sich nicht ausschließen**. Zum Beispiel trifft x = 10,3 + 4,4t alle Bereiche (10,3 / 19,1 / 27,9 / 45,5 cm).\n\nDamit ist die Anzeige aber nicht bewiesen. Die Daten passen zu einer gleichförmigen Fahrt mit jeder Geschwindigkeit von 4,25 bis 4,5 cm/s. Zwischen den Zeitmarken wurde nicht gemessen, dort könnte der Wagen auch schneller oder langsamer gewesen sein. Man kann nur sagen: Die Messung widerspricht weder der gleichförmigen Fahrt noch der Anzeige.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 BE** (nötig waren 10). Die Prüfung ist damit als gemeistert gespeichert.\n\n| Teil | BE | Was du gezeigt hast |\n| --- | --- | --- |\n| **A** Schätzung | 3/3 | Alle vier Messbereiche, eine Ausgleichsgerade unabhängig von der Anzeige, sauber berechnet (≈ 4,44 cm/s) und anhand der Abweichungen geprüft |\n| **B** Untere Grenze | 3/3 | 4,25 cm/s, mit Begründung, warum es nicht flacher geht, und Probe an allen vier Bereichen |\n| **C** Obere Grenze | 3/3 | 4,5 cm/s aus den Marken 2 s und 4 s, ebenfalls begründet und geprüft |\n| **D** Urteil | 3/3 | Bereich, Zwischenwerte, Anzeige nicht ausgeschlossen, und die Grenzen der Aussage klar benannt |\n\n**Vergleich mit der Musterlösung**\n\n- **Ausgleichsgerade:** Die Musterlösung legt sie genau in die Mitte zwischen die Grenzgeraden und erhält 4,375 cm/s. Deine Methode der kleinsten Quadrate liefert 4,44 cm/s. Beides ist eine begründete Schätzung.\n- **Grenzen:** Hier stimmt deine Lösung mit der Musterlösung überein. Entscheidend ist, dass die beiden Grenzen aus verschiedenen Zeitpaaren stammen: unten aus 0 s und 8 s, oben aus 2 s und 4 s. Nur die erste und letzte Messung zu betrachten, hätte oben fälschlich 4,75 cm/s ergeben.\n- **Urteil:** „Widerspricht nicht“ ist nicht dasselbe wie „bewiesen“. Diese Unterscheidung hast du richtig getroffen.\n\nAls Nächstes käme **„Grenzen der Vorhersagbarkeit bei Chaos erklären“**. Dort geht es darum, warum selbst winzige Unterschiede beim Start eine Vorhersage irgendwann unbrauchbar machen können.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91",
+      "expectedStateVersion": 22,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7837d03e-8ab8-5b59-bb0b-db4eb3f83e91",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "76fd0ab2-079a-516e-a33b-170355336d40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76fd0ab2-079a-516e-a33b-170355336d40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, machen wir Schluss für heute. Dein Fortschritt ist gespeichert.\n\nWenn du weitermachen möchtest, wähl auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76fd0ab2-079a-516e-a33b-170355336d40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Grenzen der Vorhersagbarkeit bei Chaos erklären**\n\nStell dir vor, eine Kugel rollt ein schräges Brett hinunter, in dem viele runde Stifte stecken. Unten liegen mehrere Ausgänge.\n\nNun lässt du zwei Kugeln mit genau derselben Anfangsgeschwindigkeit starten. Sie liegen quer zur Bahn nur **0,01 mm** auseinander.\n\n**Was meinst du: Landen beide im selben Ausgang? Und warum?** Denk dabei daran, was beim Aufprall auf einen runden Stift passiert, wenn die zweite Kugel ihn ein kleines bisschen seitlicher trifft.\n\nEine Vermutung reicht völlig, sie muss nicht richtig sein. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an diesem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast, denn frühere Gespräche sehe ich hier nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "76fd0ab2-079a-516e-a33b-170355336d40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "76fd0ab2-079a-516e-a33b-170355336d40",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76fd0ab2-079a-516e-a33b-170355336d40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass sie oft nicht im selben Ausgang landen. Trifft die zweite Kugel den runden Stift minimal seitlicher, prallt sie in einem etwas anderen Winkel ab, und dieser Unterschied wird bei jedem weiteren Stift größer, bis die Bahnen ganz verschieden sind.",
+   "coach": [
+    "Deine Vermutung trifft den Kern: Ein winziger Unterschied beim Start ändert den Aufprallwinkel, und die folgenden Stifte **verstärken** die Abweichung immer wieder. Auch dein „oft“ ist gut gewählt, denn verschiedene Bahnen können trotzdem zufällig im selben Ausgang enden.\n\nJetzt kannst du die Idee auf einen neuen Fall anwenden.\n\n### Magnetpendel und Gleiter im Vergleich\n\nBei einem Magnetpendel schwingt eine Stahlkugel an einem Faden über mehreren Magneten, die sie anziehen. Eine Simulation berechnet zwei Läufe mit fast gleichem Start. Zum Vergleich berechnet sie zwei Läufe eines Gleiters, der mit konstanter Geschwindigkeit über eine gerade Schiene gleitet. Die Tabelle zeigt jeweils den Abstand der beiden Läufe. Die Daten sind für diese Übung erfunden.\n\n| Zeit in s | 0 | 2 | 4 | 6 | 8 |\n|---|---|---|---|---|---|\n| Magnetpendel, Abstand in mm | 0,10 | 0,30 | 0,90 | 2,7 | 8,1 |\n| Gleiter, Abstand in mm | 0,10 | 0,30 | 0,50 | 0,70 | 0,90 |\n\n**a)** Beschreibe für beide Systeme, wie der Abstand wächst. Welche Reihe passt zu deterministischem Chaos? Erkläre, warum die ersten beiden Zeitmarken für dieses Urteil nicht genügen.\n\n**b)** Eine Vorhersage gilt hier als brauchbar, solange der Abstand höchstens 10 mm beträgt. Setze beide Muster in Schritten von 2 s fort. Bis zu welcher Zeitmarke ist die Vorhersage jeweils brauchbar?\n\n**c)** Die Vorhersage für das Magnetpendel soll auch bei 14 s noch brauchbar sein. Wie groß darf der Abstand am Start höchstens sein? Vergleiche den Gewinn an Zeit mit dem Gewinn an Genauigkeit, den man dafür braucht.\n\n**d)** Tarek startet die Simulation des Magnetpendels zweimal mit genau denselben Zahlen. Beide Läufe sind gleich. Er schließt: „Also ist das Pendel nicht chaotisch und ich kann ein echtes Pendel beliebig lange vorhersagen.“ Finde den Fehler.\n\nSchreib deine Lösung so auf, wie du denkst, gern mit kurzen Begründungen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "76fd0ab2-079a-516e-a33b-170355336d40",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wachstum**\n- Magnetpendel: Der Abstand wird alle 2 s **verdreifacht** (0,10 · 3 = 0,30; · 3 = 0,90 usw.), er wächst also exponentiell.\n- Gleiter: Es kommen alle 2 s **0,20 mm dazu**, er wächst also linear.\n\nZum deterministischen Chaos passt das Magnetpendel. Die ersten beiden Zeitmarken reichen nicht, weil beide Reihen dort 0,10 und 0,30 haben. Das kann \"mal 3\" oder \"plus 0,20\" sein, erst der dritte Wert unterscheidet das.\n\n**b) Brauchbar bis 10 mm**\n- Magnetpendel: bei 8 s sind es 8,1 mm, bei 10 s schon 24,3 mm. Also brauchbar bis zur Marke **8 s**.\n- Gleiter: Abstand = 0,10 mm + 0,10 mm/s · t. Bei 98 s sind es 9,9 mm, bei 100 s 10,1 mm. Also brauchbar bis **98 s**.\n\n**c) Brauchbar bis 14 s**\n14 s sind 7 Schritte, also ist der Faktor 3⁷ = 2187.\nStartabstand ≤ 10 mm / 2187 ≈ **0,0046 mm**.\nProbe: 0,0046 mm · 2187 ≈ 10 mm (gerundet).\n\nVergleich: Der Start muss etwa 0,10 / 0,0046 ≈ **22-mal genauer** sein. Dafür gewinnt man nur 6 s (14 s statt 8 s), also nicht einmal doppelt so viel Zeit. Jede weiteren 2 s verlangen wieder die dreifache Genauigkeit.\n\n**d) Tareks Fehler**\nDass gleiche Zahlen gleiche Läufe geben, zeigt nur, dass die Simulation **deterministisch** ist. Das gilt auch bei Chaos. Chaos zeigt sich erst, wenn man den Start **ein kleines bisschen ändert** und schaut, wie der Unterschied wächst. Ein echtes Pendel kann man nie exakt gleich starten oder beliebig genau messen, und es gibt auch kleine Störungen wie Luftzug. Deshalb kann man es nicht beliebig lange vorhersagen.",
+   "coach": [
+    "**Sehr gut gelöst. Nach meiner Einschätzung hast du dieses Lernziel erreicht, und es ist als gemeistert gespeichert.**\n\n- **a)** Du hast exponentielles und lineares Wachstum sauber unterschieden und erklärt, warum erst der dritte Wert entscheidet.\n- **b)** Beide Grenzen stimmen: 8 s und 98 s.\n- **c)** Richtig gerechnet, und du hast den Kern erkannt: Viel mehr Genauigkeit bringt nur wenig mehr Zeit.\n- **d)** Du hast den Fehler genau getroffen: Deterministisch heißt nicht, dass man beliebig weit vorhersagen kann.\n\nEine Kleinigkeit zu c): Bei einer Obergrenze solltest du **abrunden**. 0,0046 mm · 2187 ergibt etwa 10,06 mm und liegt damit knapp darüber. Sicher ist „höchstens etwa 0,0045 mm“.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach kannst du das nächste Thema wählen.\n\n**Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zum Chaos?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "76fd0ab2-079a-516e-a33b-170355336d40",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "76fd0ab2-079a-516e-a33b-170355336d40",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "77403909-4564-510d-b85e-4a2647b1f246"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Jetzt ist **1 Lernkarte** aus dieser Einheit fällig. Übe sie in der Kartenansicht und bewerte dort selbst, wie gut du sie konntest.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit dem nächsten Thema los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "9f2f5ab8-0ae4-5792-b831-82a05af5895c",
+      "practiceScopeId": "45bba9ee-8538-5222-8926-0d5cd4777dca",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 24,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe dein nächstes Ziel gestartet. Es ist eine Prüfung, hier kommt die vollständige Aufgabe.\n\n**Dein aktives Lernziel: Sprungrampe und Pfostenfeld auf der Luftkissenbahn**\n\nDas funktioniert wie eine Klausur mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **zusammen in einer Abgabe** ab. Vorher gibt es keine Hinweise und keine Zwischenkontrolle.\n\n---\n\nEin Schulteam baut eine Luftkissenbahn. Eine flache Scheibe gleitet dort auf einem dünnen Luftpolster. Reibung und Luftwiderstand darfst du in allen Teilen vernachlässigen. Rechne mit der Fallbeschleunigung $g=9{,}81\\,\\mathrm{m/s^2}$. Alle Daten sind für diese Aufgabe erfunden.\n\nJeder Lauf beginnt mit demselben waagerechten, geraden Anlauf. Die Scheibe gleitet dort mit konstanter Geschwindigkeit in positive Richtung. Danach folgt entweder Aufbau eins mit einer Sprungrampe oder Aufbau zwei mit einem Pfostenfeld.\n\n### A\n\nEine Kamera filmt den Anlauf. Die Zeitmarken sind genau. Die Orte sind verschieden scharf zu erkennen.\n\n| Zeit in $\\mathrm{s}$ | $0$ | $0{,}10$ | $0{,}30$ | $0{,}50$ |\n|---|---|---|---|---|\n| abgelesener Ort in $\\mathrm{cm}$ | $10$ | $38$ | $99$ | $160$ |\n| größte mögliche Abweichung in $\\mathrm{cm}$ | $2$ | $2$ | $2$ | $4$ |\n\nBestimme die kleinste und die größte konstante Geschwindigkeit, die zu allen vier Ablesungen passt. Gib beide in $\\mathrm{m/s}$ an. Zeige, dass die beiden zugehörigen Geraden alle vier Ortsbereiche treffen. Begründe, warum keine kleinere und keine größere Geschwindigkeit passt. Das Team überlegt, die unscharfe letzte Ablesung zu streichen. Gib an, welche der beiden Grenzen sich dadurch ändert und welchen Wert sie dann hat.\n\n### B\n\nIn Aufbau eins gleitet die Scheibe ohne Stoß eine feste, sanft gekrümmte Rampe hinauf. Die Absprungkante liegt $0{,}20\\,\\mathrm{m}$ höher als der Anlauf. Dort verlässt die Scheibe die Rampe schräg nach oben. Der Absprungwinkel zur Waagerechten beträgt bei jeder Geschwindigkeit $30^\\circ$. Behandle die Scheibe als Massepunkt. In Flugrichtung steht eine Fangwanne. Ihre Öffnung liegt genau so hoch wie die Absprungkante und ist in Flugrichtung $14\\,\\mathrm{cm}$ lang.\n\nBerechne den kleinsten und den größten waagerechten Abstand von der Absprungkante, in dem die Scheibe wieder auf der Höhe dieser Kante ankommt. Lass dabei alle Geschwindigkeiten aus deinem Bereich von Teil A zu. Begründe, warum du dafür nur die beiden Grenzgeschwindigkeiten durchrechnen musst. Gib dann einen passenden waagerechten Abstand zwischen der Absprungkante und dem näheren Rand der Öffnung an. Zeige mit den Abständen beider Ränder, dass alle möglichen Auftreffstellen in der Öffnung liegen.\n\n### C\n\nIn Aufbau zwei gleitet die Scheibe vom Anlauf in ein waagerechtes Feld mit runden, festen Pfosten. Sie stößt nacheinander an acht Pfosten und verlässt das Feld dann links, in der Mitte oder rechts. Eine Simulation berechnet zwei Läufe mit gleicher Geschwindigkeit. Ihre Startorte liegen quer zur Bahn $0{,}20\\,\\mathrm{mm}$ auseinander. So groß ist der Unterschied, mit dem das Team bei echten Läufen höchstens rechnet.\n\n| Zahl der Pfosten, die schon getroffen wurden | $0$ | $1$ | $2$ | $3$ |\n|---|---|---|---|---|\n| Abstand der beiden Bahnen in $\\mathrm{mm}$ | $0{,}20$ | $0{,}81$ | $3{,}2$ | $12{,}7$ |\n\nEine Vorhersage gilt als brauchbar, solange dieser Abstand höchstens $10\\,\\mathrm{mm}$ beträgt. Nimm an, dass sich das Wachstum bis zu dieser Grenze bei jedem Pfosten nach demselben Muster fortsetzt, auch bei kleineren Startabständen. Beschreibe das Muster der Tabelle durch eine einzige, auf Ganze gerundete Zahl. Rechne mit ihr als festem Modellwert weiter.\n\nDas Team hat zwei Vorschläge.\n- **Vorschlag eins:** Eine bessere Führung verkleinert den Startabstand auf ein Sechzehntel, die Pfosten bleiben.\n- **Vorschlag zwei:** Der Startabstand bleibt, aber mit dickeren Pfosten wächst der Abstand bei jedem Pfosten nur noch auf das Doppelte.\n\nBestimme, bis nach wie vielen Pfosten die Vorhersage ohne Umbau, mit Vorschlag eins und mit Vorschlag zwei brauchbar ist. Entscheide, welcher Vorschlag weiter reicht, und begründe mit der Art des Wachstums. Berechne außerdem, wie groß der Startabstand mit den ursprünglichen Pfosten in deinem Modell höchstens sein dürfte, damit die Vorhersage auch nach dem achten Pfosten noch brauchbar ist.\n\n### D\n\nDas Team lässt die Scheibe in jedem Aufbau zwanzigmal mit derselben Einstellung starten. In Aufbau eins fällt sie jedes Mal in die passend aufgestellte Wanne. In Aufbau zwei verlässt sie das Feld mal links, mal in der Mitte und mal rechts. Ein Teammitglied sagt: „Beim Sprung gelten die newtonschen Gesetze. Zwischen den Pfosten regiert der Zufall. Sonst käme bei gleicher Einstellung immer derselbe Ausgang heraus.“\n\nBeurteile diese Begründung. Erkläre, warum bei gleicher Einstellung kleine Startunterschiede möglich sind. Nutze dann das Modell aus Teil C. Was geschieht mit solchen Unterschieden an einem runden Pfosten nach dem anderen? Wie kann die Scheibe dadurch bei gleichem Kraftgesetz verschiedene Ausgänge erreichen? Erkläre auch, warum der begrenzte Bereich der möglichen Auftreffstellen beim Sprung einen sicheren Treffer in einer passend aufgestellten Wanne erlaubt. Formuliere zum Schluss eine allgemeine Bedingung dafür, dass Anfangsdaten und Kraftgesetz ausreichen, um einen Treffer vorherzusagen.\n\n---\n\nSchick deine Lösung, wenn du fertig bist. Ein Foto deiner handschriftlichen Rechnung ist auch in Ordnung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "77403909-4564-510d-b85e-4a2647b1f246",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "77403909-4564-510d-b85e-4a2647b1f246"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "77403909-4564-510d-b85e-4a2647b1f246",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "77403909-4564-510d-b85e-4a2647b1f246"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "77403909-4564-510d-b85e-4a2647b1f246",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 26
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "77403909-4564-510d-b85e-4a2647b1f246",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "77403909-4564-510d-b85e-4a2647b1f246",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 27.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A) Geschwindigkeit**\n\nOrtsbereiche in cm: t = 0 s: 8 bis 12; 0,10 s: 36 bis 40; 0,30 s: 97 bis 101; 0,50 s: 156 bis 164.\n\nFür zwei Zeitpunkte gilt: v_min = (untere Grenze später − obere Grenze früher)/Δt und v_max = (obere Grenze später − untere Grenze früher)/Δt. Passen muss v zu allen Paaren.\n\n- Untere Schranken in cm/s: 240; 283; 288; 285; **290**; 275. Die größte zählt.\n- Obere Schranken in cm/s: 320; **310**; 312; 325; 320; 335. Die kleinste zählt.\n\n**v_min = 2,90 m/s, v_max = 3,10 m/s**\n\nProbe mit den Geraden (x in cm, t in s):\n- x = 11 + 290·t ergibt 11; 40; 98; 156. Alle Werte liegen in den Bereichen.\n- x = 8 + 310·t ergibt 8; 39; 101; 163. Alle Werte liegen in den Bereichen.\n\nNichts Kleineres passt: Von höchstens 40 cm (0,10 s) bis mindestens 156 cm (0,50 s) muss die Scheibe 116 cm in 0,40 s schaffen, also mindestens 2,90 m/s.\nNichts Größeres passt: Von mindestens 8 cm (0 s) bis höchstens 101 cm (0,30 s) sind es höchstens 93 cm in 0,30 s, also höchstens 3,10 m/s.\n\nOhne die letzte Ablesung ändert sich nur die **untere** Grenze auf **2,85 m/s** (57 cm in 0,20 s). Die obere bleibt 3,10 m/s.\n\n**B) Sprung**\n\nEnergieerhaltung: v_ab² = v² − 2gh = v² − 3,924 m²/s²\nWurfweite auf gleicher Höhe: R = v_ab² · sin 60° / g\n\n- v = 2,90 m/s: v_ab² = 4,486 m²/s², **R_min = 39,6 cm**\n- v = 3,10 m/s: v_ab² = 5,686 m²/s², **R_max = 50,2 cm**\n\nNur die Grenzen reichen, weil R mit wachsendem v stetig und streng steigt (v² wächst, der Rest ist fest). Alle Zwischengeschwindigkeiten landen also zwischen 39,6 und 50,2 cm.\n\nDer nähere Rand kommt bei **38 cm** hin, der fernere liegt dann bei 38 + 14 = 52 cm. Es gilt 38 < 39,6 und 50,2 < 52, also liegen alle Auftreffstellen in der Öffnung (Reserve 1,6 cm und 1,8 cm).\n\n**C) Pfostenfeld**\n\nQuotienten: 0,81/0,20 = 4,05; 3,2/0,81 = 3,95; 12,7/3,2 = 3,97. Der Faktor ist also **4** pro Pfosten.\n\n| Fall | Modell | letzter brauchbarer Wert | erster unbrauchbarer | brauchbar bis |\n|---|---|---|---|---|\n| ohne Umbau | 0,20 · 4ⁿ | n = 2: 3,2 mm | n = 3: 12,8 mm | **2 Pfosten** |\n| Vorschlag 1 | 0,0125 · 4ⁿ | n = 4: 3,2 mm | n = 5: 12,8 mm | **4 Pfosten** |\n| Vorschlag 2 | 0,20 · 2ⁿ | n = 5: 6,4 mm | n = 6: 12,8 mm | **5 Pfosten** |\n\n**Vorschlag zwei reicht weiter.** Das Wachstum ist exponentiell. Ein 16-mal kleinerer Startabstand (16 = 4²) bringt nur zwei Pfosten mehr. Ein kleinerer Wachstumsfaktor wirkt dagegen bei jedem Pfosten erneut.\n\nStartabstand für 8 Pfosten: d₀ ≤ 10 mm / 4⁸ = 10 mm / 65536 ≈ 0,000153 mm. Abgerundet also **höchstens etwa 0,00015 mm** (0,15 µm).\n\n**D) Beurteilung**\n\nDie Begründung ist falsch. Die newtonschen Gesetze gelten in beiden Aufbauten. Verschiedene Ausgänge bei gleicher Einstellung bedeuten nicht, dass die Startwerte exakt gleich waren.\n\n*Startunterschiede:* Die Einstellung lässt sich nur mit begrenzter Genauigkeit wiederholen. Die Führung hat etwas Spiel, und Ort, Richtung und Geschwindigkeit schwanken leicht. Auch die Messung würde so kleine Unterschiede nicht bemerken.\n\n*Pfosten:* Trifft die Scheibe einen runden Pfosten etwas seitlicher, ist die Stoßrichtung anders, und sie fliegt in einem anderen Winkel weiter. Den nächsten Pfosten trifft sie dann noch stärker versetzt. Im Modell vervierfacht sich der Abstand jedes Mal. Schon 0,001 mm sind nach 7 Pfosten über 10 mm (0,001 · 4⁷ ≈ 16 mm). Danach kann eine Bahn einen Pfosten links passieren und die andere rechts, oder sie verfehlt ihn ganz. So entstehen verschiedene Ausgänge, obwohl das Kraftgesetz dasselbe ist. Das ist deterministisches Chaos und kein regelloser Zufall.\n\n*Sprung:* Hier wird ein kleiner Unterschied nicht immer wieder vervielfacht. Selbst alle Geschwindigkeiten von 2,90 bis 3,10 m/s führen nur auf 39,6 bis 50,2 cm. Dieser Bereich ist 10,6 cm breit und passt in die 14 cm lange Öffnung. Deshalb ist der Treffer sicher, obwohl v nicht genau bekannt ist (vorausgesetzt, jeder Lauf liegt in diesem Geschwindigkeitsbereich).\n\n*Allgemeine Bedingung:* Ein Treffer ist vorhersagbar, wenn **alle** Anfangswerte, die innerhalb der Mess- und Einstellgenauigkeit möglich sind, nach dem Kraftgesetz im Zielbereich landen. Dabei müssen die vernachlässigten Einflüsse wie Reibung und Störungen klein genug bleiben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nSehr starke Abgabe. Die Prüfung ist nach meiner Einschätzung gemeistert und als solche gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | 2,90 bis 3,10 m/s, beide Probegeraden, saubere Begründung mit den entscheidenden Zeitmarken. Ohne die letzte Ablesung: 2,85 m/s. |\n| **B** | 3 / 3 | Energieerhaltung auf der Rampe, Reichweiten 39,6 und 50,2 cm, Monotonie begründet, 38 cm mit beiden Rändern geprüft. |\n| **C** | 3 / 3 | Faktor 4, brauchbar bis 2, 4 und 5 Pfosten, Vorschlag zwei richtig begründet, Startabstand korrekt abgerundet. |\n| **D** | 3 / 3 | Zufallsthese zurückgewiesen, Verstärkung an den Pfosten erklärt, sicheren Treffer und allgemeine Bedingung richtig formuliert. |\n\n**Zum Vergleich mit der Musterlösung** (zwei Ergänzungen, ohne Abzug):\n- **Zu B:** Nicht nur 38 cm geht. Der nähere Rand darf überall zwischen etwa 36,2 und 39,6 cm liegen.\n- **Zu D:** Du schreibst „Das ist deterministisches Chaos“. Dein Modell aus C passt dazu, aber die zwanzig verschiedenen Ausgänge **allein** beweisen es noch nicht. Auch ein einziger empfindlicher Moment könnte sie erzeugen, etwa eine Trennkante am Ausgang, an der die Scheibe mal links und mal rechts vorbeigleitet.\n\nAls Nächstes folgt **„Elastische Stöße im Schwerpunktsystem analysieren“**.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "77403909-4564-510d-b85e-4a2647b1f246",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "77403909-4564-510d-b85e-4a2647b1f246",
+      "expectedStateVersion": 26,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "77403909-4564-510d-b85e-4a2647b1f246",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 25.5
+   }
+  }
+ ]
+}
