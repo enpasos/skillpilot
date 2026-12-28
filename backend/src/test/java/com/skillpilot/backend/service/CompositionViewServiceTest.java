@@ -768,6 +768,38 @@ class CompositionViewServiceTest {
     }
 
     /**
+     * A plan can name a goal directly that no topic of its earlier course named. Only Economics finds it by the goals the
+     * course lost, without a Land and in a Land. The other subjects read the earlier tree alone: the structure of DNA in
+     * the lower stage of Biology had no place there.
+     */
+    @SuppressWarnings("unchecked")
+    @Test
+    void onlyEconomicsFindsAnEarlierGoalThatItsTreeDidNotName() {
+        CompositionViewService service = createService();
+        for (String view : List.of("de-de-gym-seki-economics", "de-he-gym-seki-economics")) {
+            Set<String> lost = NationalPlanHistory.formerTargets(view);
+            assertThat(service.formerCourseGoals(Set.of(view), CANONICAL_ECONOMICS_ID)).as(view).containsAll(lost);
+            assertThatThrownBy(lost::clear).isInstanceOf(UnsupportedOperationException.class);
+        }
+        String structureOfDna = "0daa79f6-8f61-5506-98f9-65db83062ba8";
+        assertThat(NationalPlanHistory.formerTargets("de-de-gym-seki-biology")).contains(structureOfDna);
+        assertThat(service.formerCourseGoals(Set.of("de-de-gym-seki-biology"), CANONICAL_BIOLOGY_ID))
+                .isNotEmpty().doesNotContain(structureOfDna);
+        Map.of("math", CANONICAL_MATH_ID, "physics", CANONICAL_PHYSICS_ID, "chemistry", CANONICAL_CHEMISTRY_ID,
+                "biology", CANONICAL_BIOLOGY_ID).forEach((subject, landscape) -> {
+                    for (String view : List.of("seki-" + subject, subject + "-gk", subject + "-lk",
+                            "sekii-" + subject + "-gk", "sekii-" + subject + "-lk")) {
+                        List<String> named = new ArrayList<>();
+                        Object tree = org.springframework.test.util.ReflectionTestUtils.invokeMethod(
+                                service, "formerCourseRoots", "de-de-gym-" + view, landscape);
+                        if (tree != null) collectGoalReferences((List<Map<String, Object>>) tree, named);
+                        assertThat(service.formerCourseGoals(Set.of("de-de-gym-" + view), landscape)).as(view)
+                                .containsExactlyInAnyOrderElementsOf(new TreeSet<>(named));
+                    }
+                });
+    }
+
+    /**
      * Both courses in Bavaria keep the one course their advanced view describes, as before the basic view existed.
      * They add the practical course in Biology and Chemistry, which no single Chemistry course requires.
      */

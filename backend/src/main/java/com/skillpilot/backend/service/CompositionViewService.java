@@ -415,7 +415,8 @@ public class CompositionViewService {
 
     /**
      * Direct and unfocused selections carry no section. Check the old course of the active subject and profile: what its
-     * tree named and what it lost. A required preparation could be planned there without a place in the tree.
+     * tree named. In Economics a goal could also be planned as a requirement without a place in the tree, so there the
+     * goals the course lost count as well. The other subjects read their earlier plans by the tree alone.
      */
     List<String> formerCourseGoals(Set<String> viewIds, String landscapeId) {
         var ids = new LinkedHashSet<String>();
@@ -424,7 +425,7 @@ public class CompositionViewService {
             var roots = formerCourseRoots(viewId, landscapeId);
             if (roots == null) continue;
             for (var node : asNodeList(roots)) collectReferencedGoalIds(node, ids);
-            ids.addAll(NationalPlanHistory.formerTargets(viewId));
+            if (ECONOMICS.equals(landscapeId)) ids.addAll(NationalPlanHistory.formerTargets(viewId));
         }
         return List.copyOf(ids);
     }

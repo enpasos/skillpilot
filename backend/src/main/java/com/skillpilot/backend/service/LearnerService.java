@@ -5532,7 +5532,8 @@ public class LearnerService {
                     : !projection.targetGoalIds().contains(id);
         }).collect(Collectors.toCollection(HashSet::new));
         // The list names the emptied sections of the course without a Land. Those of a Land are too many for it: they
-        // are the sections of its earlier tree that name nothing the learner can plan today.
+        // are the sections of its earlier tree that name nothing the learner can plan today. Only Economics has them.
+        if (!CANONICAL_ECONOMICS_ID.equals(landscapeId)) return withdrawn;
         Set<String> regular = projection.regularTargetGoalIds();
         for (String view : projection.compositionViewIds()) {
             compositionViewService.formerLandSections(view).forEach((section, goals) -> {
