@@ -634,12 +634,13 @@ class LearningPlanNationalCourseIntegrationTest {
                 new OlderTask("physik", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "de-de-gym-physics-gk",
                         "physics-q2", "physics-q2-practice", "a522c8c0-f3a4-5568-acae-3010ed9feb87",
                         "e0932fef-9e1c-5c95-b00c-7589e76d0e83", "7e2017d0-e76e-559c-bace-d5d7809a241f"),
-                // Economics had one collection for all terms, and its ID contains the earlier ID of the view. A task that
-                // examines the goals of a single term moves there, so these examine goals of several terms.
+                // Economics had one collection for all terms, and its ID contains the earlier ID of the view. A task moves
+                // to the lowest section that holds every goal it examines. So the tasks in grade 8 examine goals of both
+                // stages, those in Q1 goals of several terms of the upper stage.
                 new OlderTask("wirtschaft", ECONOMICS, "de-de-gym-economics-gk", "economics-j8",
                         "unique-supplementary-practice-" + EARLIER_VIEW_IDS.get("de-de-gym-economics-gk"),
                         "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b", "75f67cb9-70bf-5035-adff-05b22889916b",
-                        "b2003473-c85f-57e9-83be-9bbc0a922b32"),
+                        "a1341d34-1f48-5985-a22d-27e155d471f7"),
                 new OlderTask("wirtschaft", ECONOMICS, "de-de-gym-economics-gk", "economics-q1",
                         "unique-supplementary-practice-" + EARLIER_VIEW_IDS.get("de-de-gym-economics-gk"),
                         "04c17efe-4451-52bd-8116-1042d1501c41", "64276b0c-cc52-5482-bbf8-2412a3f6cde3",
@@ -726,9 +727,12 @@ class LearningPlanNationalCourseIntegrationTest {
         assertThat(learners.retiredGoalIds(owners.findById(id).orElseThrow(), subject))
                 .contains(example.task(), example.other(), example.section(example.collection()));
         selectCourse(id, json.writeValueAsString(hesse));
-        assertThat(learners.getPlanningScope(id, subject).scopeAtomicGoalIds()).contains(example.other());
+        // A Land cuts its course by its own curriculum, so its view says which of these tasks it still offers.
+        var offered = new LinkedHashSet<>(NationalPlanHistory.withdrawnTasks(subject));
+        offered.retainAll(learners.getPlanningScope(id, subject).scopeAtomicGoalIds());
+        assertThat(offered).isNotEmpty();
         assertThat(learners.retiredGoalIds(owners.findById(id).orElseThrow(), subject))
-                .doesNotContain(example.task(), example.other(), example.section(example.collection()));
+                .doesNotContainAnyElementsOf(offered).doesNotContain(example.section(example.collection()));
     }
 
     @ParameterizedTest
