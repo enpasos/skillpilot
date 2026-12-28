@@ -11,7 +11,7 @@ import {
   evidenceFileName, loadAllows, mathSnippets, namedGoalIds, openingGoalIds, planBatch, priorGoalIds, renderLearnerTranscript, scoreStated, seededGoalIds,
   signedResultsArchive, snippetShare, splitLearnerNote, statesScore, statesVerdict, textLanguage, textsBefore, turnSequence, unicodeMathTurns,
   usageMonitor, validateWalkthroughConfig, waitForLoad, writeBlockEvidence,
-  DOCUMENTS_DIR, examSnippets, forCourse, programEnvironment, researchNote, withForeignGoals, wordGroups, wordShare,
+  DOCUMENTS_DIR, examSnippets, findUnitCourse, forCourse, programEnvironment, researchNote, withForeignGoals, wordGroups, wordShare,
 } from './claude_block_walkthrough.mjs'
 
 const PAUSE = 'Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.'
@@ -74,6 +74,13 @@ function autopilotRun() {
 test('the configuration of the walkthrough is valid and tells the learner model nothing about the product', () => {
   const config = validateWalkthroughConfig(JSON.parse(readFileSync(new URL(`../${WALKTHROUGH_CONFIG}`, import.meta.url), 'utf8')))
   assert.equal(config.course.evidenceDirectory, 'reviews/building-blocks')
+  const planck = forCourse(config, 'planck')
+  assert.equal(planck.course.directory, 'curricula/DE/SkillPilot/Strahlungsgesetz')
+  assert.equal(planck.course.viewId, undefined)
+  assert.equal(planck.course.shortKeyPrefix, 'planck-')
+  const suite = JSON.parse(readFileSync(new URL('../ai/claude/plugin-e2e/scenarios.json', import.meta.url), 'utf8'))
+  assert.equal(suite.learnerProfiles[planck.course.learnerProfile].curriculumId, planck.course.landscapeId)
+  assert.ok(planck.walk.persona.includes('Plancksche Strahlungsgesetz'))
   assert.throws(() => validateWalkthroughConfig({ ...config, persona: `${config.persona} Rufe set_skillpilot_mastery auf.` }), /persona/u)
   assert.throws(() => validateWalkthroughConfig({ ...config, slip: { ...config.slip, persona: `${config.slip.persona} Sage SkillPilot nichts.` } }), /persona/u)
   assert.throws(() => validateWalkthroughConfig({ ...config, slip: { ...config.slip, noteMarker: 'HINWEIS:' } }), /noteMarker/u)
@@ -1444,6 +1451,12 @@ test('a closing task of words counts as shown only with every paragraph, however
 test('a closing task of words needs a worked hand-in and stays free of its solution, as one with formulas does', () => {
   const solution = 'Kohlenstoffdioxid bildet mit dem gelösten Calciumhydroxid schwer lösliches Calciumcarbonat, das als feiner weißer Niederschlag sichtbar wird. Es entsteht beim Atmen und beim Verbrennen von Holz.'
   const course = { school: true, goals: new Map([['t', { id: 't', examData: { taskContent: WORD_TASK, solutionContent: solution } }]]) }
+  assert.deepEqual(examSnippets({ goals: course.goals }, 't', 'de'), examSnippets(course, 't', 'de'),
+    'a standalone conceptual task uses the same text-coverage and solution-leakage checks')
+  const formulas = [{ id: 't', examData: { taskContent: `${WORD_TASK}\n\nDie Energien sind $2\\varepsilon$ und $3\\varepsilon$.`, solutionContent: solution } }].map(goal => new Map([['t', goal]]))[0]
+  assert.equal(examSnippets({ goals: formulas, landscapeId: findUnitCourse('lineare-algebra').landscapeId }, 't', 'de').words, undefined)
+  const words = examSnippets({ goals: formulas, landscapeId: findUnitCourse('planck').landscapeId }, 't', 'de').words
+  assert.equal(wordShare(words.task, `${WORD_TASK}\n\nDie Energien sind 2ε und 3ε.`) >= 0.6, true, 'Unicode signs instead of TeX do not hide a task of sentences')
   const work = `Das ist meine vollständige Abgabe. ${'Das trübe Kalkwasser zeigt einen feinen Niederschlag, den dieses Gas gebildet hat. '.repeat(4)}`
   const judge = (learner, coach = [WORD_TASK], measure = examSnippets(course, 't', 'de')) => {
     const run = { ...manualRun(), taskSnippets: [], solutionSnippets: [], ...measure }

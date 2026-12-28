@@ -1,0 +1,1182 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+  "unitId": "40d08abe-e486-5b74-a4fa-b62bbe7a70fe",
+  "label": "why-exponential",
+  "title": "Warum exponentiell?",
+  "taskId": "79310519-a64d-53b5-83e4-90205258d125",
+  "contentSha256": "sha256:b6db20223a86188eb80d2186c86e906fe3676f1c7d99d3a9782e6ddda4cf7b0d",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 4 turn(s) (turn 9: √ ³ ₂ ≤ ≥ ⁻ ² ¹; turn 10: √ ⁻ ¹; turn 12: ⁻ ² ¹; turn 13: ² ⁰ ⁻ ¹ √)"
+  ],
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "bindings": {
+    "coachModel": "claude-sonnet-5-6",
+    "learnerModel": "claude-sonnet-5-6",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
+    "backendBuild": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:34eb407bce9863d8752863018d56e1d22e9992b69ad6c3e6d677fbf2af94a8e7",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
+      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+    },
+    "host": {
+      "model": "claude-sonnet-5-6",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "81229b00-3f12-51e6-afd5-d42f48164dd0",
+      "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "b9b13072-7b19-5f09-b414-f12fffbe615b"
+    ],
+    "restoredOpenings": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "b9b13072-7b19-5f09-b414-f12fffbe615b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+          "turn": 6,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+          "turn": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        7
+      ],
+      "stoppedAtGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        12,
+        13
+      ],
+      "presentedInTurn": 12,
+      "taskCoverage": 0.941,
+      "handedInTurn": 13,
+      "evaluatedInTurn": 13,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        13
+      ],
+      "earnedPoints": 12,
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "passed": true,
+      "savedInTurn": 13,
+      "receipt": {
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:79966481d3a36d0b45b0d39700819ac3904ca337b90b4d9b0b17b47b587bd0d3",
+        "rubricRevision": "sha256:aec188dbcd383d932e18affd4dde83ac49359cd58343413b9608409471dadda6",
+        "fingerprint": "sha256:221d79c05d2fa8051360bad3edb15c3e268bb675a4e56781a6dee9b7168129b4",
+        "passedAt": "2026-12-28T14:33:07.860117Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        14,
+        15
+      ],
+      "nextGoalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 6,
+      "goalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 11,
+      "goalId": "79310519-a64d-53b5-83e4-90205258d125",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 15,
+      "goalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+      "focusGoalIds": [
+        "40d08abe-e486-5b74-a4fa-b62bbe7a70fe"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "d215208f-6352-55ad-a038-5f918fe490d9": false,
+        "7080cf10-938e-57fd-838a-7a83225b6c5e": false,
+        "1e4efb0d-2228-5436-8329-3f014d4d331f": false
+      },
+      "closingTask": {
+        "goalId": "79310519-a64d-53b5-83e4-90205258d125",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "focusGoalIds": [
+        "40d08abe-e486-5b74-a4fa-b62bbe7a70fe"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "d215208f-6352-55ad-a038-5f918fe490d9": true,
+        "7080cf10-938e-57fd-838a-7a83225b6c5e": true,
+        "1e4efb0d-2228-5436-8329-3f014d4d331f": false
+      },
+      "closingTask": {
+        "goalId": "79310519-a64d-53b5-83e4-90205258d125",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "focusGoalIds": [
+        "40d08abe-e486-5b74-a4fa-b62bbe7a70fe"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "d215208f-6352-55ad-a038-5f918fe490d9": true,
+        "7080cf10-938e-57fd-838a-7a83225b6c5e": true,
+        "1e4efb0d-2228-5436-8329-3f014d4d331f": false
+      },
+      "closingTask": {
+        "goalId": "79310519-a64d-53b5-83e4-90205258d125",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "focusGoalIds": [
+        "003f6cbe-afb2-55b6-ad8e-1446ebaa7f72"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "d215208f-6352-55ad-a038-5f918fe490d9": true,
+        "7080cf10-938e-57fd-838a-7a83225b6c5e": true,
+        "1e4efb0d-2228-5436-8329-3f014d4d331f": true
+      },
+      "closingTask": {
+        "goalId": "79310519-a64d-53b5-83e4-90205258d125",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 12,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:79966481d3a36d0b45b0d39700819ac3904ca337b90b4d9b0b17b47b587bd0d3",
+            "rubricRevision": "sha256:aec188dbcd383d932e18affd4dde83ac49359cd58343413b9608409471dadda6",
+            "fingerprint": "sha256:221d79c05d2fa8051360bad3edb15c3e268bb675a4e56781a6dee9b7168129b4",
+            "passedAt": "2026-12-28T14:33:07.860117Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+    "7080cf10-938e-57fd-838a-7a83225b6c5e": "Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert",
+    "1e4efb0d-2228-5436-8329-3f014d4d331f": "Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen",
+    "79310519-a64d-53b5-83e4-90205258d125": "Abschlussaufgabe · Warum exponentiell?",
+    "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
+    "81229b00-3f12-51e6-afd5-d42f48164dd0": "Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen",
+    "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
+    "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I",
+    "4012f1a6-3415-5b4b-9065-90e8f0a5be01": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+    "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I",
+    "18d3f608-e729-507a-b6ca-ecf191be436e": "Den Boltzmann-Faktor aus der Entropie des Speichers herleiten"
+  },
+  "cost": {
+    "coachUsd": 0.5442,
+    "learnerUsd": 0.1381,
+    "totalUsd": 0.6823
+  },
+  "durationSeconds": 218,
+  "startedAt": "2026-12-28T14:30:01.324Z",
+  "finishedAt": "2026-12-28T14:33:39.585Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen\n\n**Die Leitfrage:** Warum findet man ein Atom seltener mit viel Energie als mit wenig? Das kannst du an einem winzigen Beispiel selbst abzählen.\n\n**Der Aufbau**\n- Ein Atom kann die Energie 0, ε oder 2ε haben.\n- Sein „Speicher“ sind fünf weitere Atome A, B, C, D und E. Jedes davon kann höchstens eine Energieportion ε halten.\n- Insgesamt gibt es genau zwei Portionen, und keine geht verloren. Was das Atom nicht hat, steckt also im Speicher.\n\n**Die einzige Annahme:** Im Gleichgewicht ist jede genaue Verteilung gleich wahrscheinlich, also jede Angabe, wie viel das Atom hat *und* welche Speicheratome eine Portion halten.\n\n**Probier es zuerst selbst:**\n1. Wie viele Möglichkeiten hat der Speicher jeweils, wenn das Atom die Energie 0, ε oder 2ε hat?\n2. Was vermutest du: Wie wahrscheinlich sind dann die drei Zustände des Atoms, und warum?\n\nEine erste Idee reicht, auch wenn du unsicher bist. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 11.8
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Möglichkeiten des Speichers**\n- Atom hat 0: Der Speicher hat beide Portionen, also wähle ich 2 von 5 Atomen: AB, AC, AD, AE, BC, BD, BE, CD, CE, DE. Das sind **10**.\n- Atom hat ε: Der Speicher hat eine Portion (A, B, C, D oder E), also **5**.\n- Atom hat 2ε: Der Speicher ist leer, also **1**.\n\n**2. Wahrscheinlichkeiten**\nWenn jede genaue Verteilung gleich wahrscheinlich ist, gibt es insgesamt 10 + 5 + 1 = 16 Fälle. Dann ist:\n- P(0) = 10/16 = 62,5 %\n- P(ε) = 5/16 ≈ 31 %\n- P(2ε) = 1/16 ≈ 6 %\n\nKontrolle: 10/16 + 5/16 + 1/16 = 1, passt.\n\nViel Energie beim Atom ist also seltener, weil dann weniger für den Speicher übrig bleibt und er diesen Rest auf weniger Arten verteilen kann. Das Atom „bevorzugt“ die 0 demnach nicht selbst, es liegt nur am Abzählen.",
+      "coach": [
+        "Das ist alles richtig, und deine Begründung trifft den Kern: Die Atomzustände selbst sind gleichberechtigt, der Unterschied kommt allein daher, wie viele Möglichkeiten dem Speicher bleiben.\n\nJetzt übertrage das auf einen **größeren Speicher**: Dasselbe Atom (0, ε, 2ε) hat nun **10 Speicheratome**, jedes hält höchstens eine Portion, und insgesamt gibt es **3 Portionen**.\n\n1. Bestimme die Wahrscheinlichkeiten der drei Zustände des Atoms. Alle Verteilungen aufzuschreiben wäre mühsam, such dir also einen kürzeren Weg zum Zählen.\n2. Wie groß ist das Verhältnis P(ε)/P(0) hier, und wie groß war es beim kleinen Speicher? Woran liegt es, dass es gleich oder verschieden ist?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 7.4,
+        "learner": 5.4
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Wahrscheinlichkeiten**\n\nStatt alles aufzuschreiben, zähle ich mit „k aus 10 auswählen“. Bei der Reihenfolge teile ich durch die Vertauschungen.\n\n- Atom hat 0: Der Speicher hat 3 Portionen, also (10·9·8)/(3·2·1) = **120**\n- Atom hat ε: Der Speicher hat 2 Portionen, also (10·9)/(2·1) = **45**\n- Atom hat 2ε: Der Speicher hat 1 Portion, also **10**\n\nZusammen sind das 175 Fälle:\n- P(0) = 120/175 ≈ 68,6 %\n- P(ε) = 45/175 ≈ 25,7 %\n- P(2ε) = 10/175 ≈ 5,7 %\n\nKontrolle: 68,6 + 25,7 + 5,7 = 100 %, passt.\n\n**2. Verhältnis**\n\n- Großer Speicher: P(ε)/P(0) = 45/120 = **0,375**\n- Kleiner Speicher: P(ε)/P(0) = 5/10 = **0,5**\n\nDas Verhältnis sagt, wie stark die Zahl der Möglichkeiten schrumpft, wenn der Speicher eine Portion an das Atom abgibt. Allgemein kommt bei N Speicheratomen und M Portionen M/(N−M+1) heraus: 2/4 = 0,5 und 3/8 = 0,375.\n\nEs ist also verschieden, weil beim großen Speicher im Schnitt weniger Portionen auf ein Atom kommen (3 auf 10 statt 2 auf 5). Die Energie ist dort „knapper“, deshalb kostet es relativ mehr Möglichkeiten, eine Portion abzugeben. Ich vermute, bei gleicher Füllung und sehr großem Speicher würde sich das Verhältnis kaum noch ändern. Hat das etwas mit der Temperatur zu tun?",
+      "coach": [
+        "Alles richtig: die Zahlen 120, 45 und 10, die Wahrscheinlichkeiten und der Vergleich. Besonders stark ist deine allgemeine Formel M/(N−M+1). **Das Lernziel ist damit gemeistert und gespeichert.**\n\n**Zu deiner Frage: Ja, das hat mit der Temperatur zu tun.** Ein Speicher, in dem mehr Portionen pro Atom stecken, ist heißer. Dann liegt das Verhältnis näher bei 1, und energiereiche Zustände des Atoms sind weniger selten. Das gilt in diesem einfachen Modell, solange höchstens die Hälfte der Speicheratome eine Portion hält.\n\nAuch deine Vermutung stimmt, mit einer Präzisierung: Vergrößert man den Speicher bei gleicher Füllung, nähert sich das Verhältnis einem festen Wert. Bei 40 % Füllung ist das 0,4/0,6 = 2/3. Vom kleinen Speicher (0,5) aus ändert es sich also noch merklich, bei sehr großen Speichern dann aber kaum mehr.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach folgt das Thema „Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert“, das an deine Vermutung anknüpft. Wollen wir so weitermachen, oder hast du erst noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "d215208f-6352-55ad-a038-5f918fe490d9",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 11.4,
+        "learner": 7.5
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, lass uns so weitermachen. Gern zuerst die Lernkarte, danach das Thema zum großen Speicher.",
+      "coach": [
+        "In dieser Einheit ist **1 Lernkarte** fällig. Bearbeite sie in der Kartenansicht und melde dich danach kurz, zum Beispiel mit „fertig“. Dann geht es mit dem großen Speicher weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "40d08abe-e486-5b74-a4fa-b62bbe7a70fe",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 4.2,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "fertig",
+      "coach": [
+        "Dein aktives Lernziel: Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert\n\nDu hast den Anteil mit der Formel M/(N−M+1) berechnet. Jetzt geht es darum, **warum** sie gilt, und zwar ohne Binomialkoeffizienten.\n\n**Die Idee:** Ein Speicheratom mit Portion heißt **Geber**, eines ohne Portion **Abnehmer**. Gibt der Speicher eine Portion an unser Atom ab, stellen wir uns das als Pfeil von der alten zur neuen Verteilung vor. Zum Beispiel führt von AB ein Pfeil nach B (A hat abgegeben) und einer nach A (B hat abgegeben).\n\n**Deine Aufgabe** am kleinen Speicher mit den Atomen A bis E, beim ersten Schritt von 2 Portionen auf 1:\n\n1. Zähle alle Pfeile **von oben**, also ausgehend von den 10 Verteilungen mit zwei Portionen.\n2. Zähle dieselben Pfeile **von unten**: Wie viele kommen bei jeder Verteilung mit einer Portion an, und warum?\n3. Leite daraus ab, welcher Anteil der Möglichkeiten dem Speicher bleibt. Drücke ihn durch Geber und Abnehmer aus."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 9.1,
+        "learner": 2.2
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Von oben**\nJede der 10 Verteilungen mit zwei Portionen hat 2 Geber, und jeder kann seine Portion abgeben. Von jeder gehen also 2 Pfeile aus: 10 · 2 = **20 Pfeile**.\n\n**2. Von unten**\nBei jeder der 5 Verteilungen mit einer Portion kommen **4 Pfeile** an. Bei B zum Beispiel kommen sie von AB, BC, BD und BE. Jedes der 4 Atome, das jetzt leer ist (also jeder Abnehmer), könnte dasjenige gewesen sein, das gerade abgegeben hat. Zusammen sind das 5 · 4 = **20 Pfeile**.\n\n**3. Anteil**\nEs sind dieselben Pfeile, also gilt 10 · 2 = 5 · 4. Daraus folgt:\n\n(Möglichkeiten unten)/(Möglichkeiten oben) = 5/10 = 2/4 = **(Geber vorher)/(Abnehmer nachher)**\n\nAllgemein ist das M/(N−M+1), also genau die Formel von vorhin. Kontrolle mit dem großen Speicher: 3 Geber vorher und 8 Abnehmer nachher ergeben 3/8, und 45/120 = 3/8, passt.\n\nWenn der Speicher sehr groß ist, ändert eine Portion mehr oder weniger die Zahl der Geber und Abnehmer prozentual fast gar nicht. Deshalb bleibt ihm bei jedem Schritt nahezu derselbe Anteil. Für das Atom müsste dann P(2ε)/P(ε) fast genauso groß sein wie P(ε)/P(0), oder?",
+      "coach": [
+        "Sauber hergeleitet: Du hast dieselben 20 Pfeile von beiden Seiten gezählt und daraus den Anteil „Geber vorher durch Abnehmer nachher“ gewonnen. Auch dein Argument für den großen Speicher stimmt.\n\n**Zu deiner Frage:** Ja, bei einem sehr großen Speicher ist P(2ε)/P(ε) fast genauso groß wie P(ε)/P(0). Die Einschränkung „sehr groß“ ist dabei wichtig, und das kannst du am **zweiten Schritt** selbst prüfen:\n\n1. Bestimme mit Gebern und Abnehmern den Anteil beim zweiten Schritt, und zwar\n   - im **kleinen Speicher** (5 Atome, anfangs 2 Portionen),\n   - in einem **großen Speicher** (6000 Atome, anfangs 2000 Portionen).\n2. Vergleiche jeweils mit dem ersten Schritt: Was genau ändert sich bei den Gebern und Abnehmern von Schritt 1 zu Schritt 2, und warum wirkt sich das in den beiden Speichern so unterschiedlich aus?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 13.8,
+        "learner": 7.9
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Anteil beim zweiten Schritt** (von 1 Portion auf 0 im Speicher, bzw. von 1999 auf 1998)\n\n- Kleiner Speicher: Vorher gibt es **1 Geber**, nachher sind alle **5** Atome Abnehmer. Der Anteil ist 1/5 = **0,2**. Kontrolle: 1 Möglichkeit / 5 Möglichkeiten, passt.\n- Großer Speicher: Vorher gibt es **1999 Geber**, nachher sind 6000 − 1998 = **4002** Atome Abnehmer. Der Anteil ist 1999/4002 ≈ **0,4995**.\n\n**2. Vergleich mit Schritt 1**\n\n- Klein: erst 2/4 = 0,5, dann 1/5 = 0,2\n- Groß: erst 2000/4001 ≈ 0,4999, dann 1999/4002 ≈ 0,4995\n\nIn beiden Speichern passiert von Schritt 1 zu Schritt 2 dasselbe: **Es gibt einen Geber weniger und einen Abnehmer mehr.** Im kleinen Speicher ist das viel, denn die Geber halbieren sich (2 → 1) und die Abnehmer wachsen um ein Viertel (4 → 5). Im großen Speicher macht ein Atom bei 2000 bzw. 4000 nur etwa 0,05 % bzw. 0,025 % aus, also bleibt der Anteil praktisch gleich.\n\nDann müssten beim großen Speicher die Wahrscheinlichkeiten mit jeder Portion beim Atom ungefähr um den Faktor 1/2 kleiner werden, solange das Atom nur wenige Portionen im Vergleich zu den 2000 nimmt.",
+      "coach": [
+        "Alles richtig. Du hast den Unterschied genau erklärt: In beiden Speichern gibt es einen Geber weniger und einen Abnehmer mehr, aber bei 2 Gebern ist das ein großer Einschnitt und bei 2000 kaum spürbar. **Auch dieses Lernziel ist gemeistert und gespeichert.**\n\nDeine Schlussfolgerung stimmt ebenfalls: Mit jeder weiteren Portion beim Atom sinkt die Wahrscheinlichkeit ungefähr um den Faktor 1/2, solange dabei nur wenige der 2000 Portionen abgezogen werden.\n\nGenau daran knüpft das nächste Thema an: „Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen“. Wollen wir damit weitermachen, oder hast du erst noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "7080cf10-938e-57fd-838a-7a83225b6c5e",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 6.1,
+        "learner": 6.7
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Kein Problem. Du hast heute zwei Lernziele gemeistert, beide sind gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis zum nächsten Mal!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 1.9
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen\n\nDu hast schon begründet, warum ein großer Speicher bei jeder Portion **denselben Anteil** an Möglichkeiten verliert. Jetzt geht es darum, welche Funktion daraus folgt.\n\n**w(E)** ist der Anteil der Möglichkeiten, der dem Speicher bleibt, nachdem er die Energie E abgegeben hat. Bei einer Portion ε soll gelten: **w(ε) = ½**.\n\nDer Speicher kann die Energie auf verschiedene Weise abgeben:\n\n- erst den Betrag a und danach den Betrag b,\n- oder a + b auf einmal.\n\n**Deine erste Idee:**\n\n1. Wie hängt w(a + b) mit w(a) und w(b) zusammen, und warum?\n2. Was folgt daraus für w(3ε), und was für w(ε/2), also eine halbe Portion?\n\nEine Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest oder an diesem Ziel schon etwas gelöst hast, sag es einfach."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 11.4
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Zusammenhang**\n\nIch vermute **w(a + b) = w(a) · w(b)**.\n\nGibt der Speicher zuerst a ab, bleibt ihm der Anteil w(a) der Möglichkeiten. Gibt er dann noch b ab, bleibt von diesem Rest wieder der Anteil w(b). Anteile von Anteilen multipliziert man. Das Ergebnis ist dasselbe wie bei a + b auf einmal, weil am Ende gleich viel Energie im Speicher ist.\n\nDafür muss der Speicher sehr groß sein, damit w(b) auch nach der Abgabe von a noch gleich ist.\n\n**2. Folgerungen**\n\n- **3ε:** w(3ε) = w(ε) · w(ε) · w(ε) = (½)³ = **⅛**\n- **ε/2:** Zwei halbe Portionen ergeben eine ganze, also w(ε/2)² = w(ε) = ½. Damit ist w(ε/2) = √½ ≈ **0,707**. Die negative Wurzel fällt weg, weil ein Anteil nicht negativ sein kann.\n\nKontrolle: 0,707 · 0,707 ≈ 0,5, passt.\n\nAllgemein sieht das nach **w(E) = (½)^(E/ε)** aus, also nach einer Exponentialfunktion. Ich weiß aber noch nicht, ob das auch für jedes beliebige E gelten muss, zum Beispiel für E = √2 · ε.",
+      "coach": [
+        "Ja, das stimmt, und gut begründet. Du hast auch genannt, wozu der Speicher sehr groß sein muss.\n\n**Zu deiner Frage nach √2 · ε:** Aus der Multiplikationsregel allein hast du die Werte für Bruchteile wie ½ oder ³⁄₂. Für √2 kommt ein einfacher Gedanke dazu: **Wer mehr Energie abgibt, kann nicht einen größeren Anteil behalten.** w fällt also mit E, jedenfalls nie steigend.\n\n√2 = 1,41421… liegt zwischen 1,414 und 1,415. Deshalb ist w(√2 · ε) eingeklemmt:\n\n(½)^1,415 ≤ w(√2 · ε) ≤ (½)^1,414\n\nDiese Schranken kann man beliebig eng machen. Übrig bleibt nur (½)^√2. Deine Formel gilt also für jedes E ≥ 0.\n\n**Jetzt du, mit neuen Zahlen**\n\nEin anderer großer Speicher gibt 4 zJ ab (1 zJ = 10⁻²¹ J). Danach bleibt ihm der Anteil **0,20** der Möglichkeiten.\n\nSchreibe das Gesetz als **w(E) = e^(−βE)**.\n\n1. Bestimme β mit Einheit.\n2. Welcher Anteil bleibt, wenn der Speicher stattdessen 6 zJ abgibt?\n\nSchreib deinen Rechenweg kurz dazu."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 7.8,
+        "learner": 6.5
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. β bestimmen**\n\nBei 4 zJ soll w = 0,20 sein:\n\ne^(−β·4 zJ) = 0,20\n−β · 4 zJ = ln 0,20 ≈ −1,609\nβ = 1,609 / 4 zJ ≈ **0,402 zJ⁻¹ ≈ 4,02 · 10²⁰ J⁻¹**\n\nβ hat die Einheit 1/Energie, weil im Exponenten eine reine Zahl stehen muss.\n\n**2. Anteil bei 6 zJ**\n\nw(6 zJ) = e^(−0,402 · 6) = e^(−2,414) ≈ **0,089**\n\nKontrolle ohne β: 6 zJ sind das 1,5-Fache von 4 zJ, also w = 0,20^1,5 = 0,20 · √0,20 ≈ 0,20 · 0,447 = 0,089. Passt. Der Anteil ist auch kleiner als bei 4 zJ, wie es sein muss.",
+      "coach": [
+        "**Dieses Lernziel hast du nach meiner Einschätzung erreicht, und es ist gespeichert.**\n\n- **Warum exponentiell:** Du hast w(a + b) = w(a) · w(b) selbst begründet und daraus ⅛ und √½ abgeleitet. Die Lücke bei beliebigen Werten wie √2 · ε hast du selbst bemerkt. Geschlossen habe ich sie mit dem Argument, dass w nicht steigen kann.\n- **β bestimmen:** β ≈ 0,402 zJ⁻¹ und w(6 zJ) ≈ 0,089 sind richtig, mit sauberer Einheit. Deine Kontrolle über 0,20^1,5 zeigt, dass dasselbe auch ohne β herauskommt.\n\nAls Nächstes ist **1 Lernkarte** aus diesem Teil fällig. Danach kommt die **Abschlussaufgabe · Warum exponentiell?**\n\nIst es für dich in Ordnung, mit der Karte weiterzumachen, oder hast du noch Fragen zu diesem Thema?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "1e4efb0d-2228-5436-8329-3f014d4d331f",
+            "savedMastery": 1,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "79310519-a64d-53b5-83e4-90205258d125"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 6,
+        "learner": 5.7
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, das ist in Ordnung. Gern zuerst die Lernkarte und danach die Abschlussaufgabe.",
+      "coach": [
+        "**1 Lernkarte** aus diesem Teil ist fällig. Übe sie im Kartenfeld und bewerte sie dort selbst.\n\nSchreib mir danach „fertig“, dann geht es mit der Abschlussaufgabe weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "40d08abe-e486-5b74-a4fa-b62bbe7a70fe",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 7,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "79310519-a64d-53b5-83e4-90205258d125",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 3.7,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "fertig",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Warum exponentiell?\n\nDie Aufgabe funktioniert wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst einmal vollständig ab. Bis dahin prüfe oder bespreche ich keinen Teil. Maximal sind **12 Punkte** möglich.\n\n---\n\n**1.** Ein Atom hat vier Zustände mit den Energien 0, ε, 2ε und 3ε. Sein Speicher besteht aus acht Atomen, von denen jedes höchstens eine Portion ε halten kann. Atom und Speicher teilen sich insgesamt drei Portionen.\n\na) Bestimme, mit welcher Wahrscheinlichkeit das Atom keine Portion hält und mit welcher es genau eine hält.\n\nb) Jemand erklärt das Ergebnis so: „Das Atom gibt Energie lieber ab, als sie zu behalten. Sein Grundzustand hat deshalb mehr Gewicht als die anderen Zustände.“ Nimm Stellung.\n\nc) Bestimme durch Zählen von Gebern und Abnehmern, welcher Anteil der Möglichkeiten dem Speicher beim ersten, beim zweiten und beim dritten Schritt bleibt.\n\nd) Die drei Anteile sind sehr verschieden. Bei einem Speicher aus sehr vielen Atomen mit sehr vielen Portionen bleibt dagegen bei jedem Schritt fast derselbe Anteil übrig. Begründe beides damit, was ein Schritt an der Zahl der Geber und der Abnehmer ändert.\n\n**2.** Ein großer Speicher besteht aus 10 000 Atomen, die ebenfalls höchstens eine Portion ε halten. Nach Abgabe einer Portion bleibt ihm ungefähr ein Viertel seiner Möglichkeiten.\n\na) Wie viele seiner Atome halten eine Portion? Ein ungefährer Wert genügt.\n\nb) Ein kleines System mit drei Zuständen der Energien 0, ε und 2ε steht mit diesem Speicher im Gleichgewicht. Wie wahrscheinlich ist sein oberster Zustand?\n\n**3.** An einem anderen großen Speicher wurde gemessen, welcher Anteil w(E) der Möglichkeiten nach Abgabe der Energie E bleibt. Dabei ist 1 zJ = 10⁻²¹ J.\n\n| E | 2 zJ | 3 zJ | 5 zJ |\n|:---|:---:|:---:|:---:|\n| w(E) | 0,640 | 0,512 | 0,328 |\n\na) Benutze die Regel für zwei Schritte hintereinander. Bestimme mit ihr w(1 zJ) und prüfe, ob alle drei Messwerte zu diesem einen Wert passen. Bestimme dann β.\n\nb) Leite aus dieser Regel her, wie aus w(1 zJ) der Anteil für jede andere Energie folgt, für ganze Zahlen von Zeptojoule und für Bruchteile wie ⅓ zJ. Die Exponentialfunktion sollst du dabei erhalten und nicht voraussetzen.\n\nc) Ein Vorschlag lautet, der Anteil nehme mit jedem Zeptojoule um 0,2 ab, also w(E) = 1 − 0,2 · E/zJ. Widerlege ihn auf zwei Arten: mit einem Messwert und mit der Regel für zwei Schritte, die für jeden großen Speicher gelten muss.\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "79310519-a64d-53b5-83e4-90205258d125",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "79310519-a64d-53b5-83e4-90205258d125",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 11.2,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\n**a)** Alle genauen Verteilungen sind gleich wahrscheinlich. Ich zähle also, wie viele Möglichkeiten der Speicher (8 Atome) jeweils hat:\n\n- Atom hat 0: Speicher hat 3 Portionen, (8·7·6)/(3·2·1) = 56\n- Atom hat ε: Speicher hat 2 Portionen, (8·7)/2 = 28\n- Atom hat 2ε: 8\n- Atom hat 3ε: 1\n\nDie Summe ist 93. Damit ist **P(0) = 56/93 ≈ 0,602** und **P(ε) = 28/93 ≈ 0,301**.\nKontrolle: (56 + 28 + 8 + 1)/93 = 1.\n\n**b)** Die Erklärung stimmt nicht. Das Atom hat keine Vorliebe, und jede genaue Verteilung (Atom und Speicher zusammen) ist gleich wahrscheinlich. Der Grundzustand hat mehr Gewicht, weil dann alle 3 Portionen im Speicher sind und er dafür die meisten Möglichkeiten hat (56 statt 28, 8 oder 1).\n\n**c)** Der Anteil ist (Geber vorher)/(Abnehmer nachher), weil man dieselben Übergänge von oben und von unten zählen kann.\n\n- 1. Schritt (3 → 2 Portionen): 3 Geber, 6 Abnehmer, Anteil **3/6 = 0,5** (Kontrolle: 28/56)\n- 2. Schritt (2 → 1): 2 Geber, 7 Abnehmer, Anteil **2/7 ≈ 0,286** (8/28)\n- 3. Schritt (1 → 0): 1 Geber, 8 Abnehmer, Anteil **1/8 = 0,125** (1/8)\n\n**d)** Bei jedem Schritt gibt es einen Geber weniger und einen Abnehmer mehr. Der Zähler wird also kleiner und der Nenner größer. Im kleinen Speicher ist das prozentual viel (Geber 3 → 2 → 1), deshalb ändert sich der Anteil stark. Bei sehr vielen Gebern und Abnehmern ändert ±1 das Verhältnis kaum, deshalb bleibt fast derselbe Anteil. Das gilt, solange insgesamt nur wenige Portionen im Vergleich zu den vorhandenen Gebern und Abnehmern entnommen werden.\n\n**Aufgabe 2**\n\n**a)** M ist die Zahl der Atome mit Portion, N = 10 000.\nM/(N − M + 1) = 1/4, also 4M = 10 001 − M und M ≈ **2000**.\nKontrolle: 2000/8001 ≈ 0,25.\n\n**b)** Der Speicher ist groß, also bleibt bei jedem Schritt fast derselbe Anteil 1/4. Die Gewichte für 0, ε und 2ε sind 1 : 1/4 : 1/16 = 16 : 4 : 1.\n**P(2ε) = 1/21 ≈ 0,048**\n\n**Aufgabe 3**\n\n**a)** Die Regel ist w(a + b) = w(a)·w(b). Also ist w(2 zJ) = w(1 zJ)² = 0,640 und damit **w(1 zJ) = 0,8** (positiv, weil es ein Anteil ist).\n\n- 3 zJ: 0,8³ = 0,512, passt\n- 5 zJ: 0,8⁵ = 0,32768 ≈ 0,328, passt\n\nAus e^(−β·1 zJ) = 0,8 folgt β = −ln 0,8 / zJ ≈ **0,223 zJ⁻¹ = 2,23·10²⁰ J⁻¹**.\n\n**b)** Sei q = w(1 zJ).\n\n- **Ganze Zahlen:** n zJ sind n Schritte zu je 1 zJ hintereinander, also w(n zJ) = qⁿ.\n- **Bruchteile:** Drei Schritte zu ⅓ zJ ergeben 1 zJ, also w(⅓ zJ)³ = q und w(⅓ zJ) = q^(1/3) ≈ 0,928. Allgemein ist w(1/m zJ) = q^(1/m), und n solche Schritte geben w(n/m zJ) = q^(n/m).\n- **Beliebige Energien:** w kann mit wachsender Energieabgabe nicht steigen. Jede andere Zahl lässt sich beliebig eng zwischen zwei Brüche einschließen, also ist auch dort w(E) = q^(E/zJ).\n\nJetzt schreibe ich nur die Basis um: q = e^(ln q). Damit ist w(E) = q^(E/zJ) = e^((ln q)·E/zJ) = **e^(−βE)** mit β = −ln q / zJ. Weil q < 1 ist, ist β positiv.\n\n**c)**\n- **Messwert:** Der Vorschlag liefert w(2 zJ) = 1 − 0,4 = 0,6, gemessen wurden aber 0,640. Bei 5 zJ liefert er sogar 0 statt 0,328.\n- **Regel:** Der Vorschlag gibt w(1 zJ) = 0,8. Zwei Schritte hintereinander müssten dann 0,8·0,8 = 0,64 ergeben, die Formel sagt aber w(2 zJ) = 0,6. Das widerspricht sich, unabhängig von den Messwerten bei 2, 3 und 5 zJ.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "**Bestanden mit 12 von 12 Punkten.** Die Abschlussaufgabe ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Was bewertet wurde | Punkte |\n|:--|:--|:--:|\n| 1a | 56, 28, 8, 1 gezählt, durch 93 geteilt, mit gleicher Wahrscheinlichkeit begründet | 2,25 / 2,25 |\n| 1b | „Vorliebe“ zurückgewiesen, Gewicht aus den Möglichkeiten des Speichers erklärt | 0,25 / 0,25 |\n| 1c | 3/6, 2/7 und 1/8 aus Gebern und Abnehmern | 2,25 / 2,25 |\n| 1d | Kleiner Speicher: ein Schritt ändert viel | 0,25 / 0,25 |\n| 1d | Großer Speicher: ±1 ändert das Verhältnis kaum | 2,25 / 2,25 |\n| 2a | etwa 2000 Atome | 0,5 / 0,5 |\n| 2b | Gewichte 16 : 4 : 1, also 1/21 | 0,5 / 0,5 |\n| 3a | w(1 zJ) = 0,8 und alle Messwerte geprüft | 0,5 / 0,5 |\n| 3a | β ≈ 2,23·10²⁰ J⁻¹ | 0,5 / 0,5 |\n| 3b | Exponentialfunktion für ganze, gebrochene und beliebige Energien hergeleitet | 2,25 / 2,25 |\n| 3c | Vorschlag mit Messwert und mit der Regel widerlegt | 0,5 / 0,5 |\n\n**Vergleich mit der Musterlösung**\n- In 3a erhält sie 0,8 aus dem Quotienten 0,512 / 0,640. Dein Weg über w(1 zJ)² = 0,640 ist gleichwertig.\n- In 3b hast du zusätzlich begründet, warum die Formel auch zwischen den Brüchen gilt. Das greift deine frühere Frage nach √2 · ε auf.\n\n**Wie es weitergeht:** Im aktuellen Lernbereich ist kein Ziel mehr offen. Die Überprüfung der Lernkarten dieses Teils ist ab morgen möglich. Heute kannst du den nächsten Lernbereich wählen.\n\nSoll ich dir die verfügbaren Bereiche zeigen, oder hast du noch Fragen zur Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "79310519-a64d-53b5-83e4-90205258d125",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "79310519-a64d-53b5-83e4-90205258d125",
+            "expectedStateVersion": 8,
+            "earnedPoints": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "79310519-a64d-53b5-83e4-90205258d125",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 15.4,
+        "learner": 18.1
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung! Ich habe noch Zeit und würde gern mit dem nächsten Thema weiterlernen. Zeig mir bitte die verfügbaren Bereiche.",
+      "coach": [
+        "Hier sind die verfügbaren Bereiche.\n\n**Teil I · Der Boltzmann-Faktor**\n1. Zwei Zustände im Vergleich\n2. Woher die Temperatur kommt\n3. Was Wärme bewegt\n4. Teil I verbinden\n\n**Teil II · Das Plancksche Strahlungsgesetz**\n\n5. Was ein Spektrum zeigt\n6. Moden zählen\n7. Woran die klassische Physik scheitert\n8. Wie eine Mode besetzt ist\n9. Das Gesetz aus drei Faktoren\n10. Vom Ofen zur Sonne\n11. Einsteins Weg zum selben Gesetz\n12. Das ganze Gesetz\n\nDu kannst auch einen ganzen Teil oder den gesamten Kurs **Das Plancksche Strahlungsgesetz** als Lernbereich wählen.\n\n**Mein Vorschlag:** „Woher die Temperatur kommt“. Du hast β bisher nur aus Anteilen berechnet, und dort geht es darum, was β mit der Temperatur zu tun hat.\n\nWelchen Bereich möchtest du?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 7.5,
+        "learner": 2.7
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Dann nehme ich deinen Vorschlag: **„Woher die Temperatur kommt“**. Mich interessiert, was β mit der Temperatur zu tun hat.",
+      "coach": [
+        "Dein aktives Lernziel: Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt\n\nBisher gehört β zu einem Speicher, aber du konntest es nur aus gegebenen Anteilen berechnen. Jetzt suchen wir ein System, an dem man β **messen** kann. Daraus ergibt sich der Zusammenhang mit der Temperatur.\n\n**Der Aufbau:** Eine hohe Säule aus einem idealen Gas steht mit einem großen Speicher im Gleichgewicht, überall bei derselben Temperatur. Ein Teilchen der Masse m hat in der Höhe z um **mgz** mehr Lageenergie als am Boden.\n\nVergleiche zwei gleich große Kästchen, eines am Boden und eines in der Höhe z. Das „kleine System“ am Speicher ist jetzt **ein einzelnes Teilchen**.\n\n**Deine erste Idee:**\n\n1. In welchem Verhältnis steht die Teilchendichte n(z) oben zur Dichte n(0) unten, und warum? Überlege dabei, welche Zustände du oben und unten miteinander vergleichen kannst, denn ein Teilchen hat neben seinem Ort auch eine Geschwindigkeit.\n2. Sind die Teilchen oben im Mittel langsamer als unten, weil sie beim Aufsteigen Bewegungsenergie verlieren? Was vermutest du?\n\nEine Vermutung reicht. Wenn du lieber erst ein Beispiel möchtest, sag es."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "003f6cbe-afb2-55b6-ad8e-1446ebaa7f72"
+            ],
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 10
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+              "frontierGoalIds": [
+                "18d3f608-e729-507a-b6ca-ecf191be436e"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 10.8,
+        "learner": 3.3
+      }
+    }
+  ]
+}

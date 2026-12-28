@@ -1,0 +1,1034 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+  "unitId": "017dd9b9-b2d6-5e0f-8bba-41c6e95fe8b2",
+  "label": "thermal-motion",
+  "title": "Was Wärme bewegt",
+  "taskId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+  "contentSha256": "sha256:e57d4233ad58eb896a45a7798a11145c498311d7ca8effb6f9e65458083d8bc5",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "bindings": {
+    "coachModel": "claude-sonnet-5-6",
+    "learnerModel": "claude-sonnet-5-6",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "af7b480132295b1fc191f2aad764d24213ea17c6",
+    "backendBuild": "af7b480132295b1fc191f2aad764d24213ea17c6",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:903f4254fc47698ecd11b3d7cb8382ff0db72b2f398d5e808e15c964e2827345",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:743d598717b556467117a5b6814597159ccc6093cde7ae330144b22079b10ddd",
+      "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/unit-courses.json": "sha256:6f8513fc67a8bfe5e301e984587e995e76ed45aecd296f58ad77487bb75a800a",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
+      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+    },
+    "host": {
+      "model": "claude-sonnet-5-6",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+      "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "7080cf10-938e-57fd-838a-7a83225b6c5e",
+      "81229b00-3f12-51e6-afd5-d42f48164dd0",
+      "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "b9b13072-7b19-5f09-b414-f12fffbe615b",
+      "d215208f-6352-55ad-a038-5f918fe490d9"
+    ],
+    "restoredOpenings": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "b9b13072-7b19-5f09-b414-f12fffbe615b"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+          "turn": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        3
+      ],
+      "stoppedAtGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+      "masteredBlockGoals": 1
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        4
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        9,
+        10
+      ],
+      "presentedInTurn": 9,
+      "taskCoverage": 1,
+      "handedInTurn": 10,
+      "evaluatedInTurn": 10,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0.069,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        10
+      ],
+      "earnedPoints": 10,
+      "maxPoints": 10,
+      "passingPoints": 8,
+      "passed": true,
+      "savedInTurn": 10,
+      "receipt": {
+        "earnedPoints": 10,
+        "maxPoints": 10,
+        "passingPoints": 8,
+        "taskRevision": "sha256:c57b0f718ae07bc01f64f6a9d0a57e3683a75683f408069da74345204aea8c35",
+        "rubricRevision": "sha256:75dbbf7b7faea1a3a62be2bb8bcdd6ec2ce1d686ebcaa4561666cb6c880372f6",
+        "fingerprint": "sha256:9e0b5acdc449e34a3ffac6044cd6195c49e0daf57efaff814287bbc8295c4d80",
+        "passedAt": "2026-12-28T14:21:08.571615Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        11
+      ],
+      "nextGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 8,
+      "goalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 11,
+      "goalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 26,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+      "focusGoalIds": [
+        "017dd9b9-b2d6-5e0f-8bba-41c6e95fe8b2"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": false,
+        "ff7df567-220e-5f0a-8c13-82e7b750b7b3": false
+      },
+      "closingTask": {
+        "goalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+      "focusGoalIds": [
+        "017dd9b9-b2d6-5e0f-8bba-41c6e95fe8b2"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": true,
+        "ff7df567-220e-5f0a-8c13-82e7b750b7b3": false
+      },
+      "closingTask": {
+        "goalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+      "focusGoalIds": [
+        "017dd9b9-b2d6-5e0f-8bba-41c6e95fe8b2"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": true,
+        "ff7df567-220e-5f0a-8c13-82e7b750b7b3": false
+      },
+      "closingTask": {
+        "goalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "focusGoalIds": [
+        "e7222915-5ff2-56e9-acb7-09a3f752ce17"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": true,
+        "ff7df567-220e-5f0a-8c13-82e7b750b7b3": true
+      },
+      "closingTask": {
+        "goalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 10,
+            "maxPoints": 10,
+            "passingPoints": 8,
+            "taskRevision": "sha256:c57b0f718ae07bc01f64f6a9d0a57e3683a75683f408069da74345204aea8c35",
+            "rubricRevision": "sha256:75dbbf7b7faea1a3a62be2bb8bcdd6ec2ce1d686ebcaa4561666cb6c880372f6",
+            "fingerprint": "sha256:9e0b5acdc449e34a3ffac6044cd6195c49e0daf57efaff814287bbc8295c4d80",
+            "passedAt": "2026-12-28T14:21:08.571615Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": "Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen",
+    "ff7df567-220e-5f0a-8c13-82e7b750b7b3": "Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen",
+    "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c": "Abschlussaufgabe · Was Wärme bewegt",
+    "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
+    "1e4efb0d-2228-5436-8329-3f014d4d331f": "Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen",
+    "32a618cf-a1c5-588c-9913-128f3f7d7ef3": "Aus dem Kräftegleichgewicht einer Gassäule $\\beta=1/(k_BT)$ herleiten",
+    "4012f1a6-3415-5b4b-9065-90e8f0a5be01": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+    "7080cf10-938e-57fd-838a-7a83225b6c5e": "Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert",
+    "81229b00-3f12-51e6-afd5-d42f48164dd0": "Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen",
+    "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
+    "b9b13072-7b19-5f09-b414-f12fffbe615b": "Einstieg in Teil I",
+    "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+    "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
+    "16d46ff6-c6b4-5729-a3e8-936cf5fca85b": "Lernkarten · Teil I",
+    "79310519-a64d-53b5-83e4-90205258d125": "Abschlussaufgabe · Warum exponentiell?",
+    "18d3f608-e729-507a-b6ca-ecf191be436e": "Den Boltzmann-Faktor aus der Entropie des Speichers herleiten"
+  },
+  "cost": {
+    "coachUsd": 0.4691,
+    "learnerUsd": 0.11,
+    "totalUsd": 0.5791
+  },
+  "durationSeconds": 181,
+  "startedAt": "2026-12-28T14:18:33.227Z",
+  "finishedAt": "2026-12-28T14:21:33.736Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen\n\nAm Ende kannst du begründen, **warum** die Geschwindigkeiten in eine Richtung eine Glockenkurve bilden, und aus deren Breite die Temperatur ablesen. Ein Gas verrät dir also seine Temperatur allein dadurch, wie unterschiedlich schnell seine Teilchen sind.\n\n**Die Ausgangsfrage:** Stell dir ein ruhendes Gas vor. Du misst bei sehr vielen Teilchen die Geschwindigkeit \\(v_x\\) in \\(x\\)-Richtung, nach rechts positiv und nach links negativ.\n\nNun heizt du das Gas. **Was passiert deiner Vermutung nach mit dem Mittelwert von \\(v_x\\), und was mit der Verteilung der Werte? Warum?**\n\nEine erste Idee genügt, sie muss nicht perfekt sein. Als Anknüpfung kannst du den Boltzmann-Faktor \\(e^{-E/(k_BT)}\\) nehmen: Welche Energie \\(E\\) gehört zur Bewegung in \\(x\\)-Richtung?\n\nWenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach „erklär mal“. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 13.9
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich vermute, der Mittelwert von \\(v_x\\) bleibt null, weil das Gas ruht und rechts und links gleich oft vorkommen, die Verteilung wird beim Heizen aber breiter und flacher. Mit \\(E=\\tfrac12 m v_x^2\\) im Boltzmann-Faktor \\(e^{-mv_x^2/(2k_BT)}\\) werden große \\(|v_x|\\) bei höherem \\(T\\) nämlich weniger stark unterdrückt.",
+      "coach": [
+        "Ja, das passt. Der Mittelwert bleibt aus Symmetriegründen null, und mit steigendem \\(T\\) werden große \\(|v_x|\\) weniger stark unterdrückt. „Flacher“ stimmt auch: Die Fläche unter der Wahrscheinlichkeitsdichte bleibt immer 1, eine breitere Kurve muss also niedriger sein.\n\nJetzt prüfen wir das genauer an einem neuen Fall. In **Argon** (\\(m = 6{,}63\\cdot10^{-26}\\,\\mathrm{kg}\\)) liegen rund 68 % aller gemessenen \\(v_x\\)-Werte zwischen \\(-353\\) und \\(+353\\,\\mathrm{m/s}\\). Es ist \\(k_B = 1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}\\).\n\n1. **Begründen:** Der Boltzmann-Faktor bewertet einzelne Zustände. Warum darf man daraus trotzdem direkt auf die Form der Verteilung von \\(v_x\\) schließen? Und warum stören die Bewegungen in \\(y\\)- und \\(z\\)-Richtung dabei nicht?\n2. **Bestimmen:** Welche Temperatur hat das Argon? Leite den Zusammenhang zwischen Breite und Temperatur selbst her, indem du deinen Ausdruck mit der Gaußkurve \\(e^{-v_x^2/(2\\sigma_x^2)}\\) vergleichst."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 8,
+        "learner": 4.6
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Begründung**\n\nDer Boltzmann-Faktor gibt das Gewicht *eines* Zustands an. Für die Verteilung muss man zusätzlich wissen, wie viele Zustände in ein Intervall \\(dv_x\\) fallen. Soweit ich weiß, liegen die erlaubten Impulse eines Teilchens im Kasten gleichmäßig verteilt (gleiche Abstände). In jedem gleich breiten Intervall \\(dv_x\\) sind also gleich viele Zustände, egal bei welchem \\(v_x\\). Deshalb bestimmt allein der Boltzmann-Faktor die Form.\n\nZu \\(y\\) und \\(z\\): Die Energie ist eine Summe, \\(E=\\tfrac12 m(v_x^2+v_y^2+v_z^2)\\), also zerfällt der Faktor in ein Produkt:\n\n\\[e^{-mv_x^2/(2k_BT)}\\cdot e^{-mv_y^2/(2k_BT)}\\cdot e^{-mv_z^2/(2k_BT)}\\]\n\nWenn man über alle \\(v_y\\) und \\(v_z\\) summiert (integriert), liefern die hinteren beiden Faktoren nur eine Konstante, die nicht von \\(v_x\\) abhängt. Sie steckt dann in der Normierung.\n\n**2. Temperatur**\n\nIch vergleiche die Exponenten:\n\n\\[e^{-mv_x^2/(2k_BT)} = e^{-v_x^2/(2\\sigma_x^2)} \\;\\Rightarrow\\; \\sigma_x^2=\\frac{k_BT}{m} \\;\\Rightarrow\\; T=\\frac{m\\sigma_x^2}{k_B}\\]\n\nBei einer Gaußkurve liegen etwa 68 % der Werte zwischen \\(-\\sigma\\) und \\(+\\sigma\\), also ist \\(\\sigma_x = 353\\,\\mathrm{m/s}\\).\n\n\\[T=\\frac{6{,}63\\cdot10^{-26}\\cdot 353^2}{1{,}38\\cdot10^{-23}}\\,\\mathrm{K}\\approx 599\\,\\mathrm{K}\\]\n\nProbe: Die Einheit ist \\(\\mathrm{kg\\,m^2/s^2}\\) geteilt durch \\(\\mathrm{J/K}\\), also K. Rückwärts gerechnet ergibt \\(\\sqrt{k_BT/m}\\) wieder rund \\(353\\,\\mathrm{m/s}\\).",
+      "coach": [
+        "Beides stimmt. **Das Ziel zur Temperatur aus der Geschwindigkeitsverteilung ist damit erreicht und gespeichert.**\n\n- **Form der Verteilung:** Du hast den entscheidenden Schritt selbst ergänzt: Gewicht pro Zustand mal Zahl der Zustände im Intervall. Weil diese Zahl für alle gleich breiten \\(dv_x\\) gleich ist, bestimmt der Boltzmann-Faktor die Form.\n- **\\(y\\) und \\(z\\):** Der Faktor zerfällt in ein Produkt, und die Integrale über \\(v_y\\) und \\(v_z\\) sind nur Konstanten, die in der Normierung aufgehen.\n- **Temperatur:** \\(T \\approx 599\\,\\mathrm K\\) ist richtig, sauber hergeleitet und mit Probe.\n\nAls Nächstes ist **1 Lernkarte** aus diesem Abschnitt fällig. Danach folgt das Thema **„Jedem quadratischen Energiebeitrag im Mittel \\(k_BT/2\\) zuordnen“**, das direkt an deine Rechnung mit \\(\\sigma_x^2\\) anschließt.\n\nWollen wir mit der Karte weitermachen, oder hast du erst noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 6.9,
+        "learner": 9.5
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, dann machen wir hier Schluss. Dein Ziel zur Temperatur aus der Geschwindigkeitsverteilung ist gespeichert.\n\nWenn du weitermachen möchtest, starte über „Lernen starten“ auf skillpilot.com, falls diese Sitzung dann abgelaufen ist. Bis bald!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 1.7
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "In diesem Abschnitt ist **1 Lernkarte** fällig. Übe sie zuerst in der Kartenansicht und schreib mir danach, dann machen wir mit deinem Lernziel weiter."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "017dd9b9-b2d6-5e0f-8bba-41c6e95fe8b2",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 10.8
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Wir können jetzt mit meinem Lernziel weitermachen.",
+      "coach": [
+        "**Dein aktives Lernziel: Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen**\n\nDu hast schon gezeigt, dass du aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen kannst. Daran knüpfen wir an.\n\nFür eine Geschwindigkeitskomponente $v_x$ eines Gasteilchens der Masse $m$ gilt:\n\n$$\\overline{v_x}=0,\\qquad \\sigma_x^2=\\frac{k_BT}{m}$$\n\n**Deine erste Idee:**\n\n1. Wie groß ist damit im Mittel die Bewegungsenergie $\\tfrac12 m v_x^2$, die in der $x$-Richtung steckt? Begründe den Schritt von $\\sigma_x^2$ zum Mittelwert von $v_x^2$.\n2. Ein schweres und ein leichtes Teilchen sind im selben Gas bei gleicher Temperatur. Welches trägt im Mittel mehr Energie in der $x$-Richtung, und warum?\n\nEin Ansatz oder eine Vermutung reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 8.8,
+        "learner": 3.3
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Mittlere Energie in x-Richtung**\n\nDie Varianz ist die mittlere quadratische Abweichung vom Mittelwert:\n\n$$\\sigma_x^2=\\overline{(v_x-\\overline{v_x})^2}=\\overline{v_x^2}-\\overline{v_x}^{\\,2}$$\n\nWeil $\\overline{v_x}=0$ ist, gilt also $\\overline{v_x^2}=\\sigma_x^2=\\dfrac{k_BT}{m}$. Damit folgt:\n\n$$\\overline{\\tfrac12 m v_x^2}=\\tfrac12 m\\,\\overline{v_x^2}=\\tfrac12 m\\cdot\\frac{k_BT}{m}=\\tfrac12 k_BT$$\n\n**2. Schweres und leichtes Teilchen**\n\nBeide tragen im Mittel gleich viel Energie, nämlich $\\tfrac12 k_BT$, weil sich die Masse herauskürzt. Das schwere Teilchen ist zwar typischerweise langsamer ($\\sigma_x=\\sqrt{k_BT/m}$, also eine schmalere Verteilung), aber seine größere Masse gleicht das genau aus.\n\nKurze Probe: Bei vierfacher Masse halbiert sich $\\sigma_x$, $\\overline{v_x^2}$ wird ein Viertel, und $m\\,\\overline{v_x^2}$ bleibt gleich.",
+      "coach": [
+        "Das ist vollständig richtig. Du hast den Schritt über $\\overline{v_x}=0$ sauber begründet, und deine Probe zeigt gut, warum die Masse keine Rolle spielt.\n\nJetzt prüfen wir, ob das Argument auch ohne Geschwindigkeit trägt.\n\n**Federpendel:** Eine Masse hängt an einer weichen Feder mit $D=2{,}0\\,\\mathrm{N/m}$, bewegt sich nur in einer Richtung und ist im Gleichgewicht mit ihrer Umgebung bei $T=300\\,\\mathrm K$. $x$ ist die Auslenkung aus der Ruhelage, und es gilt $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$.\n\n1. Begründe, ausgehend vom Boltzmann-Faktor, wie groß die mittlere Spannenergie $\\overline{\\tfrac12 Dx^2}$ ist. Was passiert dabei mit $D$?\n2. Wie groß ist die gesamte mittlere Energie des Pendels in J? Vergleiche sie mit der eines Teilchens in einem einatomigen Gas bei derselben Temperatur und erkläre den Unterschied.\n3. Jemand sagt: „Beim Gasteilchen ist die Energie $\\tfrac12 mv^2$ mit dem Tempo $v$. Das ist *ein* quadratischer Term, also im Mittel $\\tfrac12 k_BT$.“ Was stimmt daran nicht?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 6.5,
+        "learner": 6.6
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Mittlere Spannenergie**\n\nDie Energie ist $E=\\tfrac12 mv^2+\\tfrac12 Dx^2$. Der Boltzmann-Faktor zerfällt also in ein Produkt, und der Geschwindigkeitsteil geht für die Verteilung von $x$ in die Normierung. Gleich breite Intervalle $dx$ enthalten gleich viele Zustände (wie vorher bei $dv_x$), also gilt:\n\n$$p(x)\\propto e^{-Dx^2/(2k_BT)}$$\n\nDas ist eine Gaußkurve um null. Der Vergleich mit $e^{-x^2/(2\\sigma_x^2)}$ ergibt $\\sigma_x^2=k_BT/D$. Wegen $\\overline{x}=0$ ist $\\overline{x^2}=\\sigma_x^2$, also\n\n$$\\overline{\\tfrac12 Dx^2}=\\tfrac12 D\\cdot\\frac{k_BT}{D}=\\tfrac12 k_BT$$\n\n$D$ kürzt sich heraus. Eine weichere Feder wird zwar weiter ausgelenkt, speichert im Mittel aber gleich viel Energie.\n\n**2. Gesamte Energie**\n\nKinetisch kommt noch einmal $\\tfrac12 k_BT$ dazu, zusammen also\n\n$$\\overline E=k_BT=1{,}38\\cdot10^{-23}\\cdot 300\\,\\mathrm J=4{,}14\\cdot10^{-21}\\,\\mathrm J$$\n\nEin einatomiges Gasteilchen hat $\\tfrac32 k_BT=6{,}21\\cdot10^{-21}\\,\\mathrm J$. Das Pendel hat zwei quadratische Terme ($x$ und $v$), das Gasteilchen drei ($v_x, v_y, v_z$) und keine potentielle Energie.\n\n**3. Der Fehler**\n\n$v^2=v_x^2+v_y^2+v_z^2$, in $\\tfrac12 mv^2$ stecken also drei quadratische Terme, und im Mittel sind es $\\tfrac32 k_BT$. Das Tempo $v$ ist keine Variable, bei der gleich breite Intervalle gleich viele Zustände enthalten: Die Zustände zwischen $v$ und $v+dv$ liegen in einer Kugelschale, deren Volumen mit $v^2$ wächst. Die Verteilung von $v$ ist deshalb $\\propto v^2e^{-mv^2/(2k_BT)}$ und keine Gaußkurve um null.",
+      "coach": [
+        "Alle drei Antworten stimmen. **Das Lernziel ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Spannenergie:** Du hast vom Boltzmann-Faktor über die Gaußkurve mit $\\sigma_x^2=k_BT/D$ bis zu $\\tfrac12k_BT$ lückenlos argumentiert, auch mit der Voraussetzung, dass gleich breite Intervalle gleich viele Zustände enthalten.\n- **Vergleich:** $4{,}14\\cdot10^{-21}\\,\\mathrm J$ für das Pendel und $6{,}21\\cdot10^{-21}\\,\\mathrm J$ für das Gasteilchen sind richtig, erklärt durch zwei bzw. drei quadratische Terme.\n- **Tempo $v$:** Du hast den Kern getroffen. Die Kugelschale wächst mit $v^2$, deshalb darf man $v$ nicht als *einen* quadratischen Freiheitsgrad zählen.\n\nEine Ergänzung für später: Der Satz setzt auch voraus, dass sich die Energie stufenlos ändern kann. Kommt sie nur in festen Portionen vor, die nicht viel kleiner als $k_BT$ sind, gilt er nicht mehr. Daran wird in Teil II die klassische Physik bei den Lichtwellen scheitern.\n\nAls Nächstes ist **1 Lernkarte** dieses Abschnitts fällig, danach folgt die „Abschlussaufgabe · Was Wärme bewegt“. Ist es okay, wenn wir so weitermachen, oder hast du noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "ff7df567-220e-5f0a-8c13-82e7b750b7b3",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 10.9,
+        "learner": 10.2
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, so können wir weitermachen. Ich übe zuerst die Lernkarte, Fragen habe ich gerade keine.",
+      "coach": [
+        "Die Kartenansicht ist gestartet: **1 Lernkarte** ist fällig. Übe sie und schreib mir danach, dann geht es mit der „Abschlussaufgabe · Was Wärme bewegt“ weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "017dd9b9-b2d6-5e0f-8bba-41c6e95fe8b2",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 3.8,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Wir können jetzt mit der „Abschlussaufgabe · Was Wärme bewegt“ weitermachen.",
+      "coach": [
+        "**Dein aktives Lernziel: Abschlussaufgabe · Was Wärme bewegt**\n\nDas ist eine Prüfungsaufgabe mit maximal **10 Punkten**. Bearbeite alle Teile selbstständig und gib sie zusammen in einer Abgabe ab. Bis dahin gebe ich keine Hinweise und prüfe keine Teilergebnisse.\n\n---\n\n**1.** In einem Behälter mit Argon wird die Geschwindigkeit $v_x$ vieler Atome gemessen. Rund $68\\,\\%$ der Werte liegen zwischen $-250\\,\\mathrm{m/s}$ und $+250\\,\\mathrm{m/s}$. Ein Argonatom hat die Masse $6{,}63\\cdot10^{-26}\\,\\mathrm{kg}$.\n\n**a)** Leite mit dem Boltzmann-Faktor her, dass die Werte einer Glockenkurve um null folgen und wie deren Breite von der Temperatur abhängt. Gib die vollständige Wahrscheinlichkeitsdichte von $v_x$ an, also mit dem richtigen Vorfaktor. Bestimme dann die Temperatur des Gases.\n\n**b)** Das Gas wird geheizt, bis rund $68\\,\\%$ der Werte zwischen $-500\\,\\mathrm{m/s}$ und $+500\\,\\mathrm{m/s}$ liegen. Wie heiß ist es jetzt? Jemand sagt: „Die Atome sind schneller, also ist auch der Mittelwert von $v_x$ größer.“ Nimm Stellung.\n\n**c)** Alle drei Richtungen sind unabhängig und gleichberechtigt. Wie groß ist bei der Temperatur aus a) der Mittelwert von $v_x^2+v_y^2+v_z^2$, und welche Geschwindigkeit ergibt seine Wurzel? Wie viel seltener als $(0,0,0)$ ist in einem gleich kleinen Bereich die Geschwindigkeit $(v_x,v_y,v_z)=(250,250,250)\\,\\mathrm{m/s}$?\n\n**2.** Ein winziger Spiegel hängt an einem dünnen Faden in Luft. Verdreht er sich um den Winkel $\\varphi$, speichert der Faden die Energie $\\tfrac12D\\varphi^2$ mit $D=9{,}4\\cdot10^{-16}\\,\\mathrm J$. Der Winkel $\\varphi$ wird als reine Zahl angegeben. Über lange Zeit misst man im Mittel $\\overline\\varphi=0$ und $\\overline{\\varphi^2}=4{,}2\\cdot10^{-6}$.\n\n**a)** Leite mit dem Boltzmann-Faktor her, wie viel Energie die Verdrehung bei der Temperatur $T$ im Mittel trägt. Den Gleichverteilungssatz nur zu nennen genügt nicht.\n\n**b)** Welche Temperatur hat die Luft?\n\n**3.** Teilchen bewegen sich in einer Ebene und werden dort von einer Kraft zur Mitte gezogen. Die Energie eines Teilchens ist $\\tfrac12m(v_x^2+v_y^2)+\\tfrac12D(x^2+y^2)$.\n\n**a)** Wie viel Energie muss man $10^{20}$ solchen Teilchen zuführen, um sie von $300\\,\\mathrm K$ auf $400\\,\\mathrm K$ zu erwärmen?\n\n**b)** Die Teilchen werden durch solche mit doppelter Masse ersetzt. Um welchen Faktor ändert sich bei gleicher Temperatur die Breite der Verteilung von $v_x$, und was geschieht mit der mittleren Energie?\n\n**c)** In einer anderen Falle ist die Lageenergie $c\\,(|x|+|y|)$ statt $\\tfrac12D(x^2+y^2)$. Darfst du die mittlere Energie auch dann durch Zählen der Beiträge bestimmen? Begründe.\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 11.9,
+        "learner": 3.4
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Abschlussaufgabe · Was Wärme bewegt**\n\n**1a) Verteilung und Temperatur**\n\nDie Energie ist \\(E=\\tfrac12m(v_x^2+v_y^2+v_z^2)\\), also zerfällt der Boltzmann-Faktor in ein Produkt aus drei Faktoren. Die Integrale über \\(v_y\\) und \\(v_z\\) sind Konstanten und gehen in die Normierung. Gleich breite Intervalle \\(dv_x\\) enthalten gleich viele Zustände, deshalb gilt\n\n\\[p(v_x)=C\\,e^{-mv_x^2/(2k_BT)}\\]\n\nDas ist eine Glockenkurve, symmetrisch um null. Der Vergleich mit \\(e^{-v_x^2/(2\\sigma_x^2)}\\) ergibt \\(\\sigma_x=\\sqrt{k_BT/m}\\).\n\nNormierung: Die Gesamtwahrscheinlichkeit ist 1, und es ist \\(\\int e^{-v^2/(2\\sigma^2)}dv=\\sigma\\sqrt{2\\pi}\\). Also:\n\n\\[p(v_x)=\\sqrt{\\frac{m}{2\\pi k_BT}}\\;e^{-mv_x^2/(2k_BT)}\\]\n\n68 % entsprechen \\(\\pm\\sigma_x\\), also \\(\\sigma_x=250\\,\\mathrm{m/s}\\):\n\n\\[T=\\frac{m\\sigma_x^2}{k_B}=\\frac{6{,}63\\cdot10^{-26}\\cdot 250^2}{1{,}38\\cdot10^{-23}}\\,\\mathrm K\\approx 300\\,\\mathrm K\\]\n\n**1b) Heizen**\n\n\\(\\sigma_x\\) verdoppelt sich und \\(T\\propto\\sigma_x^2\\), also ist \\(T\\approx4\\cdot300\\,\\mathrm K\\approx1200\\,\\mathrm K\\).\n\nDie Aussage ist falsch. Positive und negative \\(v_x\\) bleiben gleich häufig, der Mittelwert bleibt null. Größer werden die typischen Beträge \\(|v_x|\\), die Kurve wird also breiter und flacher.\n\n**1c) Drei Richtungen**\n\n\\[\\overline{v_x^2+v_y^2+v_z^2}=3\\sigma_x^2=187\\,500\\,\\mathrm{m^2/s^2},\\qquad\\sqrt{\\;}\\approx433\\,\\mathrm{m/s}\\]\n\nGleich große Bereiche im Geschwindigkeitsraum enthalten gleich viele Zustände, also zählt nur das Verhältnis der Boltzmann-Faktoren:\n\n\\[\\exp\\!\\left(-\\frac{3\\cdot250^2}{2\\cdot250^2}\\right)=e^{-1{,}5}\\approx0{,}22\\]\n\nDiese Geschwindigkeit ist also etwa 4,5-mal seltener als \\((0,0,0)\\).\n\n**2a) Drehspiegel**\n\nDie Energie ist \\(E=\\tfrac12D\\varphi^2\\) plus die Bewegungsenergie der Drehung. Letztere hängt nicht von \\(\\varphi\\) ab und geht in die Normierung. Gleich breite Intervalle \\(d\\varphi\\) enthalten gleich viele Zustände, also\n\n\\[p(\\varphi)\\propto e^{-D\\varphi^2/(2k_BT)}\\]\n\nDas ist eine Gaußkurve um null mit \\(\\sigma^2=k_BT/D\\). Wegen \\(\\overline\\varphi=0\\) ist \\(\\overline{\\varphi^2}=\\sigma^2\\), und damit\n\n\\[\\overline{\\tfrac12D\\varphi^2}=\\tfrac12D\\cdot\\frac{k_BT}{D}=\\tfrac12k_BT\\]\n\n**2b) Lufttemperatur**\n\n\\[T=\\frac{D\\,\\overline{\\varphi^2}}{k_B}=\\frac{9{,}4\\cdot10^{-16}\\cdot4{,}2\\cdot10^{-6}}{1{,}38\\cdot10^{-23}}\\,\\mathrm K\\approx286\\,\\mathrm K\\]\n\nDas sind etwa 13 °C, also plausibel.\n\n**3a) Zugeführte Energie**\n\nEs gibt vier quadratische Terme (\\(v_x,v_y,x,y\\)), pro Teilchen also im Mittel \\(4\\cdot\\tfrac12k_BT=2k_BT\\).\n\n\\[\\Delta E=N\\cdot2k_B\\,\\Delta T=10^{20}\\cdot2\\cdot1{,}38\\cdot10^{-23}\\cdot100\\,\\mathrm J=0{,}276\\,\\mathrm J\\]\n\n**3b) Doppelte Masse**\n\n\\(\\sigma_x=\\sqrt{k_BT/m}\\) ändert sich um den Faktor \\(1/\\sqrt2\\approx0{,}71\\), die Verteilung wird schmaler. Die mittlere Energie bleibt \\(2k_BT\\), weil sich die Masse herauskürzt (und \\(D\\) ebenso).\n\n**3c) Lageenergie \\(c(|x|+|y|)\\)**\n\nFür die Lage darf man nicht einfach \\(\\tfrac12k_BT\\) pro Beitrag zählen, weil \\(c|x|\\) nicht quadratisch ist. Die Verteilung ist dann keine Gaußkurve, sondern \\(p(x)\\propto e^{-c|x|/(k_BT)}\\). Mit \\(a=c/(k_BT)\\) und wegen der Symmetrie nur für \\(x\\ge0\\) gerechnet:\n\n\\[\\overline{|x|}=\\frac{\\int_0^\\infty x\\,e^{-ax}dx}{\\int_0^\\infty e^{-ax}dx}=\\frac{1/a^2}{1/a}=\\frac1a\\quad\\Rightarrow\\quad\\overline{c|x|}=k_BT\\]\n\nJede Lagerichtung trägt also \\(k_BT\\) statt \\(\\tfrac12k_BT\\). Die beiden kinetischen Terme sind weiterhin quadratisch und geben zusammen \\(k_BT\\). Insgesamt sind es \\(3k_BT\\) statt \\(2k_BT\\).\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "## Ergebnis: 10 von 10 Punkten, bestanden\n\nDie **Abschlussaufgabe · Was Wärme bewegt** ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Kriterium | Punkte |\n|:--|:--|:--:|\n| 1a | Gaußkurve und Breite $\\sigma_x^2=k_BT/m$ aus dem Boltzmann-Faktor hergeleitet | 2,25 / 2,25 |\n| 1a | Dichte mit richtigem Vorfaktor | 0,25 / 0,25 |\n| 1a | $T\\approx300\\,\\mathrm K$ | 0,25 / 0,25 |\n| 1b | $T\\approx1200\\,\\mathrm K$ | 0,25 / 0,25 |\n| 1b | Aussage zurückgewiesen: Der Mittelwert bleibt null | 0,25 / 0,25 |\n| 1c | $433\\,\\mathrm{m/s}$ und $e^{-1{,}5}\\approx0{,}22$ | 0,5 / 0,5 |\n| 2a | $\\tfrac12k_BT$ für die Verdrehung hergeleitet | 2,25 / 2,25 |\n| 2b | $T\\approx286\\,\\mathrm K$ | 0,5 / 0,5 |\n| 3a | Vier quadratische Beiträge, also $2k_BT$ je Teilchen | 2,25 / 2,25 |\n| 3a | $\\Delta E\\approx0{,}28\\,\\mathrm J$ | 0,25 / 0,25 |\n| 3b | Breite um den Faktor $1/\\sqrt2$ kleiner | 0,25 / 0,25 |\n| 3b | Mittlere Energie unabhängig von der Masse | 0,25 / 0,25 |\n| 3c | Zählen für $\\lvert x\\rvert$ und $\\lvert y\\rvert$ abgelehnt, weil nicht quadratisch | 0,5 / 0,5 |\n\n**Vergleich mit der Musterlösung:** Deine Wege und Ergebnisse stimmen mit ihr überein. In 3c bist du über das Verlangte hinausgegangen: Du hast berechnet, dass jede Lagerichtung mit $c\\lvert x\\rvert$ im Mittel $k_BT$ trägt und das Teilchen damit insgesamt $3k_BT$ hat. Das ist richtig und zeigt, dass $\\tfrac12k_BT$ wirklich an der quadratischen Form hängt.\n\nIm aktuellen Lernbereich ist jetzt kein Lernziel mehr offen. Die Überprüfung der Lernkarten dieses Abschnitts ist ab morgen möglich.\n\nWollen wir den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+            "expectedStateVersion": 7,
+            "earnedPoints": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "868b0fc2-62f6-5254-ba7a-d07b03ee5f4c",
+            "savedMastery": 1,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 15,
+        "learner": 18.4
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die ausführliche Bewertung, die Aufgabe hat Spaß gemacht. Ich habe heute noch Zeit und möchte gern weiterlernen. Lass uns den nächsten Lernbereich auswählen. Wenn du einen empfiehlst, nehme ich den, sonst den ersten in der Liste.",
+      "coach": [
+        "Ich empfehle **„Teil I · Der Boltzmann-Faktor“** und habe diesen Lernbereich für dich ausgewählt. So bringst du Teil I zu Ende, bevor es mit dem Planckschen Gesetz weitergeht.\n\nZuerst sind **5 Lernkarten** dieses Abschnitts fällig. Übe sie in der Kartenansicht und schreib mir danach, dann geht es mit „Zustände gleicher Energie richtig zusammenzählen“ weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "e7222915-5ff2-56e9-acb7-09a3f752ce17"
+            ],
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 9
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+              "frontierGoalIds": [
+                "79310519-a64d-53b5-83e4-90205258d125",
+                "18d3f608-e729-507a-b6ca-ecf191be436e"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 5,
+                "practice": true,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "16d46ff6-c6b4-5729-a3e8-936cf5fca85b",
+            "practiceScopeId": "e7222915-5ff2-56e9-acb7-09a3f752ce17",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 5
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 5,
+        "storedRatings": 5,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": true,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 12.8,
+        "learner": 3.3
+      }
+    }
+  ]
+}

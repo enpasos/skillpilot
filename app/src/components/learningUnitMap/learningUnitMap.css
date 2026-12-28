@@ -213,7 +213,7 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
   radial-gradient(46% 42% at 6% 0%, color-mix(in srgb, var(--green) var(--glow), transparent), transparent), radial-gradient(44% 46% at 96% 4%, color-mix(in srgb, var(--violet) var(--glow), transparent), transparent),
   radial-gradient(50% 44% at 90% 100%, color-mix(in srgb, var(--blue) var(--glow), transparent), transparent), radial-gradient(46% 40% at 4% 100%, color-mix(in srgb, var(--orange) var(--glow), transparent), transparent), var(--lum-bg); }
 .lum-app [data-look="mathematics"], .lum-app [data-look="linear-algebra"] { --look: var(--blue); }
-.lum-app [data-look="physics"] { --look: var(--violet); }
+.lum-app [data-look="physics"], .lum-app [data-look="radiation"] { --look: var(--violet); }
 .lum-app [data-look="chemistry"] { --look: var(--orange); }
 .lum-app [data-look="biology"] { --look: var(--green); }
 .lum-app [data-look="economics"] { --look: var(--rose); }
@@ -251,6 +251,9 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
 .lum-art-sparks path { opacity: .55; transform: scale(.7); }
 .lum-art-tangent { offset-distance: 58%; }
 .lum-art-plane { transform: translate(82px, 82px) matrix(1, -.16, .42, 1, 0, 0); }
+/* The scales are a and a³ for a = 1.2, 1 and 1.35: Planck curves for three temperatures. */
+.lum-art-planck { transform: scale(1.2, 1.728); }
+.lum-art-peak { transform: translate(52.8px, -62.2px); }
 .lum-art-molecule { transform-origin: 100px 62px; }
 .lum-art-bubbles > circle { opacity: .5; }
 .lum-course:is(:hover, :focus-visible) {
@@ -258,6 +261,8 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
   .lum-art-tangent { animation: lum-art-tangent 3s ease-in-out infinite alternate; }
   .lum-art-planet { animation: lum-art-planet var(--turn) linear infinite; }
   .lum-art-plane { animation: lum-art-plane 2.2s ease-in-out infinite alternate; }
+  .lum-art-planck { animation: lum-art-planck 2.4s ease-in-out infinite alternate; }
+  .lum-art-peak { animation: lum-art-peak 2.4s ease-in-out infinite alternate; }
   .lum-art-molecule { animation: lum-art-molecule 2.4s ease-in-out infinite alternate; }
   .lum-art-demand { animation: lum-art-demand 2.4s ease-in-out infinite alternate; }
   .lum-art-equilibrium { animation: lum-art-equilibrium 2.4s ease-in-out infinite alternate; }
@@ -272,6 +277,8 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
 @keyframes lum-art-tangent { from { offset-distance: 58%; } to { offset-distance: 88%; } }
 @keyframes lum-art-planet { from { offset-distance: var(--at); } to { offset-distance: calc(var(--at) + 100%); } }
 @keyframes lum-art-plane { to { transform: translate(82px, 82px) matrix(1, .1, -.3, 1.06, 0, 0); } }
+@keyframes lum-art-planck { from { transform: scale(1); } 55% { transform: scale(1.2, 1.728); } to { transform: scale(1.35, 2.46); } }
+@keyframes lum-art-peak { from { transform: translate(44px, -36px); } 55% { transform: translate(52.8px, -62.2px); } to { transform: translate(59.4px, -88.6px); } }
 @keyframes lum-art-molecule { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
 @keyframes lum-art-demand { to { transform: translateX(20px); } }
 @keyframes lum-art-equilibrium { to { transform: translate(10px, -7px); } }

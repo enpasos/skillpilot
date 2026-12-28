@@ -2,7 +2,7 @@ import type { CourseLook } from '../../utils/publicLearningMap'
 
 type Titles = Readonly<{ de: string; en: string }>
 export type StoryPoint = Readonly<{ x: number; y: number }>
-export type StoryLook = Exclude<CourseLook, 'economics' | 'linear-algebra'>
+export type StoryLook = Exclude<CourseLook, 'economics' | 'linear-algebra' | 'radiation'>
 export type StoryCard = StoryPoint & Readonly<{ picture: string; look: StoryLook; title: Titles }>
 
 /** One unit of the map is one card with the gap beside it. */
