@@ -188,7 +188,10 @@ criteria stand in the
   it, and the rest opens on request. The path is read from `requires` in the
   course without a Land and never repeats a claim why a goal is needed.
   Without signing in it reads and writes nothing about a learner; a learner
-  sees the own progress on it. The server computes the path
+  sees the own progress on it. This also holds for a sent link: whoever is
+  signed in to the browser gets the display they shared, with the way back to
+  their own map. The address itself never says anything about a learner
+  (27 December 2026). The server computes the path
   (`GoalPathService`, `/api/ui/goal-paths/{goal}`), so a link loads one path
   and no catalog. The links named on the start page and in the map stand in
   `goalPathExamples` (`app/src/utils/publicLearningMap.ts`); their preview

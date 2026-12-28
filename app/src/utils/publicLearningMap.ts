@@ -51,6 +51,9 @@ export const goalPathExamples = (language: Language) => GOAL_PATH_EXAMPLES.map((
 /** Opens the learning map at once instead of the goal behind it. */
 const OPEN_MAP_PARAMETER = 'map'
 
+/** The learner's own Cockpit with its map opened at a goal. */
+export const learnerMapAddress = (goalId: string) => `/learner/${goalId}?${OPEN_MAP_PARAMETER}=1`
+
 /** The start page with the choice of all curricula. */
 export const CURRICULUM_CHOICE_PATH = '/?choose=explorer'
 
