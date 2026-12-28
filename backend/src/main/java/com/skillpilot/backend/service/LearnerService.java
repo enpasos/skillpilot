@@ -5510,9 +5510,12 @@ public class LearnerService {
     }
 
     private Set<String> withdrawnNationalTasks(Set<String> tasks, String landscapeId, GoalProjection projection) {
-        return tasks.stream().filter(id -> isCompositionStructureGoalId(id)
-                ? !learningPlanFocusResolves(projection, landscapeId, id)
-                : !projection.targetGoalIds().contains(id)).collect(Collectors.toSet());
+        return tasks.stream().filter(id -> {
+            LearningGoal goal = projection.structuralGoals().get(id);
+            boolean collection = isCompositionStructureGoalId(id) || goal != null && !isAtomicGoal(goal);
+            return collection ? !learningPlanFocusResolves(projection, landscapeId, id)
+                    : !projection.targetGoalIds().contains(id);
+        }).collect(Collectors.toSet());
     }
 
     /**
@@ -7585,7 +7588,8 @@ public class LearnerService {
                 stored -> currentSectionFocusId(stored, landscapeId.trim(), projection)));
     }
 
-    private String currentSectionFocusId(String storedId, String landscapeId, GoalProjection projection) {
+    private String currentSectionFocusId(String id, String landscapeId, GoalProjection projection) {
+        String storedId = currentSectionAddress(id);
         String storedViewId = compositionViewService.structureReferenceViewId(storedId);
         if (storedViewId == null || projection.compositionViewIds().contains(storedViewId)) return storedId;
         Map<String, Object> storedView = compositionViewService.findViewById(storedViewId);
@@ -7630,7 +7634,18 @@ public class LearnerService {
         return plannedGoalRepository.findByLearner_SkillpilotId(skillpilotId)
                 .stream()
                 .map(PlannedGoal::getGoalId)
+                .map(this::currentSectionAddress)
                 .toList();
+    }
+
+    /**
+     * A section address names its view by ID. One that was stored before the view got a new ID reads with today's
+     * ({@link CompositionViewService#structureReferenceViewId}), and only today's is written. Any other ID stays.
+     */
+    private String currentSectionAddress(String storedId) {
+        String viewId = compositionViewService == null || !isCompositionStructureGoalId(storedId) ? null
+                : compositionViewService.structureReferenceViewId(storedId);
+        return viewId == null ? storedId : "composition:" + viewId + ":structure:" + sectionNodeId(storedId);
     }
 
     @Transactional
@@ -7648,6 +7663,7 @@ public class LearnerService {
         Set<String> targetIds = goalIds == null ? Collections.emptySet() : goalIds;
         Set<String> saneTargetIds = targetIds.stream()
                 .filter(id -> id != null && !id.isBlank())
+                .map(this::currentSectionAddress)
                 .collect(Collectors.toCollection(LinkedHashSet::new));
         if (!saneTargetIds.isEmpty()) {
             assertPersonalizationCompleteForLearning(learner);
@@ -10497,15 +10513,17 @@ public class LearnerService {
         if (learner.getPendingUnitEntry() == null) return null;
         try {
             PendingUnitEntry pending = objectMapper.readValue(learner.getPendingUnitEntry(), PendingUnitEntry.class);
-            // A parked entry can name a unit focus by its computed ID (27 November to 1 December 2026).
+            // A parked entry can name a unit focus by its computed ID (27 November to 1 December 2026), and a section
+            // by an earlier ID of its view.
             return Objects.equals(pending.curriculumDigest(), completionScopeDigest(learner, personalCurriculum))
                     && Objects.equals(translatedUnitIds(pending.focusIds()), translatedUnitIds(getStoredPlannedGoals(learner.getSkillpilotId())))
                     && Objects.equals(pending.completionWorkflow(), learner.getCompletionWorkflow()) ? pending : null;
         } catch (Exception invalid) { return null; }
     }
 
-    private static Set<String> translatedUnitIds(Collection<String> ids) {
-        return ids == null ? null : ids.stream().map(StoredUnitIds::translate).collect(Collectors.toSet());
+    private Set<String> translatedUnitIds(Collection<String> ids) {
+        return ids == null ? null : ids.stream().map(StoredUnitIds::translate).map(this::currentSectionAddress)
+                .collect(Collectors.toSet());
     }
 
     /** A confirmed opening resumes only the exact validated choice the learner already made. */
@@ -18624,10 +18642,12 @@ public class LearnerService {
             List<PlannedGoal> existingGoals =
                     plannedGoalRepository.findByLearner_SkillpilotId(learner.getSkillpilotId());
             // A backup from before 1 December 2026 can name a unit focus by its computed ID; only cluster IDs are written.
+            // The same holds for a section of a view that has got a new ID since.
             Set<String> importedGoalIds = importedPlannedGoalIds.stream()
                     .filter(Objects::nonNull)
                     .filter(goalId -> !goalId.isBlank())
                     .map(StoredUnitIds::translate)
+                    .map(this::currentSectionAddress)
                     .collect(Collectors.toCollection(LinkedHashSet::new));
             Set<String> existingGoalIds = existingGoals.stream()
                     .map(PlannedGoal::getGoalId)

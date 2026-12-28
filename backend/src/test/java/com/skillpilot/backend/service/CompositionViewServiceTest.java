@@ -107,7 +107,10 @@ class CompositionViewServiceTest {
     private static final String CANONICAL_PHYSICS_ID = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
     private static final String CANONICAL_CHEMISTRY_ID = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
     private static final String CANONICAL_BIOLOGY_ID = "08a43a1b-d97e-522c-9dfa-c950a493364e";
+    private static final String CANONICAL_ECONOMICS_ID = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
     private static final String CANONICAL_HISTORY_ID = "92406d94-e3c1-58ec-b7c6-12122278d25a";
+    private static final List<String> LAENDER = List.of("DE-BB", "DE-BE", "DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-HH",
+            "DE-MV", "DE-NI", "DE-NW", "DE-RP", "DE-SH", "DE-SL", "DE-SN", "DE-ST", "DE-TH");
 
     @Test
     void findMatchingView_matchesDeWideCrossStageViewWithoutJurisdiction() {
@@ -673,8 +676,7 @@ class CompositionViewServiceTest {
         CompositionViewService service = createService();
         Set<String> withoutView = new TreeSet<>();
         for (String landscapeId : List.of(CANONICAL_MATH_ID, CANONICAL_PHYSICS_ID, CANONICAL_CHEMISTRY_ID, CANONICAL_BIOLOGY_ID)) {
-            for (String land : List.of("DE-BB", "DE-BE", "DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-HH", "DE-MV",
-                    "DE-NI", "DE-NW", "DE-RP", "DE-SH", "DE-SL", "DE-SN", "DE-ST", "DE-TH")) {
+            for (String land : LAENDER) {
                 for (String stage : List.of("SekI", "SekII", "CrossStage")) {
                     for (String course : "SekI".equals(stage) ? List.of("") : List.of("GK", "LK", "GK+LK")) {
                         Map<String, String> scope = new LinkedHashMap<>(Map.of(
@@ -698,6 +700,47 @@ class CompositionViewServiceTest {
         }
         assertThat(withoutView).containsExactly(
                 "DE-SL CrossStage LK", "DE-SL SekII GK", "DE-SL SekII GK+LK", "DE-SL SekII LK");
+    }
+
+    /**
+     * Economics without a Land has views for the upper stage alone since 28 December 2026. No Land has one. Its learners
+     * read the catalog there as the Land applies it, and in both stages together their own view, all as before. A Land
+     * without a view for the lower stage reads the course without a Land there, also as before.
+     */
+    @Test
+    void findLearnerScopeView_servesTheUpperStageOfEconomicsOnlyToLearnersWithoutALand() {
+        CompositionViewService service = createService();
+        for (String stage : List.of("SekI", "SekII", "CrossStage")) {
+            for (String course : "SekI".equals(stage) ? List.of("") : List.of("GK", "LK", "GK+LK")) {
+                Map<String, String> scope = new LinkedHashMap<>(Map.of("schoolForm", "Gymnasium", "stage", stage));
+                if (!course.isEmpty()) scope.put("courseProfile", course);
+                String view = "de-de-gym-" + ("SekII".equals(stage) ? "sekii-economics-" : "economics-");
+                String withoutLand = "SekI".equals(stage) ? "de-de-gym-seki-economics" : "GK+LK".equals(course)
+                        ? "merged:" + view + "lk+" + view + "gk" : view + course.toLowerCase(java.util.Locale.ROOT);
+                assertThat(service.findLearnerScopeView(CANONICAL_ECONOMICS_ID, scope)).as(scope.toString())
+                        .containsEntry("viewId", withoutLand);
+                for (String land : LAENDER) {
+                    for (String duration : List.of("G8", "G9")) {
+                        scope.put("jurisdiction", land);
+                        scope.put("durationModel", duration);
+                        Map<String, Object> match = service.findLearnerScopeView(CANONICAL_ECONOMICS_ID, scope);
+                        if ("SekII".equals(stage)) {
+                            assertThat(match).as(scope.toString()).isNull();
+                            continue;
+                        }
+                        List<?> sources = match.get("mergedFromViewIds") instanceof List<?> ids ? ids : List.of(match.get("viewId"));
+                        assertThat(sources).as(scope.toString()).allSatisfy(id -> {
+                            var source = (Map<?, ?>) service.findViewById(String.valueOf(id)).get("scope");
+                            if (!"SekI".equals(stage) || source.containsKey("jurisdiction")) {
+                                assertThat(source.get("jurisdiction")).isEqualTo(land);
+                            } else {
+                                assertThat(id).isEqualTo(withoutLand);
+                            }
+                        });
+                    }
+                }
+            }
+        }
     }
 
     /**
