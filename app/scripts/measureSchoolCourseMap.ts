@@ -140,6 +140,12 @@ async function main() {
       await Promise.all(Array.from({ length: Number(argument('--pages') ?? 3) }, async () => {
         const map = await maps.open({ subject, course, language, size }), { page } = map
         page.setDefaultTimeout(15_000)
+        // The address of a course without M8 begins at the choice of courses. The map lies one level below.
+        const own = page.getByTestId('learning-map-courses').locator(`a.lum-course[href="/explorer?l=${maps.landscapeId(subject)}&course=${course}&map=1"]`)
+        if (await own.count()) {
+          await own.click()
+          await page.locator('.lum-canvas[aria-busy="false"] .react-flow__node').first().waitFor()
+        }
         const rootScope = (await page.locator('.lum-canvas').getAttribute('data-scope-id'))!
         let here: string[] = []
         for (;;) {

@@ -19,7 +19,7 @@ the block is a target.
 import json
 import sys
 
-from canonical_school_course import (CATALOG, CONFIG, LOWER, SUBJECTS, UPPER, card_origins, course, deck_container, members,
+from canonical_school_course import (CATALOG, CONFIG, LOWER, SUBJECTS, UPPER, card_origins, course, deck_container, decks_together, members,
                                      ordered, read, section, target, term_names)
 from generate_physics_partial_orders import partial_order
 
@@ -246,19 +246,25 @@ class LandCourses:
                 connect(node)
 
         # Every deck with a visible card. It stands with its goals, or closes its stage when they lie in several terms.
+        loose = [[] for _ in sections]
         for deck in self.decks:
             origins = card_origins(deck)
             if not origins & visible:
                 continue
-            part = sections[0] if origins & visible <= set(members(sections[0])) else sections[-1]
-            place = deck_container(part['children'], origins) or part
+            part = 0 if origins & visible <= set(members(sections[0])) else -1
+            place = deck_container(sections[part]['children'], origins)
             entry = target(deck['id'])
             if label := self.course.data.get('deckLabels', {}).get(deck['id']):
                 entry['displayLabel'] = label
+            if not place:
+                loose[part].append(entry)
+                continue
             # The closing task of a block stays last.
             closing = self.course.blocks.get(place['id'], {}).get('taskId')
             place['children'].insert(len(place['children']) - bool(closing), entry)
             connect(place)
+        for node, entries in zip(sections, loose):
+            node['children'].extend(decks_together(node['id'], entries) if self.course.data.get('decksTogether') else entries)
         for node in [*sections, top]:
             connect(node)
 

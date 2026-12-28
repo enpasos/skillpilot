@@ -60,6 +60,11 @@ def deck_container(sections, origins):
     return None
 
 
+def decks_together(stage, entries):
+    """More than three decks at the end of a stage share a section. Side by side they would shrink its first level on the map."""
+    return [section(stage + '-decks', 'Lernkarten', 'Flashcards', entries)] if len(entries) > 3 else entries
+
+
 DECK_TAGS_WITHOUT_SELECTION = {'structure', 'root', 'module', 'lesson', 'vocabulary', 'grammar', 'practice',
                                'memorization', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'}
 
@@ -342,12 +347,18 @@ class Course:
                 children.append(target(opening))
                 placed.add(opening)
             children.extend(times)
+            if self.subject == 'math':
+                key = 'sek1' if lower else ('sek2-' + track if stage == 'CrossStage' else 'sek-ii')
+            else:
+                key = self.subject + ('-seki' if lower else '-sekii-' + track)
+            # Decks whose goals lie in several terms close the stage.
+            loose = []
             deck_ids = self.data['decks'][profile]
             for g in deck_ids:
                 if g not in placed and (not lower or g in self.data['decks']['seki']):
                     # Use regular targets only, before adding preparations.
                     destination = deck_container(times, card_origins(self.goals[g]))
-                    container = destination['children'] if destination else children
+                    container = destination['children'] if destination else loose
                     entry = target(g)
                     label = self.data.get('deckLabels', {}).get(g)
                     if label:
@@ -359,10 +370,7 @@ class Course:
                     else:
                         container.append(entry)
                     placed.add(g)
-            if self.subject == 'math':
-                key = 'sek1' if lower else ('sek2-' + track if stage == 'CrossStage' else 'sek-ii')
-            else:
-                key = self.subject + ('-seki' if lower else '-sekii-' + track)
+            children.extend(decks_together(key, loose) if self.data.get('decksTogether') else loose)
             stages.append(section(key, 'Sekundarstufe I' if lower else 'Sekundarstufe II',
                                   'Lower secondary' if lower else 'Upper secondary',
                                   children, zip(timed[1:], timed)))

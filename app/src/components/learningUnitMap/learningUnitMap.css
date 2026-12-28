@@ -9,8 +9,8 @@
   --lum-edge-backward: #d4553a; --lum-edge-backward-highlight: #b42318;
   --lum-minimap-node: #d5e1ec; --lum-minimap-stroke: #9db2c4; --lum-minimap-mask: rgba(245, 247, 249, .75);
   width: 100%; height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
-  /* The colours of the subjects. Biology is green as in school; on the path to a goal (goalPath.css) green says „reached“, so biology and chemistry differ there. */
-  --blue: #1f6fb2; --violet: #7a4fd0; --orange: #c2570c; --green: #2a7f38; --glow: 10%; --on-look: #fff;
+  /* The colours of the subjects. Rose belongs to all social sciences. Biology is green as in school; on the path to a goal (goalPath.css) green says „reached“, so biology and chemistry differ there. */
+  --blue: #1f6fb2; --violet: #7a4fd0; --orange: #c2570c; --green: #2a7f38; --rose: #b0366f; --glow: 10%; --on-look: #fff;
   color: var(--lum-ink); background: var(--lum-bg); font: 13px/1.4 'Segoe UI', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -23,7 +23,7 @@
   --lum-tag-bg: #3a2f1a; --lum-tag-line: #7a5f2c; --lum-tag-ink: #f3d39b; --lum-backward-ink: #f6866d;
   --lum-dots: #343a43; --lum-edge: #6f7b8a; --lum-edge-declared: #93a3b3; --lum-edge-highlight: #6cb4ec;
   --lum-edge-backward: #ef7b60; --lum-edge-backward-highlight: #ff9a80;
-  --blue: #57b1f7; --violet: #b79fff; --orange: #ffa05c; --green: #6fd98a; --glow: 13%; --on-look: #101a26;
+  --blue: #57b1f7; --violet: #b79fff; --orange: #ffa05c; --green: #6fd98a; --rose: #ff8fbd; --glow: 13%; --on-look: #101a26;
   --lum-minimap-node: #3d4a58; --lum-minimap-stroke: #61758a; --lum-minimap-mask: rgba(31, 33, 37, .75);
 }
 .lum-app *, .lum-app *::before, .lum-app *::after { box-sizing: border-box; }
@@ -216,6 +216,7 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
 .lum-app [data-look="physics"] { --look: var(--violet); }
 .lum-app [data-look="chemistry"] { --look: var(--orange); }
 .lum-app [data-look="biology"] { --look: var(--green); }
+.lum-app [data-look="economics"] { --look: var(--rose); }
 .lum-course-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; margin: 12px 0 24px; }
 .lum-course-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
 .lum-course-filter > span { margin-right: 4px; color: var(--lum-meta); }
@@ -258,6 +259,8 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
   .lum-art-planet { animation: lum-art-planet var(--turn) linear infinite; }
   .lum-art-plane { animation: lum-art-plane 2.2s ease-in-out infinite alternate; }
   .lum-art-molecule { animation: lum-art-molecule 2.4s ease-in-out infinite alternate; }
+  .lum-art-demand { animation: lum-art-demand 2.4s ease-in-out infinite alternate; }
+  .lum-art-equilibrium { animation: lum-art-equilibrium 2.4s ease-in-out infinite alternate; }
   .lum-art-bubbles > circle { animation: lum-art-bubble 2.2s ease-in infinite; }
   .lum-art-bubbles > :nth-child(2n) { animation-delay: -.8s; }
   .lum-art-bubbles > :nth-child(3n) { animation-delay: -1.5s; }
@@ -270,6 +273,8 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
 @keyframes lum-art-planet { from { offset-distance: var(--at); } to { offset-distance: calc(var(--at) + 100%); } }
 @keyframes lum-art-plane { to { transform: translate(82px, 82px) matrix(1, .1, -.3, 1.06, 0, 0); } }
 @keyframes lum-art-molecule { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+@keyframes lum-art-demand { to { transform: translateX(20px); } }
+@keyframes lum-art-equilibrium { to { transform: translate(10px, -7px); } }
 @keyframes lum-art-bubble { from { transform: translateY(6px); opacity: 0; } 30% { opacity: .75; } to { transform: translateY(-96px); opacity: 0; } }
 @keyframes lum-art-spark { 50% { opacity: 1; transform: scale(1.25) rotate(45deg); } }
 /* Four boxes in a row hold the levels of one subject, so each subject begins a row of its own. */
