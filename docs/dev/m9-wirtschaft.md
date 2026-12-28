@@ -13,9 +13,9 @@ Der Zuschnitt steht: 210 Bausteine mit 371 Lernzielen. 298 Lernziele gibt es sch
 | Klassen 8 bis 10 | 52 | 92 | 29 |
 | E1 und E2 | 31 | 58 | 10 |
 | Grundkurs, Q1 bis Q3 | 58 | 111 | 17 |
-| Leistungskurs-Kern, Q1 bis Q3 | 31 | 48 | 16 |
+| Leistungskurs-Kern, Q1 bis Q3 | 37 | 55 | 23 |
 | Erweiterungen | 39 | 63 | 1 |
-| **Summe** | **211** | **372** | **73** |
+| **Summe** | **217** | **379** | **80** |
 
 **Für Lernende ändert der Zuschnitt noch nichts.** Lernkarte, Lernpläne und Aufgaben folgen ihm erst, wenn die neuen Lernziele geschrieben und geprüft sind. Bis dahin zeigt der Bericht für dieses Fach eine leere Lernkarte.
 
@@ -60,10 +60,10 @@ Einzelne Bausteine: Klasse 8: „Wünsche und knappe Mittel“, „Was eine Ents
 | Zeit | Ordner | Frage | Bausteine |
 | --- | --- | --- | ---: |
 | Q2 (LK) | Politik mit Modellen | Wie weit tragen Modelle, wenn die Politik entscheiden muss? | 3 |
-| Q2 (LK) | Geld und Inflation im Modell | Wie genau kann eine Zentralbank die Preise steuern? | 4 |
-| Q3 (LK) | Europa weiterdenken | Wie weit soll die wirtschaftliche Einigung Europas gehen? | 5 |
+| Q2 (LK) | Geld und Inflation im Modell | Wie genau kann eine Zentralbank die Preise steuern? | 5 |
+| Q3 (LK) | Europa weiterdenken | Wie weit soll die wirtschaftliche Einigung Europas gehen? | 6 |
 
-Einzelne Bausteine: Q1 (LK): „Denkschulen der Wirtschaftspolitik“, „Wen eine Steuer wirklich trifft“, „Wettbewerbspolitik der Europäischen Union“, „Neues verdrängt Altes“, „Eine Investition beurteilen“, „Eine Investition finanzieren“, „Mitbestimmung im Aufsichtsrat“ · Q2 (LK): „Lasten zwischen den Generationen“ · Q3 (LK): „Neuere Erklärungen des Handels“, „Anhaltende Überschüsse und Defizite“, „Währungssysteme und ihr Trilemma“, „Banken krisenfest machen“, „Wer Risiken bewertet“, „Regeln für die Weltwirtschaft“, „Warum manche Länder aufholen“, „Wenn Fachkräfte auswandern“, „Wann Entwicklungszusammenarbeit wirkt“, „Der ökologische Umbau der Wirtschaft“, „Die Wirtschaft von morgen“
+Einzelne Bausteine: Q1 (LK): „Denkschulen der Wirtschaftspolitik“, „Wen eine Steuer wirklich trifft“, „Wettbewerbspolitik der Europäischen Union“, „Wie viel Macht Käufer haben“, „Neues verdrängt Altes“, „Eine Investition beurteilen“, „Eine Investition finanzieren“, „Mitbestimmung im Aufsichtsrat“ · Q2 (LK): „Lasten zwischen den Generationen“, „Grenzen des Wachstums“ · Q3 (LK): „Neuere Erklärungen des Handels“, „Anhaltende Überschüsse und Defizite“, „Währungssysteme und ihr Trilemma“, „Banken krisenfest machen“, „Wer Risiken bewertet“, „Regeln für die Weltwirtschaft“, „Mitreden, ohne gewählt zu sein“, „Was ein Staat noch allein entscheidet“, „Warum manche Länder aufholen“, „Wenn Fachkräfte auswandern“, „Wann Entwicklungszusammenarbeit wirkt“, „Der ökologische Umbau der Wirtschaft“, „Die Wirtschaft von morgen“
 
 Dazu kommen 38 Erweiterungen: Kauf- und Strafrecht, Handelsregister und Insolvenz, Spieltheorie und Verhaltensökonomik, Preissetzung, Unternehmensstrategie, Personal und Fertigung, Geldanlage, Entwicklungsländer, Wirtschaft in Geschichte und Kultur sowie andere Wirtschaftsordnungen.
 
@@ -168,6 +168,12 @@ Ein Modell hat 2107 amtliche Zeilen aus 16 Ländern gelesen und jeder ihre Theme
 | 57 | Erklären, was gemeinsame Regeln im europäischen Binnenmarkt erschwert, und Lösungen beurteilen | 5: BE MV NW RP SN |
 | 58 | Die Gestaltung der Weltwirtschaft an Zielen und Werten messen | 4: NW RP SL SN |
 | 59 | Für ein aktuelles gesamtwirtschaftliches Problem Lösungen entwickeln und erörtern | 5: BB BW BY ST TH |
+| 60 | Das Leitbild der Konsumentensouveränität erklären und prüfen, wie weit Käufer das Angebot bestimmen | 4: BW MV NW SH |
+| 61 | Für eine Konjunkturlage eine geldpolitische Maßnahme wählen und ihre Wirkung auf Wachstum, Beschäftigung und Preise beurteilen | 4: HB SH ST TH |
+| 62 | Grenzen des Wachstums untersuchen und andere Vorstellungen von Wachstum beurteilen, etwa grünes Wachstum und Postwachstum | 6: BB HH MV RP SH SN |
+| 63 | Die wirtschaftliche Einigung Europas an ihren geschichtlichen Schritten erklären | 4: BE SH SN TH |
+| 64 | Beurteilen, welchen Spielraum die nationale Wirtschafts- und Sozialpolitik bei internationaler Verflechtung behält | 5: BB HE NW SH SN |
+| 65 | Den Einfluss von Nichtregierungsorganisationen auf die Regeln der Weltwirtschaft beurteilen | 5: BW HH NW SH SN |
 
 ## 3. Was sich an den Lernzielen ändert
 
