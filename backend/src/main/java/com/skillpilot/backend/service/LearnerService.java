@@ -4685,15 +4685,19 @@ public class LearnerService {
                 projection);
     }
 
+    /** The Länder that read the lower stage of Economics without a Land until 28 December 2026, by the view they got then. */
+    private static final Set<String> OWN_LOWER_STAGES_OF_ECONOMICS = Set.of(
+            "de-hb-gym-seki-economics", "de-rp-gym-seki-economics", "de-sl-gym-seki-economics");
+
     /**
      * Bremen, Rheinland-Pfalz and Saarland read the lower stage of Economics without a Land until each got a view of its
      * own on 28 December 2026. A focus stored before stays, like one on a dissolved folder, and reads as the section with
-     * the same node ID in that view. The root of a plan reads so in every subject ({@link #withCurrentSectionFoci}). A
-     * focus still goes when the learner changes the stage.
+     * the same node ID in that view. The root of a plan reads so in every subject ({@link #withCurrentSectionFoci}). In
+     * any other Land, and when the learner changes the stage, a focus on the course without a Land still goes.
      */
     private String sectionOfOwnLowerStage(String id, GoalProjection projection) {
         return "de-de-gym-seki-economics".equals(compositionViewService.structureReferenceViewId(id))
-                && projection.compositionViewIds().stream().anyMatch(view -> view.endsWith("-gym-seki-economics"))
+                && projection.compositionViewIds().stream().anyMatch(OWN_LOWER_STAGES_OF_ECONOMICS::contains)
                 ? currentSectionFocusId(id, CANONICAL_ECONOMICS_ID, projection) : id;
     }
 

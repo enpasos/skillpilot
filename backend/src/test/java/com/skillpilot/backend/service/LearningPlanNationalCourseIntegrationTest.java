@@ -1353,6 +1353,19 @@ class LearningPlanNationalCourseIntegrationTest {
         assertThat(learners.getPlannedGoals(other)).noneMatch(address -> address.endsWith(":economics-seki"));
     }
 
+    /** Every other Land had a lower stage of its own before, so a focus on the course without a Land goes there as ever. */
+    @ParameterizedTest
+    @ValueSource(strings = {"DE-HE", "DE-NW"})
+    void aStoredFocusOnTheCourseWithoutALandGoesInALandThatHadItsOwn(String land) throws Exception {
+        String id = createLearner(ECONOMICS, false);
+        selectCourse(id, config(land, ECONOMICS, "SekI", "GK"));
+        assertThat(views.resolveStructureReference(
+                "composition:" + economicsView(views, land, "SekI", "GK") + ":structure:economics-seki")).isNotNull();
+        focus.saveAndFlush(new PlannedGoal(owners.findById(id).orElseThrow(),
+                "composition:de-de-gym-seki-economics:structure:economics-seki"));
+        assertThat(learners.getPlannedGoals(id)).isNotEmpty().noneMatch(address -> address.endsWith(":economics-seki"));
+    }
+
     /** The first of these sections in which today's course has a learning goal, with the first goal there. */
     private Map.Entry<String, String> taughtSection(String learner, Set<String> sections) {
         var offered = learners.getPlanningScope(learner, ECONOMICS).scopeAtomicGoalIds();

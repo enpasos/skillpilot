@@ -767,6 +767,28 @@ class CompositionViewServiceTest {
         }
     }
 
+    /** A combined course merges its trees against the catalog. A changed catalog renews what is read from them as well. */
+    @Test
+    void theEarlierSectionsOfACombinedCourseAreReadAgainAfterAChangeOfTheCatalog() throws IOException {
+        Map<String, List<String>> graph = new LinkedHashMap<>();
+        for (var goal : new ObjectMapper().readTree(resolveCurriculaDir().resolve(
+                "DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_WIRTSCHAFT.de.json").toFile()).path("goals")) {
+            List<String> children = new ArrayList<>();
+            goal.path("contains").forEach(child -> children.add(child.asText()));
+            graph.put(goal.path("id").asText(), children);
+        }
+        LandscapeProperties properties = new LandscapeProperties();
+        properties.setDirectory(resolveCurriculaDir().toString());
+        CompositionViewService service = new CompositionViewService(properties, new ObjectMapper(), () -> graph);
+        String view = "merged:de-he-gym-sekii-economics-lk+de-he-gym-sekii-economics-gk";
+        Map<String, List<String>> sections = service.formerLandSections(view);
+        assertThat(sections).isNotEmpty();
+        assertThat(service.formerLandSections(view)).isSameAs(sections);
+        graph.put("a-new-goal", List.of());
+        assertThat(service.findViewById(view)).isNotNull();
+        assertThat(service.formerLandSections(view)).isNotSameAs(sections).isEqualTo(sections);
+    }
+
     /**
      * A plan can name a goal directly that no topic of its earlier course named. Only Economics finds it by the goals the
      * course lost, without a Land and in a Land. The other subjects read the earlier tree alone: the structure of DNA in
