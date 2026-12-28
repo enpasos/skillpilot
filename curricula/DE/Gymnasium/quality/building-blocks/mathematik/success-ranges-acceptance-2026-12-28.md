@@ -1,0 +1,17 @@
+Verdict: confirmed
+Edition: sha256:d54235dbb168b6be91dc8e02c60ab1666763f5637811959a94d7526d559ade34
+Closing task: How likely is a given range of successes? (6d1f4293-2973-5b1c-94bd-f3f61af2470d)
+Read with its idea comics: q2-stoch-04-kumulierte-trefferbereiche
+The texts of the block are unchanged since the former reading (success-ranges-acceptance-2026-12-26-2.md); the comics are new or changed.
+
+Idea comics: For $n=8$, $p=0.4$ I get $F(1)=0.106376$, $F(2)=0.315395$, $F(3)=0.594086$ and $F(5)=0.950193$, so all four table values in both pictures and both sheet texts are correct to four decimals. This gives $P(X\ge3)=0.684605$ and $P(3\le X\le5)=0.634798$, matching $0.6846$ and $0.6348$. For $n=10$, $p=0.25$ I get $F(1)=0.244025$, $F(2)=0.525593$, $F(3)=0.775875$ and $F(5)=0.980272$, matching the board in panel 4; $P(Y\ge3)=0.474407$ matches $0.4744$, while $P(2\le Y\le5)=772011/1048576=0.736247$ differs in the last digit from the printed $0.7363$, which comes from the rounded table values. In both languages the strips have nine boxes $0$ to $8$; boxes $0,1,2$ are crossed out, and green covers $3$ to $8$ in the first strip and $3$ to $5$ in the second. The braces for $F(2)$ end at the right edge of box $2$ and the brace for $F(5)$ at the right edge of box $5$. The four translations in the word box, including $F(b)-F(a-1)$, are correct in both languages.
+
+Acceptance: For A I get $P(X=4)=0.132876$, $P(X\ge4)=0.205431$ and $\sum_{j=2}^{4}\binom{12}{j}0.2^j0.8^{12-j}=0.652567$. The further number must exceed $P(X=2)-P(X=5)=0.283468-0.053150=0.230318$; only two does, giving $0.705717$, while one has $0.206158$ and gives $0.628407$, zero has $0.068719$ and six to twelve together have $0.019405$. In B the seven sums are $37,92,154,182,154,92,37$, so exactly the rules one to three and five to seven fit $92/256$, and the log leaves one to three. In C the value is $2\cdot56/1024=7/64$. The comic uses other parameters and gives the general rule $F(b)-F(a-1)$, but A2 requires the sum with both limits and the full binomial summand, which the comic never shows; it contains no comparison of rules, no search for ranges and no doubling, so it hands over no performance. Omitting any one of the five performances loses $4$ points and leaves at most $16$ of $20$, below the pass mark $17$. A learner who shows only the five cores reaches $5\cdot3.5=17.5$ and passes.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Comic sheet, German and English, answer to the pilot's question, part 2: The answer $0.7363$ ($73.63\,\%$) comes from subtracting rounded table values. The exact value is $772011/1048576=0.736247$, so a learner who uses the calculator gets $0.7362$, and the exercise at this goal says to round only at the end.
+- Comic sheet, English, answer to the pilot's question, part 2: The text writes $\{0, 1\} = F(1)$, which equates a set of counts with a probability. The German text avoids this.
+- Comic, panels 1 and 4 and sheet texts, both languages: The notation $X\sim B(8;0.4)$ is not introduced in the supplied lessons or prior goals, which say binomial with $n=\dots$ and $p=\dots$.
+- Comic, English picture and sheet texts: The comic says hits, while the English lesson beside it says successes throughout.
+- Comic, German panel 2 and its panel description: Jonas speaks of the Säule for $3$ Treffer, but the comic shows no bar chart, only a strip of equal boxes, and the goal image description says its markings are not bar heights.
