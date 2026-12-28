@@ -8,7 +8,7 @@ Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleib
 
 **Der Kurs ist gebaut.** Er hat 217 Bausteine mit 380 Lernzielen. Jeder Baustein hat eine Lektion, eine Übung und eine Abschlussaufgabe, alles auf Deutsch und Englisch. Dazu kommen eine Arbeit nach Klasse 10, je eine Abiturarbeit für Grundkurs und Leistungskurs und elf Kartenstapel mit 130 Karten.
 
-**M9 hat noch kein Baustein.** Zwei Leser eines anderen Modells haben jeden Text beim Schreiben geprüft, aber das zählt nicht als Abnahme. Es fehlen für jeden Baustein eine Lesung mit eigener Lösung durch jemanden, der nicht mitgeschrieben hat, und der Durchlauf im Chat. Danach folgen die Belege für die drei Kurse als Ganzes. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-wirtschaft.json`.
+**Jeder Baustein ist unabhängig gelesen und gelöst.** Zwei Leser, die nicht mitgeschrieben haben, prüften Lektion, Übung und Abschlussaufgabe in beiden Sprachen (Abschnitt 5). Bis M9 fehlen der Durchlauf im Chat, mit und ohne AutoPilot, und die Belege für die drei Kurse als Ganzes. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-wirtschaft.json`.
 
 | Kursteil | Bausteine | Lernziele | davon neu |
 | --- | ---: | ---: | ---: |
@@ -282,8 +282,8 @@ Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte 
 ## 4. Reihenfolge
 
 1. **Der Zuschnitt.** Fertig seit dem 28. Dezember 2026: Bausteine, Ordner, Anforderungsliste und Bericht.
-2. **Das Fundament.** Dieses Paket: Lernziele, Lektionen, Übungen und Abschlussaufgaben für alle Bausteine, die drei Arbeiten, Karten, Bilder und die Ansichten mit und ohne Land. Es ist so groß, weil nichts davon allein bestehen kann. Ein neues Lernziel ohne Abschlussaufgabe hätte keinen Nachweis, und das Fach fiele unter M7.
-3. **Lesungen und Durchlauf im Chat** für jeden Baustein: zuerst die 83 Bausteine der Klassen 8 bis 10 und der Einführungsphase, dann die 95 von Grundkurs und Leistungskurs, dann die 39 Erweiterungen.
+2. **Das Fundament.** Dieses Paket: Lernziele, Lektionen, Übungen und Abschlussaufgaben für alle Bausteine, die drei Arbeiten, Karten, Bilder und die Ansichten mit und ohne Land, dazu die zwei unabhängigen Lesungen jedes Bausteins. Es ist so groß, weil nichts davon allein bestehen kann. Ein neues Lernziel ohne Abschlussaufgabe hätte keinen Nachweis, und das Fach fiele unter M7.
+3. **Der Durchlauf im Chat** für jeden Baustein, mit und ohne AutoPilot: zuerst die 83 Bausteine der Klassen 8 bis 10 und der Einführungsphase, dann die 95 von Grundkurs und Leistungskurs, dann die 39 Erweiterungen.
 4. **Die Lehrpläne der Länder.** Die amtlichen Auszüge werden mit den Dokumenten verglichen, und offene Themen bekommen ein Lernziel oder einen Grund.
 5. **Die drei Kurse als Ganzes** mit je einer vollständigen Arbeit. Was dafür nötig ist, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
 6. **Politik und Wirtschaft** nach demselben Muster. Der Kurs nutzt die Bausteine zur Wirtschaft mit und ergänzt Politik und Gesellschaft.
@@ -316,7 +316,11 @@ Die Bindungen eines geänderten Lernziels erneuert `npx tsx scripts/renewChemist
 Kriterium 3 verlangt den Vergleich mit echten Abituraufgaben. Einen Aufgabenpool der Länder wie in Mathematik oder Biologie gibt es für Wirtschaft nicht. Wir verweisen auf diese Quellen und übernehmen keine Texte:
 
 - Die [EPA](https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/1989/1989_12_01-EPA-Wirtschaft.pdf#page=24) enthalten ab Seite 24 sechs schriftliche Prüfungsaufgaben samt erwarteten Leistungen, zwei auf grundlegendem und vier auf erhöhtem Niveau, dazu fünf mündliche.
+- Bayern veröffentlicht für das Abitur ab 2026 [vollständige Musterprüfungen](https://www.isb.bayern.de/schularten/gymnasium/faecher/wirtschaft-und-recht/illustrierende-pruefungsaufgaben/) in Wirtschaft und Recht mit Lösungen, eine je Niveau (Stand Oktober 2025). Das ist der aktuellste amtliche Maßstab.
+- Für das Ende der Klasse 10 vergleichen wir mit der bayerischen [Abschlussprüfung 2024 in Betriebswirtschaftslehre/Rechnungswesen](https://www.isb.bayern.de/schularten/realschule/faecher/betriebswirtschaftslehre-rechnungswesen/) an Realschulen und mit den [Beispielaufgaben des LehrplanPLUS](https://www.bilingual.bayern.de/fileadmin/user_upload/bilingual/Gymnasium/Wirtschaft_und_Recht/WR_10.1_Market_mechanism.pdf) für Klasse 10 am Gymnasium.
 - Hessen legt mit den Abiturerlassen für [2027](https://kultus.hessen.de/sites/kultus.hessen.de/files/2026-08/abiturerlass_la_2027.pdf) und [2028](https://kultus.hessen.de/sites/kultus.hessen.de/files/2026-11/abiturerlass_la28.pdf) fest, welche Themenfelder geprüft werden.
 - Baden-Württemberg veröffentlicht [Musteraufgaben](https://www.schule-bw.de/faecher-und-schularten/berufliche-schularten/berufliches-gymnasium-oberstufe/bg_wg/volks-und-betriebswirtschaftslehre/musterpruefungen/H07-38%20Musteraufgaben%20WG%20V5%20Endfassung%20klein.pdf) für Volks- und Betriebswirtschaftslehre am beruflichen Gymnasium.
 
 **Die drei Arbeiten folgen den EPA.** Im Abitur stehen je drei Aufgaben mit je 50 Punkten zur Wahl, zwei davon werden bearbeitet: im Grundkurs in 240 Minuten, im Leistungskurs in 300. Bestanden ist mit 45 Prozent. Die Arbeit nach Klasse 10 hat vier Pflichtaufgaben mit je 15 Punkten und dauert 180 Minuten. Sie ist mit der Hälfte der Punkte bestanden.
+
+**Jeden Baustein lesen zwei Leser, die an ihm nicht mitgeschrieben haben.** Zuerst liest GPT-6.3 Astra alle Bausteine und misst sie an den Aufgaben der EPA. Nach der Berichtigung liest ein neuer Lauf von Claude Opus 5.6 jeden Baustein noch einmal ganz und nimmt die bayerischen Musterprüfungen hinzu. Geschrieben und berichtigt haben die Texte andere Läufe von Claude Opus 5.6 und GPT-6.2.
