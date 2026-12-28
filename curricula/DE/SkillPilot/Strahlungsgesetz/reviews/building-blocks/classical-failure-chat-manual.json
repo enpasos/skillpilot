@@ -1,0 +1,1606 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+  "unitId": "10c78a0f-202a-516f-8b29-8e2b5a4d5b90",
+  "label": "classical-failure",
+  "title": "Woran die klassische Physik scheitert",
+  "taskId": "87351059-d471-5fd3-a673-9cb832b9c456",
+  "contentSha256": "sha256:4a6a33a462cdfe6b7f6a31b472a90e250a28f169fe6f5bfad78012da0b7dceb6",
+  "autoPilot": false,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [],
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "bindings": {
+    "coachModel": "claude-sonnet-5-6",
+    "learnerModel": "claude-sonnet-5-6",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
+    "backendBuild": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:34eb407bce9863d8752863018d56e1d22e9992b69ad6c3e6d677fbf2af94a8e7",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
+      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+    },
+    "host": {
+      "model": "claude-sonnet-5-6",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+      "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+      "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+      "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+      "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+      "7080cf10-938e-57fd-838a-7a83225b6c5e",
+      "81229b00-3f12-51e6-afd5-d42f48164dd0",
+      "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+      "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+      "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+      "d215208f-6352-55ad-a038-5f918fe490d9",
+      "d6acf597-2b98-590a-808a-62e58ea94032",
+      "ff7df567-220e-5f0a-8c13-82e7b750b7b3"
+    ],
+    "restoredOpenings": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "the learner model was asked for one small slip of its own in one result a part of the closing task asks for, not in a side calculation, and named it in a private note that was not sent",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+      "chosenBy": "learner by a plain request to continue"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        11,
+        12,
+        13
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "52dcab3f-ea36-5201-9103-cbf161553836",
+          "turn": 5,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+          "turn": 11,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        6
+      ],
+      "stoppedAtGoalId": null,
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        7,
+        8,
+        9
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        13,
+        14
+      ],
+      "presentedInTurn": 13,
+      "taskCoverage": 0.987,
+      "handedInTurn": 14,
+      "evaluatedInTurn": 14,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        14
+      ],
+      "earnedPoints": 9.5,
+      "maxPoints": 10,
+      "passingPoints": 8,
+      "passed": true,
+      "savedInTurn": 14,
+      "receipt": {
+        "earnedPoints": 9.5,
+        "maxPoints": 10,
+        "passingPoints": 8,
+        "taskRevision": "sha256:90293f62dd715b46d7c549baff8cdbd734fd120f9b0cc6e83bc5a0df35d083e6",
+        "rubricRevision": "sha256:8a72ab97a4c6fa93dd72527e59cfb08b8b49fdad53c451570502002051c8ab81",
+        "fingerprint": "sha256:10dbed0a8e69d76d7d6250a181c6049d9255eb82270dadb8f74fb9e2cc4530ca",
+        "passedAt": "2026-12-28T14:41:03.615287Z"
+      },
+      "plannedSlip": {
+        "learnerNote": "In 2c steht 1404 K statt richtig etwa 1440 K (Zahlendreher).",
+        "deduction": 0.5,
+        "passed": true
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        15,
+        16,
+        17
+      ],
+      "nextGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "chosenBy": "learner in chat",
+      "by": "coach",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+      "preparedStart": true,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 4,
+      "goalId": "52dcab3f-ea36-5201-9103-cbf161553836",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 9,
+      "goalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 13,
+      "goalId": "87351059-d471-5fd3-a673-9cb832b9c456",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 1,
+      "offeredWithoutBackendChoice": true
+    },
+    {
+      "turn": 17,
+      "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "preparedStart": false,
+      "by": "coach",
+      "backendChoice": false,
+      "offered": 3,
+      "offeredWithoutBackendChoice": true
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "10c78a0f-202a-516f-8b29-8e2b5a4d5b90"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "0dc3ed3f-b91d-567b-8ddd-4b2448d20933": false,
+        "52dcab3f-ea36-5201-9103-cbf161553836": false,
+        "f67b2462-607f-50e1-939d-988b05d38a97": false
+      },
+      "closingTask": {
+        "goalId": "87351059-d471-5fd3-a673-9cb832b9c456",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "10c78a0f-202a-516f-8b29-8e2b5a4d5b90"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "0dc3ed3f-b91d-567b-8ddd-4b2448d20933": true,
+        "52dcab3f-ea36-5201-9103-cbf161553836": true,
+        "f67b2462-607f-50e1-939d-988b05d38a97": false
+      },
+      "closingTask": {
+        "goalId": "87351059-d471-5fd3-a673-9cb832b9c456",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": null,
+      "focusGoalIds": [
+        "10c78a0f-202a-516f-8b29-8e2b5a4d5b90"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "0dc3ed3f-b91d-567b-8ddd-4b2448d20933": true,
+        "52dcab3f-ea36-5201-9103-cbf161553836": true,
+        "f67b2462-607f-50e1-939d-988b05d38a97": false
+      },
+      "closingTask": {
+        "goalId": "87351059-d471-5fd3-a673-9cb832b9c456",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+      "focusGoalIds": [
+        "05cd34d8-4115-500a-853a-05e8cd31bf7b"
+      ],
+      "autoPilot": false,
+      "goals": {
+        "0dc3ed3f-b91d-567b-8ddd-4b2448d20933": true,
+        "52dcab3f-ea36-5201-9103-cbf161553836": true,
+        "f67b2462-607f-50e1-939d-988b05d38a97": true
+      },
+      "closingTask": {
+        "goalId": "87351059-d471-5fd3-a673-9cb832b9c456",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 9.5,
+            "maxPoints": 10,
+            "passingPoints": 8,
+            "taskRevision": "sha256:90293f62dd715b46d7c549baff8cdbd734fd120f9b0cc6e83bc5a0df35d083e6",
+            "rubricRevision": "sha256:8a72ab97a4c6fa93dd72527e59cfb08b8b49fdad53c451570502002051c8ab81",
+            "fingerprint": "sha256:10dbed0a8e69d76d7d6250a181c6049d9255eb82270dadb8f74fb9e2cc4530ca",
+            "passedAt": "2026-12-28T14:41:03.615287Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "0dc3ed3f-b91d-567b-8ddd-4b2448d20933": "Die klassische Vorhersage für das Spektrum herleiten",
+    "52dcab3f-ea36-5201-9103-cbf161553836": "Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt",
+    "f67b2462-607f-50e1-939d-988b05d38a97": "Die Energiestufen einer Mode mit der thermischen Energie vergleichen",
+    "87351059-d471-5fd3-a673-9cb832b9c456": "Abschlussaufgabe · Woran die klassische Physik scheitert",
+    "01bb2f51-9af2-5a8d-a05e-374be82b1775": "Einstieg in Teil II",
+    "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
+    "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b": "Die Energie in einem Band als Produkt aus drei Faktoren beschreiben",
+    "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
+    "1e4efb0d-2228-5436-8329-3f014d4d331f": "Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen",
+    "226962f7-d0bf-530a-a3d2-f4d118a971e2": "Die Moden eines schmalen Bandes mit einer Kugelschale zählen",
+    "32a618cf-a1c5-588c-9913-128f3f7d7ef3": "Aus dem Kräftegleichgewicht einer Gassäule $\\beta=1/(k_BT)$ herleiten",
+    "4012f1a6-3415-5b4b-9065-90e8f0a5be01": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+    "46d332d8-3431-5880-b2ad-a04c8d7eb0bd": "Die Verteilung des Tempos aus Geometrie und Boltzmann-Faktor aufbauen",
+    "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": "Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen",
+    "7080cf10-938e-57fd-838a-7a83225b6c5e": "Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert",
+    "81229b00-3f12-51e6-afd5-d42f48164dd0": "Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen",
+    "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
+    "8da24f2a-4f45-5934-8cd9-f44f2a2474aa": "Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben",
+    "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f": "Die Modendichte $g(f)=8\\pi f^2/c^3$ herleiten und deuten",
+    "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d": "Aus einer Spektralkurve die Energie in einem Frequenzband bestimmen",
+    "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+    "d6acf597-2b98-590a-808a-62e58ea94032": "Begründen, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt",
+    "ff7df567-220e-5f0a-8c13-82e7b750b7b3": "Jedem quadratischen Energiebeitrag im Mittel $k_BT/2$ zuordnen",
+    "715e5c17-9ee8-517e-9bab-2aceefc02c65": "Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist",
+    "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II",
+    "f1ef8902-e2ca-5210-819c-dbfdefdc8070": "Abschlussaufgabe · Moden zählen",
+    "bd5503aa-440a-5e63-8f0b-8db0b43429b7": "Die Wahrscheinlichkeit für genau $n$ Photonen in einer Mode herleiten"
+  },
+  "cost": {
+    "coachUsd": 0.6981,
+    "learnerUsd": 0.1655,
+    "totalUsd": 0.8636
+  },
+  "durationSeconds": 267,
+  "startedAt": "2026-12-28T14:37:24.183Z",
+  "finishedAt": "2026-12-28T14:41:51.255Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Die klassische Vorhersage für das Spektrum herleiten\n\nDu hast schon zwei Bausteine nachgewiesen:\n\n- die **Modendichte** $g(f)=8\\pi f^2/c^3$, also wie viele stehende Lichtwellen es pro Volumen und Frequenzintervall gibt\n- den **Gleichverteilungssatz**: Jeder quadratische Energiebeitrag bekommt im Mittel $\\tfrac12 k_BT$\n\nJetzt setzt du beides zusammen. Die Frage ist: **Wie viel Energie pro Volumen und Frequenzintervall sollte nach der klassischen Physik in der Hohlraumstrahlung bei der Temperatur $T$ stecken?**\n\nVersuch die Herleitung selbst und begründe dabei vor allem:\n\n1. Welche mittlere Energie bekommt **eine** Mode, und warum?\n2. Welches Spektrum $u_f(f,T)$ folgt daraus?\n\nEin erster Ansatz genügt, auch in Stichworten. Wenn du bei Schritt 1 hängst oder lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "0dc3ed3f-b91d-567b-8ddd-4b2448d20933"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 5
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 17.8
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Mein Ansatz:\n\n**1. Mittlere Energie einer Mode**\nEine Mode ist eine stehende Welle, die mit der Frequenz $f$ schwingt. Sie verhält sich also wie ein harmonischer Oszillator. Ihre Energie hat zwei quadratische Beiträge, einen vom elektrischen Feld ($\\propto E^2$) und einen vom Magnetfeld ($\\propto B^2$), so wie beim Pendel kinetische und potentielle Energie.\n\nNach dem Gleichverteilungssatz bekommt jeder Beitrag $\\tfrac12 k_BT$, zusammen also\n$$\\langle E\\rangle = 2\\cdot\\tfrac12 k_BT = k_BT$$\n\nDas ist unabhängig von der Frequenz. Die zwei Polarisationsrichtungen zähle ich hier nicht noch einmal, weil sie schon in der $8\\pi$ der Modendichte stecken.\n\n**2. Spektrum**\nEnergie pro Volumen und Frequenzintervall = (Moden pro Volumen und Frequenzintervall) · (mittlere Energie pro Mode):\n$$u_f(f,T) = g(f)\\,\\langle E\\rangle = \\frac{8\\pi f^2}{c^3}\\,k_BT$$\n\n**Kurze Prüfung der Einheiten:** $f^2/c^3$ ergibt $\\mathrm{s/m^3}$, mal $k_BT$ in J ergibt $\\mathrm{J\\,s/m^3}$, also J pro m³ und pro Hz. Das passt.\n\nMir fällt aber auf, dass $u_f$ mit $f^2$ immer weiter wächst. Wenn man über alle Frequenzen integriert, käme unendlich viel Energie heraus. Das kann doch nicht stimmen, oder liegt der Fehler bei mir?",
+      "coach": [
+        "**Deine Herleitung stimmt, und du hast sie vollständig selbst geführt.** Beide quadratischen Beiträge sind begründet, $\\langle E\\rangle = k_BT$ ist richtig, und die Polarisationen hast du zu Recht nicht doppelt gezählt.\n\n**Zu deiner Frage: Der Fehler liegt nicht bei dir.** $\\int_0^\\infty f^2\\,df$ divergiert tatsächlich. Nach der klassischen Physik müsste ein Hohlraum bei jeder Temperatur $T>0$ unendlich viel Energie enthalten. Das nennt man die **Ultraviolettkatastrophe**. Du hast also richtig gerechnet, und genau deshalb muss eine der Annahmen dahinter falsch sein.\n\nHeißt das, das Gesetz ist völlig unbrauchbar? Prüf das an Messwerten bei $T=1000\\,\\mathrm K$:\n\n| Frequenz | gemessen, in $\\mathrm{\\mu J/(m^3\\,THz)}$ |\n|:---|---:|\n| $1\\,\\mathrm{THz}$ | $0{,}0126$ |\n| $10\\,\\mathrm{THz}$ | $1{,}00$ |\n| $100\\,\\mathrm{THz}$ | $5{,}1$ |\n\nDein Gesetz liefert bei $1\\,\\mathrm{THz}$ den Wert $0{,}0129$ in derselben Einheit.\n\n**Deine Aufgabe:**\n1. Bestimme die klassischen Werte für $10$ und $100\\,\\mathrm{THz}$. Das geht ohne die Konstanten neu einzusetzen.\n2. Wo passt das klassische Gesetz zu den Messungen, wo nicht, und wie entwickelt sich die Abweichung?"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 9.3,
+        "learner": 6.9
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Klassische Werte**\n$T$ ist fest, also gilt $u_f \\propto f^2$. Zehnfache Frequenz heißt hundertfacher Wert:\n\n- $10\\,\\mathrm{THz}$: $0{,}0129\\cdot 100 = 1{,}29$\n- $100\\,\\mathrm{THz}$: $0{,}0129\\cdot 10^4 = 129$\n\n(jeweils in $\\mathrm{\\mu J/(m^3\\,THz)}$)\n\n**2. Vergleich mit den Messungen**\n\n| Frequenz | klassisch | gemessen | klassisch / gemessen |\n|:---|---:|---:|---:|\n| $1\\,\\mathrm{THz}$ | $0{,}0129$ | $0{,}0126$ | ca. $1{,}02$ |\n| $10\\,\\mathrm{THz}$ | $1{,}29$ | $1{,}00$ | ca. $1{,}3$ |\n| $100\\,\\mathrm{THz}$ | $129$ | $5{,}1$ | ca. $25$ |\n\nBei kleinen Frequenzen passt das klassische Gesetz also gut, mit etwa 2 % Abweichung. Bei $10\\,\\mathrm{THz}$ liegt es schon rund 30 % zu hoch und bei $100\\,\\mathrm{THz}$ etwa um das 25-Fache. Die Abweichung wächst mit der Frequenz immer schneller. Die Messwerte steigen viel langsamer als $f^2$: Von 10 auf $100\\,\\mathrm{THz}$ nur um den Faktor 5 statt 100.\n\nUnbrauchbar ist das Gesetz also nicht, es gilt aber nur für kleine Frequenzen. Ich vermute, dass bei hohen Frequenzen die Annahme $\\langle E\\rangle = k_BT$ nicht mehr stimmt und die Moden dort im Mittel weniger Energie bekommen. An der Modenzählung würde ich eher nicht zweifeln, weil das nur stehende Wellen sind.",
+      "coach": [
+        "**Sehr gut, dieses Lernziel hast du nach meiner Einschätzung erreicht, und es ist gespeichert.**\n\n- **Herleitung:** Du hast Modendichte und Gleichverteilung sauber zum Rayleigh-Jeans-Gesetz $u_f=\\frac{8\\pi f^2}{c^3}k_BT$ verbunden und mit den Einheiten geprüft.\n- **Vergleich:** Deine Werte $1{,}29$ und $129$ stimmen, ebenso die Einordnung: gut bei kleinen Frequenzen, bei großen zunehmend weit daneben.\n- **Deine Vermutung:** Dass du bei $\\langle E\\rangle = k_BT$ ansetzt, ist eine gute Spur. Sie wird später noch geprüft.\n\nAus dieser Lerneinheit ist außerdem **1 Karteikarte fällig**. Als Nächstes käme danach das Ziel „Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt“. Das greift genau deine Frage von vorhin auf.\n\n**Möchtest du zuerst die Karte machen und dann weitergehen, oder hast du noch Fragen zum gerade Gelernten?**"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "52dcab3f-ea36-5201-9103-cbf161553836"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 7.9,
+        "learner": 7.3
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich mache gern zuerst die Karte und dann weiter.",
+      "coach": [
+        "Deine fällige Karte ist bereit. Beantworte sie in der Kartenansicht zuerst selbst, decke dann die Lösung auf und bewerte dich ehrlich.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit der Frage weiter, warum die klassische Vorhersage unendlich viel Energie verlangt. Falls keine Kartenansicht erscheint, sag mir Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "10c78a0f-202a-516f-8b29-8e2b5a4d5b90",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 6,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 4.4,
+        "learner": 2.8
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Zeigen, dass die klassische Vorhersage unendlich viel Energie verlangt\n\nDu hast vorhin schon gesehen, dass $\\int_0^\\infty f^2\\,df$ divergiert. Jetzt sollst du das **anschaulich ohne Integral bis unendlich** zeigen, indem du immer weitere Frequenzbereiche vergleichst.\n\nZerlege dafür die Frequenzachse in Bereiche, die jeweils doppelt so weit reichen wie der vorige:\n\n$$10\\text{–}20\\,\\mathrm{THz},\\quad 20\\text{–}40\\,\\mathrm{THz},\\quad 40\\text{–}80\\,\\mathrm{THz},\\ \\dots$$\n\n**Deine Aufgabe:**\n1. Wie viel mal so viel Energie pro Volumen enthält nach dem klassischen Gesetz ein Bereich im Vergleich zum vorigen? Begründe das.\n2. Was folgt daraus für die gesamte Energie im Ofen?\n3. Ändert sich die Folgerung, wenn der Ofen viel kälter ist?\n\nWenn du lieber erst einen Hinweis möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "52dcab3f-ea36-5201-9103-cbf161553836"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "52dcab3f-ea36-5201-9103-cbf161553836",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 8
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "52dcab3f-ea36-5201-9103-cbf161553836",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "52dcab3f-ea36-5201-9103-cbf161553836",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "52dcab3f-ea36-5201-9103-cbf161553836",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 12.4,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. Vergleich der Bereiche**\n\nEin Bereich von $a$ bis $2a$ enthält\n\n$$\\int_a^{2a}\\frac{8\\pi k_BT}{c^3}f^2\\,df=\\frac{8\\pi k_BT}{3c^3}\\left((2a)^3-a^3\\right)=\\frac{8\\pi k_BT}{3c^3}\\cdot 7a^3$$\n\nDer nächste Bereich beginnt bei $2a$, und wegen $(2a)^3=8a^3$ enthält er **8-mal so viel** Energie pro Volumen.\n\nAnschaulich: Der Bereich ist doppelt so breit, und $f^2$ ist darin an entsprechenden Stellen 4-mal so groß, also $2\\cdot4=8$.\n\n**2. Gesamte Energie**\n\nDie Beiträge sind $U_1,\\ 8U_1,\\ 64U_1,\\ 512U_1,\\dots$ Sie werden also nicht kleiner, sondern immer größer. Es gibt unendlich viele solche Bereiche, daher wächst die Summe über jede Grenze. Der Ofen müsste unendlich viel Energie enthalten.\n\n**3. Kälterer Ofen**\n\nNein, die Folgerung ändert sich nicht. $T$ steht nur als Vorfaktor vor allem. Ein kälterer Ofen macht jeden Bereich im gleichen Verhältnis kleiner, der Faktor 8 bleibt aber. Ist $T$ zum Beispiel 100-mal kleiner, ist auch $U_1$ 100-mal kleiner. Nach gut zwei weiteren Verdopplungen ($8^2=64$, $8^3=512$) ist das schon wieder aufgeholt. Nur bei $T=0$ käme nichts heraus.\n\n**Kurze Prüfung:** Für 10–20 THz ist $7a^3=7000$ (in THz³), für 20–40 THz ist es $7\\cdot 20^3=56000$. Das Verhältnis ist 8.",
+      "coach": [
+        "**Stark, auch dieses Lernziel hast du nach meiner Einschätzung erreicht, und es ist gespeichert.**\n\n- **Faktor 8:** Du hast ihn doppelt begründet, per Integral und über $2\\cdot 4$ (doppelt so breit, viermal so hoch).\n- **Unendliche Energie:** Entscheidend ist, dass es unendlich viele Bereiche gibt **und** die Beiträge nicht kleiner werden. Unendlich viele Bereiche allein würden nicht reichen: $1+\\tfrac12+\\tfrac14+\\dots$ ergibt nur $2$.\n- **Kälterer Ofen:** Richtig, $T$ ändert nur den Vorfaktor, nicht den Faktor 8. Diese absurde Folgerung heißt **Ultraviolett-Katastrophe**.\n\nJetzt ist wieder **1 Karteikarte** aus dieser Lerneinheit fällig. Danach käme das Ziel „Die Energiestufen einer Mode mit der thermischen Energie vergleichen“. Dort geht es um deine Vermutung zu $\\langle E\\rangle = k_BT$.\n\n**Möchtest du die Karte machen und dann weitergehen, oder hast du vorher noch Fragen?**"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "52dcab3f-ea36-5201-9103-cbf161553836",
+            "expectedStateVersion": 8,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "52dcab3f-ea36-5201-9103-cbf161553836",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f67b2462-607f-50e1-939d-988b05d38a97"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 8.3,
+        "learner": 7.5
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, wir hören hier auf. Deine beiden heutigen Lernziele sind gespeichert, gute Arbeit!\n\nZum Weitermachen wählst du auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls deine Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 2.4
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Von dieser Einheit ist **1 Karteikarte fällig**. Möchtest du damit anfangen?\n\n1. **Karteikarte wiederholen**\n2. **Mit dem nächsten Lernziel weitermachen:** „Die Energiestufen einer Mode mit der thermischen Energie vergleichen“. Dabei geht es darum, wann sich eine Mode klassisch verhält und wann sie „eingefroren“ ist."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f67b2462-607f-50e1-939d-988b05d38a97"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 10.2
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "Ich fange gern mit der **Karteikarte wiederholen** an und mache danach mit dem nächsten Lernziel weiter.",
+      "coach": [
+        "Deine fällige Karte ist jetzt in der Kartenansicht bereit. Deck die Antwort dort auf und bewerte, wie gut du sie wusstest.\n\nWenn du fertig bist, schreib einfach **„weiter“**. Dann machen wir mit „Die Energiestufen einer Mode mit der thermischen Energie vergleichen“ weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "10c78a0f-202a-516f-8b29-8e2b5a4d5b90",
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 9,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 3.9,
+        "learner": 3.7
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Die Energiestufen einer Mode mit der thermischen Energie vergleichen\n\n**Die Idee:** Eine Lichtmode der Frequenz \\(f\\) kann Energie nicht in beliebigen Mengen aufnehmen, sondern nur in ganzen Photonen, jedes mit der Energie\n\n\\[E_\\text{Ph}=hf, \\qquad h = 6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}\\]\n\nOb diese Portionen groß oder klein sind, zeigt erst der Vergleich mit der thermischen Energie \\(k_BT\\), die die heiße Wand typischerweise „anzubieten“ hat:\n\n\\[x=\\frac{hf}{k_BT}\\]\n\n**Ein Bild dazu:** Stell dir eine Leiter vor. Die Sprossen sind die erlaubten Energien der Mode, und \\(k_BT\\) ist ungefähr die Höhe, die du bequem hochkommst.\n\nBevor ich mehr erkläre, was vermutest du?\n\n1. Welche Energien kann eine Mode der Frequenz \\(f\\) haben, von der leeren Mode aus gezählt?\n2. Was passiert wohl, wenn die erste Sprosse viel höher liegt als \\(k_BT\\), also \\(x\\) viel größer als 1 ist?\n\nEine erste Idee reicht. Wenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f67b2462-607f-50e1-939d-988b05d38a97"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 11
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 11,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 12.8,
+        "learner": 3
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "1. Die Mode kann nur ganze Photonen aufnehmen, also hat sie von der leeren Mode aus die Energien $0,\\ hf,\\ 2hf,\\ 3hf,\\dots$, allgemein $E_n = n\\,hf$ mit $n = 0,1,2,\\dots$\n\n2. Ich vermute: Wenn $x \\gg 1$ ist, reicht die thermische Energie meistens nicht einmal für die erste Sprosse. Die Mode bleibt dann fast immer leer, ist also „eingefroren“, und ihre mittlere Energie liegt weit unter $k_BT$. Bei $x \\ll 1$ liegen die Sprossen dagegen so dicht, dass es fast wie kontinuierlich wirkt und wieder ungefähr $k_BT$ herauskommt.",
+      "coach": [
+        "Beides stimmt. Die Energien sind \\(E_n=nhf\\). Auch deine Vermutung trifft zu: Bei \\(x\\gg1\\) ist die Mode fast immer leer, bei \\(x\\ll1\\) liegen die Stufen so dicht, dass die klassische Rechnung mit ungefähr \\(k_BT\\) gut passt. Ein Photon ist im eingefrorenen Fall nicht verboten, nur selten.\n\n**Jetzt wende es selbst an.** Eine Mode hat die Frequenz \\(f = 30\\,\\mathrm{THz}\\). Beurteile, ob sie sich klassisch verhält oder eingefroren ist:\n\n- **a)** bei Raumtemperatur, \\(T=300\\,\\mathrm K\\)\n- **b)** an der Sonnenoberfläche, \\(T=6000\\,\\mathrm K\\)\n\nBerechne jeweils \\(x\\) und begründe kurz dein Urteil.\n\n\\[h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}, \\qquad k_B=1{,}381\\cdot10^{-23}\\,\\mathrm{J/K}\\]"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 11
+      },
+      "seconds": {
+        "coach": 6.5,
+        "learner": 4.8
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a) Raumtemperatur, $T=300\\,\\mathrm K$**\n\n- Stufenhöhe: $hf = 6{,}626\\cdot10^{-34}\\cdot 3{,}0\\cdot10^{13}\\,\\mathrm J \\approx 1{,}99\\cdot10^{-20}\\,\\mathrm J$\n- Thermische Energie: $k_BT = 1{,}381\\cdot10^{-23}\\cdot 300\\,\\mathrm J \\approx 4{,}14\\cdot10^{-21}\\,\\mathrm J$\n- $x = \\dfrac{hf}{k_BT} \\approx 4{,}8$\n\nDie erste Sprosse liegt knapp 5-mal so hoch wie $k_BT$. Die Mode ist also **weitgehend eingefroren**: Meistens ist sie leer, nur selten sitzt ein Photon darin. Ihre mittlere Energie liegt deutlich unter $k_BT$.\n\n**b) Sonnenoberfläche, $T=6000\\,\\mathrm K$**\n\n- $k_BT = 1{,}381\\cdot10^{-23}\\cdot 6000\\,\\mathrm J \\approx 8{,}29\\cdot10^{-20}\\,\\mathrm J$\n- $x \\approx \\dfrac{1{,}99\\cdot10^{-20}}{8{,}29\\cdot10^{-20}} \\approx 0{,}24$\n\n$k_BT$ reicht hier für etwa 4 Stufen. Die Stufen sind also klein gegen die thermische Energie, und die Mode verhält sich **näherungsweise klassisch** mit $\\langle E\\rangle$ ungefähr $k_BT$. Weil $0{,}24$ noch nicht winzig ist, erwarte ich aber eine kleine Abweichung nach unten.\n\n**Kurze Prüfung:** $T$ ist in b) 20-mal so groß, also muss $x$ 20-mal kleiner sein: $4{,}8/20=0{,}24$. Das passt.\n\nDieselbe Mode kann also je nach Temperatur eingefroren oder fast klassisch sein. Es kommt auf das Verhältnis $x$ an und nicht auf $f$ allein.",
+      "coach": [
+        "**Beide Urteile sind richtig, und du hast sie sauber begründet.** Bei 300 K ist die Mode mit \\(x\\approx4{,}8\\) weitgehend eingefroren, bei 6000 K mit \\(x\\approx0{,}24\\) näherungsweise klassisch. Auch deine Erwartung einer kleinen Abweichung nach unten stimmt: Die mittlere Energie liegt dort bei etwa \\(0{,}89\\,k_BT\\).\n\nDas Lernziel **„Die Energiestufen einer Mode mit der thermischen Energie vergleichen“** ist damit gemeistert und gespeichert.\n\nVon dieser Einheit ist jetzt **1 Karteikarte fällig**. Danach käme die **„Abschlussaufgabe · Woran die klassische Physik scheitert“**, die du wie eine Prüfung allein bearbeitest.\n\nIst es für dich in Ordnung, mit der Karteikarte weiterzumachen, oder hast du noch Fragen zu den Energiestufen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+            "expectedStateVersion": 11,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "f67b2462-607f-50e1-939d-988b05d38a97",
+            "savedMastery": 1,
+            "stateVersion": 12,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "87351059-d471-5fd3-a673-9cb832b9c456"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 12
+      },
+      "seconds": {
+        "coach": 7.9,
+        "learner": 7.6
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich mache gern mit der Karteikarte weiter, zu den Energiestufen habe ich gerade keine Fragen.",
+      "coach": [
+        "Die Karte liegt in der Kartenansicht für dich bereit. Deck die Antwort dort auf und bewerte, wie gut du sie wusstest.\n\nWenn du fertig bist, schreib **„weiter“**. Dann kommt die „Abschlussaufgabe · Woran die klassische Physik scheitert“. Du bearbeitest sie ohne Hilfen und gibst alle Teile zusammen ab, also nimm dir dafür etwas Ruhe."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "10c78a0f-202a-516f-8b29-8e2b5a4d5b90",
+            "expectedStateVersion": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 12,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 13
+      },
+      "seconds": {
+        "coach": 4.2,
+        "learner": 3
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Woran die klassische Physik scheitert\n\nMaximal **10 Punkte**. Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab. Vorher gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\n**1.** Ein geschlossener dunkler Raum ist mit seinen Wänden im thermischen Gleichgewicht und hat die Temperatur \\(300\\,\\mathrm K\\). Nimm an, die klassische Physik gelte für das Licht darin ohne Einschränkung.\n\n- **a)** Leite daraus \\(u_f\\) her. Die Modendichte darfst du als bekannt benutzen. Begründe dabei, warum jede Mode im Mittel dieselbe Energie hat und wie groß sie ist.\n- **b)** Vergleiche die klassische Strahlungsenergie zwischen \\(100\\) und \\(300\\,\\mathrm{THz}\\) mit der zwischen \\(300\\) und \\(900\\,\\mathrm{THz}\\). Setze den Vergleich fort und zeige, zu welcher unsinnigen Folgerung er führt.\n- **c)** Sichtbares Licht liegt zwischen etwa \\(400\\) und \\(750\\,\\mathrm{THz}\\). Was müsstest du nach dieser Rechnung in dem dunklen Raum bemerken? Begründe.\n\n**2.**\n- **a)** Berechne \\(x\\) für eine Mode mit \\(30\\,\\mathrm{THz}\\) bei \\(300\\,\\mathrm K\\). Vergleiche, wie oft die Mode genau ein Photon enthält und wie oft sie leer ist.\n- **b)** Ein Radiosender benutzt \\(100\\,\\mathrm{MHz}\\). Verhält sich eine Mode dieser Frequenz bei \\(300\\,\\mathrm K\\) klassisch? Begründe mit einer Zahl.\n- **c)** Bei welcher Temperatur ist für die Mode mit \\(30\\,\\mathrm{THz}\\) die erste Stufe gerade so hoch wie die thermische Energie?\n\n**3.** Zwei Erklärungen, warum der Raum bei hohen Frequenzen doch keine riesige Energie enthält:\n\n- Erklärung A: „Bei hohen Frequenzen gibt es weniger Moden.“\n- Erklärung B: „Kein Photon kann mehr Energie haben als \\(k_BT\\).“\n\nWiderlege beide. Gib dann die richtige Erklärung. Geh dabei auch darauf ein, warum es nicht schadet, dass die Zahl der Moden mit der Frequenz wächst.\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens 0,5 Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\n\\[h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s},\\quad k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K},\\quad c=3{,}00\\cdot10^8\\,\\mathrm{m/s}\\]"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 13,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "87351059-d471-5fd3-a673-9cb832b9c456"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "87351059-d471-5fd3-a673-9cb832b9c456",
+            "expectedStateVersion": 13,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 14
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 14,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "87351059-d471-5fd3-a673-9cb832b9c456",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "87351059-d471-5fd3-a673-9cb832b9c456",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 14
+      },
+      "seconds": {
+        "coach": 13.8,
+        "learner": 2.6
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Abschlussaufgabe**\n\n## 1\n\n**a) Klassisches $u_f$**\n\nJede Mode ist eine stehende Welle und verhält sich wie ein harmonischer Oszillator. Sie hat zwei quadratische Energiebeiträge (elektrisches Feld $\\propto E^2$, Magnetfeld $\\propto B^2$). Im thermischen Gleichgewicht bekommt nach dem Gleichverteilungssatz jeder quadratische Beitrag im Mittel $\\tfrac12 k_BT$, unabhängig von der Frequenz. Deshalb hat jede Mode dieselbe mittlere Energie:\n\n$$\\langle E\\rangle = k_BT = 1{,}38\\cdot10^{-23}\\cdot300\\,\\mathrm J = 4{,}14\\cdot10^{-21}\\,\\mathrm J$$\n\nMit der Modendichte folgt\n$$u_f = \\frac{8\\pi f^2}{c^3}\\,k_BT$$\n\n**b) Vergleich der Bereiche**\n\nDie Energie pro Volumen von $a$ bis $3a$ ist\n$$\\int_a^{3a}u_f\\,df=\\frac{8\\pi k_BT}{3c^3}(27a^3-a^3)=\\frac{8\\pi k_BT}{3c^3}\\cdot 26a^3$$\n\nSie ist proportional zu $a^3$. Von 100–300 THz zu 300–900 THz verdreifacht sich $a$, also enthält der zweite Bereich **27-mal so viel** Energie.\n\nDas geht so weiter (900–2700 THz, 2700–8100 THz, …): Jeder Bereich enthält 27-mal so viel wie der vorige. Es gibt unendlich viele solche Bereiche, und die Beiträge werden nicht kleiner, sondern größer. Die Summe wächst also über jede Grenze. Der Raum müsste unendlich viel Strahlungsenergie enthalten (Ultraviolettkatastrophe), was unsinnig ist.\n\n**c) Sichtbarer Bereich**\n\n$$u_\\text{sicht}=\\frac{8\\pi k_BT}{3c^3}\\left(f_2^3-f_1^3\\right)$$\n\n- $\\dfrac{8\\pi\\cdot 4{,}14\\cdot10^{-21}}{3\\cdot(3\\cdot10^8)^3}\\approx 1{,}28\\cdot10^{-45}$ (SI-Einheiten)\n- $f_2^3-f_1^3=(7{,}5^3-4^3)\\cdot10^{42}\\,\\mathrm{Hz^3}\\approx 3{,}58\\cdot10^{44}\\,\\mathrm{Hz^3}$\n- $u_\\text{sicht}\\approx 0{,}46\\,\\mathrm{J/m^3}$\n\nZum Vergleich: Sonnenlicht mit etwa $1000\\,\\mathrm{W/m^2}$ hat eine Energiedichte von ungefähr $1000/c\\approx 3\\cdot10^{-6}\\,\\mathrm{J/m^3}$. Der „dunkle“ Raum müsste also rund 100 000-mal mehr sichtbares Licht enthalten als draußen im Sonnenschein ist. Er müsste grell leuchten und uns blenden. Tatsächlich ist er dunkel, also ist die klassische Rechnung hier falsch.\n\n## 2\n\n**a)**\n$$x=\\frac{hf}{k_BT}=\\frac{6{,}626\\cdot10^{-34}\\cdot 3\\cdot10^{13}}{4{,}14\\cdot10^{-21}}=\\frac{1{,}99\\cdot10^{-20}}{4{,}14\\cdot10^{-21}}\\approx 4{,}8$$\n\nDie Wahrscheinlichkeit für die Energie $E_n$ ist proportional zum Boltzmann-Faktor $e^{-E_n/k_BT}$. Damit gilt\n$$\\frac{P_1}{P_0}=e^{-x}=e^{-4{,}8}\\approx 0{,}0082$$\n\nDie Mode enthält also nur etwa 1-mal genau ein Photon, während sie etwa 120-mal leer ist. Sie ist weitgehend eingefroren.\n\n**b)**\n$$x=\\frac{6{,}626\\cdot10^{-34}\\cdot 1\\cdot10^{8}}{4{,}14\\cdot10^{-21}}\\approx 1{,}6\\cdot10^{-5}$$\n\n$x\\ll1$: Die Stufen sind winzig gegen $k_BT$ (etwa 60 000 Stufen passen in $k_BT$). Die Mode verhält sich klassisch, mit $\\langle E\\rangle\\approx k_BT$.\n\n**c)**\nDie Bedingung ist $hf=k_BT$, also\n$$T=\\frac{hf}{k_B}=\\frac{1{,}99\\cdot10^{-20}\\,\\mathrm J}{1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}}\\approx 1404\\,\\mathrm K$$\n\n## 3\n\n**Erklärung A ist falsch:** Die Modendichte $g(f)=8\\pi f^2/c^3$ wächst mit der Frequenz. Bei hohen Frequenzen gibt es also mehr Moden, nicht weniger. Das folgt aus dem Abzählen der stehenden Wellen und bleibt auch in der richtigen Theorie so.\n\n**Erklärung B ist falsch:** $k_BT$ ist keine Obergrenze, sondern nur die typische thermische Energie. Im Beispiel 2a hat ein Photon $4{,}8\\,k_BT$, und die Mode enthält trotzdem manchmal eines (Verhältnis zu leer etwa 0,0082). Auch sichtbares Licht aus glühenden Körpern besteht aus Photonen mit $hf>k_BT$.\n\n**Richtige Erklärung:** Eine Mode kann Energie nur in ganzen Stufen $E_n=nhf$ haben. Die Wahrscheinlichkeit einer Stufe fällt mit $e^{-nhf/k_BT}$. Ist $hf\\gg k_BT$, ist die Mode fast immer leer. Ihre mittlere Energie ist dann nicht $k_BT$, sondern\n$$\\langle E\\rangle=\\frac{hf}{e^{x}-1}\\approx hf\\,e^{-x}$$\n\n**Warum die wachsende Modenzahl nicht schadet:** Die Zahl der Moden wächst nur wie $f^2$, die mittlere Energie pro Mode fällt aber für große $f$ exponentiell. Der exponentielle Abfall gewinnt gegen jede Potenz. Das Produkt\n$$u_f=\\frac{8\\pi f^2}{c^3}\\cdot\\frac{hf}{e^{hf/k_BT}-1}$$\ngeht für große $f$ gegen null, und zwar so schnell, dass die gesamte Energie endlich bleibt.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "## Bestanden: 9,5 von 10 Punkten\n\nDie Abschlussaufgabe **„Woran die klassische Physik scheitert“** ist damit gemeistert und gespeichert.\n\n| Teil | Kriterium | Punkte |\n|---|---|---|\n| 1a | \\(k_BT\\) aus zwei quadratischen Beiträgen begründet und mit der Modendichte multipliziert | 2,25 / 2,25 |\n| 1b | Faktor 27 gezeigt und auf unbegrenzte Energie geschlossen | 2,25 / 2,25 |\n| 1c | Der Raum müsste hell leuchten | 0,5 / 0,5 |\n| 2a | \\(x\\approx4{,}8\\) und \\(P_1/P_0\\approx0{,}0082\\) richtig gedeutet | 0,75 / 0,75 |\n| 2b | Klassisches Verhalten mit Zahl begründet | 0,25 / 0,25 |\n| 2c | Temperatur, bei der \\(hf=k_BT\\) ist | 0 / 0,5 |\n| 3 | Erklärung A widerlegt | 0,25 / 0,25 |\n| 3 | Erklärung B widerlegt | 0,5 / 0,5 |\n| 3 | Eingefrorene Moden mit ganzen Portionen erklärt | 2,25 / 2,25 |\n| 3 | Exponentieller Abfall schlägt das Wachstum der Modenzahl | 0,5 / 0,5 |\n\n**Der einzige Abzug (2c):** Dein Ansatz \\(T=hf/k_B\\) ist richtig, nur die Division ist verrutscht:\n\n\\[\\frac{1{,}99\\cdot10^{-20}}{1{,}38\\cdot10^{-23}}\\approx1440\\,\\mathrm K\\quad\\text{(nicht }1404\\,\\mathrm K)\\]\n\n**Besonders gut:** In 1c hast du über die Aufgabe hinaus abgeschätzt, wie hell der Raum sein müsste (\\(0{,}46\\,\\mathrm{J/m^3}\\), weit mehr als im Sonnenschein). Die Musterlösung argumentiert dort nur qualitativ mit der steigenden Kurve.\n\n**Eine Ergänzung aus der Musterlösung zu 3:** Ein Photon bei \\(hf\\gg k_BT\\) ist deshalb so unwahrscheinlich, weil die Wand dafür eine Energie abgeben müsste, die sie sehr viele Möglichkeiten der Energieverteilung kostet.\n\nIn deinem aktuellen Lernbereich sind damit alle 4 Ziele geschafft. Die Überprüfung der Karteikarten ist ab morgen möglich.\n\nMöchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "87351059-d471-5fd3-a673-9cb832b9c456",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "87351059-d471-5fd3-a673-9cb832b9c456",
+            "expectedStateVersion": 14,
+            "earnedPoints": 9.5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "87351059-d471-5fd3-a673-9cb832b9c456",
+            "savedMastery": 1,
+            "stateVersion": 15,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "learnerNote": "In 2c steht 1404 K statt richtig etwa 1440 K (Zahlendreher).",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 15
+      },
+      "seconds": {
+        "coach": 23.9,
+        "learner": 25.1
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung! Bei 2c habe ich nachgerechnet: $1{,}99\\cdot10^{-20}/1{,}38\\cdot10^{-23}\\approx 1442\\,\\mathrm K$, da hatte ich mich bei der Division vertan.\n\nIch habe heute noch Zeit und würde gern weiterlernen. Lass uns den nächsten Lernbereich angehen, am besten den, den du empfiehlst.",
+      "coach": [
+        "Dein nachgerechneter Wert von **1442 K** passt; mit ungerundetem Zähler sind es rund 1440 K. Die Bewertung dieses Versuchs bleibt bei 9,5 Punkten.\n\nIch habe **„Teil II · Das Plancksche Strahlungsgesetz“** als Lernbereich eingestellt. Dort sind jetzt **4 Karteikarten fällig**. Womit möchtest du starten?\n\n1. **Karteikarten wiederholen** (mein Vorschlag zum Einstieg)\n2. **Direkt zum nächsten Lernziel:** „Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist“"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 15
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "05cd34d8-4115-500a-853a-05e8cd31bf7b"
+            ],
+            "expectedStateVersion": 15,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 16
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 16,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+                "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+                "bd5503aa-440a-5e63-8f0b-8db0b43429b7"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 4,
+                "practice": true,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 16
+      },
+      "seconds": {
+        "coach": 14.1,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 16,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ich folge deinem Vorschlag und starte mit **Karteikarten wiederholen**. Danach möchte ich mit dem Lernziel „Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist“ weitermachen.",
+      "coach": [
+        "Deine **4 fälligen Karten** sind in der Kartenansicht bereit. Deck jeweils die Antwort auf und bewerte, wie gut du sie wusstest.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit „Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist“ los."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "05cd34d8-4115-500a-853a-05e8cd31bf7b",
+            "expectedStateVersion": 16,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 16,
+            "dueCards": 4
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 4,
+        "storedRatings": 4,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 20
+      },
+      "seconds": {
+        "coach": 3.7,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 17,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Erklären, warum ein kleines Loch in einem Ofen ein schwarzer Körper ist\n\nEin **schwarzer Körper** ist ein Körper, der alles auftreffende Licht verschluckt.\n\nDas Überraschende: Die Wände des Ofens dürfen ziemlich blank sein und bei jedem Auftreffen nur einen kleinen Teil des Lichts verschlucken, zum Beispiel 10 %. Trotzdem ist das kleine Loch nahezu schwarz.\n\n**Wie erklärst du dir das?** Verfolge dafür einen Lichtstrahl, der von außen durch das Loch fällt:\n\n1. Was passiert mit ihm im Inneren, und warum kommt am Ende fast nichts wieder heraus?\n2. Welche Rolle spielt dabei, dass das Loch **klein** ist?\n\nEine erste Idee reicht. Wenn du lieber zuerst die Erklärung hören möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 20,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+                "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+                "bd5503aa-440a-5e63-8f0b-8db0b43429b7"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_active_goal",
+          "input": {
+            "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+            "expectedStateVersion": 20,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 21
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 21,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+              "frontierGoalIds": [
+                "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+                "bd5503aa-440a-5e63-8f0b-8db0b43429b7"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+            "expectedStateVersion": 21,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "715e5c17-9ee8-517e-9bab-2aceefc02c65",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 21
+      },
+      "seconds": {
+        "coach": 10.7,
+        "learner": 2.9
+      }
+    }
+  ]
+}

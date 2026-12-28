@@ -150,11 +150,11 @@ class MitOcwFrontierWalkthroughTest {
     }
 
     /**
-     * The learning start presets automated QA. Of the university offers only this course reaches
-     * it, by its unit gates; the others are experimental (Product Owner, 3 December 2026).
+     * The learning start presets automated QA. Courses with complete unit coverage reach
+     * it by their unit gates; the degree programmes are experimental (Product Owner, 3 December 2026).
      */
     @Test
-    void linearAlgebraIsMachineCheckedAndTheOtherUniversityOffersAreExperimental() {
+    void unitCoursesAreMachineCheckedAndDegreeProgrammesAreExperimental() {
         GitHubStatsService github = mock(GitHubStatsService.class);
         when(github.getStats(any())).thenReturn(new GitHubStatsService.GitHubStats(0, 0));
         CurriculaService curricula = new CurriculaService(
@@ -175,7 +175,9 @@ class MitOcwFrontierWalkthroughTest {
         assertThat(landscapeService.getById(LINEAR_ALGEBRA_CURRICULUM_ID).getLearningUnitCoverage()).isEqualTo("complete");
         assertThat(statusById).containsEntry(LINEAR_ALGEBRA_CURRICULUM_ID, "machine_qa");
         assertThat(statusById).containsEntry(MIT_OCW_FOUNDATIONS_CURRICULUM_ID, "experimental");
-        // Every university offer but the course: the degree programmes carry no machine QA either.
+        landscapeService.getAll().stream().filter(CurriculaService::heldByUnitGates)
+                .forEach(course -> assertThat(statusById).containsEntry(course.getLandscapeId(), "machine_qa"));
+        // Degree programmes carry no machine QA.
         assertThat(landscapeService.getBaseCurricula(false).stream()
                 .filter(summary -> summary.getTitle().startsWith("Bachelor ") || summary.getTitle().startsWith("Master "))
                 .map(LandscapeSummary::getCurriculumId))

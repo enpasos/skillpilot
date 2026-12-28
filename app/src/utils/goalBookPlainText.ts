@@ -19,6 +19,7 @@ export const goalBookPlainText = (value: string, { strict = true }: { strict?: b
     text = text
       .replace(/\\(?:mathbf|mathrm|mathit|mathsf|text|textbf|operatorname|boldsymbol)\{([^{}]*)\}/gu, '$1')
       .replace(/\\(?:mathbf|mathrm|mathit|mathsf|boldsymbol)\s+([A-Za-z0-9])/gu, '$1')
+      .replace(/\\bar(?:\s+([A-Za-z])|\{([A-Za-z])\})/gu, (_m, bare?: string, braced?: string) => `${bare ?? braced}\u0304`)
       .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/gu, '($1)/($2)')
       .replace(/\\sqrt\{([^{}]*)\}/gu, '√($1)')
       .replace(/([_^])\{([^{}]*)\}/gu, (_m, mark: string, inner: string) => (

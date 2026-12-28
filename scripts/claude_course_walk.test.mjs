@@ -17,14 +17,14 @@ const material = taskId => ({ taskRevision: taskId, rubricRevision: 'rubric-' + 
 const TASKS = { ta: 'Berechne $(1, 2) + (3, 4)$ und $2 \\cdot (5, 6)$.', tx: 'Zeige $x = (5, 6)$ und $y = (7, 8)$.', ty: 'Bestimme $A = (9, 1)$ und $B = (2, 3)$.' }
 
 /** A course: its opening o, block b0 (a1, task ta) under the root, and part P with its opening po, block b1 (x1, x2, tx) and its closing block b2 (y1, ty). */
-function plan() {
+function plan(landscapeId = 'course', prefix = 'linear-algebra-', lastTask = 'part-1-closing-task') {
   const catalog = {
-    landscapeId: 'course', goals: [
+    landscapeId, goals: [
       { id: 'root', learningUnit: {}, contains: ['o', 'b0', 'P'] }, { id: 'o', type: 'atomic', semanticKind: 'orientation', title: 'Einstieg' },
-      { id: 'b0', learningUnit: {}, contains: ['a1', 'ta'] }, { id: 'a1', type: 'atomic' }, { id: 'ta', type: 'atomic', shortKey: 'linear-algebra-u0-closing-task', examData: { taskContent: TASKS.ta } },
+      { id: 'b0', learningUnit: {}, contains: ['a1', 'ta'] }, { id: 'a1', type: 'atomic' }, { id: 'ta', type: 'atomic', shortKey: prefix + 'u0-closing-task', examData: { taskContent: TASKS.ta } },
       { id: 'P', learningUnit: {}, title: 'Teil I', contains: ['po', 'b1', 'b2', 'deck'] }, { id: 'po', type: 'atomic', tags: ['orientation'] },
-      { id: 'b1', learningUnit: {}, contains: ['x1', 'x2', 'tx'] }, { id: 'x1', type: 'atomic' }, { id: 'x2', type: 'atomic' }, { id: 'tx', type: 'atomic', shortKey: 'linear-algebra-u1-closing-task', examData: { taskContent: TASKS.tx } },
-      { id: 'b2', learningUnit: {}, contains: ['y1', 'ty'] }, { id: 'y1', type: 'atomic' }, { id: 'ty', type: 'atomic', shortKey: 'linear-algebra-part-1-closing-task', examData: { taskContent: TASKS.ty } },
+      { id: 'b1', learningUnit: {}, contains: ['x1', 'x2', 'tx'] }, { id: 'x1', type: 'atomic' }, { id: 'x2', type: 'atomic' }, { id: 'tx', type: 'atomic', shortKey: prefix + 'u1-closing-task', examData: { taskContent: TASKS.tx } },
+      { id: 'b2', learningUnit: {}, contains: ['y1', 'ty'] }, { id: 'y1', type: 'atomic' }, { id: 'ty', type: 'atomic', shortKey: prefix + lastTask, examData: { taskContent: TASKS.ty } },
       { id: 'deck', type: 'atomic', semanticKind: 'memory' },
     ],
   }
@@ -37,6 +37,13 @@ function plan() {
   }
   return walkPlan(courseFrom(catalog, report))
 }
+
+test('a second standalone course walks its own blocks and its connecting exam', () => {
+  const course = plan('aebed442-a0f3-593b-aaa4-8d8bd48c8218', 'planck-', 'part-1-exam')
+  assert.deepEqual(course.blocks.map(block => block.label), ['u0', 'u1', 'part-1-exam'])
+  assert.deepEqual(walkArguments(['--course', 'planck', '--mode', 'both']).modes, ['manual', 'autopilot'])
+  assert.throws(() => walkArguments(['--course', 'planck', '--term', 'Q1']))
+})
 
 const S = (activeGoalId, done, frontier, autoPilot = false) => ({ activeGoalId, mastered: [...done].sort(), frontierGoalIds: frontier, focusGoalIds: [], autoPilot })
 const ok = (name, input = {}, outcome = {}) => ({ source: 'skillpilot', name, input, outcome: { ok: true, ...outcome } })

@@ -31,7 +31,6 @@ public class GoalPathService {
 
     static final String GERMAN_PREFIX = "/weg/";
     static final String ENGLISH_PREFIX = "/path/";
-    private static final String LINEAR_ALGEBRA = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
     /** The subjects whose courses „Lernkarte erkunden“ opens by address (app/src/utils/publicLearningMap.ts). */
     private static final List<String> SCHOOL_SUBJECTS = List.of(
             "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
@@ -166,7 +165,7 @@ public class GoalPathService {
     /** Where the goal lies in the public learning map; absent for a subject whose map opens by no address. */
     private static String mapAddress(Index current, Entry target) {
         String id = target.goal().getId(), landscapeId = target.landscape().getLandscapeId();
-        if (LINEAR_ALGEBRA.equals(landscapeId)) return "/explorer/" + id + "?l=" + landscapeId + "&map=1";
+        if (CurriculaService.heldByUnitGates(target.landscape())) return "/explorer/" + id + "?l=" + landscapeId + "&map=1";
         Place place = current.places().get(id);
         if (place == null || place.course() == null || !SCHOOL_SUBJECTS.contains(landscapeId)) return null;
         return "/explorer/" + id + "?l=" + landscapeId + "&course=" + place.course() + "&map=1";
@@ -233,7 +232,7 @@ public class GoalPathService {
             });
         }
         foreign.forEach(places::putIfAbsent);
-        generation.stream().filter(landscape -> LINEAR_ALGEBRA.equals(landscape.getLandscapeId())).forEach(landscape -> placeCourse(landscape, places));
+        generation.stream().filter(CurriculaService::heldByUnitGates).forEach(landscape -> placeCourse(landscape, places));
         return new Index(generation, Map.copyOf(goals), Map.copyOf(byKey), Map.copyOf(places));
     }
 

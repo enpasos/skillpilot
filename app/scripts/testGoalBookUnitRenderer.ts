@@ -69,6 +69,7 @@ assert.equal(goalBookPlainText('Write a system as $A\\mathbf{x} = \\mathbf{b}$')
 assert.equal(goalBookPlainText('Decide when $A^{\\mathrm T}A$ is invertible'), 'Decide when A^TA is invertible')
 assert.equal(goalBookPlainText('Solve $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$'), 'Solve u_(k+1) = Au_k')
 assert.equal(goalBookPlainText('Find $\\det(A - \\lambda I) = 0$'), 'Find det (A - λ I) = 0')
+assert.equal(goalBookPlainText('Derive $\\bar n=1/(e^{hf/(k_BT)}-1)$ and $\\bar{n}$'), 'Derive n\u0304=1/(e^(hf/(k_BT))-1) and n\u0304')
 assert.throws(() => goalBookPlainText('Use $\\unknowncommand x$'), /No plain form for TeX command/u)
 
 // Markdown and TeX through the Cockpit pipeline; raw HTML stays text, links stay on HTTPS.

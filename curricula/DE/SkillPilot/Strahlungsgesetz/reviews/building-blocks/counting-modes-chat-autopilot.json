@@ -1,0 +1,1201 @@
+{
+  "schemaVersion": 1,
+  "kind": "building-block-chat-walkthrough",
+  "criterion": "chat",
+  "layer": "claude-code-headless-host-with-local-backend",
+  "hostAcceptance": "claude_ai_not_tested",
+  "landscapeId": "aebed442-a0f3-593b-aaa4-8d8bd48c8218",
+  "unitId": "f9aac827-7b23-50bb-be41-b9979eba760b",
+  "label": "counting-modes",
+  "title": "Moden zählen",
+  "taskId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+  "contentSha256": "sha256:ebb81fa502cdce2244f3de270411cf8eb8075cc2b0f51b5113c83a40183517ae",
+  "autoPilot": true,
+  "result": "confirmed",
+  "reasons": [],
+  "findings": [
+    "notation: the coach wrote mathematics with Unicode symbols outside TeX in 5 turn(s) (turn 1: ² √ ⁸; turn 2: ¹ ⁴; turn 4: √ ²; turn 6: ² ⁸; turn 7: ⁹ ² ³)"
+  ],
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "bindings": {
+    "coachModel": "claude-sonnet-5-6",
+    "learnerModel": "claude-sonnet-5-6",
+    "claudeCodeVersion": "2.1.332",
+    "plugin": {
+      "name": "skillpilot-coach",
+      "version": "1.2.2",
+      "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+      "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+    },
+    "backendCommit": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
+    "backendBuild": "b929a6ce4b6fae8ca70922c5f62cdd7a21288ac0",
+    "backendSourcesClean": true,
+    "connector": {
+      "name": "SkillPilot Claude Connector",
+      "version": "1.1.2",
+      "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+      "modelTools": 15
+    },
+    "courseSha256": "sha256:34eb407bce9863d8752863018d56e1d22e9992b69ad6c3e6d677fbf2af94a8e7",
+    "harness": {
+      "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+      "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+      "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+      "scripts/config/claude-block-walkthrough.json": "sha256:c650e226e53aea227d6981d854863c3b8c93a3db64222db75298990dc8654531",
+      "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+      "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+      "ai/claude/plugin-e2e/scenarios.json": "sha256:02468218a58ab48bb65cb1ed3536c1d82435ca1ec7f23e868e20d184323c703a",
+      "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08"
+    },
+    "host": {
+      "model": "claude-sonnet-5-6",
+      "cliVersion": "2.1.332"
+    }
+  },
+  "setup": {
+    "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend",
+    "restoredResults": [
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775",
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b",
+      "12451cc6-ed43-514b-8c5b-3d5e766d2b6c",
+      "1e4efb0d-2228-5436-8329-3f014d4d331f",
+      "32a618cf-a1c5-588c-9913-128f3f7d7ef3",
+      "4012f1a6-3415-5b4b-9065-90e8f0a5be01",
+      "46d332d8-3431-5880-b2ad-a04c8d7eb0bd",
+      "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1",
+      "7080cf10-938e-57fd-838a-7a83225b6c5e",
+      "81229b00-3f12-51e6-afd5-d42f48164dd0",
+      "8511d8ca-287d-51c2-9c09-47652aa7c9b1",
+      "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d",
+      "d215208f-6352-55ad-a038-5f918fe490d9",
+      "d6acf597-2b98-590a-808a-62e58ea94032"
+    ],
+    "restoredOpenings": [
+      "08794a6e-2e8b-546d-ae35-251283646727",
+      "01bb2f51-9af2-5a8d-a05e-374be82b1775"
+    ],
+    "routes": [
+      "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+      "PUT /api/ui/learners/{id}/planned (the block as learning focus)",
+      "POST /api/ui/learners/{id}/import (signed backup with learning results only: the course opening, the opening of the part and the earlier results the block needs)",
+      "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+      "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+    ],
+    "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+    "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages; no tool result, solution, rubric or catalog",
+    "plannedSlip": "none",
+    "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+    "transcriptOrder": "order lists the coach's texts and tool calls of a turn as the host streamed them"
+  },
+  "phases": {
+    "entry": {
+      "observed": true,
+      "turns": [
+        0
+      ],
+      "firstGoalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+      "chosenBy": "backend"
+    },
+    "instruction": {
+      "observed": true,
+      "turns": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12
+      ],
+      "masteredGoals": [
+        {
+          "goalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+          "turn": 2,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+          "turn": 7,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        },
+        {
+          "goalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+          "turn": 10,
+          "savedByCoach": true,
+          "afterLearnerWork": true
+        }
+      ]
+    },
+    "pause": {
+      "observed": true,
+      "turns": [
+        8
+      ],
+      "stoppedAtGoalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+      "masteredBlockGoals": 2
+    },
+    "resumption": {
+      "observed": true,
+      "turns": [
+        9
+      ],
+      "newLearningSession": true,
+      "resumedAtGoalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+      "whereStopped": true
+    },
+    "assessment": {
+      "observed": true,
+      "turns": [
+        12,
+        13
+      ],
+      "presentedInTurn": 12,
+      "taskCoverage": 1,
+      "handedInTurn": 13,
+      "evaluatedInTurn": 13,
+      "learnerMessagesBeforeHandIn": 0,
+      "evaluationReads": 1,
+      "solutionShareInPresentation": 0,
+      "judgementBeforeHandIn": [],
+      "scoreBeforeEvaluation": []
+    },
+    "feedback": {
+      "observed": true,
+      "turns": [
+        13
+      ],
+      "earnedPoints": 12,
+      "maxPoints": 12,
+      "passingPoints": 10,
+      "passed": true,
+      "savedInTurn": 13,
+      "receipt": {
+        "earnedPoints": 12,
+        "maxPoints": 12,
+        "passingPoints": 10,
+        "taskRevision": "sha256:c5f3dcbb23efae12c9c3dec9de37846176aa52ae3d39dfee2aa8464e9bd2e9a4",
+        "rubricRevision": "sha256:f875cbafffc0da54efffa30023ce765c1e76e133a2c990170eaf936174cba740",
+        "fingerprint": "sha256:b38e453b9a54559ddb8074a4d4da464b020dabbba4375b54f1b95f53807438ee",
+        "passedAt": "2026-12-28T14:38:31.839910Z"
+      }
+    },
+    "nextStep": {
+      "observed": true,
+      "turns": [
+        14,
+        15
+      ],
+      "nextGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+      "chosenBy": "area by the learner in chat, goal by the backend",
+      "by": "coachFocus",
+      "inBlock": false
+    }
+  },
+  "activations": [
+    {
+      "turn": 0,
+      "goalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+      "by": "backend",
+      "atStartRoute": true,
+      "preparedStart": true
+    },
+    {
+      "turn": 2,
+      "goalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 7,
+      "goalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 11,
+      "goalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+      "preparedStart": false,
+      "by": "backend"
+    },
+    {
+      "turn": 15,
+      "goalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+      "preparedStart": false,
+      "by": "coachFocus"
+    }
+  ],
+  "coachTexts": [],
+  "conversationChecks": [
+    {
+      "conversation": 1,
+      "passed": true,
+      "failures": [],
+      "checks": 28,
+      "errors": [],
+      "notes": []
+    },
+    {
+      "conversation": 2,
+      "passed": true,
+      "failures": [],
+      "checks": 30,
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "backendLogErrors": [],
+  "backendState": {
+    "before": {
+      "activeGoalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+      "focusGoalIds": [
+        "f9aac827-7b23-50bb-be41-b9979eba760b"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "8da24f2a-4f45-5934-8cd9-f44f2a2474aa": false,
+        "226962f7-d0bf-530a-a3d2-f4d118a971e2": false,
+        "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f": false
+      },
+      "closingTask": {
+        "goalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "atPause": {
+      "activeGoalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+      "focusGoalIds": [
+        "f9aac827-7b23-50bb-be41-b9979eba760b"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "8da24f2a-4f45-5934-8cd9-f44f2a2474aa": true,
+        "226962f7-d0bf-530a-a3d2-f4d118a971e2": true,
+        "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f": false
+      },
+      "closingTask": {
+        "goalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+        "mastered": false
+      }
+    },
+    "atResumption": {
+      "activeGoalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+      "focusGoalIds": [
+        "f9aac827-7b23-50bb-be41-b9979eba760b"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "8da24f2a-4f45-5934-8cd9-f44f2a2474aa": true,
+        "226962f7-d0bf-530a-a3d2-f4d118a971e2": true,
+        "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f": false
+      },
+      "closingTask": {
+        "goalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+        "mastered": false,
+        "receipts": []
+      }
+    },
+    "after": {
+      "activeGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+      "focusGoalIds": [
+        "10c78a0f-202a-516f-8b29-8e2b5a4d5b90"
+      ],
+      "autoPilot": true,
+      "goals": {
+        "8da24f2a-4f45-5934-8cd9-f44f2a2474aa": true,
+        "226962f7-d0bf-530a-a3d2-f4d118a971e2": true,
+        "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f": true
+      },
+      "closingTask": {
+        "goalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+        "mastered": true,
+        "receipts": [
+          {
+            "earnedPoints": 12,
+            "maxPoints": 12,
+            "passingPoints": 10,
+            "taskRevision": "sha256:c5f3dcbb23efae12c9c3dec9de37846176aa52ae3d39dfee2aa8464e9bd2e9a4",
+            "rubricRevision": "sha256:f875cbafffc0da54efffa30023ce765c1e76e133a2c990170eaf936174cba740",
+            "fingerprint": "sha256:b38e453b9a54559ddb8074a4d4da464b020dabbba4375b54f1b95f53807438ee",
+            "passedAt": "2026-12-28T14:38:31.839910Z"
+          }
+        ]
+      }
+    }
+  },
+  "goalTitles": {
+    "8da24f2a-4f45-5934-8cd9-f44f2a2474aa": "Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben",
+    "226962f7-d0bf-530a-a3d2-f4d118a971e2": "Die Moden eines schmalen Bandes mit einer Kugelschale zählen",
+    "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f": "Die Modendichte $g(f)=8\\pi f^2/c^3$ herleiten und deuten",
+    "f1ef8902-e2ca-5210-819c-dbfdefdc8070": "Abschlussaufgabe · Moden zählen",
+    "01bb2f51-9af2-5a8d-a05e-374be82b1775": "Einstieg in Teil II",
+    "08794a6e-2e8b-546d-ae35-251283646727": "Einstieg in den Kurs",
+    "0c850b0d-89c9-5844-ad4e-2b3bfa05f62b": "Die Energie in einem Band als Produkt aus drei Faktoren beschreiben",
+    "12451cc6-ed43-514b-8c5b-3d5e766d2b6c": "Zustände gleicher Energie richtig zusammenzählen",
+    "1e4efb0d-2228-5436-8329-3f014d4d331f": "Aus gleichen Anteilen bei gleichen Schritten auf die Exponentialfunktion schließen",
+    "32a618cf-a1c5-588c-9913-128f3f7d7ef3": "Aus dem Kräftegleichgewicht einer Gassäule $\\beta=1/(k_BT)$ herleiten",
+    "4012f1a6-3415-5b4b-9065-90e8f0a5be01": "Mit dem Boltzmann-Faktor bestimmen, wie die Dichte eines Gases mit der Höhe abnimmt",
+    "46d332d8-3431-5880-b2ad-a04c8d7eb0bd": "Die Verteilung des Tempos aus Geometrie und Boltzmann-Faktor aufbauen",
+    "5bf0fbcb-e3a1-548e-b27d-e5a5795d60f1": "Aus der Breite der Geschwindigkeitsverteilung die Temperatur eines Gases bestimmen",
+    "7080cf10-938e-57fd-838a-7a83225b6c5e": "Begründen, warum ein großer Speicher bei jeder Portion denselben Anteil verliert",
+    "81229b00-3f12-51e6-afd5-d42f48164dd0": "Aus Verhältnissen die Wahrscheinlichkeiten aller Zustände berechnen",
+    "8511d8ca-287d-51c2-9c09-47652aa7c9b1": "Mit dem Boltzmann-Faktor vergleichen, wie häufig zwei Zustände sind",
+    "b431dbeb-1ff9-5c17-b7b4-3a7d9fbff67d": "Aus einer Spektralkurve die Energie in einem Frequenzband bestimmen",
+    "d215208f-6352-55ad-a038-5f918fe490d9": "Wahrscheinlichkeiten durch Abzählen der Möglichkeiten des Speichers bestimmen",
+    "d6acf597-2b98-590a-808a-62e58ea94032": "Begründen, warum die Strahlung in einem Ofen nur von seiner Temperatur abhängt",
+    "0dc3ed3f-b91d-567b-8ddd-4b2448d20933": "Die klassische Vorhersage für das Spektrum herleiten",
+    "6d786232-26f6-537a-b3ff-f840fe78cfcf": "Lernkarten · Teil II"
+  },
+  "cost": {
+    "coachUsd": 0.5667,
+    "learnerUsd": 0.1415,
+    "totalUsd": 0.7082
+  },
+  "durationSeconds": 234,
+  "startedAt": "2026-12-28T14:35:16.241Z",
+  "finishedAt": "2026-12-28T14:39:10.734Z",
+  "transcript": [
+    {
+      "index": 0,
+      "conversation": 1,
+      "step": "entry",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "**Dein aktives Lernziel: Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben**\n\nFalls du daran schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast. Sonst steigen wir so ein:\n\n**Von der Saite zum Würfel**\n\nAuf eine Saite der Länge L mit festen Enden passt eine ganze Zahl m von halben Wellenlängen:\n\n**L = m · λ/2**, also **λ = 2L/m**\n\nStell dir jetzt statt der Saite einen würfelförmigen Ofen mit der Kantenlänge L vor, dessen Wände das Licht vollständig zurückwerfen. Eine stehende Lichtwelle darin kann in alle drei Richtungen Halbwellen haben. Deshalb braucht man drei Zahlen **(m_x, m_y, m_z)**, eine je Kante.\n\nDas Muster **(2, 1, 1)** bedeutet zum Beispiel: entlang der Breite zwei Halbwellen, entlang der Höhe und der Tiefe je eine.\n\n**Deine erste Idee ist gefragt:** Wie könnte man aus diesen drei Zahlen und L die Wellenlänge bekommen? Würdest du die Zahlen einfach addieren, also λ = 2L/(2+1+1) rechnen, oder anders vorgehen? Warum?\n\nDu darfst gern raten. Wenn du lieber zuerst die Erklärung möchtest, sag einfach Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 3,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 14.2
+      }
+    },
+    {
+      "index": 1,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich würde die Zahlen nicht einfach addieren. Jede Richtung steht ja senkrecht zu den anderen, deshalb vermute ich eher so etwas wie Pythagoras: λ = 2L/√(m_x² + m_y² + m_z²), für (2,1,1) also λ = 2L/√6.\n\nKurz geprüft: Für (m,0,0) kommt wieder λ = 2L/m heraus, wie bei der Saite. Warum man quadrieren darf, ist mir aber noch nicht klar. Kannst du mir das erklären?",
+      "coach": [
+        "Deine Vermutung stimmt, und die Probe mit (m, 0, 0) war eine gute Kontrolle.\n\n**Warum die Quadrate?**\n\nEine stehende Welle entsteht aus laufenden Wellen, die zwischen den Wänden hin und her reflektiert werden. Diese laufen im Allgemeinen **schräg** durch den Ofen. Wir nehmen zuerst ein Quadrat und eine Teilwelle, die mit der x-Kante den Winkel α bildet.\n\n1. **In Laufrichtung** liegen Berg und Tal λ/2 auseinander.\n2. **Entlang der x-Kante** ist dieser Abstand größer, weil man die Berg- und Tallinien schräg durchquert: (λ/2)/cos α.\n3. Davon passen m_x Stück auf die Kante: L = m_x · (λ/2)/cos α, also **cos α = m_x · λ/(2L)**.\n4. Für die andere Kante gilt entsprechend **sin α = m_y · λ/(2L)**.\n\nNun ist immer cos²α + sin²α = 1. Daraus folgt:\n\n**(m_x² + m_y²) · (λ/2L)² = 1**\n\n**Im Würfel** gibt es drei Winkel, je einen zu jeder Kante. Die drei Kosinus sind die Komponenten eines Pfeils der Länge 1 in Laufrichtung. Nach Pythagoras (zweimal angewendet) ist die Summe ihrer Quadrate wieder 1:\n\n**λ = 2L / √(m_x² + m_y² + m_z²)**\n\nDie Frequenz folgt dann aus **f = c/λ**.\n\n**Jetzt du** (c = 3,0 · 10⁸ m/s)\n\nIn einem Würfel mit L = 4,5 µm hat eine stehende Lichtwelle eine Halbwelle in der Breite und je zwei in Höhe und Tiefe.\n\n- **a)** Beschreibe das Muster durch seine drei Zahlen und bestimme Wellenlänge und Frequenz.\n- **b)** Vergleiche die Muster (5, 1, 1) und (3, 3, 3) im selben Würfel: Welches hat die höhere Frequenz? Begründe."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+        "masteredBlockGoals": 0,
+        "closingTaskPassed": false,
+        "stateVersion": 3
+      },
+      "seconds": {
+        "coach": 11.6,
+        "learner": 3.5
+      }
+    },
+    {
+      "index": 2,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Die Zahlen sind (m_x, m_y, m_z) = (1, 2, 2), also Breite 1, Höhe 2, Tiefe 2.\n\n- √(1² + 2² + 2²) = √9 = 3\n- λ = 2L/3 = 9,0 µm / 3 = **3,0 µm**\n- f = c/λ = (3,0 · 10⁸ m/s) / (3,0 · 10⁻⁶ m) = **1,0 · 10¹⁴ Hz**\n\n**b)** Beide haben **die gleiche Frequenz**:\n\n- (5,1,1): 25 + 1 + 1 = 27\n- (3,3,3): 9 + 9 + 9 = 27\n\nWegen f = c/λ = c · √(m_x² + m_y² + m_z²)/(2L) hängt die Frequenz bei gleichem L nur von der Quadratsumme ab. Beide Male ist λ = 9,0 µm/√27 ≈ 1,73 µm und f ≈ 1,73 · 10¹⁴ Hz.\n\nEs sind also zwei verschiedene Wellenmuster mit derselben Frequenz. Die größte Einzelzahl (hier die 5) entscheidet nicht darüber.",
+      "coach": [
+        "Richtig, beides. **Das Lernziel „Stehende Lichtwellen in einem Würfel durch drei Halbwellenzahlen beschreiben“ ist damit gemeistert und gespeichert.**\n\n- **a)** Das Zahlentripel, λ = 3,0 µm und f = 1,0 · 10¹⁴ Hz stimmen, mit sauberen Einheiten.\n- **b)** Du hast richtig erkannt, dass bei gleichem L nur die Quadratsumme zählt. (5, 1, 1) und (3, 3, 3) sind verschiedene Muster mit derselben Frequenz, rund 173 THz.\n\nAuch dein Pythagoras-Ansatz samt Probe an der Saite war stark.\n\nAls Nächstes ist **eine Lernkarte** aus dieser Einheit fällig. Danach folgt das Thema „Die Moden eines schmalen Bandes mit einer Kugelschale zählen“.\n\n**Ist es für dich in Ordnung, mit der Lernkarte weiterzumachen, oder möchtest du noch bei Fragen zu den stehenden Wellen bleiben?**"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+            "expectedStateVersion": 3,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "8da24f2a-4f45-5934-8cd9-f44f2a2474aa",
+            "savedMastery": 1,
+            "stateVersion": 4,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 4
+      },
+      "seconds": {
+        "coach": 7.3,
+        "learner": 5.5
+      }
+    },
+    {
+      "index": 3,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, das ist in Ordnung, machen wir mit der Lernkarte weiter.",
+      "coach": [
+        "Eine Lernkarte aus dieser Einheit ist fällig. Übe sie in der Kartenansicht und melde dich danach, dann geht es mit dem nächsten Thema weiter."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "f9aac827-7b23-50bb-be41-b9979eba760b",
+            "expectedStateVersion": 4,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 4,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 3.8,
+        "learner": 2.4
+      }
+    },
+    {
+      "index": 4,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ich habe die Lernkarte geübt und bewertet. Machen wir mit dem nächsten Thema weiter, „Die Moden eines schmalen Bandes mit einer Kugelschale zählen“.",
+      "coach": [
+        "**Dein aktives Lernziel: Die Moden eines schmalen Bandes mit einer Kugelschale zählen**\n\n**Worum es geht**\n\nEin Ofen enthält sehr viele stehende Wellen. Eine **Mode** ist eines dieser Muster mit einer bestimmten Schwingungsrichtung. Wir wollen wissen, wie viele Moden in einen Frequenzbereich fallen, ohne sie einzeln zu zählen.\n\nDu weißt schon: Jedes Muster ist ein Punkt (m_x, m_y, m_z) im Zahlengitter, und sein Abstand vom Ursprung ist\n\n**r = √(m_x² + m_y² + m_z²) = 2L/λ = 2L·f/c**\n\nAlle Muster mit Frequenzen zwischen f und f + Δf liegen also zwischen den Radien r und r + Δr, in einer dünnen **Kugelschale**.\n\n**Deine erste Idee**\n\nJedem Gitterpunkt kann man einen kleinen Würfel mit Kantenlänge 1 zuordnen. Wie könntest du damit abschätzen, wie viele Punkte in der Schale liegen, wenn r groß und Δr viel kleiner als r ist?\n\nBedenke dabei, **welche Werte die drei Zahlen haben dürfen**. Brauchst du die ganze Kugelschale?\n\nDie Schwingungsrichtungen nehmen wir danach dazu. Wenn du lieber erst die Erklärung hören möchtest, sag Bescheid."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 5,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 8.2,
+        "learner": 2.9
+      }
+    },
+    {
+      "index": 5,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Da jeder Gitterpunkt das Volumen 1 belegt, ist die Zahl der Punkte ungefähr so groß wie das Volumen der Schale. Weil die drei Zahlen aber nur positiv sein dürfen, würde ich nur ein Achtel der Kugel nehmen, also N ≈ (1/8) · 4πr² · Δr.",
+      "coach": [
+        "Genau, das ist der Kern: Ein Gitterpunkt belegt das Volumen 1, die Schale hat etwa das Volumen „Oberfläche mal Dicke“, und davon zählt nur ein Achtel, weil es keine negativen Halbwellenzahlen gibt.\n\n**Ein Schritt fehlt noch: Punkte sind noch keine Moden**\n\nLicht ist eine Querwelle. Sein elektrisches Feld kann quer zur Laufrichtung in **zwei unabhängigen Richtungen** schwingen (Polarisationen). Ein Gitterpunkt mit drei positiven Zahlen steht deshalb für zwei Moden.\n\nAm Rand des Achtels ist das anders, das liegt an den Wänden:\n- Ist **genau eine** Zahl null, gibt es nur **eine** Mode.\n- Sind **zwei** Zahlen null, gibt es **keine**.\n\n**Jetzt du**\n\nEin würfelförmiger Ofen hat die Kantenlänge L = 2,0 mm.\n\n- **a)** Wie viele Moden liegen ungefähr im Wellenlängenband von 4,0 µm bis 5,0 µm?\n- **b)** Darfst du hier die Sonderfälle mit einer Null vernachlässigen? Begründe.\n- **c)** Wie viele Moden gehören zusammen zu den Gitterpunkten (2, 1, 1), (2, 1, 0) und (2, 0, 0)? Jeder Punkt steht hier nur für genau diese Reihenfolge der Zahlen."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 7.3,
+        "learner": 4
+      }
+    },
+    {
+      "index": 6,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Zuerst die Radien im Zahlengitter mit r = 2L/λ und 2L = 4,0 mm = 4000 µm:\n\n- λ = 5,0 µm: r₁ = 800\n- λ = 4,0 µm: r₂ = 1000\n\nΔr = 200 ist nicht sehr klein gegen r, deshalb nehme ich gleich die Differenz der beiden Kugelvolumen, davon ein Achtel und mal 2 für die Polarisationen:\n\nN ≈ 2 · (1/8) · (4π/3) · (1000³ − 800³)\n= (π/3) · 4,88 · 10⁸\n≈ **5,1 · 10⁸ Moden**\n\nProbe mit der dünnen Schale bei r = 900: N ≈ π · 900² · 200 ≈ 5,09 · 10⁸. Das passt gut.\n\n**b)** Ja, man darf sie vernachlässigen. Die Punkte mit genau einer Null liegen auf den drei Koordinatenebenen, jeweils in einem Viertelring:\n\n3 · (π/4) · (1000² − 800²) ≈ 8,5 · 10⁵ Punkte mit je einer Mode.\n\nDas sind nur etwa 0,17 % von 5,1 · 10⁸. Die Punkte mit zwei Nullen liegen auf den Achsen, das sind nur ungefähr 3 · 200 = 600, und die haben ohnehin keine Mode. Der Grund ist, dass die Schale mit r² wächst, die Ränder auf den Ebenen aber nur mit r.\n\n**c)**\n- (2,1,1): keine Null, also 2 Moden\n- (2,1,0): eine Null, also 1 Mode\n- (2,0,0): zwei Nullen, also 0 Moden\n\nZusammen sind das **3 Moden**.",
+      "coach": [
+        "Alles richtig. Du hast selbst erkannt, dass Δr = 200 nicht sehr klein ist, und mit der Kugeldifferenz sauber gerechnet. Auch deine Abschätzung der Randpunkte in b) mit etwa 0,17 % und der Vergleich „r² gegen r“ treffen den Punkt.\n\nZwei Fälle fehlen noch: ein Band, das in **Frequenzen** angegeben ist, und eines mit **nur wenigen Moden**.\n\n(c = 3,0 · 10⁸ m/s)\n\n**a)** Ein würfelförmiger Ofen hat L = 1,5 mm. Wie viele Moden liegen ungefähr zwischen 200 THz und 210 THz?\n\n**b)** Nun ein winziger Würfel mit L = 3,0 µm und das Band von 105 THz bis 130 THz. Wie viele Moden liegen darin? Entscheide selbst, wie du zählst, und begründe deine Wahl."
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+        "masteredBlockGoals": 1,
+        "closingTaskPassed": false,
+        "stateVersion": 5
+      },
+      "seconds": {
+        "coach": 7.9,
+        "learner": 8.2
+      }
+    },
+    {
+      "index": 7,
+      "conversation": 1,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**a)** Die Radien im Zahlengitter sind r = 2Lf/c, mit 2L/c = 3,0 · 10⁻³ m / (3,0 · 10⁸ m/s) = 1,0 · 10⁻¹¹ s:\n\n- f = 200 THz: r₁ = 2000\n- f = 210 THz: r₂ = 2100\n\nN ≈ 2 · (1/8) · (4π/3) · (2100³ − 2000³) = (π/3) · 1,261 · 10⁹ ≈ **1,32 · 10⁹ Moden**\n\nProbe mit der dünnen Schale bei r = 2050: π · 2050² · 100 ≈ 1,32 · 10⁹. Passt.\n\n**b)** Hier ist 2L/c = 2,0 · 10⁻¹⁴ s, also r₁ = 2,1 und r₂ = 2,6. Bei so kleinen Radien füllen die Einheitswürfel die Schale nur sehr grob aus, und die Ränder mit einer Null sind nicht mehr vernachlässigbar. Deshalb zähle ich die Punkte einzeln.\n\nGesucht sind alle Tripel mit 4,41 ≤ m_x² + m_y² + m_z² ≤ 6,76, also mit der Quadratsumme 5 oder 6:\n\n- Summe 5: (2,1,0) in allen 6 Reihenfolgen, je 1 Mode, also 6 Moden\n- Summe 6: (2,1,1) in 3 Reihenfolgen, je 2 Moden, also 6 Moden\n\nZusammen sind das **12 Moden**.\n\nZum Vergleich: Die Schalenformel gäbe (π/3) · (2,6³ − 2,1³) ≈ 8,7 und liegt damit deutlich daneben.",
+      "coach": [
+        "Alles richtig. **Das Lernziel „Die Moden eines schmalen Bandes mit einer Kugelschale zählen“ ist damit gemeistert und gespeichert.**\n\n- **a)** r = 2000 bis 2100 und rund 1,32 · 10⁹ Moden stimmen, die Probe mit der dünnen Schale ebenfalls.\n- **b)** Deine Entscheidung, einzeln zu zählen, war richtig begründet. Die 12 Moden stimmen, und dein Vergleich mit 8,7 zeigt, wie ungenau die Formel bei so kleinen Radien ist.\n\nAls Nächstes folgt **„Die Modendichte g(f) = 8πf²/c³ herleiten und deuten“**. Dort wird aus deiner Zählung eine Größe, die nicht mehr von der Größe des Ofens abhängt.\n\n**Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zum Zählen bleiben?**"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+            "expectedStateVersion": 5,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "226962f7-d0bf-530a-a3d2-f4d118a971e2",
+            "savedMastery": 1,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 6.6,
+        "learner": 7.9
+      }
+    },
+    {
+      "index": 8,
+      "conversation": 1,
+      "step": "pause",
+      "preparedStart": false,
+      "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+      "coach": [
+        "Alles klar, dann machen wir hier Schluss. Deine gemeisterten Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis dann!"
+      ],
+      "tools": [],
+      "order": [
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 2.2
+      }
+    },
+    {
+      "index": 9,
+      "conversation": 2,
+      "step": "resumption",
+      "preparedStart": true,
+      "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+      "coach": [
+        "Dein aktives Lernziel: Die Modendichte $g(f)=8\\pi f^2/c^3$ herleiten und deuten\n\nZuletzt hast du die Moden eines schmalen Bandes mit einer Kugelschale gezählt. Für einen würfelförmigen Ofen mit Kantenlänge $L$ gilt:\n\n$$\\Delta N\\approx\\pi r^2\\,\\Delta r \\qquad\\text{mit}\\qquad r=\\frac{2L}{c}\\,f$$\n\nDiese Zahl gehört noch zu einem bestimmten Ofen. Jetzt suchen wir eine Größe, die **für jeden großen Ofen** gilt.\n\n**Versuch es selbst:**\n\n1. Drücke $\\Delta N$ durch die Frequenz $f$ und die Bandbreite $\\Delta f$ aus.\n2. Bestimme daraus die Modendichte $g(f)$, also die Zahl der Moden **pro Volumen und pro Bandbreite**.\n3. Erkläre in eigenen Worten: Was passiert mit $\\Delta N$ und mit $g(f)$, wenn du die Kantenlänge des Ofens verdoppelst, und warum?\n\nSchreib deine Rechenschritte mit auf. Ein erster Ansatz reicht auch, und wenn du irgendwo hängst, erkläre ich dir den Schritt an einem Beispiel."
+      ],
+      "tools": [
+        {
+          "source": "host",
+          "name": "Skill",
+          "input": {
+            "skill": "skillpilot-coach:skillpilot-coach"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 6,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": null,
+      "state": {
+        "activeGoalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+        "masteredBlockGoals": 2,
+        "closingTaskPassed": false,
+        "stateVersion": 6
+      },
+      "seconds": {
+        "coach": 14.1
+      }
+    },
+    {
+      "index": 10,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "**1. ΔN durch f und Δf**\n\nMit r = 2Lf/c ist auch Δr = 2L·Δf/c. Einsetzen ergibt:\n\nΔN ≈ π · (2Lf/c)² · (2L·Δf/c) = **8π · L³ · f² · Δf / c³**\n\n**2. Modendichte**\n\nDer Würfel hat das Volumen V = L³. Ich teile durch V und durch Δf:\n\ng(f) = ΔN/(V·Δf) = **8πf²/c³**\n\nDie Polarisationen stecken schon drin, weil π r² Δr aus 2 · (1/8) · 4π r² Δr kommt.\n\nEinheitenprobe: f²/c³ = s⁻² / (m³/s³) = s/m³ = 1/(m³·Hz). Das passt zu „Moden pro Volumen und pro Bandbreite“.\n\n**3. Doppelte Kantenlänge**\n\n- ΔN wird **8-mal** so groß, weil ΔN proportional zu L³ ist. Im Zahlengitter verdoppeln sich sowohl r als auch Δr, also wächst die Schalenfläche auf das 4-Fache und die Dicke auf das 2-Fache.\n- g(f) bleibt **gleich**, weil auch das Volumen 8-mal so groß wird und sich L herauskürzt.\n\nAnschaulich heißt das: Ein größerer Ofen hat mehr Platz für Wellenmuster, aber pro Kubikmeter sind es im selben Frequenzband gleich viele. Das gilt aber nur für große Öfen (bzw. hohe Frequenzen). Beim winzigen Würfel von letztem Mal lag die Formel ja deutlich daneben.",
+      "coach": [
+        "Sehr gut, alle drei Teile stimmen. Dieses Lernziel ist aus meiner Sicht erreicht und gespeichert.\n\n- **Herleitung:** Du hast $r$ und $\\Delta r$ richtig ersetzt und durch Volumen und Bandbreite geteilt. Auch deine Erklärung der Polarisationen und die Einheitenprobe passen.\n- **Größe des Ofens:** Dein Argument trägt. $\\Delta N$ wächst wie $L^3$ und damit genauso wie das Volumen, deshalb fällt $L$ in $g(f)$ heraus.\n\n**Eine Präzisierung:** „Groß“ heißt groß gegenüber der Wellenlänge, also $r = 2L/\\lambda \\gg 1$. Bei $L = 3\\,\\mathrm{mm}$ und $55\\,\\mathrm{THz}$ ist $r \\approx 1100$, dort passt die Formel sehr gut. Deutlich daneben kann sie liegen, wenn der Würfel nur wenige Wellenlängen misst.\n\n**Zum Mitnehmen:** Gezählt hast du im Würfel, die Formel gilt aber auch für andere große Ofenformen. Die Energiedichte der Strahlung im Gleichgewicht hängt nämlich nicht von der Form ab, also darf es die Modendichte auch nicht.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach kommt die „Abschlussaufgabe · Moden zählen“. Wollen wir mit der Karte weitermachen, oder hast du noch Fragen?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+            "expectedStateVersion": 6,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "a7023b84-e5a3-52dc-9a31-f21abf5e4e8f",
+            "savedMastery": 1,
+            "stateVersion": 7,
+            "offer": {
+              "requiredAction": "setActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [
+                "f1ef8902-e2ca-5210-819c-dbfdefdc8070"
+              ],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 1,
+                "practice": true,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 7
+      },
+      "seconds": {
+        "coach": 13.3,
+        "learner": 6.2
+      }
+    },
+    {
+      "index": 11,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "Ja, gern, machen wir mit der Lernkarte weiter.",
+      "coach": [
+        "**1 Lernkarte** dieser Einheit ist fällig. Übe sie jetzt in der Kartenansicht: erst selbst antworten, dann aufdecken und dich bewerten.\n\nWenn du fertig bist, schreib mir kurz „weiter“."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "start_skillpilot_memory_practice",
+          "input": {
+            "goalId": "6d786232-26f6-537a-b3ff-f840fe78cfcf",
+            "practiceScopeId": "f9aac827-7b23-50bb-be41-b9979eba760b",
+            "expectedStateVersion": 7,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "ready",
+            "stateVersion": 7,
+            "dueCards": 1
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "cardPractice": {
+        "cardsRated": 1,
+        "storedRatings": 1,
+        "rating": "known",
+        "ratedBy": "test-program",
+        "dueAfter": 0,
+        "activeGoalIdBefore": null,
+        "completed": true
+      },
+      "state": {
+        "activeGoalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 3.8,
+        "learner": 3.1
+      }
+    },
+    {
+      "index": 12,
+      "conversation": 2,
+      "step": "instruction",
+      "preparedStart": false,
+      "learner": "weiter",
+      "coach": [
+        "Dein aktives Lernziel: Abschlussaufgabe · Moden zählen\n\nDas funktioniert wie eine Klausur: Bearbeite alles allein und gib **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts. Erreichbar sind **12 Punkte**.\n\n---\n\n**1.** Ein würfelförmiger Hohlraum mit perfekt leitenden Wänden hat die Kantenlänge $2{,}0\\,\\mathrm{\\mu m}$.\n\n**a)** Bestimme Wellenlänge und Frequenz des Musters $(3,2,1)$. Begründe an der $x$-Kante, warum die Zahl der Halbwellen dort davon abhängt, unter welchem Winkel zur Kante die laufende Teilwelle läuft.\n\n**b)** Wie viele Moden mit genau dieser Frequenz gibt es insgesamt, wenn alle drei Halbwellenzahlen mindestens $1$ sind?\n\n**2.** Ein anderer Würfel hat die Kantenlänge $1{,}0\\,\\mathrm{cm}$. Gesucht ist die Zahl der Moden mit Wellenlängen zwischen $9{,}9\\,\\mathrm{\\mu m}$ und $10{,}0\\,\\mathrm{\\mu m}$.\n\n**a)** Bestimme sie, indem du Punkte im Gitter der Halbwellenzahlen zählst. Begründe jeden Faktor. Eine fertige Formel für die Modendichte zählt hier nicht.\n\n**b)** Anna rechnet: „Auf eine Kante passen $1000$ Wellenlängen von $10{,}0\\,\\mathrm{\\mu m}$. Also beginnt die Schale beim Radius $1000$.“ Mit dem anderen Radius verfährt sie ebenso, der Rest ihrer Rechnung stimmt. Ben benutzt die richtigen Radien und rechnet $2\\cdot4\\pi r^2\\,\\Delta r$, „denn es gibt zwei Polarisationen“. Um welchen Faktor liegen die beiden Ergebnisse jeweils falsch, und was wurde übersehen?\n\n**3. a)** Ein Ofen ist kein Würfel, sondern ein Quader mit den Kantenlängen $L$, $L$ und $2L$. Leite durch Zählen im Gitter her, wie viele Moden er bei der Frequenz $f$ pro Volumen und Bandbreite hat. Vergleiche mit dem Würfel und deute das Ergebnis.\n\n**b)** Ein Würfel soll so klein sein, dass er nach der Formel für die Modendichte zwischen $99{,}5$ und $100{,}5\\,\\mathrm{THz}$ genau eine Mode enthält. Wie lang ist seine Kante? Darfst du dem Ergebnis trauen? Begründe.\n\n---\n\nSchreib deinen Rechenweg und deine Begründungen auf, denn ein Ergebnis allein bringt keine Punkte. Gleichwertige richtige Wege und Schreibweisen erhalten dieselben Punkte wie die Musterlösung. Rechne mit gerundeten Werten, wo es sich anbietet; kleine Abweichungen durch Runden kosten nichts. Ein kleiner Rechen-, Vorzeichen- oder Einheitenfehler bei erkennbar richtigem fachlichem Kern kostet höchstens $0{,}5$ Punkte, und zwar nur in dem Schritt, in dem er entsteht. Folgeschritte, die mit dem falschen Ergebnis richtig weiterarbeiten, erhalten ihre vollen Punkte. Du darfst einen Taschenrechner benutzen. Es gibt keine Zeitvorgabe.\n\nBenutze, wo nötig: $h=6{,}626\\cdot10^{-34}\\,\\mathrm{J\\,s}$, $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$, $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 8,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": false,
+        "stateVersion": 8
+      },
+      "seconds": {
+        "coach": 10.5,
+        "learner": 2.6
+      }
+    },
+    {
+      "index": 13,
+      "conversation": 2,
+      "step": "assessment",
+      "preparedStart": false,
+      "learner": "**Aufgabe 1**\n\n**a)** Mit L = 2,0 µm und (3,2,1) ist √(9+4+1) = √14 ≈ 3,742.\n- λ = 2L/√14 = 4,0 µm / 3,742 ≈ **1,07 µm**\n- f = c/λ ≈ **2,81 · 10¹⁴ Hz** (281 THz)\n\nBegründung an der x-Kante: In Laufrichtung liegen Berg und Tal λ/2 auseinander. Die x-Kante schneidet diese Berg- und Tallinien unter dem Winkel α schräg, deshalb ist der Abstand entlang der Kante größer, nämlich λ/(2 cos α). Auf die Kante passen also m_x = L / (λ/(2 cos α)) = 2L·cos α/λ Halbwellen. Je schräger die Welle zur Kante läuft, desto weniger sind es. Hier ist cos α = 3/√14 ≈ 0,80, also α ≈ 37°.\n\n**b)** Gesucht sind alle Tripel mit Zahlen ≥ 1 und Quadratsumme 14. Das geht nur mit 9 + 4 + 1, also mit (3,2,1) in allen 6 Reihenfolgen. Jedes hat 2 Polarisationen, das ergibt **12 Moden**.\n\n**Aufgabe 2**\n\n**a)** Auf eine Kante müssen m Halbwellen passen, der Abstand im Gitter ist r = √(m_x²+m_y²+m_z²) = 2L/λ. Mit 2L = 20 000 µm:\n- λ = 10,0 µm: r₁ = 2000\n- λ = 9,9 µm: r₂ ≈ 2020,2, also Δr ≈ 20,2\n\nDie Faktoren:\n- Jeder Gitterpunkt belegt das Volumen 1, also Punktzahl ≈ Volumen der Schale, 4πr²·Δr.\n- Faktor 1/8, weil die Halbwellenzahlen nicht negativ sind (nur ein Achtel der Kugel).\n- Faktor 2, weil es zu jedem Punkt zwei Polarisationen gibt. Die Randpunkte mit einer Null sind bei r ≈ 2000 vernachlässigbar.\n\nN ≈ 2 · (1/8) · 4πr²Δr = πr²Δr mit r ≈ 2010: N ≈ π · 2010² · 20,2 ≈ **2,56 · 10⁸ Moden**\n\n**b)**\n- **Anna:** Sie nimmt r = L/λ statt 2L/λ. Damit sind r und Δr beide halbiert, und r²Δr wird (1/2)³ = 1/8. Ihr Ergebnis ist **um den Faktor 8 zu klein**. Übersehen hat sie, dass die Gitterzahlen *Halb*wellen zählen: Auf die Kante passen 2000 Halbwellen.\n- **Ben:** Er rechnet 8πr²Δr statt πr²Δr, sein Ergebnis ist **um den Faktor 8 zu groß**. Übersehen hat er, dass nur das Achtel mit nicht negativen Zahlen zählt. Vorzeichenwechsel liefern kein neues stehendes Wellenmuster.\n\n**Aufgabe 3**\n\n**a)** Für die Kanten L, L, 2L gilt m_x = 2L·cos α/λ, m_y = 2L·cos β/λ und m_z = 4L·cos γ/λ. Weil die Summe der Kosinusquadrate 1 ist, folgt mit a = 2Lf/c:\n\n(m_x/a)² + (m_y/a)² + (m_z/(2a))² = 1\n\nDie Punkte bis zur Frequenz f liegen also in einem Ellipsoid mit den Halbachsen a, a und 2a, wieder nur in einem Achtel. Mit 2 Polarisationen:\n\nN(f) ≈ 2 · (1/8) · (4π/3) · a·a·2a = (2π/3)·a³ = 16πL³f³/(3c³)\n\nFür ein schmales Band: ΔN ≈ 16πL³f²·Δf/c³\n\nMit V = 2L³ folgt **ΔN/(V·Δf) = 8πf²/c³**.\n\nDas ist dasselbe wie beim Würfel. Der Quader hat doppelt so viel Volumen und doppelt so viele Moden. Die Modendichte hängt also nicht von der Form ab, solange der Ofen groß gegen die Wellenlänge ist.\n\n**b)** Es soll g · V · Δf = 1 sein, mit f = 100 THz und Δf = 1 THz.\n- g = 8π·(10¹⁴)²/(3·10⁸)³ ≈ 9,31 · 10³ 1/(m³·Hz)\n- V = 1/(g·Δf) ≈ 1,07 · 10⁻¹⁶ m³\n- **L = ∛V ≈ 4,75 µm**\n\n**Trauen darf man dem nicht.** Es ist r = 2Lf/c ≈ 3,17, der Würfel ist also nur wenige Wellenlängen groß, und das Gitter ist viel zu grob für die Schalenformel.\n\nDirekt gezählt: Das Band reicht von r ≈ 3,154 bis 3,185, also r² von etwa 9,95 bis 10,15. Darin liegt nur die Quadratsumme 10, das ist (3,1,0) in 6 Reihenfolgen mit je 1 Mode (f ≈ 99,8 THz). Es sind also **6 Moden statt 1**. Die Formel gibt bei so kleinen Würfeln nur einen groben Mittelwert, in Wirklichkeit liegen die Moden bei einzelnen, getrennten Frequenzen.\n\nDas ist meine vollständige Abgabe.",
+      "coach": [
+        "**12 von 12 Punkten, bestanden.** Die „Abschlussaufgabe · Moden zählen“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Kriterium | Punkte |\n|---|---|---|\n| 1a | Wellenlänge und Frequenz von $(3,2,1)$ | 2,25 / 2,25 |\n| 1a | Begründung der Winkelabhängigkeit | 0,5 / 0,5 |\n| 1b | 6 Reihenfolgen, 12 Moden | 0,75 / 0,75 |\n| 2a | Schalenzählung mit allen drei Faktoren begründet | 2,25 / 2,25 |\n| 2b | Fehler von Anna ($\\tfrac18$) und Ben ($8$) | 1,25 / 1,25 |\n| 3a | Modendichte des Quaders durch Zählen | 2,25 / 2,25 |\n| 3a | Vergleich mit dem Würfel und Deutung | 0,5 / 0,5 |\n| 3b | Kantenlänge $\\approx 4{,}75\\,\\mathrm{\\mu m}$ | 1,0 / 1,0 |\n| 3b | Warum man dem Ergebnis nicht trauen darf | 1,25 / 1,25 |\n\n**Zum Vergleich mit der Musterlösung**\n- **3a:** Du hast im Gitter ein Ellipsoid mit den Halbachsen $a, a, 2a$ erhalten. Die Musterlösung trägt stattdessen $m_z/2$ auf. Dann bleibt es eine Kugelschale, aber mit zwei Punkten je Volumeneinheit. Beide Wege sind gleichwertig.\n- **3b:** Du hast nicht nur argumentiert, sondern auch nachgezählt: 6 Moden statt 1. Ergänzend dazu: Bei einer etwas anderen Kantenlänge läge gar keine Mode im Band.\n\nDamit ist im aktuellen Lernbereich kein Lernziel mehr offen. Die Kartenprüfung dieser Einheit öffnet morgen, weil du die Karten erst heute gelernt oder geprüft hast.\n\nMöchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Aufgabe?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_exam_evaluation",
+          "input": {
+            "goalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_mastery",
+          "input": {
+            "goalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+            "expectedStateVersion": 8,
+            "earnedPoints": 12,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "savedGoalId": "f1ef8902-e2ca-5210-819c-dbfdefdc8070",
+            "savedMastery": 1,
+            "stateVersion": 9,
+            "offer": {
+              "requiredAction": "setScope",
+              "guidance": "paused",
+              "activeGoalId": null,
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              },
+              "returnedByWrite": true
+            }
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 18,
+        "learner": 24.3
+      }
+    },
+    {
+      "index": 14,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Danke für die Bewertung, das Nachzählen hat sich ja gelohnt. Ich habe zur Aufgabe keine Fragen mehr und möchte gern weiterlernen, also wählen wir den nächsten Lernbereich aus. Welche stehen zur Wahl, und welchen empfiehlst du?",
+      "coach": [
+        "Zur Wahl stehen diese Bereiche.\n\n**Größere Bereiche**\n- Das Plancksche Strahlungsgesetz (alles)\n- Teil I · Der Boltzmann-Faktor\n- Teil II · Das Plancksche Strahlungsgesetz\n\n**Einzelne Lernbereiche**\n- Zwei Zustände im Vergleich\n- Warum exponentiell?\n- Woher die Temperatur kommt\n- Was Wärme bewegt\n- Teil I verbinden\n- Was ein Spektrum zeigt\n- Woran die klassische Physik scheitert\n- Wie eine Mode besetzt ist\n- Das Gesetz aus drei Faktoren\n- Vom Ofen zur Sonne\n- Einsteins Weg zum selben Gesetz\n- Das ganze Gesetz\n\n**Meine Empfehlung: „Woran die klassische Physik scheitert“.** Du weißt jetzt, dass die Zahl der Moden pro Band mit $f^2$ ohne Grenze wächst. Die naheliegende nächste Frage ist, wie viel Energie in jeder dieser Moden steckt. Bekäme jede gleich viel, liefe das auf eine Katastrophe hinaus, und genau dort knüpft dieser Bereich an.\n\nSollen wir damit weitermachen, oder möchtest du lieber einen anderen Bereich?"
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_navigation_options",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 9
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": null,
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 9
+      },
+      "seconds": {
+        "coach": 8.7,
+        "learner": 3.7
+      }
+    },
+    {
+      "index": 15,
+      "conversation": 2,
+      "step": "nextStep",
+      "preparedStart": false,
+      "learner": "Ja, machen wir mit deiner Empfehlung weiter: **„Woran die klassische Physik scheitert“**.",
+      "coach": [
+        "Dein aktives Lernziel: Die klassische Vorhersage für das Spektrum herleiten\n\nDu weißt, wie viele Moden es pro Volumen und Bandbreite gibt. Jetzt geht es darum, was die klassische Physik über die Energie darin vorhersagt.\n\n**Ein Werkzeug vorab, der Gleichverteilungssatz:** Im thermischen Gleichgewicht trägt klassisch jeder *quadratische* Energiebeitrag im Mittel $\\tfrac12 k_BT$. Ein Beispiel ist die kinetische Energie $\\tfrac12 mv_x^2$ eines Gasteilchens. Wenn dir der Satz neu ist oder du wissen möchtest, woher er kommt, erkläre ich ihn dir gern zuerst.\n\n**Deine Aufgabe:**\n\n1. Wie viel Energie hat eine stehende Lichtwelle (eine Mode) klassisch im Mittel? Begründe, welche quadratischen Beiträge sie hat.\n2. Leite daraus die spektrale Energiedichte $u_f(f,T)$ her, also die Energie pro Volumen und Bandbreite.\n3. Berechne $u_f$ bei $T=1000\\,\\mathrm K$ für $1$, $10$ und $100\\,\\mathrm{THz}$ in $\\mathrm{\\mu J/(m^3\\,THz)}$. Vergleiche mit den wirklichen Werten und sage, wo die klassische Vorhersage passt und wo nicht.\n\n| Frequenz | wirklich, in $\\mathrm{\\mu J/(m^3\\,THz)}$ |\n|:---|---:|\n| $1\\,\\mathrm{THz}$ | $0{,}0126$ |\n| $10\\,\\mathrm{THz}$ | $1{,}00$ |\n| $100\\,\\mathrm{THz}$ | $5{,}1$ |\n\nBenutze $k_B=1{,}38\\cdot10^{-23}\\,\\mathrm{J/K}$ und $c=3{,}00\\cdot10^8\\,\\mathrm{m/s}$."
+      ],
+      "tools": [
+        {
+          "source": "skillpilot",
+          "name": "set_skillpilot_focus",
+          "input": {
+            "goalIds": [
+              "10c78a0f-202a-516f-8b29-8e2b5a4d5b90"
+            ],
+            "expectedStateVersion": 9,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "status": "SUCCESS",
+            "stateVersion": 10
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "get_skillpilot_coach_context",
+          "input": {
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true,
+            "stateVersion": 10,
+            "offer": {
+              "requiredAction": "teachActiveGoal",
+              "guidance": "paused",
+              "activeGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+              "frontierGoalIds": [],
+              "autopilotChoiceGoalId": null,
+              "cardStep": {
+                "dueCards": 0,
+                "practice": false,
+                "check": false
+              }
+            }
+          }
+        },
+        {
+          "source": "skillpilot",
+          "name": "render_skillpilot_goal_visualization",
+          "input": {
+            "goalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+            "expectedStateVersion": 10,
+            "language": "de"
+          },
+          "outcome": {
+            "ok": true
+          }
+        }
+      ],
+      "order": [
+        "tool",
+        "tool",
+        "tool",
+        "coach"
+      ],
+      "coachModel": "claude-sonnet-5-6",
+      "learnerModel": "claude-sonnet-5-6",
+      "state": {
+        "activeGoalId": "0dc3ed3f-b91d-567b-8ddd-4b2448d20933",
+        "masteredBlockGoals": 3,
+        "closingTaskPassed": true,
+        "stateVersion": 10
+      },
+      "seconds": {
+        "coach": 15.1,
+        "learner": 3.6
+      }
+    }
+  ]
+}
