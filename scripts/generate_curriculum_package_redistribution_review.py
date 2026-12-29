@@ -1066,6 +1066,9 @@ def load_source_model(release_root: Path) -> SourceModel:
         composite = general is not None and general["techniqueKind"] == "imagegen-composite"
         if general is not None and not (own_program or composite):
             raise ReviewError(f"Unsupported verified renderer origin: {resource_id!r}")
+        if general is not None and general["declaredLicense"] != legacy_license_note:
+            # The complete package validation refuses this as well, but pull requests skip it.
+            raise ReviewError(f"Renderer manifest and catalog give {resource_id!r} different licence notes")
         if own_program:
             # Do not admit a provider name on its own. A replay-verified exact
             # manifest record is the only additional own-rendering origin.

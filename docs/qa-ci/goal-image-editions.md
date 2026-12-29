@@ -88,7 +88,9 @@ Before a package look at the open pull requests. When one changes the same catal
 package holds 150 to 200 images of one subject.
 
 Then run the checks of a curriculum change ([QA lanes](index.md)) and compare the levels and the number of blocks with M9
-with `main`. For Mathematics the complete package run `scripts/run_curriculum_release_model_conformance.sh` belongs to it.
+with `main`. For Mathematics the package run `scripts/run_curriculum_release_model_conformance.sh` belongs to it. Pull requests
+skip the full standalone package, which is checked only after the merge. So start "Optional Package CI" on the branch by hand
+when a package of Mathematics brings program drawings.
 
 ## What other evidence sees
 
@@ -123,7 +125,8 @@ fonts and places. On dotted paper, on a grid line or for a formula at a new plac
 instead of a colour, and the program repeats that piece. Name a new manifest as second argument of the entry tool, for example
 `manifest-20270104.json`. The tool names drawings without a plan before it writes anything. It records the new plans in the
 manifest and registers its digest in `ENGLISH_MANIFESTS_BY_SUBJECT` of `scripts/curriculum_image_renderer_provenance.py`. The
-manifests of earlier packages stay as they are.
+manifests of earlier packages stay as they are. The licence note of a drawing in the manifest is the one of its image in the
+catalog, and the redistribution review refuses any other.
 
 **The measuring strip** (`2c97548a`) is rendered from an SVG of the assessments. Its English edition needs an English SVG and,
 in its `.en.prompt.md`, the same lines about source, command and digests as in the German `prompt.de.md`. The entry tool keeps
