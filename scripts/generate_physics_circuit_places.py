@@ -184,6 +184,17 @@ def _restore_places(view, retired):
     return previous
 
 
+def _foreign_preparations(view, former=False):
+    """In Bavaria Physics prepares nerve signals with seven Chemistry goals. Their places called them targets of Physics."""
+    for row in walk(view["rootNodes"]):
+        if row.get("placementEvidence", {}).get("role") == "reviewedPreparation":
+            row["projectionRole"] = "target" if former else "prerequisiteOnly"
+            row.pop("acquisitionPlacement", None)
+            if not former:
+                row["acquisitionPlacement"] = True
+    return view
+
+
 def _retired_physics_places(view):
     """Only direct consumers in the preceding Land courses brought in these preparations."""
     former_uses = {
@@ -214,7 +225,8 @@ def physics_view_before_physics_course(view):
     """Return the course after the Mathematics changes and before the Physics changes."""
     if view["scope"].get("jurisdiction"):
         receipt = revisions().get(view["viewId"])
-        return _restore_places(undo(view, receipt) if receipt else view, _retired_physics_places)
+        published = undo(view, receipt) if receipt else view
+        return _foreign_preparations(_restore_places(published, _retired_physics_places), former=True)
     # Saved plans refer to the original national tree, before either prerequisite change.
     previous = json.loads(_national_predecessors()[view["viewId"] + ".view.json"])
     if any(view[key] != previous[key] for key in ("viewId", "landscapeId", "scope")):
@@ -319,7 +331,7 @@ class CircuitProjection:
             from canonical_school_course import project
             return project(view)
         self._retire(view, self.course_requires, _retired_physics_places)
-        return self._named(view)
+        return _foreign_preparations(self._named(view))
 
     @contextmanager
     def _known_essentials(self):

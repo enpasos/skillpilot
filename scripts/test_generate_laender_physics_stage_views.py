@@ -1256,6 +1256,13 @@ class PhysicsStageAuthoring(unittest.TestCase):
                 roles, now = map(graph.role_atoms, (previous, current))
                 # The essentials deck joined the Land courses later and has its own test.
                 now["target"].discard(ESSENTIALS)
+                # Bavaria prepares nerve signals with Chemistry goals. The earlier edition called these places targets.
+                chemistry = {row["goalId"] for row in graph.walk(current["rootNodes"])
+                             if row.get("placementEvidence", {}).get("role") == "reviewedPreparation"}
+                self.assertEqual(len(chemistry), 7 if current["scope"].get("jurisdiction") == "DE-BY"
+                                 and current["scope"]["stage"] != "SekI" else 0)
+                self.assertTrue(chemistry <= roles["target"] and chemistry <= now["prerequisiteOnly"])
+                roles["target"] -= chemistry
                 seeds = course_seeds(roles["target"], graph.GOALS, current["scope"])
                 expected = {key for source, keys in AFTER.items() if source in seeds for key in keys}
                 if CAPACITOR in seeds:

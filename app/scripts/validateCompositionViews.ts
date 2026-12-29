@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, type Dirent } from 'node:fs'
 import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
+  collectCompositionProjectionRoleGoalIds,
   compileCompositionView,
   normalizeCompositionView,
   type CompiledCompositionPreviewNode,
@@ -19,7 +20,9 @@ import {
   collectCanonicalMathSek1ReviewedExamRouteFindings,
   collectCanonicalMathSek1AssessmentCollectionFindings,
 } from './lib/canonicalMathSek1ReviewedExamRoutes'
+import { readSchoolCourse, schoolCourses } from './generateSchoolBuildingBlockStatus'
 import { validateCatalogCompositionViewExtensions } from './lib/catalogCompositionViewExtensions'
+import { foreignTargetProblems } from './lib/schoolBuildingBlocks'
 import { collectViewLearningUnitFindings, summarizeViewLearningUnitFindings } from './lib/viewLearningUnitRules'
 import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 
@@ -912,6 +915,7 @@ const canonicalGoalUniverse: CanonicalAuthoringLandscape = {
   goals: canonicalGoalUniverseGoals,
 }
 const normalizedViews: ReturnType<typeof normalizeCompositionView>[] = []
+const normalizedViewPaths: string[] = []
 
 const findings: CompositionViewValidationFinding[] = []
 const canonicalMathMatch = canonicalByLandscapeId.get(CANONICAL_DE_MATH_ID)
@@ -939,6 +943,7 @@ for (const viewPath of compositionViewFiles) {
   try {
     const normalizedView = normalizeCompositionView(JSON.parse(readFileSync(viewPath, 'utf8')))
     normalizedViews.push(normalizedView)
+    normalizedViewPaths.push(viewPath)
     const canonicalMatch = canonicalByLandscapeId.get(normalizedView.landscapeId)
     const result = compileCompositionView(
       normalizedView,
@@ -986,6 +991,25 @@ for (const viewPath of compositionViewFiles) {
     })
   }
 }
+
+// A course can teach whole blocks of another subject (Politics and Economics takes many from Economics). Its views name
+// their goals and closing tasks as targets, and nothing else of another subject.
+const subjectByLandscapeId = new Map(Array.from(canonicalByLandscapeId, ([id, { path }]) =>
+  [id, schoolCourses.find((course) => path.endsWith(`/${course.catalog}`))?.subject ?? id]))
+const goalUniverseById = new Map(canonicalGoalUniverseGoals.map((goal) => [goal.id, goal]))
+const courseBySubject = new Map(schoolCourses.map(({ subject }) => [subject, readSchoolCourse(subject)]))
+normalizedViews.forEach((view, index) => {
+  const subject = subjectByLandscapeId.get(view.landscapeId)
+  if (!subject) return
+  const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, goalUniverseById)
+  foreignTargetProblems(subject, courseBySubject.get(subject), [...targetGoalIds].filter((id) => !goalUniverseById.get(id)?.contains.length), {
+    subjectOf: (id) => subjectByLandscapeId.get(canonicalGoalOwnerById.get(id) ?? ''),
+    isDeck: (id) => goalUniverseById.get(id)?.tags?.includes('memorization') ?? false,
+  }).forEach(({ goalId, message }) => findings.push({
+    code: 'CPV-219', severity: 'error', message: `${goalId}: the view ${message}.`, goalId,
+    viewId: view.viewId, viewPath: normalizedViewPaths[index], landscapeId: view.landscapeId,
+  }))
+})
 
 // Learning units: every section of a view that holds a regular target is one (3 December 2026). Level 1
 // (a target under two units, a malformed declaration or coverage statement) is an error; levels 2 and 3

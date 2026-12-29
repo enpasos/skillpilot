@@ -9,7 +9,7 @@ import { evaluateSchoolCourses, schoolCourses, schoolStatus } from './generateSc
 import type { EvidenceRecord, EvidenceRegister } from './lib/buildingBlockQuality'
 import type { BlockComics } from './lib/buildingBlockResources'
 import { KnowledgeContextIndex, type ContextLandscape } from './lib/knowledgeContext'
-import { evaluateSchoolCourse, withSharedBlocks, type SchoolBlock, type SchoolCourse } from './lib/schoolBuildingBlocks'
+import { evaluateSchoolCourse, foreignTargetProblems, withSharedBlocks, type SchoolBlock, type SchoolCourse } from './lib/schoolBuildingBlocks'
 
 const goal = (id: string, extra: object = {}) => ({ id, title: id, titleEn: id, description: 'Text', descriptionEn: 'Text',
   type: 'atomic', contains: [], requires: [] as string[], ...extra })
@@ -141,6 +141,16 @@ assert.equal(taken(true).awardedBlocks, 1)
 assert.throws(() => taken(false), /no result from mathematik/)
 assert.throws(() => taker({ id: 'nobody' }), /does not own this block/)
 assert.throws(() => taker({ question: 'Eigene Frage?' }), /only a place of its own/)
+
+// A view of that course names the whole block with its closing task as targets, and no other goal of the subject.
+const foreign = (targets: string[], course: SchoolCourse | undefined = taker()) => foreignTargetProblems('physik', course, targets, {
+  subjectOf: id => id === 'own' ? 'physik' : 'mathematik', isDeck: id => id === 'deck' }).map(problem => [problem.goalId, problem.message.split(' ', 4).join(' ')])
+const whole = [...owner.course.blocks[0].goalIds, ...(taker().blocks[0].taskId ? [taker().blocks[0].taskId!] : [])]
+assert.deepEqual(foreign(['own', 'deck', ...whole]), [])
+assert.deepEqual(foreign(whole.slice(1)).map(([id]) => id), whole.slice(1))
+assert.deepEqual(foreign(['own', 'stray']), [['stray', 'names a goal of']])
+assert.deepEqual(foreign(['own', 'deck'], { schemaVersion: 1, subject: 'physik', blocks: [] }), [['deck', 'names a goal of']],
+  'a course without shared blocks takes no deck either')
 
 // The real courses: every block once, with its own digest, and a report that agrees with itself.
 const real = evaluateSchoolCourses()
