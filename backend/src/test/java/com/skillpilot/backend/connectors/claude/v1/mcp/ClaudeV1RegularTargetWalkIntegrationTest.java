@@ -40,11 +40,13 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 /**
  * Product Owner, 3 December 2026: a regular target that no exam and no card deck of the learner's scope covers must be
- * passed itself. Politik und Wirtschaft in Bavaria, Sek I, has no exam and no view: before the rule a fresh learner was
- * led in chat through a handful of goals, after which the coach offered only card decks and every other regular target
- * was waived. Here a fresh learner learns in coach chat only, with AutoPilot off (the learner chooses from the offer) and
- * on (the backend starts the next goal): every step offers a goal to learn, the scope is not completed while a regular target
- * is open, and once the last regular target is passed in chat the only remaining work is the card decks.
+ * passed itself. The gap was found in Politik und Wirtschaft in Bavaria, Sek I, which then had no exam and no view: a
+ * fresh learner was led in chat through a handful of goals, after which the coach offered only card decks and every
+ * other regular target was waived. That scope has its own view and closing tasks since 29 December 2026, so the walk
+ * takes Geschichte in Baden-Württemberg, Sek II, which has neither. A fresh learner learns in coach chat only, with
+ * AutoPilot off (the learner chooses from the offer) and on (the backend starts the next goal): every step offers a
+ * goal to learn, the scope is not completed while a regular target is open, and once the last regular target is passed
+ * in chat the only remaining work is the card decks.
  */
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:regular-target-walk;DB_CLOSE_DELAY=-1;NON_KEYWORDS=VALUE;LOCK_TIMEOUT=30000",
@@ -60,8 +62,8 @@ import org.springframework.test.util.ReflectionTestUtils;
 @ActiveProfiles("test")
 class ClaudeV1RegularTargetWalkIntegrationTest {
     private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
-    private static final String POLITICS = "51b60137-46e8-5498-973e-ea38bb32f327";
-    /** Goals learned in chat from the fresh start; before the rule the offer held only card decks after 16 of them. */
+    private static final String HISTORY = "92406d94-e3c1-58ec-b7c6-12122278d25a";
+    /** Goals learned in chat from the fresh start; before the rule the offer in Politics held only card decks after 16. */
     private static final int STEPS_FROM_START = 40;
 
     @Autowired ClaudeV1McpContractAdapter adapter;
@@ -85,7 +87,7 @@ class ClaudeV1RegularTargetWalkIntegrationTest {
         Object projection = projection();
         Map<String, LearningGoal> structural = invoke(projection, "structuralGoals");
         Set<String> regular = regularTargets(projection, structural);
-        assertThat(regular).as("regular targets of Politik und Wirtschaft, Bavaria, Sek I").hasSizeGreaterThan(100);
+        assertThat(regular).as("regular targets of Geschichte, Baden-Württemberg, Sek II").hasSizeGreaterThan(100);
         newChat();
 
         JsonNode first = context();
@@ -99,7 +101,7 @@ class ClaudeV1RegularTargetWalkIntegrationTest {
         }
         Set<String> learnedRegular = new TreeSet<>(learned);
         learnedRegular.retainAll(regular);
-        // Before the rule the chat offer held only card decks after 16 goals; 298 regular targets were waived at the start.
+        // Before the rule the offer in Politics held only card decks after 16 goals, 298 regular targets were waived.
         assertThat(learnedRegular).as("regular targets learned in chat from the start").hasSizeGreaterThan(STEPS_FROM_START / 2);
         JsonNode middle = context().path("levelCompletion");
         assertThat(middle.path("complete").asBoolean(true)).isFalse();
@@ -221,8 +223,8 @@ class ClaudeV1RegularTargetWalkIntegrationTest {
         learner.setStrictMode(true);
         learner.setLearningStrategy("SEQUENTIAL");
         Map<String, Object> config = new LinkedHashMap<>();
-        config.put(ROOT, new LinkedHashMap<>(Map.of("selected", true, "filterId", "DE-BY", "stage", "SekI")));
-        config.put(POLITICS, Map.of("selected", true));
+        config.put(ROOT, new LinkedHashMap<>(Map.of("selected", true, "filterId", "DE-BW", "stage", "SekII")));
+        config.put(HISTORY, Map.of("selected", true));
         config.put("__skillpilotPersonalizationFlow", Map.of("rootLandscapeId", ROOT, "completedOptionIds", List.of(),
                 "migrationCompleted", true));
         learner.setPersonalCurriculum(mapper.writeValueAsString(config));

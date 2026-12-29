@@ -66,6 +66,51 @@ export const GYMNASIUM_DURATION_OFFERINGS = {
       'G8'
     ]
   },
+  '51b60137-46e8-5498-973e-ea38bb32f327': {
+    'DE-BB': [
+      'G8',
+      'G9'
+    ],
+    'DE-BE': [
+      'G8',
+      'G9'
+    ],
+    'DE-HB': [
+      'G8'
+    ],
+    'DE-HE': [
+      'G9'
+    ],
+    'DE-HH': [
+      'G8'
+    ],
+    'DE-MV': [
+      'G8'
+    ],
+    'DE-NW': [
+      'G9'
+    ],
+    'DE-RP': [
+      'G8',
+      'G9'
+    ],
+    'DE-SH': [
+      'G8',
+      'G9'
+    ],
+    'DE-SL': [
+      'G8'
+    ],
+    'DE-SN': [
+      'G8'
+    ],
+    'DE-ST': [
+      'G8'
+    ],
+    'DE-TH': [
+      'G8'
+    ]
+  },
   '605bdaf6-32d5-56fd-8d92-5a80c2fd2901': {
     'DE-BB': [
       'G8',
@@ -610,6 +655,163 @@ export const GYMNASIUM_CONTENT_OFFERINGS = {
       'durationModels': [
         'G8',
         'G9'
+      ]
+    },
+    'DE-SN': {
+      'stages': [
+        'SekI',
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': [
+        'G8'
+      ]
+    },
+    'DE-ST': {
+      'stages': [
+        'SekI',
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': [
+        'G8'
+      ]
+    },
+    'DE-TH': {
+      'stages': [
+        'SekI',
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': [
+        'G8'
+      ]
+    }
+  },
+  '51b60137-46e8-5498-973e-ea38bb32f327': {
+    'DE-BB': {
+      'stages': [
+        'SekI',
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': [
+        'G8',
+        'G9'
+      ]
+    },
+    'DE-BE': {
+      'stages': [
+        'SekI',
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': [
+        'G8',
+        'G9'
+      ]
+    },
+    'DE-BW': {
+      'stages': [
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': []
+    },
+    'DE-BY': {
+      'stages': [
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': []
+    },
+    'DE-HB': {
+      'stages': [
+        'SekI',
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': [
+        'G8'
+      ]
+    },
+    'DE-HE': {
+      'stages': [
+        'SekI',
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': [
+        'G9'
+      ]
+    },
+    'DE-HH': {
+      'stages': [
+        'SekI',
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': [
+        'G8'
+      ]
+    },
+    'DE-MV': {
+      'stages': [
+        'SekI',
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': [
+        'G8'
+      ]
+    },
+    'DE-NI': {
+      'stages': [
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': []
+    },
+    'DE-NW': {
+      'stages': [
+        'SekI',
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': [
+        'G9'
+      ]
+    },
+    'DE-RP': {
+      'stages': [
+        'SekI',
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': [
+        'G8',
+        'G9'
+      ]
+    },
+    'DE-SH': {
+      'stages': [
+        'SekI',
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': [
+        'G8',
+        'G9'
+      ]
+    },
+    'DE-SL': {
+      'stages': [
+        'SekI',
+        'SekII',
+        'CrossStage'
+      ],
+      'durationModels': [
+        'G8'
       ]
     },
     'DE-SN': {

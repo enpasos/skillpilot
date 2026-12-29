@@ -1042,7 +1042,7 @@ class LearningPlanNationalCourseIntegrationTest {
         focus.saveAndFlush(new PlannedGoal(learner, stored));
         var fresh = learners.getPlanningScope(id, POLITICS).scopeAtomicGoalIds();
         assertThat(fresh).contains(goals.getFirst());
-        if (goals.contains(SOCIAL_POLICY_DECK) || goals.contains(ELECTORAL_SYSTEMS) && "DE-BY".equals(land)) {
+        if (goals.contains(ELECTORAL_SYSTEMS) && "DE-BY".equals(land)) {
             assertThat(fresh).doesNotContain(goals.getLast());
         }
         assertThat(learners.getPlannedGoals(id)).containsExactly(current);
