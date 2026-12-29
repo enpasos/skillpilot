@@ -32,9 +32,8 @@ export function buildingBlockComics(landscapeId: string) {
     notes.push(`${path} read from the index (not in this checkout)`)
     return execFileSync('git', ['-C', root, 'show', `:${path}`], { maxBuffer: 64 << 20 })
   }
-  const config = read(comicSets)
-  inputs.set(comicSets, config)
-  for (const path of (JSON.parse(config.toString('utf8')) as { manifests: string[] }).manifests) {
+  // The list names the comics of all subjects. Only the manifests of this course are its inputs.
+  for (const path of (JSON.parse(read(comicSets).toString('utf8')) as { manifests: string[] }).manifests) {
     const bytes = read(path)
     const data = JSON.parse(bytes.toString('utf8')) as { landscapeId: string; handouts: Handout[] }
     if (data.landscapeId !== landscapeId) continue

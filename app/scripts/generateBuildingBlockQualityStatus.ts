@@ -51,14 +51,16 @@ export function reviewCourseBuildingBlocks({ directory, catalog, landscapeId }: 
     evidence.add(path)
     return readFileSync(join(root, path))
   } })
-  const unitStatus = readJson<{ courses: { landscapeId: string; awardedM8: boolean }[] }>(unitStatusFile)
-  const awardedM8 = unitStatus?.courses.find(row => row.landscapeId === course.landscapeId)?.awardedM8 === true
+  const unitStatus = readJson<{ courses: { landscapeId: string; awardedM8: boolean; evidenceSha256: string }[] }>(unitStatusFile)
+  const map = unitStatus?.courses.find(row => row.landscapeId === course.landscapeId)
+  const awardedM8 = map?.awardedM8 === true
   const inputs = [directory + '/' + catalog, ...decks.map(deck => directory + '/' + deck.file),
     ...[performancesFile, evidenceDirectory + '/review.json'].map(name => directory + '/' + name)
       .filter(path => existsSync(join(root, path))),
-    ...evidence, ...comicInputs.keys(), unitStatusFile, ...ruleSources].sort()
+    ...evidence, ...comicInputs.keys(), ...ruleSources].sort()
   return {
-    landscapeId: result.landscapeId, awardedM8,
+    // The proof of this course's own M8. The other rows of that report belong to other courses and subjects.
+    landscapeId: result.landscapeId, awardedM8, mapEvidenceSha256: map?.evidenceSha256 ?? null,
     awardedM9: awardedM8 && result.blocks > 0 && result.awardedBlocks === result.blocks && result.walk.met,
     blocks: result.blocks, awardedBlocks: result.awardedBlocks, metPerCriterion: result.metPerCriterion,
     courseSha256: result.courseSha256, walk: result.walk, buildingBlocks: result.buildingBlocks,

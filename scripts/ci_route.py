@@ -38,6 +38,8 @@ BLOCK_STATUS = "docs/qa-ci/status/building-block-quality-status.json"
 SCHOOL_BLOCK_STATUS = "docs/qa-ci/status/school-building-block-quality-status.json"
 SCHOOL_BLOCK_EVIDENCE = "curricula/DE/Gymnasium/quality/building-blocks/"
 AWARD_REPORTS = (AWARD_STATUS, BLOCK_STATUS)
+# The list of all comic manifests. A course report names only the manifests of its course, so a new entry shows here.
+COMIC_SETS = "scripts/config/comic-sets.json"
 AWARD_PROOF = "curriculum-assessment-proofs"
 AWARD_MARKER = "learning-unit-award-input"
 AWARD_CONSUMERS = {
@@ -124,7 +126,7 @@ def select(paths, award_inputs=()):
         if not path or path.startswith("/") or ".." in PurePosixPath(path).parts:
             return ALL | {"legacy-ci", "*"}
         selected.update(jobs_for(path))
-        if path in AWARD_REPORTS or path in award_inputs or path in AWARD_CONSUMERS:
+        if path in AWARD_REPORTS or path == COMIC_SETS or path in award_inputs or path in AWARD_CONSUMERS:
             selected.update((AWARD_PROOF, AWARD_MARKER))
         if legacy_ci(path):
             selected.add("legacy-ci")
