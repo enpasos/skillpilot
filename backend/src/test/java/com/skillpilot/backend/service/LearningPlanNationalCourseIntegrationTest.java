@@ -741,7 +741,8 @@ class LearningPlanNationalCourseIntegrationTest {
             assertThat(retired).contains(example.task());
             assertThat(retired.contains(example.other())).isNotEqualTo(offered.contains(example.other()));
         } else {
-            assertThat(retired).doesNotContain(example.section(example.collection()));
+            assertThat(offered).contains(example.other());
+            assertThat(retired).doesNotContain(example.task(), example.other(), example.section(example.collection()));
         }
     }
 
