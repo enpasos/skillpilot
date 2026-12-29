@@ -15,7 +15,7 @@ import { useLearnerUnitFixture } from '../../utils/learnerNavigation/useLearnerU
 import type { LearningEntryProgress, LearningMapFixture } from './types'
 import { goalMapPicture } from '../../utils/goalMapPicture'
 import { opensCourseChoice, publicMapStart } from '../../utils/publicLearningMap'
-import { subjectDisplayName } from '../../utils/curriculumDisplay'
+import { subjectDisplayName } from '../../utils/subjectDisplayName'
 import { CourseChoice } from './CourseChoice'
 import { buildFocusRegions, focusRegionOf } from '../../utils/focusRegion'
 import { GoalPathChip } from '../goalPath/GoalPathChip'

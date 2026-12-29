@@ -2,7 +2,8 @@ import React, { useState } from 'react'
 import { X, ChevronDown, ChevronRight } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 import { useRuntimeCurriculumCatalog } from '../hooks/useRuntimeCurriculumCatalog'
-import { CANONICAL_GYMNASIUM_ROOT_ID, isCompatibilityOnlyCurriculum, subjectDisplayName } from '../utils/curriculumDisplay'
+import { CANONICAL_GYMNASIUM_ROOT_ID, isCompatibilityOnlyCurriculum } from '../utils/curriculumDisplay'
+import { subjectDisplayName } from '../utils/subjectDisplayName'
 import {
     getGlobalStageScopeSelection,
     GLOBAL_STAGE_SCOPE_CONFIG_IDS,
