@@ -1764,8 +1764,7 @@ public class LearnerLearningPlanService {
         plan.setCurriculumId(prepared.scope().curriculumId());
         plan.setScopeFingerprint(prepared.fingerprint());
         plan.setPlanLabel(prepared.planLabel());
-        if (NationalPlanHistory.tracks(plan.getLandscapeId(),
-                () -> learners.hasSharedTargets(plan.getLearner(), plan.getLandscapeId()))) {
+        if (NationalPlanHistory.tracks(plan.getLandscapeId())) {
             var previous = prepared.existing().map(learners::readPortableLearningPlanBlocks).orElse(List.of());
             NationalPlanHistory.update(plan, previous, prepared.blocks(), learners, objectMapper);
         }
