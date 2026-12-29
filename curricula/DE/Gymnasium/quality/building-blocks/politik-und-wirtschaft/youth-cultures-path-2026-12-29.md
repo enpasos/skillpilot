@@ -1,0 +1,14 @@
+Verdict: confirmed
+Edition: sha256:320e53a6106be93fdfceed89bb5a13753372ae63e9c715bfaec0fd7f1ea5492b
+Closing task: Who joins the run? Two youth cultures in a model country (69cb88f4-0d7c-536d-ad01-09d42f854fa3)
+Readings by runs that had no part in writing or correcting the block: OpenAI GPT-6.2 Sol (gpt-6.2-sol) read the complete former edition sha256:0b2d5efe13aefa20e8a1e2560e37da74c957f7e615964ac7a9c92b7dde897dab, Claude Sonnet 5.6 (claude-sonnet-5-6) the corrections made after it and the complete edition sha256:de7a3b995b19393217d1468a66fa852d294386e0a8d83fdcf754dce69487e681.
+Corrections: After the first reading the lesson moved its definitions forward and rewrote the sections on signs, judging and weighing, exercise d was reworded, and the closing task got new material, two opposed voices and new parts B to D with new model solutions and scoring. I solved all four closing parts from the task text, recomputed $75\%$, $25\%$, $9$, $81$ and the factors three and four in the two letters, and compared both language versions. The former remark on the D point rubric is obsolete because the compulsory-purchase comparison was replaced.
+A third short reading by a further run of Claude Sonnet 5.6 (claude-sonnet-5-6) checked only what was corrected after the second reading (edition sha256:de7a3b995b19393217d1468a66fa852d294386e0a8d83fdcf754dce69487e681): After the second reading the lesson added how to find and test an unstated assumption and a step for weighing, and model solutions C and D now apply demarcation, justify their measures of success and state what weighs more. I compared the changed passages in German and English with the task, scoring and material and recomputed $75\%$, $25\%$, $9$ and $81$.
+Path:
+- Jugendkulturen vergleichen: The lesson teaches comparison by expression, attitude and demarcation, the move of a sign into another context, the measure of success behind a judgement, how to find and test an unstated assumption, and weighing with a reply to an objection, and its exercise is correct ($18/45=40\%$).
+Closing task:
+- A: uses the lesson's three comparison questions and the prior goal on unwritten rules; new is the contrast between attention for speed and pressure to prove participation.
+- B: uses the lesson's booklet moved to a Bremen dance meeting and the question which obstacle gives a sign its meaning; new is testing two signs in the other period and offering another reading.
+- C: uses the exercise's share calculation and the lesson's measure of success and unstated assumption; new are two conflicting arguments, two occasions and subgroup counts by subtraction.
+- D: uses the prior weighing of options and consequences, the lesson's criterion and objection, and the comparison with the earlier scene; new are a self-designed rule, a self-chosen criterion and its long-term effect together with continued sales.
+Must fix: none.
