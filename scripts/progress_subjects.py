@@ -9,6 +9,8 @@ import math
 import json
 from pathlib import Path
 
+from canonical_school_course import with_shared_blocks
+
 STATUS = "docs/qa-ci/status/"
 SUBJECTS = STATUS + "curriculum-quality-status.json"  # the level of every Gymnasium subject and of its courses
 SCHOOL = STATUS + "school-building-block-quality-status.json"  # what their courses and blocks lack for M8 and M9
@@ -35,14 +37,16 @@ def state(awarded, met, missing):
 
 
 def block(row, question, part, course, met, missing):
-    return dict(id=row["unitId"], name=row["title"], question=question, part=part, course=course,
+    return dict(id=row["unitId"], owner=row.get("from"), name=row["title"], question=question, part=part, course=course,
                 state=state(row["awardedM9"], met, missing), open=[c for c in CRITERIA if c not in met],
                 missing=sorted(missing))
 
 
 def school_blocks(row, read):
     """The blocks of one school course in course order. The course file adds the question of each block."""
-    course = {b["id"]: b for b in read(f"scripts/config/canonical-course-{row['subject']}.json")["blocks"]}
+    def file(subject):
+        return read(f"scripts/config/canonical-course-{subject}.json")
+    course = {b["id"]: b for b in with_shared_blocks(file(row["subject"]), file)["blocks"]}
     if set(course) != {b["unitId"] for b in row["buildingBlocks"]}:
         raise ValueError(f"Der M9-Bericht passt nicht zum Kurs {row['subject']}.")
     by_id = {b["unitId"]: b for b in row["buildingBlocks"]}
@@ -90,9 +94,10 @@ def own_course(read, definition):
 
 
 def awarded(read):
-    """How many blocks of each course have M9; none before its report existed."""
+    """How many own blocks of each course have M9; none before its report existed. A shared block counts where it is built."""
     school, own = (read(path) or {"courses": []} for path in (SCHOOL, COURSE_BLOCKS))
-    return {**{row["subject"]: row["awardedBlocks"] for row in school["courses"]},
+    return {**{row["subject"]: row["awardedBlocks"] - sum(b["awardedM9"] and "from" in b for b in row["buildingBlocks"])
+               for row in school["courses"]},
             **{COURSE_BY_ID[row["landscapeId"]]["key"]: row["awardedBlocks"] for row in own["courses"]}}
 
 
@@ -120,9 +125,9 @@ def report(read, earlier, today):
         courses.append((key, *own_course(read, definition)))
     result = []
     for key, name, level, blocks, whole in courses:
-        done = sum(b["state"] == M9 for b in blocks)
+        own = [b["state"] == M9 for b in blocks if not b["owner"]]
         result.append(dict(key=key, name=name, level=level, school=key not in standalone, blocks=blocks, courses=whole,
-                           **outlook(done, before.get(key, 0), len(blocks), today)))
+                           **outlook(sum(own), before.get(key, 0), len(own), today)))
     others = sorted(levels.values(), key=lambda row: (-int(row["maturity"][1:]), row["subject"].casefold()))
     return result + [dict(key=row["subject"].casefold().replace(" ", "-"), name=row["subject"], level=row["maturity"],
                           school=True, blocks=[], courses=[]) for row in others]

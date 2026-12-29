@@ -9,13 +9,36 @@ from generate_physics_partial_orders import partial_order
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / 'scripts/config'
 CATALOG = ROOT / 'curricula/DE/Gymnasium/canonical'
-SUBJECTS = {'mathematik': 'math', 'physik': 'physics', 'chemie': 'chemistry', 'biologie': 'biology', 'wirtschaft': 'economics'}
+SUBJECTS = {'mathematik': 'math', 'physik': 'physics', 'chemie': 'chemistry', 'biologie': 'biology', 'wirtschaft': 'economics',
+            'politik-und-wirtschaft': 'politics'}
 LOWER = ('5', '6', '7', '8', '9', '10')
 UPPER = ('E1', 'E2', 'Q1', 'Q2', 'Q3', 'Q4', 'frei')
 
 
 def read(path):
     return json.loads(path.read_bytes())
+
+
+def catalog_path(subject):
+    name = {'politik-und-wirtschaft': 'POLITIKWIRTSCHAFT'}.get(subject, subject.upper())
+    return CATALOG / f'DE_DEU_S_GYM_CANONICAL_{name}.de.json'
+
+
+def with_shared_blocks(source, other):
+    """A course can take whole blocks of another subject. Its file gives such a block a place and names the course that
+    owns it; everything else stays there. `other(subject)` returns the file of that course."""
+    def resolved(block):
+        if 'from' not in block:
+            return block
+        if set(block) != {'id', 'from', 'term', 'level'}:
+            raise ValueError(f"{block['id']}: a shared block has only a place of its own")
+        owned, = [b for b in other(block['from'])['blocks'] if b['id'] == block['id'] and 'from' not in b]
+        return {**owned, **block}
+    return {**source, 'blocks': [resolved(block) for block in source['blocks']]}
+
+
+def course_file(subject):
+    return read(CONFIG / f'canonical-course-{subject}.json')
 
 
 def section(key, label, english, children, after=()):
@@ -431,10 +454,8 @@ class Course:
 
 @lru_cache(maxsize=len(SUBJECTS))
 def course(subject):
-    src = read(CONFIG / f'canonical-course-{subject}.json')
-    goals = {g['id']: g for code in SUBJECTS
-             for g in read(CATALOG / f'DE_DEU_S_GYM_CANONICAL_{code.upper()}.de.json')['goals']}
-    return Course(src, goals)
+    goals = {g['id']: g for name in SUBJECTS for g in read(catalog_path(name))['goals']}
+    return Course(with_shared_blocks(course_file(subject), lru_cache(course_file)), goals)
 
 
 def project(view):

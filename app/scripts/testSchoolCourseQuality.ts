@@ -40,33 +40,36 @@ function fixture() {
     { id: 'r2', document: 'standard', page: 2, level: 'seki', requirement: 'Gehört nicht in dieses Fach.', goalIds: [], reason: 'Physik lehrt es.' },
     { id: 'r3', document: 'standard', page: 3, level: 'grundlegend', requirement: 'Kann f.', goalIds: ['f'] },
     { id: 'r4', document: 'standard', page: 4, level: 'erhöht', requirement: 'Kann l.', goalIds: ['l'] }] }
-  return { course, goals, other, requirements, noPlace: new Set(['start']), awarded: new Set(blocks.map(item => item.id)),
+  return { course, goals, other, requirements, noPlace: new Set(['start']), elsewhere: new Set<string>(), awarded: new Set(blocks.map(item => item.id)),
     records: [] as EvidenceRecord[], evidence: Buffer.from('Read.') as Buffer | null }
 }
 type Data = ReturnType<typeof fixture>
+const taskOf = (data: Data, item: SchoolBlock) => closingTask(item, [...data.goals, ...data.other])
 
 /** The view of a course as the compiler writes it: earlier material as preparation, then every block with its task, then the papers. */
 function view(data: Data, key: WholeCourseKey): CompositionView {
   const entry = (goalId: string, preparation = false) => ({ kind: 'goalEntry' as const, goalId, ...(preparation && { projectionRole: 'prerequisiteOnly' as const }) })
   const mine = (item: SchoolBlock) => key === 'seki' ? item.level === 'I' : item.level !== 'I' && (key === 'lk' || 'EG'.includes(item.level))
   const own = data.course.blocks.filter(mine)
-  const earlier = [...data.other.map(item => item.id), ...data.course.blocks.filter(item => key !== 'seki' && item.level === 'I').flatMap(item => item.goalIds)]
+  const taught = new Set(data.course.blocks.flatMap(item => [...item.goalIds, taskOf(data, item)?.id]))
+  const earlier = [...data.other.map(item => item.id).filter(id => !taught.has(id)), ...data.course.blocks.filter(item => key !== 'seki' && item.level === 'I').flatMap(item => item.goalIds)]
   const section = (id: string, children: object[]) => ({ kind: 'structure', id, label: id, labelEn: id, children })
   return { viewId: key, rootNodes: [section('Vorher', earlier.map(id => entry(id, true))),
-    ...own.map(item => section(item.title, [...item.goalIds, closingTask(item, data.goals)?.id].flatMap(id => id ? [entry(id)] : []))),
+    ...own.map(item => section(item.title, [...item.goalIds, taskOf(data, item)?.id].flatMap(id => id ? [entry(id)] : []))),
     section('Abschluss', data.course.papers!.filter(paper => paper.course === key).flatMap(paper => paper.parts.flatMap(part => part.taskIds.map(id => entry(id)))))],
   } as unknown as CompositionView
 }
 function evaluate(data: Data, key: WholeCourseKey, shown = view(data, key)) {
   const places = new Map<string, GoalPlace>()
   for (const item of data.course.blocks) {
-    for (const id of [...item.goalIds, closingTask(item, data.goals)?.id]) if (id) places.set(id, { subject: 'chemie', block: item })
+    for (const id of [...item.goalIds, taskOf(data, item)?.id]) if (id) places.set(id, { subject: 'chemie', block: item })
   }
   places.set('other', { subject: 'physik', block: block('P', '8', 'I', ['other']) })
   return evaluateWholeCourse(key, { course: data.course, catalog: { landscapeId: 'chem', goals: data.goals } as unknown as SkillLandscape,
     goals: new Map([...data.goals, ...data.other].map(item => [item.id, item])), view: shown, places,
-    results: data.course.blocks.map(item => ({ unitId: item.id, level: item.level, awardedM9: data.awarded.has(item.id) }) as SchoolBlockResult),
-    needsNoPlace: id => data.noPlace.has(id) || /^(task|paper)-/.test(id), requirements: data.requirements,
+    results: data.course.blocks.map(item => ({ unitId: item.id, level: item.level, taskId: taskOf(data, item)?.id ?? null,
+      awardedM9: data.awarded.has(item.id) }) as SchoolBlockResult),
+    taughtElsewhere: data.elsewhere, needsNoPlace: id => data.noPlace.has(id) || /^(task|paper)-/.test(id), requirements: data.requirements,
     records: data.records, readEvidence: () => data.evidence })
 }
 
@@ -151,6 +154,17 @@ for (const [name, key, change, expected] of cases) {
   assert.deepEqual(said(result.map), expected, name)
   assert.equal(result.mapStands, false, name)
 }
+// A shared block keeps its goals and its closing task in the catalog of the subject that owns it. The learner sees the same map.
+const shared = complete()
+for (const id of ['b', 'task-B']) shared.other.push(...shared.goals.splice(shared.goals.findIndex(item => item.id === id), 1))
+assert.deepEqual(said(evaluate(shared, 'seki').map), ['buildingBlocks:noClosingTask'])
+blockOf(shared, 'B').from = 'physik'
+assert.deepEqual(said(evaluate(shared, 'seki').map), [])
+// A goal that another course teaches by a goal of its own needs no place here.
+const replaced = complete()
+replaced.goals.push(goal('lost'))
+replaced.elsewhere.add('lost')
+assert.deepEqual(said(evaluate(replaced, 'seki').map), [])
 // The view can leave out a block, or a task of the final paper.
 const without = (data: Data, label: string) => {
   const shown = view(data, 'seki')
