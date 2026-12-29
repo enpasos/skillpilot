@@ -228,10 +228,13 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
   const displacedSources = new Set<string>()
   // Whole blocks that two courses teach: the goal stands on a board of each. `parentOf` keeps its first place.
   const furtherPlaces = new Map<string, { boardId: string; subject: string }[]>()
+  const courseIds = new Set<string>()
   const placeLeaf = (id: string, parentId: string, treeParentId?: string) => {
-    const sources = treeParentId ? goalIndexAll.get(treeParentId)?.childNavigationSources?.get(id) ?? [] : []
+    const section = treeParentId ? goalIndexAll.get(treeParentId) : undefined
+    const sources = section?.childNavigationSources?.get(id) ?? []
     const goal = goalIndexAll.get(id)!
-    const subject = teachingSubject(goal, treeParentId ? goalIndexAll.get(treeParentId) : undefined)
+    const subject = teachingSubject(goal, section)
+    if (subject && (!section || section.landscapeId === subject)) courseIds.add(subject)
     const existing = parentOf.get(id)
     if (existing !== undefined) {
       const known = entries[id].subjects!
@@ -862,7 +865,7 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
   const top = entries[rootId].children ?? []
   const startScopeId = top.length === 1 && memberUnitEntryIds.has(top[0]) && entries[top[0]].children?.length ? top[0] : undefined
   return { cycleBoardIds, fixture: promoteSingleGoalGroups({ rootId, title: 'Meine Lernziele', entries, entryPaths, scopeRelations, scopeContext,
-    contextGoalTitles, getRequirementContext: resolver.getRequirementContext, findings, subjectIds,
+    contextGoalTitles, getRequirementContext: resolver.getRequirementContext, findings, subjectIds, courseIds: [...courseIds],
     unitEntryIds: Object.fromEntries(unitEntryIdByKey), unitOpeningIds, ...(startScopeId !== undefined ? { startScopeId } : {}) }) }
 }
 

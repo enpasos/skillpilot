@@ -175,8 +175,9 @@ it was built, and its result counts in both courses. Only whole blocks are share
 goals of another subject that this block teaches by goals of its own, so they need no second place. Backend and Cockpit
 know shared blocks since 29 December 2026: a goal belongs to every subject whose course names it as a target, so the
 block stands in both trees, on both boards of the map and in both plans and counts once. The Cockpit shows it also to a
-learner who chose only one of the two subjects (`testSharedBlocksInCockpit.ts`). Where the view of a Land leaves the
-block out of its own subject, its goals count only in the second course.
+learner who chose only one of the two subjects, and there the map names what the course needs from the other subject as
+prior knowledge ("Vorwissen aus Wirtschaftswissenschaften"; `testSharedBlocksInCockpit.ts`). Where the view of a Land
+leaves the block out of its own subject, its goals count only in the second course.
 A view names a goal of another subject as a target only as part of a whole shared block; every other one is a
 preparation (`prerequisiteOnly`, rule `CPV-219`).
 

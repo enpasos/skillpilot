@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { X, ChevronDown, ChevronRight } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 import { useRuntimeCurriculumCatalog } from '../hooks/useRuntimeCurriculumCatalog'
-import { CANONICAL_GYMNASIUM_ROOT_ID, isCompatibilityOnlyCurriculum } from '../utils/curriculumDisplay'
+import { CANONICAL_GYMNASIUM_ROOT_ID, isCompatibilityOnlyCurriculum, subjectDisplayName } from '../utils/curriculumDisplay'
 import {
     getGlobalStageScopeSelection,
     GLOBAL_STAGE_SCOPE_CONFIG_IDS,
@@ -52,15 +52,6 @@ interface PersonalCurriculumConfig {
 
 const isCompatibilityOnlyLandscape = (landscape: LandscapeSummary) =>
     isCompatibilityOnlyCurriculum(landscape.landscapeId, landscape.compatibilityOnly)
-
-const cleanLandscapeDisplayTitle = (title: string) => {
-    return title
-        .replace(/^Kanonische\s+/i, '')
-        .replace(/^Canonical\s+/i, '')
-        .replace(/\s+Pilot\b/gi, '')
-        .replace(/\s*\(Gymnasium,\s*DE\)\s*$/i, '')
-        .trim()
-}
 
 interface PersonalCurriculumSetupProps {
     isOpen: boolean
@@ -610,7 +601,7 @@ export const PersonalCurriculumSetup: React.FC<PersonalCurriculumSetupProps> = (
         const rawDisplayLabel = isRoot
             ? formatJurisdictionScopedTitle(landscape.title, currentFilter, localizedLanguage)
             : (landscape.subject?.trim() || landscape.title)
-        const displayLabel = isRoot ? rawDisplayLabel : cleanLandscapeDisplayTitle(rawDisplayLabel)
+        const displayLabel = isRoot ? rawDisplayLabel : subjectDisplayName(rawDisplayLabel)
         const modeLabel = !isRoot && isCompatibilityOnlyLandscape(landscape)
             ? `${displayLabel} (${compatibilityCopy.suffix})`
             : displayLabel

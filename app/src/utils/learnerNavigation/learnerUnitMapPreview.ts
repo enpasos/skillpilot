@@ -136,14 +136,16 @@ export interface LearnerUnitMapLandscapeSource {
  * A subject supplying prerequisites alone has no course of its own on the map.
  * Its goals live in the units that need them. Keep at least one course visible,
  * including after a profile change. Missing scope metadata implies no restriction.
+ * `courseIds` of the map name the subjects with a course here: a subject can also have targets
+ * only because the course of another subject teaches whole blocks of it.
  */
 export function learnerMapSubjectFilter(subjects: readonly string[], hidden: readonly string[],
-  sources: readonly LearnerUnitMapLandscapeSource[] = []) {
-  const preparation = new Set(sources.flatMap(({ meta }) => {
+  sources: readonly LearnerUnitMapLandscapeSource[] = [], courseIds: readonly string[] = subjects) {
+  const preparation = new Set([...sources.flatMap(({ meta }) => {
     const scope = meta?.personalCurriculumProjection
     return meta?.landscapeId && scope?.seedAtomicGoalIds?.length === 0 && scope.targetGoalIds?.length
       ? [meta.landscapeId] : []
-  }))
+  }), ...subjects.filter(id => !courseIds.includes(id))])
   const courses = subjects.filter(id => !preparation.has(id))
   const selectable = courses.length ? courses : subjects
   const visible = subjects.filter(id => !hidden.includes(id))
@@ -159,12 +161,23 @@ export function learnerMapSubjectFilter(subjects: readonly string[], hidden: rea
  * where the source carries its goals, each atomic goal must have exactly one owning learning unit. A partial unit
  * layer does not qualify, because its remaining goals would have no unit. A course whose catalog units come
  * through a composition view does not qualify yet: a view can place a goal outside the unit that owns it.
+ * A subject without a section of its own comes with the covered courses whose sections hold its goals.
  */
 export function learnerUnitMapSubjectIds(landscapeSources: readonly LearnerUnitMapLandscapeSource[] = [],
   goalIndexAll?: ReadonlyMap<string, UiGoal>): string[] {
-  return [...new Set([...UNIT_MAP_PREVIEW_SUBJECT_IDS, ...declaredUnitCourseIds(landscapeSources, goalIndexAll),
-    ...completeViewUnitLandscapeIds(goalIndexAll)])]
+  const covered = new Set([...UNIT_MAP_PREVIEW_SUBJECT_IDS, ...declaredUnitCourseIds(landscapeSources, goalIndexAll),
+    ...completeViewUnitLandscapeIds(goalIndexAll)])
+  const sections = [...goalIndexAll?.values() ?? []].filter(isSection)
+  const withSection = new Set(sections.map(({ landscapeId }) => landscapeId))
+  const guests = sections.flatMap(({ landscapeId, contains }) => !covered.has(landscapeId!) ? [] : contains.flatMap(id => {
+    const subject = goalIndexAll!.get(id)?.landscapeId
+    return subject && !withSection.has(subject) ? [subject] : []
+  }))
+  return [...new Set([...covered, ...guests])]
 }
+
+/** A section of a composition view or a catalog unit that stands for one. */
+const isSection = (goal: UiGoal) => isCompositionStructureNode(goal) || typeof goal.extendedData?.compositionAnchorNodeId === 'string'
 
 /**
  * Landscapes with a view whose learning units cover the learner's delivered targets (Product Owner, 3 December 2026):
@@ -178,8 +191,7 @@ function completeViewUnitLandscapeIds(goalIndexAll?: ReadonlyMap<string, UiGoal>
   if (!goalIndexAll) return ids
   const views = new Map<string, string>()
   for (const goal of goalIndexAll.values()) {
-    const marksSection = isCompositionStructureNode(goal) || typeof goal.extendedData?.compositionAnchorNodeId === 'string'
-    if (marksSection && viewId(goal) && goal.landscapeId) views.set(viewId(goal), goal.landscapeId)
+    if (isSection(goal) && viewId(goal) && goal.landscapeId) views.set(viewId(goal), goal.landscapeId)
   }
   if (!views.size) return ids
   const placedBelow = new Set([...goalIndexAll.values()].flatMap(goal => goal.contains ?? []))
