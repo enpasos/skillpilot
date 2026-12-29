@@ -255,6 +255,16 @@ public class CompositionViewService {
             "de-de-gym-sekii-economics-lk",
             "merged:de-de-gym-sekii-economics-lk+de-de-gym-sekii-economics-gk");
 
+    // Politics and Economics has no earlier national tree to replay.
+    private static final Set<String> POLITICS_ECONOMICS_COURSES = Set.of(
+            "de-de-gym-seki-politics-economics",
+            "de-de-gym-politics-economics-gk",
+            "de-de-gym-politics-economics-lk",
+            "merged:de-de-gym-politics-economics-lk+de-de-gym-politics-economics-gk",
+            "de-de-gym-sekii-politics-economics-gk",
+            "de-de-gym-sekii-politics-economics-lk",
+            "merged:de-de-gym-sekii-politics-economics-lk+de-de-gym-sekii-politics-economics-gk");
+
     private static final String ECONOMICS = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
 
     /**
@@ -306,7 +316,8 @@ public class CompositionViewService {
 
     /** The active national course of this subject, including a course supplied by a package. */
     boolean isNationalCourse(String viewId, Supplier<String> landscapeId) {
-        if (viewId == null || !PREVIOUS_NATIONAL_COURSES.contains(viewId)) return false;
+        if (viewId == null || !(PREVIOUS_NATIONAL_COURSES.contains(viewId)
+                || POLITICS_ECONOMICS_COURSES.contains(viewId))) return false;
         // A repository merge would validate the entire tree again for each deck. Check its sources directly.
         if (packageState == null && viewId.startsWith("merged:")) {
             return Arrays.stream(viewId.substring(7).split("\\+")).allMatch(id -> isNationalCourse(id, landscapeId));

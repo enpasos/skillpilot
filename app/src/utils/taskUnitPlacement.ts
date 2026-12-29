@@ -115,7 +115,7 @@ export function materialBindsUnit(materials: readonly MapPracticeMaterial[], lan
 /** As in TaskUnitPlacement.java: in the national course of every subject the final paper after grade 10 and Q4 revisit earlier work. */
 function scheduledReview(viewId: string | undefined, chain: readonly string[]): boolean {
   const [group, term] = chain
-  const subject = ['math', 'physics', 'chemistry', 'biology', 'economics'].find(name => term === `${name}-q4` || term === `${name}-j10`)
+  const subject = ['math', 'physics', 'chemistry', 'biology', 'economics', 'politics-economics'].find(name => term === `${name}-q4` || term === `${name}-j10`)
   if (!viewId || !subject) return false
   const finalPaper = term === `${subject}-j10`
   if (!(finalPaper ? [`${subject}-j10-paper`] : [`${subject}-q4-review`, `${subject}-abitur`]).includes(group)) return false

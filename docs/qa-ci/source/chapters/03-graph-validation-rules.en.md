@@ -59,7 +59,7 @@ The retired identifiers `GVR-004`, `GVR-005`, `GVR-006`, and `GVR-013` remain re
 - **Explicit assessment applicability basis:** For atomic practice/assessment endpoints with `applicabilityFromRequires: true`, optional `extendedData.assessmentApplicabilityBasis = { kind: "allOfGoalApplicability", goalRefs: [...] }` supplies seed-eligibility evidence only (rejecting cycles, duplicates, foreign, and memory dependencies), while required learning still follows canonical `requires`. Biology and Economics already use this field. Since the proof freeze of 12 November 2026, the V9 registry records per goal the value their reviews saw where it differs from the frozen goal. Ordinary current description-review contexts still reject the field without a qualified comparison; the target-state decision of 12 November 2026 does not extend that review schema. Current emitted-target `APV` checks and native checks remain required; an additional historical preservation proof is not a general G17 acceptance condition.
 - **A Land takes whole building blocks:** With `landsTakeWholeBlocks: true` in a subject's course file (`scripts/config/canonical-course-<subject>.json`), a block is valid as a whole as soon as the curriculum of the Land names one of its goals. The mappings that hold today decide this; a replaced mapping keeps its goal valid but chooses no block. The Land prepares the other goals of the block and their prerequisites (evidence `course-block`, no evidence for `CQR-003`), and the block ends with its closing task. Today this holds for Economics.
 
-### Composition-View Validator (`CPV-000` through `CPV-216`) {#sec:qa-cpv-catalog}
+### Composition-View Validator (`CPV-000` through `CPV-219`) {#sec:qa-cpv-catalog}
 
 `validate:composition-views` compiles every `.view.json` under `curricula/DE/Gymnasium/composition-views/` deterministically against its canonical graph:
 
@@ -84,4 +84,7 @@ The retired identifiers `GVR-004`, `GVR-005`, `GVR-006`, and `GVR-013` remain re
 | **`CPV-214`** | `error` | Mathematics Sek-II or cross-stage view omits the reviewed Sek-II motivation anchor. |
 | **`CPV-215`** | `error` | Mathematics Sek-II or cross-stage view exposes zero atomic terminal assessment endpoints. |
 | **`CPV-216`** | `error` | Learner-facing composition label exposes internal authoring terms such as `Source-Extraction`. |
+| **`CPV-217`** | `error` | The same section holds several sections for one phase. |
+| **`CPV-218`** | `error` | A released exam task of canonical Mathematics Sek-I is not in its year folder, or its reviewed prerequisite is missing. |
+| **`CPV-219`** | `error` | A view names a goal of another subject with the role `target` that belongs to no shared block of its course, or it leaves out a goal or the closing task of a shared block. Preparations carry `prerequisiteOnly`; a Land can also prepare a single goal inside a shared block this way. |
 :::

@@ -9,7 +9,7 @@ import { evaluateSchoolCourses, schoolCourses, schoolStatus } from './generateSc
 import type { EvidenceRecord, EvidenceRegister } from './lib/buildingBlockQuality'
 import type { BlockComics } from './lib/buildingBlockResources'
 import { KnowledgeContextIndex, type ContextLandscape } from './lib/knowledgeContext'
-import { evaluateSchoolCourse, withSharedBlocks, type SchoolBlock, type SchoolCourse } from './lib/schoolBuildingBlocks'
+import { evaluateSchoolCourse, foreignTargetProblems, withSharedBlocks, type SchoolBlock, type SchoolCourse } from './lib/schoolBuildingBlocks'
 
 const goal = (id: string, extra: object = {}) => ({ id, title: id, titleEn: id, description: 'Text', descriptionEn: 'Text',
   type: 'atomic', contains: [], requires: [] as string[], ...extra })
@@ -141,6 +141,19 @@ assert.equal(taken(true).awardedBlocks, 1)
 assert.throws(() => taken(false), /no result from mathematik/)
 assert.throws(() => taker({ id: 'nobody' }), /does not own this block/)
 assert.throws(() => taker({ question: 'Eigene Frage?' }), /only a place of its own/)
+
+// A view of that course names the whole block with its closing task as targets, and no other goal of the subject.
+const lent: SchoolCourse = { schemaVersion: 1, subject: 'physik', blocks: [{ ...taker().blocks[0], goalIds: ['a', 'b'], taskId: 'task' }] }
+const foreign = (targets: string[], preparations: string[] = [], course = lent) => foreignTargetProblems('physik', course, targets, {
+  preparations, subjectOf: id => id === 'own' ? 'physik' : 'mathematik', isDeck: id => id === 'deck' }).map(problem => [problem.goalId, problem.message.split(' ', 4).join(' ')])
+assert.deepEqual(foreign(['own', 'deck', 'a', 'b', 'task']), [])
+assert.deepEqual(foreign(['a', 'task']).map(([id]) => id), ['a', 'task'])
+// A Land that demands one goal of the block may prepare the others there, but the block keeps its closing task.
+assert.deepEqual(foreign(['a', 'task'], ['b']), [])
+assert.deepEqual(foreign(['a', 'b'], ['task']).map(([id]) => id), ['a', 'b'])
+assert.deepEqual(foreign(['own', 'stray']), [['stray', 'names a goal of']])
+assert.deepEqual(foreign(['own', 'deck'], [], { ...lent, blocks: [] }), [['deck', 'names a goal of']],
+  'a course without shared blocks takes no deck either')
 
 // The real courses: every block once, with its own digest, and a report that agrees with itself.
 const real = evaluateSchoolCourses()

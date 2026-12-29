@@ -1073,7 +1073,7 @@ class LearnerLearningPlanServiceIntegrationTest {
                 .thenReturn(List.of(LANDSCAPE_ID, PHYSICS_LANDSCAPE_ID));
         when(learnerService.getPersonalCurriculumSubjectFrontier(LEARNER_ID, PHYSICS_LANDSCAPE_ID))
                 .thenReturn(List.of(frontier("atom-p")));
-        when(landscapeService.getLandscapeIdForGoal("atom-p")).thenReturn(PHYSICS_LANDSCAPE_ID);
+        when(learnerService.teachesGoal(LEARNER_ID, PHYSICS_LANDSCAPE_ID, "atom-p")).thenReturn(true);
         LearningGoal physics = new LearningGoal();
         physics.setTitle("Kräfte darstellen");
         when(landscapeService.getGoalDefinition("atom-p")).thenReturn(physics);
