@@ -215,7 +215,7 @@ for (const reverse of [false, true]) for (const hasOwnPlace of [false, true]) {
   }
   const views = reverse ? [foreignView, ownView] : [ownView, foreignView]
   const inputs = reverse ? [...combinedSource].reverse() : combinedSource
-  const composed = normalizeLearnerProjectedEntries(views.reduce(applyCompositionViewProjection, inputs))
+  const composed = normalizeLearnerProjectedEntries(views.reduce((entries, view) => applyCompositionViewProjection(entries, view), inputs))
   const actual = applyPersonalCurriculumProjection(composed, combinedPersonal)
   const expectedParent = hasOwnPlace ? id('topic') : 'composition:foreign-preparation:structure:f4'
   assert.deepEqual(actual.flatMap(entry => entry.goals).filter(g => g.contains.includes('a')).map(g => g.id), [expectedParent],

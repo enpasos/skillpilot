@@ -106,6 +106,9 @@ export interface LearningMapEntry {
   sourceSections?: { id: string; title: string; kind?: 'canonicalSubtree' }[]
   /** Unit map only: landscape IDs of the subjects whose goals the entry is or contains. */
   subjects?: string[]
+  /** Unit map only: a goal that the courses of two subjects teach stands on a board of each, here with the subject of
+   * that course. The first place is its home, which `entryPaths` names. Every other goal has one place and no list. */
+  places?: readonly { boardId: string; subject: string }[]
   /** Unit map only: a goal the prerequisite closure added from outside the plan. */
   preparation?: true
   /** Unit map only: which kind of unit (concept §3.1) a `unit` entry is; it names the unit in the map. */

@@ -999,10 +999,10 @@ for (const stage of ['', 'sekii-']) {
 }
 
 // 4e. A paper of Q4 stays together in every national course, also where a problem examines one earlier half-year only.
-for (const [folder, subject] of [['mathematik', 'math'], ['physik', 'physics'], ['chemie', 'chemistry'], ['biologie', 'biology'], ['wirtschaft', 'economics']] as const) {
+for (const [folder, subject] of [['mathematik', 'math'], ['physik', 'physics'], ['chemie', 'chemistry'], ['biologie', 'biology'], ['wirtschaft', 'economics'], ['politik-und-wirtschaft', 'politics-economics']] as const) {
   const directory = resolve(root, 'curricula/DE/Gymnasium/composition-views', folder)
   let checked = 0
-  for (const file of readdirSync(directory).filter(name => /^de-de-(?:gym-)?(?:sekii-)?(?:(?:physics|chemistry|biology|economics)-)?(?:gk|lk)\.view\.json$/.test(name)).sort()) {
+  for (const file of readdirSync(directory).filter(name => /^de-de-(?:gym-)?(?:sekii-)?(?:(?:physics|chemistry|biology|economics|politics-economics)-)?(?:gk|lk)\.view\.json$/.test(name)).sort()) {
     const view = JSON.parse(readFileSync(resolve(directory, file), 'utf8')) as View
     const landscape = landscapes.find(item => item.landscapeId === view.landscapeId)!
     const { authored, learner } = projectSourceViewUnitsBoth(landscape, view, { graph: catalog, materials })
@@ -1018,10 +1018,10 @@ for (const [folder, subject] of [['mathematik', 'math'], ['physik', 'physics'], 
 
 // 4f. The final paper after grade 10 stays together too, also where one of its tasks examines a single earlier grade.
 // Mathematics writes it as one task that names no single goal.
-for (const [folder, subject] of [['mathematik', 'math'], ['physik', 'physics'], ['chemie', 'chemistry'], ['biologie', 'biology'], ['wirtschaft', 'economics']] as const) {
+for (const [folder, subject] of [['mathematik', 'math'], ['physik', 'physics'], ['chemie', 'chemistry'], ['biologie', 'biology'], ['wirtschaft', 'economics'], ['politik-und-wirtschaft', 'politics-economics']] as const) {
   const directory = resolve(root, 'curricula/DE/Gymnasium/composition-views', folder)
   let checked = 0
-  for (const file of readdirSync(directory).filter(name => /^de-de-(?:gym-)?(?:seki(?:-(?:physics|chemistry|biology|economics))?|(?:(?:physics|chemistry|biology|economics)-)?(?:gk|lk))\.view\.json$/.test(name)).sort()) {
+  for (const file of readdirSync(directory).filter(name => /^de-de-(?:gym-)?(?:seki(?:-(?:physics|chemistry|biology|economics|politics-economics))?|(?:(?:physics|chemistry|biology|economics|politics-economics)-)?(?:gk|lk))\.view\.json$/.test(name)).sort()) {
     const view = JSON.parse(readFileSync(resolve(directory, file), 'utf8')) as View
     const landscape = landscapes.find(item => item.landscapeId === view.landscapeId)!
     const { authored, learner } = projectSourceViewUnitsBoth(landscape, view, { graph: catalog, materials })

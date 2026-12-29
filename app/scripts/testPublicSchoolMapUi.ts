@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
  * „Lernkarte erkunden“ of a school course on the real application: an address opens the map of one course for a visitor, an
- * unfinished one says so, and the choice of courses holds exactly the ones with M8. The measurement of the map finds what a reader could not see.
+ * unfinished one says so, and the choice of courses holds exactly the ones with M8. A course that teaches blocks of another
+ * subject shows them. The measurement of the map finds what a reader could not see.
  */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -52,16 +53,22 @@ try {
   }
 
   const { page } = german
-  const stage = courseView('chemie', 'gk').rootNodes[0] as { children: { kind: string; label?: string; children?: { kind: string; label?: string }[] }[] }
-  await page.locator('.lum-canvas[aria-busy="false"]').waitFor()
-  await page.getByRole('link', { name: /Chemie Grundkurs/u }).click()
-  await page.getByRole('heading', { name: 'Chemie · Grundkurs', exact: true }).waitFor()
-  await page.locator('.lum-canvas[aria-busy="false"] .react-flow__node').first().waitFor()
-  const boxes = await page.locator('.lum-node button.lum-node-main').evaluateAll(buttons => buttons.map(button => (button as HTMLElement).title))
-  // A section with one task only, as Q4 can be, stands on the map as this task.
-  const halfYears = stage.children[0].children!.filter(({ kind, label }) => kind === 'structure' && !label!.startsWith('Q4'))
-  assert(halfYears.length >= 5)
-  for (const { label } of halfYears) assert(boxes.includes(label!), `${label} of the course's view stands on the map`)
+  // Politics and Economics teaches whole blocks of Economics: its half-year Q2 holds nothing else.
+  const politics = await maps.open({ subject: 'politik-und-wirtschaft', course: 'gk', language: 'de', size: laptop })
+  if (isFinished({ subject: 'politik-und-wirtschaft', course: 'gk' })) await politics.page.getByRole('button', { name: 'Zurück zu: Kurse', exact: true }).click()
+  for (const [current, subject, title] of [[politics.page, 'politik-und-wirtschaft', 'Politik und Wirtschaft'], [page, 'chemie', 'Chemie']] as const) {
+    const stage = courseView(subject, 'gk').rootNodes[0] as { children: { kind: string; label?: string; children?: { kind: string; label?: string }[] }[] }
+    await current.locator('.lum-canvas[aria-busy="false"]').waitFor()
+    await current.getByRole('link', { name: new RegExp(`${title} Grundkurs`, 'u') }).click()
+    await current.getByRole('heading', { name: `${title} · Grundkurs`, exact: true }).waitFor()
+    await current.locator('.lum-canvas[aria-busy="false"] .react-flow__node').first().waitFor()
+    const boxes = await current.locator('.lum-node button.lum-node-main').evaluateAll(buttons => buttons.map(button => (button as HTMLElement).title))
+    // A section with one task only, as Q4 can be, stands on the map as this task.
+    const halfYears = stage.children[0].children!.filter(({ kind, label }) => kind === 'structure' && !label!.startsWith('Q4'))
+    assert(halfYears.length >= 5)
+    for (const { label } of halfYears) assert(boxes.includes(label!), `${title}: ${label} of the course's view stands on the map`)
+  }
+  assert.deepEqual(politics.errors, [])
 
   // The measurement reads the level as it is, and it sees each defect when there is one.
   assert.deepEqual(findingsOf(await page.evaluate(measureLevel, smallestTitle)), [], 'this level is readable')
