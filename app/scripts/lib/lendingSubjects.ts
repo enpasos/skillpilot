@@ -43,8 +43,8 @@ export const lendingSubjectGoalIds = (repositoryRoot: string, landscapeId: strin
 export function withLentGoals<T extends Pick<SkillLandscape, 'landscapeId' | 'goals'>>(repositoryRoot: string, landscape: T): T {
   const lent = lenders(repositoryRoot, landscape.landscapeId).flatMap(({ goals, blocks }) => {
     const wanted = new Set(blocks.flatMap(({ goalIds, taskId }) => [...goalIds, ...(taskId ? [taskId] : [])]))
-    return goals.filter(({ id }) => wanted.has(id)).map(({ applicability: _laender, tags, ...goal }) => (
-      { ...goal, tags: (tags ?? []).filter(tag => tag !== 'GK' && tag !== 'LK') }))
+    return goals.filter(({ id }) => wanted.has(id)).map(({ tags, ...goal }) => (
+      { ...goal, applicability: undefined, tags: (tags ?? []).filter(tag => tag !== 'GK' && tag !== 'LK') }))
   })
   return lent.length ? { ...landscape, goals: [...landscape.goals, ...lent] } : landscape
 }
