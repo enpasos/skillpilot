@@ -72,7 +72,7 @@ Die ausgemusterten Kennungen `GVR-004`, `GVR-005`, `GVR-006` und `GVR-013` bleib
 - **Ein Land nimmt ganze Bausteine:** Steht `landsTakeWholeBlocks: true` in der Kursdatei eines Fachs (`scripts/config/canonical-course-<fach>.json`), so gilt jeder Baustein ganz, sobald der Lehrplan des Landes ein Ziel daraus nennt. Maßgeblich sind die Zuordnungen, die heute gelten; eine abgelöste Zuordnung hält ihr Ziel gültig, wählt aber keinen Baustein. Die übrigen Ziele des Bausteins und ihre Voraussetzungen bereitet das Land vor (Beleg `course-block`, kein Beleg für `CQR-003`), und der Baustein endet mit seiner Abschlussaufgabe. Heute gilt das für Wirtschaftswissenschaften.
 
 <a id="sec-qa-cpv-catalog"></a>
-### 3.4. Kompositionsansichts-Validierung (`CPV-000` bis `CPV-216`)
+### 3.4. Kompositionsansichts-Validierung (`CPV-000` bis `CPV-219`)
 
 `validate:composition-views` prüft alle `.view.json`-Dateien unter `curricula/DE/Gymnasium/composition-views/` deterministisch gegen ihren kanonischen Graphen:
 
@@ -96,3 +96,6 @@ Die ausgemusterten Kennungen `GVR-004`, `GVR-005`, `GVR-006` und `GVR-013` bleib
 | **`CPV-214`** | `error` | Mathe-Sek-II-/CrossStage-View zeigt den geprüften Sek-II-Motivationsanker nicht. |
 | **`CPV-215`** | `error` | Mathe-Sek-II-/CrossStage-View exponiert keinen atomaren terminalen Prüfungs-/Autonomieendpunkt. |
 | **`CPV-216`** | `error` | Learner-facing View-Label enthält interne Autorenbegriffe wie `Source-Extraction`. |
+| **`CPV-217`** | `error` | Derselbe Abschnitt enthält mehrere Abschnitte für dieselbe Phase. |
+| **`CPV-218`** | `error` | Eine freigegebene Prüfungsaufgabe der kanonischen Mathe-Sek-I liegt nicht in ihrem Jahrgangsordner, oder ihre geprüfte Voraussetzung fehlt. |
+| **`CPV-219`** | `error` | Eine View nennt ein Ziel eines anderen Fachs mit der Rolle `target`, das nicht zu einem geteilten Baustein ihres Kurses gehört, oder sie nennt einen geteilten Baustein nur teilweise. Vorbereitungen tragen `prerequisiteOnly`. |

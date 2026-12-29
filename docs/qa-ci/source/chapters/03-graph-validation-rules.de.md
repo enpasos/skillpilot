@@ -59,7 +59,7 @@ Die ausgemusterten Kennungen `GVR-004`, `GVR-005`, `GVR-006` und `GVR-013` bleib
 - **Explizite Assessment-Anwendbarkeitsbasis:** Für atomare Prüfungs-/Übungsziele mit `applicabilityFromRequires: true` wertet `extendedData.assessmentApplicabilityBasis = { kind: "allOfGoalApplicability", goalRefs: [...] }` ausschließlich die Seed-Eignung aus (weist Zyklen, Duplikate, Fremd- und Memory-Abhängigkeiten ab); die Pflichtlernmenge folgt weiterhin kanonischem `requires`. Biologie und Wirtschaft verwenden das Feld bereits. Seit dem Einfrieren des Nachweises am 12. November 2026 hält das V9-Register je Ziel den Wert fest, den ihre Reviews gesehen haben, sofern er vom eingefrorenen Ziel abweicht. Gewöhnliche aktuelle Beschreibungsreview-Kontexte lehnen das Feld weiterhin ohne qualifizierten Vergleich ab; die Zielzustandsentscheidung vom 12. November 2026 erweitert dieses Reviewschema nicht. Aktuelle `APV`-Zielprüfungen und native Prüfungen bleiben erforderlich, ein zusätzlicher historischer Erhaltungsnachweis ist keine allgemeine G17-Abnahmebedingung.
 - **Ein Land nimmt ganze Bausteine:** Steht `landsTakeWholeBlocks: true` in der Kursdatei eines Fachs (`scripts/config/canonical-course-<fach>.json`), so gilt jeder Baustein ganz, sobald der Lehrplan des Landes ein Ziel daraus nennt. Maßgeblich sind die Zuordnungen, die heute gelten; eine abgelöste Zuordnung hält ihr Ziel gültig, wählt aber keinen Baustein. Die übrigen Ziele des Bausteins und ihre Voraussetzungen bereitet das Land vor (Beleg `course-block`, kein Beleg für `CQR-003`), und der Baustein endet mit seiner Abschlussaufgabe. Heute gilt das für Wirtschaftswissenschaften.
 
-### Kompositionsansichts-Validierung (`CPV-000` bis `CPV-216`) {#sec:qa-cpv-catalog}
+### Kompositionsansichts-Validierung (`CPV-000` bis `CPV-219`) {#sec:qa-cpv-catalog}
 
 `validate:composition-views` prüft alle `.view.json`-Dateien unter `curricula/DE/Gymnasium/composition-views/` deterministisch gegen ihren kanonischen Graphen:
 
@@ -84,4 +84,7 @@ Die ausgemusterten Kennungen `GVR-004`, `GVR-005`, `GVR-006` und `GVR-013` bleib
 | **`CPV-214`** | `error` | Mathe-Sek-II-/CrossStage-View zeigt den geprüften Sek-II-Motivationsanker nicht. |
 | **`CPV-215`** | `error` | Mathe-Sek-II-/CrossStage-View exponiert keinen atomaren terminalen Prüfungs-/Autonomieendpunkt. |
 | **`CPV-216`** | `error` | Learner-facing View-Label enthält interne Autorenbegriffe wie `Source-Extraction`. |
+| **`CPV-217`** | `error` | Derselbe Abschnitt enthält mehrere Abschnitte für dieselbe Phase. |
+| **`CPV-218`** | `error` | Eine freigegebene Prüfungsaufgabe der kanonischen Mathe-Sek-I liegt nicht in ihrem Jahrgangsordner, oder ihre geprüfte Voraussetzung fehlt. |
+| **`CPV-219`** | `error` | Eine View nennt ein Ziel eines anderen Fachs mit der Rolle `target`, das nicht zu einem geteilten Baustein ihres Kurses gehört, oder sie nennt einen geteilten Baustein nur teilweise. Vorbereitungen tragen `prerequisiteOnly`. |
 :::

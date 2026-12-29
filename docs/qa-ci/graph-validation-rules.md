@@ -72,7 +72,7 @@ The retired identifiers `GVR-004`, `GVR-005`, `GVR-006`, and `GVR-013` remain re
 - **A Land takes whole building blocks:** With `landsTakeWholeBlocks: true` in a subject's course file (`scripts/config/canonical-course-<subject>.json`), a block is valid as a whole as soon as the curriculum of the Land names one of its goals. The mappings that hold today decide this; a replaced mapping keeps its goal valid but chooses no block. The Land prepares the other goals of the block and their prerequisites (evidence `course-block`, no evidence for `CQR-003`), and the block ends with its closing task. Today this holds for Economics.
 
 <a id="sec-qa-cpv-catalog"></a>
-### 3.4. Composition-View Validator (`CPV-000` through `CPV-216`)
+### 3.4. Composition-View Validator (`CPV-000` through `CPV-219`)
 
 `validate:composition-views` compiles every `.view.json` under `curricula/DE/Gymnasium/composition-views/` deterministically against its canonical graph:
 
@@ -96,3 +96,6 @@ The retired identifiers `GVR-004`, `GVR-005`, `GVR-006`, and `GVR-013` remain re
 | **`CPV-214`** | `error` | Mathematics Sek-II or cross-stage view omits the reviewed Sek-II motivation anchor. |
 | **`CPV-215`** | `error` | Mathematics Sek-II or cross-stage view exposes zero atomic terminal assessment endpoints. |
 | **`CPV-216`** | `error` | Learner-facing composition label exposes internal authoring terms such as `Source-Extraction`. |
+| **`CPV-217`** | `error` | The same section holds several sections for one phase. |
+| **`CPV-218`** | `error` | A released exam task of canonical Mathematics Sek-I is not in its year folder, or its reviewed prerequisite is missing. |
+| **`CPV-219`** | `error` | A view names a goal of another subject with the role `target` that belongs to no shared block of its course, or it names only a part of a shared block. Preparations carry `prerequisiteOnly`. |
