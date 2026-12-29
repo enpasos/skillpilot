@@ -53,7 +53,8 @@ import type { FlashcardPracticeRequest } from '../utils/flashcardPractice'
 import { interpolateTemplate } from '../utils/interpolateTemplate'
 import { goalMatchesFilter, isWildcardFilter, splitFilterIds } from '../utils/goalFilters'
 import { normalizeJurisdictionCode } from '../utils/jurisdictionMetadata'
-import { CANONICAL_GYMNASIUM_ROOT_ID, subjectDisplayName } from '../utils/curriculumDisplay'
+import { CANONICAL_GYMNASIUM_ROOT_ID } from '../utils/curriculumDisplay'
+import { subjectDisplayName } from '../utils/subjectDisplayName'
 import {
   ABI26_CAMPAIGN_SLUG,
   ABI26_ROOT_CURRICULUM_ID,

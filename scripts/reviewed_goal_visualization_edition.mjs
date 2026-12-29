@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-// Shared path grammar for a reviewed active or retired dated edition.
+// Shared path grammar for a reviewed active or retired dated edition. Goal IDs are stable, and older goals of Politics and
+// Economics have five characters in the third group of theirs.
 export function isDatedGoalVisualizationUrl(subject, goalId, publicUrl) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(subject)
-    || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u.test(goalId)) return false
+    || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4,5}-[0-9a-f]{4}-[0-9a-f]{12}$/u.test(goalId)) return false
 
   const prefix = `/assets/goal-visualizations/${subject}/${goalId}/${goalId}.`
   return typeof publicUrl === 'string' && publicUrl.startsWith(prefix)
