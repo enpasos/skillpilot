@@ -8,7 +8,7 @@ import { CANONICAL_GYMNASIUM_ROOT_ID } from './curriculumDisplay'
 type Language = 'de' | 'en'
 type Titles = Readonly<Record<Language, string>>
 /** How a course looks in the choice of courses (`CourseArt`). */
-export type CourseLook = 'biology' | 'chemistry' | 'economics' | 'mathematics' | 'physics' | 'linear-algebra' | 'radiation'
+export type CourseLook = 'biology' | 'chemistry' | 'economics' | 'mathematics' | 'physics' | 'politics' | 'linear-algebra' | 'radiation'
 
 const SCHOOL_SUBJECTS: Readonly<Record<string, Titles & { look: CourseLook }>> = import.meta.env?.MODE === 'package-consumer' ? {} : {
   '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced': { de: 'Mathematik', en: 'Mathematics', look: 'mathematics' },
@@ -16,6 +16,7 @@ const SCHOOL_SUBJECTS: Readonly<Record<string, Titles & { look: CourseLook }>> =
   'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0': { de: 'Chemie', en: 'Chemistry', look: 'chemistry' },
   '08a43a1b-d97e-522c-9dfa-c950a493364e': { de: 'Biologie', en: 'Biology', look: 'biology' },
   '605bdaf6-32d5-56fd-8d92-5a80c2fd2901': { de: 'Wirtschaftswissenschaften', en: 'Economics', look: 'economics' },
+  '51b60137-46e8-5498-973e-ea38bb32f327': { de: 'Politik und Wirtschaft', en: 'Politics and Economics', look: 'politics' },
 }
 /** Courses outside the school, each with the school subject it belongs to. The package-consumer edition carries no repository curriculum, so its start page leads to the choice of curricula instead. */
 const UNIVERSITY_COURSES: readonly { landscapeId: string; subject: string; look: CourseLook; title: Titles }[] = import.meta.env?.MODE === 'package-consumer' ? [] : [

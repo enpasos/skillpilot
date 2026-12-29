@@ -216,7 +216,7 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
 .lum-app [data-look="physics"], .lum-app [data-look="radiation"] { --look: var(--violet); }
 .lum-app [data-look="chemistry"] { --look: var(--orange); }
 .lum-app [data-look="biology"] { --look: var(--green); }
-.lum-app [data-look="economics"] { --look: var(--rose); }
+.lum-app [data-look="economics"], .lum-app [data-look="politics"] { --look: var(--rose); }
 .lum-course-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; margin: 12px 0 24px; }
 .lum-course-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
 .lum-course-filter > span { margin-right: 4px; color: var(--lum-meta); }
@@ -266,6 +266,7 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
   .lum-art-molecule { animation: lum-art-molecule 2.4s ease-in-out infinite alternate; }
   .lum-art-demand { animation: lum-art-demand 2.4s ease-in-out infinite alternate; }
   .lum-art-equilibrium { animation: lum-art-equilibrium 2.4s ease-in-out infinite alternate; }
+  .lum-art-middle { animation: lum-art-middle 1.8s ease-in-out infinite alternate; }
   .lum-art-bubbles > circle { animation: lum-art-bubble 2.2s ease-in infinite; }
   .lum-art-bubbles > :nth-child(2n) { animation-delay: -.8s; }
   .lum-art-bubbles > :nth-child(3n) { animation-delay: -1.5s; }
@@ -282,6 +283,7 @@ button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover
 @keyframes lum-art-molecule { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
 @keyframes lum-art-demand { to { transform: translateX(20px); } }
 @keyframes lum-art-equilibrium { to { transform: translate(10px, -7px); } }
+@keyframes lum-art-middle { to { opacity: .38; } }
 @keyframes lum-art-bubble { from { transform: translateY(6px); opacity: 0; } 30% { opacity: .75; } to { transform: translateY(-96px); opacity: 0; } }
 @keyframes lum-art-spark { 50% { opacity: 1; transform: scale(1.25) rotate(45deg); } }
 /* Four boxes in a row hold the levels of one subject, so each subject begins a row of its own. */

@@ -36,6 +36,7 @@ const SUBJECT_COLOURS: Readonly<Record<string, number>> = import.meta.env?.MODE 
   'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0': 2, // Chemistry
   '08a43a1b-d97e-522c-9dfa-c950a493364e': 3, // Biology
   '605bdaf6-32d5-56fd-8d92-5a80c2fd2901': 4, // Economics
+  '51b60137-46e8-5498-973e-ea38bb32f327': 4, // Politics and Economics, which shares the colour of its field
 }
 const subjectClass = (subject: string) => `gp-subject-${SUBJECT_COLOURS[subject] ?? 0}`
 const lightClass = (light: Light, id: string) => !light ? '' : light.before.has(id) ? ' is-lit' : light.after.has(id) ? ' is-ahead' : ' is-dim'
