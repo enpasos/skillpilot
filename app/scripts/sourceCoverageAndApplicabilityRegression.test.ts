@@ -262,11 +262,32 @@ test('a Land takes whole building blocks where the course says so, without any n
   // A block that a second course borrows: its own catalog keeps its own Länder, the second course reports its own.
   assert.deepEqual(economics.sharedGoals, [], 'Economics borrows no block')
   const borrowed = course('politik-und-wirtschaft').blocks.filter(({ from }) => from).map(({ id }) => id)
-  const lent = course('wirtschaft').blocks.filter(({ id }) => borrowed.includes(id)).flatMap(({ goalIds }) => goalIds)
-  assert.deepEqual(politics.sharedGoals.map(({ goalId }) => goalId).sort(), [...lent].sort())
+  const lent = course('wirtschaft').blocks.filter(({ id }) => borrowed.includes(id))
+  assert.deepEqual(politics.sharedGoals.map(({ goalId }) => goalId).sort(), lent.flatMap(({ goalIds, taskId }) => [...goalIds, taskId!]).sort())
+  const laender = new Map([...politics.goals, ...politics.sharedGoals].map(({ goalId, compiledApplicability }) =>
+    [goalId, compiledApplicability.jurisdiction ?? []]))
+  for (const { taskId, goalIds, id } of lent) {
+    assert.deepEqual(laender.get(taskId!), laender.get(goalIds[0])!.filter(land => goalIds.every(goalId => laender.get(goalId)!.includes(land))),
+      `The closing task of the shared block ${id} is valid where all its goals are`)
+  }
+  const shared = new Set(politics.sharedGoals.map(({ goalId }) => goalId))
+  for (const goal of inputs.flatMap(({ landscape }) => landscape.goals)) {
+    if (goal.contains.length > 0 || goal.examData || goal.tags?.includes('memorization') || !laender.has(goal.id)) continue
+    for (const required of goal.requires.filter(id => shared.has(id))) for (const land of laender.get(goal.id)!) {
+      assert(laender.get(required)!.includes(land), `${land} has ${goal.title} without the shared goal ${required} it builds on`)
+    }
+  }
+  // A task that also needs shared goals follows the Länder these goals have in this course.
+  const mixedTasks = inputs[1].landscape.goals.filter(goal => goal.examData && laender.get(goal.id)?.length
+    && goal.requires.some(id => shared.has(id)))
+  assert(mixedTasks.length > 0, 'An exam task of Politics and Economics needs a shared goal')
+  for (const { id, title, requires } of mixedTasks) {
+    assert.deepEqual(laender.get(id), laender.get(requires[0])!.filter(land => requires.every(goal => laender.get(goal)!.includes(land))),
+      `${title} is valid where the Land has every goal it needs`)
+  }
   const economicsRows = new Set(economics.goals.flatMap(({ evidence }) => evidence.map(({ source }) => source)))
   for (const { goalId, evidence } of politics.sharedGoals) for (const { kind, source } of evidence) {
-    assert(kind === 'course-block' || !economicsRows.has(source),
+    assert(kind !== 'mapping' || !economicsRows.has(source),
       `A row of Politics and Economics (${source}) must not say where Economics teaches ${goalId}`)
   }
   assert.deepEqual(buildApplicabilityCompilation(inputs.slice(0, 1)).reports[0].goals, economics.goals,

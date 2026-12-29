@@ -192,8 +192,9 @@ export interface LandscapeApplicabilityReport {
   }
   goals: GoalApplicabilityReport[]
   /**
-   * Goals of another subject that the course of this subject teaches with whole blocks. Their own catalog says where
-   * their own subject teaches them. Here stand the Länder whose curriculum of this subject demands the block.
+   * Goals of another subject that the course of this subject teaches with whole blocks, and the closing tasks of these
+   * blocks. Their own catalog says where their own subject teaches them. Here stand the Länder whose curriculum of this
+   * subject demands the block.
    */
   sharedGoals: GoalApplicabilityReport[]
   projections: ProjectionReport[]
@@ -1496,6 +1497,11 @@ export function buildApplicabilityCompilation(
       return changed
     }
 
+    // The goals of whole blocks that this course takes from another subject, with the Länder they have in this course.
+    const sharedGoals = new Map<string, GoalApplicabilityReport>()
+    const sharedValues = (goalId: string) =>
+      new Set(sharedGoals.get(goalId)!.evidence.map(({ value }) => value).filter(isSupportedJurisdiction))
+
     const refreshRequiresDerivedApplicability = (): boolean => {
       let changed = false
       for (const goal of canonical.landscape.goals) {
@@ -1504,9 +1510,11 @@ export function buildApplicabilityCompilation(
         const key = goalKey(canonical.landscape.landscapeId, goal.id)
         const refs = (assessmentBasisByGoalKey.get(key) ?? goal.requires ?? []).map((rawReq) =>
           resolveCanonicalReference(rawReq, canonical.landscape.landscapeId))
-        const requirementApplicabilities = refs.map((ref) => assessmentBasisByGoalKey.has(key)
-          ? compileGoal(ref.landscapeId, ref.goalId)
-          : compiledByGoalId.get(goalKey(ref.landscapeId, ref.goalId)) ?? {})
+        const requirementApplicabilities = refs.map((ref) => sharedGoals.has(ref.goalId)
+          ? normalizeCompiledApplicability(sharedValues(ref.goalId))
+          : assessmentBasisByGoalKey.has(key)
+            ? compileGoal(ref.landscapeId, ref.goalId)
+            : compiledByGoalId.get(goalKey(ref.landscapeId, ref.goalId)) ?? {})
         const jurisdictions = intersectApplicabilityJurisdictions(requirementApplicabilities)
         const compiled = normalizeCompiledApplicability(jurisdictions)
         const evidence = jurisdictions.flatMap((jurisdiction) => refs.map((ref) => ({
@@ -1579,7 +1587,7 @@ export function buildApplicabilityCompilation(
         }
       }
     }
-    const sharedGoals = new Map<string, GoalApplicabilityReport>()
+    const ownerOf = (goalId: string) => canonicalLandscapeById.get(canonicalGoalToLandscapeId.get(goalId) ?? '')
     for (const block of courses.flatMap((course) => course.blocks)) {
       if (!block.from) {
         takeWholeBlock(block, block.goalIds.filter((goalId) => canonical.goalById.has(goalId)
@@ -1588,7 +1596,6 @@ export function buildApplicabilityCompilation(
         continue
       }
       for (const goalId of block.goalIds) {
-        const owner = canonicalLandscapeById.get(canonicalGoalToLandscapeId.get(goalId) ?? '')
         const evidence = (mappingEvidenceByTarget.get(landscapeId)?.get(goalId) ?? []).flatMap((mappingFile) =>
           isSupportedJurisdiction(mappingFile.jurisdiction) ? [{
             dimension: SUPPORTED_DIMENSION, value: mappingFile.jurisdiction, kind: 'mapping' as const, source: repoRelative(mappingFile.file),
@@ -1596,14 +1603,39 @@ export function buildApplicabilityCompilation(
               ? 'exact' as const : 'partial' as const,
           }] : [])
         sharedGoals.set(goalId, {
-          goalId, title: owner?.goalById.get(goalId)?.title ?? goalId, goalType: 'atomic', compiledApplicability: {}, evidence,
+          goalId, title: ownerOf(goalId)?.goalById.get(goalId)?.title ?? goalId, goalType: 'atomic', compiledApplicability: {}, evidence,
         })
       }
       takeWholeBlock(block, block.goalIds, (goalId, _value, entry) => sharedGoals.get(goalId)!.evidence.push(entry))
     }
-    for (const goal of sharedGoals.values()) {
-      goal.compiledApplicability = normalizeCompiledApplicability(new Set(goal.evidence.map(({ value }) => value)))
-      sortEvidence(goal.evidence)
+
+    // A shared goal is also needed wherever a goal of this course that a Land has builds on it.
+    const refreshSharedGoals = (): boolean => {
+      if (sharedGoals.size === 0) return false
+      let changed = false
+      const passOn = (goalId: string, needed: Iterable<SupportedJurisdiction>, requires: string[]) => {
+        for (const rawReq of requires) {
+          const required = resolveCanonicalReference(rawReq, landscapeId).goalId
+          const goal = sharedGoals.get(required)
+          if (!goal) continue
+          const present = sharedValues(required)
+          const added = [...needed].filter((value) => !present.has(value))
+          if (added.length === 0) continue
+          changed = true
+          goal.evidence.push(...added.map((value) => (
+            { dimension: SUPPORTED_DIMENSION, value, kind: 'requires-closure' as const, source: `required by ${goalId}` })))
+          passOn(required, added, ownerOf(required)?.goalById.get(required)?.requires ?? [])
+        }
+      }
+      for (const goal of canonical.landscape.goals) {
+        if (!isAtomicGoal(goal) || isMemoryGoal(goal) || isApplicabilityFromRequiresEnabled(goal)) continue
+        const valid = (compiledByGoalId.get(goalKey(landscapeId, goal.id))?.[SUPPORTED_DIMENSION] ?? []) as SupportedJurisdiction[]
+        passOn(goal.id, valid, goal.requires ?? [])
+      }
+      for (const goalId of [...sharedGoals.keys()]) {
+        passOn(goalId, sharedValues(goalId), ownerOf(goalId)?.goalById.get(goalId)?.requires ?? [])
+      }
+      return changed
     }
 
     let applicabilityChanged = true
@@ -1631,9 +1663,27 @@ export function buildApplicabilityCompilation(
         }
       }
 
+      applicabilityChanged = refreshSharedGoals() || applicabilityChanged
       applicabilityChanged = refreshRequiresDerivedApplicability() || applicabilityChanged
       applicabilityChanged = refreshMemoryReviewOriginApplicability() || applicabilityChanged
       applicabilityChanged = propagateChildUnionApplicability() || applicabilityChanged
+    }
+
+    // The closing task of a shared block is valid, as in its own subject, where all goals of the block are.
+    if (sharedGoals.size > 0) {
+      for (const { from, taskId, goalIds, id } of courses.flatMap((course) => course.blocks)) {
+        if (!from || !taskId) continue
+        sharedGoals.set(taskId, {
+          goalId: taskId, title: ownerOf(taskId)?.goalById.get(taskId)?.title ?? taskId, goalType: 'atomic', compiledApplicability: {},
+          evidence: [...sharedValues(goalIds[0])].filter((value) => goalIds.every((goalId) => sharedValues(goalId).has(value)))
+            .map((value) => (
+              { dimension: SUPPORTED_DIMENSION, value, kind: 'assessment-requires', source: `closing task of block ${id}` })),
+        })
+      }
+      for (const goal of sharedGoals.values()) {
+        goal.compiledApplicability = normalizeCompiledApplicability(sharedValues(goal.goalId))
+        sortEvidence(goal.evidence)
+      }
     }
 
     for (const goal of canonical.landscape.goals) {

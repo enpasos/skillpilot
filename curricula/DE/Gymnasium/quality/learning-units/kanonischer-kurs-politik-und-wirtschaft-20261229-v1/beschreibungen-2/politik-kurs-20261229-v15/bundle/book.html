@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="skillpilot-goal-book-renderer" content="goal-book-renderer-v2">
+  <meta name="skillpilot-goal-book-print-profile" content="{&quot;version&quot;:&quot;chromium-canvas-bounded-atlas-v1&quot;,&quot;maxWidthPixels&quot;:1200,&quot;maxHeightPixels&quot;:800,&quot;jpegQuality&quot;:0.76,&quot;webpQuality&quot;:0.82,&quot;maxBytes&quot;:100000}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Politik und Wirtschaft · Neu gefasste Lernziele, Teil 1</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      --goal-visualization-row-height: 106mm;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #e7edf5; color: #172238; }
+    body { counter-reset: goal-page; }
+    .front-matter-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 16mm 16mm 11mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: hidden;
+      print-color-adjust: exact;
+    }
+    .cover-page {
+      grid-template-rows: auto auto auto 1fr auto auto;
+      gap: 6mm;
+      padding: 23mm 19mm 14mm;
+      background: linear-gradient(145deg, #f7fbff 0%, #fff 58%, #eef7fc 100%);
+    }
+    .cover-rule { width: 26mm; height: 2.2mm; border-radius: 2mm; background: #0878b9; }
+    .cover-kicker { margin: 10mm 0 0; color: #0871aa; font-size: 13pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cover-page h1 { max-width: 164mm; margin: 0; color: #132036; font-size: 32pt; line-height: 1.12; hyphens: none; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+    .cover-view { margin: 0; color: #435a78; font-size: 17pt; line-height: 1.3; }
+    .cover-facts { align-self: end; margin: 0; display: grid; gap: 3mm; }
+    .cover-facts div { display: grid; grid-template-columns: minmax(45mm, auto) minmax(0, 1fr); gap: 5mm; padding-top: 2.5mm; border-top: 0.3mm solid #c6d8e8; }
+    .cover-facts dt, .cover-facts dd { margin: 0; color: #4b617d; font-size: 8.5pt; }
+    .cover-facts dt { font-weight: 700; }
+    .cover-facts dd { min-width: 0; overflow-wrap: anywhere; }
+    .cover-facts .cover-license dd { line-height: 1.35; overflow-wrap: break-word; }
+    .cover-contents-link { justify-self: start; padding: 2.5mm 4mm; border-radius: 2mm; background: #0878b9; color: #fff; font-size: 10pt; font-weight: 700; text-decoration: none; }
+    .contents-page { grid-template-rows: auto minmax(0, 1fr) auto; gap: 4mm; }
+    .contents-header { min-width: 0; }
+    .contents-title { margin: 0; color: #132036; font-size: 23pt; font-weight: 700; line-height: 1.12; }
+    .contents-header > p:not(.contents-title) { max-width: 168mm; margin: 2.5mm 0 0; color: #54647c; font-size: 8pt; line-height: 1.3; }
+    .toc-tree { min-width: 0; min-height: 0; display: grid; align-content: start; gap: 0.65mm; }
+    .toc-entry { min-width: 0; margin: 0; padding: 1.15mm 1.5mm 1.15mm calc((var(--toc-depth) * 5mm) + 1.5mm); border-bottom: 0.2mm solid #d7e2ec; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3mm; color: #16304e; font-size: 8.2pt; line-height: 1.14; }
+    .toc-entry-heading { min-width: 0; margin: 0; color: inherit; font: inherit; }
+    .toc-entry-heading > a { color: inherit; text-decoration: none; }
+    .toc-entry-label { min-width: 0; font-weight: 700; hyphens: none; overflow-wrap: anywhere; word-break: normal; }
+    .toc-entry-meta { align-self: start; display: flex; gap: 2.5mm; color: #5a6c82; font-size: 6.5pt; font-weight: 400; white-space: nowrap; }
+    .front-matter-footer { align-self: end; padding-top: 2mm; border-top: 0.25mm solid #d6dee9; display: flex; justify-content: space-between; gap: 4mm; color: #5b6a80; font-size: 6.5pt; }
+    .front-matter-footer a { color: #075c9d; font-weight: 700; }
+    .goal-page {
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 10mm 6mm;
+      margin: 0 auto 8mm;
+      background: #fff;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 3mm;
+      break-after: page;
+      page-break-after: always;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      overflow: auto;
+      counter-increment: goal-page;
+      print-color-adjust: exact;
+    }
+    .goal-page:last-child { break-after: auto; page-break-after: auto; }
+    .goal-header { min-width: 0; }
+    .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 1.5mm; margin: 2mm 0 0; padding: 0; list-style: none; color: #54647c; font-size: 9pt; }
+    .breadcrumbs a { color: inherit; text-decoration-color: #a9b9ca; text-underline-offset: 0.5mm; }
+    .breadcrumbs li:not(:last-child)::after { content: "›"; padding-left: 1.5mm; }
+    .goal-title { margin: 0; padding-right: 4mm; font-size: 23pt; line-height: 1.12; color: #132036; }
+    .goal-self-link { color: inherit; text-decoration: none; }
+    .goal-id { margin: 1mm 0 0; color: #4d5e77; font-size: 7pt; }
+    .goal-id span { font-weight: 700; }
+    code { overflow-wrap: anywhere; font: inherit; font-family: "Courier New", Courier, monospace; }
+    .goal-body {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--goal-visualization-row-height) auto minmax(0, 1fr);
+      grid-template-areas: "visual" "description" "relations";
+      gap: 3mm;
+    }
+    .goal-visualization {
+      grid-area: visual;
+      height: var(--goal-visualization-row-height);
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .goal-visualization img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .goal-visualization--missing { color: #66768c; font-size: 12pt; border: 0.35mm dashed #ccd7e5; border-radius: 3mm; }
+    .goal-description { grid-area: description; min-width: 0; }
+    .section-heading { margin: 0 0 0.8mm; color: #243956; font-size: 9pt; font-weight: 700; }
+    .section-heading--small { margin: 1mm 0 0.5mm; font-size: 7.5pt; }
+    .goal-description p { margin: 0; font-size: 11pt; line-height: 1.3; hyphens: auto; }
+    /* KaTeX stacks can extend below the final line box in Chromium. */
+    .goal-description > p:last-child:has(.katex .vlist) { padding-bottom: 1.5mm; }
+    /* The same stacks reach a little past the text edge when a formula ends a line. */
+    .goal-description > p:has(.katex .vlist) { padding-right: 1mm; }
+    .goal-applicability { margin-top: 1.2mm; }
+    .goal-description .goal-applicability .section-heading { margin: 0 0 0.5mm; font-size: 7.5pt; line-height: 1.1; }
+    .goal-applicability ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35mm; }
+    .goal-applicability li { color: #425875; font-size: 6.6pt; line-height: 1.12; }
+    .goal-applicability strong { color: #243956; }
+    .goal-applicability .applicability-more { font-style: italic; }
+    .goal-applicability > a { color: #075c9d; font-size: 6.2pt; font-weight: 700; }
+    .goal-relations { grid-area: relations; min-width: 0; min-height: 0; align-self: stretch; display: grid; align-content: start; gap: 1mm; }
+    .reference-list, .external-references ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(43mm, 1fr)); gap: 0.7mm; }
+    .reference-list a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.2mm 1mm;
+      padding: 0.55mm 1mm;
+      color: #074f8c;
+      border: 0.25mm solid #bdd5e8;
+      border-radius: 1.5mm;
+      text-decoration: none;
+      background: #f6fbff;
+      font-size: 7.2pt;
+      line-height: 1.08;
+    }
+    .reference-list a span:first-child { font-weight: 700; }
+    .reference-list a > span:first-child, .external-references li { overflow-wrap: anywhere; }
+    .reference-list a code { grid-column: 1; color: #52657d; font-size: 4.8pt; line-height: 1.05; }
+    .reference-page { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; font-size: 7pt; }
+    .empty-reference-list { margin: 0; color: #63728a; font-size: 7.5pt; }
+    .external-references li { color: #52657d; font-size: 6.5pt; line-height: 1.1; }
+    .external-references code { font-size: 4.8pt; }
+    .external-references a { color: #075c9d; text-decoration: underline; }
+    .goal-page--dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .reference-list a { padding: 0.4mm 0.7mm; font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .reference-list a code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-list a code { display: none; }
+    .goal-page--dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 0.4mm; }
+    .goal-page--dense-relations .external-references li { font-size: 6.1pt; line-height: 1.04; }
+    .goal-page--dense-relations .external-references code { font-size: 4.1pt; line-height: 1; }
+    .goal-page--dense-relations .reference-page { font-size: 5.8pt; }
+    .goal-page--very-dense-relations .reference-list { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .goal-relations { gap: 0.4mm; }
+    .goal-page--very-dense-relations .reference-list a { padding: 0.2mm 0.4mm; font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-list a code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references ul { grid-template-columns: repeat(auto-fit, minmax(25mm, 1fr)); gap: 0.3mm; }
+    .goal-page--very-dense-relations .external-references li { font-size: 4.5pt; line-height: 1; }
+    .goal-page--very-dense-relations .external-references code { font-size: 3.3pt; line-height: 1; }
+    .goal-page--very-dense-relations .section-heading--small { margin: 0.4mm 0 0.3mm; font-size: 6pt; line-height: 1; }
+    .goal-page--very-dense-relations .reference-page { font-size: 4.2pt; }
+    /* Keep the diagram, text and link identifiers intact when the description leaves little space. */
+    .goal-relations { container: relations / size; }
+    @container relations (max-height: 30mm) {
+      .goal-relations .section-heading { margin-bottom: 0; font-size: 8pt; }
+      .reference-list a { padding-block: 0.2mm; }
+    }
+    .goal-footer {
+      min-width: 0;
+      padding-top: 1mm;
+      border-top: 0.25mm solid #d6dee9;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 2mm;
+      align-items: center;
+      color: #5b6a80;
+      font-size: 5pt;
+    }
+    .goal-footer span { min-width: 0; overflow-wrap: anywhere; }
+    .goal-footer a { color: #075c9d; font-weight: 700; white-space: nowrap; }
+    @media print {
+      html, body { background: #fff; }
+      .front-matter-page,
+      .goal-page { margin: 0; overflow: hidden; }
+    }
+  </style>
+  
+</head>
+<body>
+<section class="front-matter-page cover-page" id="book-cover" data-front-matter-page="1" aria-labelledby="book-title">
+    <div class="cover-rule" aria-hidden="true"></div>
+    <p class="cover-kicker">Lernzielbuch</p>
+    <h1 id="book-title">Politik und Wirtschaft · Neu gefasste Lernziele, Teil 1</h1>
+    <p class="cover-view">Kanonische Kapitelsicht</p>
+    <dl class="cover-facts">
+      <div><dt>20 atomare Lernziele</dt><dd>1 Kapitel</dd></div>
+      <div><dt>curricular-atomic-v1</dt><dd><code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></dd></div>
+      <div class="cover-license"><dt>Lizenz</dt><dd>Offene Bildungsressource (OER) unter CC BY 4.0 (creativecommons.org/licenses/by/4.0): kostenlos nutzen, weitergeben und bearbeiten, auch kommerziell, mit Quellenangabe und Kennzeichnung von Änderungen. Das gilt für die Inhalte von SkillPilot; amtliche Originalquellen und Zitate behalten ihre eigenen Bedingungen.</dd></div>
+      <div class="cover-license"><dt>Quellenangabe</dt><dd>SkillPilot — Politik und Wirtschaft · Neu gefasste Lernziele, Teil 1, curricular-atomic-v1, skillpilot.com/lernzielbuch, CC BY 4.0</dd></div>
+      <div class="cover-license"><dt>Bilder</dt><dd>Die Visualisierungen sind KI-generiert und von SkillPilot kuratiert. Das ist eine Herkunftsangabe; soweit an den Bildern Rechte bestehen, gilt auch für sie CC BY 4.0.</dd></div>
+      <div class="cover-license"><dt>Offene Daten</dt><dd>Die Lehrplandaten liegen bearbeitbar als JSON vor: github.com/enpasos/skillpilot</dd></div>
+    </dl>
+    <a class="cover-contents-link" href="#contents">Zur Gliederung</a>
+    <footer class="front-matter-footer"><span>Vorspann 1 von 2</span></footer>
+  </section>
+<section class="front-matter-page contents-page" data-front-matter-page="2" aria-labelledby="contents">
+        <header class="contents-header">
+          <p class="contents-title" id="contents">Gliederung</p>
+          <p>Die Gliederung dient der Navigation. Die Lernzielseiten bleiben didaktisch nach ihren Voraussetzungen geordnet und bilden daher keine künstlichen Kapitelblöcke.</p>
+        </header>
+        <nav class="toc-tree" aria-label="Gliederung"><div class="toc-entry" style="--toc-depth:0" data-chapter-id="structure:politik-kurs-20261229-scope-all" data-chapter-depth="0">
+          <h2 class="toc-entry-heading" id="chapter-13e27e9b51a26754498a0beb" aria-label="Politik und Wirtschaft"><a href="#goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162"><span class="toc-entry-label">Politik&#160;<wbr>und&#160;<wbr>Wirtschaft</span></a></h2>
+          <span class="toc-entry-meta"><span>20 Lernziele</span><span>erste zugehörige Lernzielseite 1</span></span>
+        </div></nav>
+        <footer class="front-matter-footer">
+          <a href="#book-cover">Zum Titel</a>
+          <span>Vorspann 2 von 2</span>
+        </footer>
+      </section>
+<article class="goal-page" id="goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162" data-goal-id="d80a47af-dd6c-5d0b-8891-47ee98b3a162" data-page-number="1" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162-title"><a class="goal-self-link" href="#goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162">Den Schutz der Familie im Grundgesetz erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>d80a47af-dd6c-5d0b-8891-47ee98b3a162</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162-description-heading">
+        <p class="section-heading" id="goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann anhand von Artikel 6 des Grundgesetzes an einem Fall erklären, wie der Staat Familien schützen muss und welche Grenzen für staatliche Eingriffe gelten.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162-requires-heading">
+          <p class="section-heading" id="goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162-reverse-heading">
+          <p class="section-heading" id="goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-61e864a9-de2a-58b4-8952-32547495a76c" rel="noreferrer noopener"><span>Formen des Zusammenlebens vergleichen</span> <code>61e864a9-de2a-58b4-8952-32547495a76c</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-d80a47af-dd6c-5d0b-8891-47ee98b3a162-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-a3bc21d3-d4aa-5ab9-a4a5-03a2db07fe07" rel="noreferrer noopener"><span>Gesamtaufgabe Politik und Wirtschaft selbstständig bearbeiten</span> <code>a3bc21d3-d4aa-5ab9-a4a5-03a2db07fe07</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-4344cfe4-aca9-56c80-2660-c109c19ac881" rel="noreferrer noopener"><span>Familienpolitik nach Ziel und Wirkung beurteilen</span> <code>4344cfe4-aca9-56c80-2660-c109c19ac881</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 1 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:d1790e568eb5bd7fbac93ce3e132c2f95d614bc4de6d2fca11e3d5c824341219</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=d80a47af-dd6c-5d0b-8891-47ee98b3a162&amp;goalFingerprint=sha256%3Ad1790e568eb5bd7fbac93ce3e132c2f95d614bc4de6d2fca11e3d5c824341219&amp;pageFingerprint=sha256%3Ab8f9ac8b88560f05e739b4d5e991609ead7c9119e6544ecafeb1a9588acb5de8&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=1" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-6b96d30e-8289-5429-b785-fdeb56834f77" data-goal-id="6b96d30e-8289-5429-b785-fdeb56834f77" data-page-number="2" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-6b96d30e-8289-5429-b785-fdeb56834f77-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-6b96d30e-8289-5429-b785-fdeb56834f77-title"><a class="goal-self-link" href="#goal-6b96d30e-8289-5429-b785-fdeb56834f77">Einen Rollenkonflikt untersuchen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>6b96d30e-8289-5429-b785-fdeb56834f77</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-6b96d30e-8289-5429-b785-fdeb56834f77-description-heading">
+        <p class="section-heading" id="goal-6b96d30e-8289-5429-b785-fdeb56834f77-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an einem Fall herausarbeiten, wer welche Erwartungen an eine Person in einer oder mehreren sozialen Rollen hat, und begründen, wie diese Person mit widersprüchlichen Erwartungen umgehen kann.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-6b96d30e-8289-5429-b785-fdeb56834f77-requires-heading">
+          <p class="section-heading" id="goal-6b96d30e-8289-5429-b785-fdeb56834f77-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-6b96d30e-8289-5429-b785-fdeb56834f77-reverse-heading">
+          <p class="section-heading" id="goal-6b96d30e-8289-5429-b785-fdeb56834f77-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-6b96d30e-8289-5429-b785-fdeb56834f77-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-6b96d30e-8289-5429-b785-fdeb56834f77-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-b76a024a-55a6-5c77-85cd-b37ef10e5197" rel="noreferrer noopener"><span>Warum Politik und Wirtschaft? - Relevanz und Orientierung</span> <code>b76a024a-55a6-5c77-85cd-b37ef10e5197</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-6b96d30e-8289-5429-b785-fdeb56834f77-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-6b96d30e-8289-5429-b785-fdeb56834f77-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-54774c59-82ea-5f4f-a498-90b7502bd707" rel="noreferrer noopener"><span>Einen Konflikt untersuchen und friedlich regeln</span> <code>54774c59-82ea-5f4f-a498-90b7502bd707</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 2 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:efae5f956ca5fb95866a52341bf8baf343c91434b03a34d0328e55ca676075fd</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=6b96d30e-8289-5429-b785-fdeb56834f77&amp;goalFingerprint=sha256%3Aefae5f956ca5fb95866a52341bf8baf343c91434b03a34d0328e55ca676075fd&amp;pageFingerprint=sha256%3A5695307b19b197b43e51c2ff0f4dcf9264cfaa960db7f38d1267ba06bda06cbb&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=2" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad" data-goal-id="d44ccc5d-24db-5193-92ca-9dfe5cbc64ad" data-page-number="3" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad-title"><a class="goal-self-link" href="#goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad">Vorurteil und Diskriminierung unterscheiden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>d44ccc5d-24db-5193-92ca-9dfe5cbc64ad</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad-description-heading">
+        <p class="section-heading" id="goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in einer Szene ein Vorurteil von einer Diskriminierung unterscheiden, die Folgen für die betroffene Person erklären und daraus ableiten, welche Maßnahme in diesem Fall helfen kann und warum.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad-requires-heading">
+          <p class="section-heading" id="goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad-reverse-heading">
+          <p class="section-heading" id="goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-b76a024a-55a6-5c77-85cd-b37ef10e5197" rel="noreferrer noopener"><span>Warum Politik und Wirtschaft? - Relevanz und Orientierung</span> <code>b76a024a-55a6-5c77-85cd-b37ef10e5197</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-d44ccc5d-24db-5193-92ca-9dfe5cbc64ad-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-f3dbda53-44ec-55c8-b110-6377fa89ee7c" rel="noreferrer noopener"><span>Auswirkungen politischer Entscheidungen auf Jugendliche untersuchen</span> <code>f3dbda53-44ec-55c8-b110-6377fa89ee7c</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-57eb470b-04d8-5e69a-e26a-54d41ca0e721" rel="noreferrer noopener"><span>Benachteiligung im Berufsleben untersuchen</span> <code>57eb470b-04d8-5e69a-e26a-54d41ca0e721</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-deabe52e-f50e-51756-5e79-08cb323d1715" rel="noreferrer noopener"><span>Schutz vor Diskriminierung beurteilen</span> <code>deabe52e-f50e-51756-5e79-08cb323d1715</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 3 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:c48381fb378dcc257c8da06cd66a021234a82c9a9ee45e5ba29886c26a673d63</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=d44ccc5d-24db-5193-92ca-9dfe5cbc64ad&amp;goalFingerprint=sha256%3Ac48381fb378dcc257c8da06cd66a021234a82c9a9ee45e5ba29886c26a673d63&amp;pageFingerprint=sha256%3A7ba11fab860adf5c6dff088d4496762f02c1da5659229d2d9aef65eb1f01bcfa&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=3" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-b2d76b0d-cdb3-5f35-893f-896903d673db" data-goal-id="b2d76b0d-cdb3-5f35-893f-896903d673db" data-page-number="4" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-b2d76b0d-cdb3-5f35-893f-896903d673db-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-b2d76b0d-cdb3-5f35-893f-896903d673db-title"><a class="goal-self-link" href="#goal-b2d76b0d-cdb3-5f35-893f-896903d673db">Einen Kompromiss entwickeln und beurteilen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>b2d76b0d-cdb3-5f35-893f-896903d673db</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-b2d76b0d-cdb3-5f35-893f-896903d673db-description-heading">
+        <p class="section-heading" id="goal-b2d76b0d-cdb3-5f35-893f-896903d673db-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in einem Konflikt aus den Interessen der Beteiligten einen Kompromiss entwickeln und beurteilen, ob der Weg zur Einigung allen eine faire Mitsprache ermöglicht und der Kompromiss für alle tragbar ist.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-b2d76b0d-cdb3-5f35-893f-896903d673db-requires-heading">
+          <p class="section-heading" id="goal-b2d76b0d-cdb3-5f35-893f-896903d673db-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-b2d76b0d-cdb3-5f35-893f-896903d673db-reverse-heading">
+          <p class="section-heading" id="goal-b2d76b0d-cdb3-5f35-893f-896903d673db-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-b2d76b0d-cdb3-5f35-893f-896903d673db-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-b2d76b0d-cdb3-5f35-893f-896903d673db-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-54774c59-82ea-5f4f-a498-90b7502bd707" rel="noreferrer noopener"><span>Einen Konflikt untersuchen und friedlich regeln</span> <code>54774c59-82ea-5f4f-a498-90b7502bd707</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-b2d76b0d-cdb3-5f35-893f-896903d673db-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-b2d76b0d-cdb3-5f35-893f-896903d673db-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-f3dbda53-44ec-55c8-b110-6377fa89ee7c" rel="noreferrer noopener"><span>Auswirkungen politischer Entscheidungen auf Jugendliche untersuchen</span> <code>f3dbda53-44ec-55c8-b110-6377fa89ee7c</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-93735671-44c2-52fce-cefc-1aa9b93d7cc5" rel="noreferrer noopener"><span>Den Wert des Kompromisses beurteilen</span> <code>93735671-44c2-52fce-cefc-1aa9b93d7cc5</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-ba111c22-0e04-59cf-8462-92303b7703b8" rel="noreferrer noopener"><span>Einen Streit im Dialog zu einer Lösung führen</span> <code>ba111c22-0e04-59cf-8462-92303b7703b8</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 4 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:9075ff6aa5be0072a19dd48e8dbfa508f8ca109804b205774684b291c2d62835</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=b2d76b0d-cdb3-5f35-893f-896903d673db&amp;goalFingerprint=sha256%3A9075ff6aa5be0072a19dd48e8dbfa508f8ca109804b205774684b291c2d62835&amp;pageFingerprint=sha256%3A0b72c9006f341e01f1456107a07e9ea17103e0320995e6b09e6fd354977ed1c3&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=4" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c" data-goal-id="898b52c3-44c2-53d9-9c3b-9deb34696f5c" data-page-number="5" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c-title"><a class="goal-self-link" href="#goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c">Einen Antrag durch die Schule bringen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>898b52c3-44c2-53d9-9c3b-9deb34696f5c</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c-description-heading">
+        <p class="section-heading" id="goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann für ein schulisches Anliegen anhand der geltenden Regeln die Aufgaben von Klassenrat, Schülervertretung und Schulkonferenz bestimmen, den aussichtsreichsten Weg zu einem Beschluss begründen und dafür einen kurzen Antrag schreiben.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c-requires-heading">
+          <p class="section-heading" id="goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c-reverse-heading">
+          <p class="section-heading" id="goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-f750d9a2-b238-5a66-814d-42bd1f045255" rel="noreferrer noopener"><span>Rechte der Mitbestimmung unterscheiden</span> <code>f750d9a2-b238-5a66-814d-42bd1f045255</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-898b52c3-44c2-53d9-9c3b-9deb34696f5c-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-a3bc21d3-d4aa-5ab9-a4a5-03a2db07fe07" rel="noreferrer noopener"><span>Gesamtaufgabe Politik und Wirtschaft selbstständig bearbeiten</span> <code>a3bc21d3-d4aa-5ab9-a4a5-03a2db07fe07</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-68e8e6e1-e345-5f2a-893b-b6acda0e4c96" rel="noreferrer noopener"><span>Für ein Anliegen vor Ort einen Weg begründen</span> <code>68e8e6e1-e345-5f2a-893b-b6acda0e4c96</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 5 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:c9333faf6edb466b4ae1705d181331f2ff73d2663129f036b7a96bdfad115d6f</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=898b52c3-44c2-53d9-9c3b-9deb34696f5c&amp;goalFingerprint=sha256%3Ac9333faf6edb466b4ae1705d181331f2ff73d2663129f036b7a96bdfad115d6f&amp;pageFingerprint=sha256%3A1035ea9b891d795319f59a3f945d908bad756580cc37f9006515c744fdf2ebfa&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=5" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94" data-goal-id="ae6dc130-23d3-5024-90b4-1ad5d250fc94" data-page-number="6" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94-title"><a class="goal-self-link" href="#goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94">Aufgaben und Organe einer Gemeinde zuordnen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>ae6dc130-23d3-5024-90b4-1ad5d250fc94</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94-description-heading">
+        <p class="section-heading" id="goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an einem Vorhaben einer Gemeinde bestimmen, welchen Spielraum sie hat, weil die Aufgabe vorgeschrieben oder freiwillig ist, und erklären, wer die Entscheidung über diesen Spielraum vorbereitet, trifft und ausführt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94-requires-heading">
+          <p class="section-heading" id="goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94-reverse-heading">
+          <p class="section-heading" id="goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-be9a5a5c-8fd3-511a-98f4-5c0a003b03df"><span>Stimmen bei einer Kommunalwahl verteilen</span><code>be9a5a5c-8fd3-511a-98f4-5c0a003b03df</code><span class="reference-page">S. 7</span></a></li><li><a href="#goal-022c620f-fdb3-5814-a9b7-f18614130793"><span>Wege der Beteiligung vor Ort vergleichen</span><code>022c620f-fdb3-5814-a9b7-f18614130793</code><span class="reference-page">S. 8</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-b76a024a-55a6-5c77-85cd-b37ef10e5197" rel="noreferrer noopener"><span>Warum Politik und Wirtschaft? - Relevanz und Orientierung</span> <code>b76a024a-55a6-5c77-85cd-b37ef10e5197</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5" rel="noreferrer noopener"><span>Mit dem Haushalt einer Gemeinde argumentieren</span> <code>72ee9ef2-e298-5a0e-9ea6-f56815a3e8d5</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-0108e6fc-c68c-5d4c-b746-c71c402093a9" rel="noreferrer noopener"><span>Die passende Ebene für eine Entscheidung begründen</span> <code>0108e6fc-c68c-5d4c-b746-c71c402093a9</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 6 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:77b4e541f1b25ed47e37b1c7ea7617a669dcde2cd79e502aa90225fce67b1f73</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=ae6dc130-23d3-5024-90b4-1ad5d250fc94&amp;goalFingerprint=sha256%3A77b4e541f1b25ed47e37b1c7ea7617a669dcde2cd79e502aa90225fce67b1f73&amp;pageFingerprint=sha256%3A9e0e17d10e4fb387160d35d5e5af7d504a2792abdd8607ecb8ad9fcb8526573c&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=6" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-be9a5a5c-8fd3-511a-98f4-5c0a003b03df" data-goal-id="be9a5a5c-8fd3-511a-98f4-5c0a003b03df" data-page-number="7" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-be9a5a5c-8fd3-511a-98f4-5c0a003b03df-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-be9a5a5c-8fd3-511a-98f4-5c0a003b03df-title"><a class="goal-self-link" href="#goal-be9a5a5c-8fd3-511a-98f4-5c0a003b03df">Stimmen bei einer Kommunalwahl verteilen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>be9a5a5c-8fd3-511a-98f4-5c0a003b03df</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-be9a5a5c-8fd3-511a-98f4-5c0a003b03df-description-heading">
+        <p class="section-heading" id="goal-be9a5a5c-8fd3-511a-98f4-5c0a003b03df-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann einen Stimmzettel der Wahl eines Gemeindeorgans zuordnen, nach den zugehörigen Regeln seine Gültigkeit prüfen und erklären, wie mehrere Stimmen für eine Person und Stimmen für Personen verschiedener Listen die Wahlchancen der Kandidierenden und ihrer Listen beeinflussen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-be9a5a5c-8fd3-511a-98f4-5c0a003b03df-requires-heading">
+          <p class="section-heading" id="goal-be9a5a5c-8fd3-511a-98f4-5c0a003b03df-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94"><span>Aufgaben und Organe einer Gemeinde zuordnen</span><code>ae6dc130-23d3-5024-90b4-1ad5d250fc94</code><span class="reference-page">S. 6</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-be9a5a5c-8fd3-511a-98f4-5c0a003b03df-reverse-heading">
+          <p class="section-heading" id="goal-be9a5a5c-8fd3-511a-98f4-5c0a003b03df-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 7 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:2085433ed06d20ecb6243a7134d780b42bf8b63f86ac0635c7eb7f11868d71f3</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=be9a5a5c-8fd3-511a-98f4-5c0a003b03df&amp;goalFingerprint=sha256%3A2085433ed06d20ecb6243a7134d780b42bf8b63f86ac0635c7eb7f11868d71f3&amp;pageFingerprint=sha256%3A5d0cf103f34f04b828f008e25de409cbc79c81e16f3b0e7997836d4683c9df6c&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=7" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-022c620f-fdb3-5814-a9b7-f18614130793" data-goal-id="022c620f-fdb3-5814-a9b7-f18614130793" data-page-number="8" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-022c620f-fdb3-5814-a9b7-f18614130793-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-022c620f-fdb3-5814-a9b7-f18614130793-title"><a class="goal-self-link" href="#goal-022c620f-fdb3-5814-a9b7-f18614130793">Wege der Beteiligung vor Ort vergleichen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>022c620f-fdb3-5814-a9b7-f18614130793</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-022c620f-fdb3-5814-a9b7-f18614130793-description-heading">
+        <p class="section-heading" id="goal-022c620f-fdb3-5814-a9b7-f18614130793-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Jugendparlament, Bürgerinitiative, Bürgerbegehren und weitere örtliche Beteiligungswege anhand der geltenden Regeln danach vergleichen, wer mitwirken darf und ob und wozu der jeweilige Schritt die Gemeinde verpflichtet.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-022c620f-fdb3-5814-a9b7-f18614130793-requires-heading">
+          <p class="section-heading" id="goal-022c620f-fdb3-5814-a9b7-f18614130793-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-ae6dc130-23d3-5024-90b4-1ad5d250fc94"><span>Aufgaben und Organe einer Gemeinde zuordnen</span><code>ae6dc130-23d3-5024-90b4-1ad5d250fc94</code><span class="reference-page">S. 6</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-022c620f-fdb3-5814-a9b7-f18614130793-reverse-heading">
+          <p class="section-heading" id="goal-022c620f-fdb3-5814-a9b7-f18614130793-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-022c620f-fdb3-5814-a9b7-f18614130793-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-022c620f-fdb3-5814-a9b7-f18614130793-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-f3dbda53-44ec-55c8-b110-6377fa89ee7c" rel="noreferrer noopener"><span>Auswirkungen politischer Entscheidungen auf Jugendliche untersuchen</span> <code>f3dbda53-44ec-55c8-b110-6377fa89ee7c</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-68e8e6e1-e345-5f2a-893b-b6acda0e4c96" rel="noreferrer noopener"><span>Für ein Anliegen vor Ort einen Weg begründen</span> <code>68e8e6e1-e345-5f2a-893b-b6acda0e4c96</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-ae79bc8c-f44b-5a57-a779-27eb5c6b6623" rel="noreferrer noopener"><span>Partei, Verband und Initiative unterscheiden</span> <code>ae79bc8c-f44b-5a57-a779-27eb5c6b6623</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 8 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:b36ea651ce829675d544eff77d77b3a68a4a8899a1cf8832e52544c8789de8f0</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=022c620f-fdb3-5814-a9b7-f18614130793&amp;goalFingerprint=sha256%3Ab36ea651ce829675d544eff77d77b3a68a4a8899a1cf8832e52544c8789de8f0&amp;pageFingerprint=sha256%3A6a36015d182d68045dfa8096a7007007a1f8037db2722e1c642732cdc6cdd973&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=8" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-21575a88-37f1-5b45-bca9-9c7bac3057be" data-goal-id="21575a88-37f1-5b45-bca9-9c7bac3057be" data-page-number="9" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-21575a88-37f1-5b45-bca9-9c7bac3057be-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-21575a88-37f1-5b45-bca9-9c7bac3057be-title"><a class="goal-self-link" href="#goal-21575a88-37f1-5b45-bca9-9c7bac3057be">Die Auswahl von Nachrichten erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>21575a88-37f1-5b45-bca9-9c7bac3057be</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-21575a88-37f1-5b45-bca9-9c7bac3057be-description-heading">
+        <p class="section-heading" id="goal-21575a88-37f1-5b45-bca9-9c7bac3057be-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann anhand einer Liste möglicher Meldungen und der veröffentlichten Auswahl erklären, welche Merkmale bei der Auswahl eine Rolle gespielt haben können und wie Platzierung und Überschrift einem Thema Gewicht geben.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-21575a88-37f1-5b45-bca9-9c7bac3057be-requires-heading">
+          <p class="section-heading" id="goal-21575a88-37f1-5b45-bca9-9c7bac3057be-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-21575a88-37f1-5b45-bca9-9c7bac3057be-reverse-heading">
+          <p class="section-heading" id="goal-21575a88-37f1-5b45-bca9-9c7bac3057be-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-21575a88-37f1-5b45-bca9-9c7bac3057be-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-21575a88-37f1-5b45-bca9-9c7bac3057be-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-b76a024a-55a6-5c77-85cd-b37ef10e5197" rel="noreferrer noopener"><span>Warum Politik und Wirtschaft? - Relevanz und Orientierung</span> <code>b76a024a-55a6-5c77-85cd-b37ef10e5197</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-21575a88-37f1-5b45-bca9-9c7bac3057be-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-21575a88-37f1-5b45-bca9-9c7bac3057be-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-a3bc21d3-d4aa-5ab9-a4a5-03a2db07fe07" rel="noreferrer noopener"><span>Gesamtaufgabe Politik und Wirtschaft selbstständig bearbeiten</span> <code>a3bc21d3-d4aa-5ab9-a4a5-03a2db07fe07</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-a3385cdf-8d2d-5651-a36a-c1425a26f539" rel="noreferrer noopener"><span>Agenda-Setting und Framing untersuchen</span> <code>a3385cdf-8d2d-5651-a36a-c1425a26f539</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-7889e0d2-9b93-5943-bf47-8608d75a4b57" rel="noreferrer noopener"><span>Wirtschaftliche Interessen von Medien untersuchen</span> <code>7889e0d2-9b93-5943-bf47-8608d75a4b57</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 9 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:ecf68742374028ae5bf02ff397adc81d1fd9989325abfc29977ee4905e460eac</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=21575a88-37f1-5b45-bca9-9c7bac3057be&amp;goalFingerprint=sha256%3Aecf68742374028ae5bf02ff397adc81d1fd9989325abfc29977ee4905e460eac&amp;pageFingerprint=sha256%3Ab050aff45a327a23a4fc4df9a9a501af5523daa6e393f4247e307c2c20c6e2d9&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=9" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8" data-goal-id="3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8" data-page-number="10" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8-title"><a class="goal-self-link" href="#goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8">Eine Meldung auf ihre Belege prüfen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8-description-heading">
+        <p class="section-heading" id="goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Herkunft und Belege einer Meldung prüfen, die Meldung mit unabhängigen Quellen abgleichen und begründen, ob ihre Aussage zutrifft, falsch ist oder ungeklärt bleibt und ob eine Täuschungsabsicht belegt ist.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8-requires-heading">
+          <p class="section-heading" id="goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8-reverse-heading">
+          <p class="section-heading" id="goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d"><span>Eine belegte Antwort zusammenstellen</span><code>baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d</code><span class="reference-page">S. 17</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-adba0f32-4808-5d88-afee-cf795fe1c973" rel="noreferrer noopener"><span>Zwei Berichte über dasselbe Ereignis vergleichen</span> <code>adba0f32-4808-5d88-afee-cf795fe1c973</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-85a384c3-6b67-5a13-bb5b-a00e4b3d8718" rel="noreferrer noopener"><span>Desinformation erkennen und einordnen</span> <code>85a384c3-6b67-5a13-bb5b-a00e4b3d8718</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1" rel="noreferrer noopener"><span>Kriegsberichterstattung beurteilen</span> <code>9efd4a0b-d05c-5a37-f9a7-77e1c2f58be1</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 10 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:ecf13c2db8ce77a2514e915ee38cdb4f09107163b33a3409439064f66324d81c</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8&amp;goalFingerprint=sha256%3Aecf13c2db8ce77a2514e915ee38cdb4f09107163b33a3409439064f66324d81c&amp;pageFingerprint=sha256%3A4bc2eebd7616913debfc5f7ed2f33975f85edc0b628dd97fa6cbaca4dc446dfd&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=10" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-d4e412a1-f655-5eb8-be17-4534aea2fe77" data-goal-id="d4e412a1-f655-5eb8-be17-4534aea2fe77" data-page-number="11" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-d4e412a1-f655-5eb8-be17-4534aea2fe77-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-d4e412a1-f655-5eb8-be17-4534aea2fe77-title"><a class="goal-self-link" href="#goal-d4e412a1-f655-5eb8-be17-4534aea2fe77">Datenspuren einer Nutzung erschließen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>d4e412a1-f655-5eb8-be17-4534aea2fe77</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-d4e412a1-f655-5eb8-be17-4534aea2fe77-description-heading">
+        <p class="section-heading" id="goal-d4e412a1-f655-5eb8-be17-4534aea2fe77-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann aus einer Beschreibung erschließen, welche Daten bei einer Online-Aktivität über die handelnde Person und andere entstehen, und einen Beitrag oder eine Einstellung begründet so ändern, dass diese Daten besser geschützt sind.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-d4e412a1-f655-5eb8-be17-4534aea2fe77-requires-heading">
+          <p class="section-heading" id="goal-d4e412a1-f655-5eb8-be17-4534aea2fe77-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-d4e412a1-f655-5eb8-be17-4534aea2fe77-reverse-heading">
+          <p class="section-heading" id="goal-d4e412a1-f655-5eb8-be17-4534aea2fe77-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897"><span>Die Auswahl in einem Nachrichtenfeed erklären</span><code>a7156d91-0d2a-5fc7-89c5-8156f2c23897</code><span class="reference-page">S. 12</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-d4e412a1-f655-5eb8-be17-4534aea2fe77-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-d4e412a1-f655-5eb8-be17-4534aea2fe77-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-b76a024a-55a6-5c77-85cd-b37ef10e5197" rel="noreferrer noopener"><span>Warum Politik und Wirtschaft? - Relevanz und Orientierung</span> <code>b76a024a-55a6-5c77-85cd-b37ef10e5197</code></a></li></ul>
+    </section>
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 11 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:cfc5fd52aaf29561f702b064f790c2cc6c584df5ef62abb3dcae2aeffbc9e098</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=d4e412a1-f655-5eb8-be17-4534aea2fe77&amp;goalFingerprint=sha256%3Acfc5fd52aaf29561f702b064f790c2cc6c584df5ef62abb3dcae2aeffbc9e098&amp;pageFingerprint=sha256%3A202a17a59858d57a22971bc939de4c8bca140124356fe78e2df900121ec562c5&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=11" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897" data-goal-id="a7156d91-0d2a-5fc7-89c5-8156f2c23897" data-page-number="12" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897-title"><a class="goal-self-link" href="#goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897">Die Auswahl in einem Nachrichtenfeed erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>a7156d91-0d2a-5fc7-89c5-8156f2c23897</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897-description-heading">
+        <p class="section-heading" id="goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann anhand zweier beschriebener Feeds erklären, welche Interessen die automatische Auswahl von Beiträgen beeinflussen können, wie diese Auswahl den Eindruck von einem politischen Thema prägt und warum ein bestimmter Suchweg eine fehlende Sicht erschließen kann.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897-requires-heading">
+          <p class="section-heading" id="goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-d4e412a1-f655-5eb8-be17-4534aea2fe77"><span>Datenspuren einer Nutzung erschließen</span><code>d4e412a1-f655-5eb8-be17-4534aea2fe77</code><span class="reference-page">S. 11</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897-reverse-heading">
+          <p class="section-heading" id="goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-adba0f32-4808-5d88-afee-cf795fe1c973" rel="noreferrer noopener"><span>Zwei Berichte über dasselbe Ereignis vergleichen</span> <code>adba0f32-4808-5d88-afee-cf795fe1c973</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-a7156d91-0d2a-5fc7-89c5-8156f2c23897-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-af67874c-a538-5183-91b7-1b839f649ca6" rel="noreferrer noopener"><span>Politische Verantwortungsübernahme einüben</span> <code>af67874c-a538-5183-91b7-1b839f649ca6</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-cb1631e8-91eb-53cfe-9785-450ee178f7fa" rel="noreferrer noopener"><span>Extremismus an der Grundordnung messen</span> <code>cb1631e8-91eb-53cfe-9785-450ee178f7fa</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-85a384c3-6b67-5a13-bb5b-a00e4b3d8718" rel="noreferrer noopener"><span>Desinformation erkennen und einordnen</span> <code>85a384c3-6b67-5a13-bb5b-a00e4b3d8718</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-be347619-0bb5-5d6e4-9a1d-55e94157e866" rel="noreferrer noopener"><span>Den politischen Streit im Netz beurteilen</span> <code>be347619-0bb5-5d6e4-9a1d-55e94157e866</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 12 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:807596d932ac287382f9554ef61c2f2a20949194e1f6505b39e377cf2ce33ebd</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=a7156d91-0d2a-5fc7-89c5-8156f2c23897&amp;goalFingerprint=sha256%3A807596d932ac287382f9554ef61c2f2a20949194e1f6505b39e377cf2ce33ebd&amp;pageFingerprint=sha256%3Aa0b3baaed32ee40011aac1b2960a5b39cba688a5a831b54dade162fb76026408&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=12" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-46a478a7-268f-59b1-99d3-52608238d2e5" data-goal-id="46a478a7-268f-59b1-99d3-52608238d2e5" data-page-number="13" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-46a478a7-268f-59b1-99d3-52608238d2e5-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-46a478a7-268f-59b1-99d3-52608238d2e5-title"><a class="goal-self-link" href="#goal-46a478a7-268f-59b1-99d3-52608238d2e5">Kritik, Beleidigung und Cybermobbing unterscheiden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>46a478a7-268f-59b1-99d3-52608238d2e5</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-46a478a7-268f-59b1-99d3-52608238d2e5-description-heading">
+        <p class="section-heading" id="goal-46a478a7-268f-59b1-99d3-52608238d2e5-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann in einem Kommentarverlauf sachliche Kritik, Beleidigung und Cybermobbing unterscheiden, die Folgen für die Betroffenen erklären und damit begründen, wie Schreibende, Mitlesende und die Plattform reagieren sollten.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-46a478a7-268f-59b1-99d3-52608238d2e5-requires-heading">
+          <p class="section-heading" id="goal-46a478a7-268f-59b1-99d3-52608238d2e5-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-46a478a7-268f-59b1-99d3-52608238d2e5-reverse-heading">
+          <p class="section-heading" id="goal-46a478a7-268f-59b1-99d3-52608238d2e5-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-46a478a7-268f-59b1-99d3-52608238d2e5-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-46a478a7-268f-59b1-99d3-52608238d2e5-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-370219e2-fb56-53ed-8353-8fd565954419" rel="noreferrer noopener"><span>Toleranz und ihre Grenze begründen</span> <code>370219e2-fb56-53ed-8353-8fd565954419</code></a></li></ul>
+    </section>
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 13 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:f2f1bbf6373e2593ec6373254e04dc0fddfd4b932ab49d99383e8e9d1a3c23f6</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=46a478a7-268f-59b1-99d3-52608238d2e5&amp;goalFingerprint=sha256%3Af2f1bbf6373e2593ec6373254e04dc0fddfd4b932ab49d99383e8e9d1a3c23f6&amp;pageFingerprint=sha256%3A362d9c21682b5d2ace196ef1b4de215c5d522b0e04f4fff50fbc076a58322404&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=13" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-30157b81-78ff-5396-97d7-998e7c3cc49a" data-goal-id="30157b81-78ff-5396-97d7-998e7c3cc49a" data-page-number="14" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-30157b81-78ff-5396-97d7-998e7c3cc49a-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-30157b81-78ff-5396-97d7-998e7c3cc49a-title"><a class="goal-self-link" href="#goal-30157b81-78ff-5396-97d7-998e7c3cc49a">Rechte an Bildern und Werken beachten</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>30157b81-78ff-5396-97d7-998e7c3cc49a</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-30157b81-78ff-5396-97d7-998e7c3cc49a-description-heading">
+        <p class="section-heading" id="goal-30157b81-78ff-5396-97d7-998e7c3cc49a-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann prüfen, ob ein Onlinebeitrag das Recht am eigenen Bild oder Rechte an einem fremden Werk verletzt, und eine Fassung vorschlagen, die diese Rechte wahrt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-30157b81-78ff-5396-97d7-998e7c3cc49a-requires-heading">
+          <p class="section-heading" id="goal-30157b81-78ff-5396-97d7-998e7c3cc49a-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-30157b81-78ff-5396-97d7-998e7c3cc49a-reverse-heading">
+          <p class="section-heading" id="goal-30157b81-78ff-5396-97d7-998e7c3cc49a-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-30157b81-78ff-5396-97d7-998e7c3cc49a-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-30157b81-78ff-5396-97d7-998e7c3cc49a-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-b76a024a-55a6-5c77-85cd-b37ef10e5197" rel="noreferrer noopener"><span>Warum Politik und Wirtschaft? - Relevanz und Orientierung</span> <code>b76a024a-55a6-5c77-85cd-b37ef10e5197</code></a></li></ul>
+    </section>
+        
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 14 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:10bd5ed25919769a98730a6ac0a67c5f2e956c87a61e61f513d0ada3aa4054d6</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=30157b81-78ff-5396-97d7-998e7c3cc49a&amp;goalFingerprint=sha256%3A10bd5ed25919769a98730a6ac0a67c5f2e956c87a61e61f513d0ada3aa4054d6&amp;pageFingerprint=sha256%3A7d0720b48cca5a5f12aadba188f1540dd59ea37fb4b1f95c139bb4bddefd41f6&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=14" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-330f9d87-4df4-51f5-8482-092230699f8a" data-goal-id="330f9d87-4df4-51f5-8482-092230699f8a" data-page-number="15" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-330f9d87-4df4-51f5-8482-092230699f8a-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-330f9d87-4df4-51f5-8482-092230699f8a-title"><a class="goal-self-link" href="#goal-330f9d87-4df4-51f5-8482-092230699f8a">Eine kleine Umfrage planen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>330f9d87-4df4-51f5-8482-092230699f8a</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-330f9d87-4df4-51f5-8482-092230699f8a-description-heading">
+        <p class="section-heading" id="goal-330f9d87-4df4-51f5-8482-092230699f8a-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann zu einer Frage eine kleine Umfrage planen und begründen, wer befragt wird und wie man fragt, ohne die Antworten zu lenken.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-330f9d87-4df4-51f5-8482-092230699f8a-requires-heading">
+          <p class="section-heading" id="goal-330f9d87-4df4-51f5-8482-092230699f8a-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-330f9d87-4df4-51f5-8482-092230699f8a-reverse-heading">
+          <p class="section-heading" id="goal-330f9d87-4df4-51f5-8482-092230699f8a-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159"><span>Zahlen einer Umfrage lesen und prüfen</span><code>ee4ace68-9d2a-585f-b9a9-66da6cf06159</code><span class="reference-page">S. 16</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-330f9d87-4df4-51f5-8482-092230699f8a-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-330f9d87-4df4-51f5-8482-092230699f8a-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-b76a024a-55a6-5c77-85cd-b37ef10e5197" rel="noreferrer noopener"><span>Warum Politik und Wirtschaft? - Relevanz und Orientierung</span> <code>b76a024a-55a6-5c77-85cd-b37ef10e5197</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-330f9d87-4df4-51f5-8482-092230699f8a-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-330f9d87-4df4-51f5-8482-092230699f8a-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-241ac0b0-a8ff-5ff7-95ef-2e596dad469e" rel="noreferrer noopener"><span>Politisches in eigenen Lebensbereichen erkennen</span> <code>241ac0b0-a8ff-5ff7-95ef-2e596dad469e</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 15 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:4002d24af4eaa5617d2e18fc554cbde8b8656eb442b1ccde98a04cf6b6132adb</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=330f9d87-4df4-51f5-8482-092230699f8a&amp;goalFingerprint=sha256%3A4002d24af4eaa5617d2e18fc554cbde8b8656eb442b1ccde98a04cf6b6132adb&amp;pageFingerprint=sha256%3A546986d2d048f6027150063ff4a506c48e3053f3a4a1a30abeed885893468364&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=15" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159" data-goal-id="ee4ace68-9d2a-585f-b9a9-66da6cf06159" data-page-number="16" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159-title"><a class="goal-self-link" href="#goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159">Zahlen einer Umfrage lesen und prüfen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>ee4ace68-9d2a-585f-b9a9-66da6cf06159</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159-description-heading">
+        <p class="section-heading" id="goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann Ergebnisse einer Umfrage in Worte fassen, Prozent und Prozentpunkte unterscheiden und beurteilen, welche Schlüsse die Befragung zulässt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159-requires-heading">
+          <p class="section-heading" id="goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-330f9d87-4df4-51f5-8482-092230699f8a"><span>Eine kleine Umfrage planen</span><code>330f9d87-4df4-51f5-8482-092230699f8a</code><span class="reference-page">S. 15</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159-reverse-heading">
+          <p class="section-heading" id="goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d"><span>Eine belegte Antwort zusammenstellen</span><code>baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d</code><span class="reference-page">S. 17</span></a></li></ul>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-7bbce8b4-b33b-567c6-853c-ae5d53b7ac21" rel="noreferrer noopener"><span>Mit einer Theorie des Wertewandels erklären</span> <code>7bbce8b4-b33b-567c6-853c-ae5d53b7ac21</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-4e39faca-2dfa-5dde-b52a-05362398e187" rel="noreferrer noopener"><span>Wahlverhalten mit Modellen erklären</span> <code>4e39faca-2dfa-5dde-b52a-05362398e187</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-9b995268-c4f7-525a-958b-86ae168b43db" rel="noreferrer noopener"><span>Erwartungen Jugendlicher auswerten</span> <code>9b995268-c4f7-525a-958b-86ae168b43db</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 16 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:10cec58dbdac0ec9985a7c7f433bc1bff73a81aafa70a79c44060d2a1083cf9b</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=ee4ace68-9d2a-585f-b9a9-66da6cf06159&amp;goalFingerprint=sha256%3A10cec58dbdac0ec9985a7c7f433bc1bff73a81aafa70a79c44060d2a1083cf9b&amp;pageFingerprint=sha256%3Aa1c5acd33499cb4578db0ffc38a40c567e69a84d8ad2a899fa37a060ff7f9b0b&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=16" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d" data-goal-id="baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d" data-page-number="17" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d-title"><a class="goal-self-link" href="#goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d">Eine belegte Antwort zusammenstellen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d-description-heading">
+        <p class="section-heading" id="goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann zu einer politischen Streitfrage aus mehreren Quellen eine belegte Antwort zusammenstellen, kenntlich machen, woher jede Aussage stammt und was umstritten oder offen bleibt, und daraus nach einem genannten Maßstab ein eigenes Urteil begründen.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d-requires-heading">
+          <p class="section-heading" id="goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8"><span>Eine Meldung auf ihre Belege prüfen</span><code>3b521dab-04b9-5f5e-8e5d-5cf6cb97f7d8</code><span class="reference-page">S. 10</span></a></li><li><a href="#goal-ee4ace68-9d2a-585f-b9a9-66da6cf06159"><span>Zahlen einer Umfrage lesen und prüfen</span><code>ee4ace68-9d2a-585f-b9a9-66da6cf06159</code><span class="reference-page">S. 16</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d-reverse-heading">
+          <p class="section-heading" id="goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee" rel="noreferrer noopener"><span>Eine politische Frage eingrenzen und Quellen auswählen</span> <code>bf0f8cac-3fb9-5c50-ad93-bbb6e2241aee</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-f3dbda53-44ec-55c8-b110-6377fa89ee7c" rel="noreferrer noopener"><span>Auswirkungen politischer Entscheidungen auf Jugendliche untersuchen</span> <code>f3dbda53-44ec-55c8-b110-6377fa89ee7c</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-f250bce0-045e-59ee-b782-fae30e1ba695" rel="noreferrer noopener"><span>Ein politisches Organ vor Ort untersuchen</span> <code>f250bce0-045e-59ee-b782-fae30e1ba695</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 17 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:c673dfd13e15bcaa8e50669c0ddf9d10f3a5cc3850ee56a82629336754919ebc</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=baa8454f-7a5b-5aaa-8ec4-62d3f46d6b0d&amp;goalFingerprint=sha256%3Ac673dfd13e15bcaa8e50669c0ddf9d10f3a5cc3850ee56a82629336754919ebc&amp;pageFingerprint=sha256%3A94305213c7cc1b760a115de800986e551af172e0e81e695d120cac7dbafb6684&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=17" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-4b26d891-28cf-5ef8-bd84-35a125829ce1" data-goal-id="4b26d891-28cf-5ef8-bd84-35a125829ce1" data-page-number="18" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-4b26d891-28cf-5ef8-bd84-35a125829ce1-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-4b26d891-28cf-5ef8-bd84-35a125829ce1-title"><a class="goal-self-link" href="#goal-4b26d891-28cf-5ef8-bd84-35a125829ce1">Den Sinn eines Grundrechts erklären</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>4b26d891-28cf-5ef8-bd84-35a125829ce1</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-4b26d891-28cf-5ef8-bd84-35a125829ce1-description-heading">
+        <p class="section-heading" id="goal-4b26d891-28cf-5ef8-bd84-35a125829ce1-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an einem Grundrecht erklären, welche Freiheit oder Gleichheit es schützt, für wen es gilt und auf welche historische Erfahrung es antwortet.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-4b26d891-28cf-5ef8-bd84-35a125829ce1-requires-heading">
+          <p class="section-heading" id="goal-4b26d891-28cf-5ef8-bd84-35a125829ce1-requires-heading">Direkte Vorbedingungen</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        <section aria-labelledby="goal-4b26d891-28cf-5ef8-bd84-35a125829ce1-reverse-heading">
+          <p class="section-heading" id="goal-4b26d891-28cf-5ef8-bd84-35a125829ce1-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <ul class="reference-list"><li><a href="#goal-fd939b75-4122-543a-900f-e1f3b057eb29"><span>Ein Grundrecht auf einen Fall anwenden</span><code>fd939b75-4122-543a-900f-e1f3b057eb29</code><span class="reference-page">S. 19</span></a></li><li><a href="#goal-17890f31-69e8-597e-a76a-bfaeda5456f6"><span>Gleichheit vor dem Gesetz prüfen</span><code>17890f31-69e8-597e-a76a-bfaeda5456f6</code><span class="reference-page">S. 20</span></a></li></ul>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-4b26d891-28cf-5ef8-bd84-35a125829ce1-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-4b26d891-28cf-5ef8-bd84-35a125829ce1-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-b76a024a-55a6-5c77-85cd-b37ef10e5197" rel="noreferrer noopener"><span>Warum Politik und Wirtschaft? - Relevanz und Orientierung</span> <code>b76a024a-55a6-5c77-85cd-b37ef10e5197</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-4b26d891-28cf-5ef8-bd84-35a125829ce1-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-4b26d891-28cf-5ef8-bd84-35a125829ce1-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-021ff2a5-60b8-57d2-a511-53e168d62cb2" rel="noreferrer noopener"><span>Bedeutung demokratischer Werte historisch erschließen</span> <code>021ff2a5-60b8-57d2-a511-53e168d62cb2</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-b85d0941-c38b-566e-b46e-a9c1c52f5acf" rel="noreferrer noopener"><span>Regeln und Staatlichkeit mit einer Staatstheorie begründen</span> <code>b85d0941-c38b-566e-b46e-a9c1c52f5acf</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-d86fac32-f3f0-5cf6-bcb9-e067ac883d4d" rel="noreferrer noopener"><span>Demokratie und Diktatur unterscheiden</span> <code>d86fac32-f3f0-5cf6-bcb9-e067ac883d4d</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 18 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:a82d960b5dd028a2e0165e949524a8dc5dbae2d80f2215435e4934d40eeaa790</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=4b26d891-28cf-5ef8-bd84-35a125829ce1&amp;goalFingerprint=sha256%3Aa82d960b5dd028a2e0165e949524a8dc5dbae2d80f2215435e4934d40eeaa790&amp;pageFingerprint=sha256%3A6d69b3094c570939df9c87d9e19779bd1188f52a5fb9ecfc7e7b03275659f495&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=18" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-fd939b75-4122-543a-900f-e1f3b057eb29" data-goal-id="fd939b75-4122-543a-900f-e1f3b057eb29" data-page-number="19" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-fd939b75-4122-543a-900f-e1f3b057eb29-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-fd939b75-4122-543a-900f-e1f3b057eb29-title"><a class="goal-self-link" href="#goal-fd939b75-4122-543a-900f-e1f3b057eb29">Ein Grundrecht auf einen Fall anwenden</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>fd939b75-4122-543a-900f-e1f3b057eb29</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-fd939b75-4122-543a-900f-e1f3b057eb29-description-heading">
+        <p class="section-heading" id="goal-fd939b75-4122-543a-900f-e1f3b057eb29-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann mit dem Text des Grundgesetzes bestimmen, welches Grundrecht in einem Fall betroffen ist, und anhand der Fallangaben prüfen, ob der Staat es in der beschriebenen Weise einschränken darf.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-fd939b75-4122-543a-900f-e1f3b057eb29-requires-heading">
+          <p class="section-heading" id="goal-fd939b75-4122-543a-900f-e1f3b057eb29-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-4b26d891-28cf-5ef8-bd84-35a125829ce1"><span>Den Sinn eines Grundrechts erklären</span><code>4b26d891-28cf-5ef8-bd84-35a125829ce1</code><span class="reference-page">S. 18</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-fd939b75-4122-543a-900f-e1f3b057eb29-reverse-heading">
+          <p class="section-heading" id="goal-fd939b75-4122-543a-900f-e1f3b057eb29-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+    <section class="external-references" aria-labelledby="goal-fd939b75-4122-543a-900f-e1f3b057eb29-external-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-fd939b75-4122-543a-900f-e1f3b057eb29-external-prerequisites-heading">Vorbedingungen außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=605bdaf6-32d5-56fd-8d92-5a80c2fd2901&amp;edition=curricular-atomic-v1#goal-dae93971-726c-56e5-8044-19dbd40febf7" rel="noreferrer noopener"><span>Eine Rechtsnorm auf einen Fall anwenden</span> <code>dae93971-726c-56e5-8044-19dbd40febf7</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=605bdaf6-32d5-56fd-8d92-5a80c2fd2901&amp;edition=curricular-atomic-v1#goal-61da4203-44c1-5e60-8880-5e8a64943675" rel="noreferrer noopener"><span>Öffentlich-rechtliche Regelungen beurteilen</span> <code>61da4203-44c1-5e60-8880-5e8a64943675</code></a></li></ul>
+    </section>
+        
+    <section class="external-references" aria-labelledby="goal-fd939b75-4122-543a-900f-e1f3b057eb29-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-fd939b75-4122-543a-900f-e1f3b057eb29-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-20336e7f-a4f3-505e-9ff1-facd160f5acf" rel="noreferrer noopener"><span>Einen Grundrechtskonflikt abwägen</span> <code>20336e7f-a4f3-505e-9ff1-facd160f5acf</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-5fe19fe0-cca6-58d4c-9464-2717f76ba8c7" rel="noreferrer noopener"><span>Den Schutz der Demokratie begründen</span> <code>5fe19fe0-cca6-58d4c-9464-2717f76ba8c7</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-bdcf3853-8dff-5d29-a2fe-d5e3289f65c4" rel="noreferrer noopener"><span>Einen Eingriff in Grundrechte prüfen</span> <code>bdcf3853-8dff-5d29-a2fe-d5e3289f65c4</code></a></li><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-2ecbaa12-8500-5a38-88ba-3099afb9e4e2" rel="noreferrer noopener"><span>Grundrechtecharta und Grundgesetz unterscheiden</span> <code>2ecbaa12-8500-5a38-88ba-3099afb9e4e2</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 19 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:7a717181bf3c5bcd0528813a01d6cfd0a53faabda58c2e02b490f79e1f835e04</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=fd939b75-4122-543a-900f-e1f3b057eb29&amp;goalFingerprint=sha256%3A7a717181bf3c5bcd0528813a01d6cfd0a53faabda58c2e02b490f79e1f835e04&amp;pageFingerprint=sha256%3A95685e932907f1302d10ca67feb22ee67e006e2ae9b7187768a60e55831a8f03&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=19" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+<article class="goal-page" id="goal-17890f31-69e8-597e-a76a-bfaeda5456f6" data-goal-id="17890f31-69e8-597e-a76a-bfaeda5456f6" data-page-number="20" data-chapter-ids="structure:politik-kurs-20261229-scope-all" aria-labelledby="goal-17890f31-69e8-597e-a76a-bfaeda5456f6-title">
+    <header class="goal-header">
+      <h2 class="goal-title" id="goal-17890f31-69e8-597e-a76a-bfaeda5456f6-title"><a class="goal-self-link" href="#goal-17890f31-69e8-597e-a76a-bfaeda5456f6">Gleichheit vor dem Gesetz prüfen</a></h2>
+      <p class="goal-id"><span>Lernziel-ID</span> <code>17890f31-69e8-597e-a76a-bfaeda5456f6</code></p>
+      <nav class="breadcrumbs" aria-label="Themenpfad"><ol><li><a href="#chapter-13e27e9b51a26754498a0beb">Politik und Wirtschaft</a></li></ol></nav>
+    </header>
+    <div class="goal-body">
+      <figure class="goal-visualization goal-visualization--missing" role="img" aria-label="Für dieses Lernziel liegt keine Visualisierung vor.">
+        <div>Für dieses Lernziel liegt keine Visualisierung vor.</div>
+      </figure>
+      <section class="goal-description" aria-labelledby="goal-17890f31-69e8-597e-a76a-bfaeda5456f6-description-heading">
+        <p class="section-heading" id="goal-17890f31-69e8-597e-a76a-bfaeda5456f6-description-heading">Lernzielbeschreibung</p>
+        <p>Die lernende Person kann an zwei Fällen prüfen, ob der Staat Menschen in vergleichbaren Situationen unterschiedlich behandelt, und begründen, ob es dafür einen sachlichen Grund gibt.</p>
+        
+      </section>
+      <div class="goal-relations">
+        <section aria-labelledby="goal-17890f31-69e8-597e-a76a-bfaeda5456f6-requires-heading">
+          <p class="section-heading" id="goal-17890f31-69e8-597e-a76a-bfaeda5456f6-requires-heading">Direkte Vorbedingungen</p>
+          <ul class="reference-list"><li><a href="#goal-4b26d891-28cf-5ef8-bd84-35a125829ce1"><span>Den Sinn eines Grundrechts erklären</span><code>4b26d891-28cf-5ef8-bd84-35a125829ce1</code><span class="reference-page">S. 18</span></a></li></ul>
+        </section>
+        <section aria-labelledby="goal-17890f31-69e8-597e-a76a-bfaeda5456f6-reverse-heading">
+          <p class="section-heading" id="goal-17890f31-69e8-597e-a76a-bfaeda5456f6-reverse-heading">Wird direkt vorausgesetzt von</p>
+          <p class="empty-reference-list">Keine</p>
+        </section>
+        
+        
+    <section class="external-references" aria-labelledby="goal-17890f31-69e8-597e-a76a-bfaeda5456f6-external-reverse-prerequisites-heading">
+      <p class="section-heading section-heading--small" id="goal-17890f31-69e8-597e-a76a-bfaeda5456f6-external-reverse-prerequisites-heading">Direkt aufbauende Ziele außerhalb dieses Buchs</p>
+      <ul><li><a href="https://skillpilot.com/lernzielbuch?landscape=51b60137-46e8-5498-973e-ea38bb32f327&amp;edition=curricular-atomic-v1#goal-deabe52e-f50e-51756-5e79-08cb323d1715" rel="noreferrer noopener"><span>Schutz vor Diskriminierung beurteilen</span> <code>deabe52e-f50e-51756-5e79-08cb323d1715</code></a></li></ul>
+    </section>
+      </div>
+    </div>
+    <footer class="goal-footer">
+      <span>Lernzielseite 20 von 20</span>
+      <span>Buch-Digest <code>sha256:ff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400</code></span>
+      <span>Ziel-Fingerprint <code>sha256:868173bd06fb357cc2bb11a5fad97a90548e5993567b1ecac82b7dbb01651d4c</code></span>
+      <a href="https://skillpilot.com/lernziel-feedback?bookId=politik-kurs-20261229-v15-book&amp;edition=curricular-atomic-v1&amp;goalId=17890f31-69e8-597e-a76a-bfaeda5456f6&amp;goalFingerprint=sha256%3A868173bd06fb357cc2bb11a5fad97a90548e5993567b1ecac82b7dbb01651d4c&amp;pageFingerprint=sha256%3Aef484ab7305347618f29bb8173a62b285dfe7616f8615067409c0d34d0f7ad8d&amp;bookDigest=sha256%3Aff50ceb17e684a8b709cd821804366c762764ed0596031061c93fe1b74428400&amp;page=20" rel="noreferrer noopener">Feedback zu diesem Lernziel</a>
+    </footer>
+  </article>
+</body>
+</html>

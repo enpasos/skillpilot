@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:693c1dd4370f50a3811b121d70a4f9d57bd59e163be2dce65c9195e0a587bbed",
+  "reviewInputFingerprint": "sha256:f64aee92937439dcf1f7121baa7e108b4219fd6cc445a8af776e12e622d7fd7d",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "politik-kurs-20261229-v32-a",
+      "roundId": "politik-kurs-20261229-v32-first-pass-a",
+      "independenceGroupId": "politik-kurs-20261229-v32-independent-a",
+      "runIds": [
+        "politik-kurs-20261229-v32-first-pass-a.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::gpt-6.2-sol::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "politik-kurs-20261229-v32-b",
+      "roundId": "politik-kurs-20261229-v32-first-pass-b",
+      "independenceGroupId": "politik-kurs-20261229-v32-independent-b",
+      "runIds": [
+        "politik-kurs-20261229-v32-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::gpt-6.2-astra::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI Codex"
+    ],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+      "firstRecordId": "politik-kurs-20261229-v32-first-pass-a.batch-001-codex-3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+      "secondRecordId": "politik-kurs-20261229-v32-first-pass-b.batch-001-codex-3aaf5a80-607e-5ff4-ad2f-f4fd00cfea69",
+      "firstRunId": "politik-kurs-20261229-v32-first-pass-a.batch-001-codex",
+      "secondRunId": "politik-kurs-20261229-v32-first-pass-b.batch-001-codex",
+      "firstDecision": "revise",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}
