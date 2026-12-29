@@ -477,7 +477,7 @@ public class LearnerLearningPlanService {
                     if (aggregate != null && !alreadyRunning) aggregate.allowContinuation();
                 }
                 if (aggregate != null && activeGoalInProgress
-                        && landscapeId.equals(landscapeService.getLandscapeIdForGoal(activeGoalId))) {
+                        && learners.teachesGoal(skillpilotId, landscapeId, activeGoalId)) {
                     aggregate.markCurrent();
                 }
             }
@@ -718,8 +718,7 @@ public class LearnerLearningPlanService {
                 enabled && summary.nextEligibleGoal() != null && !"unit-assessment-choice-required".equals(summary.continueReason()),
                 summary.canContinue(),
                 activeGoalId != null && (plannedGoalIds.contains(activeGoalId)
-                        || plan.getLandscapeId().equals(
-                                landscapeService.getLandscapeIdForGoal(activeGoalId))),
+                        || learners.teachesGoal(skillpilotId, plan.getLandscapeId(), activeGoalId)),
                 scopeWithBlockage(skillpilotId,
                         scopeProgress(learningScope(skillpilotId, plan.getLandscapeId(), evaluation.blocks(), asOf, true),
                                 evaluation.blocks(), mastery,
@@ -1376,7 +1375,7 @@ public class LearnerLearningPlanService {
         List<ManualCoachCandidate> choices = manual.get();
         if (choices.isEmpty()) throw conflict("No current goal choices for the requested subject");
         List<String> focus = choices.stream().map(candidate -> candidate.goal().atomicGoalId())
-                .filter(id -> landscapeId.equals(landscapeService.getLandscapeIdForGoal(id)))
+                .filter(id -> learners.teachesGoal(skillpilotId, landscapeId, id))
                 .distinct().toList();
         if (focus.isEmpty()) {
             // A subject can have only foreign prerequisites on its frontier. Persist a target in the
@@ -1765,7 +1764,8 @@ public class LearnerLearningPlanService {
         plan.setCurriculumId(prepared.scope().curriculumId());
         plan.setScopeFingerprint(prepared.fingerprint());
         plan.setPlanLabel(prepared.planLabel());
-        if (NationalPlanHistory.tracks(plan.getLandscapeId())) {
+        if (NationalPlanHistory.tracks(plan.getLandscapeId(),
+                () -> learners.hasSharedTargets(plan.getLearner(), plan.getLandscapeId()))) {
             var previous = prepared.existing().map(learners::readPortableLearningPlanBlocks).orElse(List.of());
             NationalPlanHistory.update(plan, previous, prepared.blocks(), learners, objectMapper);
         }

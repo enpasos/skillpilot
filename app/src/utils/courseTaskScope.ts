@@ -19,6 +19,8 @@
  *   `release.courseLevel`, not `applicability`).
  * - A task that directly requires a task the course does not offer is not offered either, up to the fixpoint
  *   (`tasksOutsideCourse`). An understanding goal that requires such a task stays; the task does not come back.
+ * - A course can teach whole blocks of another subject. It decides their level itself, so their goals count as its own
+ *   and always belong to it.
  */
 import type { UiGoal } from '../goalTypes'
 import { splitFilterIds } from './goalFilters'
@@ -99,32 +101,37 @@ function directOwnAtoms(goal: CourseGoal, definitionOf: (reference: string) => C
  *
  * @param definitionOf the goal a reference names, also a qualified one (`landscapeId:goalId`); undefined when unknown
  * @param ownSubject whether a required atomic goal belongs to the task's own subject
+ * @param inCourse whether a goal belongs to the course
  */
 export function courseOffersGoal(goal: CourseGoal, course: CourseProfile | undefined,
-  definitionOf: (reference: string) => CourseGoal | undefined, ownSubject: (goal: CourseGoal) => boolean): boolean {
+  definitionOf: (reference: string) => CourseGoal | undefined, ownSubject: (goal: CourseGoal) => boolean,
+  inCourse: typeof goalInCourse = goalInCourse): boolean {
   if (!course || !isCourseRuleTask(goal)) return true
-  return directOwnAtoms(goal, definitionOf, ownSubject).every(required => goalInCourse(required, course))
+  return directOwnAtoms(goal, definitionOf, ownSubject).every(required => inCourse(required, course))
 }
 
 /**
  * The tasks of one subject's goals that the course does not offer, among those its course filter keeps: those the base
  * rule refuses (`courseOffersGoal`), and, until nothing changes, those that directly require such a task (within the own
  * subject, a required cluster read as its atomic goals). `goals` are the subject's own catalog goals; `otherGoals` may
- * add the goals of other subjects a requirement names (they are read, never checked).
+ * add the goals of other subjects a requirement names (they are read, never checked). `sharedGoals` are the goals and
+ * closing tasks of the whole blocks this course takes from another subject.
  */
 export function tasksOutsideCourse(goals: Iterable<CourseGoal>, course: CourseProfile | undefined,
-  otherGoals: Iterable<CourseGoal> = []): Set<string> {
+  otherGoals: Iterable<CourseGoal> = [], sharedGoals: Iterable<CourseGoal> = []): Set<string> {
   const outside = new Set<string>()
   if (!course) return outside
-  const own = new Map([...goals].map(goal => [goal.id, goal]))
+  const shared = new Map([...sharedGoals].map(goal => [goal.id, goal]))
+  const own = new Map([...[...goals].map(goal => [goal.id, goal] as const), ...shared])
+  const inCourse: typeof goalInCourse = (goal, profile) => shared.has(goal.id) || goalInCourse(goal, profile)
   const all = new Map([...otherGoals].map(goal => [goal.id, goal]))
   own.forEach((goal, id) => all.set(id, goal))
   const definitionOf = (reference: string) => all.get(reference)
     ?? (reference.includes(':') ? all.get(reference.slice(reference.lastIndexOf(':') + 1)) : undefined)
   const ownSubject = (required: CourseGoal) => own.has(required.id)
-  const tasks = [...own.values()].filter(goal => isCourseRuleTask(goal) && goalInCourse(goal, course))
+  const tasks = [...own.values()].filter(goal => isCourseRuleTask(goal) && inCourse(goal, course))
   for (const task of tasks) {
-    if (!courseOffersGoal(task, course, definitionOf, ownSubject)) outside.add(task.id)
+    if (!courseOffersGoal(task, course, definitionOf, ownSubject, inCourse)) outside.add(task.id)
   }
   for (let grown = outside.size > 0; grown;) {
     grown = false

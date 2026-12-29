@@ -1491,19 +1491,27 @@ export const applyPersonalCurriculumProjection = (
   // unplaced and collapses into one flat preparation branch.
   const displayedRoots = displayedRootsNow()
   const fullPlanRoot = displayedRoots[0]
-  const seen = new Set<string>()
-  const visit = (goal: UiGoal) => {
-    if (seen.has(goal.id)) return
-    seen.add(goal.id)
-    goal.contains = goal.contains.filter((childId) => {
-      const child = goalById.get(childId)
-      if (!child || seen.has(childId)) return false
-      visit(child)
-      return true
-    })
+  // A course can teach whole blocks of another subject. With both subjects chosen, each shows them in its own
+  // tree, so a goal has one place per subject root, not one in the whole plan.
+  const placed = new Set<string>()
+  const placeSubject = (root: UiGoal) => {
+    const inSubject = new Set<string>()
+    const visit = (goal: UiGoal) => {
+      inSubject.add(goal.id)
+      placed.add(goal.id)
+      goal.contains = goal.contains.filter((childId) => {
+        const child = goalById.get(childId)
+        if (!child || inSubject.has(childId)) return false
+        if (!child.tags?.includes(ROOT_TAG)) visit(child)
+        else if (placed.has(childId)) return false
+        else placeSubject(child)
+        return true
+      })
+    }
+    visit(root)
   }
-  displayedRoots.forEach(visit)
-  const unplacedTargetIds = [...targetIds].filter((goalId) => !seen.has(goalId)).sort()
+  displayedRoots.forEach((root) => { if (!placed.has(root.id)) placeSubject(root) })
+  const unplacedTargetIds = [...targetIds].filter((goalId) => !placed.has(goalId)).sort()
   if (unplacedTargetIds.length === 0) return result
 
   const unplacedIds = new Set(unplacedTargetIds)

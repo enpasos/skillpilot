@@ -170,8 +170,12 @@ follow with the lessons.
 **A block can belong to two courses.** The second course names it only by `id`, `from`, `term` and `level`. Idea,
 question, goals and closing task always come from the course that owns it and are never copied. It is reviewed once, where
 it was built, and its result counts in both courses. Only whole blocks are shared. `replacesGoalIds` in a block names the
-goals of another subject that this block teaches by goals of its own, so they need no second place. The program comes
-before the views: today the backend leaves goals of another subject out of plan and coach.
+goals of another subject that this block teaches by goals of its own, so they need no second place. Backend and Cockpit
+know shared blocks since 29 December 2026: a goal belongs to every subject whose course names it as a target, so the
+block stands in both trees and both plans and counts once. Where the view of a Land leaves the block out of its own
+subject, its goals count only in the second course. The views of Politics and Economics follow with the lessons.
+A view names a goal of another subject as a target only as part of a whole shared block; every other one is a
+preparation (`prerequisiteOnly`, rule `CPV-219`).
 
 There are no KMK education standards for these two subjects. In both, the KMK examination requirements (EPA), the KMK
 documents for the subject, the basic level of the Hessian core curriculum of 2024 and the topics that the Länder share
@@ -4614,7 +4618,10 @@ hold the learning place of a goal of another subject: a Mathematics
 preparation in a Physics topic, or the "Notwendige Grundlagen" of a phase. Two
 rules follow. First, the complete selection of a section is the counted goals
 of the plan's subject under it; a goal of another subject there belongs to the
-plan of its own subject and is left out. Before, one such goal refused the
+plan of its own subject and is left out. Since 29 December 2026 the goals of a
+whole block that the course shares with another subject count as goals of the
+plan's subject (`TeachingSubjects`); the rule stays for single preparations.
+Before, one such goal refused the
 whole section (HTTP 400), with and without Mathematics in the Personal
 Curriculum. Measured on `main` over the 80 Physics views a learner scope
 resolves to: 808 of 3,955 sections could not be selected, among them the
