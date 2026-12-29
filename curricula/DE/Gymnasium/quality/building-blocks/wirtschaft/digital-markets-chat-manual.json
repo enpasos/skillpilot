@@ -1,0 +1,894 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "180bbcd7-66ba-5e65-95ca-417e21a76e88",
+ "label": "digital-markets",
+ "title": "Digitale Märkte",
+ "taskId": "78c46851-3025-57b0-a0fb-c5634516daf7",
+ "contentSha256": "sha256:22a63668faff15947c988b43bfd568ec65503df68c39eae0617768ca45226e47",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:f2bce0725a333966c9daa432f289b1f9d4c892cdacf23154e3371c4d3089b282",
+   "sha256": "sha256:5afc9385b4e1b526039f21c473542940997a6b6eea15ae9ffc9d4535aa960335",
+   "bytes": 834834,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 41,
+   "firstGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 40
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+     "completed": true,
+     "turn": 47,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 43,
+   "conversation": 7,
+   "stoppedAtGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 44,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "78c46851-3025-57b0-a0fb-c5634516daf7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c909950e4e32db32e08494b35238d04ffcf6ebfe1339a6e262543f2d062f5eed",
+    "rubricRevision": "sha256:7b8134cea149dd1fd1093b7975d13ff749d7445f709ac71d06ed929254bdd572",
+    "fingerprint": "sha256:3fff2d216339a5a0ee848d6a385b715a2fae69f42d978a648d1a09a158255fb7",
+    "passedAt": "2026-12-28T22:06:03.677364Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 49,
+   "taskCoverage": 1,
+   "handedInTurn": 50,
+   "evaluatedInTurn": 50,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 50,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 50,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c909950e4e32db32e08494b35238d04ffcf6ebfe1339a6e262543f2d062f5eed",
+    "rubricRevision": "sha256:7b8134cea149dd1fd1093b7975d13ff749d7445f709ac71d06ed929254bdd572",
+    "fingerprint": "sha256:3fff2d216339a5a0ee848d6a385b715a2fae69f42d978a648d1a09a158255fb7",
+    "passedAt": "2026-12-28T22:06:03.677364Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+   "toTitle": "Ordnungs- und Prozesspolitik zuordnen",
+   "to": {
+    "block": "how-much-should-the-state-intervene",
+    "unitId": "0d5b7948-4e59-5558-b221-ac16f2a51569"
+   },
+   "turn": 51,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 40,
+   "goalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 49,
+   "goalId": "78c46851-3025-57b0-a0fb-c5634516daf7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 51,
+   "goalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:04:01.861Z",
+   "endedAt": "2026-12-28T22:04:20.743Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:04:21.334Z",
+   "endedAt": "2026-12-28T22:06:23.215Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4c185dbe-5c0b-510e-ba67-58c371b6faa6": "Marktmacht digitaler Plattformen erklären und eine Regel dagegen beurteilen",
+  "78c46851-3025-57b0-a0fb-c5634516daf7": "Ferienwohnungen an der Modellküste",
+  "72484041-560f-5ff2-a565-f2edf7464fec": "Ordnungs- und Prozesspolitik zuordnen",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat",
+  "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2": "Unternehmensziele aus Sicht verschiedener Interessengruppen untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.5196,
+  "learnerUsd": 0.0973,
+  "totalUsd": 0.6169
+ },
+ "startedAt": "2026-12-28T22:04:01.861Z",
+ "finishedAt": "2026-12-28T22:06:23.215Z",
+ "transcript": [
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Marktmacht digitaler Plattformen erklären und eine Regel dagegen beurteilen**\n\nNach den Fernbussen geht es jetzt um digitale Märkte. Die Leitfrage lautet: Warum bleiben fast alle bei einem Anbieter, obwohl der andere nur einen Klick entfernt ist?\n\n**Die Idee an einem erfundenen Beispiel:** Die Suchmaschine Suchstern hat viel mehr Nutzer als die Konkurrentin Fundort.\n\n- **Netzwerkeffekt:** Ein Dienst wird wertvoller, weil mehr Menschen ihn nutzen. *Direkt* ist der Effekt, wenn die eigene Gruppe profitiert, etwa Mitspieler in einem Onlinespiel. *Indirekt* ist er, wenn eine andere Gruppe profitiert, etwa Werbekunden von vielen Suchenden.\n- **Daten:** Mehr Klicks zeigen besser, welche Treffer passen.\n- **Geld:** Werbeerlöse finanzieren bessere Technik und die Voreinstellung auf Handys.\n\nSo kann sich ein Kreislauf bilden, der den Großen stärkt. Eine Regel dagegen prüfst du mit vier Fragen: Trifft sie eine Ursache oder nur eine Folge? Was ändert sich für die Konkurrenz? Was bleibt? Welche Nebenfolgen drohen?\n\n### Zwei Messenger und eine neue Regel\n\nIn Modellland gibt es zwei Messenger, also Apps zum Schreiben von Nachrichten. Beide sind für die Nutzer kostenlos und können gleich viel. Nachrichten von einer App zur anderen sind nicht möglich. Alle Zahlen sind erfunden.\n\n| | Plausch | Brise |\n|---|---|---|\n| Nutzer | 80 000 | 5 000 |\n| Werbenachrichten je Nutzer im Monat | 10 | 10 |\n| Erlös je Werbenachricht | 0,05 Euro | 0,02 Euro |\n\nFirmen zahlen für die Werbenachrichten. Bei Plausch zahlen sie mehr, weil Plausch aus vielen Reaktionen gelernt hat, wer sich wofür interessiert. Emil hat 40 Kontakte. Davon nutzen 38 Plausch und 5 Brise, einige nutzen beide.\n\n**a)** Erkläre an Emil, warum Plausch für ihn wertvoller ist als Brise. Ist dieser Netzwerkeffekt direkt oder indirekt?\n\n**b)** Berechne den Werbeerlös beider Messenger im Monat. Berechne auch, was Plausch bei nur 0,02 Euro je Werbenachricht einnehmen würde. Erkläre damit, was die Daten zum Vorsprung beitragen.\n\n**c)** Jemand sagt: „Beide Apps kosten nichts. Also kann Emil jederzeit wechseln, und Plausch hat keine Marktmacht.“ Finde den Denkfehler.\n\n**d)** Zwei Regeln wurden vorgeschlagen, eine wurde eingeführt.\n\n- **Regel Austausch:** Plausch muss Nachrichten von und zu anderen Messengern möglich machen.\n- **Regel Werbung:** Plausch darf jedem Nutzer höchstens 5 Werbenachrichten im Monat schicken.\n\nNach einem Jahr nutzen viele nur noch Brise. Eine von ihnen sagt: „Ich kann sogar meiner Freundin schreiben, die nur Plausch nutzt.“ Erschließe, welche Regel eingeführt wurde. Beurteile dann, ob sie den Wettbewerb stärkt. Nenne einen Grund dafür und einen Grund dagegen und wäge ab.\n\nVersuch es gern direkt, oder frag nach, wenn an der Idee etwas unklar ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72484041-560f-5ff2-a565-f2edf7464fec"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Marktmacht digitaler Plattformen erklären und eine Regel dagegen beurteilen**\n\nDazu ein Fall mit erfundenen Zahlen. Tara richtet in Modellland ihr neues Handy ein. Die Suchmaschine **Suchstern** ist voreingestellt, die Konkurrentin **Fundort** ist nur einen Klick entfernt. Beide sind für Tara kostenlos, das Geld kommt von Werbekunden.\n\n| im Monat | Suchstern | Fundort |\n|---|---|---|\n| alle Suchen | 90.000.000 | 1.000.000 |\n| Suchen nach einem seltenen Ersatzteil | 900 | 10 |\n| Werbeerlös | 1.800.000 € | 20.000 € |\n\nEin besseres Suchprogramm kostet 100.000 € im Monat, egal wie viele Menschen es nutzen.\n\nJemand sagt: *„Der Wechsel kostet nur einen Klick, also hat Suchstern keine Marktmacht.“*\n\n**Was übersieht diese Person?** Überlege, was die vielen Suchenden, ihre Daten und das Werbegeld jeweils für Suchstern bewirken.\n\nEine erste Vermutung in eigenen Worten reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72484041-560f-5ff2-a565-f2edf7464fec"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Der Klick kostet zwar nichts, aber Suchstern hat durch die vielen Suchen viel mehr Daten, gerade bei seltenen Sachen wie dem Ersatzteil (900 statt 10), und kann damit bessere Treffer liefern, sodass noch mehr Leute bleiben. Außerdem verdient Suchstern 1,8 Mio. € und kann die 100.000 € für die Verbesserung leicht bezahlen, Fundort mit 20.000 € Erlös aber nicht.",
+   "coach": [
+    "Das trifft zwei wichtige Ursachen. Mehr Suchen liefern mehr Hinweise, welche Treffer passen, besonders bei seltenen Anfragen. Und Suchstern kann die 100.000 € aus seinem Erlös bezahlen, Fundort mit 20.000 € nicht. Beides verstärkt sich gegenseitig: bessere Treffer, mehr Suchende, noch mehr Daten und Geld.\n\nOffen ist noch die Seite, von der das Geld kommt: die **Werbekunden**.\n\n1. Warum ist Suchstern für eine Firma, die Anzeigen schalten will, wertvoller als Fundort? Ist das ein **direkter** oder ein **indirekter Netzwerkeffekt**? (Ein Netzwerkeffekt heißt: Ein Dienst wird wertvoller, weil mehr Menschen ihn nutzen.)\n2. Woran könnte eine solche Firma merken, dass Suchstern **Marktmacht** hat?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Marktmacht digitaler Plattformen erklären und eine Regel dagegen beurteilen**\n\nFangen wir mit einem Fall an. Firmen und Zahlen sind erfunden.\n\nTara richtet in Modellland ihr neues Handy ein. Die Suchmaschine **Suchstern** ist schon voreingestellt. Die Konkurrentin **Fundort** ist nur einen Klick entfernt. Beide kosten Tara nichts, das Geld kommt von Firmen, die für Anzeigen zahlen. Trotzdem bleiben fast alle bei Suchstern.\n\n| im Monat | Suchstern | Fundort |\n|---|---|---|\n| alle Suchen | 90 000 000 | 1 000 000 |\n| Suchen nach einem seltenen Ersatzteil | 900 | 10 |\n| Werbeerlös | 1 800 000 Euro | 20 000 Euro |\n\nEin besseres Suchprogramm zu betreiben kostet 100 000 Euro im Monat, egal wie viele Menschen es nutzen.\n\n**Was meinst du: Warum hat es Fundort so schwer, obwohl der Wechsel nur einen Klick kostet?**\n\nSchreib einfach deine erste Idee, sie muss nicht vollständig sein. Du kannst zum Beispiel auf die Daten, das Geld oder die Voreinstellung schauen. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72484041-560f-5ff2-a565-f2edf7464fec"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Suchstern hat durch die vielen Suchen viel mehr Daten und kann damit bessere Treffer liefern, gerade bei seltenen Sachen wie dem Ersatzteil (900 gegen 10 Suchen). Dazu kommt, dass die meisten die Voreinstellung einfach lassen, und Fundort verdient mit so wenig Werbeerlös (20 000 Euro) nicht mal die 100 000 Euro für ein besseres Suchprogramm.",
+   "coach": [
+    "Das ist eine starke erste Idee. Du hast drei Dinge richtig verknüpft:\n\n- **Daten:** Mehr Suchen liefern mehr Hinweise, welche Treffer passen, vor allem bei seltenen Anfragen.\n- **Voreinstellung:** Wer sie nicht ändert, bleibt bei Suchstern.\n- **Geld:** Fundorts Erlös deckt die 100 000 Euro nicht, Suchsterns Erlös liegt weit darüber.\n\nEine Gruppe fehlt noch: die **Werbekunden**. Dafür brauchst du einen Begriff. Ein **Netzwerkeffekt** bedeutet, dass ein Dienst wertvoller wird, weil mehr Menschen ihn nutzen. Er ist **direkt**, wenn die eigene Gruppe davon profitiert, etwa Mitspieler in einem Onlinespiel. Er ist **indirekt**, wenn die vielen Nutzer einer *anderen* Gruppe nützen.\n\n**Erkläre damit:**\n\n1. Wo steckt bei Suchstern ein Netzwerkeffekt, und ist er direkt oder indirekt?\n2. Wie wird daraus ein Kreislauf, der Suchsterns Vorsprung immer weiter vergrößert?\n3. Woran könnte eine Firma, die Anzeigen schaltet, merken, dass Suchstern **Marktmacht** hat?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Netzwerkeffekt:** Er ist vor allem **indirekt**. Je mehr Menschen bei Suchstern suchen (90 000 000 gegen 1 000 000, also 90-mal so viele), desto attraktiver ist Suchstern für die Werbekunden, weil ihre Anzeigen mehr Leute erreichen. Die nützen also einer *anderen* Gruppe.\n\nDass die Treffer durch mehr Suchen besser werden, hilft auch den Suchenden selbst. Ich würde das als eine Art direkten Effekt sehen, weil es die eigene Gruppe ist. Ich bin aber unsicher, ob man das so nennt, weil es eigentlich über die Daten läuft.\n\n**2. Kreislauf:** Mehr Suchende → mehr Daten → bessere Treffer → noch mehr Suchende. Außerdem: mehr Suchende → mehr Werbekunden → mehr Werbeerlös → mehr Geld für ein besseres Suchprogramm → noch mehr Suchende.\n\nKurz nachgerechnet: Suchstern bleiben 1 800 000 − 100 000 = 1 700 000 Euro. Bei Fundort wären es 20 000 − 100 000 = −80 000 Euro im Monat. Fundort kann also nicht aufholen.\n\n**3. Marktmacht:** Die Firma merkt es daran, dass Suchstern die Anzeigenpreise erhöhen oder die Bedingungen verschlechtern kann und sie trotzdem bleibt, weil sie woanders kaum Leute erreicht. Pro Suche nehmen beide gerade gleich viel ein (1 800 000 : 90 000 000 = 0,02 Euro und 20 000 : 1 000 000 = 0,02 Euro). An den Zahlen sieht man also noch nicht, dass Suchstern schon mehr verlangt. Dafür müsste man schauen, ob die Preise steigen, ohne dass Kunden abspringen.",
+   "coach": [
+    "Das sitzt: indirekter Netzwerkeffekt, beide Kreisläufe und ein gutes Merkmal für Marktmacht. Stark ist auch, dass du siehst, was die Zahlen *nicht* zeigen: Beide nehmen 0,02 Euro pro Suche ein, ein höherer Preis ist damit nicht belegt.\n\n**Zu deiner Unsicherheit:** Deine Vorsicht ist berechtigt. Suchende profitieren hier von anderen Suchenden, also von der eigenen Gruppe. Weil das über die Daten läuft, spricht man oft von einem **datenbasierten Netzwerkeffekt**. „Direkt“ im klassischen Sinn meint eher Fälle wie beim Onlinespiel, wo die anderen selbst den Nutzen ausmachen. Deine Begründung trägt also, du solltest nur den Weg über die Daten dazusagen.\n\n**Jetzt das Urteil über eine Regel.** Die Regierung von Modellland schlägt vor:\n\n> Suchstern muss Fundort regelmäßig seine Suchdaten geben, und zwar so, dass man daraus keine einzelne Person erkennen kann.\n\n**Würdest du diese Regel einführen?** Begründe dein Urteil und gehe dabei auf drei Dinge ein:\n\n1. An welcher Ursache von Suchsterns Marktmacht setzt sie an, und was lässt sie unberührt?\n2. Wird der Wettbewerb dadurch voraussichtlich stärker? Was spricht dagegen oder könnte schiefgehen?\n3. Was müsste man über Modellland herausfinden, bei dem sich dein Urteil ändern würde?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja, ich würde die Regel einführen, aber nur zusammen mit etwas gegen die Voreinstellung und mit Kontrolle beim Datenschutz.\n\n**1. Wo sie ansetzt:** Sie setzt beim Datenvorsprung an. Fundort bekäme Hinweise, welche Treffer passen, vor allem bei seltenen Suchen wie dem Ersatzteil (bisher 10 statt 900 im Monat). Damit wird der Kreislauf \"mehr Suchende → mehr Daten → bessere Treffer\" schwächer. Unberührt bleiben die Voreinstellung und der Werbekreislauf, weil die Werbekunden weiter dorthin gehen, wo die meisten suchen.\n\n**2. Wird der Wettbewerb stärker?** Ich glaube ja, aber eher langsam und nicht sicher. Dagegen spricht:\n- Auch mit besseren Treffern wechseln viele vielleicht nicht, weil Suchstern voreingestellt ist und sie daran gewöhnt sind.\n- Fundort muss trotzdem die 100 000 Euro im Monat bezahlen, hat aber bisher nur 20 000 Euro Erlös. Es fehlen also 80 000 Euro, die erst mal jemand vorstrecken müsste. Bei 0,02 Euro pro Suche bräuchte Fundort 100 000 : 0,02 = 5 000 000 Suchen, also fünfmal so viele wie jetzt.\n- Wenn man die Personen nicht erkennen darf, muss man vielleicht seltene Suchen weglassen. Dann fehlen gerade die Daten, die Fundort am meisten braucht.\n- Suchstern könnte weniger in Verbesserungen investieren, weil die Konkurrenz davon mitprofitiert.\n\n**3. Wann sich mein Urteil ändern würde:** Ich müsste herausfinden, warum die Leute bei Suchstern bleiben. Wenn man zum Beispiel beim Einrichten selbst eine Suchmaschine auswählen lässt und dann viele Fundort nehmen, obwohl die Treffer gleich sind, liegt es vor allem an der Voreinstellung. Dann würde ich lieber nur diese Auswahl vorschreiben statt die Datenweitergabe. Ich wäre auch gegen die Regel, wenn sich Personen trotz Anonymisierung wiedererkennen lassen.",
+   "coach": [
+    "**Du hast das Lernziel erreicht, und es ist als gemeistert gespeichert.**\n\n- **Ursachen:** Du hast Netzwerkeffekt, Daten und Werbeerlös zu zwei Kreisläufen verbunden.\n- **Regel:** Du hast erkannt, dass sie nur beim Datenvorsprung ansetzt und Voreinstellung und Werbekreislauf unberührt lässt.\n- **Abwägung:** Besonders gut ist dein Test mit der Auswahl beim Einrichten. Er zeigt, welche Beobachtung dein Urteil ändern würde.\n\nEin kleiner Zusatz zu deiner Rechnung: Die 5 000 000 Suchen gelten nur, wenn der Erlös pro Suche bei 0,02 Euro bleibt.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach wäre die Prüfungsaufgabe **„Ferienwohnungen an der Modellküste“** dran, die gut an das Thema Plattformen anschließt.\n\n**Möchtest du jetzt mit der Lernkarte weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4c185dbe-5c0b-510e-ba67-58c371b6faa6",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "78c46851-3025-57b0-a0fb-c5634516daf7"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist in der Kartenansicht bereit. Decke sie dort auf und bewerte selbst, wie gut du sie konntest.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit der Prüfungsaufgabe **„Ferienwohnungen an der Modellküste“** weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 33,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ferienwohnungen an der Modellküste**\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Du bearbeitest sie allein und gibst einmal ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Teile. Alle Namen und Zahlen sind erfunden.\n\n---\n\n### Material: Zwei Plattformen\n\nAn der Modellküste vermitteln zwei Plattformen Ferienwohnungen. Reisende zahlen den Plattformen nichts. Vermieter zahlen für jede Buchung eine Provision. Das ist ein Anteil am Buchungspreis. Andere Kosten haben sie durch die Plattform nicht. Eine Buchung kostet auf beiden Plattformen im Durchschnitt 400 Euro.\n\n| | Kojenfund | Deichbett |\n|---|---|---|\n| Wohnungen im Angebot | 4 000 | 500 |\n| Besuche von Reisenden im Monat | 200 000 | 10 000 |\n| Buchungen im Monat | 6 000 | 200 |\n| Provision | 15 % | 8 % |\n\nBeide Plattformen speichern, was Reisende suchen und buchen. Jede entscheidet selbst, welche Wohnungen sie Reisenden zuerst zeigt. Ein besonders gutes Suchprogramm kostet 60 000 Euro im Monat, egal wie viele Reisende es nutzen. Kojenfund hat ein solches Programm, Deichbett nicht.\n\nVermieter dürfen ihre Wohnung auf beiden Plattformen anbieten. In den Verträgen von Kojenfund steht aber eine **Preisklausel:** Wer bei Kojenfund anbietet, darf dieselbe Wohnung anderswo nicht günstiger anbieten.\n\n### Material: Zwei Vorschläge\n\nBeide Regeln sollen den Wettbewerb zwischen den Plattformen stärken. Nur eine kann eingeführt werden.\n\n- **Regel Preisklausel:** Kojenfund darf die Preisklausel nicht mehr verwenden. Die Provision bleibt frei.\n- **Regel Provision:** Kojenfund darf höchstens 10 % Provision verlangen. Die Preisklausel bleibt erlaubt.\n\n### Aufgaben\n\n**A.** Erkläre in zwei Schritten, wie sich Reisende und Vermieter gegenseitig zu Kojenfund ziehen. Nenne für jede Richtung den Grund und eine passende Angabe aus der Tabelle. Gib außerdem an, ob dieser Netzwerkeffekt direkt oder indirekt ist, und begründe das in einem Satz.\n\n**B.** Eine Sprecherin von Kojenfund sagt: „Jeder Vermieter kann mit wenigen Klicks zu Deichbett wechseln und zahlt dort weniger Provision. Wir können also gar keine Marktmacht haben.“ Ein Vermieter bietet seine Wohnung zuerst nur bei Kojenfund und nach dem Wechsel nur bei Deichbett an. Berechne, wie viel ihm mit einer durchschnittlichen Wohnung vor und nach dem Wechsel jeweils im Monat nach Abzug der Provision bleibt. Nimm an, dass die Durchschnitte aus der Tabelle in beiden Fällen für ihn gelten. Beurteile dann die Behauptung.\n\n**C.** Berechne für beide Plattformen, wie viele Buchungen auf 100 Besuche kommen. Berechne außerdem die gesamten Einnahmen aus der Provision im Monat. Schließe dann vom Unterschied bei den Buchungen je 100 Besuche auf mögliche Ursachen: Erkläre eine Ursache, die in den Daten liegt, und eine Ursache, die in den Einnahmen liegt. Zeig jeweils, wie sie zu mehr Buchungen je 100 Besuche führt.\n\n**D.** Ein Vermieter sagt: „Die Regel Provision trifft Kojenfund härter, denn sie kostet das Unternehmen sofort Geld. Also stärkt sie den Wettbewerb mehr.“ Beurteile diesen Schluss. Erkläre dazu für jede der beiden Regeln, ob sie an einer Ursache für die starke Stellung von Kojenfund ansetzt oder eher eine Folge trifft, und was sich dadurch für Deichbett im Wettbewerb ändert. Entscheide dann, welche Regel eingeführt werden soll, und begründe, welcher Grund für dich den Ausschlag gibt. Nenne zum Schluss eine Grenze oder eine unerwünschte Nebenfolge der Regel, die du gewählt hast.\n\n---\n\nSchick mir deine Lösung zu allen vier Teilen am besten in einer Nachricht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78c46851-3025-57b0-a0fb-c5634516daf7"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "78c46851-3025-57b0-a0fb-c5634516daf7",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78c46851-3025-57b0-a0fb-c5634516daf7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72484041-560f-5ff2-a565-f2edf7464fec"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78c46851-3025-57b0-a0fb-c5634516daf7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Netzwerkeffekt**\n\n1. **Reisende ziehen Vermieter an:** Wo viele Reisende suchen, ist die Chance auf eine Buchung größer (200 000 gegen 10 000 Besuche).\n2. **Vermieter ziehen Reisende an:** Wo viele Wohnungen stehen, findet man eher eine passende (4 000 gegen 500 Wohnungen).\n\nDer Effekt ist **indirekt**, weil der Nutzen für eine Gruppe aus der Zahl der *anderen* Gruppe entsteht.\n\n**B. Die Behauptung der Sprecherin**\n\n- Kojenfund: 6 000 : 4 000 = 1,5 Buchungen je Wohnung. 1,5 · 400 = 600 €, davon 15 % = 90 € Provision. Es bleiben **510 €**.\n- Deichbett: 200 : 500 = 0,4 Buchungen je Wohnung. 0,4 · 400 = 160 €, davon 8 % = 12,80 € Provision. Es bleiben **147,20 €**.\n\nDie Behauptung stimmt nicht. Technisch geht der Wechsel schnell, aber der Vermieter verliert 362,80 € im Monat, obwohl die Provision niedriger ist. Deshalb kann Kojenfund fast doppelt so viel Provision verlangen, ohne dass er sinnvoll wegkann. Das spricht für Marktmacht.\n\n**C. Buchungen und Einnahmen**\n\n- Kojenfund: 6 000 : 200 000 · 100 = **3 Buchungen je 100 Besuche**. Einnahmen: 6 000 · 400 · 0,15 = **360 000 €**.\n- Deichbett: 200 : 10 000 · 100 = **2 Buchungen je 100 Besuche**. Einnahmen: 200 · 400 · 0,08 = **6 400 €**.\n\n*Daten:* Kojenfund hat mehr Suchen und Buchungen gespeichert und weiß dadurch besser, was zu wem passt. Passende Wohnungen stehen dann weiter oben, Reisende finden schneller etwas und buchen öfter.\n\n*Einnahmen:* Von 360 000 € kann Kojenfund das Suchprogramm für 60 000 € leicht bezahlen, Deichbett mit 6 400 € nicht. Mit dem besseren Programm findet man eher das Richtige und bucht häufiger.\n\nSicher belegt ist das durch die Zahlen aber nicht. Auch das größere Angebot allein kann der Grund sein.\n\n**D. Die zwei Regeln**\n\nDer Schluss des Vermieters ist falsch. Dass eine Regel Kojenfund Geld kostet, sagt noch nicht, dass Deichbett dadurch besser konkurrieren kann.\n\n**Regel Provision:** Sie trifft eher eine Folge der Marktmacht, nämlich die hohe Provision. Kojenfund nimmt bei gleichen Buchungen nur noch 240 000 € ein (120 000 € weniger), kann das Suchprogramm aber weiter bezahlen. Vermietern bleiben 540 statt 510 €. Für Deichbett wird es sogar schwerer, weil sein Preisvorteil von 7 auf 2 Prozentpunkte schrumpft.\n\n**Regel Preisklausel:** Sie setzt an einer Ursache an. Bisher darf ein Vermieter die niedrigere Provision bei Deichbett nicht als niedrigeren Preis weitergeben. Ohne die Klausel könnte er dort z. B. 370 € verlangen: 370 · 0,92 = 340,40 €, also etwa so viel wie bei Kojenfund (400 · 0,85 = 340 €). Reisende hätten dann einen Grund, zu Deichbett zu gehen. Mit mehr Reisenden kommen mehr Vermieter, und der Netzwerkeffekt kann auch dort anlaufen.\n\n**Entscheidung:** Ich würde die **Regel Preisklausel** einführen. Ausschlaggebend ist für mich, dass Deichbett damit selbst etwas bekommt, womit es Reisende anziehen kann. Die Deckelung macht das Vermieten bei Kojenfund billiger, ändert aber nichts daran, dass alle dort sind.\n\n**Grenze:** Daten, Suchprogramm und großes Angebot bleiben bei Kojenfund, und die 15 % bleiben erst einmal bestehen. Kojenfund entscheidet außerdem selbst über die Reihenfolge und könnte Wohnungen, die anderswo billiger sind, weiter nach unten setzen. Dann würde die Regel wenig bewirken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist als gemeistert gespeichert. Die Bestehensgrenze lag bei 10 Punkten.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A. Netzwerkeffekt** | 3/3 | Beide Richtungen mit Grund und passender Zahl, „indirekt“ richtig begründet. |\n| **B. Behauptung** | 3/3 | 510 € und 147,20 € stimmen. Du zeigst, dass die niedrigere Provision die entgangenen Buchungen nicht ausgleicht. |\n| **C. Ursachen** | 3/3 | 3 und 2 Buchungen je 100 Besuche sowie 360 000 € und 6 400 € stimmen. Beide Wirkungsketten führen bis zur Buchung. |\n| **D. Regeln** | 3/3 | Schluss zurückgewiesen, beide Regeln eingeordnet, Entscheidung mit klarem Grund und Grenze. |\n\n**Besonders stark**\n- In C sagst du selbst, dass die Zahlen die Ursachen nicht beweisen und auch das größere Angebot dahinterstecken kann.\n- In D geht deine Grenze über die Musterlösung hinaus: Kojenfund könnte anderswo billigere Wohnungen nach unten setzen und so die neue Freiheit aushöhlen.\n\n**Zum Vergleich mit der Musterlösung**\n- Sie nennt noch eine andere Nebenfolge: Reisende suchen bei Kojenfund und buchen dann billiger bei Deichbett. Kojenfund bezahlt die gute Suche, bekommt aber keine Provision.\n- Auch die Gegenentscheidung für den Provisionsdeckel wäre vertretbar. Das gilt etwa, wenn Reisende Preisunterschiede selten bemerken und Kojenfund seinen Vorsprung vor allem durch weitere Investitionen ausbaut.\n\nAls Nächstes käme **„Ordnungs- und Prozesspolitik zuordnen“**. **Sollen wir damit weitermachen, oder hast du erst noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "78c46851-3025-57b0-a0fb-c5634516daf7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "78c46851-3025-57b0-a0fb-c5634516daf7",
+      "expectedStateVersion": 35,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "78c46851-3025-57b0-a0fb-c5634516daf7",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "72484041-560f-5ff2-a565-f2edf7464fec"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 16.1
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ordnungs- und Prozesspolitik zuordnen**\n\nTischlerin Ayla hat zwei Sorgen. Ihre Holzhändler haben gemeinsam einen hohen Preis verabredet. Außerdem sparen im ganzen Modellland die Haushalte, weil sie um ihre Arbeit fürchten, und kaum jemand bestellt noch Möbel.\n\n**Der Unterschied** liegt im Zweck des Instruments:\n\n- **Ordnungspolitik** gestaltet die Regeln des Marktes. Innerhalb dieser Regeln entscheiden Betriebe und Kunden selbst.\n- **Prozesspolitik** soll Nachfrage, Produktion oder Einkommen direkt beeinflussen.\n\nDie Regierung plant vier Gesetze:\n\n1. Preisabsprachen sind verboten. Ein Amt bestraft sie.\n2. Wer eine Tischlerei eröffnet, braucht keine Erlaubnis mehr.\n3. Ein Jahr lang zahlt der Staat 200 Euro zu neuen Möbeln dazu.\n4. Ein großer Möbelhersteller hat schlecht geplant und bekommt einmalig 20 Millionen Euro.\n\n**Probier es aus:** Ordne jedes Gesetz der Ordnungs- oder Prozesspolitik zu. Welches **Leitbild** passt jeweils am besten: klassisch liberal, ordoliberal oder keynesianisch? Frag dich dafür, gegen welche **Gefahr** das Gesetz helfen soll. Wenn keines eindeutig passt, sag das und begründe es.\n\nWenn du erst eine Auffrischung zu den drei Leitbildern möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 37
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.8
+   }
+  }
+ ]
+}

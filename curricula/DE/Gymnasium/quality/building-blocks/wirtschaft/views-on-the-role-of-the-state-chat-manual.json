@@ -1,0 +1,1032 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "9e4d5308-2ab1-5d57-8cec-f17149d94951",
+ "label": "views-on-the-role-of-the-state",
+ "title": "Ideen für die Wirtschaftsordnung",
+ "taskId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+ "contentSha256": "sha256:1e6715c3783fd7b83a538285913b41be10622cb6ef7a7b83ef2930e4e70bac83",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:f2bce0725a333966c9daa432f289b1f9d4c892cdacf23154e3371c4d3089b282",
+   "sha256": "sha256:5afc9385b4e1b526039f21c473542940997a6b6eea15ae9ffc9d4535aa960335",
+   "bytes": 834834,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "f43676a2-2680-5490-8054-c9798888ad41",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 1
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f43676a2-2680-5490-8054-c9798888ad41",
+     "completed": true,
+     "turn": 8,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "f43676a2-2680-5490-8054-c9798888ad41",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f43676a2-2680-5490-8054-c9798888ad41",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e04f84429ff54a37966c8db7025834785041937fb89e0b88849b40ee336cbc84",
+    "rubricRevision": "sha256:3e44cf092ffc6146588bec473030b83ca1fd07711ed1bb6e4beb2744d949b861",
+    "fingerprint": "sha256:935b1a07eb5540171e080806373e62b54017f0a830805695d0051e4d766e2ab3",
+    "passedAt": "2026-12-28T21:56:56.559704Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 11,
+   "taskCoverage": 1,
+   "handedInTurn": 12,
+   "evaluatedInTurn": 12,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 12,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 12,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e04f84429ff54a37966c8db7025834785041937fb89e0b88849b40ee336cbc84",
+    "rubricRevision": "sha256:3e44cf092ffc6146588bec473030b83ca1fd07711ed1bb6e4beb2744d949b861",
+    "fingerprint": "sha256:935b1a07eb5540171e080806373e62b54017f0a830805695d0051e4d766e2ab3",
+    "passedAt": "2026-12-28T21:56:56.559704Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+   "toTitle": "Soziale Marktwirtschaft einordnen",
+   "to": {
+    "block": "the-social-market-economy",
+    "unitId": "52f12d84-6abe-5acd-b3f3-2bd2fb5552d9"
+   },
+   "turn": 14,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 1,
+   "goalId": "f43676a2-2680-5490-8054-c9798888ad41",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 2
+  },
+  {
+   "turn": 11,
+   "goalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 14,
+   "goalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:54:19.112Z",
+   "endedAt": "2026-12-28T21:54:54.904Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:54:55.582Z",
+   "endedAt": "2026-12-28T21:57:26.717Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f43676a2-2680-5490-8054-c9798888ad41": "Ordnungsvorstellungen gegenüberstellen",
+  "8839f1df-3a9d-5457-add5-458556b95a7f": "Bahn, Zement und Brücken: Ein Modellland streitet",
+  "1da809f7-ef85-5a2d-babf-b7639e605653": "Soziale Marktwirtschaft einordnen",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung",
+  "98136a27-120d-5278-b9b9-d833c0ea5fc0": "Instrumente des Wettbewerbsschutzes begründen"
+ },
+ "cost": {
+  "coachUsd": 0.5972,
+  "learnerUsd": 0.1065,
+  "totalUsd": 0.7037
+ },
+ "startedAt": "2026-12-28T21:54:19.112Z",
+ "finishedAt": "2026-12-28T21:57:26.717Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Abschnitt sind 2 Karteikarten fällig. Womit möchtest du anfangen?\n\n1. **Karteikarten:** die 2 fälligen Karten wiederholen\n2. **Nächstes Lernziel:** „Ordnungsvorstellungen gegenüberstellen“. Dabei vergleichst du an zwei wirtschaftspolitischen Fragen, welche Rolle klassisch Liberale, Ordoliberale und Keynesianer dem Staat geben.\n\nSagst du einfach „weiter“, starte ich mit dem Lernziel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f43676a2-2680-5490-8054-c9798888ad41"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ordnungsvorstellungen gegenüberstellen\n\nDie Leitfrage ist: **Was soll der Staat in der Wirtschaft tun?** Die drei Ansätze antworten verschieden, weil sie jeweils eine andere Gefahr fürchten.\n\n| Ansatz | Befürchtete Gefahr | Aufgabe des Staates |\n|---|---|---|\n| **Klassisch liberal** (Adam Smith) | Der Staat stört freie Entscheidungen. | Eigentum und Verträge schützen und für Einrichtungen wie Schulen sorgen. Den Rest steuert weitgehend der Markt. |\n| **Ordoliberal** (Walter Eucken) | Unternehmen schalten den Wettbewerb aus. | Dauerhafte Regeln für den Wettbewerb setzen und überwachen. |\n| **Keynesianisch** (John Maynard Keynes) | In einer Krise fehlt Nachfrage. | Vorübergehend mehr ausgeben, auch auf Kredit, um die Lücke zu verkleinern. |\n\nKeiner will „gar keinen Staat“ oder „überall Staat“. Es geht darum, **wann und wie** er handeln soll.\n\n**Probier es an der ersten Frage aus:** In einem Modellland mahlen zwei Mühlen fast alles Mehl und wollen sich zusammenschließen. Viele Bäckereien sind durch lange Verträge an sie gebunden, deshalb finden neue Mühlen kaum Kunden.\n\nWie würden ein **klassisch Liberaler** und ein **Ordoliberaler** über den Zusammenschluss urteilen, und mit welcher Begründung?\n\nEine erste Vermutung reicht. Wenn du lieber erst ein Beispiel erklärt haben möchtest, sag es einfach. Danach kommt die zweite Frage, nämlich was der Staat in einer Krise tun soll."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f43676a2-2680-5490-8054-c9798888ad41",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f43676a2-2680-5490-8054-c9798888ad41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1da809f7-ef85-5a2d-babf-b7639e605653"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f43676a2-2680-5490-8054-c9798888ad41",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Ordoliberale würde den Zusammenschluss verbieten und auch die langen Lieferverträge begrenzen, weil sonst eine Mühle mit fast der ganzen Marktmacht entsteht und neue Mühlen keine Chance haben. Der klassisch Liberale würde ihn eher erlauben, weil es freie Verträge zwischen Eigentümern sind und er darauf setzt, dass hohe Preise irgendwann neue Anbieter anlocken, wobei ich nicht sicher bin, ob Smith Absprachen nicht auch kritisch gesehen hat.",
+   "coach": [
+    "Das ist eine gute Gegenüberstellung: Beide Urteile folgen aus der Gefahr, die der jeweilige Ansatz sieht. Dass du auch die Lieferverträge einbeziehst, trifft den Kern, denn gerade sie versperren neuen Mühlen den Zugang.\n\n**Dein Zweifel zu Smith ist berechtigt.** In *Der Wohlstand der Nationen* (1776) warnt er, dass Treffen von Leuten desselben Gewerbes leicht in Absprachen gegen die Öffentlichkeit enden. Auch Monopole kritisierte er, besonders vom Staat gewährte Vorrechte. „Klassisch liberal“ heißt also nicht „für Kartelle“.\n\nZu deiner Begründung gehört deshalb eine Bedingung: Dass hohe Preise neue Anbieter anlocken, hilft nur, wenn der Einstieg möglich ist. Bleibt er dauerhaft versperrt, kann auch ein klassisch Liberaler den Zusammenschluss ablehnen.\n\n**Jetzt die zweite Frage:** Im selben Modellland haben viele Haushalte Angst um ihre Arbeit. Sie geben im Jahr 8 Milliarden Euro weniger aus und sparen das Geld.\n\nSoll der Staat darauf reagieren? Beantworte das für **alle drei Ansätze**, jeweils mit Begründung. Überlege dabei besonders, was nach klassischer und nach keynesianischer Sicht mit dem gesparten Geld und der fehlenden Nachfrage passiert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f43676a2-2680-5490-8054-c9798888ad41",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Vergleich zum Mühlen-Zusammenschluss war gut, auch dein Zweifel zu Smith.\n\nDas Lernziel „Ordnungsvorstellungen gegenüberstellen“ ist noch nicht als gemeistert gespeichert. Offen ist die zweite Frage: Was sagen die drei Ansätze, wenn die Haushalte in der Krise weniger ausgeben und mehr sparen?\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f43676a2-2680-5490-8054-c9798888ad41",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ordnungsvorstellungen gegenüberstellen\n\nIn dieser Einheit sind **2 Lernkarten fällig**. Womit möchtest du beginnen?\n\n1. **Die Lernkarten**\n2. **Direkt mit dem Lernziel:** Es geht darum, was der Staat nach klassisch liberaler, ordoliberaler und keynesianischer Vorstellung tun soll. Zum Beispiel: Zwei große Mühlen wollen sich zusammenschließen, und gleichzeitig geben die Haushalte aus Sorge um ihre Arbeit weniger Geld aus. Soll der Staat eingreifen?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f43676a2-2680-5490-8054-c9798888ad41",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1da809f7-ef85-5a2d-babf-b7639e605653"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f43676a2-2680-5490-8054-c9798888ad41",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann steigen wir ins Thema ein.\n\n**Die Lage:** In einem Modellland mahlen zwei Unternehmen fast alles Mehl und wollen sich zusammenschließen. Gleichzeitig haben viele Haushalte Angst um ihre Arbeit. Sie geben im Jahr 8 Milliarden Euro weniger aus und sparen das Geld.\n\nDie drei Ansätze unterscheiden sich vor allem darin, **welche Gefahr sie sehen**:\n\n| Ansatz | Größte Sorge | Aufgabe des Staates |\n|---|---|---|\n| **Klassisch liberal** (Adam Smith) | Der Staat stört freie Entscheidungen. | Eigentum und Verträge schützen und für Einrichtungen wie Schulen sorgen. Der Markt steuert sich weitgehend selbst. |\n| **Ordoliberal** (Walter Eucken) | Unternehmen schalten den Wettbewerb aus. | Dauerhafte Regeln für den Wettbewerb setzen und überwachen. |\n| **Keynesianisch** (John Maynard Keynes) | In einer Krise fehlt Nachfrage. | Die Lücke vorübergehend durch zusätzliche Ausgaben verkleinern. |\n\nProbier es zuerst an der **Mühlenfrage** aus. Lange Verträge binden viele Bäckereien an die beiden Mühlen, sodass neue Mühlen nur schwer Kunden finden.\n\n**Was würde jemand klassisch Liberales zum Zusammenschluss sagen, was jemand Ordoliberales, und warum?**\n\nEine erste Vermutung reicht. Wenn du lieber erst ein Beispiel erklärt haben möchtest, sag es einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f43676a2-2680-5490-8054-c9798888ad41",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute: Jemand klassisch Liberales würde den Zusammenschluss eher zulassen, weil die Unternehmen frei entscheiden dürfen und der Markt das selbst regelt, etwa indem neue Mühlen dazukommen, wenn die Preise steigen. Jemand Ordoliberales wäre dagegen, weil dann eine Mühle fast alles Mehl beherrscht und neue Anbieter wegen der langen Verträge mit den Bäckereien kaum reinkommen, also muss der Staat den Wettbewerb mit festen Regeln schützen.",
+   "coach": [
+    "Ja, das passt. Du hast beide Antworten aus der jeweiligen Sorge abgeleitet. Besonders wichtig sind die **langen Verträge**: Sie machen es fraglich, ob bei steigenden Preisen wirklich neue Mühlen dazukommen. Wäre der Einstieg leicht, könnte auch ein Ordoliberaler zustimmen. Würde der Wettbewerb dagegen dauerhaft ausgeschaltet, könnte auch ein klassisch Liberaler ablehnen.\n\nJetzt zur **zweiten Frage**: Die Haushalte geben 8 Milliarden Euro weniger aus und sparen das Geld. Soll der Staat selbst mehr ausgeben?\n\nDafür brauchst du zwei Gedanken der klassischen Sichtweise:\n\n- **Say’sches Theorem:** Bei der Produktion entsteht Einkommen, das ausreicht, um die hergestellten Güter zu kaufen.\n- **Klassischer Kreditmarkt:** Gespartes Geld wird als Kredit angeboten, und der Zins ist der Preis für Kredite.\n\n**Erkläre nun:**\n\n1. Was passiert nach klassisch liberaler Vorstellung mit den gesparten 8 Milliarden, sodass am Ende keine Nachfrage fehlt?\n2. Was würden Keynesianer daran bezweifeln, und was soll der Staat nach ihrer Meinung tun?\n3. Was würden Ordoliberale zu zusätzlichen Staatsausgaben sagen, und warum?\n\nSchreib auch Vermutungen auf, wenn du dir bei einem Punkt unsicher bist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f43676a2-2680-5490-8054-c9798888ad41",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Klassisch liberal:** Die gesparten 8 Milliarden verschwinden nicht, sondern werden auf dem Kreditmarkt angeboten. Weil jetzt mehr Geld angeboten wird, sinkt der Zins. Dadurch nehmen Unternehmen mehr Kredite auf und investieren, zum Beispiel in Maschinen. So wird aus weniger Konsum mehr Investition. Wenn der Zins so weit sinkt, dass alles Gesparte ausgeliehen wird, fehlt keine Nachfrage: -8 Mrd. Konsum + 8 Mrd. Investitionen = 0. Der Staat muss also nicht eingreifen.\n\n2. **Keynesianisch:** Sie würden bezweifeln, dass die Unternehmen wirklich mehr investieren. Wenn die Haushalte weniger kaufen, rechnen die Firmen mit weniger Absatz und investieren auch bei niedrigem Zins kaum. Dann fehlt Nachfrage, es wird weniger produziert, Leute verlieren ihre Arbeit und sparen noch mehr. Der Staat soll deshalb vorübergehend selbst mehr ausgeben, etwa für Schulgebäude, auch auf Kredit, um die Lücke zu verkleinern.\n\n3. **Ordoliberal:** Da bin ich unsicherer. Ich vermute, sie wären skeptisch, weil der Staat vor allem feste Regeln setzen und nicht ständig in den Wirtschaftsablauf eingreifen soll. Kurzfristige Ausgabenprogramme machen die Politik schwer berechenbar, erhöhen die Schulden, und einzelne Unternehmen könnten durch Staatsaufträge bevorzugt werden. Ob sie in einer sehr schweren Krise doch zustimmen würden, weiß ich nicht.",
+   "coach": [
+    "Das ist stimmig, auch der Punkt, bei dem du unsicher warst.\n\n- **Klassisch liberal:** Du hast den Weg vom Sparen über den sinkenden Zins zu mehr Investitionen vollständig erklärt. Dass der Ausgleich genau aufgeht, ist eine **Annahme des Modells**.\n- **Keynesianisch:** Du hast genau den Schritt angegriffen, auf den es ankommt: Billiger Kredit hilft wenig, wenn Firmen keinen Absatz erwarten.\n- **Ordoliberal:** Deine Vermutung trifft es. Ordoliberale sind **meist** skeptisch, weil wechselnde Eingriffe das Planen erschweren. Auch innerhalb eines Ansatzes wird darüber gestritten.\n\nZum Schluss ein neuer Fall, den du ohne Vorlage löst:\n\nIn einem Modellland laufen 90 von 100 Buchungen von Ferienwohnungen über dieselbe Plattform. Nun ändert sie ihre Verträge: Wer dort eine Wohnung anbietet, darf sie nirgendwo sonst anbieten.\n\n**a)** Soll der Staat gegen diese Regel vorgehen? Gib die klassisch liberale und die ordoliberale Antwort mit je einem Grund. Erkläre außerdem, warum Keynes’ Theorie hier keine eigene Antwort gibt.\n\n**b)** Karim sagt: „Keynesianer trauen dem Markt nicht. Deshalb soll der Staat nach ihrer Meinung auf Dauer bestimmen, was Unternehmen herstellen.“ Finde zwei Denkfehler."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f43676a2-2680-5490-8054-c9798888ad41",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 5.6
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a) Plattformregel**\n\n- **Klassisch liberal:** Eher nicht eingreifen. Anbieter und Plattform schließen den Vertrag freiwillig. Wem die Regel nicht passt, der kann woanders anbieten, und wenn viele das tun, kann eine neue Plattform wachsen. Bei 90 von 100 Buchungen ist diese Wahl aber ziemlich eingeschränkt. Deshalb könnte man auch klassisch liberal gegen die Regel sein, wenn sie den Wettbewerb dauerhaft ausschaltet.\n- **Ordoliberal:** Ja, der Staat soll die Regel verbieten. Die Plattform ist schon sehr mächtig, und mit dem Exklusivzwang kommt eine neue Plattform kaum an Wohnungen und damit auch nicht an Kundschaft. So wird der Wettbewerb ausgeschaltet, und dagegen braucht es eine feste Regel.\n- **Keynes:** Seine Theorie dreht sich darum, ob in der ganzen Wirtschaft genug Nachfrage da ist, vor allem in einer Krise. Hier geht es um Marktmacht und Wettbewerb auf einem einzelnen Markt. Mehr Staatsausgaben würden daran nichts ändern.\n\n**b) Karims Denkfehler**\n\n1. „Auf Dauer“ stimmt nicht: Der Staat soll **vorübergehend** mehr ausgeben, um eine Nachfragelücke in der Krise zu verkleinern.\n2. „Bestimmen, was Unternehmen herstellen“ stimmt nicht: Es geht um die Höhe der gesamten Nachfrage. Die Unternehmen entscheiden weiter selbst, was sie produzieren. Wenn der Staat das vorgeben würde, wäre das eher Planwirtschaft.\n\nAuch „trauen dem Markt nicht“ ist zu pauschal. Sie bezweifeln nur, dass er eine Nachfragelücke immer schnell von selbst schließt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. Nach meiner Einschätzung **beherrschst du dieses Lernziel, und es ist gespeichert**.\n\n- **Plattformregel:** Du hast beide Antworten begründet und gesehen, dass auch ein klassisch Liberaler dagegen sein kann, wenn der Wettbewerb dauerhaft ausgeschaltet wird. Eine Präzisierung: Anbieter können nur ganz von der Plattform weg, aber nicht zusätzlich woanders anbieten. Genau das erschwert einer neuen Plattform den Start.\n- **Keynes:** Du hast richtig getrennt zwischen der Nachfrage in der gesamten Wirtschaft und der Marktmacht auf einem einzelnen Markt.\n- **Karim:** Du hast beide Denkfehler widerlegt („vorübergehend“ und freie Entscheidung der Unternehmen) und zusätzlich sein pauschales Misstrauen gegenüber dem Markt eingeschränkt.\n\nIn dieser Einheit sind noch **2 Lernkarten fällig**, die ich dir als Erstes empfehle. Danach käme die Prüfungsaufgabe **„Bahn, Zement und Brücken: Ein Modellland streitet“**.\n\nMöchtest du mit den Karten weitermachen, oder hast du vorher noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f43676a2-2680-5490-8054-c9798888ad41",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f43676a2-2680-5490-8054-c9798888ad41",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8839f1df-3a9d-5457-add5-458556b95a7f"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet. Sie läuft im Kartenfenster von SkillPilot, nicht hier im Chat. In diesem Stapel ist gerade **1 Karte** fällig.\n\nDeck die Antwort erst auf, nachdem du sie dir selbst überlegt hast, und bewerte dich dann ehrlich. Wenn du fertig bist, schreib **„weiter“**. Falls kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 11,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Für diese Einheit ist noch **1 Lernkarte** fällig. Möchtest du die noch machen?\n\n1. **Die Karte**\n2. **Die Prüfungsaufgabe „Bahn, Zement und Brücken: Ein Modellland streitet“:** Sie läuft wie eine Klassenarbeit. Du bearbeitest alles allein, gibst einmal vollständig ab und bekommst danach die Bewertung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8839f1df-3a9d-5457-add5-458556b95a7f"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bahn, Zement und Brücken: Ein Modellland streitet\n\nDies ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Ein Modellland streitet über drei Themen.\n\n**Bahn.** Ein Gesetz erlaubt nur dem Unternehmen Linara, Züge zu fahren. Linara gehören auch alle Schienen. Eigene Schienen zu bauen wäre für andere viel zu teuer.\n\n**Zement.** Die vier Zementwerke des Landes haben ein Kartell gebildet: Sie haben vertraglich vereinbart, alle denselben hohen Preis zu verlangen.\n\n**Krise.** Die Haushalte rechnen in beiden Jahresplänen mit demselben Einkommen nach Steuern. Haushalte und Unternehmen ändern ihre Pläne:\n\n| | Vorjahr | dieses Jahr |\n|---|---|---|\n| geplantes Sparen der Haushalte | 30 Milliarden Euro | 38 Milliarden Euro |\n| geplante Investitionen der Unternehmen | 30 Milliarden Euro | 26 Milliarden Euro |\n| Zinssatz für Kredite | 4 % | 1 % |\n\nAlle Steuern, Staatsausgaben, Exporte und Importe sind unverändert. Vorgeschlagen ist ein Konjunkturprogramm: Der Staat würde Brücken reparieren lassen.\n\n**Drei Positionen**\n\n- **Position 1 zur Bahn:** „Das Gesetz muss weg. Wer Züge fahren will, soll es versuchen dürfen. Gute Angebote setzen sich durch, ohne dass ein Amt sie plant. Mehr muss der Staat hier nicht tun.“\n- **Position 2 zum Zement:** „Verträge sind gut, solange sie anderen die Wahl lassen. Dieser Vertrag nimmt den Kunden die Wahl. Ein unabhängiges Amt soll ihn verbieten. Den Preis soll es nicht festlegen.“\n- **Position 3 zur Krise:** „Jeder zögert, weil auch die anderen zögern. Einer muss jetzt vorangehen, und das kann nur der Staat. Er soll die Brücken reparieren lassen, auch mit geliehenem Geld.“\n\n## Aufgaben\n\n**A.** Ordne jeder Position einen der drei Ansätze zu: klassisch liberal, ordoliberal oder keynesianisch. Begründe jede Zuordnung mit der Gefahr, die diese Position sieht. Belege eine deiner Zuordnungen mit einer Textstelle. Lässt sich aus der Begründung von Position 3 auch ableiten, ob das Zementkartell verboten werden soll? Begründe deine Antwort.\n\n**B.** Eine Beraterin sagt: „Die Produktion schafft nach Say genug Einkommen, um alle Güter zu kaufen. Auch wenn die Haushalte mehr sparen, gleichen zusätzliche Investitionen die fehlenden Käufe aus. Das Programm ist überflüssig.“ Erkläre mit dem klassischen Kreditmarktmodell, wie dieser Ausgleich zustande kommen soll. Zeige anhand der Tabelle, welche erwartete Entwicklung dieses Jahr ausbleibt. Gib eine mögliche keynesianische Erklärung dafür. Berechne außerdem, um wie viele Milliarden Euro die geplanten Ausgaben von Haushalten und Unternehmen zusammen gegenüber dem Vorjahr sinken.\n\n**C.** Angenommen, das Parlament streicht das Bahngesetz. Ein Jahr später fährt trotzdem nur Linara. Für jedes mögliche neue Unternehmen gelten im Modell dieselben Beträge je Kilometer, den ein Zug fährt.\n\n| Angabe | Betrag |\n|---|---|\n| Einnahmen aus Fahrkarten | 80 Euro |\n| Kosten für Zug und Personal | 50 Euro |\n| Preis, den Linara für die Nutzung der Schienen verlangt | 45 Euro |\n| Kosten, die Linara durch diese Nutzung entstehen | 20 Euro |\n\nBerechne den Gewinn oder Verlust eines neuen Unternehmens je Kilometer, einmal mit dem Schienenpreis von 45 Euro und einmal mit einem Schienenpreis von 20 Euro. Erschließe daraus, warum niemand gegen Linara antritt und welchen Vorteil Linara von dem hohen Schienenpreis hat. Formuliere eine Regel, die Ordoliberale in dieser Lage fordern könnten, und begründe sie. Nenne außerdem einen Einwand, den klassisch Liberale gegen diese Regel erheben könnten.\n\n**D.** Ein Kommentar behauptet: „Es geht immer nur um viel oder wenig Staat. Wer ein strenges Amt gegen Kartelle fordert, will viel Staat und muss auch für das Konjunkturprogramm sein. Wer das Konjunkturprogramm ablehnt, will gar keinen Staat.“ Beurteile die beiden Folgerungen im zweiten und im dritten Satz. Prüfe für jede: Gibt es einen Ansatz, auf den die Voraussetzung zutrifft, die behauptete Folge aber nicht? Wenn ja, nenne ihn und begründe mit seinem Grundgedanken. Nenne außerdem eine Grenze, die auch Keynesianer dem Eingreifen des Staates setzen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1da809f7-ef85-5a2d-babf-b7639e605653"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zuordnung**\n\n- **Position 1: klassisch liberal.** Die Gefahr ist, dass der Staat freie Entscheidungen blockiert, hier durch ein Gesetz, das nur Linara fahren lässt. Fällt es weg, soll sich das beste Angebot im Markt durchsetzen. Textstelle: „Gute Angebote setzen sich durch, ohne dass ein Amt sie plant.“\n- **Position 2: ordoliberal.** Die Gefahr ist, dass Unternehmen selbst den Wettbewerb ausschalten. Deshalb soll ein unabhängiges Amt das Kartell verbieten, aber nicht den Preis festlegen. Der Staat setzt also die Regel und steuert nicht den Ablauf.\n- **Position 3: keynesianisch.** Die Gefahr ist fehlende Nachfrage, weil alle zögern und auf die anderen warten. Der Staat soll mit zusätzlichen Ausgaben vorangehen, auch auf Kredit.\n\n**Folgt aus Position 3 etwas zum Zementkartell?** Nein. Die Begründung handelt nur davon, ob insgesamt genug ausgegeben wird. Ein Kartell ist ein Problem des Wettbewerbs auf einem Markt. Wer Position 3 vertritt, kann für oder gegen das Verbot sein, braucht dafür aber eine andere Begründung.\n\n**B. Krise**\n\n**So soll der Ausgleich laufen:** Die Haushalte sparen mehr, also wird auf dem Kreditmarkt mehr Geld angeboten. Der Zins sinkt. Kredite werden billiger, die Unternehmen investieren mehr, bis Sparen und Investieren wieder gleich groß sind.\n\n**Was ausbleibt:** Der Zins ist zwar von 4 % auf 1 % gesunken, die geplanten Investitionen sind aber nicht gestiegen, sondern von 30 auf 26 Mrd. Euro gefallen. Im Vorjahr passte es (30 = 30), jetzt stehen 38 Mrd. Sparen nur 26 Mrd. Investitionen gegenüber.\n\n**Keynesianische Erklärung:** Die Unternehmen erwarten weniger Absatz, weil die Haushalte weniger kaufen. Dann lohnt sich eine neue Maschine auch bei billigem Kredit nicht.\n\n**Rechnung:**\n- Konsum: Einkommen gleich, Sparen +8 Mrd., also Konsum −8 Mrd.\n- Investitionen: 26 − 30 = −4 Mrd.\n- Zusammen: **12 Mrd. Euro weniger**\n\nProbe: 38 − 26 = 12.\n\n**C. Bahn ohne das Gesetz**\n\n- Mit 45 Euro: 80 − 50 − 45 = **−15 Euro** je km (Verlust)\n- Mit 20 Euro: 80 − 50 − 20 = **+10 Euro** je km (Gewinn)\n\n**Warum niemand antritt:** Beim Schienenpreis von 45 Euro macht jedes neue Unternehmen Verlust, obwohl das Gesetz weg ist. Eigene Schienen sind zu teuer.\n\n**Vorteil für Linara:** Linara selbst kostet die Nutzung nur 20 Euro und verdient deshalb beim Fahren 10 Euro je km. Durch den hohen Preis hält es die Konkurrenz fern und behält alle Fahrgäste. Sollte doch jemand fahren, bekäme Linara von ihm 45 − 20 = 25 Euro je km zusätzlich.\n\n**Ordoliberale Regel:** Linara muss jedem Unternehmen die Schienen zu gleichen Bedingungen und zu einem Preis nahe an den Kosten (20 Euro plus höchstens ein kleiner Aufschlag) überlassen, überwacht von einem unabhängigen Amt. Unter 30 Euro kann sich ein neuer Anbieter lohnen. Begründung: Nur das Gesetz zu streichen reicht nicht, weil Linara über die Schienen den Wettbewerb weiter ausschalten kann.\n\n**Klassisch liberaler Einwand:** Die Schienen gehören Linara. Schreibt der Staat den Preis vor, greift er in Eigentum und Vertragsfreiheit ein. Außerdem könnte Linara dann weniger in die Schienen investieren.\n\n**D. Kommentar**\n\n**Satz 2 (strenges Kartellamt → viel Staat → für das Programm):** Das stimmt nicht. Auf Ordoliberale trifft die Voraussetzung zu: Sie wollen ein starkes Amt gegen Kartelle. Dem Konjunkturprogramm stehen sie aber meist skeptisch gegenüber, weil der Staat feste Regeln setzen und nicht mit wechselnden Eingriffen in den Ablauf steuern soll. Es kommt also auf die Art des Eingriffs an, nicht nur auf die Menge.\n\n**Satz 3 (Programm ablehnen → gar keinen Staat):** Das stimmt auch nicht. Klassisch Liberale lehnen das Programm ab, weil sie auf den Ausgleich über den Markt vertrauen. Trotzdem wollen sie einen Staat, der Eigentum und Verträge schützt und für Einrichtungen wie Schulen sorgt. Auch Ordoliberale lehnen es oft ab und wollen trotzdem einen Staat, der den Wettbewerb sichert.\n\n**Grenze bei Keynesianern:** Die zusätzlichen Ausgaben sollen vorübergehend sein, solange Nachfrage fehlt. Der Staat soll nicht auf Dauer bestimmen, was die Unternehmen herstellen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nZum Bestehen waren 10 Punkte nötig. Nach meiner Einschätzung **beherrschst du dieses Ziel, und es ist gespeichert**.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Positionen | 3 / 3 | Alle drei sind richtig zugeordnet und mit der jeweiligen Gefahr begründet, eine Textstelle ist dabei. Du hast auch klar begründet, warum Position 3 die Kartellfrage offenlässt. |\n| **B** Krise | 3 / 3 | Der Weg über den Zins ist vollständig, der ausbleibende Anstieg der Investitionen anhand der Tabelle gezeigt. Erklärung und die 12 Mrd. Euro stimmen. |\n| **C** Bahn | 3 / 3 | Beide Rechnungen und die Folgerung sind richtig. Die Regel ist begründet und der Einwand passt. |\n| **D** Kommentar | 3 / 3 | Beide Folgerungen sind mit passenden Gegenbeispielen widerlegt, und du hast eine Grenze genannt. |\n\n**Vergleich mit der Musterlösung**\n\n- **B:** Die Musterlösung betont, dass die Tabelle nichts über die erwarteten Verkäufe sagt. Schwacher Absatz ist also eine *mögliche* Erklärung, kein belegter Befund.\n- **B:** Deine Probe 38 − 26 = 12 geht hier auf, weil Sparen und Investitionen im Vorjahr gleich groß waren. Allgemein rechnest du besser wie in deinem Hauptweg: 8 + 4.\n- **D:** Die Musterlösung begründet die ordoliberale Ablehnung auch damit, dass das Brückenprogramm gezielt der Baubranche Aufträge verschafft. Deine Begründung mit festen Regeln statt wechselnder Eingriffe ist gleichwertig.\n\nIn dieser Einheit ist noch **1 Lernkarte** fällig. Danach wäre **„Soziale Marktwirtschaft einordnen“** an der Reihe.\n\nMöchtest du mit der Karte weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+      "expectedStateVersion": 13,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1da809f7-ef85-5a2d-babf-b7639e605653"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 17
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet. Im Kartenfenster von SkillPilot wartet **1 Karte** auf dich.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit „Soziale Marktwirtschaft einordnen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Soziale Marktwirtschaft einordnen\n\nDie Grundprinzipien kennst du schon. Jetzt geht es darum, sie anzuwenden und drei Wirtschaftsordnungen auseinanderzuhalten. Versuch es direkt an einem Fall. Wenn du lieber erst eine Erklärung möchtest, sag es.\n\n### Drei Länder, ein Friseursalon\n\nDanas Friseursalon zeigt, welche Regeln in drei Modellländern in der Regel für Betriebe gelten.\n\n- **Arva:** Dana besitzt ihren Salon und bestimmt selbst, wie viele Termine sie anbietet. Den Preis von 40 Euro je Haarschnitt haben alle 12 Salons der Stadt gemeinsam vereinbart. Das ist dort erlaubt. Der Staat schützt Eigentum und Verträge und übernimmt in diesem Modell keine weiteren Aufgaben für Wettbewerb oder soziale Sicherung.\n- **Belor:** Der Salon gehört dem Staat. Ein Amt schreibt Dana 200 Haarschnitte im Monat zu je 10 Euro vor. Solche Pläne gibt es für alle Betriebe.\n- **Cumar:** Dana besitzt ihren Salon. Sie bestimmt selbst, wie viele Termine sie anbietet und was ein Haarschnitt kostet. Außerdem gelten dort diese Regelungen:\n  - Wer Preise abspricht, zahlt ein Bußgeld.\n  - Beschäftigte zahlen in eine Versicherung ein. Im Alter bekommen sie daraus eine Rente.\n  - Familien mit wenig Einkommen bekommen aus Steuern Geld für Schulsachen.\n\n**a)** Bestimme für jedes Land die Wirtschaftsordnung. Begründe jeweils, wer über Menge und Preis entscheidet und was der Staat außerdem tut.\n\n**b)** Ordne die drei Regelungen aus Cumar je einem Prinzip der Sozialen Marktwirtschaft zu. Nenne dazu den Zweck. Gib auch an, woran man in Cumar das vierte Prinzip erkennt.\n\n**c)** Jemand sagt: „In Cumar bestraft der Staat Betriebe mit Bußgeldern. Also entscheidet dort der Staat und nicht der Markt.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Arva ist 5 Jahre später eine Soziale Marktwirtschaft. Erschließe zwei Regelungen, die das Land eingeführt haben könnte. Ordne jeder ihr Prinzip zu. Sag auch, was in der Wirtschaft insgesamt bei den Entscheidungen über Menge und Preis gleich geblieben sein muss."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1da809f7-ef85-5a2d-babf-b7639e605653"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "98136a27-120d-5278-b9b9-d833c0ea5fc0"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.7
+   }
+  }
+ ]
+}

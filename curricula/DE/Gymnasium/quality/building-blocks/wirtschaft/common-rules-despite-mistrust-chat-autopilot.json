@@ -1,0 +1,700 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "a246ac1d-ff45-5135-8a4e-5c39b7c35e8c",
+ "label": "common-rules-despite-mistrust",
+ "title": "Gemeinsame Regeln trotz Misstrauen",
+ "taskId": "c8c0a638-513e-5cc4-83ee-a190aa10c97a",
+ "contentSha256": "sha256:cd00e49d5c228e5f693edcf98f98097cdf08c0887620dff0677538a630d885c4",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "common-rules-despite-mistrust",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 186,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-186.json",
+   "finalSha256": "sha256:474c6605d9c9cde918242c72b462702bca12d2b6c08062b200841bde2d26fda2",
+   "sha256": "sha256:cb4b16bb3f4ca62f35c2b09e2d5872b1c20f93d974a851eda5d2e3210ec6150c",
+   "bytes": 771572,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 70,
+   "firstGoalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+   "chosenBy": "backend",
+   "startedInTurn": 69
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+     "completed": true,
+     "turn": 75,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 72,
+   "conversation": 15,
+   "stoppedAtGoalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 73,
+   "newLearningSession": true,
+   "resumedAtGoalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c8c0a638-513e-5cc4-83ee-a190aa10c97a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3b1618a78b06486f14e74bc7d35c1c10f1ef43dd19f0a00f8424219e3b226c43",
+    "rubricRevision": "sha256:2c854c9561396021b074527c9f88454ad160b6a9ee3860f331c089c2a188b3ad",
+    "fingerprint": "sha256:cae120b997abb0bce4e861279fa597cce58e1b05b2c5c2d4625de78238f31e1d",
+    "passedAt": "2026-12-28T22:46:17.685197Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 76,
+   "taskCoverage": 1,
+   "handedInTurn": 77,
+   "evaluatedInTurn": 77,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 77,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 77,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3b1618a78b06486f14e74bc7d35c1c10f1ef43dd19f0a00f8424219e3b226c43",
+    "rubricRevision": "sha256:2c854c9561396021b074527c9f88454ad160b6a9ee3860f331c089c2a188b3ad",
+    "fingerprint": "sha256:cae120b997abb0bce4e861279fa597cce58e1b05b2c5c2d4625de78238f31e1d",
+    "passedAt": "2026-12-28T22:46:17.685197Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+   "toTitle": "Die Theorie optimaler Währungsräume anwenden",
+   "to": {
+    "block": "what-a-currency-area-needs",
+    "unitId": "6d3ac021-28a1-5272-8653-f7d8eb2097eb"
+   },
+   "turn": 77,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 69,
+   "goalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 75,
+   "goalId": "c8c0a638-513e-5cc4-83ee-a190aa10c97a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 77,
+   "goalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:44:01.042Z",
+   "endedAt": "2026-12-28T22:44:34.453Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:44:35.870Z",
+   "endedAt": "2026-12-28T22:46:25.357Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "648224f4-cc8f-5f41-9cae-6d783cd1ae77": "Hindernisse für Binnenmarktabkommen erklären und Lösungen beurteilen",
+  "c8c0a638-513e-5cc4-83ee-a190aa10c97a": "Pumpen und Krücken: Drei Länder verhandeln über Medizinprodukte",
+  "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8": "Die Theorie optimaler Währungsräume anwenden",
+  "bd84f12a-6d03-537f-8680-b30de5dec907": "Norwin und Salbek: zehn Jahre Förderung"
+ },
+ "cost": {
+  "coachUsd": 0.5112,
+  "learnerUsd": 0.1076,
+  "totalUsd": 0.6188
+ },
+ "startedAt": "2026-12-28T22:44:01.042Z",
+ "finishedAt": "2026-12-28T22:46:25.357Z",
+ "transcript": [
+  {
+   "index": 69,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Aufgeholt?**\n\n| | vorher | nachher |\n|---|---|---|\n| Norwin | 21 000 : 30 000 = 70 % | 27 200 : 40 000 = 68 % |\n| Salbek | 18 000 : 30 000 = 60 % | 26 800 : 40 000 = 67 % |\n\nNorwin hat **nicht** aufgeholt (−2 Punkte), Salbek **hat** aufgeholt (+7 Punkte).\nDer Anstieg in Euro reicht nicht, weil auch das EU-Mittel gestiegen ist (um 10 000 €). Norwin ist um 6 200 € gewachsen, also absolut und prozentual (rund 30 % gegenüber rund 33 %) langsamer als das Mittel.\n\n**B. Die Behauptung ist falsch.**\nAufholen und Wirkung sind nicht dasselbe. Man muss vergleichen, was ohne Förderung vermutlich passiert wäre.\n- Vergleichsregion Norwin: 25 200 : 40 000 = 63 %. Wirkung: 68 − 63 = **5 Punkte** (entspricht 2 000 € je Einwohner).\n- Vergleichsregion Salbek: 26 400 : 40 000 = 66 %. Wirkung: 67 − 66 = **1 Punkt** (400 €).\n\nDie Förderung hat also in Norwin viel stärker gewirkt, obwohl Norwin zurückgefallen ist. Ohne sie wäre es wegen der Grubenschließungen noch weiter zurückgefallen. Salbek hat vor allem so aufgeholt wie seine Vergleichsregion, vermutlich durch den Tourismus.\nUnsicher bleibt die Schätzung, weil sich zwei Regionen nie völlig gleichen. Zum Beispiel könnte der Tourismus in Salbek stärker zugenommen haben als in der Vergleichsregion.\n\n**C. Mögliche Ursachen**\n\nNorwin:\n1. Umschulungen und Prüflabor geben den Maschinenbauern die Fachkräfte und die Prüfmöglichkeit, die ihnen gefehlt haben.\n2. Sie können dadurch mehr und bessere Maschinen in der Region herstellen (3 000 Umgeschulte arbeiten dort), also steigt das BIP.\n\nSalbek:\n1. Die Autobahn macht vor allem den Weg nach Lindhafen leichter: 6 000 Pendler mehr. Den Fachkräftemangel der Betriebe behebt sie nicht, vielleicht verschärft sie ihn sogar.\n2. Was die Pendler herstellen, zählt zum BIP von Lindhafen und nicht von Salbek. Deshalb steigt Salbeks BIP kaum.\n\nBedingung: Ein Projekt hilft beim Aufholen, wenn es einen **Engpass** beseitigt, der die Produktion **in der Region** bremst.\nVorteil der Autobahn, den das BIP nicht zeigt: Pendler können in Lindhafen Arbeit finden oder mehr verdienen. Ihr Einkommen steigt, auch wenn das Salbeker BIP das nicht erfasst.\n\n**D. Ich würde den Vorschlag ablehnen.**\n\n- **Dafür:** In der Studie hatten Regionen mit 40 % Eigenanteil eine Wirkung von 4 Punkten, die mit 15 % nur von 1 Punkt. Wer mehr selbst zahlt, wählt vielleicht sorgfältiger aus.\n- **Dagegen:** Elvar müsste bei 100 Mio. € dann 40 Mio. € zahlen, kann aber höchstens 20 Mio. €. Die Berufsschule käme nicht zustande, obwohl sie heute möglich wäre (nötig sind nur 15 Mio. €). Gerade arme Regionen könnten so die Förderung verlieren, und der Abstand zu den reicheren würde größer.\n\nSchwerer wiegt für mich der Grund dagegen. Er ergibt sich direkt aus den Zahlen und trifft die Regionen, die die Hilfe am dringendsten brauchen. Der Grund dafür ist dagegen nicht gesichert.\n\n**Warum die Studie das offenlässt:** Die Regionen mit 40 % waren schon vor der Förderung reicher (72 % gegenüber 50 % des EU-Mittels). Die stärkere Wirkung kann also daran liegen, dass sie z. B. eine bessere Verwaltung, mehr Fachkräfte oder mehr Betriebe hatten, und nicht am höheren Eigenanteil.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** „Norwin und Salbek: zehn Jahre Förderung“ ist nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Alle vier Anteile stimmen und beide Entscheidungen auch. Du begründest mit dem gestiegenen EU-Mittel und den Wachstumsraten. |\n| **B** | 3 / 3 | Du weist die Behauptung zurück, vergleichst mit den Vergleichsregionen (5 gegen 1 Punkt) und nennst einen Unsicherheitsgrund. |\n| **C** | 3 / 3 | Beide Wirkungsketten sind klar. Die Bedingung (Engpass in der Region beseitigen) und der Vorteil für die Pendler sind da. |\n| **D** | 3 / 3 | Du wägst beide Gründe ab, zeigst an Elvar die Folge für arme Regionen und erkennst, dass die Gruppen schon vorher verschieden waren. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Die Grubenschließungen und der Tourismus trafen auch die jeweilige Vergleichsregion. Genau das macht den Vergleich brauchbar. Du hast das für Norwin genutzt.\n- **C:** Die 6 000 zusätzlichen Pendler erhöhen Salbeks BIP durch ihre Arbeit nicht unmittelbar. Du hast das richtig erkannt.\n- **D:** Ablehnen ist gut begründet. Annehmen wäre aber ebenfalls vertretbar gewesen, mit dem Argument, dass schlecht eingesetztes Geld auch armen Regionen nicht hilft.\n\nEin kleiner Tipp fürs Abitur, ohne Punktabzug: Schreib bei Folgen wie „der Abstand würde größer“ besser „könnte größer werden“. Material 3 zeigt nur, dass Elvar die Schule nicht bezahlen könnte, nicht die spätere Entwicklung.\n\nAls Nächstes geht es um **Hindernisse für Binnenmarktabkommen und wie man sie lösen kann**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bd84f12a-6d03-537f-8680-b30de5dec907",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd84f12a-6d03-537f-8680-b30de5dec907",
+      "expectedStateVersion": 38,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd84f12a-6d03-537f-8680-b30de5dec907",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 13.3
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hindernisse für Binnenmarktabkommen erklären und Lösungen beurteilen\n\nEs geht um die Frage, warum Staaten eine gemeinsame Regel ablehnen können, obwohl sie insgesamt mehr nützt als kostet, und was dann helfen kann.\n\n**Ein Fall zum Einstieg**\n\nAstal und Birkland sind zwei erfundene EU-Länder. Für Ladegeräte soll eine strengere Brandschutzregel gelten. Jedes Land prüft die Geräte seiner eigenen Hersteller, und das andere Land erkennt das Ergebnis an (**gegenseitige Anerkennung**).\n\nWenn sich alle an die Regel halten, ergibt sich (in Millionen Euro pro Jahr):\n\n| Land | Nutzen | Kosten der Umstellung |\n|---|---|---|\n| Astal | 50 | 10 |\n| Birkland | 20 | 28 |\n\nJede Regierung stimmt nur zu, wenn für ihr eigenes Land der Nutzen größer ist als die Kosten.\n\nAstal befürchtet allerdings, dass Birkland seine Hersteller zu lasch prüft. Dann könnten gefährliche Geräte nach Astal gelangen, und Astals Nutzen läge nur noch bei 4.\n\n**Deine erste Idee:** Warum sagt wohl jede der beiden Regierungen Nein? Und sind es bei beiden dieselben Gründe?\n\nEine grobe Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch erst an diesem Fall. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Birkland sagt Nein, weil die Umstellung mehr kostet (28) als sie dem Land bringt (20). Astal sagt Nein, weil es Birklands Kontrollen nicht traut: Dann stehen nur 4 Nutzen gegen 10 Kosten. Es sind also verschiedene Gründe, bei Birkland die Verteilung der Kosten und bei Astal fehlendes Vertrauen, obwohl zusammen 70 Nutzen gegen 38 Kosten stehen.",
+   "coach": [
+    "Das stimmt, und deine Unterscheidung trifft den Kern. Birkland hat einen **Interessengegensatz**: Die Regel lohnt sich für das Land selbst dann nicht, wenn alle sie einhalten (20 − 28 = −8). Astal hat ein **Durchsetzungsproblem**: Die Regel würde sich lohnen (50 − 10 = 40), mit dem Misstrauen aber nicht mehr (4 − 10 = −6).\n\nJetzt geht es darum, Lösungen zu beurteilen, und zwar an einem neuen Fall.\n\n### Wo schlafen die Fahrer am Wochenende?\n\nNerin und Pellau sind zwei Modellländer in der EU. Eine gemeinsame Regel soll gelten: Wer Lastwagen fährt, muss am Wochenende in einem richtigen Bett schlafen und nicht in der Fahrerkabine. Das Unternehmen bezahlt die Unterkunft. Die Regel kommt nur, wenn beide Länder zustimmen. Im Modell stimmt eine Regierung genau dann zu, wenn sie für ihr eigenes Land mehr Nutzen als Kosten erwartet.\n\nAlle Zahlen sind Modelldaten in Millionen Euro im Jahr.\n\n| Land | Nutzen, wenn alle die Regel einhalten | Anpassungskosten |\n|---|---|---|\n| Nerin | 40 | 12 |\n| Pellau | 18 | 30 |\n\n**Regierung von Nerin:** „Wir wollen die Regel. Aber wir glauben nicht, dass Pellau seine Unternehmen kontrolliert. Dann nehmen sie unseren Unternehmen mit niedrigeren Preisen die Aufträge weg. Unser Nutzen wäre nur noch 4.“\n\n**Regierung von Pellau:** „Wir würden streng kontrollieren. Aber unser Land liegt am Rand Europas. Unsere Fahrer sind oft wochenlang unterwegs und brauchen besonders viele Übernachtungen.“\n\n**a)** Bestimme für jedes Land, welches Hindernis vorliegt. Erkläre jeweils in einer Wirkungskette, wie es zum Nein führt.\n\n**b)** Jemand sagt: „Die Regel bringt beiden Ländern zusammen 16 Millionen Euro mehr, als sie kostet. Wir brauchen nur gemeinsame Kontrolleure, die jedes Land 3 Millionen Euro kosten. Dann stimmen beide zu.“ Nimm für die Rechnungen in b) und c) an, dass sich mit den Kontrolleuren alle an die Regel halten. Prüfe die Aussage mit einer Rechnung und erkläre den Denkfehler.\n\n**c)** Jetzt rückwärts: Am Ende stimmen beide Länder zu. Es gibt die gemeinsamen Kontrolleure, und Nerin zahlt jedes Jahr einen festen Betrag an Pellau. Erschließe, zwischen welchen Werten dieser Betrag liegen muss. Nerin zahlt nur, wenn der Bericht der Kontrolleure bestätigt, dass Pellau die Regel durchsetzt. Erkläre, welchen Anreiz diese Bedingung für Pellau schafft, falls gemeinsame Kontrollen allein die Einhaltung nicht sichern.\n\n**d)** Ein anderer Vorschlag setzt auf gegenseitige Anerkennung ohne gemeinsame Kontrolleure. Pellaus Amt meldet, es habe in einem eigenen Test 9 von 10 Verstößen erkannt. Nerin verlangt, dass mindestens 80 % erkannt werden. Berechne den gemeldeten Anteil in Prozent und vergleiche ihn mit dem Mindestwert. Wäge einen Grund für und einen gegen den Vorschlag ab und beurteile, wie gut er hier funktioniert.\n\nDu kannst alles auf einmal lösen oder Schritt für Schritt vorgehen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel ist noch nicht abgeschlossen, denn das Beurteilen einer Lösung fehlt noch.\n\nDeine Unterscheidung zwischen Kostenverteilung und fehlendem Vertrauen war schon richtig gut. Wenn du zurückkommst, sag kurz, was du schon gelöst hast. Falls dein Zugang dann abgelaufen ist, starte auf [skillpilot.com](https://skillpilot.com/) neu mit „Lernen starten“.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Hindernisse für Binnenmarktabkommen erklären und Lösungen beurteilen\n\nDie Frage dahinter: **Warum scheitert eine gemeinsame Regel, obwohl sie insgesamt mehr nützt, als sie kostet, und was könnte sie retten?**\n\n**Der Fall:** Astal und Birkland sind zwei Modellländer in der EU. Für Ladegeräte soll eine gemeinsame, strengere Brandschutzregel gelten. Jedes Land prüft die Geräte seiner eigenen Hersteller, und das andere Land akzeptiert das Ergebnis (gegenseitige Anerkennung). Damit die Regel kommt, müssen beide zustimmen.\n\nModelldaten in Millionen Euro im Jahr, wenn **alle die Regel einhalten**:\n\n| Land | Nutzen | Anpassungskosten |\n|---|---|---|\n| Astal | 50 | 10 |\n| Birkland | 20 | 28 |\n\nTrotzdem sagen **beide** Regierungen Nein. Astal befürchtet, dass Birkland zu wenig prüft.\n\n**Deine erste Idee:** Warum lehnt Birkland ab, und warum lehnt Astal ab? Eine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Fall.\n\nFalls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst? Dann setzen wir dort mit einer neuen Aufgabe an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Birkland lehnt ab, weil die Regel dort mehr kostet (28 Mio.), als sie nützt (20 Mio.), also netto −8 Mio. im Jahr. Astal hätte zwar netto +40 Mio., befürchtet aber, dass Birkland zu wenig prüft. Dann kämen unsichere Geräte ins Land, der Nutzen wäre kleiner, und die eigenen Kosten von 10 Mio. blieben trotzdem.\n\nZusammen wäre es ein Gewinn (70 − 38 = +32 Mio.), also könnte Astal Birkland vielleicht einen Ausgleich zahlen. Ich habe an dem Lernziel noch nichts gelöst.",
+   "coach": [
+    "**Das trifft den Kern.** Du hast zwei verschiedene Hindernisse erkannt:\n\n- **Birkland: ein Interessengegensatz.** Auch wenn alle die Regel einhalten, verliert das Land.\n- **Astal: Misstrauen in die Durchsetzung.** Astal würde gewinnen, rechnet aber nicht damit, dass die Regel wirklich eingehalten wird.\n\n**Ein Glied ergänze ich:** Warum sollte Birkland zu wenig prüfen? Strenge Prüfungen belasten die eigenen Hersteller, ein Teil des Brandschadens entsteht aber in Astal. Und Astal sagt erst dann Nein, wenn sein erwarteter Nutzen unter die Kosten von 10 Mio. fällt.\n\n**Zu den Lösungen:** Dein Ausgleich ist ein Weg. Außerdem gibt es Kontrolle oder eine andere Regel, zum Beispiel mit längerer Frist. Prüfe jeweils: Trifft die Lösung die Ursache? Gewinnt jeder, der zustimmen muss? Was kostet sie, welche Nebenfolgen hat sie, und wirkt sie auch bei Misstrauen?\n\nJetzt bist du allein dran, mit einem neuen Fall.\n\n### Wo schlafen die Fahrer am Wochenende?\n\nNerin und Pellau sind zwei Modellländer in der EU. Eine gemeinsame Regel soll gelten: Wer Lastwagen fährt, muss am Wochenende in einem richtigen Bett schlafen und nicht in der Fahrerkabine. Das Unternehmen bezahlt die Unterkunft. Die Regel kommt nur, wenn beide Länder zustimmen. Im Modell stimmt eine Regierung genau dann zu, wenn sie für ihr eigenes Land mehr Nutzen als Kosten erwartet.\n\nAlle Zahlen sind Modelldaten in Millionen Euro im Jahr.\n\n| Land | Nutzen, wenn alle die Regel einhalten | Anpassungskosten |\n|---|---|---|\n| Nerin | 40 | 12 |\n| Pellau | 18 | 30 |\n\n**Regierung von Nerin:** „Wir wollen die Regel. Aber wir glauben nicht, dass Pellau seine Unternehmen kontrolliert. Dann nehmen sie unseren Unternehmen mit niedrigeren Preisen die Aufträge weg. Unser Nutzen wäre nur noch 4.“\n\n**Regierung von Pellau:** „Wir würden streng kontrollieren. Aber unser Land liegt am Rand Europas. Unsere Fahrer sind oft wochenlang unterwegs und brauchen besonders viele Übernachtungen.“\n\n**a)** Bestimme für jedes Land, welches Hindernis vorliegt. Erkläre jeweils in einer Wirkungskette, wie es zum Nein führt.\n\n**b)** Jemand sagt: „Die Regel bringt beiden Ländern zusammen 16 Millionen Euro mehr, als sie kostet. Wir brauchen nur gemeinsame Kontrolleure, die jedes Land 3 Millionen Euro kosten. Dann stimmen beide zu.“ Nimm für die Rechnungen in b) und c) an, dass sich mit den Kontrolleuren alle an die Regel halten. Prüfe die Aussage mit einer Rechnung und erkläre den Denkfehler.\n\n**c)** Jetzt rückwärts: Am Ende stimmen beide Länder zu. Es gibt die gemeinsamen Kontrolleure, und Nerin zahlt jedes Jahr einen festen Betrag an Pellau. Erschließe, zwischen welchen Werten dieser Betrag liegen muss. Nerin zahlt nur, wenn der Bericht der Kontrolleure bestätigt, dass Pellau die Regel durchsetzt. Erkläre, welchen Anreiz diese Bedingung für Pellau schafft, falls gemeinsame Kontrollen allein die Einhaltung nicht sichern.\n\n**d)** Ein anderer Vorschlag setzt auf gegenseitige Anerkennung ohne gemeinsame Kontrolleure. Pellaus Amt meldet, es habe in einem eigenen Test 9 von 10 Verstößen erkannt. Nerin verlangt, dass mindestens 80 % erkannt werden. Berechne den gemeldeten Anteil in Prozent und vergleiche ihn mit dem Mindestwert. Wäge einen Grund für und einen gegen den Vorschlag ab und beurteile, wie gut er hier funktioniert.\n\nDu kannst alles auf einmal oder Schritt für Schritt lösen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Welches Hindernis liegt vor?**\n\n- **Nerin: Misstrauen in die Durchsetzung.** Bei voller Einhaltung wären es 40 − 12 = +28. Aber: Pellau kontrolliert nicht → Pellaus Unternehmen sparen die Unterkunft → sie bieten billiger an → Nerins Unternehmen verlieren Aufträge → der Nutzen sinkt auf 4 → 4 − 12 = −8 → Nein.\n- **Pellau: Interessengegensatz.** Randlage → Fahrer sind lange unterwegs → viele Übernachtungen → hohe Kosten (30) bei kleinerem Nutzen (18) → 18 − 30 = −12 → Nein, auch wenn alle die Regel einhalten.\n\n**b) Reichen die Kontrolleure?**\n\n- Nerin: 40 − 12 − 3 = +25 → Ja\n- Pellau: 18 − 30 − 3 = −15 → Nein\n- Zusammen: +10 (ohne Kontrolleure +16)\n\nDie Aussage ist falsch. Der Denkfehler ist, auf die Summe zu schauen: Zustimmen muss jedes Land für sich. Die Kontrolleure lösen nur Nerins Misstrauen, nicht Pellaus Kostenproblem, und machen Pellaus Minus sogar größer.\n\n**c) Wie hoch muss die Zahlung Z sein?**\n\n- Pellau: −15 + Z > 0, also Z > 15\n- Nerin: 25 − Z > 0, also Z < 25\n\nAlso **15 < Z < 25** Mio. € im Jahr. Probe mit Z = 20: Pellau +5, Nerin +5.\n\nAnreiz durch die Bedingung: Setzt Pellau die Regel nicht durch, verliert es die Zahlung. Das wirkt aber nur, wenn Z größer ist als der Vorteil, den Pellau durch das Wegschauen hätte (gesparte Kosten minus entgangener Nutzen). Diesen Vorteil kann ich aus den Daten nicht berechnen. Außerdem muss der Bericht verlässlich sein.\n\n**d) Gegenseitige Anerkennung ohne gemeinsame Kontrolleure**\n\n9 / 10 = 90 %. Das liegt 10 Prozentpunkte über dem Mindestwert von 80 %.\n\n- **Dafür:** Es ist billiger, weil jedes Land die 3 Mio. spart, und jedes Land behält seine eigene Kontrolle.\n- **Dagegen:** Pellau hat sich selbst getestet und hat ein Interesse an einem guten Ergebnis. 10 Fälle sind außerdem sehr wenige: Schon zwei übersehene Verstöße mehr ergäben nur 70 %.\n\n**Urteil:** Der Vorschlag funktioniert hier schlecht. Die 90 % überzeugen Nerin kaum, weil sie nicht unabhängig geprüft sind. Und selbst wenn Nerin sie glaubt (dann +28), bleibt Pellau bei −12. Ohne Ausgleich oder eine geänderte Regel kommt das Abkommen also nicht zustande.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel ist nach meiner Einschätzung erreicht und als gemeistert gespeichert.**\n\n- **a)** Du hast die beiden Hindernisse sauber getrennt und beide Wirkungsketten bis zum Nein geführt.\n- **b)** Deine Rechnung stimmt, und du hast den Denkfehler klar benannt: Zustimmen muss jedes Land für sich, nicht die Summe.\n- **c)** 15 < Z < 25 ist richtig, mit ausgeschlossenen Grenzen. Gut ist dein Zusatz, dass die Bedingung nur wirkt, wenn die Zahlung mehr wert ist als der Vorteil des Wegschauens.\n- **d)** Du hast richtig gerechnet, beide Seiten abgewogen und schlüssig geurteilt. Besonders gut: Selbst ein glaubwürdiger Test würde Pellaus Kostenproblem nicht lösen.\n\nDamit hast du **147 von 532 Lernzielen** nachgewiesen.\n\nAls Nächstes steht die Prüfung **„Pumpen und Krücken: Drei Länder verhandeln über Medizinprodukte“** an (12 Punkte). Du bearbeitest sie allein und gibst einmal vollständig ab, Hinweise gibt es vorher keine.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen zum letzten Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "648224f4-cc8f-5f41-9cae-6d783cd1ae77",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c8c0a638-513e-5cc4-83ee-a190aa10c97a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8c0a638-513e-5cc4-83ee-a190aa10c97a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 13.1
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pumpen und Krücken: Drei Länder verhandeln über Medizinprodukte\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Luren, Mirel und Tovia sind drei Modellländer in der EU.\n\n**Der Entwurf.** Bisher prüft jedes Land jedes Medizinprodukt selbst. Künftig soll eine gemeinsame Regel gelten. Sie verlangt für jede Produktart dieselbe teure Laborprüfung. Eine Infusionspumpe, die Medikamente ins Blut leitet, wird also genauso geprüft wie eine Krücke. Zuständig ist das Amt im Land des Herstellers. Die anderen Länder müssen seine Zulassung anerkennen und dürfen nicht noch einmal prüfen.\n\nDer Entwurf wird nur angenommen, wenn alle drei Regierungen zustimmen. Eine Regierung stimmt genau dann zu, wenn sie für ihr eigenes Land mehr Nutzen als Kosten erwartet. Tovia stimmt zu. Luren und Mirel lehnen ab.\n\n**Die Länder.** Tovia stellt Infusionspumpen her, und Luren kauft viele davon. Die Regierung von Luren lobt die gemeinsame Prüfregel. Bei ihrer Entscheidung rechnet sie damit, dass alle Ämter weiter wie bisher prüfen. In Mirel bauen viele kleine Betriebe einfache Hilfsmittel wie Krücken, jeweils in geringer Stückzahl. Mirel kauft keine Pumpen aus Tovia. Ein Fehler an einer Pumpe kann Menschen töten. Ein Fehler an einer Krücke führt selten zu schweren Verletzungen.\n\n**Der Test der Ämter.** Ein unabhängiges Labor gab jedem Amt dieselben 40 Infusionspumpen. Jede hatte einen gefährlichen Fehler.\n\n| Amt in | gefundene fehlerhafte Pumpen |\n|---|---|\n| Luren | 38 |\n| Mirel | 37 |\n| Tovia | 22 |\n\n**Nutzen und Kosten des Entwurfs in Millionen Euro im Jahr**\n\n| Land | Nutzen, wenn alle Ämter sorgfältig prüfen | Nutzen, wenn alle Ämter prüfen wie bisher | Anpassungskosten |\n|---|---|---|---|\n| Luren | 60 | 8 | 20 |\n| Mirel | 15 | 15 | 24 |\n| Tovia | 30 | 30 | 18 |\n\n**Zwei Vorschläge für die Zulassung.** Die vorgeschriebenen Produkttests bleiben gleich. Die Vorschläge ändern, wer prüft und unter welchen Bedingungen Zulassungen in den anderen Ländern gelten. Das Geld dafür kommt aus dem EU-Haushalt. Die Beiträge der drei Länder ändern sich dadurch nicht.\n\n- **Vorschlag Anerkennung:** Die drei Ämter prüfen weiter und erkennen ihre Zulassungen gegenseitig an. Das unabhängige Labor testet jedes Amt vor dem Start und danach einmal im Jahr. Findet ein Amt weniger als 90 % der Fehler, gelten seine Zulassungen nur im eigenen Land, bis es einen neuen Test besteht. Das kostet 3 Millionen Euro im Jahr. Der Start ist in einem halben Jahr möglich.\n- **Vorschlag Behörde:** Eine gemeinsame Behörde ersetzt die drei Ämter. Alle Prüfer werden gleich ausgebildet. Kein Land entscheidet mehr selbst über eine Zulassung. Übersieht die Behörde einen Fehler, gilt die falsche Zulassung in allen drei Ländern. Das kostet 15 Millionen Euro im Jahr. Der Aufbau dauert 4 Jahre.\n\n### Aufgaben\n\n**A.** Berechne für jedes Amt, wie viel Prozent der fehlerhaften Pumpen es gefunden hat. Erkläre dann in einer Wirkungskette mit mindestens drei Schritten, warum Luren den Entwurf ablehnt, obwohl es die Prüfregel lobt. Nutze dabei das Testergebnis, Lurens Erwartung zur Prüfung und die Angaben zu Lurens Nutzen und Kosten. Benenne zum Schluss die Art des Hindernisses.\n\n**B.** Stell dir vor, dass die drei Länder den Entwurf später an einer einzigen Stelle ändern. Danach ist Mirels Nutzen um 5 Millionen Euro im Jahr höher als seine Anpassungskosten. Mirels Nutzen selbst ist gleich geblieben. Kein Land und kein Betrieb bekommt Geld. Die Regel startet für alle Produkte am selben Tag wie geplant. Für Infusionspumpen ändert sich nichts. Berechne, wie hoch Mirels Anpassungskosten jetzt sind. Erschließe eine mögliche Änderung, die zu allen Angaben passt, und erkläre, warum sie Mirels Kosten senkt. Nenne außerdem eine Bedingung, unter der die Patienten trotzdem weitgehend geschützt bleiben. Begründe sie an den Produkten, die von der Änderung betroffen sind.\n\n**C.** Ein Berater sagt über den ursprünglichen Entwurf: „Zusammen bringt er 43 Millionen Euro im Jahr mehr, als er kostet. Ein Nein ist also nur eine Frage des Geldes. Geben wir jedem Land, das ablehnt, 10 Millionen Euro im Jahr aus dem EU-Haushalt. Dann sind alle Hindernisse beseitigt.“ Gib an, unter welcher Annahme die 43 Millionen Euro stimmen. Berechne dann für Luren und für Mirel den Nutzen minus die Kosten plus die Zahlung, wenn alle Ämter prüfen wie bisher. Beurteile die Behauptung. Erkläre dazu für beide Länder, ob die Zahlung die Ursache der Ablehnung trifft.\n\n**D.** Beurteile, welcher der beiden Vorschläge für die Zulassung aus Lurens Sicht besser funktioniert. Erkläre zuerst für beide Vorschläge, was sich dadurch für Luren ändert. Stelle dann einen Grund für deine Wahl einem Grund für den anderen Vorschlag gegenüber. Stütze beide Gründe auf das Material und begründe, welcher schwerer wiegt. Nenne zum Schluss eine Bedingung, unter der dein gewählter Vorschlag Luren trotzdem nicht überzeugen würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c8c0a638-513e-5cc4-83ee-a190aa10c97a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Testergebnis und Lurens Nein**\n\n- Luren: 38 / 40 = **95 %**\n- Mirel: 37 / 40 = **92,5 %**\n- Tovia: 22 / 40 = **55 %**\n\nWirkungskette:\n1. Tovia stellt Pumpen her, also wäre Tovias Amt dafür zuständig, und Luren müsste die Zulassung ungeprüft anerkennen.\n2. Tovias Amt hat nur 55 % der Fehler gefunden, und Luren rechnet damit, dass alle weiter wie bisher prüfen.\n3. Dadurch kämen gefährliche Pumpen nach Luren, das viele davon kauft, und könnten Patienten töten.\n4. Lurens erwarteter Nutzen sinkt von 60 auf 8. Es bleibt 8 − 20 = **−12**, also Nein (bei sorgfältiger Prüfung wären es +40).\n\nHindernis: **Misstrauen in die Durchsetzung**. Luren will die Regel, glaubt aber nicht, dass sie überall sorgfältig angewendet wird.\n\n**B. Die eine Änderung**\n\nNeue Kosten: 15 − K = 5, also **K = 10** Mio. € (14 weniger als vorher).\n\nMögliche Änderung: Die Prüfung wird **nach Risiko gestuft**. Einfache Hilfsmittel wie Krücken brauchen statt der teuren Laborprüfung nur eine einfachere Prüfung. Das senkt Mirels Kosten, weil dort viele kleine Betriebe solche Produkte in geringer Stückzahl bauen und die teure Prüfung sich auf wenige Stücke verteilt. Geld fließt keines, der Start bleibt gleich und für Pumpen ändert sich nichts.\n\nBedingung: Die einfache Prüfung gilt nur für Produkte, bei denen ein Fehler selten zu schweren Verletzungen führt. Sie testet weiter das Wesentliche, bei Krücken etwa die Belastbarkeit. Häufen sich Unfälle, wird das Produkt hochgestuft. Bei Krücken ist das vertretbar, weil die möglichen Schäden viel kleiner sind als bei Pumpen.\n\n**C. Die Behauptung des Beraters**\n\nDie 43 Mio. gelten nur, wenn **alle Ämter sorgfältig prüfen**: (60 + 15 + 30) − (20 + 24 + 18) = 105 − 62 = 43.\n\nBei Prüfung wie bisher, mit Zahlung:\n- Luren: 8 − 20 + 10 = **−2**, also weiter Nein\n- Mirel: 15 − 24 + 10 = **+1**, also Ja\n\nDie Behauptung ist **falsch**.\n- Mirel: Die Zahlung trifft die Ursache. Mirel hat einen Interessengegensatz (15 − 24 = −9, auch bei sorgfältiger Prüfung), und die 10 Mio. gleichen ihn aus.\n- Luren: Die Zahlung trifft die Ursache nicht. Tovias Amt prüft dadurch nicht besser. Selbst mit mehr als 12 Mio. wäre nur das Ja erkauft, die fehlerhaften Pumpen kämen trotzdem.\n\n**D. Anerkennung oder Behörde?**\n\nWas sich für Luren ändert:\n- **Anerkennung:** Luren behält sein Amt. Zulassungen aus Tovia gelten in Luren erst, wenn Tovias Amt mindestens 90 % schafft (jetzt 55 %). Mirel und Luren würden den Test nach heutigem Stand bestehen.\n- **Behörde:** Luren entscheidet nicht mehr selbst. Gleich ausgebildete Prüfer entscheiden für alle, auch über die Pumpen aus Tovia.\n\nIch wähle aus Lurens Sicht die **Anerkennung**.\n\n- **Grund dafür:** Der Schutz hängt an einem gemessenen Ergebnis. Ein schwaches Amt wird schon vor dem Start ausgeschlossen, und es geht in einem halben Jahr.\n- **Grund für die Behörde:** Gleiche Ausbildung beseitigt die Unterschiede zwischen den Ämtern, und Luren wäre nicht mehr von Tovias Amt abhängig. Bei der Anerkennung wird nur einmal im Jahr getestet, dazwischen könnte die Qualität sinken.\n\nDer erste Grund wiegt schwerer. Wie gut die Behörde prüft, weiß noch niemand, sie kommt erst in 4 Jahren, und ihre Fehler gelten sofort in allen drei Ländern. Lurens eigenes Amt mit 95 % fiele dafür weg. Die Kosten (3 oder 15 Mio.) entscheiden für Luren nicht, weil sie aus dem EU-Haushalt kommen und sich die Beiträge nicht ändern.\n\n**Bedingung:** Die Anerkennung würde Luren nicht überzeugen, wenn Tovias Amt nur am Testtag sorgfältig prüft, etwa weil der Test angekündigt ist, und sonst wie bisher. Dann läge Lurens erwarteter Nutzen wieder nahe 8, also unter den Kosten von 20.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist nach meiner Bewertung gemeistert und gespeichert. Damit hast du 148 von 532 Lernzielen und 8 von 168 Pflichtprüfungen geschafft.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Alle drei Anteile stimmen. Die Kette führt lückenlos von Tovias schwachem Test über die Anerkennungspflicht zu 8 − 20 = −12, und du hast das Misstrauen als Hindernis benannt. |\n| **B** | 3 / 3 | 10 Mio. stimmt. Die Stufung nach Risiko erfüllt alle Vorgaben. Du begründest den Schutz mit einer Prüfung, die bei Krücken weiter das Wesentliche testet, und nicht nur damit, dass schwere Verletzungen selten sind. |\n| **C** | 3 / 3 | Annahme und beide Ergebnisse (−2 und +1) stimmen. Du hast für jedes Land nach der Ursache geurteilt. |\n| **D** | 3 / 3 | Du erklärst beide Vorschläge aus Lurens Sicht, wägst zwei Gründe ab und nennst eine passende Bedingung. |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **B:** Sie schlägt ebenfalls eine leichtere Prüfung für einfache Hilfsmittel vor. Die Bruchgefahr unter Belastung ist auch dort das Beispiel.\n- **C:** Sie rechnet zusätzlich vor, dass der Entwurf bei Prüfung wie bisher insgesamt 9 Mio. Verlust bringt (53 − 62). Das zeigt noch deutlicher, wie sehr die 43 Mio. an der Annahme hängen.\n- **D:** Auch die Behörde wäre mit guter Begründung möglich gewesen. Das gilt etwa, wenn sie im Alltag durchgängig sorgfältiger prüft, denn zwischen zwei Jahrestests könnte ein Amt unbemerkt nachlassen. Diesen Punkt hattest du als Gegengrund schon genannt.\n\nAls nächstes Thema steht **„Die Theorie optimaler Währungsräume anwenden“** an. Ist es in Ordnung, dorthin weiterzugehen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c8c0a638-513e-5cc4-83ee-a190aa10c97a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c8c0a638-513e-5cc4-83ee-a190aa10c97a",
+      "expectedStateVersion": 40,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c8c0a638-513e-5cc4-83ee-a190aa10c97a",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 19.6
+   }
+  }
+ ]
+}

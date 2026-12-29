@@ -1,0 +1,990 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "9294a7bf-64e8-5a5a-a2de-4994dddd99c9",
+ "label": "sustainability-in-practice",
+ "title": "Nachhaltig wirtschaften",
+ "taskId": "5e913139-79e9-5ae3-8ce2-2e5bfef7b957",
+ "contentSha256": "sha256:a4f6aa6806bbd341c77aaa3357fb12b084ddf1d9af6ad553c5b23b38f443588f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 178,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/manual/walk-manual-transcript-178.json",
+   "finalSha256": "sha256:4288e3423478aa176271333e0562c07c11bb74b5fd44c7e37edbcf8c306504fe",
+   "sha256": "sha256:e16f12bcdee84b899af3588e27735bf3cb9cdd220443fe97dc8fc6312172fb43",
+   "bytes": 708864,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 87,
+   "firstGoalId": "ee36cbaf-6a9d-5263-946f-7bb376aa0dfc",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 86
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ee36cbaf-6a9d-5263-946f-7bb376aa0dfc",
+     "completed": true,
+     "turn": 89,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4d578b42-8dac-5381-9836-9d7199451c74",
+     "completed": true,
+     "turn": 94,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 92,
+   "conversation": 17,
+   "stoppedAtGoalId": "4d578b42-8dac-5381-9836-9d7199451c74",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 93,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4d578b42-8dac-5381-9836-9d7199451c74",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5e913139-79e9-5ae3-8ce2-2e5bfef7b957",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0c73109419b10daea6a646dc3c4bd7f5e535cd47510102d23850d45bf982e43c",
+    "rubricRevision": "sha256:e06378b52ac3c05bfd878e4177fbf46f5310cc73e2ab20bf34bf7976b8b73286",
+    "fingerprint": "sha256:bb703c96f28afb065ce5832b62fa042bc39a3d17859e38cfe1fff08bd9c9683d",
+    "passedAt": "2026-12-28T21:38:11.390293Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 95,
+   "taskCoverage": 1,
+   "handedInTurn": 96,
+   "evaluatedInTurn": 96,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 96,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 96,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0c73109419b10daea6a646dc3c4bd7f5e535cd47510102d23850d45bf982e43c",
+    "rubricRevision": "sha256:e06378b52ac3c05bfd878e4177fbf46f5310cc73e2ab20bf34bf7976b8b73286",
+    "fingerprint": "sha256:bb703c96f28afb065ce5832b62fa042bc39a3d17859e38cfe1fff08bd9c9683d",
+    "passedAt": "2026-12-28T21:38:11.390293Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+   "toTitle": "Die vier Freiheiten des EU-Binnenmarkts anwenden",
+   "to": {
+    "block": "europe-s-single-market",
+    "unitId": "5a388c3e-680c-5d10-8449-d466bfe40c55"
+   },
+   "turn": 97,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 86,
+   "goalId": "ee36cbaf-6a9d-5263-946f-7bb376aa0dfc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 91,
+   "goalId": "4d578b42-8dac-5381-9836-9d7199451c74",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 95,
+   "goalId": "5e913139-79e9-5ae3-8ce2-2e5bfef7b957",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 97,
+   "goalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:35:53.876Z",
+   "endedAt": "2026-12-28T21:36:57.347Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:36:57.855Z",
+   "endedAt": "2026-12-28T21:38:30.592Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ee36cbaf-6a9d-5263-946f-7bb376aa0dfc": "Die drei Dimensionen der Nachhaltigkeit anwenden",
+  "4d578b42-8dac-5381-9836-9d7199451c74": "Produkte über ihren Lebensweg vergleichen",
+  "5e913139-79e9-5ae3-8ce2-2e5bfef7b957": "Heiße Schokolade in der Eishalle: Welcher Becher?",
+  "8dca75c9-ec49-5e83-8af2-44cca70efd7f": "Die vier Freiheiten des EU-Binnenmarkts anwenden",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung",
+  "c099f0ac-9983-5237-ab73-9d80b2da4aae": "Vorteile und Nachteile des Euro beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.5933,
+  "learnerUsd": 0.1067,
+  "totalUsd": 0.7
+ },
+ "startedAt": "2026-12-28T21:35:53.876Z",
+ "finishedAt": "2026-12-28T21:38:30.592Z",
+ "transcript": [
+  {
+   "index": 86,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die drei Dimensionen der Nachhaltigkeit anwenden\n\nAlina macht eine Ausbildung. Für den Weg zum Betrieb kann sie **einen Motorroller kaufen oder den Bus nehmen**, und sie will nachhaltig entscheiden. Dafür schaut man auf drei Bereiche: die **ökologische, soziale und wirtschaftliche** Dimension.\n\nHier erfundene Modelldaten:\n\n| | Roller | Bus |\n|---|---|---|\n| Kosten im Monat | 110 Euro | 50 Euro |\n| Treibhausgase im Monat (umgerechnet in CO₂) | 24 kg | 10 kg |\n| Fahrzeit je Weg | 15 Minuten | 40 Minuten |\n\nWas denkst du: Welche Folge von Alinas Wahl gehört zu welcher der drei Dimensionen? Und reicht „umweltfreundlich“ schon aus, um „nachhaltig“ zu sein? Probier es einfach, oder ich erkläre dir die drei Dimensionen zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ee36cbaf-6a9d-5263-946f-7bb376aa0dfc",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ee36cbaf-6a9d-5263-946f-7bb376aa0dfc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4d578b42-8dac-5381-9836-9d7199451c74"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee36cbaf-6a9d-5263-946f-7bb376aa0dfc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die drei Dimensionen der Nachhaltigkeit anwenden\n\nAlina macht eine Ausbildung und will nachhaltig entscheiden: Soll sie für den Weg zum Betrieb einen **Motorroller** kaufen oder den **Bus** nehmen?\n\n**Nachhaltig** heißt: Menschen können heute gut leben, und die Menschen nach uns auch noch. Dafür schaut man auf drei Dimensionen:\n\n| Dimension | Leitfrage |\n|---|---|\n| ökologisch | Was geschieht mit der Natur? |\n| sozial | Wie geht es den Menschen? |\n| wirtschaftlich | Reicht das Geld auf Dauer? |\n\nHier sind Modelldaten zu Alinas Wahl:\n\n| | Roller | Bus |\n|---|---|---|\n| Kosten im Monat | 110 Euro | 50 Euro |\n| Treibhausgase im Monat (umgerechnet in CO₂) | 24 kg | 10 kg |\n| Fahrzeit je Weg | 15 Minuten | 40 Minuten |\n\n**Probier es zuerst selbst:** Was spricht bei jeder der drei Dimensionen für den Roller oder den Bus? Und würdest du sagen, dass „nachhaltig“ einfach „umweltfreundlich“ bedeutet? Begründe kurz.\n\nEine erste Idee reicht völlig. Wenn dir das Thema neu ist, sag einfach „erklär es mir“, dann gehen wir es zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ee36cbaf-6a9d-5263-946f-7bb376aa0dfc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4d578b42-8dac-5381-9836-9d7199451c74"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee36cbaf-6a9d-5263-946f-7bb376aa0dfc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ökologisch:** Der Bus ist besser, weil er nur 10 kg statt 24 kg im Monat verursacht. Das sind 14 kg weniger, also im Jahr 14 · 12 = 168 kg.\n\n**Sozial:** Für den Roller spricht die Fahrzeit. Er braucht 15 statt 40 Minuten je Weg, das spart 25 Minuten je Weg und 50 Minuten am Tag. Alina hätte dann mehr Zeit für Freunde, Schlaf oder Lernen. Für den Bus könnte sprechen, dass weniger Lärm und Abgase für die anderen Menschen entstehen und das Unfallrisiko wohl kleiner ist. Das steht aber nicht in den Daten.\n\n**Wirtschaftlich:** Der Bus ist besser, weil er 50 statt 110 Euro kostet. Das sind 60 Euro weniger im Monat, also 720 Euro im Jahr. Gerade mit Ausbildungsgehalt ist das auf Dauer wichtig.\n\n**Ist nachhaltig einfach umweltfreundlich?** Nein, ich glaube nicht. Umwelt ist nur eine der drei Dimensionen. Wenn etwas gut für die Natur ist, aber die Menschen es sich nicht leisten können oder es ihnen damit schlecht geht, hält man es nicht lange durch.\n\nInsgesamt würde ich Alina eher den Bus empfehlen, weil er bei zwei Dimensionen klar vorne liegt. Wenn der Bus aber zum Beispiel so selten fährt, dass sie zu spät zum Betrieb kommt, könnte das anders aussehen.",
+   "coach": [
+    "**Sehr gut gelöst.** Du hast jede Folge passend zugeordnet, richtig gerechnet (168 kg und 720 Euro im Jahr) und erklärt, warum „nachhaltig“ mehr ist als „umweltfreundlich“. Gut ist auch, dass du kennzeichnest, was nicht in den Daten steht.\n\nEine Ergänzung zu deinem Fazit: „Bei zwei Dimensionen vorne“ reicht als Begründung allein nicht. Die Dimensionen ordnen die Folgen, sie sagen aber nicht, welche schwerer wiegt. Das muss man begründen, zum Beispiel damit, dass 60 Euro bei einem Ausbildungsgehalt viel sind.\n\n**Jetzt ein neuer Fall.** Jaro und Thea arbeiten im selben Krankenhaus. Modelldaten für einen Monat:\n\n| Gewohnheit | Jaro | Thea |\n|---|---|---|\n| Wohnen mit Heizung | kleine Wohnung allein: 620 Euro, 150 kg Treibhausgase | Zimmer in einer Wohngemeinschaft: 430 Euro, 90 kg |\n| Weg zur Arbeit | eigenes Auto: 210 Euro, 140 kg | Bus: 60 Euro, 30 kg |\n| Kleidung | oft neu: 60 Euro, 20 kg | gebraucht oder geflickt: 25 Euro, 5 kg |\n\nAn manchen Tagen hat Jaro Spätschicht. Danach fährt kein Bus mehr. Dann nimmt er zwei Kolleginnen im Auto mit. Thea arbeitet nur früh. In ihrer Wohngemeinschaft ist es abends oft laut, und sie schläft schlecht.\n\n**a)** Ordne jede Folge einer Dimension zu und begründe kurz:\n1. Die Abgase von Jaros Auto verschmutzen die Luft.\n2. Die Kolleginnen kommen nachts sicher nach Hause.\n3. Thea zahlt weniger Miete.\n4. Thea schläft schlecht.\n5. Theas geflickte Jacke landet nicht im Müll.\n\n**b)** Ein Freund sagt: „Thea verursacht weniger Treibhausgase und zahlt weniger. Also lebt sie in jeder Hinsicht nachhaltiger.“ Wo liegt der Denkfehler?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee36cbaf-6a9d-5263-946f-7bb376aa0dfc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 5.4
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n1. **Abgase von Jaros Auto:** ökologisch, weil die Luft und damit die Natur belastet wird. Man könnte sie auch sozial sehen, wenn Menschen davon krank werden.\n2. **Kolleginnen kommen sicher nach Hause:** sozial, weil es um die Sicherheit von Menschen geht.\n3. **Thea zahlt weniger Miete:** wirtschaftlich, weil es darum geht, ob ihr Geld auf Dauer reicht.\n4. **Thea schläft schlecht:** sozial, weil es um ihre Gesundheit und ihr Wohlbefinden geht.\n5. **Geflickte Jacke:** ökologisch, weil weniger Müll entsteht und für eine neue Jacke keine Rohstoffe gebraucht werden.\n\n**b)** Zuerst nachgerechnet:\n- Thea: 430 + 60 + 25 = 515 Euro und 90 + 30 + 5 = 125 kg\n- Jaro: 620 + 210 + 60 = 890 Euro und 150 + 140 + 20 = 310 kg\n\nThea zahlt also 375 Euro weniger und verursacht 185 kg weniger im Monat. Der Freund hat damit bei Ökologie und Wirtschaft recht. Der Denkfehler ist, dass er von diesen zwei Dimensionen auf „jede Hinsicht“ schließt und die soziale gar nicht prüft. Dort sieht es anders aus: Thea schläft schlecht, und Jaro hilft seinen Kolleginnen, nachts sicher heimzukommen. In diesem Punkt steht Jaros Lebensweise besser da.\n\nDas heißt aber nicht, dass Jaro insgesamt nachhaltiger lebt. Dafür müsste man abwägen und begründen, was schwerer wiegt. Und er bräuchte das Auto vielleicht nur an den Spätschicht-Tagen.",
+   "coach": [
+    "**Alles richtig, auch deine Rechnung** (375 Euro und 185 kg Unterschied).\n\n- **Zuordnung:** Bei den Abgasen hast du beide Seiten gesehen. Sauber zerlegt sind es zwei Schritte: Die verschmutzte Luft ist eine ökologische Folge, die Krankheit der Menschen eine soziale.\n- **Denkfehler:** Du hast erkannt, dass der Freund von Umwelt und Geld auf „jede Hinsicht“ schließt und die soziale Dimension übergeht. Stark ist auch, dass du daraus nicht einfach folgerst, Jaro lebe insgesamt nachhaltiger.\n\nMeiner Einschätzung nach beherrschst du **„Die drei Dimensionen der Nachhaltigkeit anwenden“**, und das ist jetzt gespeichert.\n\nZum Weitermachen ist in dieser Einheit **1 Lernkarte fällig**. Danach käme als nächstes Thema „Produkte über ihren Lebensweg vergleichen“.\n\nMöchtest du mit der Lernkarte weitermachen, oder hast du erst noch Fragen zur Nachhaltigkeit?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ee36cbaf-6a9d-5263-946f-7bb376aa0dfc",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ee36cbaf-6a9d-5263-946f-7bb376aa0dfc",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4d578b42-8dac-5381-9836-9d7199451c74"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt in der Kartenansicht bereit. Dreh sie um, nachdem du selbst geantwortet hast, und bewerte dich dort ehrlich.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit „Produkte über ihren Lebensweg vergleichen“ los. Falls du keine Kartenansicht siehst, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "economics-j10",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 55,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Produkte über ihren Lebensweg vergleichen\n\nVorhin ging es um Folgen für Umwelt, Menschen und Geld. Jetzt schauen wir bei der ökologischen Seite genauer hin.\n\nMalte geht im Jahr 100-mal einkaufen. An der Kasse gibt es **Plastiktüten** und **Stoffbeutel** aus Baumwolle. Ist der Beutel immer besser?\n\nFür einen fairen Vergleich braucht man zwei Dinge:\n- **Dieselbe Leistung:** nicht eine Tüte gegen einen Beutel, sondern 100 Einkäufe tragen.\n- **Den ganzen Lebensweg:** Rohstoffe gewinnen, herstellen, transportieren, nutzen und entsorgen.\n\nDas sind Modelldaten. Die Werte je Stück enthalten alles außer dem Waschen.\n\n| | Tüte je Stück | Beutel je Stück | Waschen des Beutels je Einkauf |\n|---|---|---|---|\n| Energie | 0,5 kWh | 9 kWh | 0,05 kWh |\n| Rohstoffe | 20 g | 200 g | 0 g |\n| Treibhausgase | 100 g | 2 700 g | 10 g |\n\n**Probier es selbst:** Malte nutzt entweder jede Tüte einmal oder immer denselben Beutel.\n1. Vergleiche beides für 100 Einkäufe nach Energie, Rohstoffen und Treibhausgasen.\n2. Ist der Beutel *immer* besser? Was ist deine Vermutung, und warum?\n\nWenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag einfach „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4d578b42-8dac-5381-9836-9d7199451c74"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4d578b42-8dac-5381-9836-9d7199451c74",
+      "expectedStateVersion": 56,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 57
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d578b42-8dac-5381-9836-9d7199451c74",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8dca75c9-ec49-5e83-8af2-44cca70efd7f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d578b42-8dac-5381-9836-9d7199451c74",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d578b42-8dac-5381-9836-9d7199451c74",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Produkte über ihren Lebensweg vergleichen\n\nDie Leitfrage: Ist eine wiederverwendbare Lösung automatisch besser als eine Wegwerflösung? Fair vergleichen kann man nur **dieselbe Leistung** (nicht Stück gegen Stück) über den **ganzen Lebensweg**: Rohstoffe gewinnen, herstellen, transportieren, nutzen, entsorgen.\n\n### Brotdose oder Papiertüte?\n\nNele nimmt jeden Tag ein Pausenbrot mit. Sie kann es in eine neue Papiertüte stecken oder in eine Brotdose aus Metall. Die Dose spült sie nach jeder Pause. Das sind Modelldaten. Die Werte je Stück umfassen den ganzen Lebensweg außer dem Spülen.\n\n| | Papiertüte je Stück | Dose je Stück | Spülen je Pause |\n|---|---|---|---|\n| Energie in kWh | 0,1 | 6 | 0,06 |\n| Rohstoffe in g | 10 | 300 | 0 |\n| Treibhausgase in g | 20 | 2 400 | 8 |\n\n**a)** Vergleiche beide Lösungen für 250 Pausen nach Energie, Rohstoffen und Treibhausgasen. Nele benutzt jede Tüte einmal und immer dieselbe Dose.\n\n**b)** Emre sagt: „Die Dose verursacht 2 400 g Treibhausgase, die Tüte nur 20 g. Also ist die Tüte besser fürs Klima.“ Erkläre seinen Denkfehler. Berechne dann, nach wie vielen Pausen beide bei den Treibhausgasen gleichauf liegen.\n\n**c)** Jetzt rückwärts: Bei Emre zu Hause liegen die gleiche Dose und die gleichen Tüten erst nach 400 Pausen gleichauf. Erschließe, wie viel Gramm Treibhausgase dort das Spülen je Pause verursacht, und nenne einen möglichen Grund.\n\n**d)** Für die Papiertüten gibt es zwei Vorschläge:\n- **Wiederverwenden:** Jede Tüte wird zweimal benutzt.\n- **Recyceln:** Jede Tüte wird einmal benutzt und dann recycelt. Das spart je Tüte 7 g Treibhausgase für neuen Rohstoff. Sammeln und Aufbereiten verursachen 3 g.\n\nBerechne für beide Vorschläge die Treibhausgase je Pause und erkläre den Unterschied.\n\nSchick mir deine Lösung mit Rechenweg, gern auch Schritt für Schritt. Wenn dir das Thema neu ist oder du hängst, erkläre ich es dir vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4d578b42-8dac-5381-9836-9d7199451c74",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8dca75c9-ec49-5e83-8af2-44cca70efd7f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4d578b42-8dac-5381-9836-9d7199451c74",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** 250 Pausen, also 250 Tüten oder 1 Dose mit 250-mal Spülen:\n\n| | Tüten | Dose |\n|---|---|---|\n| Energie | 250 · 0,1 = 25 kWh | 6 + 250 · 0,06 = 21 kWh |\n| Rohstoffe | 250 · 10 = 2 500 g | 300 g |\n| Treibhausgase | 250 · 20 = 5 000 g | 2 400 + 250 · 8 = 4 400 g |\n\nBei 250 Pausen ist die Dose in allen drei Punkten besser, bei den Rohstoffen mit großem Abstand.\n\n**b)** Emre vergleicht Stück mit Stück, aber die beiden leisten nicht dasselbe. Die Tüte reicht für eine Pause, die Dose für viele. Außerdem lässt er das Spülen weg.\n\nGleichstand bei n Pausen:\n20n = 2 400 + 8n\n12n = 2 400\nn = 200\n\nProbe: 20 · 200 = 4 000 und 2 400 + 8 · 200 = 4 000. Nach 200 Pausen liegen sie gleichauf, ab der 201. ist die Dose besser.\n\n**c)** s ist das Spülen je Pause in g:\n20 · 400 = 2 400 + 400s\n8 000 = 2 400 + 400s\ns = 5 600 : 400 = 14 g\n\nEin möglicher Grund: Bei Emre wird die Dose einzeln unter fließendem warmem Wasser gespült. Dabei braucht man viel Energie, um das Wasser zu erwärmen.\n\n**d)**\n- Wiederverwenden: 20 g : 2 Pausen = **10 g je Pause**\n- Recyceln: 20 g − 7 g + 3 g = **16 g je Pause**\n\nBeim Wiederverwenden spart man eine ganze neue Tüte, also alles von den Rohstoffen über die Herstellung bis zur Entsorgung. Beim Recyceln braucht man trotzdem jedes Mal eine neue Tüte. Man spart nur einen Teil beim Rohstoff (7 g), und davon geht noch der Aufwand fürs Sammeln und Aufbereiten ab (3 g), netto also nur 4 g. Das gilt aber nur, wenn die Tüte die zweite Benutzung auch wirklich aushält und nicht fettig oder gerissen ist.",
+   "coach": [
+    "Das ist alles richtig. Du hast das Ziel **„Produkte über ihren Lebensweg vergleichen“** nach meiner Einschätzung erreicht, und es ist gespeichert.\n\n- **a)** Du hast dieselbe Leistung verglichen, alle drei Größen berechnet und das Spülen mitgezählt.\n- **b)** Du hast den Denkfehler genau getroffen (Stück gegen Stück, Spülen vergessen) und den Gleichstand bei 200 Pausen mit Probe bestätigt.\n- **c)** 14 g stimmt, und warmes fließendes Wasser ist ein plausibler Grund.\n- **d)** 10 g gegenüber 16 g je Pause ist richtig. Gut begründet, auch mit dem Hinweis, dass die Tüte die zweite Benutzung aushalten muss.\n\nEine Ergänzung als Ausblick: Gegen eine zweimal benutzte Tüte (10 g je Pause) holt die Dose nur noch 2 g je Pause auf. Der Gleichstand läge dann erst bei 1 200 statt 200 Pausen. Welche Lösung besser ist, hängt also stark davon ab, wie man beide nutzt.\n\nAls Nächstes ist die Abschlussaufgabe **„Heiße Schokolade in der Eishalle: Welcher Becher?“** vorgeschlagen. Sie ist eine Prüfung, die du ohne Hilfen löst und einmal vollständig abgibst.\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Lebenswegvergleich bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4d578b42-8dac-5381-9836-9d7199451c74",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4d578b42-8dac-5381-9836-9d7199451c74",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5e913139-79e9-5ae3-8ce2-2e5bfef7b957"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Heiße Schokolade in der Eishalle: Welcher Becher?\n\nDas ist eine Abschlussaufgabe mit **maximal 12 Punkten**. Du bearbeitest sie ohne Hilfen und gibst alle Teile zusammen einmal ab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Der Fall.** Die Eishalle Nordkufe verkauft in jedem Winter 6 000 heiße Getränke. Früher gab es sie in Einwegbechern. Jeder wurde einmal benutzt. Seit zwei Wintern gibt es Mehrwegbecher, die nach jedem Getränk gespült werden. Für den ersten Winter kaufte die Eishalle 500 Mehrwegbecher. Am Ende jedes Winters waren alle Mehrwegbecher entweder verloren gegangen oder unbrauchbar geworden. Der nächste Winter begann mit neuen Bechern.\n\n**Der Lebensweg.** Die Werte je Stück umfassen alles außer dem Spülen. 1 000 g sind 1 kg.\n\n| | Einwegbecher je Stück | Mehrwegbecher je Stück | Spülen je Getränk |\n|---|---|---|---|\n| Energie in kWh | 0,15 | 1,5 | 0,05 |\n| Rohstoffe in g | 12 | 60 | 0 |\n| Treibhausgase in g | 24 | 300 | 9 |\n\n**Der zweite Winter.** Die Mehrwegbecher und das Spülen verursachten zusammen 84 kg Treibhausgase. Die Zahl der Getränke, die Art der Becher und das Spülen waren gleich wie im ersten Winter.\n\n**Folgen des Wechsels zu Mehrwegbechern**\n- Folge 1: Im Bach neben der Halle landen weniger Becher.\n- Folge 2: Insgesamt gibt die Eishalle für das Mehrwegsystem mehr Geld aus als früher für Einwegbecher.\n- Folge 3: Beim Spülen ist es heiß und laut. Die Aushilfe bekommt davon oft Kopfschmerzen.\n- Folge 4: Es fällt weniger Müll an. Deshalb sinken die Müllgebühren der Eishalle.\n\n**Kosten je Winter.** Einwegbecher kosten zusammen 600 Euro. Das Mehrwegsystem kostete im zweiten Winter 1 100 Euro. Müllgebühren sind jeweils eingerechnet. Mit gespartem Geld will die Eishalle den Eintritt für Schulklassen senken.\n\n---\n\n### Aufgaben\n\n**A.** Ordne die Folgen 1 bis 3 je einer Dimension der Nachhaltigkeit zu und begründe jede Zuordnung kurz. Erkläre dann, warum Folge 4 zwei Dimensionen berührt. Nenne außerdem eine mögliche soziale Folge, die schon bei der Herstellung von Bechern entstehen kann, also bevor sie in die Eishalle kommen.\n\n**B.** Eine Besucherin sagt: „Mehrwegbecher werden immer wieder benutzt. Also waren sie schon im ersten Winter in jeder Hinsicht besser für die Umwelt.“ Berechne für die 6 000 Getränke des ersten Winters die Energie, die Rohstoffe und die Treibhausgase der Mehrwegbecher und zum Vergleich die von Einwegbechern. Beurteile damit die Aussage und begründe das Ergebnis mit der Zahl der Nutzungen je Mehrwegbecher. Berechne außerdem, nach wie vielen Nutzungen ein Mehrwegbecher bei den Treibhausgasen mit Einwegbechern gleichauf liegt.\n\n**C.** Erschließe aus den 84 kg Treibhausgasen, wie viele Mehrwegbecher die Eishalle für den zweiten Winter gekauft hat und wie oft die Becher im Durchschnitt benutzt wurden. Erkläre, warum dadurch die Treibhausgase je Getränk niedriger waren als im ersten Winter. Ein Mitarbeiter sagt: „Wenn wir brauchbare Becher früh recyceln, sparen wir genauso viele neue Becher, wie wenn wir sie weiterbenutzen.“ Prüfe die Behauptung. Erkläre für dieselbe Zahl von Getränken, wann die Eishalle in beiden Fällen Ersatzbecher braucht.\n\n**D.** Für den dritten Winter stehen Einwegbecher oder das Mehrwegsystem wie im zweiten Winter zur Wahl. Ein Vorstandsmitglied sagt: „Nachhaltig ist die Variante mit weniger Treibhausgasen. Mehr müssen wir nicht wissen.“ Beurteile diesen Satz und entscheide dann selbst. Nenne dafür zwei Gründe aus verschiedenen Dimensionen, einen für Einwegbecher und einen für das Mehrwegsystem. Stütze beide auf das Material und begründe, welcher schwerer wiegt. Nenne zum Schluss eine Maßnahme, die einen Nachteil der gewählten Variante verringert."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5e913139-79e9-5ae3-8ce2-2e5bfef7b957",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e913139-79e9-5ae3-8ce2-2e5bfef7b957",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8dca75c9-ec49-5e83-8af2-44cca70efd7f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e913139-79e9-5ae3-8ce2-2e5bfef7b957",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Folgen und Dimensionen**\n- Folge 1 ist **ökologisch**: Weniger Abfall im Bach schont das Gewässer und die Tiere darin.\n- Folge 2 ist **ökonomisch**: Es geht um die Ausgaben der Eishalle.\n- Folge 3 ist **sozial**: Es geht um Gesundheit und Arbeitsbedingungen der Aushilfe.\n- Folge 4 berührt zwei Dimensionen: Weniger Müll ist **ökologisch**, die niedrigeren Müllgebühren sind **ökonomisch**.\n- Mögliche soziale Folge bei der Herstellung: Die Beschäftigten in der Becherfabrik arbeiten für niedrige Löhne oder ohne ausreichenden Schutz vor Hitze, Lärm oder Chemikalien.\n\n**B. Erster Winter** (6 000 Getränke, 500 Mehrwegbecher)\n\n| | Mehrweg | Einweg |\n|---|---|---|\n| Energie | 500 · 1,5 + 6 000 · 0,05 = 1 050 kWh | 6 000 · 0,15 = 900 kWh |\n| Rohstoffe | 500 · 60 = 30 000 g = 30 kg | 6 000 · 12 = 72 000 g = 72 kg |\n| Treibhausgase | 500 · 300 + 6 000 · 9 = 204 000 g = 204 kg | 6 000 · 24 = 144 000 g = 144 kg |\n\nDie Aussage stimmt so nicht. Mehrweg war nur bei den Rohstoffen besser, bei Energie und Treibhausgasen aber schlechter.\n\nJeder Becher wurde nur 6 000 : 500 = **12-mal** benutzt. Gleichstand bei den Treibhausgasen nach n Nutzungen:\n24n = 300 + 9n, also 15n = 300 und **n = 20**.\nProbe: 24 · 20 = 480 und 300 + 9 · 20 = 480.\n\n12 Nutzungen sind weniger als 20. Die Herstellung der Becher hat sich also noch nicht ausgeglichen.\n\n**C. Zweiter Winter**\n- Spülen: 6 000 · 9 g = 54 000 g = 54 kg\n- Für die Becher bleiben 84 − 54 = 30 kg = 30 000 g\n- Anzahl: 30 000 : 300 = **100 Becher**\n- Nutzungen: 6 000 : 100 = **60 je Becher**\n\nJe Getränk sind es 84 000 : 6 000 = 14 g, im ersten Winter waren es 204 000 : 6 000 = 34 g. Das Spülen ist mit 9 g gleich geblieben. Die 300 g für die Herstellung verteilen sich aber auf 60 statt 12 Nutzungen, also 5 g statt 25 g je Getränk.\n\nDie Behauptung des Mitarbeiters ist falsch. Ein weiterbenutzter Becher ersetzt direkt einen neuen. Ein recycelter Becher ist als Becher weg, man braucht sofort Ersatz. Recycling gewinnt höchstens Material zurück, und Sammeln, Aufbereiten und neu Herstellen kosten wieder Aufwand.\n\nBeispiel für 6 000 Getränke mit 100 Bechern, unter der Annahme, dass jeder 60 Nutzungen aushält:\n- Weiterbenutzen: Ersatz wird erst **nach 6 000 Getränken** gebraucht.\n- Frühes Recyceln, etwa nach 30 Nutzungen: Ersatz wird schon **nach 3 000 Getränken** gebraucht. Für 6 000 Getränke sind das 200 statt 100 Becher.\n\n**D. Dritter Winter**\n\n| | Einweg | Mehrweg wie im 2. Winter |\n|---|---|---|\n| Treibhausgase | 144 kg | 84 kg |\n| Rohstoffe | 72 kg | 100 · 60 g = 6 kg |\n| Energie | 900 kWh | 100 · 1,5 + 300 = 450 kWh |\n| Kosten | 600 € | 1 100 € |\n\nDer Satz des Vorstandsmitglieds ist zu eng. Treibhausgase sind nur ein Teil der ökologischen Dimension, Rohstoffe, Energie und Müll fehlen. Die ökonomische und die soziale Dimension fehlen ganz.\n\n- **Für Einweg (ökonomisch):** Es ist 1 100 − 600 = 500 € billiger je Winter. Mit dem Geld könnte der Eintritt für Schulklassen sinken.\n- **Für Mehrweg (ökologisch):** 60 kg weniger Treibhausgase und 66 kg weniger Rohstoffe, außerdem weniger Becher im Bach.\n\n**Ich entscheide mich für Mehrweg.** Der ökologische Vorteil wiegt für mich schwerer, weil er groß ist: Die Rohstoffe sinken auf ein Zwölftel und die Energie auf die Hälfte. Die Mehrkosten sind dagegen nur 500 € : 6 000, also etwa 8 Cent je Getränk. Das gilt, solange die Becher wieder so oft benutzt werden wie im zweiten Winter, auf jeden Fall mehr als 20-mal.\n\n**Maßnahme:** Gegen die Kopfschmerzen beim Spülen hilft eine bessere Lüftung im Spülraum, dazu Gehörschutz und Pausen oder ein Wechsel beim Spüldienst. So wird der soziale Nachteil kleiner.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Abschlussaufgabe „Heiße Schokolade in der Eishalle“ ist nach meiner Einschätzung erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Die Folgen 1 bis 3 sind richtig und begründet zugeordnet, bei Folge 4 hast du beide Dimensionen erkannt. Die soziale Folge bei der Herstellung passt. |\n| **B** | 3 / 3 | Alle Werte stimmen. Du hast die Aussage widerlegt, sie mit nur 12 Nutzungen begründet und den Gleichstand bei 20 berechnet. |\n| **C** | 3 / 3 | 100 Becher und 60 Nutzungen sind richtig. Du hast erklärt, wie sich der Herstellungsaufwand verteilt, und die Recycling-Behauptung widerlegt. |\n| **D** | 3 / 3 | Du hast gezeigt, warum der Satz zu eng ist, dich entschieden, beide Gründe belegt und gewichtet und eine passende Maßnahme genannt. |\n\n**Zum Vergleich mit der Musterlösung:**\n- Dein Weg entspricht ihr im Wesentlichen. Dein Zahlenbeispiel in C (100 oder 200 Becher) macht den Unterschied sogar besonders anschaulich.\n- In D wäre auch eine Entscheidung für Einweg voll gezählt worden, wenn sie genauso begründet ist: Mit 500 € weniger Kosten könnte der Eintritt für viele Schulkinder sinken. Sammelbehälter mit Deckel würden dann Becher im Bach verhindern.\n\nAls Nächstes schlage ich **„Die vier Freiheiten des EU-Binnenmarkts anwenden“** vor. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Aufgabe bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5e913139-79e9-5ae3-8ce2-2e5bfef7b957",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e913139-79e9-5ae3-8ce2-2e5bfef7b957",
+      "expectedStateVersion": 59,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e913139-79e9-5ae3-8ce2-2e5bfef7b957",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8dca75c9-ec49-5e83-8af2-44cca70efd7f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 19.1
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die vier Freiheiten des EU-Binnenmarkts anwenden\n\nDie EU-Länder bilden einen gemeinsamen Markt. Artikel 26 des Vertrags über die Arbeitsweise der EU sichert darin „den freien Verkehr von Waren, Personen, Dienstleistungen und Kapital“ zu. Zum Zuordnen hilft die Frage: **Was geht über die Grenze?**\n\n| Freiheit | Was geht über die Grenze? | Beispiel |\n|---|---|---|\n| Waren | eine Sache, die man kauft | Föhne aus Italien |\n| Personen | jemand, der im anderen Land eine Stelle hat oder einen Betrieb eröffnet | eine Friseurin aus Polen eröffnet einen Salon in Köln |\n| Dienstleistungen | Arbeit für Kunden im anderen Land, der Betrieb bleibt daheim | eine Grafikerin in Wien gestaltet eine Website |\n| Kapital | Geld, das man verleiht oder in einen Betrieb steckt | Kredit einer Bank in Belgien |\n\n„Frei“ heißt dabei nicht „ohne Regeln“. Betriebe aus anderen EU-Ländern dürfen aber grundsätzlich nicht benachteiligt werden.\n\n### Ein Festival, fünf Länder\n\nDas erfundene Festival Klangwiese findet in Trier statt. Vier Dinge sind geplant:\n\n- **Fall 1:** Das Festival kauft Regenponchos bei einem Hersteller in Portugal.\n- **Fall 2:** Eine Lichtfirma aus Frankreich baut 3 Tage lang die Scheinwerfer auf und bedient sie. Danach fährt das Team zurück.\n- **Fall 3:** Ilinca ist Tontechnikerin aus Rumänien. Sie zieht nach Trier und wird beim Festival fest angestellt.\n- **Fall 4:** Eine Bank in Luxemburg leiht dem Festival 20 000 Euro für eine neue Bühne.\n\n**a)** Ordne jedem Fall eine der vier Freiheiten zu. Begründe jeweils, was über die Grenze geht.\n\n**b)** Die französische Firma ist günstiger als die Lichtfirma aus Trier und hat modernere Scheinwerfer. Nenne zu Fall 2 einen Vorteil und ein Problem für verschiedene Gruppen, jeweils mit Grund. Entscheide dann, was für die Stadt Trier schwerer wiegt, und begründe es.\n\n**c)** Der Kassierer sagt: „Für die Ponchos geht Geld nach Portugal. Also ist Fall 1 freier Kapitalverkehr.“ Finde den Denkfehler. Jetzt rückwärts: Ändere Fall 2 so, dass er zur Freiheit der Personen gehört.\n\nProbier es selbst. Wenn du vorher Fragen hast, stell sie gern."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c099f0ac-9983-5237-ab73-9d80b2da4aae"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.6
+   }
+  }
+ ]
+}

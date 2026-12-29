@@ -1,0 +1,798 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "d027d3ff-2bf4-5692-a466-96504ebe21e6",
+ "label": "one-currency-for-many-countries",
+ "title": "Eine Währung für viele Länder",
+ "taskId": "e390ec10-d63e-580d-9ec0-ee52d46fbd37",
+ "contentSha256": "sha256:fd419424b3f3566a4659004a5e41191e4aa683f76d127cbcb5947c7b83049545",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 267,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/manual/walk-manual-transcript-267.json",
+   "finalSha256": "sha256:4df45c3022da58668b614f011f814de0ab5c7053638ed9c399595ff677f6a724",
+   "sha256": "sha256:8b897fad4f124e26c343a537ae815fc115577a28dff3d1ad827c77b9f239a978",
+   "bytes": 1120400,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 167,
+   "firstGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 166
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+     "completed": true,
+     "turn": 172,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 169,
+   "conversation": 29,
+   "stoppedAtGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 170,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e390ec10-d63e-580d-9ec0-ee52d46fbd37",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8111ad065104eaf96d52a1f175d99ab2353b0e8c4a81992980a2f625bbb7c007",
+    "rubricRevision": "sha256:0bacbdb1d6a301927fd3d7cfeba468e03100be5068eddfbdf6590aa047e4b5a5",
+    "fingerprint": "sha256:2b92b572e563921870fd5670812317a9ee46e8031c4fa33e29e85d1240445bf6",
+    "passedAt": "2026-12-28T23:01:05.821461Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 173,
+   "taskCoverage": 1,
+   "handedInTurn": 174,
+   "evaluatedInTurn": 174,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 174,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 174,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8111ad065104eaf96d52a1f175d99ab2353b0e8c4a81992980a2f625bbb7c007",
+    "rubricRevision": "sha256:0bacbdb1d6a301927fd3d7cfeba468e03100be5068eddfbdf6590aa047e4b5a5",
+    "fingerprint": "sha256:2b92b572e563921870fd5670812317a9ee46e8031c4fa33e29e85d1240445bf6",
+    "passedAt": "2026-12-28T23:01:05.821461Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+   "toTitle": "Stufen der europäischen Integration beurteilen",
+   "to": {
+    "block": "how-europe-responds-to-a-crisis",
+    "unitId": "ff600803-f4ac-57bb-a70e-729b773eebc3"
+   },
+   "turn": 175,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 166,
+   "goalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 173,
+   "goalId": "e390ec10-d63e-580d-9ec0-ee52d46fbd37",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 175,
+   "goalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:59:24.457Z",
+   "endedAt": "2026-12-28T22:59:45.255Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:59:45.853Z",
+   "endedAt": "2026-12-28T23:01:23.896Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1e93666f-a6a2-5bfe-ad07-14d8af72a8df": "Vorteile und Nachteile einer Währungsunion abwägen",
+  "e390ec10-d63e-580d-9ec0-ee52d46fbd37": "Krone oder Dukaten? Kestria berät",
+  "1bddc795-8aeb-5408-90b3-12e4be51e912": "Stufen der europäischen Integration beurteilen",
+  "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f": "Armutsindikatoren vergleichen und Unterschiede erklären",
+  "79d244e0-049e-59e9-a2fb-b8f8670b315a": "Krisen der Währungsunion und Reformen beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.4738,
+  "learnerUsd": 0.0799,
+  "totalUsd": 0.5537
+ },
+ "startedAt": "2026-12-28T22:59:24.457Z",
+ "finishedAt": "2026-12-28T23:01:23.896Z",
+ "transcript": [
+  {
+   "index": 166,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Vorteile und Nachteile einer Währungsunion abwägen**\n\nStell dir zwei erfundene Länder vor, Alvara und Belina. Sie teilen eine Währung, den Gulden, eine Zentralbank und damit einen Leitzins.\n\n- **Alvara** boomt: Die Hotels sind voll, überall wird gebaut, und die Inflationsrate liegt bei 5 %.\n- **Belina** steckt in der Rezession: Die Bestellungen für Busse brechen ein, und die Inflationsrate liegt bei 1 %.\n\n**Deine erste Idee:** Welche Zinspolitik würde jedes Land allein wählen, und was passiert, wenn die Zentralbank für beide denselben Zins festlegen muss?\n\nEin erster Gedanke reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 97
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Vorteile und Nachteile einer Währungsunion abwägen**\n\nDie beiden erfundenen Länder Alvara und Belina teilen sich eine Währung, den Gulden, und damit auch eine Zentralbank und einen Leitzins.\n\n| | Alvara | Belina |\n|---|---|---|\n| Wirtschaftslage | Boom: Hotels voll, überall wird gebaut | Rezession: Bestellungen für Busse brechen ein |\n| Inflationsrate | 5 % | 1 % |\n| Zins für Kredite | 4 % | 4 % |\n\nDer Kreditzins ist in beiden Ländern gleich. Trotzdem wirkt er nicht gleich.\n\n**Was meinst du:** Welche Zinsänderung würde jedes der beiden Länder mit eigener Währung wohl vornehmen, und warum ist der gemeinsame Zins deshalb ein Problem?\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast, denn frühere Gespräche sehe ich hier nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Alvara würde mit eigener Währung den Zins erhöhen, um den Boom und die Inflation zu bremsen, und Belina würde ihn senken, damit wieder mehr Kredite aufgenommen und Busse bestellt werden. Der gemeinsame Zins kann nur in eine Richtung gehen und passt deshalb mindestens für eines der Länder nicht, zumal Kredite in Alvara wegen der höheren Inflation real sogar billiger sind (4 % − 5 % = −1 %) als in Belina (4 % − 1 % = 3 %).",
+   "coach": [
+    "Das stimmt, und zwar vollständig. Du hast nicht nur die beiden gegensätzlichen Zinswünsche begründet, sondern auch gezeigt, dass derselbe Kreditzins real verschieden wirkt. Die Rechnung setzt dabei voraus, dass man mit der heutigen Inflation auch für die Zukunft rechnet.\n\nJetzt geht es um die andere Seite: **Lohnt sich die gemeinsame Währung trotzdem?**\n\n**Die Fischerinsel und ihr großer Nachbar** (alles erfunden)\n\nDie Insel Teva lebt vom Fischfang. Sie bildet mit ihrem großen Nachbarn Rovenia eine Währungsunion, beide zahlen mit Florin.\n\nTeva spart durch den Florin jedes Jahr **5 Millionen Florin**. In **20 Jahren** gab es **drei schwere Krisen**. Jedes Mal kauften die Kunden plötzlich viel weniger, und die Preise stiegen kaum noch.\n- Zwei Krisen trafen nur Teva.\n- Eine traf Teva und Rovenia zugleich und gleich stark.\n\nJede Krise, die Teva allein trifft, verursacht im Modell **40 Millionen Florin** Zusatzkosten, weil Teva ein eigener Zins und Wechselkurs fehlen. Für die gemeinsame Krise setzt das Modell keine Zusatzkosten an.\n\nMerle rechnet: *„Drei Krisen kosten 3 · 40 = 120 Millionen. Gespart hat Teva nur 20 · 5 = 100 Millionen. Der Beitritt war also ein Fehler.“*\n\n1. Finde ihren Denkfehler und rechne richtig.\n2. Nenne einen Grund, aus dem man den Beitritt trotz deiner Rechnung ablehnen kann.\n3. Erkläre, wie ein eigener Wechselkurs Teva in einer Krise, die nur die Insel trifft, hätte helfen können."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls diese Sitzung dann abgelaufen ist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Vorteile und Nachteile einer Währungsunion abwägen**\n\nAlvara und Belina sind zwei erfundene Länder. Sie teilen sich eine Währung (den Gulden), eine Zentralbank und damit einen Leitzins. Eine solche Gemeinschaft heißt **Währungsunion**.\n\n| | Alvara | Belina |\n|---|---|---|\n| Wirtschaftslage | Boom: Hotels voll, überall wird gebaut | Rezession: Bestellungen für Busse brechen ein |\n| Inflationsrate | 5 % | 1 % |\n| Zins für Kredite | 4 % | 4 % |\n\nDie Frage ist: **Wem hilft dieser gemeinsame Zins, und wem nicht?**\n\nVersuch es zuerst mit deiner eigenen Idee, sie darf auch unfertig sein:\n\n1. Welche Zinsänderung würde sich jedes Land wünschen, wenn es allein entscheiden könnte, und warum?\n2. Der Kreditzins ist in beiden Ländern gleich. Ist ein Kredit deshalb auch für beide gleich „teuer“?\n\nWenn dir das Thema noch neu ist oder du bei Frage 2 hängst, sag Bescheid, dann erkläre ich es dir an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Alvara würde sich wohl eine Zinserhöhung wünschen, um den Boom und die 5 % Inflation zu bremsen, Belina eine Zinssenkung, damit wieder mehr investiert und bestellt wird. Gleich teuer ist der Kredit nicht, denn nach Abzug der Inflation zahlt man in Alvara real etwa 4 % − 5 % = −1 %, in Belina aber 4 % − 1 % = 3 %, also heizt der gemeinsame Zins ausgerechnet Alvara noch an und bremst Belina.",
+   "coach": [
+    "Das stimmt, und du hast es sauber begründet. Beide Zinswünsche passen zur jeweiligen Lage, und die realen Zinsen von −1 % und 3 % hast du richtig berechnet (näherungsweise, mit der heutigen Inflation als erwarteter). Der gleiche Zins schiebt also das boomende Land zusätzlich an und bremst das schwache.\n\nOffen ist noch die Abwägung: Lohnt sich die gemeinsame Währung trotzdem? Dazu ein neuer Fall.\n\n**Die Insel Teva** lebt vom Fischfang und bildet mit dem großen Nachbarn Rovenia eine Währungsunion. Alles ist erfunden:\n\n- Teva spart durch die gemeinsame Währung jedes Jahr 5 Millionen Florin.\n- In 20 Jahren gab es drei schwere Krisen, in denen die Kunden plötzlich viel weniger kauften und die Preise kaum noch stiegen.\n- Zwei Krisen trafen nur Teva, eine traf Teva und Rovenia zugleich und gleich stark.\n- Jede Krise, die Teva allein trifft, verursacht 40 Millionen Florin Zusatzkosten, weil Teva ein eigener Zins und Wechselkurs fehlen. Für die gemeinsame Krise setzt das Modell keine Zusatzkosten an.\n\nMerle rechnet: „Drei Krisen kosten 3 · 40 = 120 Millionen. Gespart hat Teva nur 20 · 5 = 100 Millionen. Der Beitritt war also ein Fehler.“\n\n1. Wo liegt Merles Denkfehler? Rechne richtig und erkläre, warum die gemeinsame Krise anders zählt.\n2. Wie hätte ein eigener Wechselkurs Teva in einer Krise helfen können, die nur die Insel trifft?\n3. Wodurch kann eine gemeinsame Währung überhaupt Geld sparen? Und aus welchem Grund könnte man den Beitritt trotz deiner Rechnung ablehnen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Merle zählt alle drei Krisen mit 40 Millionen, Zusatzkosten entstehen laut Modell aber nur in den zwei Krisen, die Teva allein treffen.\n   - Kosten: 2 · 40 = 80 Mio. Florin\n   - Ersparnis: 20 · 5 = 100 Mio. Florin\n   - Saldo: 100 − 80 = **+20 Mio. Florin**, also hat sich der Beitritt in diesen 20 Jahren gelohnt.\n\n   Die gemeinsame Krise zählt anders, weil Teva und Rovenia dann dasselbe brauchen, nämlich eine Zinssenkung. Die gemeinsame Zentralbank kann also so handeln, wie es auch für Teva passt.\n\n2. Mit eigener Währung hätte diese abwerten können, zum Beispiel nach einer Zinssenkung der eigenen Zentralbank. Dann wird Tevas Fisch für ausländische Kunden billiger, sie kaufen eher wieder mehr, und das stützt Produktion und Arbeitsplätze. Allerdings werden dann auch Importe für Teva teurer.\n\n3. Sparen kann man, weil beim Handel mit Rovenia kein Geld mehr getauscht werden muss und das Risiko schwankender Wechselkurse wegfällt. Dadurch lassen sich Preise und Verträge auch leichter vergleichen und planen.\n\n   Ablehnen könnte man den Beitritt trotzdem, weil der Vorsprung mit 20 Mio. klein ist: Schon eine weitere Krise nur in Teva hätte ihn gekippt (120 > 100). Außerdem treffen die Krisenkosten vermutlich vor allem die Fischer und ihre Beschäftigten hart, während sich die Ersparnis auf viele verteilt.",
+   "coach": [
+    "Alle drei Antworten tragen. **Das Lernziel „Vorteile und Nachteile einer Währungsunion abwägen“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Rechnung:** Du hast Merles Fehler gefunden (80 statt 120 Millionen, also +20) und begründet, warum die gemeinsame Krise anders zählt: Beide Länder brauchen dann dasselbe.\n- **Wechselkurs:** Die Kette von der Abwertung über den billigeren Fisch zu mehr Nachfrage stimmt, und du hast auch die teureren Importe als Kehrseite gesehen.\n- **Abwägung:** Dein Einwand geht über die Rechnung hinaus, vor allem die Frage, wen die Krisenkosten treffen. Wie schwer das wiegt, ist eine Wertfrage.\n\nEine kleine Ergänzung: Das Ergebnis „hat sich gelohnt“ gilt für diese 20 Jahre. Für die Zukunft hängt es davon ab, wie oft Teva allein in eine Krise gerät.\n\nAls Nächstes käme die Prüfungsaufgabe **„Krone oder Dukaten? Kestria berät“**. Darin geht es um gemeinsamen Leitzins, Wechselkurs und den Beitritt eines Landes zur Währungsunion. Du würdest sie allein und ohne Hilfen bearbeiten und einmal vollständig abgeben.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zur Währungsunion?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+      "savedMastery": 1,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e390ec10-d63e-580d-9ec0-ee52d46fbd37"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Krone oder Dukaten? Kestria berät**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen in einem Durchgang ab. Bis dahin gibt es weder Hinweise noch Rückmeldungen.\n\n---\n\nAlle Länder und Zahlen sind erfunden.\n\nKestria hat eine eigene Währung, die Krone, und eine eigene Zentralbank. Der Wechselkurs der Krone ist frei. Das Parlament berät, ob Kestria einer Währungsunion beitritt. Zu ihr gehören bisher Lorin und Marova. Beide zahlen mit dem Dukaten. Die Zentralbank der Union strebt im Durchschnitt beider Länder eine Inflationsrate von 2 % an. Beide Länder zählen dabei gleich stark.\n\n### Material 1: Die Union heute\n\n| | Lorin | Marova |\n|---|---|---|\n| Veränderung der Produktion gegenüber dem Vorjahr | +4 % | −3 % |\n| Anteil der Arbeitslosen an allen, die arbeiten oder Arbeit suchen | 3 % | 12 % |\n| Inflationsrate | 5 % | −1 % |\n| Zins für Kredite | 3 % | 3 % |\n\nEine negative Inflationsrate heißt: Die Preise sinken. Im Modell erwarten alle, dass sich die Preise weiter so ändern wie jetzt. Lorins Betriebe können kurzfristig kaum mehr liefern.\n\n### Material 2: Die Möbelkrise vor einigen Jahren\n\nKestria und Marova verkaufen Holztische nach Pellon. Pellon gehört nicht zur Union und zahlt mit dem Peso. Als dort eigene Möbelfabriken entstanden, brach der Verkauf ein. Lorin verkauft keine Tische. Es verkaufte in dieser Zeit mehr andere Waren nach Pellon als zuvor.\n\nDie Tabelle zeigt je einen Betrieb aus Kestria und Marova. Vielen anderen Möbelbetrieben in beiden Ländern ging es ähnlich.\n\n| | vor der Krise | erstes Krisenjahr | drittes Krisenjahr |\n|---|---|---|---|\n| Betrieb aus Kestria: Preis je Tisch in Kronen | 200 | 200 | 200 |\n| Betrieb aus Kestria: Preis je Tisch in Pesos | 100 | 100 | 80 |\n| Betrieb aus Kestria: verkaufte Tische | 50 000 | 35 000 | 48 000 |\n| Betrieb aus Marova: Preis je Tisch in Dukaten | 200 | 200 | 200 |\n| Betrieb aus Marova: Preis je Tisch in Pesos | 100 | 100 | 100 |\n| Betrieb aus Marova: verkaufte Tische | 50 000 | 35 000 | 36 000 |\n\n### Material 3: Angaben für das Parlament\n\n- Von Kestrias Exporten gehen 70 % nach Lorin und Marova.\n- Mit dem Dukaten würden Betriebe und Reisende aus Kestria jedes Jahr 3 Milliarden Kronen Wechselkosten sparen.\n- In den letzten 20 Jahren hatte Kestria zwei schwere Krisen. In der einen wurde in Kestria, Lorin und Marova zugleich viel weniger gekauft, und die Preise stiegen kaum noch. Die andere war die Möbelkrise.\n- Eine Modellrechnung für ganz Kestria ergibt, dass das Land mit dem Dukaten in der Möbelkrise 30 000 Arbeitsplätze mehr verloren hätte.\n- Kaum jemand aus Kestria sucht Arbeit in Lorin oder Marova, weil man dort andere Sprachen spricht.\n\n### Aufgaben\n\n**A.** Ein Sprecher der Zentralbank sagt über die Union heute: „Im Durchschnitt treffen wir unser Ziel genau. Also passt unser Leitzins zu beiden Ländern.“ Prüfe den ersten Satz mit einer Rechnung. Berechne dann näherungsweise den erwarteten Realzins in Lorin und in Marova. Beurteile den zweiten Satz. Begründe dabei für jedes Land, ob seine Lage einen höheren oder einen niedrigeren Leitzins braucht.\n\n**B.** Ein Vorschlag lautet: „Die Zentralbank soll den Leitzins so weit senken, dass Kredite in beiden Ländern nur noch 1 % kosten.“ Erkläre für Lorin und für Marova in je zwei Schritten, was das im Modell bewirken kann: erst bei Käufen und Investitionen auf Kredit, dann bei Preisen oder Beschäftigung. Beurteile anhand der jeweiligen Wirtschaftslage, ob der Vorschlag beiden Ländern hilft. Nenne zum Schluss eine Maßnahme, mit der eines der beiden Länder seine Lage selbst verbessern kann, ohne dass sich der gemeinsame Leitzins ändert. Sag, welches Land du meinst.\n\n**C.**\n1. Berechne aus den Tischpreisen in Material 2, wie viele Pesos eine Krone vor der Krise und im dritten Krisenjahr kostete. Erschließe daraus, welche Kursänderung die Tische des Betriebs aus Kestria in Pellon verbilligte.\n2. Erkläre, wie die Verbilligung zur Erholung der Tischverkäufe dieses Betriebs beigetragen haben kann.\n3. Zeige am Preis in Pesos, dass die Tische des Betriebs aus Marova in Pellon nicht billiger wurden. Erkläre, warum Marova den gemeinsamen Dukaten nicht allein abwerten konnte.\n\n**D.** Soll Kestria der Währungsunion beitreten? Entscheide selbst. Wäge dazu einen Vorteil der gemeinsamen Währung gegen einen Nachteil ab, der für Kestria durch den Verlust des eigenen Leitzinses oder des eigenen Wechselkurses entsteht. Stütze beide auf eine Angabe aus dem Material und begründe, was für dich schwerer wiegt. Nenne zum Schluss eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e390ec10-d63e-580d-9ec0-ee52d46fbd37",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 99
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e390ec10-d63e-580d-9ec0-ee52d46fbd37",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1bddc795-8aeb-5408-90b3-12e4be51e912"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e390ec10-d63e-580d-9ec0-ee52d46fbd37",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Durchschnitt, beide Länder gleich gewichtet: (5 % + (−1 %)) : 2 = **2 %**. Der erste Satz stimmt also.\n\nErwarteter Realzins ≈ Kreditzins − erwartete Inflationsrate:\n- Lorin: 3 % − 5 % = **−2 %**\n- Marova: 3 % − (−1 %) = **4 %**\n\nDer zweite Satz ist falsch, denn der Durchschnitt verdeckt, dass beide Länder weit vom Ziel entfernt sind, nur in entgegengesetzte Richtungen.\n- **Lorin** braucht einen **höheren** Leitzins: Die Produktion wächst um 4 %, die Arbeitslosigkeit ist mit 3 % niedrig, die Inflation mit 5 % zu hoch und die Betriebe sind ausgelastet. Der negative Realzins heizt das noch an.\n- **Marova** braucht einen **niedrigeren** Leitzins: Die Produktion sinkt um 3 %, 12 % sind arbeitslos und die Preise fallen. Der Realzins von 4 % bremst Käufe und Investitionen.\n\n**B.** Bei 1 % Kreditzins läge der Realzins in Lorin bei −4 % und in Marova bei 2 %.\n\n- **Lorin:** (1) Kredite werden noch billiger, es wird noch mehr auf Kredit gekauft und investiert. (2) Weil die Betriebe kaum mehr liefern können, steigen vor allem die Preise, die Beschäftigung kaum.\n- **Marova:** (1) Kredite werden billiger, Haushalte kaufen und Betriebe investieren eher wieder. (2) Die Betriebe bekommen mehr Aufträge und stellen eher ein, und der Preisrückgang wird gebremst.\n\nDer Vorschlag hilft also nicht beiden: Er hilft Marova, verschärft aber in Lorin die Überhitzung. Auch in Marova ist die Wirkung nicht sicher, weil bei sinkenden Preisen und schlechten Aussichten vielleicht trotzdem kaum jemand einen Kredit aufnimmt.\n\nMaßnahme für **Lorin**: Der Staat verschiebt eigene Bauprojekte oder erhöht Steuern. Das dämpft die Nachfrage und damit den Preisdruck, ohne den Leitzins zu ändern.\n\n**C.**\n1. Pesos je Krone = Preis in Pesos : Preis in Kronen.\n   - Vor der Krise: 100 : 200 = **0,50 Pesos**\n   - Drittes Jahr: 80 : 200 = **0,40 Pesos**\n\n   Die Krone hat also gegenüber dem Peso **abgewertet**, um 0,10 : 0,50 = 20 %.\n2. Der Tisch kostet in Pellon nur noch 80 statt 100 Pesos, obwohl der Betrieb weiter 200 Kronen bekommt. Dadurch ist er im Vergleich zu den Möbeln aus Pellon günstiger, und es werden wieder mehr gekauft: Der Verkauf stieg von 35 000 auf 48 000, also fast auf die alten 50 000. Die Zahlen allein beweisen aber nicht, dass nur der Kurs dafür gesorgt hat.\n3. Der Tisch aus Marova kostete vorher, im ersten und im dritten Jahr **100 Pesos**, er wurde also nicht billiger (Kurs durchgehend 100 : 200 = 0,50 Pesos je Dukat). Der Verkauf blieb mit 36 000 schwach. Marova hat keine eigene Währung: Der Dukat hat für die ganze Union denselben Kurs, und die gemeinsame Zentralbank richtet sich nach dem Durchschnitt, nicht nach Marova allein. Lorin verkaufte in dieser Zeit sogar mehr nach Pellon und hatte das Problem nicht.\n\n**D.** Ich würde **nicht beitreten**.\n\n- **Vorteil:** Kestria spart jedes Jahr 3 Milliarden Kronen Wechselkosten. Das ist viel wert, weil 70 % der Exporte nach Lorin und Marova gehen.\n- **Nachteil:** Ohne eigenen Wechselkurs kann die Krone in einer Krise, die die Union nicht insgesamt trifft, nicht abwerten. In der Möbelkrise hätte das laut Modell 30 000 Arbeitsplätze mehr gekostet.\n\nFür mich wiegt der Nachteil schwerer. Die Arbeitsplätze treffen einzelne Menschen sehr hart, und wegen der Sprache können sie kaum nach Lorin oder Marova ausweichen. Die Ersparnis fällt zwar jedes Jahr an und die Krisen sind selten (eine von zwei in 20 Jahren betraf alle gemeinsam, da wäre der Nachteil klein gewesen). Aber Geld und Arbeitsplätze lassen sich nicht direkt verrechnen, das ist also auch eine Wertung.\n\n**Anders entscheiden** würde ich, wenn es in der Union einen gemeinsamen Ausgleichsfonds gäbe, der ein Land bei einer eigenen Krise kräftig unterstützt, etwa mit Geld für Kurzarbeit und Umschulung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist „Krone oder Dukaten? Kestria berät“ geschafft und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Leitzins | 3 / 3 | Durchschnitt 2 % und Realzinsen −2 % und 4 % sind richtig. Du weist den zweiten Satz zurück und begründest für beide Länder, welchen Zins sie brauchen. |\n| **B** Zinssenkung | 3 / 3 | Für beide Länder führt die Kette vom Kredit über die Nachfrage zu Preisen oder Beschäftigung. Dein Urteil folgt aus der jeweiligen Lage, und die Maßnahme für Lorin passt. |\n| **C** Wechselkurs | 3 / 3 | Die Kurse 0,50 und 0,40 Pesos je Krone und die Abwertung stimmen. Du erklärst die Erholung vorsichtig und zeigst, warum Marova nicht allein abwerten konnte. |\n| **D** Beitritt | 3 / 3 | Vorteil und Nachteil sind mit dem Material belegt und gegeneinander gewichtet, und du nennst eine Bedingung für ein anderes Urteil. |\n\n**Vergleich mit der Musterlösung**\n- **B:** Sie nennt als Maßnahme zusätzlich höhere Staatsausgaben in Marova, etwa für Schulen und Brücken. Deine Maßnahme für Lorin zählt genauso.\n- **C:** Sie ergänzt, dass Lorins zusätzliche Verkäufe nach Pellon den Dukatenkurs gestützt haben können, falls die Käufer dafür Dukaten brauchten. Das war nicht verlangt, erklärt aber, warum eine Krise in Marova den Kurs nicht unbedingt sinken lässt.\n- **D:** Sie entscheidet sich beispielhaft für den Beitritt: In 20 Jahren wären das 60 Milliarden Kronen Ersparnis, die vielen zugutekommt. Dein Nein ist ebenso gut begründet, denn hier zählt die Abwägung und nicht die Richtung.\n\nAls Nächstes ist **„Stufen der europäischen Integration beurteilen“** vorgeschlagen. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e390ec10-d63e-580d-9ec0-ee52d46fbd37",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e390ec10-d63e-580d-9ec0-ee52d46fbd37",
+      "expectedStateVersion": 99,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e390ec10-d63e-580d-9ec0-ee52d46fbd37",
+      "savedMastery": 1,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1bddc795-8aeb-5408-90b3-12e4be51e912"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Stufen der europäischen Integration beurteilen**\n\nHier geht es darum, wie eng Länder zusammenarbeiten und ob „noch enger“ ein bestimmtes Problem wirklich löst.\n\n**Der Fall:** Ein Softwarehaus sitzt im erfundenen Land Tavia und macht 40 Millionen Euro Gewinn im Jahr. Tavia besteuert ihn mit 25 %, das Nachbarland Rimo mit 10 %. Beide gehören zur selben Union und zu ihrem Binnenmarkt, also darf die Firma umziehen. Im Modell versteuert sie dann den ganzen Gewinn in Rimo. Der Umzug kostet 3 Millionen Euro pro Jahr.\n\n**Die Stufen der wirtschaftlichen Integration:**\n\n| Stufe | Das kommt dazu |\n|---|---|\n| Freihandelszone | keine Zölle untereinander |\n| Zollunion | gleicher Zoll nach außen |\n| Binnenmarkt | freier Verkehr von Waren, Dienstleistungen, Personen und Kapital |\n| Währungsunion | gemeinsame Währung und Zentralbank |\n| Fiskalunion | gemeinsame Entscheidungen über einen großen Teil von Steuern, Ausgaben oder Schulden |\n\n**Der Vorschlag:** Die Union führt einen Mindeststeuersatz von 20 % auf Gewinne ein.\n\nProbier es zuerst selbst:\n\n1. Lohnt sich der Umzug heute, und lohnt er sich noch mit dem Mindeststeuersatz? Rechne beides.\n2. In Richtung welcher Stufe geht der Vorschlag? Würde stattdessen eine Währungsunion das Problem lösen?\n3. Sollte die Union das regeln, oder kann Tavia das Problem allein lösen? Nenne auch, was dagegen spricht.\n\nWenn dir etwas davon neu ist, frag einfach nach, dann erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+      "expectedStateVersion": 100,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 101
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "79d244e0-049e-59e9-a2fb-b8f8670b315a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1bddc795-8aeb-5408-90b3-12e4be51e912",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.7
+   }
+  }
+ ]
+}

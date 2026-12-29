@@ -1,0 +1,665 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "c36a4141-6392-5c2f-ab1b-18c72495fa37",
+ "label": "sharing-costs-across-generations",
+ "title": "Lasten zwischen den Generationen",
+ "taskId": "416c8975-f4a4-5428-b026-f32bb58b6896",
+ "contentSha256": "sha256:80b4cc2890a70b32facbb6cc83b827333887f0ae6d85de63d3c7c664f975d306",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0490315192d8b223ce44c228556a1534a4f4f8a6f7b6b9cb81f787b4abf3b159"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "explaining-the-business-cycle",
+   "modelling-the-labour-market",
+   "using-models-to-guide-policy",
+   "how-banks-create-money",
+   "explanations-of-inflation",
+   "how-monetary-policy-reaches-the-economy",
+   "monetary-policy-in-booms-and-slumps",
+   "monetary-policy-in-unusual-times",
+   "sharing-costs-across-generations",
+   "limits-to-growth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 91,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-lk/autopilot/walk-autopilot-transcript-91.json",
+   "finalSha256": "sha256:688a6e741b1e54d0d86f096d1169ec490c949545a2c1f425d5b64bbfd29a8608",
+   "sha256": "sha256:54afeec23c2b321c8ee5965bf3d8a20fa0b7e56d90fa7d41cb35ca281d98aa0f",
+   "bytes": 357238,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 70,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 73,
+   "firstGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+   "chosenBy": "backend",
+   "startedInTurn": 72
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+     "completed": true,
+     "turn": 78,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 75,
+   "conversation": 17,
+   "stoppedAtGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 76,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "416c8975-f4a4-5428-b026-f32bb58b6896",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d27a3524e9965d288535cd3ba60fa2dee0a0b85877f2f5fafc413a1383cca60b",
+    "rubricRevision": "sha256:59d61410c32aa4dac63747324312a06b97b569dee44a2e50f036370971a1f3a2",
+    "fingerprint": "sha256:25901c5fbbc5853e13bf5d50a41815caa9a57186fac6f0b0c003681e413a37f5",
+    "passedAt": "2026-12-28T22:38:13.778939Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 79,
+   "taskCoverage": 1,
+   "handedInTurn": 80,
+   "evaluatedInTurn": 80,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 80,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 80,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d27a3524e9965d288535cd3ba60fa2dee0a0b85877f2f5fafc413a1383cca60b",
+    "rubricRevision": "sha256:59d61410c32aa4dac63747324312a06b97b569dee44a2e50f036370971a1f3a2",
+    "fingerprint": "sha256:25901c5fbbc5853e13bf5d50a41815caa9a57186fac6f0b0c003681e413a37f5",
+    "passedAt": "2026-12-28T22:38:13.778939Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+   "toTitle": "Grenzen des Wirtschaftswachstums beurteilen",
+   "to": {
+    "block": "limits-to-growth",
+    "unitId": "67e4d3e7-438d-555d-9bfa-a46ce9f01c4d"
+   },
+   "turn": 80,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 72,
+   "goalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 78,
+   "goalId": "416c8975-f4a4-5428-b026-f32bb58b6896",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 80,
+   "goalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:36:14.492Z",
+   "endedAt": "2026-12-28T22:36:39.414Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:36:40.473Z",
+   "endedAt": "2026-12-28T22:38:20.084Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a4a2dc28-06f2-532b-98eb-e0668c12138f": "Gerechtigkeit zwischen und innerhalb von Generationen beurteilen",
+  "416c8975-f4a4-5428-b026-f32bb58b6896": "Schiene oder Rente: Modellland entscheidet",
+  "fd4c093f-93f2-5149-a1a5-96f77b898d4c": "Grenzen des Wirtschaftswachstums beurteilen",
+  "110b166a-55be-5af5-ba1c-070bab3d8b04": "Zwei Länder, ein Nullzins: Lumeria und Tavon"
+ },
+ "cost": {
+  "coachUsd": 0.4465,
+  "learnerUsd": 0.1198,
+  "totalUsd": 0.5663
+ },
+ "startedAt": "2026-12-28T22:36:14.492Z",
+ "finishedAt": "2026-12-28T22:38:20.084Z",
+ "transcript": [
+  {
+   "index": 72,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wer hat verkauft?**\n\n- **Lumeria: die Banken selbst.** Ihre Anleihen sinken von 110 auf 70, die Guthaben steigen von 40 auf 80, die Einlagen bleiben bei 460. Die Banken haben nur Anleihen gegen Zentralbankguthaben getauscht (Aktivtausch). Es ist **kein neues Buchgeld** entstanden.\n- **Tavon: die Versicherungen.** Die Anleihen der Banken bleiben bei 110, die Guthaben steigen um 40 und die Einlagen auch (460 → 500). Die Zentralbank zahlt über die Bank der Versicherung, und die Bank schreibt der Versicherung den Betrag gut. Hier ist **neues Buchgeld von 40** entstanden.\n- **Zentralbank nach dem Kauf (beide):** Anleihen 130, Guthaben der Banken 80, Bargeld 50. Probe: 130 = 80 + 50.\n\n**B. Die Behauptung**\n\nSie ist falsch. In Tavon liegt der Kreditbestand nach zwei Jahren unverändert bei 350. Banken verleihen ihre Reserven nicht an Betriebe weiter. Ein Kredit entsteht, wenn jemand ihn nachfragt und die Bank ihn gewähren will. Mehr Reserven erzwingen das nicht.\n\n**Beabsichtigter Weg:** Die Zentralbank kauft Anleihen → deren Kurse steigen und die Renditen sinken (2,4 → 1,5 %) → die Kreditzinsen sinken (3,9 → 3,1 %) → es werden mehr Kredite aufgenommen → Investitionen und Konsum steigen → die Nachfrage und die Auslastung steigen → der Preisdruck steigt.\n\n**Wo es in Tavon hakt:** Rendite und Kreditzins sinken noch wie erwartet. Als erstes Glied bleibt der **Kreditbestand** aus. Auch die Auftragslage ändert sich kaum (46 → 45 %), und die Inflation bleibt fast gleich (0,6 → 0,7 %).\n\n**Möglicher Grund:** Fast der Hälfte der Betriebe fehlen Aufträge. Sie haben dann wenig Anlass zu investieren, auch wenn der Kredit billiger ist. An den Banken liegt es kaum, denn sie haben genug Eigenkapital und lehnen kaum ab.\n\n**Was der Bestand offenlässt:** Er heißt nicht, dass es keine neuen Kredite gab. Neue Kredite und Tilgungen können sich ausgeglichen haben. Wir wissen auch nicht, ob der Bestand ohne den Kauf gesunken wäre.\n\n**Lumeria:** (371 − 350) / 350 = 21 / 350 = **6 % Anstieg**.\n\n**C. Der Abbau um 20**\n\n- **Lumeria:** Nur 12 werden fällig. Die Zentralbank legt nichts neu an und **verkauft zusätzlich 8** (12 + 8 = 20).\n- **Tavon:** 26 werden fällig, das sind 6 zu viel. Sie **legt 6 wieder an** und verkauft nichts (26 − 6 = 20).\n\n**Gewünschte Wirkung:** Private müssen mehr Anleihen halten → die Kurse sinken bzw. die Renditen steigen → lange Kredite werden teurer → es wird weniger Kredit nachgefragt → Investitionen und Konsum gehen zurück → die Nachfrage und damit der Preisdruck sinken.\n\n**Guthaben der Banken:** Sie sinken **in beiden Ländern um 20** (von 80 auf 60, wenn sich sonst nichts ändert).\n- Lumeria: −12, weil der Staat sich das Geld bei den Banken leiht und an die Zentralbank zurückzahlt, und −8 durch die Verkäufe.\n- Tavon: −26 durch die Rückzahlung und +6 durch den neuen Kauf.\n\n**D. Euroraum**\n\n**Für das teilweise Wiederanlegen:** Der Bestand schrumpft dann langsamer, und die langen Zinsen geraten weniger unter Aufwärtsdruck. Die Zinsen wurden 2026 schon dreimal erhöht, und das wirkt erst verzögert. Zusammen mit einem schnellen Abbau könnte zu stark gebremst werden, sodass die Nachfrage einbricht und die Inflation später unter 2 % fällt. Das Ziel ist symmetrisch, also wäre auch das ein Problem.\n\n**Für das bisherige Tempo:** Die Inflation ist mit 3,7 % noch 1,7 Prozentpunkte über dem Ziel. Der Abbau hält die langen Zinsen eher höher und dämpft so die Nachfrage. Er passt zu den Zinserhöhungen. Wiederanlegen würde in die Gegenrichtung wirken und könnte Zweifel wecken, ob die EZB es ernst meint.\n\n**Urteil:** Ich würde **im bisherigen Tempo weiter abbauen**. Nach Artikel 127 ist Preisstabilität vorrangig, und die Inflation liegt deutlich über dem Ziel. Der Rückgang von 4,0 auf 3,7 % ist nur ein Monatswert und noch keine Entwarnung.\n\n**Unsicherheit:** Ich weiß nicht, wie stark und wie schnell die bisherigen Zinserhöhungen noch wirken. Anders urteilen würde ich, wenn Prognosen zeigen, dass die Inflation mittelfristig klar unter 2 % fällt, oder wenn die Renditen sprunghaft steigen und der Anleihemarkt gestört ist.\n\n**Vergleich:** Im Euroraum steht das Risiko im Vordergrund, dass die Inflation zu lange über 2 % bleibt, in Tavon dagegen mit 0,7 %, dass sie trotz Nullzins und Kauf weiter deutlich unter 2 % bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** 🎉 Die Prüfung ist nach meiner Bewertung gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Wer hat verkauft? | 3 / 3 | Beide Verkäufer aus den Bilanzen erschlossen, Buchgeld nur in Tavon, Zentralbankbilanz mit Probe richtig |\n| **B** Reserven und Kredite | 3 / 3 | Behauptung widerlegt, Wirkungskette vollständig, Kreditnachfrage als Grund, Bestand und Neuvergabe sauber getrennt, 6 % richtig |\n| **C** Bilanzabbau | 3 / 3 | 8 verkaufen und 6 wieder anlegen, Wirkungskette in die richtige Richtung, Reserven in beiden Ländern um 20 niedriger |\n| **D** Euroraum | 3 / 3 | Beide Seiten mit Daten begründet, am Mandat gewichtet, Bedingung für ein anderes Urteil genannt, Risiken im Vergleich klar |\n\n**Zum Vergleich mit der Musterlösung**\n- Deine Lösung stimmt in den Ergebnissen und im Urteil mit ihr überein. Ein Urteil für teilweises Wiederanlegen wäre bei guter Begründung genauso möglich gewesen.\n- In D stützt die Musterlösung das Wiederanlegen auch auf den Rückgang von 4,0 auf 3,7 %. Du hast mit den drei Zinserhöhungen und ihrer verzögerten Wirkung argumentiert, was ebenfalls trägt.\n- Stark in B ist dein Zusatz, dass wir nicht wissen, ob der Kreditbestand ohne den Kauf gesunken wäre. Das geht über die Musterlösung hinaus.\n\nAls Nächstes käme das Thema **„Gerechtigkeit zwischen und innerhalb von Generationen beurteilen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "110b166a-55be-5af5-ba1c-070bab3d8b04",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "110b166a-55be-5af5-ba1c-070bab3d8b04",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "110b166a-55be-5af5-ba1c-070bab3d8b04",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 21.6
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gerechtigkeit zwischen und innerhalb von Generationen beurteilen\n\nDie Frage dahinter ist: **Wer hat den Vorteil, wer trägt die Last, und ist das fair?** Ein Beispiel mit erfundenen Zahlen:\n\n> Modellland verbilligt Benzin ein Jahr lang um 0,20 € je Liter. Das Geld dafür (2 Milliarden €) leiht sich der Staat für 20 Jahre zu 3 % Zinsen. Es gibt 5 Millionen Haushalte mit hohem Einkommen, die je 1.500 Liter mit Rabatt tanken, und 5 Millionen Haushalte mit niedrigem Einkommen, die je 500 Liter tanken. Carla ist heute 5 Jahre alt.\n\n**Was meinst du zuerst:** Wer profitiert hier und wer zahlt, wenn du einmal *zwischen* den Generationen und einmal *innerhalb* der heutigen Generation vergleichst?\n\nEine grobe erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch erst an diesem Beispiel. Falls du schon an diesem Ziel gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fd4c093f-93f2-5149-a1a5-96f77b898d4c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erste Idee: Zwischen den Generationen profitieren die heutigen Autofahrer, während Leute wie Carla später die 2 Milliarden € plus Zinsen über Steuern oder gekürzte Ausgaben mitbezahlen, ohne etwas vom Tankrabatt gehabt zu haben. Innerhalb der heutigen Generation bekommen die reichen Haushalte mehr (1.500 · 0,20 € = 300 € gegenüber 500 · 0,20 € = 100 €), deshalb finde ich das eher unfair, auch wenn die 100 € für arme Haushalte vielleicht stärker ins Gewicht fallen.",
+   "coach": [
+    "Das ist ein guter Start: Du trennst beide Vergleiche sauber und rechnest 300 € gegen 100 € richtig. Auch dein Einwand stimmt, denn 100 € können bei wenig Einkommen mehr bedeuten als 300 € bei viel.\n\nZwei Dinge kannst du schärfen:\n\n- **Maßstab offenlegen:** „Eher unfair“ wird prüfbar, wenn du sagst, woran du misst, etwa am Bedarf oder daran, dass die Last trägt, wer den Nutzen hat.\n- **Umwelt mitdenken:** Fahren die Leute wegen des Rabatts mehr, treffen die zusätzlichen Klimaschäden auch Spätere wie Carla.\n\nProbier das jetzt an einem neuen Fall:\n\n**Das Gift unter der alten Deponie**\n\nIn der erfundenen Modellstadt liegt eine alte Mülldeponie. Früher luden Betriebe und Haushalte dort billig ihren Abfall ab. Heute sickert Gift langsam in Richtung Grundwasser. Die Betriebe von damals gibt es nicht mehr. Dem Stadtrat liegen zwei Vorschläge vor.\n\n- **Sanieren:** Die Stadt lässt das Gift jetzt entfernen. Das kostet 24 Millionen Euro. Jeder der 40.000 Haushalte zahlt dafür einmal die gleiche Gebühr.\n- **Warten:** Heute zahlt niemand etwas, und die Stadt legt auch kein Geld zurück. In 30 Jahren erreicht das Gift das Trinkwasser. Die dann dort lebenden Haushalte finanzieren die Reinigung für 90 Millionen Euro.\n\nEin Haushalt mit niedrigem Einkommen hat 2.000 Euro im Monat, einer mit hohem Einkommen 8.000 Euro.\n\n**a)** Ordne für beide Vorschläge zu, wer wann zahlt und wer wann profitiert. Berechne dann die Gebühr je Haushalt. Gib an, wie viel Prozent eines Monatseinkommens sie bei niedrigem und bei hohem Einkommen ausmacht.\n\n**b)** Ein Mitglied des Stadtrats sagt: „Wenn wir warten, machen wir keine Schulden. Also hinterlassen wir den Jungen keine Last.“ Erkläre den Denkfehler.\n\n**c)** Jetzt rückwärts: Ein dritter Vorschlag beseitigt das Gift sofort. Trotzdem zahlen heutige und spätere Haushalte mit. Haushalte mit niedrigem Einkommen zahlen weniger als Haushalte mit hohem Einkommen. Erschließe eine mögliche Finanzierung, die zu allen diesen Angaben passt.\n\n**d)** Beurteile den Vorschlag Sanieren mit der gleichen Gebühr für alle. Lege einen Maßstab zwischen den Generationen und einen Maßstab innerhalb einer Generation offen. Sag, welcher Grund für dich schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 3
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch offen, gespeichert habe ich dazu nichts.\n\nZum Weitermachen starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). In einem neuen Chat sehe ich unser Gespräch nicht. Wenn du deine erste Idee oder Lösungen zur Deponie-Aufgabe mitbringst, können wir daran anknüpfen.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gerechtigkeit zwischen und innerhalb von Generationen beurteilen\n\nEs geht darum, wer bei einer politischen Entscheidung wann die Last trägt und wer den Vorteil hat, und ob man das gerecht nennen kann. Renten, Staatsschulden und Umwelt gehören alle dazu. Wir starten mit einem Fall (alle Zahlen sind erfunden):\n\n> **Modellland** verbilligt Benzin ein Jahr lang um 0,20 € je Liter. Das Geld dafür leiht sich der Staat für 20 Jahre zu 3 % Zinsen. Er zahlt die Zinsen jedes Jahr aus Steuern und tilgt den Kredit am Ende. Durch den Rabatt wird mehr Benzin verbrannt.\n>\n> | Haushalte | Anzahl | Liter je Haushalt im Jahr |\n> |---|---|---|\n> | hohes Einkommen | 5 Mio. | 1.500 |\n> | niedriges Einkommen | 5 Mio. | 500 |\n>\n> Carla ist heute 5 Jahre alt.\n\n**Deine erste Einschätzung:**\n1. Wer hat den Vorteil, und wer trägt wann welche Last? Schau auf den Unterschied zwischen den Generationen und auf den innerhalb der heutigen Generation.\n2. Findest du den Rabatt gerecht? Nach welchem Maßstab?\n\nEine grobe Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag es einfach. Und falls du zu diesem Lernziel schon Aufgaben gelöst hast, schreib mir kurz, welche, dann knüpfe ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fd4c093f-93f2-5149-a1a5-96f77b898d4c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Den Vorteil haben vor allem die heutigen Autofahrer, und die mit hohem Einkommen am meisten: 1.500 l × 0,20 € = 300 € je Haushalt, bei niedrigem Einkommen nur 500 l × 0,20 € = 100 €. Insgesamt sind das 5 Mio. × 300 € + 5 Mio. × 100 € = 2 Mrd. € Rabatt, wenn man mit den angegebenen Litern rechnet. Die Last kommt später: 20 Jahre lang jedes Jahr 3 % Zinsen, also 60 Mio. €, zusammen 1,2 Mrd. €, und am Ende die 2 Mrd. € Tilgung. Das trifft Steuerzahler wie Carla, die mit 25 dann wahrscheinlich arbeitet, und sie hat auch die Folgen vom zusätzlichen CO₂.\n\nIch finde den Rabatt eher nicht gerecht. Mein Maßstab wäre, dass die, die den Nutzen haben, auch die Kosten tragen sollen, und dass Hilfe vor allem bei denen ankommt, die sie brauchen. Hier bekommen aber die Reicheren dreimal so viel.",
+   "coach": [
+    "Das ist stark. Du hast richtig gerechnet, den Vorteil heute von der Last später getrennt, auch das CO₂ mitgedacht und deine Maßstäbe offen genannt. Aus „wer den Nutzen hat, soll zahlen“ und „Hilfe nach Bedarf“ folgt dein Urteil nachvollziehbar.\n\nEine Ergänzung: Auch *später* trifft die Last nicht alle gleich. Die Zinsen zahlen die Steuerzahler, aber sie fließen an die Geldgeber des Staates.\n\nJetzt übertragen wir das auf **Renten** (wieder erfunden):\n\n> In Modellland zahlen die Beschäftigten Beiträge, aus denen direkt die heutigen Renten bezahlt werden. Bald kommen auf jeden Rentner weniger Beschäftigte. Bisher liegt der Beitrag bei 20 % vom Lohn, die Rente beginnt mit 67.\n>\n> Die Regierung plant: **Die heutigen Renten bleiben gleich hoch, der Beitrag bleibt bei 20 %, aber wer nach 1990 geboren ist, geht erst mit 69 in Rente.** Die monatliche Rente ändert sich nicht.\n>\n> Zwei, die 2000 geboren sind:\n> - **Deniz** ist Dachdecker und verdient wenig.\n> - **Mira** arbeitet im Büro, verdient gut und bekommt zusätzlich Mieteinnahmen.\n\n1. Wer trägt bei diesem Plan zwischen den Generationen die Last, und wer wird geschont? Vergleiche dabei ganze Lebensläufe.\n2. Trifft der Plan Deniz und Mira gleich? Begründe.\n3. Beurteile den Plan: Nenne zuerst deine Maßstäbe und sag dann, was für dich schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Zwischen den Generationen**\n\nGeschont werden die heutigen Rentner, weil ihre Rente gleich bleibt. Auch die vor 1990 Geborenen werden geschont, weil sie weiter mit 67 gehen. Die Beschäftigten zahlen zwar auch künftig nur 20 %, ein höherer Beitrag wird also vermieden.\n\nDie Last tragen die nach 1990 Geborenen. Sie zahlen zwei Jahre länger Beiträge und bekommen zwei Jahre weniger Rente. Über das ganze Leben heißt das: mehr einzahlen und weniger herausbekommen als die Älteren bei gleichem Beitragssatz. Sie müssen allerdings damit rechnen, dass es auch weniger Beschäftigte pro Rentner gibt. Wenn sie selbst länger leben als frühere Jahrgänge, gleicht das einen Teil aus. Dazu steht im Fall aber nichts.\n\n**2. Deniz und Mira**\n\nFormal trifft es beide gleich, tatsächlich aber nicht. Als Dachdecker schafft Deniz die Arbeit bis 69 vielleicht gar nicht. Wenn er früher aufhört, hat er vermutlich Einbußen. Mira kann im Büro eher länger arbeiten oder mit ihren Mieteinnahmen früher aufhören.\n\nAußerdem leben Menschen mit wenig Einkommen im Schnitt kürzer. Als angenommenes Beispiel: Deniz wird 80, dann hat er 11 statt 13 Rentenjahre, also 2/13 ≈ 15 % weniger. Mira wird 85, dann hat sie 16 statt 18 Jahre, also 2/18 ≈ 11 % weniger. Deniz verliert also anteilig mehr.\n\n**3. Urteil**\n\nMeine Maßstäbe sind:\n- Die Last der Alterung soll auf alle Generationen verteilt werden.\n- Wer mehr tragen kann, soll mehr tragen.\n\nIch finde den Plan so nicht gerecht. Dafür spricht, dass der Beitrag stabil bleibt und die Jüngeren nicht noch mehr vom Lohn abgeben müssen. Schwerer wiegt für mich aber, dass die heutigen Rentner gar nichts beitragen und dass Leute wie Deniz stärker getroffen werden als Leute wie Mira.\n\nBesser fände ich eine Mischung: Die Renten steigen eine Zeit lang etwas langsamer, vor allem die hohen, und wer sehr lange körperlich gearbeitet hat, darf ohne Abschlag früher gehen. Der Nachteil wäre, dass auch Rentner mit wenig Geld geschützt werden müssten und die Ausnahmen Geld kosten.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Gerechtigkeit zwischen und innerhalb von Generationen beurteilen“ ist geschafft und gespeichert.**\n\n- **Zwischen den Generationen:** Du hast ganze Lebensläufe verglichen. Wer nach 1990 geboren ist, zahlt länger ein und bekommt kürzer Rente, während die Älteren geschont werden.\n- **Innerhalb einer Generation:** Du hast erkannt, dass dieselbe Regel Deniz und Mira verschieden trifft. Deine Rechnung mit 15 % gegenüber 11 % macht das gut sichtbar, und du hast die Lebensdauern richtig als Annahme gekennzeichnet.\n- **Urteil:** Du hast deine Maßstäbe offengelegt, ein Gegenargument ernst genommen und gesagt, was schwerer wiegt. Auch bei deinem Gegenvorschlag nennst du die Nachteile.\n\nAls Nächstes käme die Prüfungsaufgabe **„Schiene oder Rente: Modellland entscheidet“** (12 Punkte) zum selben Themenbereich. Sie läuft wie eine Klausur: Du bearbeitest alle Teile allein und gibst einmal ab, Rückmeldung bekommst du danach.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum gerade Gelernten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "416c8975-f4a4-5428-b026-f32bb58b6896",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "416c8975-f4a4-5428-b026-f32bb58b6896",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 10
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Schiene oder Rente: Modellland entscheidet\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile (A bis D) allein und gib sie einmal vollständig ab. Rückmeldung bekommst du erst danach.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Material: die Generationen**\n\n| Generation | Jahre 1 bis 20 | Jahre 21 bis 40 | Jahre 41 bis 60 |\n|---|---|---|---|\n| Alt | Ruhestand | lebt nicht mehr | lebt nicht mehr |\n| Mittel | Arbeit | Ruhestand | lebt nicht mehr |\n| Jung | Kindheit und Ausbildung | Arbeit | Ruhestand |\n\nSteuern und Rentenbeiträge zahlt in Modellland nur, wer gerade arbeitet. Preise und Löhne bleiben gleich.\n\n**Material: Vorhaben Schiene**\n\nDer Staat leiht sich zu Beginn 40 Milliarden Euro zu 2,5 % Zinsen im Jahr. Er zahlt 40 Jahre lang Zinsen. Am Ende von Jahr 40 zahlt er den ganzen Kredit auf einmal zurück. Das Geld für Zinsen und Tilgung kommt aus einer Steuer. Menschen mit hohem Einkommen zahlen dabei einen größeren Anteil ihres Einkommens als Menschen mit niedrigem Einkommen.\n\nDas neue Schienennetz ist ab Jahr 1 nutzbar und hält bis Jahr 60. Menschen jeden Alters kommen damit schneller ans Ziel. Es verbindet aber nur die Städte. Auf dem Land leben 30 % jeder Generation, und dort fährt kein Zug. Viele Menschen aus den Städten steigen vom Auto auf die Bahn um. Die eingesparten Autofahrten hätten mehr Kohlendioxid verursacht als der zusätzliche Bahnbetrieb. Im Modell sinkt deshalb der Ausstoß insgesamt. Die Erde erwärmt sich weniger als ohne das Netz. Dadurch fallen ab Jahr 21 jedes Jahr 0,5 Milliarden Euro weniger Klimaschäden an. Menschen ohne kühle Wohnung sind der Hitze zu Hause stärker ausgesetzt.\n\n**Material: Vorhaben Rente**\n\nDie Rentenkasse arbeitet mit der Umlage. In den Jahren 1 bis 20 sind alle Renten um 5 % höher als bisher. Dafür zahlen die Beschäftigten in dieser Zeit zusätzlich 1 % ihres Lohns ein. Auf Mieteinnahmen wird kein Beitrag fällig. Ab Jahr 21 gelten wieder die alten Renten und der alte Beitrag.\n\n| Menschen der Generation Alt | Anzahl | bisherige Rente im Monat |\n|---|---|---|\n| mit kleiner Rente, kaum anderes Einkommen | 1 Million | 1.000 Euro |\n| mit großer Rente | 1 Million | 3.000 Euro |\n\n---\n\n**Aufgaben**\n\n**A.** Berechne, wie viel der Staat beim Vorhaben Schiene in den Jahren 1 bis 20 und in den Jahren 21 bis 40 jeweils insgesamt für Zinsen und Tilgung zahlt. Ordne dann die kürzeren Fahrzeiten, die kleineren Klimaschäden und die Zahlungen den Generationen Alt, Mittel und Jung zu und begründe das mit dem Material. Unterscheide innerhalb der Generation Jung: Wer zahlt mit und hat am Wohnort keinen Bahnanschluss? Wer profitiert besonders von geringeren Hitzeschäden? Begründe beide Zuordnungen.\n\n**B.** Eine Abgeordnete sagt über das Vorhaben Rente: „Jeder Mensch arbeitet erst und bekommt später Rente. Wer jetzt mehr einzahlt, bekommt also später selbst mehr. Zwischen den Generationen gleicht sich alles aus.“ Prüfe diese Behauptung an den Generationen Alt und Mittel. Erkläre dabei, wer in welchen Jahren mehr zahlt und wer in welchen Jahren mehr bekommt. Nenne danach eine Änderung am Vorhaben, durch die auch die Generation Mittel eine höhere Rente bekäme, und gib an, wer diese höhere Rente bezahlen würde.\n\n**C.** Zwei Stellungnahmen zum Vorhaben Rente stützen sich auf dieselben Angaben.\n- Stellungnahme 1: „Wer Miete und Heizung kaum bezahlen kann, braucht Hilfe. Die Erhöhung erreicht auch ältere Menschen, die eine kleine Rente und kaum anderes Einkommen haben.“\n- Stellungnahme 2: „Die Erhöhung ist ungerecht. Einen Rentenzuschlag sollte bekommen, wer dafür zusätzlich einzahlt. Alt zahlt den Zusatzbeitrag für diese Erhöhung nicht.“\n\nErschließe für jede Stellungnahme den Maßstab der Gerechtigkeit und nenne das Merkmal, auf das er schaut. Prüfe dann Stellungnahme 1 an ihrem eigenen Maßstab: Berechne, wie viel Euro im Monat bei einer kleinen und bei einer großen Rente dazukommen, und beurteile, wie gut diese Verteilung zu dem Maßstab passt. Schlage zum Schluss für beide Gruppen Beträge vor, die zusammen gleich viel kosten und besser zu dem Maßstab passen.\n\n**D.** Modellland kann nur eines der beiden Vorhaben umsetzen, und zwar so, wie es im Material steht. Entscheide, welches es sein soll. Lege dafür zwei Maßstäbe offen: einen für die Gerechtigkeit zwischen den Generationen und einen für die Gerechtigkeit innerhalb einer Generation. Vergleiche die beiden Vorhaben nach jedem Maßstab und stütze jeden Vergleich auf Angaben aus dem Material. Begründe, welcher Grund für dich den Ausschlag gibt. Nenne zum Schluss einen Einwand gegen deine Entscheidung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "416c8975-f4a4-5428-b026-f32bb58b6896",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vorhaben Schiene**\n\n*Zahlungen:* Die Zinsen sind 40 Mrd. € × 2,5 % = 1 Mrd. € im Jahr.\n- Jahre 1 bis 20: 20 × 1 = **20 Mrd. €**\n- Jahre 21 bis 40: 20 × 1 + 40 (Tilgung) = **60 Mrd. €**\n- Probe: zusammen 80 Mrd. € = 40 Mrd. € Zinsen + 40 Mrd. € Kredit\n\n| | Alt | Mittel | Jung |\n|---|---|---|---|\n| Kürzere Fahrzeiten | Jahre 1–20 | Jahre 1–40 | Jahre 1–60 |\n| Weniger Klimaschäden (ab Jahr 21) | nichts | Jahre 21–40 | Jahre 21–60 |\n| Zahlungen | nichts | 20 Mrd. € | 60 Mrd. € |\n\nDie Vorteile bekommt, wer in den jeweiligen Jahren lebt, denn das Netz hält bis Jahr 60. Die Steuer zahlt nur, wer arbeitet: in den Jahren 1–20 Mittel, in den Jahren 21–40 Jung. Die Klimaschäden sinken um 0,5 Mrd. € im Jahr, in den Jahren 21–60 also um 20 Mrd. €.\n\n*Innerhalb von Jung:*\n- **Zahlen mit, aber ohne Bahnanschluss:** die 30 % auf dem Land, die in den Jahren 21–40 arbeiten. Die Steuer trifft alle Arbeitenden, aber bei ihnen fährt kein Zug. Vom geringeren Klimaschaden haben sie trotzdem etwas.\n- **Profitieren besonders bei der Hitze:** Menschen ohne kühle Wohnung. Sie sind der Hitze stärker ausgesetzt, also hilft ihnen eine geringere Erwärmung mehr.\n\n**B. Behauptung der Abgeordneten**\n\n- **Alt** ist in den Jahren 1–20 im Ruhestand, zahlt nichts zusätzlich und bekommt 5 % mehr Rente.\n- **Mittel** arbeitet in den Jahren 1–20 und zahlt 1 % vom Lohn mehr. In den Jahren 21–40 ist Mittel im Ruhestand, dann gelten aber wieder die alten Renten.\n\nDie Behauptung ist also falsch. Bei der Umlage wird das Geld nicht für die Zahlenden angespart, sondern sofort an die heutigen Rentner ausgezahlt. Alt gewinnt, Mittel zahlt drauf.\n\n*Änderung:* Die höhere Rente und der Zusatzbeitrag gelten auch in den Jahren 21–40. Dann bekäme Mittel 5 % mehr, und bezahlen würde das **Jung** mit dem Zusatzbeitrag. Jung bräuchte dafür später wieder eine nachfolgende Generation, sonst bleibt die Last bei Jung hängen.\n\n**C. Zwei Stellungnahmen**\n\n- **Stellungnahme 1:** Bedarfsgerechtigkeit. Sie schaut darauf, wie dringend jemand Hilfe braucht (kleine Rente, kaum anderes Einkommen).\n- **Stellungnahme 2:** Leistungsgerechtigkeit im Sinn von Leistung und Gegenleistung. Sie schaut darauf, wer dafür zusätzlich eingezahlt hat.\n\n*Prüfung von 1:*\n- Kleine Rente: 1.000 € × 5 % = **50 €** im Monat\n- Große Rente: 3.000 € × 5 % = **150 €** im Monat\n- Kosten: 1 Mio. × 50 € + 1 Mio. × 150 € = 200 Mio. € im Monat\n\nDie Erhöhung erreicht zwar die Bedürftigen, passt aber schlecht zum Maßstab. Drei Viertel des Geldes (150 von 200 Mio. €) gehen an die großen Renten.\n\n*Vorschlag:* **200 €** für die kleine Rente und **0 €** für die große. Kosten: 1 Mio. × 200 € = 200 Mio. € im Monat, also gleich viel. Ob einzelne mit großer Rente trotzdem bedürftig sind, etwa wegen hoher Kosten, müsste man prüfen.\n\n**D. Entscheidung: Schiene**\n\n*Maßstab zwischen den Generationen:* Wer zahlt, soll auch selbst etwas davon haben.\n- Schiene: Mittel zahlt 20 Mrd. € und nutzt das Netz bis zu 40 Jahre. Jung zahlt 60 Mrd. € und nutzt es bis zu 60 Jahre, dazu kommen die kleineren Klimaschäden. Alt profitiert 20 Jahre, ohne zu zahlen.\n- Rente: Alt bekommt mehr, ohne zusätzlich zu zahlen. Mittel zahlt und bekommt nichts zurück.\n- Hier liegt die Schiene vorn.\n\n*Maßstab innerhalb einer Generation:* Wer wenig hat, soll wenig tragen und spürbar profitieren.\n- Schiene: Höhere Einkommen zahlen einen größeren Anteil, und Menschen ohne kühle Wohnung profitieren besonders. Schlecht ist, dass die 30 % auf dem Land mitzahlen, ohne einen Zug zu haben.\n- Rente: Kleine Renten bekommen 50 €, große 150 €. Mieteinnahmen sind beitragsfrei, die Last liegt also auf den Löhnen.\n- Auch hier liegt für mich die Schiene vorn, aber weniger deutlich.\n\n*Ausschlag* gibt für mich der Maßstab zwischen den Generationen. Bei der Schiene bekommen die Zahlenden etwas Dauerhaftes, bei der Rente zahlt Mittel ohne Gegenleistung. Dass Jung dreimal so viel zahlt wie Mittel, nehme ich in Kauf, weil Jung das Netz auch länger nutzt und mehr vom Klimaschutz hat.\n\n*Einwand:* Ältere mit kleiner Rente brauchen jetzt Geld, und ein schnellerer Zug bezahlt weder Miete noch Heizung. Wohnen sie auf dem Land, haben sie von der Fahrzeit gar nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Schiene oder Rente: Modellland entscheidet“ ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | 20 Mrd. € und 60 Mrd. € stimmen. Fahrzeiten, Klimaschäden und Zahlungen hast du richtig den Generationen zugeordnet und innerhalb von Jung beide Gruppen begründet. |\n| **B** | 3 / 3 | Du hast die Behauptung am Zeitablauf widerlegt: Mittel zahlt mehr und bekommt nie mehr. Deine Änderung sagt auch, wer sie bezahlt, nämlich Jung. |\n| **C** | 3 / 3 | Bedarf und Leistung sind richtig erschlossen. 50 € gegen 150 € zeigt, warum die Erhöhung schlecht zum Bedarf passt. Dein Vorschlag 200 € und 0 € kostet gleich viel. |\n| **D** | 3 / 3 | Du hast zwei Maßstäbe genannt, beide Vorhaben danach verglichen, den Ausschlag begründet und einen Einwand genannt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **C:** Sie nennt auch 150 € und 50 € als mögliche Aufteilung. Das wäre ein milderer Weg als deiner, bei dem die großen Renten nicht leer ausgehen.\n- **D:** Sie entscheidet ebenfalls beispielhaft für die Schiene, hält die Rente aber für genauso vertretbar. Innerhalb einer Generation spricht nach ihr sogar mehr für die Rente, weil 50 € sofort bei Miete und Heizung helfen, während ein Zug das nicht tut. Du hast diesen Punkt als Einwand gebracht.\n\n**Ein Tipp für künftige Klausuren:** In D setzt du Menschen ohne kühle Wohnung in die Nähe von „wer wenig hat“. Das liegt nahe, steht aber nicht im Material. Sag dann dazu, dass es eine Annahme ist.\n\nAls nächstes Thema käme **„Grenzen des Wirtschaftswachstums beurteilen“**. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "416c8975-f4a4-5428-b026-f32bb58b6896",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "416c8975-f4a4-5428-b026-f32bb58b6896",
+      "expectedStateVersion": 36,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "416c8975-f4a4-5428-b026-f32bb58b6896",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 21.7
+   }
+  }
+ ]
+}

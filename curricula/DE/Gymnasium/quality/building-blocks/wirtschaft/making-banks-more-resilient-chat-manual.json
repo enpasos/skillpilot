@@ -1,0 +1,1154 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "809d1ce0-97d4-51fc-ae36-05ac11cbc1b4",
+ "label": "making-banks-more-resilient",
+ "title": "Banken krisenfest machen",
+ "taskId": "35a95bc4-a31e-53ef-ac31-deda70a9b593",
+ "contentSha256": "sha256:8ccaaba343484ed39a3d43e64ffbe52f2673bd29e57ae6cf9f5a19d4065722f9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "common-rules-despite-mistrust",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 216,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/manual/walk-manual-transcript-216.json",
+   "finalSha256": "sha256:534e017523b041d3995198eb533574cea9d50e12b6ec4ffbd3d612a44fcf60ac",
+   "sha256": "sha256:43411c6b20e67120ae139f6e7681421c0262d7488b4db6c82990a5f60815153c",
+   "bytes": 915301,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 115,
+   "firstGoalId": "d22433a8-fa0a-5db5-b65f-9d47b801f2d9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 114
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d22433a8-fa0a-5db5-b65f-9d47b801f2d9",
+     "completed": true,
+     "turn": 117,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "ebbce1c2-51b3-5215-8bcb-fbb74affdd62",
+     "completed": true,
+     "turn": 122,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5ae551bf-942c-5896-b8e0-93aad36fe9b0",
+     "completed": true,
+     "turn": 125,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 120,
+   "conversation": 21,
+   "stoppedAtGoalId": "ebbce1c2-51b3-5215-8bcb-fbb74affdd62",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 121,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ebbce1c2-51b3-5215-8bcb-fbb74affdd62",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "35a95bc4-a31e-53ef-ac31-deda70a9b593",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8ffa2f6bf2c9b400747cb8dffb92a5663bc95a3c38f65f5f2e64a150c1c3a4ba",
+    "rubricRevision": "sha256:72d963ba0b7c5bb9b7ba777fd26c168cb78b4f94c8c4ab46e2d5c87265ad25e5",
+    "fingerprint": "sha256:361fe3f3268addd7e18e30436150649d9d9f0f33d882facc6b912ff96f4b0c11",
+    "passedAt": "2026-12-28T22:59:26.625460Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 126,
+   "taskCoverage": 1,
+   "handedInTurn": 127,
+   "evaluatedInTurn": 127,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 127,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 127,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:8ffa2f6bf2c9b400747cb8dffb92a5663bc95a3c38f65f5f2e64a150c1c3a4ba",
+    "rubricRevision": "sha256:72d963ba0b7c5bb9b7ba777fd26c168cb78b4f94c8c4ab46e2d5c87265ad25e5",
+    "fingerprint": "sha256:361fe3f3268addd7e18e30436150649d9d9f0f33d882facc6b912ff96f4b0c11",
+    "passedAt": "2026-12-28T22:59:26.625460Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+   "toTitle": "Die Rolle der Ratingagenturen beurteilen",
+   "to": {
+    "block": "who-assesses-credit-risk",
+    "unitId": "99e70831-3b4e-5fea-b3a3-abb522690fde"
+   },
+   "turn": 128,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 114,
+   "goalId": "d22433a8-fa0a-5db5-b65f-9d47b801f2d9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 119,
+   "goalId": "ebbce1c2-51b3-5215-8bcb-fbb74affdd62",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 123,
+   "goalId": "5ae551bf-942c-5896-b8e0-93aad36fe9b0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 126,
+   "goalId": "35a95bc4-a31e-53ef-ac31-deda70a9b593",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 128,
+   "goalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:56:07.563Z",
+   "endedAt": "2026-12-28T22:57:21.771Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:57:22.527Z",
+   "endedAt": "2026-12-28T22:59:42.373Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d22433a8-fa0a-5db5-b65f-9d47b801f2d9": "Eigenkapitalregeln für Banken erklären",
+  "ebbce1c2-51b3-5215-8bcb-fbb74affdd62": "Einen Stresstest auswerten",
+  "5ae551bf-942c-5896-b8e0-93aad36fe9b0": "Einen antizyklischen Kapitalpuffer einordnen",
+  "35a95bc4-a31e-53ef-ac31-deda70a9b593": "Zwei Banken und zwei Länder in der Immobilienkrise",
+  "1a3e1da7-646e-515a-9ce2-c66010b62c63": "Die Rolle der Ratingagenturen beurteilen",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung",
+  "f440efea-9d86-589f-8ff9-18e8d3b2efd3": "Reformen internationaler Organisationen beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.8532,
+  "learnerUsd": 0.1478,
+  "totalUsd": 1.001
+ },
+ "startedAt": "2026-12-28T22:56:07.563Z",
+ "finishedAt": "2026-12-28T22:59:42.373Z",
+ "transcript": [
+  {
+   "index": 114,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eigenkapitalregeln für Banken erklären\n\nDamit beginnt eine neue Einheit, „Banken krisenfest machen“. Die Leitfrage: Wie viel Verlust kann eine Bank verkraften, bevor das Geld der Einlegerinnen und Einleger in Gefahr gerät?\n\n> Die erfundene Erlenbank hat eine Bilanzsumme von 1 000 Millionen Euro: 925 Millionen Einlagen und 75 Millionen Eigenkapital. Auf der Vermögensseite stehen vor allem Kredite an Firmen und für Wohnungen.\n\n**Deine erste Idee:** Was passiert in dieser Bilanz, wenn Firmen 14 Millionen Euro nicht zurückzahlen? Und ist es für die Sicherheit der Bank egal, ob sie ihr Geld in Wohnungskredite oder in Firmenkredite gesteckt hat?\n\nEine Vermutung reicht. Wenn dir Risikogewichte und Kapitalquoten neu sind, erkläre ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d22433a8-fa0a-5db5-b65f-9d47b801f2d9",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d22433a8-fa0a-5db5-b65f-9d47b801f2d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a3e1da7-646e-515a-9ce2-c66010b62c63"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d22433a8-fa0a-5db5-b65f-9d47b801f2d9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eigenkapitalregeln für Banken erklären\n\nDie Frage dahinter: **Wie viele Verluste kann eine Bank verkraften, und woran erkennt man, ob ihr Polster reicht?**\n\nDie erfundene Erlenbank hat 75 Millionen Euro Eigenkapital. Ist das viel oder wenig? Hier ist ihre Bilanz (in Millionen Euro):\n\n| Aktiva | Betrag | Passiva | Betrag |\n|---|---|---|---|\n| Zentralbankguthaben | 95 | Einlagen | 925 |\n| Wohnungskredite | 400 | Eigenkapital | 75 |\n| Unternehmenskredite | 500 | | |\n| Software | 5 | | |\n| **Summe** | **1 000** | **Summe** | **1 000** |\n\n**Was denkst du:** Firmen zahlen 14 Millionen Euro nicht zurück. Was passiert dann in dieser Bilanz, und warum kommt es für die Sicherheit der Bank auch darauf an, *wem* sie Geld geliehen hat?\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, sag einfach „erklär's mir“, dann gehen wir es zusammen an der Erlenbank durch. Und falls du zu diesem Ziel schon etwas gerechnet hast, schreib mir kurz was, dann knüpfen wir daran an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d22433a8-fa0a-5db5-b65f-9d47b801f2d9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a3e1da7-646e-515a-9ce2-c66010b62c63"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d22433a8-fa0a-5db5-b65f-9d47b801f2d9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die 14 Millionen Verlust werden bei den Unternehmenskrediten abgeschrieben (500 → 486) und gehen auf Kosten des Eigenkapitals (75 → 61), während die Einlagen bei 925 bleiben. Die Bilanzsumme sinkt also auf 986.\n\nKurz geprüft: 95 + 400 + 486 + 5 = 986 und 925 + 61 = 986, das passt.\n\nWem die Bank Geld leiht, ist wichtig, weil Kredite unterschiedlich riskant sind. Firmen fallen wahrscheinlich eher aus als Wohnungskredite, die durch Häuser abgesichert sind, und das Zentralbankguthaben ist praktisch sicher. Deshalb müsste eine Bank mit vielen riskanten Krediten eigentlich ein größeres Polster haben. Wie man das genau misst, weiß ich aber noch nicht.",
+   "coach": [
+    "Deine Bilanz stimmt: Der Verlust trifft das Eigenkapital (75 → 61), die Schulden bei den Einlegern bleiben bei 925. Auch deine Begründung zum Risiko ist richtig. Es fehlt nur noch, wie man das misst.\n\n**1. Kredite gewichten**\nDie Bankenaufsicht multipliziert jeden Posten mit einem Risikogewicht (hier Modellwerte). Bei der Erlenbank *vor* dem Verlust:\n\n| Posten | Betrag | Gewicht | gewichtet |\n|---|---|---|---|\n| Zentralbankguthaben | 95 | 0 % | 0 |\n| Wohnungskredite | 400 | 50 % | 200 |\n| Unternehmenskredite | 500 | 100 % | 500 |\n| **risikogewichtete Aktiva** | | | **700** |\n\n**2. Nur belastbares Kapital zählen**\nSoftware bringt in einer Krise kaum Geld. Deshalb zieht die Aufsicht sie ab: 75 − 5 = **70** anerkanntes Kapital.\n\n**3. Zwei Quoten**\n- **Risikogewichtete Kapitalquote** = anerkanntes Kapital / risikogewichtete Aktiva = 70 / 700 = **10 %**\n- **Eigenkapitalquote der Bilanz** = Eigenkapital / Bilanzsumme = 75 / 1 000 = **7,5 %**\n\nInternationale Regeln schreiben Mindestquoten vor, damit ein Polster für Verluste da ist. Den Mindeststandard vereinbart der Basler Ausschuss, verbindlich wird er erst durch Gesetze, etwa in der EU.\n\n**Jetzt du: Gleich viel Eigenkapital, gleich sicher?**\n\nZwei erfundene Banken haben je 600 Millionen Euro Bilanzsumme und 48 Millionen Euro Eigenkapital. Die Software wird vom Eigenkapital abgezogen (Beträge in Millionen Euro).\n\n| Aktiva | Gewicht | Kranichbank | Reiherbank |\n|---|---|---|---|\n| Zentralbankguthaben | 0 % | 88 | 88 |\n| Wohnungskredite | 50 % | 400 | 100 |\n| Unternehmenskredite | 100 % | 100 | 400 |\n| Software | entfällt | 12 | 12 |\n\n**a)** Berechne für beide Banken die Eigenkapitalquote der Bilanz und die risikogewichtete Kapitalquote.\n\n**b)** Erkläre, warum eine der beiden Quoten bei beiden Banken gleich ist und die andere nicht.\n\n**c)** Die Reiherbank will eine risikogewichtete Kapitalquote von 10 % erreichen. Kapital und Bilanzsumme bleiben gleich. Wie viele Millionen Euro Unternehmenskredite muss sie durch Wohnungskredite ersetzen?\n\n**d)** Die Reiherbank vergibt auch Kredite im Nachbarland. In ihrem Heimatland sagt jemand: „Eigenkapital liegt nur ungenutzt herum. Unser Land sollte die Mindestquote allein senken.“\n- Finde den Denkfehler im ersten Satz. Zeige dazu, was in der Bilanz geschieht, wenn die Reiherbank 20 Millionen Euro an Krediten verliert.\n- Erkläre dann, warum sich auch die Aufsicht des Nachbarlands für die Mindestquote interessiert.\n\nRechne und begründe möglichst selbstständig. Du kannst alles auf einmal oder Schritt für Schritt schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d22433a8-fa0a-5db5-b65f-9d47b801f2d9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Beide Quoten**\n\nAnerkanntes Kapital ist bei beiden Banken 48 − 12 = 36.\n\n| | Kranichbank | Reiherbank |\n|---|---|---|\n| Eigenkapitalquote der Bilanz | 48 / 600 = **8 %** | 48 / 600 = **8 %** |\n| risikogewichtete Aktiva | 0 + 200 + 100 = 300 | 0 + 50 + 400 = 450 |\n| risikogewichtete Kapitalquote | 36 / 300 = **12 %** | 36 / 450 = **8 %** |\n\n**b) Warum nur eine Quote gleich ist**\nDie Bilanzquote schaut nur auf Eigenkapital und Bilanzsumme, und beide sind gleich. Wem das Geld geliehen wurde, spielt dabei keine Rolle. Die risikogewichtete Quote berücksichtigt das: Die Reiherbank hat viel mehr Unternehmenskredite (Gewicht 100 %), also einen größeren Nenner und eine kleinere Quote. Bei gleichem Polster trägt sie mehr Risiko.\n\n**c) Umschichten**\nFür 10 % darf der Nenner höchstens 36 / 0,10 = 360 sein, er muss also um 450 − 360 = 90 sinken. Jede umgeschichtete Million senkt ihn um 1 − 0,5 = 0,5. Also 90 / 0,5 = **180 Millionen Euro**.\nProbe: Wohnungskredite 280, Unternehmenskredite 220, gewichtet 140 + 220 = 360, und 36 / 360 = 10 %.\n\n**d) Denkfehler und Nachbarland**\nEigenkapital ist kein Geldhaufen, der im Tresor liegt. Es steht auf der Passivseite und ist eine Art, die Kredite zu finanzieren, neben den Einlagen. Seine Aufgabe ist, Verluste aufzufangen.\n\nIch nehme an, dass die 20 Millionen bei den Unternehmenskrediten ausfallen:\n- Unternehmenskredite 400 → 380, Bilanzsumme 600 → 580\n- Eigenkapital 48 → 28, die Schulden bleiben bei 552 (Probe: 552 + 28 = 580)\n- Bilanzquote: 28 / 580 ≈ 4,8 %\n- risikogewichtete Quote: (28 − 12) / (50 + 380) = 16 / 430 ≈ 3,7 %\n\nDas Polster hat also den Verlust getragen, ist danach aber viel dünner. Mit noch weniger Eigenkapital könnte schon ein ähnlicher Verlust die Bank überschulden.\n\nDie Aufsicht des Nachbarlands interessiert sich dafür, weil die Reiherbank dort Kredite vergibt. Gerät sie in Schwierigkeiten, vergibt sie vermutlich weniger Kredite, und Firmen und Haushalte im Nachbarland bekommen schwerer Geld. Außerdem können dortige Banken, die ihr etwas geliehen haben, mit hineingezogen werden. Senkt ein Land allein die Quote, hat es vielleicht Vorteile für seine Banken, das Risiko tragen aber andere mit. Andere Länder könnten dann nachziehen, sodass am Ende alle weniger Polster haben. Deshalb ist ein gemeinsamer Mindeststandard sinnvoll.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst: a) bis d) stimmen. Das Lernziel „Eigenkapitalregeln für Banken erklären“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n- **a) und b):** Beide Quoten sind richtig berechnet. Du hast den Unterschied sauber damit begründet, wem die Bank Geld leiht.\n- **c):** Besonders stark ist, dass jede umgeschichtete Million den Nenner nur um 0,5 senkt, und dass du die Probe gemacht hast.\n- **d):** Du hast gezeigt, dass Eigenkapital den Verlust trägt, während die Schulden gleich bleiben. Auch die Folgen für das Nachbarland sind schlüssig begründet.\n\nEine Ergänzung zu d): Deine 3,7 % nach dem Verlust lägen sogar unter den 4,5 % hartem Kernkapital, die in der EU mindestens verlangt sind, wenn man das anerkannte Kapital des Modells so einordnet. Ein Verlust von 20 Millionen kann also reichen, um eine Bank mit 8 % unter die Mindestgrenze zu drücken.\n\nAls Nächstes ist **1 Karteikarte** aus dieser Einheit fällig. Danach würde **„Einen Stresstest auswerten“** gut anschließen: Wie viel Verlust verträgt eine Bank, bevor sie eine Mindestquote unterschreitet?\n\n**Möchtest du mit der Karteikarte weitermachen, oder hast du erst noch Fragen zu den Eigenkapitalregeln?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d22433a8-fa0a-5db5-b65f-9d47b801f2d9",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d22433a8-fa0a-5db5-b65f-9d47b801f2d9",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ebbce1c2-51b3-5215-8bcb-fbb74affdd62"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karteikarte zu „Banken krisenfest machen“ ist bereit. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Danach geht es mit „Einen Stresstest auswerten“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "809d1ce0-97d4-51fc-ae36-05ac11cbc1b4",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 75,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen Stresstest auswerten\n\nEin Stresstest spielt eine angenommene Krise durch und fragt: **Würde die Bank sie überstehen, ohne unter die Mindestquote zu fallen?** Daran kannst du direkt anknüpfen.\n\nNehmen wir wieder die Erlenbank:\n- anerkanntes Kapital: 70 Millionen Euro\n- risikogewichtete Aktiva: 700 Millionen Euro (sie bleiben im Modell unverändert)\n- Mindestquote zum Bestehen des Tests: 7 % (ein Modellwert)\n\nDas Krisenszenario trifft ihre Kredite so:\n\n| Kredite | Betrag (Mio. €) | Ausfallquote | Verlustquote |\n|---|---|---|---|\n| Unternehmen | 500 | 8 % | 40 % |\n| Wohnungen | 400 | 5 % | 20 % |\n\nDie **Ausfallquote** sagt, welcher Anteil der Kredite ausfällt. Die **Verlustquote** sagt, welcher Teil davon endgültig verloren ist. Den Rest holt die Bank zum Beispiel über den Verkauf von Sicherheiten zurück.\n\n**Probier es aus:**\n1. Wie viel Verlust kann die Erlenbank höchstens tragen?\n2. Besteht sie dieses Szenario?\n\nWenn du lieber erst eine Erklärung am Beispiel möchtest, sag einfach „erklär's mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ebbce1c2-51b3-5215-8bcb-fbb74affdd62"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ebbce1c2-51b3-5215-8bcb-fbb74affdd62",
+      "expectedStateVersion": 76,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 77
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ebbce1c2-51b3-5215-8bcb-fbb74affdd62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5ae551bf-942c-5896-b8e0-93aad36fe9b0"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebbce1c2-51b3-5215-8bcb-fbb74affdd62",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, hier machen wir Pause. Wenn du weiterlernen möchtest, wähle auf skillpilot.com wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebbce1c2-51b3-5215-8bcb-fbb74affdd62",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen Stresstest auswerten\n\nEs geht darum, wie viel Verlust eine Bank in einer Krise verkraftet und wie sehr man dem Testergebnis trauen kann. Das gehört zur Einheit „Banken krisenfest machen“.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst? Frühere Gespräche sehe ich nicht. Ist das Thema neu für dich, erkläre ich es dir gern zuerst an einem Beispiel. Oder du steigst direkt mit dieser Aufgabe ein:\n\n### Wenn die Gäste ausbleiben\n\nDie erfundene Deichbank arbeitet in einer Küstenregion. Sie hat $54$ Millionen Euro anerkanntes Kapital und $600$ Millionen Euro risikogewichtete Aktiva. Die Mindestquote im Test beträgt $6\\,\\%$. Das Szenario: Zwei Sommer lang kommen kaum Gäste.\n\n| Kredite an | Betrag in Millionen Euro | Ausfallquote | Verlustquote |\n|---|---|---|---|\n| Hotels | $200$ | $15\\,\\%$ | $40\\,\\%$ |\n| private Haushalte für Wohnungen | $500$ | $4\\,\\%$ | $20\\,\\%$ |\n| Bäckereien, Läden und Handwerk der Region | $150$ | $0\\,\\%$ | entfällt |\n\nDer Test lässt die risikogewichteten Aktiva unverändert. Laufende Gewinne zählt er nicht mit.\n\n**a)** Berechne, wie viel Verlust die Bank höchstens tragen kann, ohne die Mindestquote zu unterschreiten.\n\n**b)** Führe den Test durch: Berechne den gesamten Verlust und die Quote danach. Entscheide, ob die Bank besteht.\n\n**c)** Jetzt rückwärts: Bestimme die Ausfallquote der Hotels, bei der die Bank die Mindestquote gerade noch erreicht. Alles andere bleibt gleich.\n\n**d)** Die Bank wirbt: „Wir haben bestanden. Eine Krise im Tourismus kann uns nichts anhaben.“ Beurteile diese Aussage. Nimm eine Annahme, die das Ergebnis zu günstig macht, und eine, die es zu ungünstig macht. Sag am Ende, was man aus dem Test trotzdem lernen kann.\n\nSchick mir deine Lösung mit Rechenweg, gern auch Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ebbce1c2-51b3-5215-8bcb-fbb74affdd62",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5ae551bf-942c-5896-b8e0-93aad36fe9b0"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ebbce1c2-51b3-5215-8bcb-fbb74affdd62",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Mindestens nötiges Kapital: 6 % von 600 = 36 Mio. €.\nVerkraftbarer Verlust: 54 − 36 = **18 Mio. €**.\n\n**b)** Verlust = Betrag · Ausfallquote · Verlustquote\n- Hotels: 200 · 0,15 · 0,4 = 12 Mio. €\n- Wohnungen: 500 · 0,04 · 0,2 = 4 Mio. €\n- Bäckereien, Läden, Handwerk: 0 €\n\nGesamtverlust: **16 Mio. €**\nKapital danach: 54 − 16 = 38 Mio. €\nQuote: 38 / 600 ≈ **6,33 %**\n\nDas liegt über 6 %, die Bank **besteht**, aber nur mit 2 Mio. € Luft.\n\n**c)** Die Hotels dürfen höchstens 18 − 4 = 14 Mio. € Verlust bringen.\n200 · q · 0,4 = 14, also 80q = 14 und q = **17,5 %**.\nProbe: 14 + 4 = 18, (54 − 18) / 600 = 6 %. Passt.\n\n**d)** Die Aussage der Bank geht viel zu weit. Sie hat nur dieses eine Szenario mit diesen Annahmen bestanden, und das knapp. Schon wenn 17,5 % statt 15 % der Hotelkredite ausfallen, ist die Grenze erreicht.\n\n- **Zu günstig:** Bei Bäckereien, Läden und Handwerk fällt angeblich nichts aus. Das ist unrealistisch, weil sie auch von den Gästen leben. Nimmt man z. B. 5 % Ausfallquote und 40 % Verlustquote an (meine Annahme), sind das 150 · 0,05 · 0,4 = 3 Mio. € mehr. Der Verlust wäre dann 19 Mio. € und die Quote 35 / 600 ≈ 5,83 %. Die Bank würde durchfallen.\n- **Zu ungünstig:** Laufende Gewinne zählen nicht mit. In zwei Jahren könnte die Bank z. B. an den Wohnungskrediten noch verdienen und damit einen Teil der Verluste auffangen.\n\nTrotzdem lernt man aus dem Test, wie groß der Puffer ist (18 Mio. €), dass die Hotels der größte Brocken sind und dass die Bank am Tourismus verwundbar ist. Sie sollte also eher mehr Kapital aufbauen oder ihre Kredite breiter streuen.",
+   "coach": [
+    "Sehr gut gelöst: **a) bis c) sind richtig, und dein Urteil in d) überzeugt.** Aus meiner Sicht beherrschst du das Ziel „Einen Stresstest auswerten“, und das ist jetzt gespeichert.\n\n- **a) und b):** 18 Mio. € tragbarer Verlust, 16 Mio. € im Szenario, Quote 6,33 %. Die Bank besteht.\n- **c):** Du hast richtig rückwärts gerechnet (17,5 %) und das Ergebnis mit der Probe bestätigt.\n- **d):** Besonders stark ist, dass du die Annahme zu den Bäckereien beziffert und gezeigt hast, dass das Ergebnis dann kippt (5,83 %).\n\nZwei Ergänzungen zum Feinschliff:\n- Gewinne können nur Verluste auffangen, soweit **nach allen Kosten** etwas übrig bleibt. In einer Krise kann das wenig oder nichts sein.\n- Auch die **festen risikogewichteten Aktiva** begrenzen die Aussage. Steigen die Risikogewichte in der Krise, sinkt die Quote selbst bei gleichem Verlust.\n\nAls Nächstes käme **„Einen antizyklischen Kapitalpuffer einordnen“**: wie eine Regel für das ganze Bankensystem im Aufschwung und in der Krise wirkt. Wollen wir damit weitermachen, oder hast du noch Fragen zum Stresstest?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ebbce1c2-51b3-5215-8bcb-fbb74affdd62",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ebbce1c2-51b3-5215-8bcb-fbb74affdd62",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5ae551bf-942c-5896-b8e0-93aad36fe9b0"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 8.3
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen antizyklischen Kapitalpuffer einordnen\n\nBeim Stresstest ging es darum, wie viel Verlust *eine* Bank aushält. Jetzt geht es um eine Regel, die *alle* Banken zusammen im Blick hat.\n\n**Stell dir ein Modellland vor, in dem es gerade richtig gut läuft.** Fast alle Kunden zahlen ihre Kredite zurück, und die Banken verleihen jedes Jahr mehr. Ausgerechnet jetzt verlangt die Aufsicht von allen Banken zusätzliches Kapital, den **antizyklischen Kapitalpuffer**. Kommt später die Krise, kann sie diese Vorgabe wieder senken.\n\n**Was meinst du: Warum baut man den Puffer in guten Zeiten auf und gibt ihn in der Krise frei, statt es umgekehrt zu machen?**\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema neu ist, sag einfach „erklär mal“, dann zeige ich es dir an Zahlen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5ae551bf-942c-5896-b8e0-93aad36fe9b0",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 79
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ae551bf-942c-5896-b8e0-93aad36fe9b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a3e1da7-646e-515a-9ce2-c66010b62c63"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ae551bf-942c-5896-b8e0-93aad36fe9b0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "In guten Zeiten können die Banken das zusätzliche Kapital leichter aufbauen, weil sie Gewinne machen, und es bremst vielleicht auch eine zu schnelle Kreditvergabe. Würde man erst in der Krise mehr verlangen, müssten die Banken wahrscheinlich Kredite kürzen und die Krise würde noch schlimmer.",
+   "coach": [
+    "Genau richtig, und du hast gleich zwei Dinge erfasst: Der Aufbau fällt leichter, solange die Banken Gewinne machen, und eine Erhöhung in der Krise würde die Kreditklemme verschärfen.\n\nOffen ist noch, was die **Freigabe** konkret bewirkt und warum die Regel für **alle Banken zugleich** gilt. Beides kannst du dir an dieser Aufgabe selbst erarbeiten:\n\n### Ein ganzes Bankensystem unter Druck\n\nIn einem anderen Modellland haben alle Banken zusammen $30$ Milliarden Euro anerkanntes Kapital und $300$ Milliarden Euro risikogewichtete Aktiva. Die Mindestquote beträgt $8\\,\\%$. Seit drei Jahren wachsen die Kredite sehr schnell. Nun führt die Aufsicht einen antizyklischen Kapitalpuffer von $2\\,\\%$ ein. Nimm an, dass Kapital die engste Grenze ist und alle Banken die Vorgabe einhalten.\n\n**a)** Berechne für das ganze System, wie hoch die risikogewichteten Aktiva ohne und mit Puffer höchstens sein können. Erkläre, was sich ändern muss, damit sie bei geltendem Puffer über die errechnete Grenze steigen können.\n\n**b)** Später kommt die Krise. Die Banken verlieren zusammen $4$ Milliarden Euro. Die risikogewichteten Aktiva liegen noch bei $300$ Milliarden Euro. Berechne bei unverändertem Restkapital den nötigen Rückgang der risikogewichteten Aktiva in der Summe, wenn der Puffer bleibt. Berechne den möglichen Zuwachs in der Summe, wenn er ganz freigegeben wird.\n\n**c)** Eine Bankchefin sagt: „Wenn meine Bank in der Krise nichts mehr verleiht, wird sie sicherer. Also werden alle Banken sicherer, wenn alle nichts mehr verleihen.“ Finde den Denkfehler mit einer Wirkungskette.\n\n**d)** Jetzt rückwärts: Betrachte ein drittes Land. Seine Zahlen kennst du nicht, und die Annahmen von oben gelten dort nicht. Die Aufsicht hat den Puffer in der Krise freigegeben. Trotzdem sinken die Kredite im Land. Erschließe zwei mögliche Ursachen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ae551bf-942c-5896-b8e0-93aad36fe9b0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ohne Puffer gilt 8 %: 30 / 0,08 = **375 Mrd. €**.\nMit Puffer gilt 8 % + 2 % = 10 %: 30 / 0,10 = **300 Mrd. €**.\nDie Banken sind also schon genau an der Grenze. Damit die risikogewichteten Aktiva bei geltendem Puffer über 300 Mrd. steigen können, braucht es **mehr anerkanntes Kapital**, z. B. durch einbehaltene Gewinne oder neue Aktien.\n\n**b)** Restkapital: 30 − 4 = 26 Mrd. €.\n- Puffer bleibt: 26 / 0,10 = 260 Mrd. €, also **Rückgang um 40 Mrd. €**.\n- Puffer ganz frei: 26 / 0,08 = 325 Mrd. €, also **möglicher Zuwachs um 25 Mrd. €**.\n\nProbe: 26/260 = 10 % und 26/325 = 8 %. Zwischen beiden Fällen liegen 65 Mrd. €.\n\n**c)** Der Denkfehler ist, von einer Bank auf alle zu schließen. Wenn nur eine Bank nichts mehr verleiht, können die Kunden zu anderen gehen. Wenn alle aufhören:\nkeine neuen oder verlängerten Kredite → Firmen investieren weniger und manche werden zahlungsunfähig, Haushalte kaufen weniger → Umsätze und Einkommen sinken, Leute verlieren ihre Jobs → mehr Kredite fallen aus → die Banken machen höhere Verluste und ihr Kapital sinkt.\nAm Ende sind die Banken also unsicherer.\n\n**d)** Zwei mögliche Ursachen:\n1. **Die Nachfrage fehlt:** Firmen und Haushalte wollen in der Krise gar keine Kredite aufnehmen, weil sie unsicher sind und lieber Schulden abbauen.\n2. **Die Banken wollen oder können trotzdem nicht:** Sie haben so hohe Verluste, dass auch die Mindestquote ohne Puffer zu knapp ist, oder sie halten aus Vorsicht und Angst vor weiteren Ausfällen freiwillig mehr Kapital zurück.\n\nDie Freigabe schafft also nur Spielraum, sie erzwingt keine Kredite.",
+   "coach": [
+    "**Alle vier Teile stimmen.** Aus meiner Sicht beherrschst du „Einen antizyklischen Kapitalpuffer einordnen“, und das ist gespeichert.\n\n- **a) und b):** Die Werte sind richtig (375 und 300 Mrd. €, Rückgang 40 oder Zuwachs 25 Mrd. €). Du hast auch erkannt, dass oberhalb von 300 Mrd. € zusätzliches Kapital nötig ist.\n- **c):** Deine Wirkungskette ist vollständig und führt bis zurück zum Kapital der Banken. Genau deshalb braucht es eine Regel für das ganze Bankensystem, nicht nur für die einzelne Bank.\n- **d):** Du hast zwei verschiedene Ursachen genannt, fehlende Nachfrage und vorsichtige oder geschwächte Banken. Dein Schlusssatz bringt es auf den Punkt: Die Freigabe schafft Spielraum, erzwingt aber keine Kredite.\n\nAls Nächstes steht die Abschlussprüfung dieser Einheit an: **„Zwei Banken und zwei Länder in der Immobilienkrise“**. Darin vergleichst du Kapitalquoten, führst einen Stresstest durch und beurteilst Pufferentscheidungen. Du bearbeitest sie allein und gibst einmal vollständig ab.\n\nMöchtest du sie jetzt starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5ae551bf-942c-5896-b8e0-93aad36fe9b0",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5ae551bf-942c-5896-b8e0-93aad36fe9b0",
+      "savedMastery": 1,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "35a95bc4-a31e-53ef-ac31-deda70a9b593"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Banken und zwei Länder in der Immobilienkrise\n\nDas ist eine Prüfung mit **höchstens 12 Punkten**. Bearbeite sie allein und gib alle Teile einmal gemeinsam ab. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Material 1: Zwei Banken\n\nDie Beträge stehen in Millionen Euro.\n\n| Posten | Risikogewicht | Quarzbank | Granitbank |\n|---|---|---|---|\n| Zentralbankguthaben | $0\\,\\%$ | $90$ | $90$ |\n| Wohnungskredite | $50\\,\\%$ | $800$ | $200$ |\n| Unternehmenskredite | $100\\,\\%$ | $100$ | $700$ |\n| Software | entfällt | $10$ | $10$ |\n| Bilanzsumme | | $1\\,000$ | $1\\,000$ |\n| Einlagen | | $940$ | $918$ |\n| Eigenkapital | | $60$ | $82$ |\n\nDie Aufsicht zieht den Wert der Software vom Eigenkapital ab. Den Rest erkennt sie als Kapital an. Sie verlangt eine risikogewichtete Kapitalquote von mindestens $7\\,\\%$.\n\n### Material 2: Der Stresstest\n\nDas Szenario nimmt an, dass die Preise für Häuser und Büros stark fallen.\n\n| Kredite | Ausfallquote | Verlustquote bei ausgefallenen Krediten |\n|---|---|---|\n| Wohnungskredite | $8\\,\\%$ | $25\\,\\%$ |\n| Unternehmenskredite | $2\\,\\%$ | $50\\,\\%$ |\n\nIm Modell besteht eine Bank, wenn ihre risikogewichtete Kapitalquote nach den Verlusten mindestens $7\\,\\%$ beträgt. Der Test macht außerdem diese Annahmen:\n\n- Die risikogewichteten Aktiva bleiben so hoch wie vor der Krise.\n- Laufende Gewinne zählen nicht mit.\n- Für alle Unternehmenskredite gilt dieselbe Ausfallquote. Von den Unternehmenskrediten der Granitbank gehen $300$ Millionen Euro an Baufirmen.\n- Jede Bank wird für sich allein gerechnet. Folgen für andere Banken bleiben außer Betracht.\n\n### Material 3: Zwei Länder\n\nLand P und Land Q hatten in den Jahren $1$ bis $3$ einen Aufschwung. Im Jahr $4$ begann in beiden eine gleich schwere Krise. Die Mindestquote blieb immer bei $7\\,\\%$. Kapital war für die Banken die engste Grenze, und sie hielten alle Vorgaben ein. Beim antizyklischen Kapitalpuffer verfolgten die Länder unterschiedliche Wege.\n\n- **Weg I:** Der Puffer beträgt $0\\,\\%$ im Jahr $1$ und $2\\,\\%$ in den Jahren $2$ und $3$. Ab Jahr $4$ beträgt er wieder $0\\,\\%$.\n- **Weg II:** Der Puffer beträgt $0\\,\\%$ in den Jahren $1$ bis $3$. Ab Jahr $4$ beträgt er $2\\,\\%$.\n\nDie Tabelle zeigt den gesamten ausstehenden Kreditbetrag in Milliarden Euro. Angaben zum Kapitalaufbau und zur Kreditmischung fehlen.\n\n| Jahr | Land P | Land Q |\n|---|---|---|\n| $1$ | $400$ | $400$ |\n| $2$ | $420$ | $440$ |\n| $3$ | $440$ | $485$ |\n| $4$ | $438$ | $440$ |\n| $5$ | $442$ | $410$ |\n\n---\n\n### Aufgaben\n\n**A.** Berechne für beide Banken die risikogewichtete Kapitalquote und die Eigenkapitalquote der Bilanz. Begründe die Rangfolge für jede Quote. Erkläre dann, wie eine Mindestquote auf risikogewichtete Aktiva eine Bank widerstandsfähiger gegen Verluste macht. Nenne zum Schluss einen Grund, warum Länder solche Regeln gemeinsam vereinbaren.\n\n**B.** Berechne für jede Bank, wie viel Verlust sie höchstens tragen kann, ohne die Mindestquote zu unterschreiten. Berechne dann ihren Verlust im Szenario und entscheide, ob sie besteht. Gib für beide Banken die risikogewichtete Kapitalquote nach dem Test an. Erkläre, wie das Ergebnis mit den Kreditarten der beiden Banken zusammenhängt.\n\n**C.** Ein Verband schreibt: „Wer diesen Test besteht, ist sicher. Wer ihn nicht besteht, ist pleite.“ Beurteile den ersten Satz. Wähle zwei Annahmen des Tests und begründe jeweils, unter welcher Bedingung sie das Ergebnis zu günstig oder zu ungünstig ausfallen lassen. Zeige außerdem an einer Bank deiner Wahl mit einer Rechnung, wie sich ihr Testergebnis umkehrt, wenn du eine einzige Annahme änderst. Ziehe daraus ein Urteil, wie viel der Test über die Sicherheit einer Bank aussagt. Erkläre zum Schluss kurz, warum der zweite Satz falsch ist.\n\n**D.** Ordne jedem Weg den Kreditverlauf aus Material 3 zu, der zur erwarteten Wirkung des Puffers passt. Begründe die Zuordnung für den Aufschwung und für die Krise. Ein Berater sagt: „Es würde genügen, den Puffer nur von den Banken zu verlangen, denen es schon schlecht geht.“ Erkläre, was er übersieht. Nenne außerdem einen Grund, warum die Kredite in einem anderen Land trotz Freigabe des Puffers sinken könnten."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "35a95bc4-a31e-53ef-ac31-deda70a9b593",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 81
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "35a95bc4-a31e-53ef-ac31-deda70a9b593",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1a3e1da7-646e-515a-9ce2-c66010b62c63"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "35a95bc4-a31e-53ef-ac31-deda70a9b593",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\nDie Software wird vom Eigenkapital abgezogen.\n\n| | Quarzbank | Granitbank |\n|---|---|---|\n| Anerkanntes Kapital | 60 − 10 = 50 | 82 − 10 = 72 |\n| Risikogewichtete Aktiva (RWA) | 90·0 + 800·0,5 + 100·1 = 500 | 90·0 + 200·0,5 + 700·1 = 800 |\n| Risikogewichtete Kapitalquote | 50/500 = **10 %** | 72/800 = **9 %** |\n| Eigenkapitalquote der Bilanz | 60/1000 = **6 %** | 82/1000 = **8,2 %** |\n\n- **Risikogewichtet liegt Quarz vorn:** Sie hat zwar weniger Kapital, aber vor allem Wohnungskredite, die nur halb zählen. Deshalb sind ihre RWA viel kleiner.\n- **Bei der Bilanzquote liegt Granit vorn:** Beide Bilanzsummen sind gleich, Risikogewichte spielen keine Rolle, und Granit hat mehr Eigenkapital.\n- **Widerstandsfähigkeit:** Die Mindestquote verlangt umso mehr Kapital, je riskanter die Anlagen gewichtet sind. Verluste werden zuerst vom Kapital getragen, sodass die Einlagen geschützt bleiben und die Bank nicht so schnell zahlungsunfähig wird.\n- **Gemeinsame Regeln:** Banken sind über Grenzen hinweg verflochten, eine Krise in einem Land kann auf andere überspringen. Außerdem verhindert man, dass Länder sich mit lockeren Regeln gegenseitig unterbieten.\n\n**B.**\n\nTragbarer Verlust = Kapital − 7 % der RWA:\n- Quarz: 50 − 35 = **15 Mio. €**\n- Granit: 72 − 56 = **16 Mio. €**\n\nVerlust = Betrag · Ausfallquote · Verlustquote:\n\n| | Quarzbank | Granitbank |\n|---|---|---|\n| Wohnungskredite | 800·0,08·0,25 = 16 | 200·0,08·0,25 = 4 |\n| Unternehmenskredite | 100·0,02·0,5 = 1 | 700·0,02·0,5 = 7 |\n| Verlust gesamt | **17** | **11** |\n| Quote danach | (50−17)/500 = **6,6 %** | (72−11)/800 = **7,625 %** |\n| Ergebnis | **nicht bestanden** | **bestanden** |\n\nIm Szenario verlieren Wohnungskredite je Euro 2 % (8 % · 25 %), Unternehmenskredite nur 1 % (2 % · 50 %). Quarz hat vor allem Wohnungskredite und wird deshalb härter getroffen. Ihr niedriges Risikogewicht hat vorher eine hohe Quote ergeben, aber in diesem Szenario sind gerade diese Kredite das größere Problem. Die Rangfolge aus A dreht sich also um.\n\n**C.**\n\nDer erste Satz stimmt so nicht. Bestehen heißt nur, dass die Bank in diesem Szenario mit diesen Annahmen über 7 % bleibt.\n\n- **Gleiche Ausfallquote für alle Unternehmenskredite:** Das ist zu günstig, wenn Baufirmen bei fallenden Immobilienpreisen häufiger ausfallen als andere Firmen. Es wäre zu ungünstig, wenn sie seltener ausfielen, etwa wegen langfristiger öffentlicher Aufträge.\n- **Keine laufenden Gewinne:** Das ist zu ungünstig, wenn die Bank in der Krise nach allen Kosten noch Gewinn macht und damit Verluste auffangen kann. Macht sie durch laufende Kosten sogar zusätzliche Verluste, die der Test ebenfalls nicht erfasst, ist das Ergebnis zu günstig.\n\n**Umkehrung bei der Granitbank:** Ich ändere nur die Ausfallquote der Baufirmen auf 8 % (meine Annahme), die anderen 400 Mio. € bleiben bei 2 %.\n- Verlust: 4 (Wohnungen) + 400·0,02·0,5 = 4 (andere Firmen) + 300·0,08·0,5 = 12 (Bau) = **20 Mio. €**\n- Quote: (72 − 20)/800 = **6,5 %**, also nicht bestanden.\n\nDie Grenze liegt bei 4 + 4 + 150q = 16, also q ≈ 5,3 %.\n\n**Urteil:** Der Test zeigt, wo eine Bank verwundbar ist und wie groß ihr Puffer ist. Er beweist aber keine Sicherheit, weil schon eine geänderte Annahme das Ergebnis kippen kann. Andere Krisen und Ansteckung zwischen Banken prüft er gar nicht.\n\n**Der zweite Satz ist falsch,** weil eine durchgefallene Bank noch Kapital hat. Quarz hat nach dem Verlust noch 33 Mio. € anerkanntes Kapital. Sie unterschreitet die Vorgabe und muss reagieren, z. B. durch neues Kapital oder weniger RWA, ist aber nicht pleite. Außerdem ist es nur ein gedachtes Szenario.\n\n**D.**\n\n**Weg I passt zu Land P, Weg II zu Land Q.**\n\n- **Aufschwung:** Bei Weg I gilt in den Jahren 2 und 3 eine Anforderung von 9 %. Das bremst die Kreditvergabe: P wächst nur um je 20 Mrd. € (400 → 440). Q hat ohne Puffer mehr Spielraum und wächst um 40 und 45 Mrd. € (400 → 485).\n- **Krise:** Bei Weg I sinkt die Anforderung ab Jahr 4 auf 7 %. Der freie Spielraum kann Verluste auffangen, und die Kredite in P bleiben fast stabil (440 → 438 → 442). Bei Weg II steigt die Anforderung mitten in der Krise auf 9 %. Die Banken müssen RWA abbauen, und in Q fallen die Kredite von 485 auf 440 und dann 410 Mrd. €.\n\nDie Zahlen passen zur erwarteten Wirkung, beweisen sie aber nicht allein, weil Angaben zum Kapitalaufbau und zur Kreditmischung fehlen.\n\n**Was der Berater übersieht:** Die Risiken entstehen im Aufschwung, wenn fast alle Banken noch gesund aussehen. Geht es einer Bank schon schlecht, kann sie kaum noch Kapital aufbauen und kürzt dann eher Kredite oder verkauft Vermögen. Das drückt Preise und Wirtschaft und trifft auch die gesunden Banken. Deshalb muss der Puffer vorher und bei allen aufgebaut werden. Außerdem könnte eine Forderung nur an bestimmte Banken diese als Problemfälle bloßstellen, sodass Kunden Geld abziehen.\n\n**Sinkende Kredite trotz Freigabe:** Firmen und Haushalte fragen in der Krise weniger Kredite nach, weil sie unsicher sind und lieber Schulden abbauen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nAus meiner Sicht beherrschst du die Prüfung „Zwei Banken und zwei Länder in der Immobilienkrise“, und das ist gespeichert.\n\n**A: 3 von 3.** Alle vier Quoten stimmen. Beide Rangfolgen hast du sauber begründet, ebenso die Schutzwirkung des Kapitals und den Grund für gemeinsame Regeln.\n\n**B: 3 von 3.** Tragbare Verluste (15 und 16 Mio. €), Szenarioverluste (17 und 11 Mio. €), Entscheidungen und Quoten sind richtig. Stark ist der Vergleich „2 % gegen 1 % Verlust je verliehenem Euro“, denn er erklärt, warum sich die Rangfolge umdreht.\n\n**C: 3 von 3.** Du hast beide Annahmen mit Bedingungen in beide Richtungen beurteilt, die Umkehrung bei der Granitbank vorgerechnet (6,5 %) und sogar die Grenze von etwa 5,3 % bestimmt. Auch richtig: Durchgefallen heißt nicht pleite. Die Musterlösung zeigt das am gesamten Eigenkapital (60 − 17 = 43 Mio. €), das noch positiv ist. Deine 33 Mio. € anerkanntes Kapital belegen es ebenfalls.\n\n**D: 3 von 3.** Die Zuordnung und die Begründung für beide Phasen passen. Gut ist auch dein Vorbehalt, dass die Kreditzahlen allein nichts beweisen.\n\n**Ein Tipp zum Berater:** Du hast vor allem erklärt, wie angeschlagene Banken die gesunden mitziehen. Die Musterlösung betont noch deutlicher, dass **auch gesunde Banken** den Abschwung verstärken können, wenn viele gleichzeitig ihre Kredite kürzen: Firmen streichen Aufträge und Stellen, Einkommen sinken, mehr Kredite fallen aus. Diese Kette hattest du beim Kapitalpuffer schon selbst aufgestellt. In einer Klausur würde ich sie hier ausdrücklich hinschreiben.\n\nAls Nächstes käme **„Die Rolle der Ratingagenturen beurteilen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "35a95bc4-a31e-53ef-ac31-deda70a9b593",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "35a95bc4-a31e-53ef-ac31-deda70a9b593",
+      "expectedStateVersion": 81,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "35a95bc4-a31e-53ef-ac31-deda70a9b593",
+      "savedMastery": 1,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1a3e1da7-646e-515a-9ce2-c66010b62c63"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 23.5
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Rolle der Ratingagenturen beurteilen\n\nBeim Stresstest hast du Risiken selbst durchgerechnet. Die meisten Anleger können das nicht und verlassen sich auf eine **Note**.\n\n**Stell dir vor:** Die erfundene Kelvora AG baut Züge und will sich mit einer Anleihe 100 Millionen Euro leihen. Tausende Anleger fragen sich, ob sie ihr Geld zurückbekommen, aber Kelvora weiß darüber viel mehr als sie. Eine Ratingagentur prüft die Firma und vergibt eine Note von AAA (sehr geringes Ausfallrisiko) bis D (ausgefallen). **Bezahlt wird die Agentur allerdings von Kelvora selbst.**\n\n**Was meinst du: Wozu ist so eine Note für die Anleger und für Kelvora gut, und was könnte an dieser Bezahlung problematisch sein?**\n\nEine erste Idee reicht. Du kannst auch „erklär mal“ sagen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f440efea-9d86-589f-8ff9-18e8d3b2efd3"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.9
+   }
+  }
+ ]
+}

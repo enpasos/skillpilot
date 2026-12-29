@@ -1,0 +1,688 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "a91323f5-382d-51aa-9514-a96a613bd501",
+ "label": "when-export-orders-fall",
+ "title": "Wenn das Ausland weniger bestellt",
+ "taskId": "6dbee5ae-c768-5b3e-a259-62f6e4573471",
+ "contentSha256": "sha256:6b3148e406f8f2e92f45b8cbfab918a51294d9120cfea0a0d66770cf0d047a67",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 233,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-233.json",
+   "finalSha256": "sha256:fc54e97b1c65a4f7d8ad7ef3edbafbc61f27ec3b3625c4d70881a98d1526c01c",
+   "sha256": "sha256:64b0ef92de05777f6052ae213e68f9f18bda705f2fd3dcff74f395f85a8dfa5e",
+   "bytes": 919822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 75,
+   "firstGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+   "chosenBy": "backend",
+   "startedInTurn": 74
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+     "completed": true,
+     "turn": 80,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 77,
+   "conversation": 15,
+   "stoppedAtGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 78,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6dbee5ae-c768-5b3e-a259-62f6e4573471",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:63b79427333ce4d93ffb948ab69b51f34874da35987b5bcb024c54db918982d4",
+    "rubricRevision": "sha256:132f720536d7f58de589194bd2b3d7e921504935f541e35ab1940ced07662379",
+    "fingerprint": "sha256:dafca8684627f2a8dd801e824e9db697897d0712b955c104aacb91c188b3053e",
+    "passedAt": "2026-12-28T22:38:10.883590Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 81,
+   "taskCoverage": 1,
+   "handedInTurn": 82,
+   "evaluatedInTurn": 82,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 82,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 82,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:63b79427333ce4d93ffb948ab69b51f34874da35987b5bcb024c54db918982d4",
+    "rubricRevision": "sha256:132f720536d7f58de589194bd2b3d7e921504935f541e35ab1940ced07662379",
+    "fingerprint": "sha256:dafca8684627f2a8dd801e824e9db697897d0712b955c104aacb91c188b3053e",
+    "passedAt": "2026-12-28T22:38:10.883590Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+   "toTitle": "Die Bildung von Wechselkursen erklären",
+   "to": {
+    "block": "exchange-rates",
+    "unitId": "6b9257e7-345e-5d15-976c-51c3fcbe15c0"
+   },
+   "turn": 82,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 74,
+   "goalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 80,
+   "goalId": "6dbee5ae-c768-5b3e-a259-62f6e4573471",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 82,
+   "goalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:36:19.398Z",
+   "endedAt": "2026-12-28T22:36:45.359Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:36:46.040Z",
+   "endedAt": "2026-12-28T22:38:17.473Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7cbcca15-e93b-57ce-8f14-ffd1a557e288": "Internationale wirtschaftliche Verflechtung Deutschlands beurteilen",
+  "6dbee5ae-c768-5b3e-a259-62f6e4573471": "Auental und die Maschinen für das Ausland",
+  "1b783ed4-6b3a-5f16-8f3c-e7b95c288766": "Die Bildung von Wechselkursen erklären",
+  "3b1b74bd-6595-5929-af98-2c324f4fd41b": "Merland, Tarsen und das Geld dazwischen"
+ },
+ "cost": {
+  "coachUsd": 0.4574,
+  "learnerUsd": 0.1042,
+  "totalUsd": 0.5616
+ },
+ "startedAt": "2026-12-28T22:36:19.398Z",
+ "finishedAt": "2026-12-28T22:38:17.473Z",
+ "transcript": [
+  {
+   "index": 74,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\nDie Buchungen (LB = Leistungsbilanz, KB = Kapitalbilanz):\n\n| Nr. | Buchung | Gegenbuchung |\n|---|---|---|\n| 1 | LB, Warenhandel: +90 | KB, Guthaben: +90 |\n| 3 | LB, Dienstleistungen: −8 | KB, Guthaben: −8 |\n| 4 | LB, Primäreinkommen: +4 | KB, Guthaben: +4 |\n| 5 | LB, Sekundäreinkommen: −9 | KB, Guthaben: −9 |\n| 6 | Vermögensänderungsbilanz: −5 | KB, Guthaben: −5 |\n\nVorgang 2: Bezahlt sind erst 44 Mrd. €. Für den Rest entstehen **Verbindlichkeiten** gegenüber den ausländischen Lieferanten von 64 − 44 = 20 Mrd. €. In der KB steht also −44 (Guthaben sinken) und −20 (Verbindlichkeiten steigen). In der LB steht der Import mit **−64**, weil die Ware schon den Käufern gehört und der Vorgang zählt, sobald er stattfindet, nicht erst bei der Zahlung.\n\nSaldo LB: 90 − 64 − 8 + 4 − 9 = **+13 Mrd. €**\nSaldo Vermögensänderungsbilanz: **−5 Mrd. €**\n\n**B.**\n\nErste Behauptung: Sie ist falsch.\n- Vorgang 7: KB, Aktien +15 (Forderung entsteht), KB, Guthaben −15.\n- Vorgang 8: KB, Guthaben +12, KB, Verbindlichkeit gegenüber der Bank −12.\n\nBeide Buchungen stehen jeweils in der KB und heben sich auf. Der LB-Saldo ändert sich nicht. Dass Geld \"hereinkommt\", ist kein Einkommen, denn der Betrieb muss es zurückzahlen.\n\nZweite Behauptung: Auch falsch. \"Ausgeglichen\" heißt nur, dass jeder Vorgang doppelt gebucht wird und deshalb gilt: LB-Saldo + Saldo der Vermögensänderungsbilanz = KB-Saldo (ohne statistische Fehler). Die einzelnen Teilbilanzen können trotzdem Überschüsse haben, und dann ändern sich die Nettoforderungen.\n\nÄnderung der Nettoforderungen: 13 − 5 = **+8 Mrd. €**\nProbe über die KB: 90 − 64 − 8 + 4 − 9 − 5 + 0 + 0 = 8, passt.\n\n**C.**\n\nLohnkosten je Gerät = Stundenlohn : Geräte je Stunde\n\n| | vor zehn Jahren | heute |\n|---|---|---|\n| Merland | 30 : 2 = 15 € | 42 : 3,5 = 12 € |\n| Tarsen | 20 : 1,25 = 16 € | 27 : 1,5 = 18 € |\n\nStandortfaktor: die **Qualifikation der Fachkräfte** durch die neuen Berufsschulen.\n\nWirkungskette:\n1. Die Fachkräfte lernen, moderne Maschinen zu bedienen, also schaffen sie mehr Geräte je Stunde (2 → 3,5).\n2. Die Produktivität steigt um 75 %, der Lohn nur um 40 %, also sinken die Lohnkosten je Gerät von 15 auf 12 €.\n3. Wenn die höheren Hallenmieten und andere Kosten den Vorteil nicht aufzehren und die Betriebe ihn an die Kunden weitergeben, können sie günstiger anbieten.\n4. Die Kunden kaufen mehr. Die Erlöse steigen trotz niedrigerem Preis nur, wenn die verkaufte Menge prozentual stärker steigt, als der Preis sinkt.\n5. Laut Aufgabe werden mehr Geräte verkauft und auch mehr eingenommen. Bei unveränderten Importen und anderen Posten erhöht das den LB-Überschuss.\n\nDauer: Berufsschulen aufzubauen und Fachkräfte auszubilden dauert Jahre. Tarsen hat sogar Schulen geschlossen und kann deshalb nicht schnell aufholen.\n\n**D.**\n\nDie Aussage stimmt so nicht. Ein Überschuss ist kein Gewinn wie bei einer Firma. Er heißt nur, dass (hier zusammen mit der Vermögensänderungsbilanz gerechnet) Forderungen ans Ausland aufgebaut werden, und die können ausfallen. Risiken tragen beide.\n\n- **Merland:** Tarsen schuldet den Banken 80 Mrd. € und hat damit vor allem Konsumgüter gekauft. Daraus entstehen keine zusätzlichen Einnahmen zum Zurückzahlen, also können die Kredite ausfallen. Außerdem hängt jeder dritte Industriearbeitsplatz an Tarsen: Muss Tarsen sparen, sind diese Jobs in Gefahr.\n- **Tarsen:** Die Kredite flossen in den Konsum, trotzdem fallen Zinsen und Rückzahlung an. Dieses Geld fehlt dann für Investitionen wie Berufsschulen, und bekommt Tarsen keine neuen Kredite mehr, muss es stark sparen.\n\nMöglicher Vorteil für Merland: Neue Forderungen können Zinsen oder Dividenden bringen (wie die 4 Mrd. € in Vorgang 4), und Merland hat eine Reserve für später. Sicher ist das aber nicht. Die gesperrten Brücken zeigen auch, dass ein Teil des Geldes vielleicht besser im Inland investiert worden wäre.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten 🎉\n\nBestanden (nötig waren 10 Punkte). Aus meiner Sicht ist **„Merland, Tarsen und das Geld dazwischen“** damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Buchungen | 3 / 3 | Alle fünf Buchungspaare stimmen. Du hast Spende und Bahnzuschuss richtig getrennt, den Import mit −64 samt 20 Mrd. € neuen Verbindlichkeiten gebucht und beide Salden korrekt berechnet (+13 und −5). |\n| **B** Behauptungen | 3 / 3 | Beide Behauptungen hast du mit den Gegenbuchungen widerlegt, „ausgeglichen“ richtig erklärt und den Anstieg der Nettoforderungen um 8 Mrd. € bestimmt. |\n| **C** Wettbewerbsfähigkeit | 3 / 3 | Die Lohnkosten je Gerät stimmen, die Wirkungskette ist lückenlos, und du hast die Bedingungen für günstigere Angebote und höhere Erlöse genau genannt. |\n| **D** Urteil | 3 / 3 | Du hast für beide Länder ein Risiko mit Angaben aus dem Material begründet und einen Vorteil vorsichtig formuliert. |\n\n### Vergleich mit der Musterlösung\n\nInhaltlich deckt sich deine Lösung mit ihr. Zwei Punkte daraus können dein Bild ergänzen:\n\n- **Zu D, Tarsen:** Die Musterlösung nutzt die 4 Mrd. € Zinsen aus Vorgang 4 auch als Beleg für Tarsens Belastung: Sie drücken Tarsens Leistungsbilanz. Du hattest die Zinsen allgemein genannt und die 4 Mrd. € als Vorteil für Merland verwendet. Beides sind zwei Seiten derselben Zahlung.\n- **Zu D, Arbeitsplätze:** Exportaufträge können Stellen auch dann sichern, wenn die Leistungsbilanz ausgeglichen ist. Der Nutzen des Exports hängt also nicht am Überschuss.\n\nAls Nächstes käme das Lernziel **„Internationale wirtschaftliche Verflechtung Deutschlands beurteilen“**.\n\n**Passt es, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3b1b74bd-6595-5929-af98-2c324f4fd41b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3b1b74bd-6595-5929-af98-2c324f4fd41b",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3b1b74bd-6595-5929-af98-2c324f4fd41b",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Internationale wirtschaftliche Verflechtung Deutschlands beurteilen\n\nDie Frage dahinter: Das erfundene Werk Rolandt baut in Deutschland Maschinen und verkauft viele davon ins Ausland. Nun bestellen die Kunden dort weniger. Im selben Ort führt Elif Thoma ein Möbelhaus, das **nichts** ins Ausland verkauft. Trotzdem nimmt sie bald weniger ein.\n\nAm Ende kannst du diese Wirkung im Kreislaufmodell verfolgen und beurteilen, welche Chancen und Risiken die enge Verflechtung mit dem Ausland hat.\n\n**Was meinst du: Wie kommt der Auftragsrückgang beim Werk im Möbelhaus an?** Eine erste Vermutung in ein paar Stichworten genügt. Wenn dir das Thema neu ist, erkläre ich es dir an diesem Beispiel. Falls du hier schon Aufgaben gelöst hast, sag mir, welche, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b783ed4-6b3a-5f16-8f3c-e7b95c288766"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute: Das Werk verkauft weniger und kürzt deshalb Überstunden oder Stellen. Die Beschäftigten haben dann weniger Einkommen und kaufen weniger Möbel bei Elif Thoma.",
+   "coach": [
+    "Genau, das ist der Kern: Weniger Aufträge führen zu weniger Arbeit, weniger Einkommen und weniger Käufen bei Elif Thoma.\n\n**Die Kette endet aber nicht im Möbelhaus.** Auch Elif Thoma und andere Betriebe nehmen nun weniger ein. Dadurch sinkt wieder Einkommen, und es wird nochmals weniger gekauft. Ein Zahlenbeispiel für ganz Deutschland, mit der Annahme, dass Haushalte je fehlendem Euro 50 Cent weniger im Inland ausgeben:\n\n| Schritt | Was fehlt? |\n|---|---|\n| Die Exporte sinken, also auch Löhne und Gewinne. | 8 Mrd. € |\n| Die Haushalte kaufen weniger im Inland. | 4 Mrd. € |\n| Dadurch sinkt wieder Einkommen, und sie kaufen nochmals weniger. | 2 Mrd. € |\n\nJede Runde ist kleiner als die vorige, weil ein Teil des fehlenden Einkommens bei Steuern, Sparen und Importen wegfällt statt bei Käufen im Inland.\n\nFür ein **Urteil** betrachtest du die Verflechtung außerdem wirtschaftlich (Einkommen, Versorgung), gesellschaftlich (Arbeit, Zusammenleben) und politisch (Verhältnis der Staaten), jeweils mit Chancen und Risiken.\n\nWenn etwas unklar ist, frag nach. Sonst probier es an einem neuen Fall selbst, gern Teil für Teil:\n\n### Messgeräte für die Welt\nAlle Angaben sind erfundene Modelldaten.\n\nDas Ausland bestellt mehr deutsche Messgeräte. Die deutschen Exporte steigen dadurch um 6 Milliarden Euro im Jahr. Die Unternehmen kaufen dafür für 2 Milliarden Euro mehr Bauteile im Ausland. Den Rest zahlen sie als Löhne und Gewinne an Haushalte im Inland. Von jedem zusätzlichen Euro Einkommen geben die Haushalte 75 Cent für Käufe bei Betrieben im Inland aus.\n\nAus der Stadt Lerchenau, in der viele Messgeräte entstehen, ist außerdem bekannt:\n\n- **Angabe Miete:** Viele Beschäftigte ziehen zu. Die Mieten steigen stark.\n- **Angabe Kunden:** 70 von 100 Geräten gehen in ein einziges Land.\n- **Angabe Regeln:** Deutschland und das Käuferland beschließen gemeinsame Regeln für sichere Geräte.\n\n**a)** Die Bäckerei Ostertag in Lerchenau verkauft nur im Ort. Erkläre Schritt für Schritt, warum auch sie wahrscheinlich mehr einnimmt. Berechne, um wie viel das Einkommen der Haushalte zuerst steigt und für wie viel Geld sie danach mehr im Inland kaufen.\n\n**b)** Ordne jede der drei Angaben einem Blickwinkel zu: wirtschaftlich, gesellschaftlich oder politisch. Entscheide jeweils, ob sie eine Chance oder ein Risiko zeigt, und begründe das in einem Satz.\n\n**c)** Jetzt rückwärts: Ein Jahr später sind die Exporte noch genauso hoch. Auch die Käufe von Bauteilen im Ausland sind gleich. Die Haushalte teilen jeden Euro Einkommen auf wie vorher. Trotzdem ist ihr Einkommen gesunken. Nenne eine mögliche Ursache im Kreislauf und erkläre, wie sie wirkt.\n\n**d)** Lena sagt: „70 von 100 Geräten gehen in ein Land. Das ist gefährlich. Also sollte Deutschland gar keine Messgeräte mehr exportieren.“ Finde den Denkfehler. Beurteile dann selbst, wie Deutschland mit dieser Verflechtung umgehen soll. Wäge dazu einen Grund für den Export und einen Grund dagegen ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Mach's gut!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Internationale wirtschaftliche Verflechtung Deutschlands beurteilen\n\nAm Ende kannst du im Kreislaufmodell verfolgen, wie sich veränderte Exporte auf Deutschland auswirken, und beurteilen, welche Chancen und Risiken die enge Verbindung mit dem Ausland hat.\n\n**Ein erfundener Fall zum Einstieg:** Das Werk Rolandt baut in Deutschland Maschinen und verkauft viele davon ins Ausland. Nun bestellen die Kunden dort weniger. Im selben Ort führt Elif Thoma ein Möbelhaus. Sie verkauft nichts ins Ausland, trotzdem nimmt sie bald weniger ein.\n\n**Was vermutest du: Wie kommt der Rückgang vom Maschinenwerk bis in ihr Möbelhaus?**\n\nEine erste Idee in ein paar Sätzen reicht. Wenn dir das Thema neu ist, sag einfach „erklär’s mir“, dann gehen wir die Kette gemeinsam durch. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1b783ed4-6b3a-5f16-8f3c-e7b95c288766"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass das Werk weniger produziert und deshalb Kurzarbeit macht oder Leute entlässt, sodass diese weniger Einkommen haben. Dann geben sie weniger für Konsum aus, zum Beispiel für neue Möbel bei Frau Thoma.",
+   "coach": [
+    "Genau, das ist der Kern: **weniger Aufträge → weniger Arbeit → weniger Einkommen → weniger Konsum**. So trifft es auch Frau Thoma, obwohl sie nichts ins Ausland verkauft.\n\n**Die Kette läuft danach noch weiter.** Frau Thoma und andere Betriebe nehmen weniger ein, also sinken auch dort Einkommen, und es wird wieder weniger gekauft. Im Modell sieht das so aus, wenn alle deutschen Exporte um 8 Milliarden Euro sinken:\n\n- Zuerst fehlen den Haushalten 8 Milliarden Euro Einkommen.\n- Geben sie von jedem Euro 50 Cent für Käufe im Inland aus, fehlen den Betrieben dort 4 Milliarden Euro. Der Rest ginge sonst in Steuern, Sparen und Importe.\n- Dadurch sinkt das Einkommen erneut, und die Käufe gehen nochmals um 2 Milliarden Euro zurück.\n\nJede Runde ist kleiner als die vorige, deshalb läuft der Rückgang allmählich aus.\n\n**Für ein Urteil reichen die Geldströme allein nicht.** Chancen und Risiken kannst du wirtschaftlich (Einkommen, Versorgung), gesellschaftlich (Arbeit, Zusammenleben) und politisch (Verhältnis der Staaten) betrachten.\n\nJetzt du, mit einem neuen Fall. Du kannst alles auf einmal oder Teil für Teil beantworten.\n\n### Messgeräte für die Welt\n\nAlle Angaben sind erfundene Modelldaten.\n\nDas Ausland bestellt mehr deutsche Messgeräte. Die deutschen Exporte steigen dadurch um 6 Milliarden Euro im Jahr. Die Unternehmen kaufen dafür für 2 Milliarden Euro mehr Bauteile im Ausland. Den Rest zahlen sie als Löhne und Gewinne an Haushalte im Inland. Von jedem zusätzlichen Euro Einkommen geben die Haushalte 75 Cent für Käufe bei Betrieben im Inland aus.\n\nAus der Stadt Lerchenau, in der viele Messgeräte entstehen, ist außerdem bekannt:\n\n- **Angabe Miete:** Viele Beschäftigte ziehen zu. Die Mieten steigen stark.\n- **Angabe Kunden:** 70 von 100 Geräten gehen in ein einziges Land.\n- **Angabe Regeln:** Deutschland und das Käuferland beschließen gemeinsame Regeln für sichere Geräte.\n\n**a)** Die Bäckerei Ostertag in Lerchenau verkauft nur im Ort. Erkläre Schritt für Schritt, warum auch sie wahrscheinlich mehr einnimmt. Berechne, um wie viel das Einkommen der Haushalte zuerst steigt und für wie viel Geld sie danach mehr im Inland kaufen.\n\n**b)** Ordne jede der drei Angaben einem Blickwinkel zu: wirtschaftlich, gesellschaftlich oder politisch. Entscheide jeweils, ob sie eine Chance oder ein Risiko zeigt, und begründe das in einem Satz.\n\n**c)** Jetzt rückwärts: Ein Jahr später sind die Exporte noch genauso hoch. Auch die Käufe von Bauteilen im Ausland sind gleich. Die Haushalte teilen jeden Euro Einkommen auf wie vorher. Trotzdem ist ihr Einkommen gesunken. Nenne eine mögliche Ursache im Kreislauf und erkläre, wie sie wirkt.\n\n**d)** Lena sagt: „70 von 100 Geräten gehen in ein Land. Das ist gefährlich. Also sollte Deutschland gar keine Messgeräte mehr exportieren.“ Finde den Denkfehler. Beurteile dann selbst, wie Deutschland mit dieser Verflechtung umgehen soll. Wäge dazu einen Grund für den Export und einen Grund dagegen ab."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Das Ausland bestellt mehr Messgeräte → die Firmen in Lerchenau produzieren mehr → sie zahlen mehr Löhne (z. B. für Überstunden oder neue Leute) und machen mehr Gewinn → die Haushalte haben mehr Einkommen → sie kaufen mehr im Ort, auch bei der Bäckerei Ostertag. Deshalb nimmt sie wahrscheinlich mehr ein, obwohl sie nichts exportiert.\n\n- Erstes zusätzliches Einkommen: 6 Mrd. € − 2 Mrd. € Bauteile aus dem Ausland = **4 Mrd. €**\n- Zusätzliche Käufe im Inland: 4 Mrd. € · 0,75 = **3 Mrd. €**\n\nProbe: 3 von 4 sind drei Viertel, das passt. Die 3 Mrd. € werden dann wieder zu Einkommen, und die Kette läuft in kleineren Runden weiter.\n\n**b)**\n- **Miete:** gesellschaftlich, Risiko, weil sich manche Menschen das Wohnen im Ort nicht mehr leisten können und das zu Spannungen im Zusammenleben führen kann.\n- **Kunden:** wirtschaftlich, Risiko, weil bei einer Krise in diesem einen Land viele Aufträge und damit Einkommen auf einmal wegfallen.\n- **Regeln:** politisch, Chance, weil die beiden Staaten zusammenarbeiten und dadurch Vertrauen entstehen kann.\n\n**c)** Eine mögliche Ursache: Die Unternehmen investieren weniger im Inland, sie bestellen z. B. weniger neue Maschinen oder Gebäude. Dann nehmen die Hersteller und Baufirmen weniger ein und zahlen weniger Löhne und Gewinne. Das Einkommen der Haushalte sinkt, sie kaufen weniger, und dadurch sinkt das Einkommen in weiteren Runden noch mehr, obwohl die Exporte gleich geblieben sind.\n\n**d)** Lenas Denkfehler: Sie schließt aus einem Risiko, dass man alles beenden muss. Das Problem ist vor allem, dass so viel an *einem* Land hängt, nicht der Export an sich. Ohne Export würden auch die anderen 30 von 100 Geräten wegfallen, und Einkommen und Arbeitsplätze gingen sicher verloren, nicht nur vielleicht.\n\nMein Urteil: Deutschland sollte weiter exportieren, aber die Kunden breiter verteilen.\n- Dafür: Der Export bringt Einkommen und Arbeit, auch für Betriebe wie die Bäckerei.\n- Dagegen: Die Abhängigkeit von einem Land macht verletzlich, auch politisch, weil dieses Land Druck ausüben könnte.\n\nIch finde den Grund dafür stärker, weil man das Risiko verringern kann, etwa indem Firmen neue Käuferländer suchen, z. B. durch Handelsabkommen. Das dauert aber und klappt vielleicht nicht sofort. Wenn das eine Land sehr unzuverlässig wäre, müsste man das dringender angehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **Dieses Lernziel hast du nach meiner Einschätzung gemeistert, und es ist gespeichert.**\n\n- **a)** Deine Wirkungskette ist vollständig, und 4 Mrd. € Einkommen sowie 3 Mrd. € zusätzliche Käufe stimmen.\n- **b)** Alle drei Angaben hast du passend zugeordnet und begründet.\n- **c)** Sinkende Investitionen sind eine stimmige Ursache, und du hast ihre Wirkung bis in die weiteren Runden verfolgt.\n- **d)** Du hast Lenas Denkfehler erkannt, Gründe dafür und dagegen abgewogen und gesagt, wann du das Risiko dringender angehen würdest.\n\nAls Nächstes steht eine Prüfungsaufgabe an: **„Auental und die Maschinen für das Ausland“** (12 Punkte). Du bearbeitest sie allein und ohne Hilfen und gibst alles auf einmal ab.\n\n**Möchtest du jetzt damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6dbee5ae-c768-5b3e-a259-62f6e4573471",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6dbee5ae-c768-5b3e-a259-62f6e4573471",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Auental und die Maschinen für das Ausland\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib **alle Teile A bis D auf einmal** ab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Material: Zwei Regionen in diesem Jahr\n\nDas Ausland bestellt weniger Maschinen. Das trifft die Maschinenwerke in den Regionen Auental und Hellbrück. Einwohnerzahl, Einkommen und Käufe der Haushalte waren vorher in beiden Regionen gleich. In jeder Region gibt es ein Kino, das nur Gäste aus der Region hat. In beiden Regionen entfällt derselbe Anteil der Ausgabenkürzung auf Kinokarten.\n\n| Rückgang im Jahr in Millionen Euro | Auental | Hellbrück |\n|---|---|---|\n| Einnahmen der Werke aus dem Export | 90 | 90 |\n| Ausgaben der Werke für Teile aus dem Ausland | 20 | 60 |\n\nIm Modell gilt: Was die Werke einnehmen und nicht für Teile aus dem Ausland ausgeben, fließt als Lohn oder Gewinn an Haushalte in derselben Region. Von jedem Euro Einkommen, der fehlt, kürzen die Haushalte 60 Cent bei Käufen in der Region. Niemand gleicht den Rückgang aus.\n\n### Material: Ein früheres Jahr in Deutschland\n\nHier gilt das erweiterte Kreislaufmodell. Seine einzigen Zuflüsse sind Investitionen, Staatskäufe und Exporte. Damals sanken die deutschen Exporte um 12 Milliarden Euro und die Käufe von Teilen im Ausland um 3 Milliarden Euro. Nach dem Kauf der Teile aus dem Ausland floss der Rest der Unternehmenseinnahmen als Lohn oder Gewinn an die Haushalte im Inland. Das Einkommen der Haushalte blieb insgesamt trotzdem gleich. Auch Konsum, Steuern, Sparen, Investitionen und alle anderen Importe änderten sich nicht.\n\n### Material: Die Werke in Auental seit 15 Jahren\n\nBis vor 15 Jahren verkauften die Werke in Auental nur in Deutschland, seitdem auch ins Ausland. Die Werke der Vergleichsregion verkaufen bis heute nur in Deutschland. Sonst sind sich Auental und die Vergleichsregion ähnlich.\n\n| Arbeitsplätze in den Maschinenwerken | vor 15 Jahren | vor 2 Jahren | heute |\n|---|---|---|---|\n| Auental | 2 000 | 5 000 | 3 800 |\n| Vergleichsregion | 2 000 | 1 900 | 1 700 |\n\n### Material: Ein Vertragsvorschlag\n\nDeutschland könnte mit dem erfundenen Land Varonien einen Vertrag über zehn Jahre schließen. Dazu ist bekannt:\n\n- Varonien will jedes Jahr für 4 Milliarden Euro mehr deutsche Maschinen kaufen als heute.\n- Dann gingen 50 statt 30 von je 100 exportierten Maschinen nach Varonien.\n- In Auental entstünden 700 Arbeitsplätze, viele davon mit Ausbildung für Ungelernte.\n- Von den Menschen, die in Auental zuletzt ihre Stelle verloren haben, sind 500 noch immer arbeitslos. Die meisten sind älter.\n- Beide Regierungen würden sich jedes Jahr treffen und gemeinsame Regeln für sichere Arbeit beschließen.\n- Vor einigen Jahren lieferte Varonien einem Nachbarland so lange keine Rohstoffe mehr, bis dieses ein Gesetz zurücknahm.\n\n### Aufgaben\n\n**A.** Betrachte Auental und Hellbrück in diesem Jahr. Erschließe, welches der beiden Kinos mehr Einnahmen verliert, obwohl beide nichts ins Ausland verkaufen. Erkläre das mit einer Wirkungskette vom Export bis zum Kino und begründe jeden Schritt. Berechne außerdem für beide Regionen, um wie viel das Einkommen der Haushalte zuerst sinkt und um wie viel die Haushalte danach ihre Käufe in der Region kürzen.\n\n**B.** Betrachte das frühere Jahr in Deutschland. Erschließe, welche andere Größe im Kreislauf sich damals geändert haben muss und ob sie gestiegen oder gesunken ist. Erkläre, warum das Einkommen der Haushalte deshalb insgesamt gleich blieb. Berücksichtige dabei auch die Käufe von Teilen im Ausland. Berechne außerdem, um wie viel sich diese Größe geändert hat.\n\n**C.** In einem Leserbrief steht: „In den letzten zwei Jahren sind in den Werken von Auental 1 200 Arbeitsplätze verschwunden. Das beweist: Der Verkauf ins Ausland hat dort Arbeitsplätze gekostet. Ohne ihn gäbe es in den Werken heute mehr Arbeitsplätze.“ Beurteile diese Behauptung mit der Tabelle. Erkläre dabei, womit der Leserbrief vergleicht und welcher Vergleich besser zeigt, was der Verkauf ins Ausland bewirkt hat. Berechne dazu zwei Unterschiede: Auental heute gegenüber Auental vor 15 Jahren und Auental heute gegenüber der Vergleichsregion heute.\n\n**D.** Beurteile, ob Deutschland den Vertrag mit Varonien schließen soll. Nenne dazu je einen Grund aus wirtschaftlicher, gesellschaftlicher und politischer Sicht und stütze jeden Grund auf eine Angabe aus dem Material. Unter den drei Gründen muss mindestens eine Chance und mindestens ein Risiko des Vertrags sein. Erkläre den wirtschaftlichen Grund mit der Wirkungskette im Kreislauf. Entscheide dich und begründe, welcher Grund für dich am schwersten wiegt. Nenne zum Schluss eine Maßnahme, die ein Risiko deiner Entscheidung verringert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6dbee5ae-c768-5b3e-a259-62f6e4573471",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** **Das Kino in Auental verliert mehr.**\n\nWirkungskette: Das Ausland bestellt weniger Maschinen → die Werke nehmen weniger ein → ein Teil davon trifft ausländische Lieferanten, weil auch weniger Teile gekauft werden → nur der Rest fehlt in der Region als Lohn und Gewinn (weniger Arbeit, Kurzarbeit, weniger Gewinn) → die Haushalte haben weniger Einkommen → sie kürzen ihre Käufe in der Region, auch Kinobesuche → das Kino nimmt weniger ein.\n\n| in Mio. € | Auental | Hellbrück |\n|---|---|---|\n| Einkommen sinkt zuerst um | 90 − 20 = **70** | 90 − 60 = **30** |\n| Käufe in der Region sinken um | 70 · 0,6 = **42** | 30 · 0,6 = **18** |\n\nHellbrück hatte mehr Teile aus dem Ausland gekauft, deshalb wird dort ein größerer Teil des Rückgangs ans Ausland \"weitergegeben\". In Auental fehlt mehr Einkommen, und weil in beiden Regionen derselbe Anteil der Kürzung auf Kinokarten entfällt, verliert das Kino dort mehr. Danach läuft die Kette in kleineren Runden weiter.\n\n**B.** **Die Staatskäufe müssen gestiegen sein, und zwar um 9 Mrd. €.**\n\n- Durch den Export fehlen 12 Mrd. €, davon wären aber 3 Mrd. € für Teile ins Ausland geflossen. Den Haushalten fehlen also zunächst 12 − 3 = 9 Mrd. €.\n- Zuflüsse sind nur Investitionen, Staatskäufe und Exporte. Die Investitionen blieben gleich, die Exporte sanken. Also bleiben die Staatskäufe.\n- Der Staat kauft für 9 Mrd. € mehr bei Betrieben im Inland. Diese zahlen das als Lohn und Gewinn aus und gleichen den Ausfall aus. Deshalb bleibt das Einkommen gleich, und es gibt auch keine weiteren Runden.\n\nIch nehme dabei an, dass für die zusätzlichen Staatskäufe nicht mehr importiert wird, weil die anderen Importe gleich blieben.\n\n**C.** Der Leserbrief vergleicht Auental heute mit Auental vor 2 Jahren (3 800 − 5 000 = −1 200). Er behauptet aber etwas darüber, wie es *ohne* Export wäre.\n\n- Gegenüber Auental vor 15 Jahren: 3 800 − 2 000 = **1 800 Stellen mehr**\n- Gegenüber der Vergleichsregion heute: 3 800 − 1 700 = **2 100 Stellen mehr**\n\nDer Vergleich mit der Vergleichsregion ist besser, weil sie ähnlich ist, gleich viele Stellen hatte, aber nicht exportiert. Sie zeigt ungefähr, wie es Auental ohne Export ergangen wäre. Der Vergleich nur mit Auental früher könnte auch andere Entwicklungen enthalten.\n\nDie Behauptung, ohne Export gäbe es heute mehr Stellen, ist deshalb nicht haltbar. Richtig ist aber, dass Auental in den letzten 2 Jahren stärker verloren hat (1 200 von 5 000 = 24 %) als die Vergleichsregion (200 von 1 900 = ca. 11 %). Das kann an der Abhängigkeit vom Ausland liegen. Ein ganz sicherer Beweis ist der Vergleich nicht, weil sich die Regionen auch noch in anderem unterscheiden könnten.\n\n**D.** **Ich würde den Vertrag schließen, aber nur mit Absicherung.**\n\n- **Wirtschaftlich (Chance):** Varonien kauft jährlich für 4 Mrd. € mehr. → Die Werke produzieren mehr → nach Abzug der Teile aus dem Ausland fließt mehr Lohn und Gewinn an die Haushalte → sie kaufen mehr im Inland → andere Betriebe nehmen mehr ein, und deren Einkommen steigt auch.\n- **Gesellschaftlich (Chance):** In Auental entstehen 700 Stellen, viele mit Ausbildung für Ungelernte. Das gibt Menschen eine Perspektive. Allerdings ist nicht sicher, dass die 500 meist älteren Arbeitslosen davon etwas haben.\n- **Politisch (Risiko):** Varonien hat einem Nachbarland Rohstoffe gesperrt, bis es ein Gesetz zurücknahm. Wenn 50 statt 30 von 100 exportierten Maschinen dorthin gehen, könnte es auch Deutschland unter Druck setzen.\n\nAm schwersten wiegt für mich das politische Risiko, weil dann nicht nur Aufträge, sondern auch eigene politische Entscheidungen betroffen sein können. Trotzdem bin ich für den Vertrag: Die Einkommen und Stellen sind ein großer Gewinn, die jährlichen Treffen können Vertrauen schaffen, und gegen das Risiko kann man vorsorgen. Wenn Deutschland auch Rohstoffe aus Varonien bräuchte und keinen Ersatz hätte, würde ich anders entscheiden.\n\n**Maßnahme:** Die Werke und die Regierung werben gleichzeitig um Kunden in weiteren Ländern, z. B. durch Handelsabkommen, damit der Anteil Varoniens wieder sinkt und ein Ausfall weniger schlimm wäre. Zusätzlich wäre eine Weiterbildung für die älteren Arbeitslosen sinnvoll.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Diese Prüfung hast du nach meiner Einschätzung gemeistert, und sie ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Auentals Kino verliert mehr, weil die Werke dort weniger bei Auslandsteilen sparen. Die Kette bis zum Kino und alle vier Werte (70 und 42, 30 und 18 Mio. €) stimmen. |\n| **B** | 3 / 3 | Die Staatskäufe sind um 9 Mrd. € gestiegen. Du hast sie über das Ausschlussprinzip erschlossen und den Ausgleich beim Einkommen erklärt. |\n| **C** | 3 / 3 | Du hast den falschen Vergleichsmaßstab erkannt, die Vergleichsregion begründet herangezogen und beide Unterschiede berechnet (1 800 und 2 100 Stellen). |\n| **D** | 3 / 3 | Drei belegte Gründe mit Chancen und Risiko, die Wirkungskette, eine klare Gewichtung und eine passende Maßnahme. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Dort wird über gleich große Zuflüsse und Abflüsse argumentiert: Die Abflüsse sinken um 3 Mrd. €, also auch die Zuflüsse insgesamt. Bei 12 Mrd. € weniger Export müssen die Staatskäufe um 9 Mrd. € steigen. Damit kannst du dein Ergebnis gut gegenprüfen.\n- **D:** Die Beispiellösung entscheidet sich gegen den Vertrag, nennt das Gegenteil aber ebenso möglich. Entscheidend ist die Begründung.\n- **Eine kleine Feinheit zu D:** Du nennst das politische Risiko am schwersten und stimmst trotzdem zu. Das trägt, weil du erklärst, warum es beherrschbar ist. Diesen Schritt solltest du auch künftig ausdrücklich machen.\n\nAls Nächstes käme das Thema **„Die Bildung von Wechselkursen erklären“**. **Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6dbee5ae-c768-5b3e-a259-62f6e4573471",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6dbee5ae-c768-5b3e-a259-62f6e4573471",
+      "expectedStateVersion": 36,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6dbee5ae-c768-5b3e-a259-62f6e4573471",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 16.8
+   }
+  }
+ ]
+}

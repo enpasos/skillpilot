@@ -1,0 +1,1183 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "b41b54b5-40c5-5673-974e-e4dcfd268e06",
+ "label": "the-tax-debate",
+ "title": "Streit um die Steuer",
+ "taskId": "9698483b-e88d-5e2b-ae70-609894288029",
+ "contentSha256": "sha256:25d8315aa0015f6cf3a012b1e1fea3400707a53036c8e45cd6eb9e7cdaab3def",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:f2bce0725a333966c9daa432f289b1f9d4c892cdacf23154e3371c4d3089b282",
+   "sha256": "sha256:5afc9385b4e1b526039f21c473542940997a6b6eea15ae9ffc9d4535aa960335",
+   "bytes": 834834,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 143,
+   "firstGoalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 142
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+     "completed": true,
+     "turn": 145,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+     "completed": true,
+     "turn": 152,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7179f558-b05f-5ebd-8799-28ffaaf2da05",
+     "completed": true,
+     "turn": 155,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 148,
+   "conversation": 23,
+   "stoppedAtGoalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 149,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9698483b-e88d-5e2b-ae70-609894288029",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:225dfbcbd0353332574c038a62b958f085803606244e810ca8099326fff9f859",
+    "rubricRevision": "sha256:a237ca7e5f95ab83559481687fd9cb0ca02b8723fd5861a1b2c65ab4df442ff6",
+    "fingerprint": "sha256:ec5c529d3af3090f2d46a1f9d84401c909478eb4abbbde0fcb1ca5f792ca3659",
+    "passedAt": "2026-12-28T22:31:48.600421Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 156,
+   "taskCoverage": 1,
+   "handedInTurn": 157,
+   "evaluatedInTurn": 157,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 157,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 157,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:225dfbcbd0353332574c038a62b958f085803606244e810ca8099326fff9f859",
+    "rubricRevision": "sha256:a237ca7e5f95ab83559481687fd9cb0ca02b8723fd5861a1b2c65ab4df442ff6",
+    "fingerprint": "sha256:ec5c529d3af3090f2d46a1f9d84401c909478eb4abbbde0fcb1ca5f792ca3659",
+    "passedAt": "2026-12-28T22:31:48.600421Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+   "toTitle": "Einkommens- und Vermögensverteilung messen",
+   "to": {
+    "block": "measuring-inequality",
+    "unitId": "0c5954b3-fbad-53e1-b547-42d0e8cb6d6e"
+   },
+   "turn": 158,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 142,
+   "goalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 147,
+   "goalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 153,
+   "goalId": "7179f558-b05f-5ebd-8799-28ffaaf2da05",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 156,
+   "goalId": "9698483b-e88d-5e2b-ae70-609894288029",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 158,
+   "goalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:28:12.862Z",
+   "endedAt": "2026-12-28T22:29:20.458Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:29:21.029Z",
+   "endedAt": "2026-12-28T22:32:06.849Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "72bde56f-a752-5bc7-8472-24272c6075a0": "Steuergerechtigkeit nach zwei Prinzipien beurteilen",
+  "a17899b9-f872-5236-a329-ec1a33d427a3": "Interessen in der Steuerpolitik erklären",
+  "7179f558-b05f-5ebd-8799-28ffaaf2da05": "Einflussnahme auf wirtschaftspolitische Entscheidungen beurteilen",
+  "9698483b-e88d-5e2b-ae70-609894288029": "Wer bezahlt den Ganztag?",
+  "424bae9f-8f2e-5093-a17d-ee5eadb6edde": "Einkommens- und Vermögensverteilung messen",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat",
+  "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b": "Ungleiche Bildungs- und Einkommenschancen erklären"
+ },
+ "cost": {
+  "coachUsd": 0.7659,
+  "learnerUsd": 0.1797,
+  "totalUsd": 0.9456
+ },
+ "startedAt": "2026-12-28T22:28:12.862Z",
+ "finishedAt": "2026-12-28T22:32:06.849Z",
+ "transcript": [
+  {
+   "index": 142,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Steuergerechtigkeit nach zwei Prinzipien beurteilen**\n\nDu hast schon Steuerarten und Tarife verglichen. Jetzt geht es um die Frage, wann eine Belastung **gerecht** ist. Dafür gibt es zwei Maßstäbe:\n\n- **Leistungsfähigkeitsprinzip:** Jeder trägt nach seinen finanziellen Möglichkeiten bei. Der eigene Nutzen spielt keine Rolle.\n- **Äquivalenzprinzip:** Wer eine Leistung des Staates nutzt, zahlt dafür entsprechend seinem Nutzen. Das Einkommen spielt keine Rolle.\n\nProbier beide an diesem Fall aus. Wenn du vorher lieber ein vorgerechnetes Beispiel sehen möchtest, sag es.\n\n### Wer bezahlt die Brücken?\n\nIm Modellland müssen viele Straßenbrücken repariert werden. Zwei erfundene Parteien machen Vorschläge. Alle Zahlen sind Modelldaten.\n\n- **Partei Fluss:** Die Steuer auf Benzin steigt um **10 Cent je Liter**.\n- **Partei Berg:** Auf den Teil des Einkommens über **3 000 Euro im Monat** kommt ein Zuschlag von **0,8 %**.\n\n| | Herr Adler | Frau Novak |\n|---|---|---|\n| Einkommen im Monat | 2 000 Euro | 8 000 Euro |\n| Benzin im Monat | 100 Liter | 40 Liter |\n\nFür die Rechnung gilt: Beide fahren so viel wie bisher, und die Tankstellen schlagen die ganze Steuer auf den Preis. Beide Autos verbrauchen je Kilometer gleich viel. Wer mehr fährt, fährt hier auch öfter über die Brücken.\n\n**a)** Berechne für beide Vorschläge, wie viel Euro Herr Adler und Frau Novak im Monat mehr zahlen. Gib jeweils auch den Anteil am Einkommen an.\n\n**b)** Ordne jedem Vorschlag das Prinzip zu, dem er folgt. Begründe es mit dem Merkmal, nach dem sich der Betrag richtet.\n\n**c)** Ein Politiker sagt: „Frau Novak fährt weniger und soll bei Partei Berg trotzdem mehr zahlen. Das verstößt gegen das Leistungsfähigkeitsprinzip.“ Finde den Denkfehler.\n\n**d)** Welchen Vorschlag hältst du für gerechter? Stelle einen Grund nach jedem der beiden Prinzipien gegenüber und begründe, welcher schwerer wiegt. Nenne einen Einwand gegen dein Urteil.\n\n**e)** Zusatzfrage zu Steuerarten: Welchem der beiden Prinzipien folgen die **Einkommensteuer**, die **Umsatzsteuer** und die **Kraftfahrzeugsteuer**? Begründe jeweils, wie gut das Prinzip passt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 92
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a17899b9-f872-5236-a329-ec1a33d427a3"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Steuergerechtigkeit nach zwei Prinzipien beurteilen\n\nWir sind beim „Streit um die Steuer“. Am Ende kannst du Steuern und Reformvorschläge daraufhin prüfen, ob sie gerecht sind, und dein Urteil begründen.\n\n**Der Fall:** Ein Modellland will an allen Schulen Förderkurse anbieten. Zwei erfundene Parteien streiten, wer sie bezahlt.\n\n- **Partei Ahorn:** Für den Teil des Einkommens über 3 000 € im Monat steigt der Steuersatz von 30 % auf 35 %.\n- **Partei Linde:** Eltern zahlen 40 € im Monat für jedes Kind in den Kursen.\n\n| | Einkommen im Monat | Einkommensteuer bisher | Kind in den Kursen |\n|---|---|---|---|\n| Frau Seidel | 2 000 € | 200 € | eines |\n| Herr Kaya | 5 000 € | 1 000 € | keines |\n\n**Deine erste Einschätzung:**\n\n1. Wie viel zahlen Frau Seidel und Herr Kaya bei jedem Vorschlag zusätzlich, in Euro und als Anteil am Einkommen?\n2. Welchen Vorschlag findest du gerechter, und warum?\n\nDu musst die Fachbegriffe noch nicht kennen. Wenn du lieber zuerst eine Erklärung der beiden Prinzipien möchtest, sag es einfach. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a17899b9-f872-5236-a329-ec1a33d427a3"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ahorn:**\n- Frau Seidel verdient weniger als 3 000 €, zahlt also 0 € zusätzlich (0 %).\n- Herr Kaya hat 5 000 − 3 000 = 2 000 € über der Grenze. Der Satz steigt um 5 Prozentpunkte, also 2 000 · 0,05 = 100 € zusätzlich. Das sind 100 / 5 000 = 2 % seines Einkommens.\n\n**Linde:**\n- Frau Seidel zahlt 40 € für ein Kind, das sind 40 / 2 000 = 2 %.\n- Herr Kaya hat kein Kind in den Kursen und zahlt 0 € (0 %).\n\n**Meine Einschätzung:** Ich finde Ahorn gerechter, weil Herr Kaya mehr verdient und die 100 € leichter verkraften kann als Frau Seidel die 40 €. Für Linde spricht aber, dass nur zahlt, wer auch etwas davon hat.",
+   "coach": [
+    "**Richtig gerechnet.** Alle vier Beträge und Anteile stimmen. Deine beiden Begründungen haben auch Namen:\n\n- **Leistungsfähigkeitsprinzip:** Jeder trägt nach seinen finanziellen Möglichkeiten bei, unabhängig vom eigenen Nutzen. Das ist dein Grund für Ahorn.\n- **Äquivalenzprinzip:** Wer eine staatliche Leistung nutzt, zahlt entsprechend seinem Nutzen, unabhängig vom Einkommen. Das ist dein Grund für Linde.\n\nWelches Prinzip mehr zählen soll, ist eine Wertfrage. Entscheidend ist, dass du deine Gewichtung begründest.\n\nJetzt wendest du beides selbst auf einen neuen Fall an.\n\n### Wer bezahlt die Brücken?\n\nIm Modellland müssen viele Straßenbrücken repariert werden. Zwei erfundene Parteien machen Vorschläge. Alle Zahlen sind Modelldaten.\n\n- **Partei Fluss:** Die Steuer auf Benzin steigt um 10 Cent je Liter.\n- **Partei Berg:** Auf den Teil des Einkommens über 3 000 € im Monat kommt ein Zuschlag von 0,8 %.\n\n| | Herr Adler | Frau Novak |\n|---|---|---|\n| Einkommen im Monat | 2 000 € | 8 000 € |\n| Benzin im Monat | 100 Liter | 40 Liter |\n\nBeide fahren so viel wie bisher, und die Tankstellen schlagen die ganze Steuer auf den Preis. Beide Autos verbrauchen je Kilometer gleich viel. Wer mehr fährt, fährt hier auch öfter über die Brücken.\n\n**a)** Berechne für beide Vorschläge, wie viel Euro Herr Adler und Frau Novak im Monat mehr zahlen. Gib jeweils auch den Anteil am Einkommen an.\n\n**b)** Ordne jedem Vorschlag das Prinzip zu, dem er folgt. Begründe es mit dem Merkmal, nach dem sich der Betrag richtet.\n\n**c)** Ein Politiker sagt: „Frau Novak fährt weniger und soll bei Partei Berg trotzdem mehr zahlen. Das verstößt gegen das Leistungsfähigkeitsprinzip.“ Finde den Denkfehler.\n\n**d)** Welchen Vorschlag hältst du für gerechter? Stelle einen Grund nach jedem der beiden Prinzipien gegenüber und begründe, welcher schwerer wiegt. Nenne einen Einwand gegen dein Urteil.\n\n**e)** Nun zwei Steuerarten: Welchem Prinzip folgen die **Umsatzsteuer** und die **Kraftfahrzeugsteuer**? Begründe und sag auch, wie gut das Prinzip jeweils passt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 4
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Fluss:** Adler zahlt 100 · 0,10 € = 10 € mehr, das sind 10 / 2 000 = 0,5 %. Novak zahlt 40 · 0,10 € = 4 € mehr, das sind 4 / 8 000 = 0,05 %.\n- **Berg:** Adler liegt unter 3 000 € und zahlt 0 € (0 %). Novak hat 8 000 − 3 000 = 5 000 € über der Grenze, also 5 000 · 0,008 = 40 € (40 / 8 000 = 0,5 %).\n\n**b)**\n- **Fluss** folgt dem Äquivalenzprinzip: Der Betrag richtet sich nach den getankten Litern, also nach der Nutzung. Wer mehr fährt, nutzt die Brücken öfter und zahlt mehr.\n- **Berg** folgt dem Leistungsfähigkeitsprinzip: Der Betrag richtet sich nur nach dem Einkommen, egal wie viel jemand fährt.\n\n**c)** Der Politiker verwechselt die beiden Prinzipien. Wie viel jemand fährt, ist eine Frage der Nutzung und gehört zum Äquivalenzprinzip. Bei der Leistungsfähigkeit zählt, was jemand zahlen kann, und Frau Novak verdient viermal so viel wie Herr Adler. Dass sie mehr zahlt, passt also gerade zu diesem Prinzip.\n\n**d)** Ich halte Berg für gerechter.\n- Grund für Fluss (Äquivalenz): Herr Adler fährt mehr, nutzt die Brücken öfter und sollte deshalb mehr beitragen.\n- Grund für Berg (Leistungsfähigkeit): Frau Novak kann 40 € leichter tragen als Herr Adler 10 €. Bei Fluss zahlt er anteilig das Zehnfache von ihr (0,5 % zu 0,05 %).\n\nFür mich wiegt die Leistungsfähigkeit schwerer, weil Brücken allen nützen, auch Leuten, die wenig fahren, etwa durch Lieferungen in den Supermarkt oder den Rettungswagen. Außerdem können manche das Fahren kaum vermeiden, zum Beispiel Pendler auf dem Land.\n\nEinwand: Bei Berg zahlt Herr Adler gar nichts, obwohl er die Brücken viel nutzt. Es gibt dann auch keinen Anreiz, weniger zu fahren.\n\n**e)**\n- **Umsatzsteuer:** Am ehesten Leistungsfähigkeit, weil sie sich nach den Ausgaben richtet und wer mehr kauft, mehr zahlt. Das passt aber nur schlecht: Menschen mit wenig Einkommen geben fast alles aus und zahlen deshalb anteilig mehr als Reiche, die viel sparen.\n- **Kraftfahrzeugsteuer:** Eher Äquivalenz, weil nur Autobesitzer zahlen, die die Straßen nutzen können. Das passt aber nur teilweise: Sie richtet sich nach Merkmalen des Autos (Hubraum, CO₂-Ausstoß) und nicht nach den gefahrenen Kilometern. Außerdem ist das Geld als Steuer nicht fest für Straßen vorgesehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst.** Meiner Bewertung nach beherrschst du **„Steuergerechtigkeit nach zwei Prinzipien beurteilen“**, und das ist jetzt gespeichert.\n\n- **Rechnung und Zuordnung:** Alle Werte stimmen, und du hast jedes Prinzip am richtigen Merkmal festgemacht: Nutzung bei Fluss, Einkommen bei Berg.\n- **Denkfehler:** Du hast klar getrennt, was zur Nutzung und was zur Zahlungsfähigkeit gehört.\n- **Urteil:** Du hast beide Gründe abgewogen, deine Gewichtung begründet und einen echten Einwand genannt.\n- **Steuerarten:** Stark ist, dass du auch gesagt hast, wo die Prinzipien nur grob passen.\n\nEine kleine Ergänzung zu d): Dass alle von den Brücken profitieren, spricht vor allem dafür, sie nicht allein über die Nutzung zu bezahlen. Dass höhere Einkommen *mehr* beitragen sollen, begründest du mit deinem Argument zur Tragfähigkeit.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach geht es mit **„Interessen in der Steuerpolitik erklären“** weiter.\n\nMöchtest du mit der Karte weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+      "savedMastery": 1,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a17899b9-f872-5236-a329-ec1a33d427a3"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Übung mit deiner fälligen Lernkarte ist gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es zum nächsten Thema, „Interessen in der Steuerpolitik erklären“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 93,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Interessen in der Steuerpolitik erklären\n\nWir bleiben beim Streit um die Steuer. Bisher ging es darum, was gerecht ist. Jetzt geht es darum, **wer was will und warum**.\n\n**Der Fall:** Der Freibetrag der Einkommensteuer soll steigen, also der Teil des Einkommens, der steuerfrei bleibt. Wer Einkommensteuer zahlt, hätte mehr Geld übrig. Der Staat nähme in unserem erfundenen Beispiel 4 Milliarden Euro im Jahr weniger ein. **Warum freuen sich trotzdem nicht alle?**\n\n**Was du dafür wissen musst:**\n\n- **Wer entscheidet?** Der Bundestag beschließt das Gesetz. Weil Länder und Gemeinden Geld aus dieser Steuer bekommen, muss auch der Bundesrat zustimmen, in dem die Landesregierungen sitzen (Art. 105 Abs. 3 GG). Die Gemeinden haben dort keine Stimme.\n- **Wem fließt das Geld zu?** Bei der Steuer auf Löhne bekommen die Gemeinden 15 % (Stand Ende 2026). Den Rest teilen sich Bund und Länder je zur Hälfte.\n\n**Jetzt du:**\n\n1. Wie viel der 4 Milliarden Euro verlieren jeweils Bund, Länder und Gemeinden?\n2. Welches Interesse haben die drei an der Änderung, und was könnten die Länder im Bundesrat tun?\n3. Ein Handelsverband und ein Sozialverband äußern sich. Wie könnten sie dazu stehen, und warum?\n\nEine erste Vermutung reicht. Wenn dir etwas unklar ist, frag einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a17899b9-f872-5236-a329-ec1a33d427a3"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 95
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "424bae9f-8f2e-5093-a17d-ee5eadb6edde"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. „Steuergerechtigkeit nach zwei Prinzipien beurteilen“ ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Interessen in der Steuerpolitik erklären**\n\nWir sind beim Thema „Streit um die Steuer“. Du hast schon direkte und indirekte Steuern verglichen und den Bundeshaushalt ausgewertet. Jetzt geht es darum, **wer bei einer Steueränderung was will und warum**.\n\n**Ein erfundener Fall:** Der Freibetrag der Einkommensteuer soll steigen, also der Teil des Einkommens, auf den man keine Steuer zahlt. Wer Einkommensteuer zahlt, hat dann mehr Geld übrig. Der Staat nimmt dafür 4 Milliarden Euro im Jahr weniger ein. Diese Einnahmen teilen sich Bund, Länder und Gemeinden.\n\nDas klingt nach einem Geschenk, trotzdem freuen sich nicht alle.\n\n**Was meinst du: Wer könnte Bedenken haben, und warum?** Nenne ein oder zwei Beteiligte, zum Beispiel Bund, Länder, Gemeinden oder einen Verband. Eine erste Vermutung reicht.\n\nWenn du lieber erst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag es mir einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "424bae9f-8f2e-5093-a17d-ee5eadb6edde"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, die Gemeinden könnten Bedenken haben, weil sie einen Teil der Einkommensteuer bekommen und dann weniger Geld für Schwimmbäder, Kitas oder Straßen haben. Auch die Länder verlieren Einnahmen, zum Beispiel für Schulen, und wollen vielleicht, dass der Bund das ausgleicht.",
+   "coach": [
+    "Genau. Du leitest das Interesse aus dem Verlust ab: weniger Einnahmen, also weniger Geld für eigene Aufgaben. Auch der Wunsch der Länder nach einem Ausgleich ist ein typischer Punkt in solchen Verhandlungen.\n\nWie viel Druck jemand machen kann, hängt aber davon ab, **wer zustimmen muss**. Über das Gesetz entscheidet der Bundestag, und auch der Bundesrat ist beteiligt. Dort sitzen die Landesregierungen, die Gemeinden haben dort keine Stimme. Im Grundgesetz steht in Artikel 105 Absatz 3:\n\n> „Bundesgesetze über Steuern, deren Aufkommen den Ländern oder den Gemeinden (Gemeindeverbänden) ganz oder zum Teil zufließt, bedürfen der Zustimmung des Bundesrates.“\n\n**Was heißt das für unseren Fall?**\n\n1. Wie können die Länder ihren Wunsch nach Ausgleich durchsetzen, und wie können es die Gemeinden versuchen?\n2. Der Bund verliert selbst auch Geld. Warum könnte er die Entlastung trotzdem wollen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Länder können im Bundesrat ihre Zustimmung verweigern, dann kommt das Gesetz so nicht zustande. Deshalb können sie verhandeln und zum Beispiel sagen: „Wir stimmen nur zu, wenn der Bund uns einen Teil der Ausfälle ausgleicht.“ Die Gemeinden haben keine Stimme, sie können nur Druck von außen machen, etwa über Verbände wie den Städtetag, öffentlich in den Medien oder indem sie ihre Landesregierung überzeugen, im Bundesrat für sie mitzuverhandeln.\n\n2. Der Bund könnte die Entlastung trotzdem wollen, weil die Regierung damit bei den Wählern gut ankommt. Außerdem haben die Leute mehr Geld und geben vielleicht mehr aus, was die Wirtschaft ankurbeln kann. Dadurch käme ein Teil über die Umsatzsteuer zurück, aber wahrscheinlich nicht die ganzen 4 Milliarden, weil manche das Geld auch sparen.",
+   "coach": [
+    "Das ist sehr gut. Du unterscheidest klar zwischen der **Stimme** der Länder im Bundesrat und dem **Druck von außen** durch die Gemeinden. Auch richtig: Durch zusätzliche Käufe kommt nur ein Teil des Geldes zurück.\n\nJetzt ein neuer Fall, den du selbstständig lösen kannst.\n\n**Streit um die Erbschaftsteuer**\n\nWer etwas erbt, zahlt darauf unter Umständen Erbschaftsteuer. Angenommen, der Bund will diese Steuer für große Betriebe erhöhen, die vererbt werden. Das bringt in unserem Beispiel 2 Milliarden Euro im Jahr mehr ein. Alle Zahlen sind Modelldaten.\n\n| | Land A | Land B |\n|---|---|---|\n| Mehreinnahmen im Jahr | 600 Millionen Euro | 40 Millionen Euro |\n| Einwohner | 10 Millionen | 2 Millionen |\n\nZuständig für das Gesetz ist der Bund. Im Grundgesetz steht:\n\n- Artikel 105 Absatz 3: „Bundesgesetze über Steuern, deren Aufkommen den Ländern oder den Gemeinden (Gemeindeverbänden) ganz oder zum Teil zufließt, bedürfen der Zustimmung des Bundesrates.“\n- Artikel 106 Absatz 2: „Das Aufkommen der folgenden Steuern steht den Ländern zu: […] die Erbschaftsteuer […]“\n\n**a)** Gib an, wer das Gesetz beschließt, wer zustimmen muss und wem die Einnahmen zufließen. Belege die letzten beiden Punkte mit dem Auszug.\n\n**b)** Berechne die Mehreinnahmen je Einwohner in Land A und in Land B. Erkläre dann, welches Interesse die Länder an der Erhöhung haben und warum es in beiden Ländern verschieden groß sein kann. Erkläre auch das Interesse eines Verbands der Familienbetriebe.\n\n**c)** Eine Zeitung schreibt: „Der Bund erhöht die Erbschaftsteuer, um mit den Einnahmen seine Zinsen zu bezahlen.“ Finde den Fehler.\n\n**d)** Jetzt rückwärts: Der Bund erhöht eine andere Steuer. Nach Artikel 105 Absatz 3 muss der Bundesrat nicht zustimmen. Als Empfänger der Einnahmen kommen nur Bund, Länder und Gemeinden infrage. Erschließe, wem die Einnahmen zufließen, und nenne ein Beispiel für eine solche Steuer."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Beschluss:** Das Gesetz beschließt der Bundestag, weil hier der Bund zuständig ist.\n- **Zustimmung:** Der Bundesrat muss zustimmen. Nach Art. 106 Abs. 2 steht die Erbschaftsteuer den Ländern zu, und nach Art. 105 Abs. 3 braucht ein Steuergesetz die Zustimmung des Bundesrates, wenn das Aufkommen ganz oder zum Teil den Ländern zufließt.\n- **Einnahmen:** Sie fließen an die Länder (Art. 106 Abs. 2: „steht den Ländern zu“).\n\n**b)**\n- Land A: 600 000 000 € : 10 000 000 = **60 € je Einwohner**\n- Land B: 40 000 000 € : 2 000 000 = **20 € je Einwohner**\n- Probe: 60 · 10 Mio. = 600 Mio. und 20 · 2 Mio. = 40 Mio.\n\nDie Länder haben ein Interesse an der Erhöhung, weil sie mehr Geld bekommen, zum Beispiel für Schulen, Hochschulen oder Polizei. Land A hat je Einwohner dreimal so viel davon wie Land B und dürfte deshalb stärker dafür sein. Der Unterschied kann daran liegen, dass es in A mehr große Betriebe und größere Vermögen gibt, die vererbt werden. Land B könnte sogar skeptisch sein, wenn es Angst hat, dass seinen wenigen großen Betrieben die Steuer schadet und der Gewinn dafür klein ist.\n\nEin Verband der Familienbetriebe wäre wahrscheinlich dagegen. Seine Mitglieder müssten beim Vererben mehr zahlen. Wenn das Vermögen im Betrieb steckt, also in Maschinen und Gebäuden, fehlt vielleicht das Bargeld dafür. Dann müssten sie Kredite aufnehmen, weniger investieren oder Teile verkaufen, und er würde wohl auch mit Arbeitsplätzen argumentieren.\n\n**c)** Der Fehler ist, dass der Bund die Einnahmen gar nicht bekommt. Die Erbschaftsteuer steht nach Art. 106 Abs. 2 den Ländern zu. Der Bund kann also mit den 2 Milliarden nicht seine Zinsen bezahlen, auch wenn er das Gesetz macht.\n\n**d)** Wenn der Bundesrat nicht zustimmen muss, darf weder den Ländern noch den Gemeinden etwas von dem Aufkommen zufließen, auch nicht teilweise. Sonst wäre nach Art. 105 Abs. 3 die Zustimmung nötig. Von den drei möglichen Empfängern bleibt nur der **Bund**. Ein Beispiel ist die Tabaksteuer (auch die Energiesteuer wäre eins).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. **Das Lernziel „Interessen in der Steuerpolitik erklären“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** Du hast Zuständigkeit, Zustimmung und Einnahmen sauber getrennt und mit den Artikeln belegt.\n- **b)** 60 € und 20 € je Einwohner stimmen. Stark ist, dass du auch begründest, warum Land B skeptisch sein könnte. Beim Verband erklärst du die Belastung genau: Das Vermögen steckt im Betrieb, das Bargeld für die Steuer kann fehlen.\n- **c)** Richtig: Der Bund macht das Gesetz, das Geld bekommen aber die Länder.\n- **d)** Dein Rückschluss ist schlüssig, und Tabaksteuer und Energiesteuer passen beide als Beispiel.\n\nAls Nächstes schlage ich **„Einflussnahme auf wirtschaftspolitische Entscheidungen beurteilen“** vor. Dort geht es darum, wie Wähler und Verbände ihre Interessen durchsetzen, etwa durch Wahlen, Anhörungen oder Lobbyarbeit, und wie transparent und wirksam das ist. Das schließt direkt an deine Idee an, dass Gemeinden Druck von außen machen.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum Steuerfall?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+      "expectedStateVersion": 95
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a17899b9-f872-5236-a329-ec1a33d427a3",
+      "savedMastery": 1,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7179f558-b05f-5ebd-8799-28ffaaf2da05"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Einflussnahme auf wirtschaftspolitische Entscheidungen beurteilen**\n\nEben ging es darum, **wer was will**. Jetzt geht es darum, **wie diese Interessen in die Entscheidung gelangen**.\n\n**Ein erfundener Fall:** Im Modellland plant die Regierung eine Steuer auf gezuckerte Getränke von 20 Cent je Liter. Die Mehrheit im Parlament hatte sie vor der Wahl versprochen.\n\n- In einer **öffentlichen Anhörung** im Parlamentsausschuss fordert der Ärzteverband 30 Cent, der Getränkeverband eine Ausnahme für Saft. Alle Stellungnahmen stehen im Internet.\n- Außerdem trifft der Getränkeverband zweimal den Minister und übergibt ihm Zahlen zu Arbeitsplätzen. Das wird erst später bekannt.\n\n**Beschluss:** Die Steuer kommt, der Satz bleibt bei 20 Cent, aber Saft ist ausgenommen.\n\nDu kannst dabei zwei Maßstäbe anlegen:\n- **Transparent:** Können Außenstehende sehen, wer mit wem spricht und was er fordert?\n- **Wirksam:** Hat der Weg zum Ergebnis beigetragen?\n\n**Was meinst du: Wer hat sich hier durchgesetzt, und wie sicher kann man das sagen?** Eine erste Einschätzung reicht. Wenn du lieber erst eine Erklärung möchtest, sag es mir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7179f558-b05f-5ebd-8799-28ffaaf2da05",
+      "expectedStateVersion": 96
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 97
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7179f558-b05f-5ebd-8799-28ffaaf2da05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "424bae9f-8f2e-5093-a17d-ee5eadb6edde"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7179f558-b05f-5ebd-8799-28ffaaf2da05",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, beide Verbände haben nur teilweise gewonnen. Der Getränkeverband hat die Ausnahme für Saft bekommen, aber die Steuer nicht verhindert, und der Ärzteverband hat seine 30 Cent nicht erreicht. Sicher kann man aber nicht sagen, dass die Ministertreffen die Ausnahme bewirkt haben, denn der Verband hatte sie auch in der Anhörung gefordert, und vielleicht gab es noch andere Gründe.",
+   "coach": [
+    "Das ist ein vorsichtiges und gut begründetes Urteil. Du vergleichst, was gefordert und was beschlossen wurde. Du erkennst auch, dass **ein passendes Ergebnis noch kein Beweis für Einfluss ist**: Aus dem Beschluss allein lässt sich nicht ablesen, ob die Anhörung, die Treffen oder etwas anderes gewirkt haben.\n\nProbiere das jetzt an einem neuen Fall selbst aus, auch mit der Transparenz.\n\n**Eine Steuer auf Hotelnächte**\n\nDie erfundene Modellstadt plant eine Steuer von 5 % auf den Preis jeder Hotelnacht. Das Geld soll die Stadtbücherei erhalten. Der gewählte Stadtrat entscheidet.\n\n- **Wahl:** Die Mehrheit im Stadtrat hatte vor der Wahl eine Steuer für Hotelgäste angekündigt.\n- **Bürgerinitiative:** Sie sammelt 4 000 Unterschriften für einen Satz von 8 %. Sie übergibt die Liste in einer öffentlichen Sitzung und begründet dort ihre Forderung.\n- **Hotelverband:** Er vertritt 30 Hotels. Er lädt drei Mitglieder des Stadtrats zu einem Gespräch ein. Dort übergibt er ein Gutachten: Die Steuer könne Geschäftsreisende vertreiben. Das Gutachten bleibt unveröffentlicht. Erst nach der Abstimmung erwähnt ein Ratsmitglied das Gespräch.\n\n**Beschluss:** Die Steuer beträgt 5 %. Geschäftsreisen sind ausgenommen. Diese Ausnahme stand nicht im Entwurf, und niemand hatte sie öffentlich gefordert.\n\n**a)** Beurteile für jeden der drei Wege, wie transparent er war. Stütze dich jeweils auf eine Angabe.\n\n**b)** Beurteile für jeden der drei Wege, wie wirksam er war. Vergleiche dafür Entwurf, Forderung und Beschluss.\n\n**c)** Eine Leserin schreibt: „Hinter der Initiative stehen 4 000 Menschen, hinter dem Verband nur 30 Hotels. Also hat die Initiative mehr Einfluss.“ Finde den Denkfehler und erkläre, warum eine kleine Gruppe im Vorteil sein kann.\n\n**d)** Jetzt rückwärts: Bei der nächsten Steuer soll der Weg des Hotelverbands transparenter sein, ohne dass Gespräche verboten werden. Schlage eine Regel vor. Erkläre, welches Problem sie löst und welches bleibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7179f558-b05f-5ebd-8799-28ffaaf2da05",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Transparenz**\n- **Wahl:** transparent, denn die Mehrheit hat die Steuer für Hotelgäste vor der Wahl angekündigt und alle konnten das wissen. Über die Höhe oder Ausnahmen steht in den Angaben aber nichts.\n- **Bürgerinitiative:** sehr transparent, denn sie übergibt die Liste in einer öffentlichen Sitzung und begründet dort ihre 8 %.\n- **Hotelverband:** nicht transparent, denn das Gutachten bleibt unveröffentlicht und das Gespräch wird erst nach der Abstimmung erwähnt. Vorher konnte niemand widersprechen.\n\n**b) Wirksamkeit**\n- **Wahl:** wahrscheinlich wirksam. Angekündigt war eine Steuer für Hotelgäste, und sie wurde beschlossen. Sicher ist aber nicht, dass allein die Wahl der Grund war.\n- **Bürgerinitiative:** keine sichtbare Wirkung. Entwurf 5 %, Forderung 8 %, Beschluss 5 %. Vielleicht hat sie verhindert, dass der Satz gesenkt wird, dafür gibt es aber keinen Hinweis.\n- **Hotelverband:** vermutlich wirksam. Die Ausnahme für Geschäftsreisen stand nicht im Entwurf, niemand hatte sie öffentlich gefordert, und sie passt genau zum Gutachten. Das ist ein starkes Indiz, aber kein Beweis, denn der Rat kann auch eigene Gründe gehabt haben.\n\n**c) Denkfehler**\nDie Leserin setzt die Zahl der Menschen mit Einfluss gleich. Hier hat die Initiative mit 4 000 Unterschriften ihre 8 % aber nicht bekommen. Eine kleine Gruppe kann im Vorteil sein, weil für jedes Mitglied viel Geld auf dem Spiel steht und sich 30 Hotels leicht absprechen und organisieren können. Außerdem haben sie Fachwissen und Geld für ein Gutachten und kommen eher an ein persönliches Gespräch. Das heißt aber nicht, dass kleine Gruppen immer gewinnen.\n\n**d) Regel**\nJedes Gespräch von Ratsmitgliedern mit Verbänden oder Initiativen über ein laufendes Vorhaben muss mit Datum, Teilnehmenden, Thema und übergebenen Unterlagen innerhalb einer Woche im Internet veröffentlicht werden, auf jeden Fall noch vor der Abstimmung.\n- **Gelöstes Problem:** Andere sehen rechtzeitig, wer was fordert, und können das Gutachten prüfen oder Gegenargumente bringen.\n- **Was bleibt:** Der Zugang ist trotzdem ungleich, weil nicht jede Gruppe eingeladen wird oder ein Gutachten bezahlen kann. Man sieht auch nicht sicher, ob das Gespräch die Entscheidung bewirkt hat. Und zufällige oder private Gespräche könnten unter den Tisch fallen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark gelöst. **Auch das Lernziel „Einflussnahme auf wirtschaftspolitische Entscheidungen beurteilen“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** Du begründest jedes Urteil mit einer Angabe. Gut ist der Punkt, dass beim Hotelverband vor der Abstimmung niemand widersprechen konnte.\n- **b)** Du trennst sauber zwischen „wahrscheinlich“, „keine sichtbare Wirkung“ und „Indiz, aber kein Beweis“.\n- **c)** Du erklärst, warum wenige Betroffene mit viel Geld im Spiel sich leichter organisieren. Ergänzen kannst du die Gegenseite: Für den einzelnen Unterstützer steht oft wenig auf dem Spiel, sodass sich viele schwerer dauerhaft einsetzen.\n- **d)** Deine Regel ist konkret, vor allem wegen der Frist **vor der Abstimmung**. Du nennst auch ehrlich, was sie nicht löst.\n\nAls Nächstes steht die Abschlussaufgabe zu diesem Thema an: die **Prüfung „Wer bezahlt den Ganztag?“**. Du vergleichst dort zwei Finanzierungsvorschläge, erschließt Interessen, beurteilst den Einfluss eines Verbands und begründest ein eigenes Urteil zur Steuergerechtigkeit. Du bearbeitest sie ohne Hilfen und gibst einmal vollständig ab.\n\n**Wollen wir damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7179f558-b05f-5ebd-8799-28ffaaf2da05",
+      "expectedStateVersion": 97
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7179f558-b05f-5ebd-8799-28ffaaf2da05",
+      "savedMastery": 1,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9698483b-e88d-5e2b-ae70-609894288029"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 10.9
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wer bezahlt den Ganztag?**\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Das Programm.** Im Modellland sollen alle Grundschulen am Nachmittag Lernzeit und Sport anbieten. Jedes Kind im Programm bekommt dasselbe Angebot. Das kostet 3,0 Milliarden Euro im Jahr. Die Gemeinden führen das Programm durch und müssen es bezahlen.\n\n**Bisheriger Tarif der Einkommensteuer**\n\n| Teil des Einkommens im Monat | Steuersatz |\n|---|---|\n| bis 1 000 Euro | 0 % |\n| über 1 000 bis 4 000 Euro | 20 % |\n| über 4 000 Euro | 30 % |\n\n**Zwei Vorschläge**\n\n- **Vorschlag der Partei Kompass:** Für den Teil über 4 000 Euro steigt der Satz von 30 % auf 36 %. Das bringt 4,0 Milliarden Euro im Jahr mehr.\n- **Vorschlag der Partei Anker:** Der Tarif bleibt. Haushalte, aus denen mindestens ein Kind am Programm teilnimmt, zahlen zusätzlich eine neue Elternsteuer. Sie beträgt 3 % ihres gesamten Einkommens. Das bringt 3,0 Milliarden Euro im Jahr.\n\n**Zwei Haushalte.** Frau Hahn verdient 2 500 Euro im Monat. Ihr Kind nimmt am Programm teil. Herr Petrov verdient 6 000 Euro im Monat. Er hat keine Kinder.\n\n**Zuständigkeit und Einnahmen.** Der Bundestag beschließt über beide Vorschläge. Im Modellland gilt derselbe Satz wie in Artikel 105 Absatz 3 des Grundgesetzes: „Bundesgesetze über Steuern, deren Aufkommen den Ländern oder den Gemeinden (Gemeindeverbänden) ganz oder zum Teil zufließt, bedürfen der Zustimmung des Bundesrates.“ Nur in diesem Fall muss der Bundesrat dort zustimmen. Aufkommen heißt: die Einnahmen aus einer Steuer.\n\n| Einnahmen aus | Bund | Länder | Gemeinden |\n|---|---|---|---|\n| Einkommensteuer | 40 % | 40 % | 20 % |\n| Elternsteuer | 100 % | 0 % | 0 % |\n\nDer Bund plant ohne die Reform Ausgaben von 90 Milliarden Euro im Jahr. Davon sind 85 Milliarden Euro fest gebunden.\n\n**Wie der Vorschlag der Partei Kompass entstand**\n\n- **Wahl:** Die Partei Kompass verspricht im Wahlkampf, hohe Einkommen stärker zu besteuern. Sie gewinnt die Wahl. Ihr erster Entwurf sieht für den Teil über 4 000 Euro einen Satz von 40 % vor.\n- **Anhörung:** In einer öffentlichen Anhörung fordert der Unternehmensverband höchstens 36 %. Zwei Fachleute von Universitäten empfehlen ebenfalls 36 %, damit sich Mehrarbeit weiter lohnt. Alle Stellungnahmen stehen im Internet.\n- **Gespräch:** Danach trifft sich der Unternehmensverband mit der Finanzministerin. Das Ministerium bestätigt das Treffen erst, als eine Zeitung nachfragt. Zum Inhalt sagt es nichts.\n- **Neuer Entwurf:** Eine Woche nach dem Treffen steht der Satz von 36 % im Entwurf.\n\n---\n\n### Aufgaben\n\n**A.** Berechne für Frau Hahn und für Herrn Petrov, wie viel Prozent des Einkommens sie an Steuern zahlen: bisher, nach dem Vorschlag Kompass und nach dem Vorschlag Anker. Zähle dabei Einkommensteuer und Elternsteuer zusammen. Prüfe dann bei jedem der beiden Vorschläge zwei Fragen: Nach welchem Prinzip der Steuergerechtigkeit ist festgelegt, **wer** zusätzlich zahlt? Und nach welchem Prinzip ist festgelegt, **wie viel** er zahlt? Begründe jede Zuordnung.\n\n**B.** Die Landesregierungen bevorzugen Kompass. Die Gemeinden halten beide Vorschläge für unzureichend. Der Bund will bei Kompass seine ganzen Mehreinnahmen an die Gemeinden geben. Den Rest sollen die Länder zahlen. Erkläre diese drei Haltungen. Nutze dazu die Regel zur Zustimmung, die Verteilung der Einnahmen und die Kosten des Programms. Berechne, wie viel Spielraum der Bund so für andere Aufgaben behält und wie viel die Länder noch zahlen müssten. Auch ein Elternverband bevorzugt Kompass. Er vertritt Familien mit teilnehmenden Kindern und höchstens 4 000 Euro Monatseinkommen. Erkläre seine Haltung aus der Belastung seiner Mitglieder.\n\n**C.** Vergleiche, wie transparent die Anhörung und das Gespräch waren. Nenne für jeden der beiden Wege eine Angabe aus dem Material. Ein Kommentar schreibt: „Erst traf sich der Verband mit der Ministerin, dann standen 36 % im Entwurf. Das beweist, dass dieses Gespräch gewirkt hat.“ Prüfe, ob die Reihenfolge das beweist, und nenne aus dem Material eine andere mögliche Erklärung für den neuen Steuersatz. Gib zum Schluss an, welchen Einfluss die Wähler auf den Vorschlag Kompass hatten.\n\n**D.** Angenommen, das Parlament will den Vorschlag Anker beschließen. Nun liegt ein Änderungsantrag vor: Ein Haushalt soll 3 % seines Einkommens **für jedes** teilnehmende Kind zahlen. Familie Wolff und Familie Costa verdienen je 4 000 Euro im Monat und haben je zwei Kinder. Bei Familie Wolff nimmt ein Kind am Programm teil, bei Familie Costa nehmen beide teil.\n\n- Vergleiche die Leistungsfähigkeit hier anhand von Einkommen und Kinderzahl. Nutze die Zahl der belegten Plätze als Maß für die Nutzung.\n- Ein Abgeordneter sagt: „Familie Costa belegt doppelt so viele Plätze. Also kann sie auch doppelt so viel Elternsteuer tragen. Der Antrag ist nach beiden Prinzipien gerecht.“ Beurteile diese Behauptung.\n- Entscheide dann selbst, ob das Parlament den Antrag annehmen soll. Stelle dazu einen Grund nach dem Leistungsfähigkeitsprinzip und einen Grund nach dem Äquivalenzprinzip einander gegenüber. Einer soll für den Antrag sprechen und einer dagegen. Stütze beide auf die Angaben zu den zwei Familien und begründe, welcher schwerer wiegt.\n- Nenne zum Schluss einen Einwand gegen deine Entscheidung, bei dem es nicht um Gerechtigkeit geht. Er soll davon handeln, wie Menschen auf die Regel reagieren oder ob das Geld für das Programm reicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9698483b-e88d-5e2b-ae70-609894288029",
+      "expectedStateVersion": 98
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 99
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9698483b-e88d-5e2b-ae70-609894288029",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "424bae9f-8f2e-5093-a17d-ee5eadb6edde"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9698483b-e88d-5e2b-ae70-609894288029",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Steuerbelastung**\n\n**Frau Hahn (2 500 €)**\n- Bisher: 1 500 € · 20 % = 300 €, also 300 : 2 500 = **12 %**\n- Kompass: Sie hat nichts über 4 000 €, also **12 %**\n- Anker: Elternsteuer 2 500 € · 3 % = 75 €, zusammen 375 €, also **15 %**\n\n**Herr Petrov (6 000 €)**\n- Bisher: 3 000 € · 20 % + 2 000 € · 30 % = 600 € + 600 € = 1 200 €, also **20 %**\n- Kompass: 600 € + 2 000 € · 36 % = 1 320 €, also **22 %**\n- Anker: keine Kinder, also **20 %**\n\n**Prinzipien**\n- **Kompass, wer:** Leistungsfähigkeit, weil nur Leute mit mehr als 4 000 € zusätzlich zahlen, egal ob sie das Angebot nutzen.\n- **Kompass, wie viel:** Leistungsfähigkeit, weil man umso mehr zusätzlich zahlt, je mehr Einkommen über 4 000 € liegt.\n- **Anker, wer:** Äquivalenz, weil nur die Haushalte zahlen, deren Kinder die Leistung bekommen.\n- **Anker, wie viel:** Leistungsfähigkeit, weil sich der Betrag nach dem Einkommen richtet. Bei gleichem Angebot zahlt, wer mehr verdient, auch mehr.\n\n**B. Haltungen**\n\nKompass ändert die Einkommensteuer. Ein Teil davon fließt an Länder und Gemeinden, deshalb **muss der Bundesrat zustimmen**. Von den 4,0 Mrd. € gehen 1,6 Mrd. an den Bund, 1,6 Mrd. an die Länder und 0,8 Mrd. an die Gemeinden.\n\nDie Elternsteuer geht ganz an den Bund, deshalb ist **keine Zustimmung nötig**.\n\n- **Länder:** Bei Kompass bekommen sie 1,6 Mrd. € und haben ein Vetorecht. Bei Anker bekommen sie nichts und können nicht mitentscheiden.\n- **Gemeinden:** Sie müssen 3,0 Mrd. € bezahlen. Bei Kompass bekommen sie nur 0,8 Mrd., es fehlen 2,2 Mrd. Bei Anker bekommen sie nichts, es fehlen die ganzen 3,0 Mrd.\n- **Bund:** Er gibt seine 1,6 Mrd. weiter, dann haben die Gemeinden 2,4 Mrd. Die **Länder müssten noch 0,6 Mrd. € zahlen**. Ihnen bliebe von ihren Mehreinnahmen noch 1,0 Mrd.\n- **Spielraum des Bundes:** 90 − 85 = **5 Mrd. €**. Er bleibt gleich, weil der Bund nur das zusätzliche Geld weitergibt. Müsste er die 0,6 Mrd. auch noch tragen, wären es nur 4,4 Mrd. Deshalb sollen die Länder den Rest zahlen.\n- **Elternverband:** Seine Mitglieder verdienen höchstens 4 000 € und zahlen bei Kompass nichts zusätzlich. Bei Anker zahlen sie 3 % vom ganzen Einkommen, Frau Hahn zum Beispiel 75 € und eine Familie mit 4 000 € sogar 120 € im Monat.\n\n**C. Einfluss**\n\n- **Anhörung:** transparent, denn sie war öffentlich und alle Stellungnahmen stehen im Internet.\n- **Gespräch:** wenig transparent, denn das Ministerium bestätigt es erst auf Nachfrage einer Zeitung und sagt nichts zum Inhalt.\n\nDie Reihenfolge **beweist nicht**, dass das Gespräch gewirkt hat. Dass etwas danach passiert, heißt nicht, dass es deswegen passiert ist. Eine andere Erklärung: Zwei Fachleute von Universitäten haben öffentlich 36 % empfohlen, damit sich Mehrarbeit weiter lohnt. Das Ministerium könnte diesem Argument gefolgt sein. Ausschließen kann man den Einfluss des Gesprächs aber auch nicht.\n\n**Wähler:** Sie haben die Partei Kompass gewählt, die versprochen hatte, hohe Einkommen stärker zu besteuern. Damit haben sie die Richtung des Vorschlags beeinflusst. Den genauen Satz (40 % oder 36 %) haben sie nicht festgelegt. Man weiß auch nicht, ob alle die Partei wegen dieses Versprechens gewählt haben.\n\n**D. Änderungsantrag**\n\n**Vergleich:** Beide Familien verdienen 4 000 € und haben zwei Kinder, sie sind also **gleich leistungsfähig**. Familie Wolff belegt einen Platz, Familie Costa zwei.\n\n- Wolff: 3 % = 120 € Elternsteuer, mit 600 € Einkommensteuer zusammen 720 € (18 %)\n- Costa: 6 % = 240 € Elternsteuer, zusammen 840 € (21 %)\n\n**Behauptung:** Sie ist so falsch. Doppelt so viele Plätze heißt nicht, dass man doppelt so viel tragen kann. Costa hat nicht mehr Einkommen und nicht weniger Kinder zu versorgen. Nach dem Äquivalenzprinzip passt es, dass Costa für die doppelte Nutzung mehr zahlt. Nach dem Leistungsfähigkeitsprinzip passt es nicht, weil gleich leistungsfähige Familien verschieden belastet werden. Der Antrag ist also nicht nach beiden Prinzipien gerecht.\n\n**Meine Entscheidung: Antrag ablehnen.**\n- **Dafür (Äquivalenz):** Costa belegt zwei Plätze statt einem, verursacht mehr Kosten und hat mehr Nutzen.\n- **Dagegen (Leistungsfähigkeit):** Costa hat genauso viel Geld und genauso viele Kinder wie Wolff, müsste aber 120 € mehr im Monat zahlen, also 1 440 € mehr im Jahr.\n\nDer Grund dagegen wiegt für mich schwerer. Lernzeit und Sport sind Bildung, die möglichst jedes Kind nutzen soll. Eine Familie mit 4 000 € und zwei Kindern trifft es spürbar, wenn sie 240 € zahlen muss.\n\n**Einwand gegen meine Entscheidung:** Ohne den Antrag kostet das zweite Kind nichts extra. Dann melden vielleicht mehr Familien auch das zweite Kind an. Die Kosten könnten über 3,0 Mrd. € steigen, während aus diesen Haushalten nicht mehr Steuer kommt, und das Geld würde nicht reichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Aus meiner Sicht ist die Prüfung **„Wer bezahlt den Ganztag?“** damit erreicht und gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Belastung und Prinzipien | 3 / 3 | Alle Anteile stimmen: Frau Hahn 12 %, 12 %, 15 %; Herr Petrov 20 %, 22 %, 20 %. Du trennst bei Anker richtig: **Wer** zahlt, folgt der Äquivalenz, **wie viel**, der Leistungsfähigkeit. |\n| **B** Haltungen | 3 / 3 | Alle Haltungen folgen aus Zustimmung, Verteilung und Kosten. Die 5 Mrd. € Spielraum und die 0,6 Mrd. € Restzahlung sind richtig. |\n| **C** Einfluss | 3 / 3 | Du vergleichst die Transparenz mit Belegen, widerlegst den Schluss aus der Reihenfolge und grenzt den Einfluss der Wähler sauber ein. |\n| **D** Änderungsantrag | 3 / 3 | Du stellst beide Prinzipien gegenüber, begründest deine Gewichtung und nennst einen passenden Einwand zu den Kosten. |\n\n**Im Vergleich zur Musterlösung**\n- **C:** Neben den Fachleuten nennt sie noch eine zweite mögliche Erklärung: Der Verband hatte die 36 % schon **öffentlich in der Anhörung** gefordert. Das Gespräch muss dafür also nicht der entscheidende Weg gewesen sein. Deine Erklärung genügt vollständig.\n- **D:** Sie lässt Ablehnung und Annahme gleichermaßen gelten, wenn die Gewichtung begründet ist. Als Einwand gegen die Ablehnung nennt sie, dass manche das zweite Kind vielleicht anmelden, ohne zu prüfen, ob es den Platz braucht. Du führst den Gedanken bis zu den Kosten weiter.\n\nAls Nächstes schlage ich **„Einkommens- und Vermögensverteilung messen“** vor. Dort geht es um Lorenzkurven, Gini-Koeffizienten und den Vergleich von Ländern oder Zeitpunkten.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9698483b-e88d-5e2b-ae70-609894288029"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9698483b-e88d-5e2b-ae70-609894288029",
+      "expectedStateVersion": 99,
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9698483b-e88d-5e2b-ae70-609894288029",
+      "savedMastery": 1,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "424bae9f-8f2e-5093-a17d-ee5eadb6edde"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 27.8
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Einkommens- und Vermögensverteilung messen**\n\nJetzt geht es um die Frage: **Wie ungleich ist etwas verteilt, und wie kann man das messen?**\n\n**Ein Beispiel:** In einem Modellhaus leben fünf Haushalte. Sie haben im Monat 1 000, 1 500, 2 000, 2 500 und 3 000 Euro Einkommen, zusammen 10 000 Euro.\n\nFür die **Lorenzkurve** ordnest du die Haushalte von arm nach reich und zählst ihre Anteile am Gesamteinkommen von unten zusammen:\n\n| Haushalte bis hier | Einkommen bis hier |\n|---|---|\n| 20 % | 10 % |\n| 40 % | 25 % |\n| 60 % | 45 % |\n| 80 % | 70 % |\n| 100 % | 100 % |\n\nDie zweite Zeile heißt: Die ärmsten 40 % der Haushalte haben zusammen 25 % des Einkommens.\n\nIm Diagramm steht waagerecht der Anteil der Haushalte und senkrecht der Anteil am Einkommen, beide von 0 bis 100 %. Die Kurve beginnt bei (0 | 0) und verbindet die Punkte aus der Tabelle mit geraden Linien.\n\n**Überleg mal:** Wie sähe die Linie aus, wenn alle fünf Haushalte gleich viel verdienten? Und was würde es bedeuten, wenn die Kurve eines anderen Hauses viel weiter **unter** dieser Linie läge?\n\nDanach zeichnest du selbst eine Kurve und lernst den **Gini-Koeffizienten** kennen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+      "expectedStateVersion": 100
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 101
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.6
+   }
+  }
+ ]
+}

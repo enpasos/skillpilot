@@ -1,0 +1,981 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "354d67c9-89bc-5337-b7f9-33e463af3609",
+ "label": "rules-on-government-borrowing",
+ "title": "Regeln für Staatsschulden",
+ "taskId": "ae1855d1-234c-52a3-b45b-5312f1f6ba98",
+ "contentSha256": "sha256:6ed56c3c287c927d7b529cc39e331e9dac3e3389178f3d30043b6a107ec7e003",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 217,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/manual/walk-manual-transcript-217.json",
+   "finalSha256": "sha256:2a9545253591e972a6d5bd68c0ae3b50a57ac3c8759e63f9fb5541ee7a855390",
+   "sha256": "sha256:7d211aa2a89bbfb52078ecee9d3251c52859971c176592addc95316b9c92f12b",
+   "bytes": 821521,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 47,
+   "firstGoalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 46
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+     "completed": true,
+     "turn": 50,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "753e5ac0-0375-56b9-a733-75701097b151",
+     "completed": true,
+     "turn": 56,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 52,
+   "conversation": 9,
+   "stoppedAtGoalId": "753e5ac0-0375-56b9-a733-75701097b151",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 53,
+   "newLearningSession": true,
+   "resumedAtGoalId": "753e5ac0-0375-56b9-a733-75701097b151",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ae1855d1-234c-52a3-b45b-5312f1f6ba98",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e1445f725657e2d0d7b16ac87976fc7a42260ee526c1b2588647bd72947ebc36",
+    "rubricRevision": "sha256:05c565587975e9cb5b8bd3e55c0fc95c665125e2b8a92b2896704ca0d0d68ee3",
+    "fingerprint": "sha256:1aebc8d9b0c47ef1422ed6f283d16d124f31cc871541ca31c2977e3cdfe6534e",
+    "passedAt": "2026-12-28T22:09:28.660491Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 57,
+   "taskCoverage": 1,
+   "handedInTurn": 58,
+   "evaluatedInTurn": 58,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 58,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 58,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e1445f725657e2d0d7b16ac87976fc7a42260ee526c1b2588647bd72947ebc36",
+    "rubricRevision": "sha256:05c565587975e9cb5b8bd3e55c0fc95c665125e2b8a92b2896704ca0d0d68ee3",
+    "fingerprint": "sha256:1aebc8d9b0c47ef1422ed6f283d16d124f31cc871541ca31c2977e3cdfe6534e",
+    "passedAt": "2026-12-28T22:09:28.660491Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+   "toTitle": "Quellen des Wirtschaftswachstums erklären",
+   "to": {
+    "block": "what-sustains-long-term-growth",
+    "unitId": "095b8261-2b88-51a8-b3e8-5c0bbf7d7eb2"
+   },
+   "turn": 59,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 46,
+   "goalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 51,
+   "goalId": "753e5ac0-0375-56b9-a733-75701097b151",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 57,
+   "goalId": "ae1855d1-234c-52a3-b45b-5312f1f6ba98",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:06:07.924Z",
+   "endedAt": "2026-12-28T22:07:18.930Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:07:19.534Z",
+   "endedAt": "2026-12-28T22:09:46.702Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09": "Staatsverschuldung im europäischen Vergleich auswerten",
+  "753e5ac0-0375-56b9-a733-75701097b151": "Deutsche und europäische Schuldenregeln beurteilen",
+  "ae1855d1-234c-52a3-b45b-5312f1f6ba98": "Vier Staaten und eine Sturmflut",
+  "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702": "Quellen des Wirtschaftswachstums erklären",
+  "a0b7eb01-1755-54ae-947d-c6ba21209d3a": "Gezielte Branchenförderung beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.6793,
+  "learnerUsd": 0.1538,
+  "totalUsd": 0.8331
+ },
+ "startedAt": "2026-12-28T22:06:07.924Z",
+ "finishedAt": "2026-12-28T22:09:46.702Z",
+ "transcript": [
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Staatsverschuldung im europäischen Vergleich auswerten\n\nItaliens Staat hat von 2023 bis 2025 jedes Jahr mehr ausgegeben als eingenommen. Trotzdem war seine **Schuldenquote** Ende 2025 niedriger als Ende 2022. In Frankreich stieg sie.\n\n| in Prozent des BIP | 2022 | 2023 | 2024 | 2025 |\n|---|---|---|---|---|\n| Schuldenquote Frankreich | 111,4 | 109,5 | 112,6 | 115,7 |\n| Defizitquote Frankreich | 4,7 | 5,4 | 5,8 | 5,1 |\n| Schuldenquote Italien | 138,4 | 134,0 | 134,3 | 136,7 |\n| Defizitquote Italien | 8,1 | 7,1 | 3,4 | 3,1 |\n\n*Quelle: Eurostat, Stand Oktober 2026.*\n\nZwei Begriffe dazu:\n- **Schuldenquote** = Schuldenstand (alles, was der Staat an einem Stichtag schuldet) geteilt durch das nominale BIP\n- **Defizitquote** = Defizit (Ausgaben minus Einnahmen eines Jahres) geteilt durch das nominale BIP\n\n**Wie kann die Schuldenquote sinken, obwohl der Staat neue Schulden macht?** Schreib deine erste Idee auf. Wenn das neu für dich ist, sag einfach „erklär mir das“, dann gehen wir es an einem Zahlenbeispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Staatsverschuldung im europäischen Vergleich auswerten**\n\nItaliens Staat hat von 2023 bis 2025 jedes Jahr mehr ausgegeben als eingenommen. Trotzdem war seine Schuldenquote Ende 2025 niedriger als Ende 2022. In Frankreich ist sie gestiegen.\n\n| in % des BIP | 2022 | 2023 | 2024 | 2025 |\n|---|---|---|---|---|\n| Schuldenquote Frankreich | 111,4 | 109,5 | 112,6 | 115,7 |\n| Defizitquote Frankreich | 4,7 | 5,4 | 5,8 | 5,1 |\n| Schuldenquote Italien | 138,4 | 134,0 | 134,3 | 136,7 |\n| Defizitquote Italien | 8,1 | 7,1 | 3,4 | 3,1 |\n\n*Quelle: Eurostat, Stand Oktober 2026*\n\nZwei Begriffe, die du dafür brauchst:\n\n- **Schuldenstand:** alles, was der Staat an einem Stichtag schuldet.\n- **Defizit:** der Betrag, um den die Ausgaben *in einem Jahr* die Einnahmen übersteigen.\n\nFür den Ländervergleich setzt man beide ins Verhältnis zum nominalen BIP desselben Jahres. So entstehen die **Schuldenquote** und die **Defizitquote**.\n\n**Deine erste Idee:** Wie kann Italiens Schuldenquote sinken, obwohl der Staat weiter Defizite macht? Eine Vermutung in ein oder zwei Sätzen reicht.\n\nWenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann zeige ich es dir an einem Zahlenbeispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Schuldenquote ist Schulden geteilt durch das nominale BIP. Wenn das BIP, auch durch die Inflation, prozentual stärker wächst als der Schuldenberg durch die Defizite, sinkt die Quote trotzdem.",
+   "coach": [
+    "Genau, das ist der Kern. Die Schulden in Euro können wachsen und die Quote trotzdem sinken, wenn das **nominale** BIP prozentual schneller wächst. Du hast auch richtig erkannt, dass dabei die Preise mitwirken: Inflation kann das nominale BIP erhöhen, ohne dass mehr produziert wird.\n\nWende das jetzt selbst auf neue Fälle an. Der **Finanzierungssaldo** ist Einnahmen minus Ausgaben des Staates in einem Jahr. Ein negativer Saldo ist ein Defizit.\n\n| in % des BIP | 2022 | 2023 | 2024 | 2025 |\n|---|---|---|---|---|\n| Schuldenquote Deutschland | 64,1 | 61,8 | 61,4 | 62,8 |\n| Saldo Deutschland | −1,9 | −2,2 | −2,7 | −2,9 |\n| Schuldenquote Schweden | 34,4 | 32,3 | 34,0 | 35,1 |\n| Saldo Schweden | +1,0 | −1,0 | −1,6 | −1,6 |\n\n*Quelle: Eurostat, Stand Oktober 2026*\n\n**a)** Vergleiche die Schuldenquoten und die Defizitquoten beider Länder im Jahr 2025. Berechne dann für jedes Land, um wie viele Prozentpunkte sich die Schuldenquote von 2022 bis 2025 geändert hat.\n\n**b)** Ein Modellland hat 480 Milliarden Euro Schulden und ein nominales BIP von 800 Milliarden Euro. Im nächsten Jahr leiht es netto 24 Milliarden Euro. Das nominale BIP steigt auf 832 Milliarden Euro. Berechne die Schuldenquote vorher und nachher. Erkläre die Richtung der Änderung.\n\n**c)** Jemand sagt: „Deutschlands Defizitquote stieg von 2022 bis 2024. Also muss auch die Schuldenquote gestiegen sein.“ Prüfe das an der Tabelle und erkläre den Denkfehler.\n\n**d)** Jetzt rückwärts: Ein anderes Modellland hat 240 Milliarden Euro Schulden. Ein Jahr lang nimmt es netto keinen Kredit auf und tilgt auch nichts. Trotzdem steigt seine Schuldenquote von 48 % auf 50 %. Erschließe mit einer Rechnung, was geschehen ist, und nenne zwei mögliche Ursachen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Vergleich 2025**\n- Schuldenquote: Deutschland 62,8 %, Schweden 35,1 %. Deutschlands Quote ist um 27,7 Prozentpunkte höher.\n- Defizitquote: Deutschland 2,9 %, Schweden 1,6 % (Saldo −2,9 bzw. −1,6). Deutschlands Defizitquote ist um 1,3 Prozentpunkte höher.\n- Änderung der Schuldenquote 2022–2025:\n  - Deutschland: 62,8 − 64,1 = **−1,3 Prozentpunkte**\n  - Schweden: 35,1 − 34,4 = **+0,7 Prozentpunkte**\n\n**b) Modellland**\n- Vorher: 480 / 800 = 60 %\n- Nachher: (480 + 24) / 832 = 504 / 832 ≈ 60,6 %\n\nDie Quote steigt um etwa 0,6 Prozentpunkte, weil die Schulden um 5 % wachsen (24/480), das nominale BIP aber nur um 4 % (32/800). Der Zähler wächst also schneller als der Nenner.\n\n**c) Die Aussage stimmt nicht**\nDeutschlands Defizitquote stieg von 1,9 % (2022) auf 2,7 % (2024), die Schuldenquote sank aber von 64,1 % auf 61,4 %.\n\nDer Denkfehler: Ein höheres Defizit heißt, dass der Schuldenstand stärker wächst. Über die Quote entscheidet aber auch der Nenner. Wenn das nominale BIP prozentual schneller wächst als die Schulden, sinkt die Quote trotzdem.\n\n**d) Rückwärts**\n- Altes BIP: 240 / 0,48 = 500 Mrd. €\n- Neues BIP: 240 / 0,50 = 480 Mrd. €\n- Änderung: −20 Mrd. €, also −20/500 = −4 %\n- Probe: 240 / 480 = 50 % ✓\n\nDas nominale BIP ist also um 4 % geschrumpft, während die Schulden gleich geblieben sind. Zwei mögliche Ursachen:\n1. Eine Rezession, es wird real weniger produziert.\n2. Ein sinkendes Preisniveau (Deflation), sodass dieselbe Produktion in Euro weniger wert ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig, von a) bis d). Stark sind vor allem c), wo du den Denkfehler am Nenner festmachst, und d), wo du aus der Quote auf das geschrumpfte BIP zurückrechnest.\n\nEines fehlt mir noch: dass du erklärst, warum sich **zwei Länder unterschiedlich** entwickeln. Dazu eine letzte, kurze Aufgabe.\n\nZwei Modellländer starten mit je 900 Milliarden Euro Schulden und 1 000 Milliarden Euro nominalem BIP. Die Schulden ändern sich nur durch die Nettokredite.\n\n| nach einem Jahr | Land C | Land D |\n|---|---|---|\n| Defizit = Nettokredite (Mrd. €) | 54 | 30 |\n| reales Wachstum | 1 % | 1 % |\n| nominales BIP (Mrd. €) | 1 070 | 1 010 |\n\nVergleiche die Entwicklung der beiden Schuldenquoten und erkläre den Unterschied. Welche Rolle spielen dabei das Defizit, das reale Wachstum und die Preise?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Ausgangslage:** Beide Länder starten bei 900 / 1 000 = 90 %.\n\n**Nach einem Jahr:**\n- Land C: (900 + 54) / 1 070 = 954 / 1 070 ≈ **89,2 %**, also etwa −0,8 Prozentpunkte\n- Land D: (900 + 30) / 1 010 = 930 / 1 010 ≈ **92,1 %**, also etwa +2,1 Prozentpunkte\n\n**Erklärung:** Die Quote sinkt in C, obwohl C das höhere Defizit hat, und steigt in D.\n\n- **Defizit:** Die Schulden wachsen in C um 54/900 = 6 %, in D nur um 30/900 ≈ 3,3 %. Für sich allein spricht das für eine ungünstigere Entwicklung in C.\n- **Reales Wachstum:** Es ist in beiden Ländern 1 %, kann den Unterschied also nicht erklären.\n- **Preise:** Das nominale BIP wächst in C um 7 %, in D um 1 %. Bei gleichem realem Wachstum liegt das an den Preisen: In C steigen sie um etwa 6 % (1,07 / 1,01 ≈ 1,059), in D praktisch gar nicht.\n\nIn C wächst der Nenner (7 %) also schneller als der Zähler (6 %), in D der Zähler (3,3 %) schneller als der Nenner (1 %).\n\nDie sinkende Quote in C heißt aber nicht, dass C sparsamer gewirtschaftet hat. Sie kommt durch die Inflation zustande, und die hat auch Nachteile, z. B. sinkt die Kaufkraft. Außerdem könnten bei hoher Inflation später die Zinsen steigen und neue Schulden teurer machen.",
+   "coach": [
+    "Stimmig erklärt: Du hast die beiden Entwicklungen berechnet und sauber getrennt, was am Defizit liegt und was an den Preisen. Auch dein Hinweis, dass eine durch Inflation sinkende Quote kein Zeichen von Sparsamkeit ist, trifft den Punkt.\n\n**„Staatsverschuldung im europäischen Vergleich auswerten“ ist damit gemeistert und gespeichert.**\n\nAls Nächstes schlage ich **„Deutsche und europäische Schuldenregeln beurteilen“** vor. Dort prüfst du, wie viel Spielraum für Kredite die Schuldenbremse und die EU-Regeln lassen.\n\nSollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "753e5ac0-0375-56b9-a733-75701097b151"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Deutsche und europäische Schuldenregeln beurteilen**\n\nDu weißt jetzt, wie sich Schulden entwickeln. Nun geht es darum, wie viel ein Staat überhaupt leihen *darf*. Wir beginnen mit der deutschen Schuldenbremse, danach kommen die EU-Regeln und die Frage, ob solche Grenzen nützen.\n\n**Die Schuldenbremse für den Bund** (Art. 115 Grundgesetz, Stand Ende 2026)\n\nGrundsätzlich soll der Haushalt ohne Kredite auskommen. Erlaubt ist aber ein Spielraum aus diesen Teilen:\n\n1. **Grundspielraum:** bis zu 0,35 % des nominalen BIP.\n2. **Konjunktur:** Liegt die Produktion unter ihrer **Normallage** (dem, was bei üblicher Auslastung produziert wird) und belastet das den Haushalt, steigt die Kreditgrenze um diesen Betrag. Eine Entlastung im umgekehrten Fall senkt sie.\n3. **Sicherheitsausgaben:** Für bestimmte, im Artikel genannte Sicherheitsaufgaben darf der Teil über 1 % des BIP zusätzlich mit Krediten bezahlt werden.\n\nBei Naturkatastrophen oder außergewöhnlichen Notsituationen ist mehr möglich. Dafür braucht es einen Beschluss der Mehrheit der Mitglieder des Bundestages und einen Tilgungsplan. Ein gewöhnlicher Abschwung reicht nicht.\n\n**Dein Fall:** Ein Modellland mit derselben Schuldenbremse\n\n| Angabe | Wert |\n|---|---|\n| nominales BIP | 4 000 Mrd. € |\n| Produktion | unter der Normallage |\n| berechnete Belastung des Haushalts dadurch | 16 Mrd. € |\n| Sicherheitsausgaben nach Art. 115 | 50 Mrd. € |\n| geplante Nettokredite des Bundes | 60 Mrd. € |\n| Notlage | keine beschlossen |\n\n**Darf der Bund das?** Rechne den erlaubten Betrag aus und vergleiche ihn mit dem Plan. Wenn du lieber erst ein vorgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "753e5ac0-0375-56b9-a733-75701097b151",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "753e5ac0-0375-56b9-a733-75701097b151",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "753e5ac0-0375-56b9-a733-75701097b151",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem. Heute hast du **„Staatsverschuldung im europäischen Vergleich auswerten“** gemeistert, und das ist gespeichert.\n\n**„Deutsche und europäische Schuldenregeln beurteilen“** haben wir gerade erst begonnen. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls deine Sitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "753e5ac0-0375-56b9-a733-75701097b151",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Deutsche und europäische Schuldenregeln beurteilen\n\nDie Leitfrage dazu: Ein Staat will in einer Flaute viel Geld leihen. **Darf er das, und ist eine solche Grenze überhaupt sinnvoll?** Am Ende kannst du an einem Haushaltsfall prüfen, was die deutsche Schuldenbremse und die EU-Regeln erlauben, und selbst begründet urteilen.\n\nWas du in früheren Gesprächen bearbeitet hast, sehe ich hier nicht. **Hast du an diesem Thema schon etwas selbst gelöst, und wenn ja, was** (z. B. Kreditgrenze berechnet, EU-Defizitquote geprüft, Nutzen und Einwände abgewogen)?\n\nWenn es neu für dich ist oder du unsicher bist, sag einfach „erklär es mir“. Dann beginnen wir mit einem durchgerechneten Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "753e5ac0-0375-56b9-a733-75701097b151",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "753e5ac0-0375-56b9-a733-75701097b151",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das ist für mich neu. Von der Schuldenbremse habe ich zwar gehört, aber ich habe dazu noch nichts gerechnet oder geprüft. Erklär es mir bitte mit einem durchgerechneten Beispiel.",
+   "coach": [
+    "# Der Fall\n\n**Modellland** ist ein erfundenes EU-Land, für dessen Bund dieselbe Schuldenbremse gilt wie in Deutschland (Stand Ende 2026).\n\n- BIP (Wert aller in einem Jahr erzeugten Waren und Dienstleistungen): 4.000 Mrd. €\n- Die Wirtschaft läuft schwächer als normal.\n- Der Bund gibt 50 Mrd. € für bestimmte Sicherheitsaufgaben aus, z. B. Verteidigung.\n- Der Bund will netto **60 Mrd. €** leihen. Darf er das?\n\n## Schritt 1: Die deutsche Schuldenbremse (Art. 115 Grundgesetz)\n\nSie gilt hier für den Bund. Sein Spielraum hat drei Bausteine:\n\n| Baustein | Gedanke dahinter | Rechnung | Mrd. € |\n|---|---|---|---|\n| Grundspielraum | 0,35 % des BIP sind immer erlaubt | 0,35 % von 4.000 | 14 |\n| Konjunktur | In schlechten Zeiten darf er mehr leihen, in guten weniger | Belastung des Haushalts, hier vorgegeben | +16 |\n| Sicherheit | Was über 1 % des BIP hinausgeht, darf zusätzlich über Kredit bezahlt werden | 50 − 40 | +10 |\n| **Erlaubt** | | | **40** |\n\nDer Plan von 60 Mrd. € liegt also **20 Mrd. € zu hoch**.\n\nEine Ausnahme gibt es bei Naturkatastrophen oder außergewöhnlichen Notsituationen. Dafür braucht es einen Beschluss der Mehrheit der Bundestagsmitglieder samt Tilgungsplan. Eine gewöhnliche Flaute reicht nicht.\n\n## Schritt 2: Die EU prüft getrennt\n\nDie EU betrachtet den **ganzen Staat**, also auch Länder, Gemeinden und Sozialversicherungen. Diese leihen hier zusammen 50 Mrd. €.\n\nDefizitquote: (60 + 50) / 4.000 = **2,75 %**, also unter dem Referenzwert von 3 %.\n\nDer Plan hält somit diesen EU-Wert ein und **verstößt trotzdem gegen die Schuldenbremse**.\n\nDie EU schaut außerdem auf den Schuldenstand (Referenzwert 60 % des BIP) und darauf, wie schnell die Ausgaben über mehrere Jahre wachsen (Nettoausgabenpfad). Die Länder stimmen sich ab, weil sie wirtschaftlich verflochten sind: Kürzt eines seine Aufträge, kann das auch Zulieferer im Nachbarland treffen. Im jährlichen **Europäischen Semester** geht es deshalb neben den Schulden auch um Reformen, Investitionen und Beschäftigung.\n\n## Schritt 3: Ist die Grenze sinnvoll?\n\n- **Nutzen:** Weniger Schulden bedeuten weniger Zinsen, die spätere Parlamente einschränken.\n- **Einwand:** Wer in der Flaute kürzt, riskiert Aufträge, Jobs und Einkommen.\n\nWas schwerer wiegt, hängt davon ab, wie stark die Kürzung wirkt (eine Annahme) und ob dir heutige Not oder spätere Last wichtiger ist (eine Wertfrage).\n\n## Jetzt du\n\nAngenommen, Modellland ist im nächsten Jahr im **Aufschwung**, und die Konjunktur *entlastet* den Haushalt um 8 Mrd. €. BIP und Sicherheitsausgaben bleiben gleich.\n\n**Wie viel darf der Bund dann leihen, und warum ist es sinnvoll, dass sich die Grenze so verändert?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "753e5ac0-0375-56b9-a733-75701097b151",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Bund darf dann **16 Mrd. €** leihen.\n\n| Baustein | Rechnung | Mrd. € |\n|---|---|---|\n| Grundspielraum | 0,35 % von 4.000 | 14 |\n| Konjunktur | Entlastung, also abziehen | −8 |\n| Sicherheit | 50 − 40 (1 % von 4.000) | +10 |\n| **Erlaubt** | 14 − 8 + 10 | **16** |\n\nKurz geprüft: Vorher waren es 40. Die Konjunktur geht von +16 auf −8, also 24 weniger, und 40 − 24 = 16.\n\nSinnvoll finde ich das, weil der Staat im Aufschwung mehr Steuern einnimmt und zum Beispiel weniger für Arbeitslosigkeit ausgeben muss. Er braucht dann weniger Kredit und schafft wieder Platz für die nächste Flaute. Würde er auch in guten Zeiten viel leihen, würden die Schulden und Zinsen immer weiter steigen, und er könnte die Wirtschaft zusätzlich anheizen, sodass vielleicht die Preise stärker steigen.",
+   "coach": [
+    "**Das stimmt, 16 Mrd. € sind richtig**, und deine Gegenprobe passt. Auch deine Begründung trägt: Im Aufschwung braucht der Staat weniger Kredit und schafft Spielraum für schlechtere Zeiten.\n\nJetzt ein neuer Fall, den du ohne Vorrechnen angehst.\n\n# Talland im Aufschwung und im Abschwung\n\nTalland ist ein erfundenes EU-Land. Für seinen Bund gilt dieselbe Schuldenbremse wie in Deutschland, Stand Ende 2026. In Talland sind Defizit und Nettokredite immer gleich hoch.\n\nArtikel 115 Absatz 2 Grundgesetz sagt: Der Grundsatz ausgeglichener Haushalte ist eingehalten, „wenn die Einnahmen aus Krediten 0,35 vom Hundert im Verhältnis zum nominalen Bruttoinlandsprodukt nicht überschreiten. Zusätzlich sind bei einer von der Normallage abweichenden konjunkturellen Entwicklung die Auswirkungen auf den Haushalt im Auf- und Abschwung symmetrisch zu berücksichtigen.“ Ausgaben für die in Artikel 115 genannten Sicherheitsaufgaben verändern die Rechnung nur, soweit sie über 1 % des BIP liegen.\n\n**Angaben für dieses Jahr:**\n- Das nominale BIP beträgt 3.000 Milliarden Euro.\n- Die Wirtschaft ist im Aufschwung. Eine gesonderte Rechnung zeigt, dass die Abweichung von der Normallage den Bundeshaushalt um 6 Milliarden Euro entlastet.\n- Der Bund gibt 27 Milliarden Euro für diese Sicherheitsaufgaben aus.\n- Der Bund plant Nettokredite von 12 Milliarden Euro.\n- Länder, Gemeinden und Sozialversicherungen leihen zusammen netto 84 Milliarden Euro.\n\n**a)** Berechne, wie viel der Bund nach der Schuldenbremse netto leihen darf. Vergleiche mit seinem Plan.\n\n**b)** Ein Berater sagt: „Der Bund leiht nur 0,4 % des BIP. Also bleibt Talland unter dem EU-Referenzwert von 3 %.“ Finde den Denkfehler und berechne den richtigen Wert. Erkläre außerdem, warum Nachbarländer sich für Tallands Haushalt interessieren und worum es im Europäischen Semester neben den Schulden geht.\n\n**c)** Jetzt rückwärts: Zwei Jahre später sind BIP und Sicherheitsausgaben genauso hoch wie heute. Eine Notlage hat niemand beschlossen. Der Bund darf nun 22,5 Milliarden Euro leihen. Erschließe, wie die Wirtschaftslage jetzt auf den Bundeshaushalt wirkt. Vergleiche die berechnete Wirkung mit der heutigen.\n\n**d)** In dieser späteren Lage fehlen Baubetrieben Aufträge. Talland will kaputte Schulen sanieren. Dafür reicht der erlaubte Kredit nicht. Eine Zeitung schreibt: „Die Kreditgrenze schadet nur.“ Beurteile das: Stelle einen Nutzen und einen Einwand gegenüber, entscheide, was schwerer wiegt, und begründe es. Sag auch, welcher Punkt eine Annahme oder eine Wertfrage ist.\n\nDu kannst alles auf einmal lösen oder Schritt für Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "753e5ac0-0375-56b9-a733-75701097b151",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Schuldenbremse heute**\n\n- Grundspielraum: 0,35 % von 3.000 = 10,5 Mrd. €\n- Konjunktur: Entlastung, also −6 Mrd. €\n- Sicherheit: 1 % von 3.000 = 30 Mrd. €. Die Ausgaben von 27 Mrd. € liegen darunter, also kommt nichts dazu (und es wird auch nichts abgezogen).\n\nErlaubt sind 10,5 − 6 + 0 = **4,5 Mrd. €**. Der Plan von 12 Mrd. € liegt **7,5 Mrd. € zu hoch**.\n\n**b) EU-Wert**\n\nDer Denkfehler ist, dass der Berater nur den Bund zählt (12 / 3.000 = 0,4 %). Die EU betrachtet den ganzen Staat:\n\n(12 + 84) / 3.000 = 96 / 3.000 = **3,2 %**\n\nDas liegt **über** dem Referenzwert von 3 %. Selbst wenn der Bund nur 4,5 Mrd. € leiht und der Rest gleich bleibt, wären es 88,5 / 3.000 = 2,95 %.\n\nDie Nachbarländer interessiert das, weil die Volkswirtschaften verflochten sind. Kürzt Talland später stark, bekommen z. B. Zulieferer im Ausland weniger Aufträge. Im Europäischen Semester geht es neben den Schulden auch um Reformen, Investitionen und Beschäftigung.\n\n**c) Rückwärts**\n\n22,5 = 10,5 + Konjunktur + 0, also Konjunktur = **+12 Mrd. €**\n\nDie Wirtschaft belastet jetzt den Haushalt, sie läuft also schwächer als normal (Abschwung). Heute sind es −6 (Entlastung), dann +12 (Belastung). Die Belastung ist vom Betrag her doppelt so groß wie die heutige Entlastung, und der erlaubte Kredit steigt um 18 Mrd. € (von 4,5 auf 22,5). Probe: 4,5 + 18 = 22,5.\n\n**d) Urteil**\n\n- Nutzen: Die Grenze hält Schulden und Zinsen niedriger, sodass spätere Parlamente mehr Spielraum haben.\n- Einwand: Die Schulen bleiben kaputt, und die Baubetriebe bekommen in der Flaute keine Aufträge. Das kann Jobs und Einkommen kosten.\n\nIch finde die Aussage „schadet nur“ falsch. Die Grenze lässt im Abschwung schon 12 Mrd. € mehr zu als in der Normallage, und sie hat einen Nutzen. In diesem Fall wiegt für mich der Einwand trotzdem schwerer: Die Sanierung muss irgendwann sowieso bezahlt werden, Warten kann die Schäden verschlimmern, und gerade jetzt haben die Betriebe freie Kapazitäten. Zuerst sollte Talland aber prüfen, ob es im Haushalt umschichten kann. Wenn das nicht reicht, fände ich eine Regel sinnvoll, die für solche Investitionen etwas mehr Kredit erlaubt. Nach der jetzigen Regel geht das nicht einfach, denn eine normale Flaute ist keine Notlage.\n\nEine **Annahme** ist, dass die Aufträge wirklich bei Betrieben mit freien Kapazitäten ankommen und Jobs sichern. Eine **Wertfrage** ist, ob mir gute Schulen heute wichtiger sind als eine geringere Zinslast später.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Deutsche und europäische Schuldenregeln beurteilen“ ist damit gemeistert und gespeichert.**\n\n- **a)** 4,5 Mrd. € sind richtig. Du hast erkannt, dass Sicherheitsausgaben unter 1 % des BIP nichts hinzufügen und auch nichts abziehen.\n- **b)** Du hast alle Haushalte zusammengezählt (3,2 %) und erklärt, wie Kürzungen Nachbarländer treffen können. Auch das Europäische Semester stimmt.\n- **c)** Die Rückwärtsrechnung auf +12 Mrd. € und der Vergleich mit heute passen.\n- **d)** Du hast Nutzen und Einwand abgewogen, klar entschieden und Annahme und Wertfrage benannt.\n\n**Ein Feinschliff zu c):** „Schwächer als normal“ und „Abschwung“ sind nicht dasselbe. Die positive Belastung zeigt, dass die Produktion **unter der Normallage** liegt. Sie kann dabei trotzdem schon wieder steigen.\n\nAls Nächstes ist die Abschlussaufgabe dieses Abschnitts vorgeschlagen, die Prüfung **„Vier Staaten und eine Sturmflut“**. Darin löst du alles selbstständig, ohne Hilfen, und gibst einmal ab.\n\n**Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu den Schuldenregeln bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "753e5ac0-0375-56b9-a733-75701097b151",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "753e5ac0-0375-56b9-a733-75701097b151",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ae1855d1-234c-52a3-b45b-5312f1f6ba98"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.6,
+    "learner": 12.1
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vier Staaten und eine Sturmflut\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Du arbeitest allein und gibst **einmal vollständig** ab. Bis dahin prüfe und kommentiere ich nichts und gebe keine Hinweise.\n\n---\n\nDie vier EU-Länder und ihre Haushaltsdaten sind erfunden. Die Regeln haben den Stand Dezember 2026. In den Modellrechnungen sind das Defizit, die Nettokredite und der Zuwachs des Schuldenstands im jeweiligen Jahr gleich hoch.\n\n## Material: Arvia und Belmar\n\n| Milliarden Euro | Arvia | Belmar |\n|---|---|---|\n| nominales BIP im Vorjahr | 500 | 1.000 |\n| nominales BIP in diesem Jahr | 520 | 1.040 |\n| Schulden am Ende des Vorjahres | 650 | 520 |\n| Nettokredite in diesem Jahr | 15,6 | 31,2 |\n\n## Material: Corin und Derva\n\n| in Prozent | Corin | Derva |\n|---|---|---|\n| Schuldenquote am Ende des Vorjahres | 40,4 | 108 |\n| Schuldenquote am Ende dieses Jahres | 42 | 104 |\n| Defizitquote in diesem Jahr | 2 | 4 |\n| Wachstum des nominalen BIP in diesem Jahr | 1 | 8 |\n| Wachstum des realen BIP in diesem Jahr | 1 | 1 |\n\n## Material: Sturmflut in Corin\n\nIm nächsten Jahr zerstört eine Sturmflut den größten Hafen und viele Bahnstrecken von Corin. Die Produktion sinkt, und die Steuereinnahmen brechen ein. Für dieses Krisenjahr gilt:\n\n- Das nominale BIP beträgt 800 Milliarden Euro.\n- Die gesondert berechnete Belastung des Bundeshaushalts gegenüber der Normallage beträgt 5,2 Milliarden Euro.\n- Der Bund gibt für Verteidigung und die übrigen Sicherheitsaufgaben aus Artikel 115 zusammen 10 Milliarden Euro aus.\n- Der Bund plant Nettokredite von 30 Milliarden Euro, vor allem für den Wiederaufbau.\n- Länder, Gemeinden und Sozialversicherungen leihen zusammen netto 6 Milliarden Euro.\n- Der Plan geht auch über den Nettoausgabenpfad hinaus, der für Corin in der EU festgelegt ist.\n\nDer Bundestag von Corin beschließt mit der Mehrheit seiner Mitglieder, wegen der Sturmflut die Kreditobergrenze zu überschreiten. Wann die Kredite zurückgezahlt werden, will er erst in einigen Jahren festlegen. An die EU hat sich Corin noch nicht gewandt.\n\n## Regeltexte\n\n**Artikel 115 Absatz 2 Grundgesetz (gekürzt), der in Corin genauso gilt:**\n\n- „Einnahmen und Ausgaben sind grundsätzlich ohne Einnahmen aus Krediten auszugleichen. Diesem Grundsatz ist entsprochen, wenn die Einnahmen aus Krediten 0,35 vom Hundert im Verhältnis zum nominalen Bruttoinlandsprodukt nicht überschreiten. Zusätzlich sind bei einer von der Normallage abweichenden konjunkturellen Entwicklung die Auswirkungen auf den Haushalt im Auf- und Abschwung symmetrisch zu berücksichtigen. Von den zu berücksichtigenden Einnahmen aus Krediten ist der Betrag abzuziehen, um den die Verteidigungsausgaben […] 1 vom Hundert im Verhältnis zum nominalen Bruttoinlandsprodukt übersteigen.“ An der gekürzten Stelle stehen die übrigen Sicherheitsaufgaben.\n- „Im Falle von Naturkatastrophen oder außergewöhnlichen Notsituationen, die sich der Kontrolle des Staates entziehen und die staatliche Finanzlage erheblich beeinträchtigen, können diese Kreditobergrenzen auf Grund eines Beschlusses der Mehrheit der Mitglieder des Bundestages überschritten werden. Der Beschluss ist mit einem Tilgungsplan zu verbinden.“\n\n**EU-Regeln:**\n\n- Die Referenzwerte betragen 3 % des BIP für das Defizit und 60 % des BIP für den Schuldenstand.\n- Verordnung (EU) 2024/1263, Artikel 26 Absatz 1 (gekürzt):\n  > „Auf Ersuchen eines Mitgliedstaats und auf Empfehlung der Kommission […] kann der Rat […] eine Empfehlung annehmen, die es einem Mitgliedstaat bei Vorliegen außergewöhnlicher Umstände, die sich der Kontrolle des Mitgliedstaats entziehen und erhebliche Auswirkungen auf die öffentlichen Finanzen des betreffenden Mitgliedstaats haben, gestattet, von seinem Nettoausgabenpfad […] abzuweichen, sofern durch diese Abweichung die mittelfristige Tragfähigkeit der öffentlichen Finanzen nicht gefährdet wird. Der Rat legt für eine solche Abweichung eine zeitliche Begrenzung fest.“\n\n## Zwei Stellungnahmen aus Corin\n\n- **Hafenbehörde:** „Mit sofortigem Wiederaufbau ist der Hafen in einem Jahr wieder offen. Müssen wir das Geld erst ansparen, dauert es wohl vier Jahre. Jedes Jahr ohne Hafen kostet Betriebe und Beschäftigte rund 5 Milliarden Euro Einkommen.“\n- **Rechnungshof:** „Für neue Kredite zahlt der Bund 3 % Zinsen im Jahr. Frei entscheiden kann der Bundestag jährlich nur noch über 6 Milliarden Euro. Vor der Einführung der Schuldenbremse waren es 11 Milliarden. Der Unterschied sind Zinsen für Kredite aus jener Zeit. Damals wurde bei vielen Projekten nicht geprüft, ob sie nötig waren.“\n\n---\n\n## Aufgaben\n\n**A.** Berechne für Arvia und Belmar die Schuldenquote am Ende des Vorjahres und am Ende dieses Jahres sowie die Defizitquote in diesem Jahr. Erkläre mit einer Rechnung, warum sich die Schuldenquoten trotz gleicher Defizitquote und gleichen nominalen BIP-Wachstums in verschiedene Richtungen entwickeln.\n\n**B.** Die Regierung von Derva erklärt: „Unsere Schuldenquote ist gesunken, die von Corin ist gestiegen. Das beweist: Wir haben Schulden abgebaut und im Verhältnis zum BIP weniger neue Kredite gebraucht als Corin.“ Beurteile die beiden Folgerungen nach dem Wort „beweist“. Erschließe aus den Wachstumsraten des nominalen und des realen BIP in Derva, in welche Richtung sich die Preise der im Inland hergestellten Güter und Dienstleistungen insgesamt verändert haben. Erkläre die Wirkung dieser Preisänderung auf die Schuldenquote. Gib auch an, was an der Erklärung der Regierung stimmt.\n\n**C.** Die Finanzministerin von Corin sagt: „Unser Bundestag hat wegen der Sturmflut für die zusätzlichen Kredite gestimmt. Damit ist der ganze Kredit nach unserem Grundgesetz und nach den EU-Regeln in Ordnung.“ Berechne zuerst, wie viel der Bund ohne Notlage netto leihen dürfte und wie weit der Plan darüber liegt. Beurteile dann die Aussage für beide Regeln getrennt. Prüfe bei Artikel 115, was erfüllt ist und was fehlt. Berechne für die EU-Regeln die Defizitquote und vergleiche sie mit dem Referenzwert. Erkläre mit Artikel 26, ob Corin schon vom Nettoausgabenpfad abweichen darf und unter welchen Bedingungen es die Erlaubnis erhalten kann.\n\n**D.** Eine Abgeordnete aus Corin schlägt vor: „Für alles, was der Staat eine Investition nennt, sollen die Kreditgrenzen in Zukunft wegfallen.“ Berechne zuerst, wie viel Zinsen der geplante Kredit des Bundes im Jahr kostet und wie viel von den 6 Milliarden Euro danach noch frei ist, wenn alles andere gleich bleibt. Beurteile dann den Vorschlag. Stelle einen Nutzen der Kreditgrenzen und einen Einwand gegen sie einander gegenüber und stütze beide auf das Material. Entscheide, ob der Vorschlag angenommen, geändert oder abgelehnt werden soll, und begründe, welcher der beiden Gründe für dich schwerer wiegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ae1855d1-234c-52a3-b45b-5312f1f6ba98",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae1855d1-234c-52a3-b45b-5312f1f6ba98",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae1855d1-234c-52a3-b45b-5312f1f6ba98",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Arvia und Belmar**\n\n| | Arvia | Belmar |\n|---|---|---|\n| Schuldenquote Ende Vorjahr | 650 / 500 = **130 %** | 520 / 1.000 = **52 %** |\n| Schulden Ende dieses Jahres | 650 + 15,6 = 665,6 | 520 + 31,2 = 551,2 |\n| Schuldenquote Ende dieses Jahres | 665,6 / 520 = **128 %** | 551,2 / 1.040 = **53 %** |\n| Defizitquote | 15,6 / 520 = **3 %** | 31,2 / 1.040 = **3 %** |\n\nBei beiden wächst das nominale BIP um 4 %. Entscheidend ist, ob die Schulden schneller oder langsamer wachsen:\n\n- Arvia: 15,6 / 650 = 2,4 %. Das ist weniger als 4 %, also sinkt die Quote.\n- Belmar: 31,2 / 520 = 6 %. Das ist mehr als 4 %, also steigt die Quote.\n\nDieselbe Defizitquote bedeutet bei Arvias hohem Schuldenberg nur einen kleinen prozentualen Zuwachs.\n\n**B. Derva und Corin**\n\n*„Wir haben Schulden abgebaut“:* Das ist falsch. Ich setze das BIP im Vorjahr auf 100, dann waren die Schulden 108. In diesem Jahr ist das BIP 108 und die Schulden sind 1,04 · 108 = 112,32. Die Schulden sind also um 4 % **gestiegen**. Probe: 112,32 − 108 = 4,32, das sind genau 4 % von 108 (Defizitquote).\n\n*„Weniger neue Kredite als Corin“:* Auch falsch. Dervas Defizitquote ist 4 %, die von Corin 2 %. Im Verhältnis zum BIP hat Derva doppelt so viel neu geliehen.\n\n*Preise:* Das nominale BIP wächst um 8 %, das reale nur um 1 %. Die Preise der im Inland hergestellten Güter und Dienstleistungen sind also insgesamt **gestiegen**, um etwa 7 % (1,08 / 1,01 ≈ 1,069).\n\n*Wirkung:* Höhere Preise vergrößern das nominale BIP, also den Nenner der Quote. Die alten Schulden bleiben in Euro gleich und wiegen im Verhältnis weniger. Bei gleichen Schulden von 112,32 und ohne Preisanstieg (BIP nur 101) läge die Quote bei etwa 111 % statt 104 %. Das ist eine vereinfachte Vergleichsrechnung.\n\n*Was stimmt:* Dervas Schuldenquote ist von 108 % auf 104 % gesunken, die von Corin von 40,4 % auf 42 % gestiegen.\n\n**C. Sturmflut in Corin**\n\nOhne Notlage:\n\n- Grundspielraum: 0,35 % von 800 = 2,8\n- Konjunktur (Belastung): +5,2\n- Sicherheit: 10 − 8 (1 % von 800) = +2\n- Erlaubt: **10 Mrd. €**\n\nDer Plan von 30 Mrd. € liegt **20 Mrd. € darüber**.\n\n*Artikel 115:* Erfüllt sind:\n- Es ist eine Naturkatastrophe, die sich der Kontrolle des Staates entzieht.\n- Die Finanzlage ist erheblich beeinträchtigt (Steuereinbruch, Wiederaufbau).\n- Die Mehrheit der Mitglieder des Bundestages hat zugestimmt.\n\nEs **fehlt der Tilgungsplan**. Der Beschluss ist damit zu verbinden, ihn erst in einigen Jahren festzulegen reicht nach dem Wortlaut nicht. So ist der Kredit über 10 Mrd. € also noch nicht in Ordnung.\n\n*EU-Regeln:* Die Defizitquote ist (30 + 6) / 800 = **4,5 %** und liegt über dem Referenzwert von 3 %.\n\nVom Nettoausgabenpfad darf Corin **noch nicht** abweichen. Der Beschluss des Bundestages ersetzt das EU-Verfahren nicht. Nötig ist:\n1. Corin stellt ein Ersuchen.\n2. Die Kommission gibt eine Empfehlung.\n3. Der Rat nimmt eine Empfehlung an, die die Abweichung gestattet, und befristet sie.\n\nBedingungen sind außergewöhnliche Umstände außerhalb der Kontrolle Corins, erhebliche Auswirkungen auf die Finanzen und dass die mittelfristige Tragfähigkeit nicht gefährdet wird. Die ersten beiden sehe ich wegen der Sturmflut als erfüllt an. Die Tragfähigkeit müsste noch geprüft werden. Eine Erlaubnis nach Artikel 26 betrifft den Ausgabenpfad, die Defizitquote bleibt trotzdem bei 4,5 %.\n\nDie Ministerin liegt also bei beiden Regeln falsch, jedenfalls mit „damit ist alles in Ordnung“.\n\n**D. Vorschlag der Abgeordneten**\n\nZinsen: 3 % von 30 = **0,9 Mrd. € im Jahr**. Frei bleiben 6 − 0,9 = **5,1 Mrd. €**.\n\n*Nutzen der Grenzen:* Sie schützen den späteren Spielraum. Laut Rechnungshof ist der freie Betrag wegen Zinsen für alte Kredite von 11 auf 6 Mrd. € geschrumpft, und damals wurde oft nicht geprüft, ob die Projekte nötig waren.\n\n*Einwand:* Eine Grenze kann nötige Investitionen verzögern. Laut Hafenbehörde ist der Hafen sofort finanziert in einem Jahr offen, mit Ansparen erst in vier. Das sind 3 · 5 = rund 15 Mrd. € Einkommen, die zusätzlich verloren gehen.\n\n*Entscheidung:* **ändern.** Ein pauschaler Wegfall für alles, was der Staat „Investition“ nennt, geht mir zu weit. Dann könnte die Regierung fast jede Ausgabe so nennen. Hier wiegt für mich der Nutzen der Grenze schwerer, auch weil es für die Sturmflut schon die Notlagenregel gibt. Der Hafen kann also sofort gebaut werden, wenn der Tilgungsplan dazukommt.\n\nMein Änderungsvorschlag: Eine Ausnahme nur für eng definierte Investitionen, deren Nötigkeit unabhängig geprüft wird, mit Höchstbetrag und Tilgungsplan. Das wäre eine Änderung des Grundgesetzes und müsste auch zu den EU-Regeln passen.\n\nEine **Annahme** ist, dass die Zahlen der Hafenbehörde stimmen. Sie ist selbst interessiert, und es ist nur eine Schätzung. Außerdem sind die 15 Mrd. € Einkommen von Betrieben und Beschäftigten und nicht direkt mit den Zinsen im Haushalt vergleichbar. Eine **Wertfrage** ist, wie viel mir Einkommen heute gegenüber dem Spielraum späterer Parlamente wert ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 12 von 12 Punkten\n\nNach meiner Bewertung ist die Prüfung **„Vier Staaten und eine Sturmflut“** damit gemeistert und gespeichert. Starke Leistung!\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Arvia und Belmar | 3 / 3 | Alle Quoten stimmen. Der Vergleich von Schuldenwachstum (2,4 % und 6 %) mit dem BIP-Wachstum (4 %) erklärt die Gegenrichtung genau. |\n| **B** Derva und Corin | 3 / 3 | Du hast beide Folgerungen widerlegt, den Preisanstieg erschlossen und seine Wirkung auf den Nenner erklärt. |\n| **C** Sturmflut | 3 / 3 | 10 Mrd. € Grenze und 20 Mrd. € Überschreitung stimmen. Du hast den fehlenden Tilgungsplan erkannt, 4,5 % berechnet und das EU-Verfahren sauber getrennt. |\n| **D** Vorschlag | 3 / 3 | Zinsen und Rest stimmen. Beide Gründe sind am Material belegt, die Entscheidung ist begründet und gewichtet. |\n\n## Vergleich mit der Musterlösung\n\n- **A bis C:** Deine Ergebnisse und Begründungen decken sich mit ihr. Deine Zusatzrechnungen in B (rund 7 % Preisanstieg, etwa 111 % ohne diesen) gehen darüber hinaus.\n- **D:** Die Musterlösung wählt als *ein* mögliches Urteil „ablehnen“. Sie hält auch Annehmen oder Ändern für vertretbar, deine Änderung zählt also voll.\n\n**Eine Präzisierung zu D, ohne Punktabzug:** Du schreibst, der Hafen könne sofort gebaut werden, wenn der Tilgungsplan dazukommt. Das räumt nur die Hürde im Grundgesetz aus. Weil der Plan auch über den Nettoausgabenpfad hinausgeht, braucht Corin zusätzlich die Erlaubnis des Rates, wie du es in C selbst erklärt hast.\n\nAls Nächstes ist **„Quellen des Wirtschaftswachstums erklären“** vorgeschlagen.\n\n**Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ae1855d1-234c-52a3-b45b-5312f1f6ba98",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ae1855d1-234c-52a3-b45b-5312f1f6ba98",
+      "expectedStateVersion": 38,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ae1855d1-234c-52a3-b45b-5312f1f6ba98",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 25
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Quellen des Wirtschaftswachstums erklären\n\nNach den Schulden geht es jetzt darum, **was Wachstum auf Dauer trägt**.\n\n**Ein Rätsel zum Einstieg:** Ein Modellland wuchs ein Jahrzehnt lang real um 3 % pro Jahr, im nächsten nur noch um 1,5 %. Eine Zeitung vermutet: „Es fehlt an Maschinen.“\n\n**Was könnte außer fehlenden Maschinen dahinterstecken, und woran würdest du erkennen, ob die Zeitung recht hat?**\n\nEine erste Idee reicht, auch eine unsichere. Wenn dir das Thema neu ist, erkläre ich es dir gern wieder mit einem durchgerechneten Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a0b7eb01-1755-54ae-947d-c6ba21209d3a"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ad5ecf5-4ae3-5e44-a74b-e89ad25ad702",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.8
+   }
+  }
+ ]
+}

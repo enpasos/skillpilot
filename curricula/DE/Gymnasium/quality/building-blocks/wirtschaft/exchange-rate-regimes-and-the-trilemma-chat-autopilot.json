@@ -1,0 +1,1062 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "53c86278-48aa-5027-b399-10e08f6e8cf9",
+ "label": "exchange-rate-regimes-and-the-trilemma",
+ "title": "Währungssysteme und ihr Trilemma",
+ "taskId": "4883f730-29e1-5f28-beb6-8792ec272fa6",
+ "contentSha256": "sha256:c8833e15d97532add479fb595687141ee3a53031ae4e178373c178dd1978bfd0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "common-rules-despite-mistrust",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 186,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-186.json",
+   "finalSha256": "sha256:474c6605d9c9cde918242c72b462702bca12d2b6c08062b200841bde2d26fda2",
+   "sha256": "sha256:cb4b16bb3f4ca62f35c2b09e2d5872b1c20f93d974a851eda5d2e3210ec6150c",
+   "bytes": 771572,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 29,
+   "firstGoalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+   "chosenBy": "backend",
+   "startedInTurn": 28
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+     "completed": true,
+     "turn": 33,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+     "completed": true,
+     "turn": 38,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "45bd0edd-3d4e-55f1-88bf-407c4706e860",
+     "completed": true,
+     "turn": 42,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 34,
+   "conversation": 7,
+   "stoppedAtGoalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 35,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4883f730-29e1-5f28-beb6-8792ec272fa6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a70162fc3ff3d3b0a3b0e40973b3377210f968cc731beed6368f302b747cefc3",
+    "rubricRevision": "sha256:3a27f853b2057956e5a06d991560c5d5d3426eb17e965d4a69272b440272546f",
+    "fingerprint": "sha256:fdfcf562cbd54e2affb2589ca525bccd30234354e743a54788c5570cfee1ffdc",
+    "passedAt": "2026-12-28T22:37:27.163785Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 43,
+   "taskCoverage": 1,
+   "handedInTurn": 44,
+   "evaluatedInTurn": 44,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 44,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 44,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a70162fc3ff3d3b0a3b0e40973b3377210f968cc731beed6368f302b747cefc3",
+    "rubricRevision": "sha256:3a27f853b2057956e5a06d991560c5d5d3426eb17e965d4a69272b440272546f",
+    "fingerprint": "sha256:fdfcf562cbd54e2affb2589ca525bccd30234354e743a54788c5570cfee1ffdc",
+    "passedAt": "2026-12-28T22:37:27.163785Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+   "toTitle": "Schritte der europäischen Wirtschaftsintegration erklären",
+   "to": {
+    "block": "from-coal-and-steel-to-the-euro",
+    "unitId": "369bb7b6-9e12-50da-b4ca-e08a679a16e0"
+   },
+   "turn": 44,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 28,
+   "goalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 33,
+   "goalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 38,
+   "goalId": "45bd0edd-3d4e-55f1-88bf-407c4706e860",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 42,
+   "goalId": "4883f730-29e1-5f28-beb6-8792ec272fa6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 44,
+   "goalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:33:52.449Z",
+   "endedAt": "2026-12-28T22:34:56.222Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:34:57.076Z",
+   "endedAt": "2026-12-28T22:37:33.711Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c45b6dfd-f41f-5497-8af4-24c86df44fc2": "Goldstandard und Bretton Woods vergleichen",
+  "7d632b0b-60b8-5c33-8094-ef1569b313dc": "Das währungspolitische Trilemma anwenden",
+  "45bd0edd-3d4e-55f1-88bf-407c4706e860": "Eine Währungskrise erklären",
+  "4883f730-29e1-5f28-beb6-8792ec272fa6": "Das Pfund im September 1992",
+  "887a6766-ba8a-5681-a668-19f3084e3c05": "Schritte der europäischen Wirtschaftsintegration erklären",
+  "29a950cb-bfe9-5059-8864-e840d27366fa": "Drei Länder, zwanzig Jahre",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung"
+ },
+ "cost": {
+  "coachUsd": 0.7922,
+  "learnerUsd": 0.2044,
+  "totalUsd": 0.9966
+ },
+ "startedAt": "2026-12-28T22:33:52.449Z",
+ "finishedAt": "2026-12-28T22:37:33.711Z",
+ "transcript": [
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Salden und Sparen (Mrd. Euro, Saldo = Sparen − Investieren)**\n\n- Olmark, Jahr 20: 230 − 200 = **+30**\n- Revania, Jahr 20: 200 − 170 = **+30**\n- Sumira: Es gibt nur diese drei Länder, also müssen die Salden zusammen null ergeben: **−60**\n- Sumiras Sparen: Sparen − 165 = −60, also Sparen = **105**\n- Probe: 30 + 30 − 60 = 0\n\nVeränderung seit Jahr 1:\n\n| Land | Sparen | Investieren | Saldoänderung | größerer Beitrag |\n|---|---|---|---|---|\n| Olmark | +30 | 0 | +30 | Sparen |\n| Revania | 0 | −30 | +30 | Investieren |\n| Sumira | −45 | +15 | −60 | Sparen |\n\n- **Olmark:** Viele Menschen stehen kurz vor der Rente und sorgen vor, deshalb wird mehr gespart.\n- **Revania:** Der Staat hat Reparaturen verschoben, und die Betriebe bauen wegen des überlasteten Stromnetzes keine neuen Werke. Deshalb wird weniger investiert.\n- **Sumira (Vermutung):** Haushalte und Staat leihen sich viel im Ausland. Weil die Wirtschaftsleistung gleich geblieben ist, vermute ich, dass sie mehr konsumieren und deshalb weniger gespart wird. Unsicher ist das, weil das Material nicht sagt, wofür genau das geliehene Geld verwendet wird und wie viel auf Haushalte oder Staat entfällt. Ein Teil fließt auch in die höheren Investitionen.\n\n**B. Der Schluss der Beraterin**\n\nDer Schluss ist falsch. Gleiche Höhe und gleiche Dauer sagen nichts darüber, was dahintersteckt.\n\n- **Olmark:** Der Überschuss kommt aus höherem Sparen für die Rente. Straßen, Schulen und Netze sind in gutem Zustand, es fehlt also nicht offensichtlich an Investitionen im Inland. Für ein Verringern spricht deshalb wenig.\n- **Revania:** Der Überschuss kommt aus gesunkenen Investitionen. Gesperrte Bahnstrecken zeigen, dass im Inland etwas fehlt. Hier spricht viel mehr für ein Verringern.\n\n**Risiko für Olmark:** Der Überschuss bedeutet, dass Olmark Vermögen im Ausland aufbaut, zum Beispiel Kredite vergibt. Wenn Schuldner wie Sumira nicht zurückzahlen können, verliert Olmark einen Teil davon, und das Geld fehlt dann für die Rente.\n\n**C. Welche Maßnahme?**\n\nSumira hat **die Bestellungen bei heimischen Betrieben gekürzt**.\n\nZoll und Abwertung scheiden aus, weil importierte Güter in Sumira so viel kosten wie vorher. Bei beiden Maßnahmen wären die Importpreise höher als im Jahr 20.\n\nWirkungskette:\n1. Die Regierung bestellt weniger bei heimischen Betrieben.\n2. Diese verkaufen weniger und entlassen Beschäftigte, die **Arbeitslosigkeit in Sumira steigt**.\n3. Die Einkommen sinken, die Haushalte kaufen weniger, sowohl heimische als auch importierte Güter. Auch die Betriebe brauchen weniger Vorprodukte.\n4. Sumiras Importe sinken um 12, vor allem aus Revania.\n5. Den Betrieben in Revania fehlen Aufträge, sie bauen Stellen ab, die **Arbeitslosigkeit in Revania steigt**.\n\n**Defizit:** Die Importe sinken um 12, alles andere bleibt gleich. Das Defizit wird also **um 12 Mrd. Euro kleiner**, von 60 auf 48.\n\n**D. Zwei Vorschläge**\n\n**Bauprogramm:** Der Staat vergibt Aufträge für Bahn und Netz → Revania investiert mehr (und die Einkommen steigen) → es wird auch mehr importiert, direkt oder indirekt auch aus Sumira → Sumiras Exporte steigen → Revanias Überschuss und Sumiras Defizit sinken. Wenn das Netz ausgebaut ist, können außerdem Betriebe wieder neue Werke bauen.\n- Nebenfolge Revania: Die Staatsschulden steigen. Weil die Baubetriebe kaum freie Beschäftigte haben, könnten die Baupreise steigen.\n- Nebenfolge Sumira: Revania hat weniger Erspartes zu verleihen, dadurch könnten Kredite für Sumira teurer werden. Positiv wäre, dass durch mehr Exporte Arbeitsplätze entstehen können.\n\n**Abwertung:** Sumiras Waren werden in Euro billiger, Importe in Sumira teurer → Sumira exportiert mehr und importiert weniger, sofern die Mengen stark genug reagieren → das Defizit sinkt, und weil weniger aus Revania gekauft wird, sinkt auch dessen Überschuss.\n- Nebenfolge Sumira: Medikamente und Treibstoff werden teurer. Die Euro-Schulden werden in eigener Währung schwerer.\n- Nebenfolge Revania: Exportbetriebe verlieren Aufträge. Außerdem könnte Sumira seine Schulden schlechter zurückzahlen.\n\n**Nur eigenes Interesse laut Modellrechnung:**\n- Revania würde das **Bauprogramm** wählen (12 statt 8).\n- Sumira würde die **Abwertung** wählen (15 statt 9).\n\n**Gemeinsame Entscheidung: Bauprogramm**\n\n- **Dafür:** Es behebt bei Revania die Ursache des Überschusses (fehlende Investitionen). Sumira muss dabei keine teureren Medikamente und Treibstoffe und keine schwerere Schuldenlast tragen, und bei vielen Arbeitsuchenden helfen zusätzliche Exportaufträge.\n- **Dagegen:** Sumiras Defizit sinkt nur um 9 statt 15, es bleibt also bei etwa 51, und die Auslandsschulden wachsen schneller weiter. Außerdem sind Revanias Baubetriebe ausgelastet, das Programm könnte sich verzögern oder verteuern.\n\n**Abwägung:** Mir wiegen die Folgen der Abwertung für Sumira schwerer als die 6 Mrd. Euro weniger Wirkung, weil Medikamente und Treibstoff eingeführt werden müssen und die Schulden auf Euro lauten (Material 2). Bei Problemen mit der Rückzahlung wäre auch Revania als möglicher Geldgeber betroffen. Das Bauprogramm sollte man aber schrittweise umsetzen, und Sumira müsste wahrscheinlich später noch mehr tun, um das restliche Defizit zu verringern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 12 von 12 Punkten\n\n**Nach meiner Bewertung beherrschst du „Drei Länder, zwanzig Jahre“, und das ist gespeichert.** Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A: Salden und Ursachen** | 3 / 3 | Alle Werte stimmen. Du hast den rechnerischen Beitrag von der Erklärung getrennt und Sumiras höheren Konsum als Vermutung gekennzeichnet. |\n| **B: Schluss der Beraterin** | 3 / 3 | Du hast den Schluss über die Entstehung zurückgewiesen, beide Länder mit dem Material verglichen und ein passendes Risiko für Olmark genannt. |\n| **C: Maßnahme** | 3 / 3 | Die Ausgabenkürzung ist richtig erschlossen. Die Wirkungskette reicht bis zur Arbeitslosigkeit in beiden Ländern, und das Defizit sinkt um 12. |\n| **D: Vorschläge** | 3 / 3 | Beide Ketten, die Nebenfolgen und die Einzelinteressen stimmen. Deine Entscheidung wägt beide Länder mit dem Material ab. |\n\n**Zwei Feinheiten, um noch genauer zu werden (ohne Punktabzug):**\n- **Abwertung:** Für das Defizit zählen Werte, nicht nur Mengen. Sumiras Ausfuhrerlöse müssen im Verhältnis zu den Einfuhrzahlungen steigen, beides in derselben Währung gerechnet. Importiert Sumira zunächst gleich viel zu höheren Preisen, kann das Defizit anfangs sogar wachsen.\n- **Bauprogramm:** Revanias Überschuss sinkt nur, wenn die gesamten Investitionen stärker steigen als das Sparen. Steigende Einkommen erhöhen nämlich auch das Sparen.\n\n**Zur Musterlösung:** Sie rechnet und argumentiert in A bis C im Kern wie du. Bei D wählt ihr Beispiel ebenfalls das Bauprogramm, vor allem wegen des dauerhaften Nutzens der Bahn. Du hast stärker mit Sumiras Belastungen durch eine Abwertung argumentiert. Die Abwertung wäre mit guter Begründung genauso möglich, etwa weil sie Sumiras Defizit stärker verringert und dort Arbeit schaffen kann.\n\nAls Nächstes wartet **„Goldstandard und Bretton Woods vergleichen“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "29a950cb-bfe9-5059-8864-e840d27366fa",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "29a950cb-bfe9-5059-8864-e840d27366fa",
+      "expectedStateVersion": 24,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "29a950cb-bfe9-5059-8864-e840d27366fa",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 24.6
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Goldstandard und Bretton Woods vergleichen\n\nZwei Szenen, die sich ähneln:\n\n- **September 1931:** Viele Anleger wollen für ihre Pfund Gold haben, und der Goldvorrat Großbritanniens schrumpft.\n- **August 1971:** Andere Länder wollen für ihre Dollar Gold haben.\n\nBeide Male endet der Umtausch in Gold. Am Ende sollst du erklären können, warum, und die beiden Systeme dahinter vergleichen: wie die Wechselkurse festlagen, wie Defizite ausgeglichen werden sollten und wie viel Spielraum die Geldpolitik hatte.\n\n**Zum Einstieg, mit erfundenen Zahlen:** Im Goldstandard ist eine Krone 2 Gramm Gold wert und ein Gulden 0,5 Gramm. Die Zentralbanken tauschen ihr Geld zu diesen Werten in Gold um. Am Markt bekommst du eine Krone aber schon für 3 Gulden.\n\n**Was würdest du als Händler tun, und was passiert dadurch mit dem Kurs?** Transport- und Handelskosten lassen wir weg.\n\nEin erster Gedanke reicht. Wenn dir das Thema neu ist, sag es einfach, dann erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7d632b0b-60b8-5c33-8094-ef1569b313dc"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde für 3 Gulden eine Krone kaufen, sie bei der Zentralbank in 2 g Gold tauschen und das Gold bei der anderen Zentralbank für 4 Gulden abgeben (2 g : 0,5 g), also 1 Gulden Gewinn. Weil das viele machen, steigt die Nachfrage nach Kronen und der Kurs klettert bis etwa 4 Gulden je Krone, wo sich das Geschäft nicht mehr lohnt.",
+   "coach": [
+    "Genau richtig, samt Rechnung und Begründung: Das Tauschgeschäft hält den Marktkurs nahe bei dem Verhältnis, das die Goldwerte vorgeben. Keine Stelle muss den Kurs direkt festsetzen, es genügt, dass die Zentralbanken zum festen Preis Gold tauschen.\n\n**Bretton Woods (1944)** war anders gebaut:\n\n- Nur der Dollar hing direkt am Gold (35 Dollar je Feinunze), und in Gold tauschen konnten ihn nur ausländische Währungsbehörden.\n- Die anderen Länder legten einen **Leitkurs** zum Dollar fest.\n- Der Marktkurs durfte um höchstens 1 % davon abweichen.\n\n**Jetzt du (erfundene Zahlen):** Der Leitkurs ist 6 Kronen je Dollar. Viele wollen Dollar loswerden und Kronen haben, und der Kurs fällt an den Rand des erlaubten Bandes.\n\n1. Bei welchem Kurs ist dieser Rand erreicht?\n2. Was muss die Zentralbank des Kronenlandes dann tun, und was passiert dabei mit der Menge an Kronen im Umlauf?\n3. Worin unterscheidet sich das davon, wie der Kurs in deinem Goldbeispiel gehalten wurde?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Der Kurs steht in Kronen je Dollar. Wenn der Dollar schwächer wird, bekommt man weniger Kronen für ihn. Der Rand liegt also bei 6 − 1 % · 6 = 6 − 0,06 = **5,94 Kronen je Dollar**.\n\n2. Die Zentralbank muss die Dollar, die niemand haben will, selbst kaufen und mit Kronen bezahlen. Dadurch steigt die Nachfrage nach Dollar und der Kurs fällt nicht weiter. Weil sie dafür neue Kronen ausgibt, **steigt die Menge an Kronen im Umlauf**, und ihre Dollarreserven wachsen. Ich denke, das kann auch die Preise nach oben treiben.\n\n3. Im Goldbeispiel haben Händler den Kurs durch ihr eigenes Gewinninteresse zurückgedrängt, und die Zentralbanken haben nur zum festen Preis Gold getauscht. Hier muss die Zentralbank selbst am Devisenmarkt eingreifen, und zwar mit Dollar, nicht mit Gold.",
+   "coach": [
+    "Alle drei Antworten stimmen: die Grenze, der Ankauf der Dollar mit neuen Kronen und der Unterschied zum Goldbeispiel. Auch dein Zusatz zu den Preisen passt: Bleibt das zusätzliche Geld im Umlauf, kann die Nachfrage steigen und mit ihr das Preisniveau. Merk dir das, es wird für das Ende von Bretton Woods noch wichtig.\n\n**Als Nächstes: Was passiert bei einem Defizit?**\n\nStell dir ein Land vor, das dauerhaft mehr ins Ausland zahlt, als es von dort einnimmt, auch nach Berücksichtigung privater Kredite und Geldanlagen. Gleichzeitig sind dort viele Menschen arbeitslos. Die Regierung möchte, dass die Zentralbank die Zinsen senkt.\n\n1. **Goldstandard:** Wie soll sich das Defizit ausgleichen? Beschreibe die Kette Schritt für Schritt, vom Gold bis zum Export.\n2. **Bretton Woods:** Welche Möglichkeiten hat das Land hier?\n3. **Geldpolitik:** In welchem System kann die Zentralbank die Zinsen eher senken, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Goldstandard**\n\nDas Land zahlt mehr ins Ausland, als es einnimmt, also fließt Gold ab. Weil die Geldmenge ans Gold gebunden ist, sinkt sie, und die Zinsen steigen. Dadurch wird weniger investiert und gekauft, sodass Preise und Löhne sinken (oder langsamer steigen als im Ausland). Die eigenen Waren werden im Ausland billiger und die Exporte steigen. Gleichzeitig werden Importe relativ teurer und gehen zurück, bis das Defizit verschwindet. Die Arbeitslosigkeit steigt dabei aber vermutlich erst einmal noch, vor allem wenn die Löhne nicht schnell sinken.\n\n**2. Bretton Woods**\n\n- Kurzfristig verkauft die Zentralbank Dollar aus ihren Reserven und kauft die eigene Währung, damit der Kurs im Band bleibt. Das geht nur, solange die Reserven reichen.\n- Sie kann sich Geld beim IWF leihen.\n- Sie kann mit höheren Zinsen oder die Regierung mit weniger Ausgaben die Nachfrage und damit die Importe bremsen.\n- Sie kann den Kapitalverkehr beschränken, damit nicht so viel Geld ins Ausland abfließt.\n- Wenn das Ungleichgewicht dauerhaft ist, kann sie den Leitkurs ändern, also abwerten. Dann werden Exporte billiger und Importe teurer.\n\n**3. Geldpolitik**\n\nEher in Bretton Woods. Im Goldstandard würde eine Zinssenkung noch mehr Geld und damit Gold aus dem Land treiben, und die Zentralbank muss den Goldumtausch sichern. In Bretton Woods kann man mit Kapitalverkehrskontrollen den Abfluss bremsen und notfalls abwerten. Frei ist die Zentralbank aber auch dort nicht: Bei einem Defizit kosten niedrigere Zinsen zusätzlich Reserven, solange der Leitkurs gehalten werden soll.",
+   "coach": [
+    "Das sitzt: Du hast die Kette im Goldstandard vollständig, die Möglichkeiten in Bretton Woods und den Unterschied beim Spielraum. Stark ist auch dein letzter Satz: Kontrollen und Abwertung verschaffen Luft, machen die Zentralbank aber nicht frei.\n\n**Jetzt zurück zu den beiden Szenen vom Anfang.** Erkläre mit den Regeln der Systeme, warum sie jeweils aufgegeben wurden.\n\n**Großbritannien 1931**\nIn der Weltwirtschaftskrise ist die Arbeitslosigkeit sehr hoch. Anleger zweifeln am Pfund und verlangen Gold.\n1. Was hätte die Zentralbank nach den Regeln des Goldstandards tun müssen, und warum hat Großbritannien stattdessen den Goldumtausch beendet?\n\n**Das Ende von Bretton Woods, 1971 bis 1973**\nÜber Jahre sind viele Dollar ins Ausland geflossen. Ausländische Zentralbanken halten schließlich mehr Dollar, als die USA zu 35 Dollar je Feinunze in Gold einlösen können. Im August 1971 setzen die USA den Umtausch aus. Danach werden neue Leitkurse vereinbart, aber im März 1973 geben wichtige Länder ihre Kurse frei.\n\n2. Warum ist dieser Dollarbestand für das System ein Problem, und warum setzen die USA den Umtausch aus?\n3. Warum geben Länder wie die Bundesrepublik, deren Währung unter Aufwertungsdruck steht, 1973 den festen Kurs auf, obwohl es nun gar nicht mehr um Gold geht? Dein Gedanke von vorhin zu den Preisen hilft dir dabei."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Großbritannien 1931**\n\n1. Nach den Regeln hätte die Bank of England die Zinsen kräftig erhöhen müssen. Dann wäre es attraktiver geworden, Geld in Pfund zu halten, und der Goldabfluss wäre gebremst worden. Außerdem hätten Geldmenge, Preise und Löhne sinken müssen. Bei der ohnehin sehr hohen Arbeitslosigkeit hätte das die Krise noch verschärft, weil noch weniger investiert und gekauft worden wäre. Deshalb haben wohl auch die Anleger nicht geglaubt, dass die Regierung das durchhält, und erst recht Gold verlangt. Weil der Goldvorrat schrumpfte, hat Großbritannien den Umtausch beendet. Danach konnte das Pfund abwerten und die Zentralbank die Zinsen senken.\n\n**Ende von Bretton Woods**\n\n2. Das System beruht darauf, dass man dem Versprechen „35 Dollar = 1 Feinunze“ glaubt. Wenn im Ausland mehr Dollar liegen, als Gold zum Umtausch da ist, können nicht alle bedient werden. Wer das befürchtet, will möglichst früh tauschen, sodass es wie bei einem Ansturm auf eine Bank wird. Um das Vertrauen zu halten, hätten die USA die Zinsen erhöhen und weniger ausgeben müssen, damit weniger Dollar abfließen. Das wollten sie vermutlich nicht, wegen der Arbeitsplätze im eigenen Land und ihrer hohen Ausgaben (ich glaube auch wegen des Vietnamkriegs). Also haben sie den Umtausch ausgesetzt.\n\n3. Auch ohne Gold gilt noch der Leitkurs. Wenn viele Dollar loswerden und D-Mark haben wollen, muss die Bundesbank die Dollar kaufen und mit neuen D-Mark bezahlen. Dadurch steigt die Geldmenge, was die Preise nach oben treiben kann. Sie importiert also sozusagen Inflation und kann die Geldmenge nicht selbst steuern. Weil die Leute weitere Aufwertungen erwarten, kommen immer mehr Dollar. Mit der Freigabe 1973 muss die Bundesbank nicht mehr kaufen. Die D-Mark wertet auf, und die Geldpolitik kann sich wieder um die Preise im eigenen Land kümmern.\n\n**Gemeinsam** ist beiden Fällen, dass der feste Kurs etwas verlangt hätte, was im Inland nicht gewollt war: 1931 in Großbritannien noch mehr Arbeitslosigkeit, 1973 in der Bundesrepublik mehr Inflation.",
+   "coach": [
+    "Richtig, auch bei den beiden historischen Fällen. **„Goldstandard und Bretton Woods vergleichen“ ist damit geschafft und gespeichert.**\n\n- **Vergleich:** Du hast selbst erklärt, wie die Kurse in beiden Systemen gehalten wurden, wie sich Defizite ausgleichen sollten und warum die Geldpolitik im Goldstandard enger gebunden war.\n- **1931:** Du hast nicht beim schrumpfenden Goldvorrat aufgehört, sondern gezeigt, warum die Verteidigung unglaubwürdig war: Höhere Zinsen hätten die Arbeitslosigkeit verschärft.\n- **1971 bis 1973:** Du hast die Vertrauenskrise des Dollars und die importierte Inflation sauber getrennt. Mit dem Vietnamkrieg liegst du richtig, er gehörte zu den hohen Ausgaben der USA.\n\nDein Schlusssatz, dass der feste Kurs im Inland etwas Ungewolltes verlangt hätte, führt direkt zum nächsten Thema, **„Das währungspolitische Trilemma anwenden“**.\n\nVorher ist in dieser Einheit noch **1 Lernkarte fällig**. Ich schlage vor, mit ihr anzufangen und danach zum Trilemma zu gehen. Ist das für dich in Ordnung, oder hast du noch Fragen zu Goldstandard und Bretton Woods?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg bei Goldstandard und Bretton Woods ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls die jetzige Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist. Dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "45bd0edd-3d4e-55f1-88bf-407c4706e860"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "53c86278-48aa-5027-b399-10e08f6e8cf9",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 26,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Karte durch. Weiter.",
+   "coach": [
+    "Dein aktives Lernziel: Das währungspolitische Trilemma anwenden\n\nDarin geht es um eine Frage, vor der Zentralbanken wirklich stehen: **Kann ein Land seinen Wechselkurs festhalten und trotzdem mit seinem Zins eine Krise im eigenen Land bekämpfen?**\n\nNimm das erfundene Land Marland:\n\n- Die Zentralbank hält den Kurs fest: 1 Krone = 0,20 Euro.\n- Geld darf frei über die Grenze.\n- In Marland und im Euroraum liegt der Zins bei 3 %.\n\nNun steigt in Marland die Arbeitslosigkeit, und die Zentralbank senkt den Zins auf 1 %, damit Betriebe wieder investieren.\n\n**Was glaubst du: Geht das gut?** Überlege, was eine Anlegerin mit 1 000 000 Kronen jetzt tut und was das für die Zentralbank bedeutet. Nimm an, dass beide Anlagen gleich riskant sind, der Umtausch nichts kostet und sie mit einem unveränderten Kurs rechnet.\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "45bd0edd-3d4e-55f1-88bf-407c4706e860"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Das geht nicht lange gut. Die Anlegerin tauscht ihre 1 000 000 Kronen in Euro, weil sie dort 3 % statt 1 % bekommt, und wenn das viele tun, muss die Zentralbank Kronen mit ihren Euro-Reserven zurückkaufen, um den Kurs von 0,20 Euro zu halten, bis die Reserven knapp werden oder sie den Zins wieder anheben muss.",
+   "coach": [
+    "**Deine Vermutung stimmt, und die Wirkungskette auch:** Zinsunterschied → Kronen werden in Euro getauscht → die Zentralbank kauft Kronen mit Reserven → die Reserven schrumpfen. Sie können den Zinsunterschied nicht beseitigen, sondern nur Zeit kaufen.\n\nDahinter steckt das **währungspolitische Trilemma**: Freier Kapitalverkehr, ein fester Wechselkurs und eine eigene Geldpolitik (ein Zins, der sich nach der Lage im eigenen Land richtet) sind dauerhaft nie alle drei zugleich zu haben, höchstens zwei.\n\nJetzt wendest du das selbst an.\n\n### Drei Länder und ihr Verzicht\n\nAlle drei Länder und Zahlen sind erfunden. Vergleiche gleich riskante Anlagen ohne Umtauschkosten. Solange ein Land seinen Kurs hält, erwarten die Anleger im Modell, dass er gleich bleibt.\n\n| Land | Wechselkurs | Geld über die Grenze | Zins der Zentralbank |\n|---|---|---|---|\n| Norvik | seit Jahren fest zum Euro | ohne Beschränkung | folgt jeder Änderung im Euroraum, auch wenn in Norvik die Arbeitslosigkeit steigt |\n| Pelago | seit Jahren fest zum Dollar | Anlagen im Ausland nur mit Genehmigung, die selten erteilt wird | 2 % wegen der schwachen Wirtschaft im Inland, in den USA sind es im Modell 5 % |\n| Ostrand | frei schwankend, ohne verteidigten Leitkurs oder Band | ohne Beschränkung | richtet sich nach Preisen und Arbeitslosigkeit in Ostrand |\n\n**a)** Bestimme für jedes Land, welches der drei Ziele es aufgegeben hat. Belege es mit der Tabelle.\n\n**b)** Pelago schafft die Genehmigungen ab. Kurs und Zins sollen bleiben, wie sie sind. Die Anlagen bringen jeweils den in der Tabelle angegebenen Jahreszins. Berechne, wie viel mehr Zinsen im Jahr eine Anlage im Wert von 10 Millionen Dollar in den USA bringt. Erkläre dann in einer Wirkungskette, warum Pelago seinen Plan bei anhaltendem Abfluss ohne neue Devisen nicht dauerhaft durchhalten kann.\n\n**c)** Die Regierung von Norvik sagt: „Wir haben alle drei Ziele erreicht. Schließlich beschließt unsere eigene Zentralbank jeden Monat selbst über den Zins.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Ein Jahr später hält Ostrand seinen Kurs fest bei 0,90 Dollar je Einheit seiner Währung. Das Geld ist weiter frei. Die Arbeitslosigkeit steigt stark. Eine Zinssenkung würde den Zins deutlich unter den für Dollaranlagen drücken. Erschließe, warum die Zentralbank darauf verzichtet. Nenne zwei Wege, auf denen sie den Zins doch senken könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Norvik** hat die **eigene Geldpolitik** aufgegeben. Der Kurs ist fest und das Geld frei, und der Zins folgt jeder Änderung im Euroraum, auch wenn die Arbeitslosigkeit in Norvik steigt.\n- **Pelago** hat den **freien Kapitalverkehr** aufgegeben. Der Kurs ist fest und der Zins (2 %) richtet sich nach der Lage im Inland, aber Anlagen im Ausland werden selten genehmigt.\n- **Ostrand** hat den **festen Wechselkurs** aufgegeben. Das Geld ist frei und der Zins richtet sich nach Preisen und Arbeitslosigkeit im Land, aber der Kurs schwankt frei.\n\n**b)**\nUSA: 10 000 000 $ · 0,05 = 500 000 $\nPelago: 10 000 000 $ · 0,02 = 200 000 $\nUnterschied: **300 000 $ mehr im Jahr** (Probe: 3 Prozentpunkte von 10 Mio. sind 300 000). Das gilt, weil der Kurs als unverändert erwartet wird.\n\nWirkungskette: Genehmigungen fallen weg → Anleger tauschen Pelagos Währung in Dollar, um 5 % statt 2 % zu bekommen → die Währung gerät unter Abwertungsdruck → die Zentralbank muss sie mit Dollar aus ihren Reserven zurückkaufen → die Reserven sind begrenzt und schrumpfen → ohne neue Devisen kann sie den Kurs irgendwann nicht mehr halten. Dann muss sie den Zins anheben, den Kurs freigeben oder abwerten, oder wieder Kontrollen einführen.\n\n**c)** Die Regierung verwechselt „selbst beschließen“ mit „eigenständig entscheiden können“. Die Zentralbank stimmt zwar jeden Monat ab, aber wenn sie den Kurs bei freiem Geld halten will, muss sie den Euro-Zins nachmachen. Eine eigene Geldpolitik wäre ein Zins, der sich nach Norviks Lage richtet, und genau das passiert laut Tabelle nicht. Norvik hat also nur zwei der drei Ziele.\n\n**d)** Sie verzichtet darauf, weil bei einer Zinssenkung Dollaranlagen deutlich mehr bringen würden. Dann fließt Geld ab, die Währung gerät unter Druck, die Zentralbank verliert Reserven und kann die 0,90 Dollar nicht halten. Der feste Kurs ist ihr hier wichtiger als die Hilfe gegen die Arbeitslosigkeit.\n\nZwei Wege zur Zinssenkung:\n1. Den **Kapitalverkehr beschränken**, also z. B. Auslandsanlagen genehmigungspflichtig machen. Dann kann der Kurs fest bleiben.\n2. Den **festen Kurs aufgeben** und die Währung wieder frei schwanken lassen. Dann bleibt das Geld frei, aber die Währung wertet wahrscheinlich ab, und Importe werden teurer.",
+   "coach": [
+    "**Sehr stark, alle vier Teile stimmen.**\n\n- **a)** Alle drei Länder sind richtig zugeordnet und mit der Tabelle belegt.\n- **b)** Die 300 000 $ stimmen, und deine Wirkungskette ist vollständig. Du hast auch die Bedingung „ohne neue Devisen“ beachtet.\n- **c)** Du hast den Denkfehler genau getroffen: Ein eigener Beschluss ist noch kein eigener Spielraum.\n- **d)** Beide Auswege sind richtig, jeweils mit dem Ziel, das dafür weichen muss.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Das währungspolitische Trilemma anwenden“**. Es ist als gemeistert gespeichert.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte** fällig. Danach folgt das Thema **„Eine Währungskrise erklären“**.\n\nIst es okay, wenn wir so weitermachen, oder möchtest du noch bei Fragen zum Trilemma bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7d632b0b-60b8-5c33-8094-ef1569b313dc",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "45bd0edd-3d4e-55f1-88bf-407c4706e860",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "45bd0edd-3d4e-55f1-88bf-407c4706e860",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist. Dann geht es mit **„Eine Währungskrise erklären“** los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "53c86278-48aa-5027-b399-10e08f6e8cf9",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 28,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "45bd0edd-3d4e-55f1-88bf-407c4706e860",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "45bd0edd-3d4e-55f1-88bf-407c4706e860",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich bin mit der Karte durch, weiter.",
+   "coach": [
+    "Dein aktives Lernziel: Eine Währungskrise erklären\n\nDu weißt schon, dass Reserven nur Zeit kaufen. Jetzt geht es darum, wie Anleger diese Zeit drastisch verkürzen können.\n\nNimm das erfundene Land Sorland:\n\n- Es hält den Kurs bei 0,80 Euro je Soral, und Geld darf frei über die Grenze.\n- Die Wirtschaft schrumpft, und viele verlieren ihre Arbeit.\n- Niedrige Zinsen würden helfen, aber der feste Kurs verlangt hohe.\n\nEin Fonds vermutet, dass Sorland den Kurs nicht durchhält. Er **leiht** sich 100 Millionen Soral für einen Monat und tauscht sie sofort in 80 Millionen Euro. Nach dem Monat muss er 101 Millionen Soral zurückzahlen (also mit 1 % Zinsen) und kauft sie dafür mit Euro.\n\n**Was passiert mit dem Fonds,**\n1. wenn der Kurs bei 0,80 bleibt,\n2. wenn der Kurs auf 0,72 fällt?\n\nRechne beides aus. **Und was vermutest du:** Was geschieht, wenn viele Anleger gleichzeitig so handeln?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "45bd0edd-3d4e-55f1-88bf-407c4706e860",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "887a6766-ba8a-5681-a668-19f3084e3c05"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "45bd0edd-3d4e-55f1-88bf-407c4706e860",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kurs bleibt bei 0,80 €:**\n101 Mio. Soral · 0,80 = 80,8 Mio. €\n80 Mio. € − 80,8 Mio. € = **0,8 Mio. € Verlust** (das sind gerade die Zinsen von 1 Mio. Soral).\n\n**2. Kurs fällt auf 0,72 €:**\n101 Mio. Soral · 0,72 = 72,72 Mio. €\n80 Mio. € − 72,72 Mio. € = **7,28 Mio. € Gewinn**\n\nZinsen, die der Fonds in dem Monat vielleicht auf seine Euro bekommt, habe ich weggelassen.\n\n**Vermutung:** Der Fonds kann wenig verlieren, aber viel gewinnen, deshalb machen wahrscheinlich viele mit. Dann verkaufen alle gleichzeitig Soral, und die Zentralbank muss sie mit Reserven aufkaufen oder die Zinsen stark erhöhen, was die Wirtschaft noch mehr abwürgt. Irgendwann gibt sie den Kurs auf, und die Erwartung der Anleger hat sich selbst erfüllt.",
+   "coach": [
+    "**Beide Rechnungen stimmen,** und du hast richtig mitgedacht: Die Zinsen auf die Euro lässt das Modell tatsächlich weg.\n\nAuch deine Vermutung trifft den Kern. Weil wenig Verlust viel möglichem Gewinn gegenübersteht, lohnt sich die Wette. Verkaufen viele zugleich eine Währung, weil sie deren Abwertung erwarten, heißt das **spekulativer Angriff**.\n\nWie sich so ein Angriff hochschaukelt und was die Zentralbank dagegen ausrichten kann, untersuchst du jetzt selbst.\n\n### Vier Tage in Velmar\n\nAlle Angaben sind erfundene Modelldaten. Velmar hält seinen Kurs bei 0,40 Euro je Lun. Die Zentralbank hat am Dienstagmorgen 24 Milliarden Euro Reserven. Am Montag wurde bekannt, dass die Arbeitslosigkeit stark gestiegen ist. Weitere Nachrichten zur Wirtschaft gab es in dieser Woche nicht. Die Zentralbank kauft alle Lun auf, die beim festen Kurs zu viel angeboten werden, und meldet jeden Abend ihre Reserven.\n\n| Tag | gekaufte Lun in Milliarden |\n|---|---|\n| Dienstag | 5 |\n| Mittwoch | 15 |\n| Donnerstag | 25 |\n\n**a)** Berechne die Reserven am Abend jedes Tages. Berechne, wie viele Lun die Zentralbank am Freitag noch kaufen kann.\n\n**b)** Erkläre, warum die Verkäufe jeden Tag wuchsen, obwohl es keine neuen Nachrichten zur Wirtschaft gab.\n\n**c)** Ein Minister sagt: „Für jeden Euro bekommen wir Lun im gleichen Wert. Wir verlieren also nichts und können beliebig lange so weitermachen.“ Finde zwei Denkfehler. Nimm dazu an, dass der Kurs danach auf 0,30 fällt. Berechne, wie viele Euro die bis Donnerstag gekaufte Menge Lun dann gekostet hätte, und vergleiche mit dem, was die Zentralbank wirklich gezahlt hat.\n\n**d)** Jetzt rückwärts: Das Nachbarland Ostmar hatte gleich hohe Reserven und ebenfalls einen festen Kurs. Nach einem Tag mit hohen Verkäufen erhöhte es den Zins von 5 % auf 9 %. Die Verkäufe hörten auf, und der Kurs hielt. Erschließe, worin sich die Lage in Ostmar von der in Velmar unterschieden haben könnte. Erkläre, warum die Zinserhöhung dort wirkte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "45bd0edd-3d4e-55f1-88bf-407c4706e860",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Jeder Lun kostet die Zentralbank 0,40 €.\n\n| Abend | gezahlt | Reserven |\n|---|---|---|\n| Dienstag | 5 · 0,40 = 2 Mrd. € | 24 − 2 = **22 Mrd. €** |\n| Mittwoch | 15 · 0,40 = 6 Mrd. € | 22 − 6 = **16 Mrd. €** |\n| Donnerstag | 25 · 0,40 = 10 Mrd. € | 16 − 10 = **6 Mrd. €** |\n\nAm Freitag kann sie noch 6 Mrd. € : 0,40 = **15 Mrd. Lun** kaufen. Das ist weniger als am Donnerstag angeboten wurde (25 Mrd.).\n\n**b)** Am Montag wurde die hohe Arbeitslosigkeit bekannt. Dadurch zweifeln Anleger, ob die Zentralbank die für den festen Kurs nötigen hohen Zinsen durchhält, und die ersten verkaufen. Jeden Abend sehen dann alle, dass die Reserven geschrumpft sind. Damit wird eine Abwertung wahrscheinlicher, und noch mehr Leute verkaufen, um vorher rauszukommen. Die neue Information ist also nicht die Wirtschaftslage, sondern der Reservenstand, also die Folge der Verkäufe der anderen. So schaukelt sich der Angriff selbst hoch.\n\n**c)**\n- **1. Denkfehler:** „Gleicher Wert“ gilt nur, solange der Kurs 0,40 ist. Bis Donnerstag wurden 5 + 15 + 25 = 45 Mrd. Lun für 45 · 0,40 = 18 Mrd. € gekauft. Bei 0,30 hätten sie nur 45 · 0,30 = 13,5 Mrd. € gekostet. Die Zentralbank hat also **4,5 Mrd. € mehr** gezahlt, als die Lun dann wert sind.\n- **2. Denkfehler:** „Beliebig lange“ geht nicht, weil sie mit Euro zahlt und die nicht selbst schaffen kann. Von 24 Mrd. sind nur noch 6 Mrd. übrig. Mit Lun in der Kasse kann sie den Lun nicht stützen.\n\n**d)** Ostmar ging es wahrscheinlich wirtschaftlich besser, zum Beispiel mit niedriger Arbeitslosigkeit und wachsender Wirtschaft. Dann kann es 9 % eine Weile aushalten, und die Anleger glauben, dass die Zentralbank dabei bleibt.\n\nDie Erhöhung wirkt, weil Anlagen in Ostmar nun mehr bringen und es teurer wird, sich die Währung für eine Wette zu leihen. Wenn kaum jemand mit einer Abwertung rechnet, reicht das, um Halten attraktiver zu machen als Verkaufen. In Velmar wäre dieselbe Erhöhung wohl weniger glaubwürdig, weil sie die Arbeitslosigkeit noch verschärft und die Anleger damit rechnen könnten, dass sie bald zurückgenommen wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig und sehr gut begründet.**\n\n- **a)** Die Reserven (22, 16 und 6 Mrd. €) und die 15 Mrd. Lun für Freitag stimmen.\n- **b)** Du hast den entscheidenden Punkt erkannt: Neu ist nicht die Wirtschaftslage, sondern der sinkende Reservenstand. So verstärkt sich der Angriff selbst.\n- **c)** Beide Denkfehler sitzen: Der Wert gilt nur beim alten Kurs (4,5 Mrd. € Unterschied), und Euro kann Velmar nicht selbst schaffen.\n- **d)** Deine Erklärung ist schlüssig: Eine Zinserhöhung wirkt vor allem, wenn man dem Land zutraut, sie durchzuhalten.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Eine Währungskrise erklären“**. Es ist als gemeistert gespeichert.\n\nAls Nächstes steht die Prüfung **„Das Pfund im September 1992“** an (maximal 12 Punkte). Sie läuft wie eine Klausur: Du bekommst alle Aufgaben auf einmal und gibst deine Lösung einmal vollständig ab, ohne Hilfen zwischendurch.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Währungskrise klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "45bd0edd-3d4e-55f1-88bf-407c4706e860",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "45bd0edd-3d4e-55f1-88bf-407c4706e860",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4883f730-29e1-5f28-beb6-8792ec272fa6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4883f730-29e1-5f28-beb6-8792ec272fa6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Pfund im September 1992\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Aufgaben selbstständig und schick mir deine vollständige Lösung in einer Abgabe.\n\n---\n\n### Die Lage im Sommer 1992\nGroßbritannien nimmt am Wechselkursmechanismus des Europäischen Währungssystems teil. Dort halten die Länder ihre Kurse in festen Bändern. Ein Pfund darf nicht weniger als 2,7780 D-Mark (DM) kosten. Die Leitkurse können die Länder nur gemeinsam ändern. Die britische Regierung hat eine Abwertung öffentlich ausgeschlossen. Geld darf frei über die Grenze.\nDie britische Wirtschaft ist schwach, und die Arbeitslosigkeit steigt. Viele Haushalte zahlen Hauskredite ab, deren Zins sich schnell anpasst. In Deutschland steigen nach der Wiedervereinigung die Preise. Die Bundesbank hält deshalb die Zinsen hoch.\n\n### Die Tage im September 1992\nDer Mindestleihsatz ist ein Kreditzins der britischen Zentralbank, der Bank of England. Er ist als Zins für ein ganzes Jahr angegeben. Damals entschied die britische Regierung über die Zinspolitik. Die Bank of England setzte ihre Entscheidungen um.\n\n| Zeitpunkt | Ereignis |\n|---|---|\n| 15. September, Schluss | 2,7812 DM je Pfund |\n| 16. September, im Lauf des Tages | Das Pfund erreicht die Untergrenze. Die Bank of England verkauft Devisen im Wert von rund 22 Milliarden US-Dollar und kauft dafür Pfund. |\n| 16. September, am Vormittag | Der Mindestleihsatz steigt von 10 % auf 12 %. |\n| 16. September, am Nachmittag | Für den nächsten Tag werden 15 % angekündigt. |\n| 16. September, am Abend | Die Regierung setzt die Teilnahme am Wechselkursmechanismus aus. Die 15 % nimmt sie zurück, bevor sie gelten. |\n| 16. September, Schluss | 2,7784 DM je Pfund |\n| 17. September, am Morgen | Der Mindestleihsatz sinkt auf 10 %. |\n| 18. September, Schluss | 2,6100 DM je Pfund |\n\n### Aufgaben\n**A.** Bestimme mit dem Trilemma, auf welches der drei Ziele Großbritannien vor dem 16. September verzichtete und auf welches ab dem 17. September. Belege beides mit je einer Angabe aus dem Material. Erkläre dann, warum Großbritannien im Sommer 1992 seinen Zins nicht dauerhaft weit unter den deutschen senken konnte, solange der Kurs gebunden und der Kapitalverkehr frei war. Prüfe, ob die Einigung auf einen neuen Leitkurs allein diesen Zinsspielraum dauerhaft geschaffen hätte.\n\n**B.** Der Schlusskurs änderte sich vom 15. September zum 16. September kaum. Erschließe aus diesem Kurs und den Devisenverkäufen, was am 16. September mit Angebot und Nachfrage nach Pfund los war. Erkläre dann in mindestens drei Schritten, wie es zu dem Angriff auf das Pfund kam. Beginne bei der Lage in Großbritannien. Gib außerdem an, warum die Bank of England ihre Pfundkäufe nicht beliebig lange fortsetzen konnte.\n\n**C.** Jemand behauptet: „Die Regierung hätte die 15 % nur in Kraft setzen müssen. Dann hätte es sich für niemanden mehr gelohnt, Pfund zu verkaufen. Denn 15 % Zinsen sind mehr als der Verlust, den das Pfund bis zum 18. September machte.“ Berechne, um wie viel Prozent der Kurs vom Schluss am 15. September bis zum Schluss am 18. September fiel. Nimm dann im Modell an, dass sich jemand für diese drei Tage Pfund zu einem Zins von 15 % im Jahr leiht. Berechne, wie viel Prozent Zinsen er für die drei Tage zahlt. Rechne den Jahreszins zeitanteilig mit 365 Tagen um. Beurteile danach, ob die Begründung die Behauptung stützt. Nenne außerdem eine mögliche Folge dieses Zinssatzes für Haushalte oder Betriebe in Großbritannien.\n\n**D.** Ein Land hat eine schwache Wirtschaft und steigende Arbeitslosigkeit. Es will einen festen Kurs. Auch wenn du private Geldanlagen und Kredite über die Grenze mitzählst, bleibt vor dem Einsatz von Reserven dauerhaft eine Lücke im Zahlungsverkehr mit dem Ausland. Dieses Ungleichgewicht ist grundlegend. Zwei Stimmen streiten.\n- Stimme Eins: „Das Land braucht eine harte Bindung wie im Goldstandard. Dann weiß jeder, woran er ist.“\n- Stimme Zwei: „Das Land braucht Regeln wie im System von Bretton Woods. Die passen besser zu einer Krise.“\n\nZwei Fälle zeigen, warum eine Bindung aufgegeben wurde.\n- Fall 1931: In Großbritannien sind sehr viele Menschen arbeitslos. Anleger verlangen für ihre Pfund Gold. Im September beendet die Regierung den Umtausch.\n- Fall 1971: Ausländische Zentralbanken besitzen sehr viele Dollar. Im August setzen die USA den Umtausch in Gold aus. Im März 1973 geben wichtige Länder ihre Kurse frei.\n\nVergleiche, wie in den beiden Systemen die Wechselkurse festgelegt wurden, wie das Land sein Defizit ausgleichen sollte und wie frei es seinen Zins wählen konnte. Erkläre dann, warum Großbritannien 1931 die Goldbindung des Pfunds aufgab und warum die USA 1971 die Goldeinlösung des Dollars aussetzten. Entscheide zum Schluss, welcher Stimme du eher zustimmst, und begründe das mit einem Unterschied aus deinem Vergleich."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4883f730-29e1-5f28-beb6-8792ec272fa6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Trilemma**\n\n- **Vor dem 16. September** verzichtete Großbritannien auf die **eigene Geldpolitik**. Der Kurs war gebunden (mindestens 2,7780 DM je Pfund), und Geld durfte frei über die Grenze.\n- **Ab dem 17. September** verzichtete es auf den **festen Wechselkurs**. Die Teilnahme am Wechselkursmechanismus war ausgesetzt, und der Kurs fiel bis zum 18. auf 2,6100 DM, also klar unter die alte Grenze. Der Zins sank auf 10 %.\n\n**Warum kein viel niedrigerer Zins als in Deutschland?** Niedrigerer britischer Zins → Anleger tauschen Pfund in DM → das Pfund gerät an die Untergrenze → die Bank of England muss Pfund mit Devisen kaufen → die Reserven sind begrenzt → sie muss den Zins anheben oder den Kurs aufgeben.\n\n**Neuer Leitkurs:** Das allein hätte keinen dauerhaften Spielraum geschaffen. Der Kurs wäre danach wieder gebunden und das Geld weiter frei, also gilt dasselbe Trilemma. Wenn die Anleger den neuen Kurs für sicher halten, kann der Druck vorübergehend nachlassen. Liegt der britische Zins aber wieder weit unter dem deutschen, fließt erneut Geld ab.\n\n**B. Der Angriff**\n\nDer Kurs sank nur von 2,7812 auf 2,7784 DM, liegt damit aber fast genau auf der Untergrenze. Gleichzeitig kaufte die Bank of England für rund 22 Mrd. $ Pfund. Also war das **Angebot an Pfund viel größer als die private Nachfrage**. Der Kurs hielt nur, weil die Bank den Überschuss aufkaufte. Ohne diese Käufe wäre er wahrscheinlich deutlich gefallen.\n\nSo kam es dazu:\n1. Die Wirtschaft ist schwach, die Arbeitslosigkeit steigt, und hohe Zinsen treffen die Haushalte mit Hauskrediten schnell.\n2. Wegen der Bindung muss der Zins trotzdem hoch bleiben, weil die Bundesbank ihre Zinsen hoch hält.\n3. Anleger zweifeln, dass die Regierung das durchhält, und erwarten eine Abwertung, obwohl sie diese ausgeschlossen hat.\n4. Sie verkaufen Pfund oder leihen sich welche und tauschen sie in DM. Verlieren können sie dabei wenig, gewinnen viel.\n5. Je mehr verkaufen, desto wahrscheinlicher wird die Abwertung, und noch mehr verkaufen. Die Zinserhöhung auf 12 % und die angekündigten 15 % nahm man der Regierung offenbar nicht ab.\n\n**Nicht beliebig lange**, weil die Bank die Pfund mit Devisen bezahlt. Diese kann sie nicht selbst schaffen. Die Reserven und auch die Kredite dafür sind begrenzt.\n\n**C. Die 15 %**\n\nKursverlust: (2,7812 − 2,6100) / 2,7812 = 0,1712 / 2,7812 ≈ **6,16 %**\n\nZinsen für drei Tage: 15 % · 3 / 365 ≈ **0,12 %**\n\nDie Begründung **stützt die Behauptung nicht**. Sie vergleicht einen Zins für ein ganzes Jahr mit einem Verlust in drei Tagen. Wer sich Pfund leiht und in DM tauscht, zahlt etwa 0,12 % Zinsen und gewinnt beim Rücktausch rund 6 %. Das lohnt sich weiterhin deutlich.\n\nOb die 15 % den Kurs trotzdem hätten halten können, zeigt die Rechnung allein nicht. Der Kurs vom 18. September gilt für den Fall, dass die Bindung schon aufgegeben ist.\n\n**Mögliche Folge:** Die Raten für Hauskredite steigen schnell, die Haushalte können weniger konsumieren, und die Arbeitslosigkeit steigt weiter.\n\n**D. Goldstandard und Bretton Woods**\n\n| | Goldstandard | Bretton Woods |\n|---|---|---|\n| Wechselkurs | jede Währung in Gold festgelegt, daraus folgen feste Kurse | feste, aber anpassbare Kurse zum Dollar mit schmalem Band; Dollar für Zentralbanken zu 35 $ je Unze in Gold einlösbar |\n| Defizit ausgleichen | Gold fließt ab → Geldmenge sinkt, Zinsen steigen → Preise und Löhne sinken → Exporte steigen | vorübergehend mit Reserven und Krediten des IWF; bei grundlegendem Ungleichgewicht Kurs ändern |\n| Zins | kaum frei, muss dem Goldabfluss folgen | etwas freier, weil Kapitalverkehrskontrollen erlaubt waren |\n\n**1931:** Viele Menschen waren arbeitslos. Um das Gold zu halten, hätte Großbritannien hohe Zinsen und sinkende Löhne gebraucht, was die Lage verschlimmert hätte. Die Anleger zweifelten daran, dass das durchgehalten wird, und tauschten Pfund in Gold. Die Goldreserven schrumpften, und die Regierung beendete den Umtausch.\n\n**1971:** Ausländische Zentralbanken besaßen sehr viele Dollar, mehr als die USA mit ihrem Gold zum festen Preis hätten einlösen können. Damit wurde zweifelhaft, ob das Einlöseversprechen hält, und es drohte ein Ansturm auf das Gold. Die USA wollten auch nicht ihre Wirtschaft mit hohen Zinsen bremsen, um das zu verhindern. Deshalb setzten sie die Einlösung aus.\n\n**Urteil:** Ich stimme eher **Stimme Zwei** zu. Das Ungleichgewicht ist grundlegend, und bei Bretton Woods darf man dann den Kurs ändern, statt das Defizit über sinkende Löhne und noch mehr Arbeitslosigkeit auszugleichen. Die Grenze ist, dass auch Bretton Woods am Ende nicht hielt. Wird eine Abwertung erwartet und zu spät vorgenommen, kann ebenfalls spekuliert werden, vor allem wenn die Kontrollen Lücken haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Zum Bestehen waren 10 nötig. Nach meiner Einschätzung beherrschst du **„Das Pfund im September 1992“**, und es ist als gemeistert gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Trilemma | 3/3 | Beide aufgegebenen Ziele sind belegt, die Wirkungskette stimmt, und du hast gezeigt, dass ein neuer Leitkurs den Konflikt nicht löst. |\n| **B** Angriff | 3/3 | Du hast aus dem ruhigen Kurs nicht auf einen ruhigen Markt geschlossen, sondern das Überangebot an Pfund erkannt. Die Kette führt sauber von der schwachen Wirtschaft zu den Verkäufen. |\n| **C** 15 % | 3/3 | Du vergleichst rund 6,2 % Kursverlust mit 0,12 % Zinsen für denselben Zeitraum und nennst eine passende Folge. |\n| **D** Währungssysteme | 3/3 | Der Vergleich deckt Kurse, Ausgleich und Zinsspielraum ab, beide historischen Entscheidungen sind erklärt, und dein Urteil stützt sich auf einen Unterschied. |\n\n**Zum Vergleich mit der Musterlösung**\n- **C:** Sie macht den Gewinn greifbar: Pro geliehenem Pfund bleiben rund 0,168 DM übrig, vor weiteren Kosten. Deine Einschränkung, dass die Rechnung nicht zeigt, ob die 15 % den Kurs gerettet hätten, steht dort auch. Am 16. September kannte niemand den späteren Kurs.\n- **D:** Auch Stimme Eins wäre vertretbar gewesen: Eine glaubwürdige Goldbindung gibt Betrieben Planungssicherheit für ihre Verträge. Dein Einwand, dass auch Bretton Woods am Ende nicht hielt, ist eine gute Ergänzung.\n\nAls nächstes Thema folgt **„Schritte der europäischen Wirtschaftsintegration erklären“**, also der Weg von Kohle und Stahl zum Euro.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4883f730-29e1-5f28-beb6-8792ec272fa6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4883f730-29e1-5f28-beb6-8792ec272fa6",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4883f730-29e1-5f28-beb6-8792ec272fa6",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "887a6766-ba8a-5681-a668-19f3084e3c05",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 23.1
+   }
+  }
+ ]
+}

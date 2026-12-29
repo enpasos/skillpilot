@@ -1,0 +1,1030 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "ffa9cee8-d1d4-5b9f-888c-9f8e36d6285e",
+ "label": "public-law-in-everyday-life",
+ "title": "Regeln des Staates im Alltag",
+ "taskId": "43d5f001-9b31-5f8e-9b63-b7c19357f665",
+ "contentSha256": "sha256:be2080b14762f2e225e717f79c01c86b3b920ec6685f1b8cb3d53a57c094c01e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 178,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/manual/walk-manual-transcript-178.json",
+   "finalSha256": "sha256:4288e3423478aa176271333e0562c07c11bb74b5fd44c7e37edbcf8c306504fe",
+   "sha256": "sha256:e16f12bcdee84b899af3588e27735bf3cb9cdd220443fe97dc8fc6312172fb43",
+   "bytes": 708864,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 148,
+   "firstGoalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 147
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+     "completed": true,
+     "turn": 149,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "61da4203-44c1-5e60-8880-5e8a64943675",
+     "completed": true,
+     "turn": 154,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 151,
+   "conversation": 29,
+   "stoppedAtGoalId": "61da4203-44c1-5e60-8880-5e8a64943675",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 152,
+   "newLearningSession": true,
+   "resumedAtGoalId": "61da4203-44c1-5e60-8880-5e8a64943675",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "43d5f001-9b31-5f8e-9b63-b7c19357f665",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e6c3a39597c244bffdef7ce5d350fa1e1a5d21ca1b19701f39a999175b5ee8a4",
+    "rubricRevision": "sha256:f9f8f94d22ef460e781ef839fd041d6cf1c2b4c8d175befd61b0ce4da8f88a21",
+    "fingerprint": "sha256:b7425e103dbcab223d1242684300563b5d178b75b4341ae97ab705c804707f61",
+    "passedAt": "2026-12-28T21:53:36.470044Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 156,
+   "taskCoverage": 1,
+   "handedInTurn": 157,
+   "evaluatedInTurn": 157,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 157,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 157,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e6c3a39597c244bffdef7ce5d350fa1e1a5d21ca1b19701f39a999175b5ee8a4",
+    "rubricRevision": "sha256:f9f8f94d22ef460e781ef839fd041d6cf1c2b4c8d175befd61b0ce4da8f88a21",
+    "fingerprint": "sha256:b7425e103dbcab223d1242684300563b5d178b75b4341ae97ab705c804707f61",
+    "passedAt": "2026-12-28T21:53:36.470044Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+   "toTitle": "Tatbestandsmerkmale bei Jugendstraftaten prüfen",
+   "to": {
+    "block": "young-people-in-court",
+    "unitId": "bbd9b1ec-82bf-5dfd-9779-25cd5a0fb99f"
+   },
+   "turn": 158,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 147,
+   "goalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 150,
+   "goalId": "61da4203-44c1-5e60-8880-5e8a64943675",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 156,
+   "goalId": "43d5f001-9b31-5f8e-9b63-b7c19357f665",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 158,
+   "goalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:51:00.699Z",
+   "endedAt": "2026-12-28T21:51:56.412Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:51:57.003Z",
+   "endedAt": "2026-12-28T21:53:52.109Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "537a6f0d-0cf9-5a80-82d6-618ec790e7a6": "Öffentlich-rechtliche Folgen jugendlichen Handelns bestimmen",
+  "61da4203-44c1-5e60-8880-5e8a64943675": "Öffentlich-rechtliche Regelungen beurteilen",
+  "43d5f001-9b31-5f8e-9b63-b7c19357f665": "Wer darf wie lange tanzen?",
+  "b44892ea-32dc-5a91-8bba-2f422af7c6e7": "Tatbestandsmerkmale bei Jugendstraftaten prüfen",
+  "mem_de_gym_economics_business_law": "Lernkarten - Verträge und Wirtschaftsrecht",
+  "d9a3db94-2629-53d0-80c6-801adc0f6641": "Rechtsfolgen von Jugendstraftaten beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.6739,
+  "learnerUsd": 0.1125,
+  "totalUsd": 0.7864
+ },
+ "startedAt": "2026-12-28T21:51:00.699Z",
+ "finishedAt": "2026-12-28T21:53:52.109Z",
+ "transcript": [
+  {
+   "index": 147,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Öffentlich-rechtliche Folgen jugendlichen Handelns bestimmen\n\nBisher ging es vor allem um Schaden und Strafe. Jetzt geht es um Regeln, die **der Staat** durchsetzt, etwa Jugendschutz oder Parkordnung. Bei einem Verstoß kann eine Behörde ein **Bußgeld** verhängen. Das heißt dann *Ordnungswidrigkeit*.\n\n**Kurz am Beispiel:** Finn (15) kauft allein am Kiosk Bier. Die Inhaberin ist unsicher, wie alt er ist, prüft es aber nicht. Frag bei jeder Handlung:\n1. **Welche Regel passt?** § 9 Jugendschutzgesetz (JuSchG): Bier darf an unter 16-Jährige nicht abgegeben werden.\n2. **Wen spricht der Wortlaut an?** „Abgeben“ tut die Inhaberin, also trifft die Pflicht sie.\n3. **Welche Folge hat das für jeden?** Sie kann ein Bußgeld bekommen (§ 28: vorsätzlich oder fahrlässig). Finn bekommt für den Kauf keines.\n\nSpricht eine Regel dagegen mit „**Wer** …“ jeden an, kommt es bei Minderjährigen auf das Alter an (§ 12 OWiG, vereinfacht): Unter 14 gibt es kein Bußgeld. Von 14 bis 17 ist es möglich, wenn die Person reif genug ist, das Unrecht einzusehen und danach zu handeln.\n\n## Jetzt du: Ein Nachmittag im Café\n\nHerr Sommer führt ein eigenes Café in der Fußgängerzone der erfundenen Modellstadt. Emil (16) und sein Bruder Ben (13) sitzen dort allein an einem Tisch. Emil bestellt einen Cocktail mit Rum. Herr Sommer ist unsicher, wie alt Emil ist. Er bringt den Cocktail trotzdem, ohne das Alter zu prüfen. Danach fahren beide Brüder mit dem Rad durch die Fußgängerzone nach Hause. Beide verstehen, warum das verboten ist, und sind reif genug, sich daran zu halten.\n\n- **§ 9 Absatz 1 Nummer 1 JuSchG:** „In Gaststätten, Verkaufsstellen oder sonst in der Öffentlichkeit dürfen […] Bier, Wein […] oder Mischungen von Bier, Wein […] mit nichtalkoholischen Getränken an Kinder und Jugendliche unter 16 Jahren […] weder abgegeben noch darf ihnen der Verzehr gestattet werden.“\n- **§ 9 Absatz 1 Nummer 2 JuSchG:** „In Gaststätten, Verkaufsstellen oder sonst in der Öffentlichkeit dürfen […] andere alkoholische Getränke […] an Kinder und Jugendliche weder abgegeben noch darf ihnen der Verzehr gestattet werden.“\n- **§ 9 Absatz 2 JuSchG:** „Absatz 1 Nummer 1 gilt nicht, wenn Jugendliche von einer personensorgeberechtigten Person begleitet werden.“\n- **§ 28 Absatz 1 JuSchG:** „Ordnungswidrig handelt, wer als Veranstalter oder Gewerbetreibender vorsätzlich oder fahrlässig […] entgegen § 9 Abs. 1 ein alkoholisches Getränk an ein Kind oder eine jugendliche Person abgibt“.\n- **Regel der Modellstadt (erfunden):** „Wer in der Fußgängerzone Rad fährt, handelt ordnungswidrig.“\n\nKinder sind hier Personen unter 14 Jahren. Jugendliche sind 14 bis 17 Jahre alt. Personensorgeberechtigt sind meist die Eltern. Ein Café ist eine Gaststätte.\n\na) Bestimme, welche Nummer von § 9 Absatz 1 für Emils Cocktail gilt. Prüfe die Merkmale und nenne die Person, die diese Regel verpflichtet.\n\nb) Ein Gast sagt: „Emil hat den Cocktail bestellt. Also bekommt er das Bußgeld.“ Finde den Denkfehler. Erkläre dann, welche Folgen der Cocktail für Herrn Sommer und für Emil haben kann.\n\nc) Erkläre für beide Brüder, ob sie für das Radfahren ein Bußgeld bekommen können.\n\nd) Jetzt rückwärts: Am Nebentisch trinkt Tessa (15) ein Radler, also Bier mit Limonade. Herr Sommer hat es ihr gebracht und dabei nicht gegen § 9 verstoßen. Erschließe, wer Tessa begleitet. Erkläre auch, warum dieselbe Begleitung bei Emils Cocktail nichts ändern würde."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 89
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "61da4203-44c1-5e60-8880-5e8a64943675"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Öffentlich-rechtliche Folgen jugendlichen Handelns bestimmen\n\nEs geht darum: Wenn Minderjährige etwas tun, welche Regel gilt, wen verpflichtet sie, und wer muss mit welchen Folgen rechnen? Dafür helfen drei Fragen, **bei jeder Handlung neu**:\n\n1. Welche Regel passt?\n2. Wen spricht ihr Wortlaut an?\n3. Welche Folge hat das für jeden Beteiligten?\n\nWenn dir das noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Sonst probier dich gleich an diesem Fall.\n\n### Ein Nachmittag im Café\n\nHerr Sommer führt ein eigenes Café in der Fußgängerzone der erfundenen Modellstadt. Emil (16) und sein Bruder Ben (13) sitzen dort allein an einem Tisch. Emil bestellt einen Cocktail mit Rum. Herr Sommer ist unsicher, wie alt Emil ist. Er bringt den Cocktail trotzdem, ohne das Alter zu prüfen. Danach fahren beide Brüder mit dem Rad durch die Fußgängerzone nach Hause. Beide verstehen, warum das verboten ist, und sind reif genug, sich daran zu halten.\n\n**Die Regeln**\n\n- **§ 9 Absatz 1 Nummer 1 JuSchG:** „In Gaststätten, Verkaufsstellen oder sonst in der Öffentlichkeit dürfen […] Bier, Wein […] oder Mischungen von Bier, Wein […] mit nichtalkoholischen Getränken an Kinder und Jugendliche unter 16 Jahren […] weder abgegeben noch darf ihnen der Verzehr gestattet werden.“\n- **§ 9 Absatz 1 Nummer 2 JuSchG:** „In Gaststätten, Verkaufsstellen oder sonst in der Öffentlichkeit dürfen […] andere alkoholische Getränke […] an Kinder und Jugendliche weder abgegeben noch darf ihnen der Verzehr gestattet werden.“\n- **§ 9 Absatz 2 JuSchG:** „Absatz 1 Nummer 1 gilt nicht, wenn Jugendliche von einer personensorgeberechtigten Person begleitet werden.“\n- **§ 28 Absatz 1 JuSchG:** „Ordnungswidrig handelt, wer als Veranstalter oder Gewerbetreibender vorsätzlich oder fahrlässig […] entgegen § 9 Abs. 1 ein alkoholisches Getränk an ein Kind oder eine jugendliche Person abgibt“.\n- **Regel der Modellstadt (erfunden):** „Wer in der Fußgängerzone Rad fährt, handelt ordnungswidrig.“\n\nKinder sind hier Personen unter 14 Jahren. Jugendliche sind 14 bis 17 Jahre alt. Personensorgeberechtigt sind meist die Eltern. Ein Café ist eine Gaststätte.\n\n**Deine Aufgaben**\n\n**a)** Bestimme, welche Nummer von § 9 Absatz 1 für Emils Cocktail gilt. Prüfe die Merkmale und nenne die Person, die diese Regel verpflichtet.\n\n**b)** Ein Gast sagt: „Emil hat den Cocktail bestellt. Also bekommt er das Bußgeld.“ Finde den Denkfehler. Erkläre dann, welche Folgen der Cocktail für Herrn Sommer und für Emil haben kann.\n\n**c)** Erkläre für beide Brüder, ob sie für das Radfahren ein Bußgeld bekommen können.\n\n**d)** Jetzt rückwärts: Am Nebentisch trinkt Tessa (15) ein Radler, also Bier mit Limonade. Herr Sommer hat es ihr gebracht und dabei nicht gegen § 9 verstoßen. Erschließe, wer Tessa begleitet. Erkläre auch, warum dieselbe Begleitung bei Emils Cocktail nichts ändern würde.\n\nSchreib deine Antworten in eigenen Worten, gern alle zusammen oder Schritt für Schritt. Für c) brauchst du eine Altersregel, die oben nicht steht. Schreib, was du darüber weißt, oder frag mich danach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "61da4203-44c1-5e60-8880-5e8a64943675"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "61da4203-44c1-5e60-8880-5e8a64943675"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Für Emils Cocktail gilt **§ 9 Abs. 1 Nummer 2**.\n- Rum ist weder Bier noch Wein, also ist der Cocktail ein \"anderes alkoholisches Getränk\".\n- Emil ist 16 und damit Jugendlicher. Nummer 2 gilt für alle Kinder und Jugendlichen, nicht nur unter 16.\n- Das Café ist eine Gaststätte, und der Cocktail wurde abgegeben.\n\nVerpflichtet wird Herr Sommer, weil er abgibt bzw. den Verzehr gestattet, nicht Emil.\n\n**b)** Der Denkfehler ist, dass \"bestellt\" nicht dasselbe ist wie \"abgegeben\". § 28 Abs. 1 spricht nur Veranstalter und Gewerbetreibende an, die Alkohol abgeben.\n- **Herr Sommer:** Er handelt ordnungswidrig und kann ein Bußgeld bekommen. Er war unsicher und hat trotzdem nicht nachgefragt, das ist mindestens fahrlässig, vielleicht sogar Vorsatz, weil er es in Kauf genommen hat.\n- **Emil:** Er bekommt nach diesen Regeln kein Bußgeld, weil er kein Gewerbetreibender ist. Das Verbot soll ihn schützen. Er muss höchstens damit rechnen, dass er den Cocktail nicht trinken darf oder seine Eltern davon erfahren.\n\n**c)** Die Regel der Modellstadt sagt \"wer\", sie spricht also jeden an, auch die Brüder. Bei der Folge kommt es aber aufs Alter an. Soweit ich weiß, steht das im Ordnungswidrigkeitengesetz:\n- **Ben (13):** Unter 14 kann man keine Ordnungswidrigkeit begehen, also bekommt er kein Bußgeld, auch wenn er das Verbot versteht. Verboten war das Fahren trotzdem.\n- **Emil (16):** Jugendliche sind verantwortlich, wenn sie reif genug sind, das Unrecht einzusehen und danach zu handeln. Das ist laut Fall so, also kann er ein Bußgeld bekommen.\n\n**d)** Radler ist eine Mischung aus Bier und Limonade und fällt unter Nummer 1. Tessa ist 15, also unter 16, und dürfte es eigentlich nicht bekommen. Wenn Herr Sommer nicht gegen § 9 verstoßen hat, muss die Ausnahme in Abs. 2 greifen. Tessa wird also von einer **personensorgeberechtigten Person** begleitet, meistens ein Elternteil. Ein älterer Freund oder Bruder würde nicht reichen.\n\nBei Emils Cocktail würde das nichts ändern, weil Abs. 2 nur \"Absatz 1 Nummer 1\" ausnimmt. Für den Rum-Cocktail (Nummer 2) gilt die Ausnahme nicht, auch wenn die Eltern dabei sind.",
+   "coach": [
+    "Stark gelöst, **alle vier Teile stimmen**. Das Lernziel „Öffentlich-rechtliche Folgen jugendlichen Handelns bestimmen“ ist damit geschafft und gespeichert.\n\n- **a)** Du hast die Merkmale sauber am Fall geprüft: Getränk, Alter, Ort und Abgabe. Und du hast richtig Herrn Sommer als Verpflichteten genannt.\n- **b)** Du hast klar zwischen Betrieb und Jugendlichem getrennt. § 28 Absatz 1 trifft Emil nicht, weil er weder Veranstalter noch Gewerbetreibender ist und nichts abgibt.\n- **c)** Du hast die Frage, wen „wer“ anspricht, von der Frage getrennt, wer ein Bußgeld bekommen kann.\n- **d)** Du hast richtig rückwärts auf die Begleitung geschlossen und bemerkt, dass Absatz 2 nur Nummer 1 ausnimmt.\n\n**Eine kleine Feinheit zu c):** § 12 OWiG sagt genau genommen, dass ein Kind unter 14 **nicht vorwerfbar** handelt. Deshalb gibt es für Ben kein Bußgeld. Dein Ergebnis stimmt also.\n\nAls Nächstes käme **„Öffentlich-rechtliche Regelungen beurteilen“**: Wozu gibt es eine solche Regel, würde auch eine mildere reichen, und ist sie gerecht?\n\nIst es okay, damit weiterzumachen, oder möchtest du noch Fragen zu diesem Fall klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+      "savedMastery": 1,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "61da4203-44c1-5e60-8880-5e8a64943675"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Öffentlich-rechtliche Regelungen beurteilen\n\nBisher hast du Regeln **angewendet**. Jetzt fragst du, ob eine Regel **gut** ist. Dafür helfen vier Fragen:\n\n1. **Zweck:** Wen oder was soll die Regel schützen?\n2. **Milderes Mittel:** Gibt es etwas weniger Strenges, das **ebenso gut** wirkt?\n3. **Gerechtigkeit:** Wen belastet die Regel, und gibt es dafür einen guten Grund?\n4. **Wandel:** Passt sie noch dazu, wie die Menschen heute leben?\n\nAm Ende wägst du die Gründe gegeneinander ab. Ich kann dir das erst an einem Beispiel zeigen, oder du startest direkt mit diesem Fall.\n\n### Das gesperrte Flussufer\n\nIn der erfundenen Modellstadt gilt seit 1998: **„Das Flussufer ist ab acht Uhr abends für alle gesperrt.“** Damals beschwerten sich Menschen in den Häusern am Ufer über laute Musik am Abend. Seitdem sind in der Nähe viele Wohnungen ohne Garten entstanden. Der einzige Jugendtreff der Stadt hat geschlossen.\n\nDie Stadt hat nun in vier sonst gleichen Monaten je einen Versuch gemacht. Als Maß für den Lärm zählt sie die Beschwerden. Alle Zahlen sind Modelldaten.\n\n| Versuch | Beschwerden über Lärm |\n|---|---|\n| keine Regel | 40 |\n| Sperrung ab acht Uhr abends | 5 |\n| Musikboxen ab acht Uhr abends verboten, Aufenthalt erlaubt | 5 |\n| Schild „Bitte leise sein“ | 34 |\n\n**a)** Erkläre den Zweck der Sperrung mit der Uhrzeit im Regeltext und den Beschwerden. Prüfe dann, ob es ein Mittel gibt, das weniger streng ist und den Zweck ebenso gut erreicht.\n\n**b)** Eine Anwohnerin sagt: „Das Schild ist das mildeste Mittel. Deshalb geht die Sperrung zu weit.“ Finde den Fehler in ihrer Begründung.\n\n**c)** Beurteile, ob die Sperrung gerecht ist und zum Wandel in der Stadt passt. Nenne zu beiden Fragen je einen Grund. Stell ihnen einen Grund gegenüber, der für die Sperrung spricht, und wäge ab.\n\n**d)** Jetzt rückwärts: Die Stadt ersetzt die Sperrung durch das Verbot von Musikboxen. Zehn Jahre später heißt es: „Auch diese Regel passt nicht mehr zu unserem Leben.“ Erschließe, was sich geändert haben könnte. Erkläre, warum die Regel dann für ihren Zweck nicht mehr gebraucht wird oder warum sie ihren Zweck nicht mehr erreicht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "61da4203-44c1-5e60-8880-5e8a64943675",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 91
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61da4203-44c1-5e60-8880-5e8a64943675",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b44892ea-32dc-5a91-8bba-2f422af7c6e7"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61da4203-44c1-5e60-8880-5e8a64943675",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Kein Problem. Das Lernziel von vorhin, „Öffentlich-rechtliche Folgen jugendlichen Handelns bestimmen“, ist gespeichert. Den Fall „Das gesperrte Flussufer“ hast du noch nicht bearbeitet, daran kannst du beim nächsten Mal weitermachen.\n\nWähle dafür am besten auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn die aktuelle Sitzung läuft nach 24 Stunden ab. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61da4203-44c1-5e60-8880-5e8a64943675",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Öffentlich-rechtliche Regelungen beurteilen\n\nStell dir vor: Ava (15) ist allein im Supermarkt und will ein Radler kaufen, also Bier mit Limonade. Der Verkäufer lehnt ab, denn nach § 9 Jugendschutzgesetz darf Bier nicht an Jugendliche unter 16 Jahren verkauft werden, die allein einkaufen. Ava sagt: „Ein Warnhinweis würde doch genügen.“\n\nAn solchen Fällen übst du, eine staatliche Regel zu beurteilen:\n\n1. **Zweck:** Wozu gibt es die Regel?\n2. **Milderes Mittel:** Würde etwas weniger Strenges den Zweck *ebenso gut* erreichen?\n3. **Gerechtigkeit und Wandel:** Ist sie für die Betroffenen gerecht, und passt sie noch dazu, wie wir heute leben?\n\n**Was meinst du: Hat Ava recht, und warum?** Eine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach „erklär's mir“. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, denn das kann ich hier nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61da4203-44c1-5e60-8880-5e8a64943675",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b44892ea-32dc-5a91-8bba-2f422af7c6e7"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61da4203-44c1-5e60-8880-5e8a64943675",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Ava hat nicht recht. Die Regel soll Jugendliche vor Alkohol schützen, und ein Warnhinweis würde das nicht genauso gut erreichen, weil man ihn leicht ignorieren kann und trotzdem an das Radler kommt.",
+   "coach": [
+    "**Ja, das überzeugt.** Du nennst den Zweck, den Schutz Jugendlicher, und siehst den entscheidenden Punkt: Der Warnhinweis ist zwar milder, schützt aber nicht ebenso gut, weil Ava ihn ignorieren kann. Nur weil es etwas Milderes gibt, ist ein Verbot also noch nicht zu streng.\n\nOffen sind noch **Gerechtigkeit und Wandel**. Die übst du jetzt zusammen mit den anderen Schritten an einem neuen Fall:\n\n### Das gesperrte Flussufer\n\nIn der erfundenen Modellstadt gilt seit 1998: **„Das Flussufer ist ab acht Uhr abends für alle gesperrt.“** Damals beschwerten sich Menschen in den Häusern am Ufer über laute Musik am Abend. Seitdem sind in der Nähe viele Wohnungen ohne Garten entstanden. Der einzige Jugendtreff der Stadt hat geschlossen.\n\nDie Stadt hat nun in vier sonst gleichen Monaten je einen Versuch gemacht. Als Maß für den Lärm zählt sie die Beschwerden. Alle Zahlen sind Modelldaten.\n\n| Versuch | Beschwerden über Lärm |\n|---|---|\n| keine Regel | 40 |\n| Sperrung ab acht Uhr abends | 5 |\n| Musikboxen ab acht Uhr abends verboten, Aufenthalt erlaubt | 5 |\n| Schild „Bitte leise sein“ | 34 |\n\n**a)** Erkläre den Zweck der Sperrung mit der Uhrzeit im Regeltext und den Beschwerden. Prüfe dann, ob es ein Mittel gibt, das weniger streng ist und den Zweck ebenso gut erreicht.\n\n**b)** Eine Anwohnerin sagt: „Das Schild ist das mildeste Mittel. Deshalb geht die Sperrung zu weit.“ Finde den Fehler in ihrer Begründung.\n\n**c)** Beurteile, ob die Sperrung gerecht ist und zum Wandel in der Stadt passt. Nenne zu beiden Fragen je einen Grund. Stell ihnen einen Grund gegenüber, der für die Sperrung spricht, und wäge ab.\n\n**d)** Jetzt rückwärts: Die Stadt ersetzt die Sperrung durch das Verbot von Musikboxen. Zehn Jahre später heißt es: „Auch diese Regel passt nicht mehr zu unserem Leben.“ Erschließe, was sich geändert haben könnte. Erkläre, warum die Regel dann für ihren Zweck nicht mehr gebraucht wird oder warum sie ihren Zweck nicht mehr erreicht.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61da4203-44c1-5e60-8880-5e8a64943675",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Zweck ist, die Anwohner am Abend vor Lärm zu schützen. Das sieht man an der Uhrzeit „ab acht Uhr abends“ und daran, dass die Regel 1998 nach Beschwerden über laute Musik eingeführt wurde.\n\nEs gibt ein milderes Mittel, das ebenso gut wirkt, nämlich das Verbot von Musikboxen:\n- ohne Regel: 40 Beschwerden\n- Sperrung: 5, also 35 weniger\n- Boxenverbot: 5, also auch 35 weniger\n- Schild: 34, also nur 6 weniger\n\nBeim Boxenverbot darf man trotzdem noch am Ufer sein.\n\n**b)** Die Anwohnerin schaut nur darauf, was am mildesten ist, aber nicht, ob es auch ebenso gut wirkt. Mit dem Schild gibt es noch 34 statt 5 Beschwerden. Deshalb beweist das Schild nicht, dass die Sperrung zu weit geht. Ihr Ergebnis stimmt trotzdem, aber wegen des Boxenverbots.\n\n**c)**\n- **Gerechtigkeit:** Die Sperrung ist nicht gerecht, weil sie auch Leute trifft, die ganz leise sind, z. B. jemanden, der abends nur liest oder spazieren geht.\n- **Wandel:** Sie passt nicht mehr gut, weil es jetzt viele Wohnungen ohne Garten gibt und der Jugendtreff geschlossen ist. Viele brauchen das Ufer also mehr als 1998.\n- **Dafür spricht:** Die Anwohner haben ein Recht auf Ruhe, und die Sperrung ist einfach zu kontrollieren.\n\n**Abwägung:** Die Ruhe ist wichtig, aber mit dem Boxenverbot bekommt man sie laut Versuch genauso gut. Deshalb würde ich die Sperrung durch das Boxenverbot ersetzen.\n\n**d)** Möglichkeit 1 (nicht mehr gebraucht): Fast alle hören Musik nur noch über Kopfhörer und niemand bringt mehr Boxen mit. Dann verbietet die Regel etwas, das sowieso keiner macht.\n\nMöglichkeit 2 (erreicht den Zweck nicht mehr): Jetzt treffen sich abends große Gruppen am Ufer und sind durch Rufen und Lachen laut. Dann wird das Boxenverbot eingehalten, aber die Anwohner haben trotzdem keine Ruhe.",
+   "coach": [
+    "**Stark gelöst! Das Ziel „Öffentlich-rechtliche Regelungen beurteilen“ beherrschst du nach meiner Einschätzung, und es ist gespeichert.**\n\n- **Zweck und milderes Mittel:** Du hast Uhrzeit und Beschwerden verbunden und mit den Zahlen belegt, dass das Boxenverbot ebenso gut wirkt (35 Beschwerden weniger), das Schild dagegen nicht (nur 6 weniger).\n- **Denkfehler:** Du hast genau erkannt, dass die Anwohnerin mit dem falschen Grund beim richtigen Ergebnis landet.\n- **Gerechtigkeit, Wandel, Abwägung:** Deine Gründe stammen aus dem Fall, und du hast die Ruhe der Anwohner ernst genommen, bevor du dich entschieden hast.\n- **Rückwärts:** Du hast beide Wege sauber unterschieden: Die Regel wird nicht mehr gebraucht, oder sie erreicht ihren Zweck nicht mehr.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach wäre die Prüfung **„Wer darf wie lange tanzen?“** dran, in der es um Jugendschutz bei einem Tanzabend geht.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "61da4203-44c1-5e60-8880-5e8a64943675",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "61da4203-44c1-5e60-8880-5e8a64943675",
+      "savedMastery": 1,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "43d5f001-9b31-5f8e-9b63-b7c19357f665"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist jetzt in der Kartenansicht bereit. Beantworte und bewerte sie dort. Wenn du fertig bist, schreib **„weiter“**, dann geht es mit der nächsten Aufgabe weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_business_law",
+      "practiceScopeId": "economics-j10",
+      "expectedStateVersion": 92,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 92,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wer darf wie lange tanzen?\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie möglichst zusammen ab. Rückmeldung bekommst du erst nach der vollständigen Abgabe.\n\n---\n\nAlle Personen, Orte und Zahlen sind erfunden. Die Auszüge aus dem Jugendschutzgesetz (JuSchG) sind echt.\n\n## Material: Ein Abend in Lindstadt\n\nFrau Wendt führt in Lindstadt den Tanzsaal Halle Nord. Am Samstag veranstaltet sie dort einen öffentlichen Tanzabend. Auf jeder Karte steht: „Unter 18 Jahren nur bis Mitternacht. Wer länger bleibt, zahlt das Bußgeld selbst.“\n\n- Selin (15) kommt mit ihrem Cousin Marek (22). Personensorgeberechtigt sind für Selin nur ihre Eltern. Marek hat nichts mit ihnen vereinbart. Frau Wendt sieht Selins Ausweis und sagt: „Dein Begleiter ist erwachsen, das reicht.“ Sie lässt beide hinein.\n- Theo (17) kommt allein. Kurz nach Mitternacht sieht Frau Wendt ihn auf der Tanzfläche. Sie weiß, wie alt er ist, und lässt ihn weitertanzen. Auf dem Heimweg klebt Theo Aufkleber an eine Haltestelle. Er versteht, warum das verboten ist, und ist reif genug, sich daran zu halten.\n\n### Rechtsauszug\n\n- **§ 5 Absatz 1 JuSchG:** „Die Anwesenheit bei öffentlichen Tanzveranstaltungen ohne Begleitung einer personensorgeberechtigten oder erziehungsbeauftragten Person darf Kindern und Jugendlichen unter 16 Jahren nicht und Jugendlichen ab 16 Jahren längstens bis 24 Uhr gestattet werden.“ Ausnahmen treffen auf diesen Abend nicht zu.\n- **§ 28 Absatz 1 JuSchG:** „Ordnungswidrig handelt, wer als Veranstalter oder Gewerbetreibender vorsätzlich oder fahrlässig […] entgegen § 5 Abs. 1 einem Kind oder einer jugendlichen Person die Anwesenheit bei einer öffentlichen Tanzveranstaltung gestattet“.\n- **Stadtordnung Lindstadt (erfunden):** „Wer an Haltestellen Aufkleber anbringt, handelt ordnungswidrig.“\n- **§ 12 OWiG (vereinfacht):** Wer unter 14 Jahre alt ist, bekommt kein Bußgeld. Wer 14 bis 17 Jahre alt ist, kann eines bekommen, wenn er reif genug ist, das Unrecht einzusehen und danach zu handeln.\n\nPersonensorgeberechtigt sind meist die Eltern. Erziehungsbeauftragt ist hier, wer über 18 Jahre alt ist und mit den Eltern vereinbart hat, auf die jugendliche Person aufzupassen. Wer ordnungswidrig handelt, kann ein Bußgeld bekommen. Der Auszug zeigt nicht alle Bußgeldregeln. Nach Folgen für Marek ist nicht gefragt.\n\n## Material: Pläne im Modellland\n\nIm Modellland dürfen Jugendliche bisher bis Mitternacht zu öffentlichen Tanzveranstaltungen. Nun plant die Regierung ein Verbot: **Niemand unter 18 Jahren darf dort noch hinein.** Drei Städte haben ein Jahr lang Verschiedenes ausprobiert. Nimm für das Modell an: Ohne neue Regel hätten alle drei Städte dieselben Zahlen gehabt. In der Stadt mit Nachtbus durften Jugendliche weiter bis Mitternacht bleiben. Danach brachte sie ein kostenloser Bus nach Hause.\n\n| Stadt | bei der Veranstaltung verletzte Jugendliche | auf dem Heimweg verletzte Jugendliche |\n|---|---|---|\n| ohne neue Regel | 12 | 18 |\n| mit Verbot | 2 | 2 |\n| mit Nachtbus | 12 | 2 |\n\nJede verletzte Person ist nur einmal gezählt. Bei den Veranstaltungen ging es meist um Gedränge und um betrunkene Gäste. Auf dem Heimweg waren die Verletzten meist nachts zu Fuß unterwegs. In der Stadt mit Verbot gingen einige Jugendliche heimlich trotzdem hin.\n\nIn der Stadt ohne neue Regel besuchten in dem Jahr 600 Jugendliche solche Veranstaltungen. Früher gab es im Modellland viele Jugendtreffs mit eigenen Tanzabenden. Heute sind fast alle geschlossen. Viele Jugendliche verabreden sich jetzt online zu privaten Feiern ohne Aufsicht. Neu ist auch ein digitaler Ausweis, mit dem man am Eingang das Alter in Sekunden prüfen kann.\n\n## Aufgaben\n\n**A.** Nenne die Regel, die für Selins Einlass gilt, und erkläre am Wortlaut, wen sie verpflichtet. Prüfe dann, ob Frau Wendt Selin hineinlassen durfte. Gehe dabei auf Selins Alter und auf Marek ein. Gib außerdem an, ob nach dem Auszug Frau Wendt und ob Selin wegen des Einlasses ein Bußgeld bekommen kann.\n\n**B.** Frau Wendt sagt: „Theo hat die Karte gelesen. Also zahlt er das Bußgeld dafür, dass er zu lange geblieben ist.“ Theo sagt: „Ich bin minderjährig. Also kann ich für gar nichts ein Bußgeld bekommen, auch nicht für die Aufkleber.“ Beurteile beide Aussagen. Erkläre dazu für das lange Bleiben und für die Aufkleber am Wortlaut, wen die Regel verpflichtet und wer deshalb ein Bußgeld bekommen kann. Gib außerdem an, was bei den Aufklebern gelten würde, wenn Theo 13 Jahre alt wäre.\n\n**C.** Eine Abgeordnete im Modellland sagt: „Der Nachtbus ist weniger streng als das Verbot. Also geht das Verbot weiter als nötig.“ Erkläre mit dem Wortlaut des geplanten Verbots und der Tabelle, wen das Verbot wovor schützen soll. Prüfe mit der Tabelle, ob der Nachtbus allein den Schluss der Abgeordneten rechtfertigt. Schließe aus der Tabelle, wo der Nachtbus nicht hilft. Schlage eine zusätzliche Maßnahme vor, die genau dort ansetzt und weniger streng ist als das Verbot. Für den Vergleich zählt die Gesamtzahl der Verletzten bei der Veranstaltung und auf dem Heimweg. Wenn es mit Nachtbus und deiner Maßnahme auf dem Heimweg nur noch 1 verletzte jugendliche Person im Jahr gibt, wie viele Jugendliche dürfen dann bei der Veranstaltung im Jahr höchstens verletzt werden, damit die Gesamtbilanz mindestens so gut ist wie beim Verbot?\n\n**D.** Entscheide, ob das Modellland das Verbot einführen soll. Nenne einen Grund zur Gerechtigkeit und einen Grund zum gesellschaftlichen Wandel. Stütze beide auf Angaben aus dem Material. Stell den Gründen für deine Entscheidung einen starken Gegengrund gegenüber und erkläre, warum er für dich weniger wiegt. Der Gegengrund darf auch einer der beiden ersten Gründe sein. Nenne zum Schluss eine Tatsache, die dein Urteil ändern könnte, wenn sie sich herausstellte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "43d5f001-9b31-5f8e-9b63-b7c19357f665"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "43d5f001-9b31-5f8e-9b63-b7c19357f665",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 94
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43d5f001-9b31-5f8e-9b63-b7c19357f665",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b44892ea-32dc-5a91-8bba-2f422af7c6e7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43d5f001-9b31-5f8e-9b63-b7c19357f665",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Selins Einlass**\n\n- **Regel:** § 5 Abs. 1 JuSchG. Die Anwesenheit „darf … nicht gestattet werden“. Verpflichtet ist also, wer etwas gestatten kann, hier Frau Wendt als Veranstalterin. Selin wird damit selbst nichts verboten.\n- **Prüfung:** Selin ist 15, also unter 16. Sie darf nur mit einer personensorgeberechtigten oder erziehungsbeauftragten Person hinein. Marek ist zwar 22, gehört aber nicht zu den Eltern und hat nichts mit ihnen vereinbart. Volljährig sein allein reicht nicht. Frau Wendt durfte Selin also nicht hineinlassen.\n- **Bußgeld:** Frau Wendt kann eines bekommen (§ 28 Abs. 1). Sie kannte Selins Alter und hat nicht nach einer Vereinbarung gefragt, das ist mindestens fahrlässig. Selin kann nach dem Auszug wegen des Einlasses keines bekommen, weil § 28 nur Veranstalter und Gewerbetreibende nennt.\n\n**B. Theo**\n\n- **Langes Bleiben:** Frau Wendts Aussage ist falsch. Theo ist 17 und darf ohne Begleitung nur bis 24 Uhr bleiben, aber verpflichtet ist wieder die Veranstalterin („darf … gestattet werden“, „wer als Veranstalter … gestattet“). Sie wusste sein Alter und ließ ihn weitertanzen, also vorsätzlich. Sie kann das Bußgeld bekommen, Theo nicht. Der Satz auf der Karte kann das Gesetz nicht ändern.\n- **Aufkleber:** Theos Aussage ist auch falsch. „Wer … Aufkleber anbringt“ meint jede Person, die das tut, also auch ihn. Er ist 17 und laut Sachverhalt reif genug (§ 12 OWiG), deshalb kann er ein Bußgeld bekommen.\n- **Mit 13:** Dann bekäme er kein Bußgeld, weil er unter 14 ist. Erlaubt wäre das Kleben trotzdem nicht.\n\n**C. Nachtbus**\n\n- **Zweck:** „Niemand unter 18 Jahren darf dort noch hinein“: Das Verbot soll alle unter 18 vor Verletzungen bei der Veranstaltung (Gedränge, Betrunkene) schützen, laut Tabelle auch vor Unfällen auf dem nächtlichen Heimweg.\n- **Vergleich der Gesamtzahlen:**\n  - ohne Regel: 12 + 18 = 30\n  - Verbot: 2 + 2 = 4\n  - Nachtbus: 12 + 2 = 14\n- Der Schluss der Abgeordneten ist so nicht gerechtfertigt. Der Nachtbus ist zwar milder, wirkt aber nicht ebenso gut (14 statt 4).\n- **Wo er nicht hilft:** bei der Veranstaltung selbst, dort bleiben es 12.\n- **Zusätzliche Maßnahme:** ein eigener Bereich für Jugendliche ohne Alkohol, mit begrenzter Personenzahl und Ordnern. Das wirkt gegen Gedränge und Betrunkene, und Jugendliche dürfen trotzdem tanzen gehen. Ob es genug wirkt, ist aber nicht getestet.\n- **Rechnung:** Höchstens 4 insgesamt, minus 1 auf dem Heimweg, also **höchstens 3 Verletzte bei der Veranstaltung**. Probe: 3 + 1 = 4.\n\n**D. Urteil**\n\nIch würde das Verbot **jetzt noch nicht einführen**, sondern zuerst den Nachtbus mit dem Jugendbereich ein Jahr lang testen.\n\n- **Gerechtigkeit:** Das Verbot trifft alle unter 18, auch die, denen nichts passiert und die sich richtig verhalten. Ohne neue Regel waren es 600 Besucher und 30 Verletzte, also 5 %. Die anderen 95 % verlieren den Tanzabend mit.\n- **Wandel:** Fast alle Jugendtreffs sind geschlossen, und viele verabreden sich zu privaten Feiern ohne Aufsicht. Ein Verbot könnte noch mehr dorthin treiben. Mit dem digitalen Ausweis lässt sich außerdem das Alter am Eingang schnell prüfen, z. B. für den Jugendbereich.\n- **Gegengrund:** Das Verbot senkt die Verletzten von 30 auf 4, und Gesundheit ist sehr wichtig. Der Nachtbus allein schafft nur 14.\n- **Abwägung:** Für mich wiegt das weniger, weil der Heimweg mit dem Bus schon genauso gut ist und man beim Rest gezielt ansetzen kann. Außerdem gehen manche trotz Verbot heimlich hin, und Verletzungen bei privaten Feiern stehen gar nicht in der Tabelle. Das gilt aber nur, wenn die Maßnahme auch wirklich getestet wird.\n- **Was mein Urteil ändern würde:** Wenn sich im Test zeigt, dass trotz Jugendbereich deutlich mehr als 3 Jugendliche bei den Veranstaltungen verletzt werden (bei 1 auf dem Heimweg) und auch nichts anderes Milderes hilft, wäre ich für das Verbot.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden!\n\nDie Prüfung **„Wer darf wie lange tanzen?“** beherrschst du nach meiner Einschätzung, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Selins Einlass | 3 / 3 | Du hast am Wortlaut „gestattet“ gezeigt, dass Frau Wendt verpflichtet ist. Alter und fehlende Vereinbarung mit den Eltern sind sauber geprüft, die Bußgeldfrage stimmt für beide. |\n| **B** Theo | 3 / 3 | Beide Aussagen hast du zurückgewiesen und „wer als Veranstalter“ klar von „wer … anbringt“ unterschieden. Auch der Fall mit 13 stimmt. |\n| **C** Nachtbus | 3 / 3 | Schutzzweck, Vergleich (30, 4, 14), Lücke im Saal, passender Vorschlag und höchstens 3 Verletzte sind richtig. |\n| **D** Urteil | 3 / 3 | Du hast entschieden, beide Gründe belegt, den Gegengrund gewogen und eine prüfbare Tatsache genannt. |\n\n**Vergleich mit der Musterlösung:** Dein Weg stimmt weitgehend überein. Bei C nennt sie für den Saal eine Höchstzahl an Gästen oder geschultes Personal, und dein Jugendbereich ohne Alkohol ist genauso gut vertretbar. Bei D wäre auch ein gut begründetes Ja zum Verbot richtig gewesen.\n\n**Ein Tipp, ohne Abzug:** Dein Argument „manche gehen trotz Verbot heimlich hin“ ist eher schwach. Die 4 Verletzten mit Verbot sind das Ergebnis *obwohl* einige heimlich hingingen. Stärker ist dein Hinweis auf die privaten Feiern, die in der Tabelle fehlen.\n\nAls Nächstes käme **„Tatbestandsmerkmale bei Jugendstraftaten prüfen“**.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "43d5f001-9b31-5f8e-9b63-b7c19357f665",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "43d5f001-9b31-5f8e-9b63-b7c19357f665",
+      "expectedStateVersion": 94,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "43d5f001-9b31-5f8e-9b63-b7c19357f665",
+      "savedMastery": 1,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b44892ea-32dc-5a91-8bba-2f422af7c6e7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 19.5
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Tatbestandsmerkmale bei Jugendstraftaten prüfen\n\nTessa (16) streitet im Jugendclub mit Emil. Sie hat gerade sein Handy in der Hand. Sekunden später liegt es mit gesplittertem Display auf dem Boden. Tessa sagt: „Es ist mir heruntergefallen.“\n\n> **§ 303 Absatz 1 StGB:** „Wer rechtswidrig eine fremde Sache beschädigt oder zerstört, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.“\n\nDer **Tatbestand** ist das, was laut Gesetz passiert sein muss, damit es um diese Straftat geht. Man zerlegt ihn in einzelne **Merkmale** und prüft jedes mit Tatsachen aus dem Fall.\n\n**Was meinst du: Reicht das, was du über Tessa weißt, um den Tatbestand zu bejahen?** Welche Merkmale sind belegt, und was müsste man noch wissen? Eine erste Idee genügt, oder sag „erklär's mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 96
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d9a3db94-2629-53d0-80c6-801adc0f6641"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b44892ea-32dc-5a91-8bba-2f422af7c6e7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 1.6
+   }
+  }
+ ]
+}

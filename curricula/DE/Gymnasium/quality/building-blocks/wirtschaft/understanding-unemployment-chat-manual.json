@@ -1,0 +1,834 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "3179d3e5-43bf-50cd-9178-42426e301662",
+ "label": "understanding-unemployment",
+ "title": "Arbeitslosigkeit verstehen",
+ "taskId": "35f16cc1-edfb-5cf5-8711-44fa209b4db7",
+ "contentSha256": "sha256:49ce47e41ec2d0c90b5eaaa9cf4fb0db4aea9b5fee5e18bd96ab667d349cf250",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 217,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/manual/walk-manual-transcript-217.json",
+   "finalSha256": "sha256:2a9545253591e972a6d5bd68c0ae3b50a57ac3c8759e63f9fb5541ee7a855390",
+   "sha256": "sha256:7d211aa2a89bbfb52078ecee9d3251c52859971c176592addc95316b9c92f12b",
+   "bytes": 821521,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 169,
+   "firstGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 168
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+     "completed": true,
+     "turn": 174,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 171,
+   "conversation": 31,
+   "stoppedAtGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 172,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "35f16cc1-edfb-5cf5-8711-44fa209b4db7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cd8ea318ee96423c8e665bd85ec7f12da0cac6b0ff4b71915e46d34ff74dca75",
+    "rubricRevision": "sha256:2533c32c26abdb358a174212fc100605960cf9efb21c913bd7b860b3b2173209",
+    "fingerprint": "sha256:49ff80dcc994ad3edf8602fa6171bbc4d5b19b9488590d557b29f5c62a80d0b2",
+    "passedAt": "2026-12-28T22:36:51.917309Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 175,
+   "taskCoverage": 1,
+   "handedInTurn": 176,
+   "evaluatedInTurn": 176,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 176,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 176,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cd8ea318ee96423c8e665bd85ec7f12da0cac6b0ff4b71915e46d34ff74dca75",
+    "rubricRevision": "sha256:2533c32c26abdb358a174212fc100605960cf9efb21c913bd7b860b3b2173209",
+    "fingerprint": "sha256:49ff80dcc994ad3edf8602fa6171bbc4d5b19b9488590d557b29f5c62a80d0b2",
+    "passedAt": "2026-12-28T22:36:51.917309Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+   "toTitle": "Lohnforderung und Angebot in einer Tarifverhandlung beurteilen",
+   "to": {
+    "block": "wages-as-costs-and-income",
+    "unitId": "378830b4-1fa4-518b-8bea-d5bd3d48ed50"
+   },
+   "turn": 177,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 168,
+   "goalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 175,
+   "goalId": "35f16cc1-edfb-5cf5-8711-44fa209b4db7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 177,
+   "goalId": "94264f00-d0b2-564c-8338-747228390c20",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:35:00.635Z",
+   "endedAt": "2026-12-28T22:35:30.329Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:35:31.279Z",
+   "endedAt": "2026-12-28T22:37:10.834Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32": "Formen, Ursachen und Folgen der Arbeitslosigkeit unterscheiden",
+  "35f16cc1-edfb-5cf5-8711-44fa209b4db7": "Eine Baufirma und drei Regionen",
+  "94264f00-d0b2-564c-8338-747228390c20": "Lohnforderung und Angebot in einer Tarifverhandlung beurteilen",
+  "b727bdda-ea96-5acd-b23f-ed94777ba7a0": "Folgen des demografischen Wandels für den Arbeitsmarkt erklären"
+ },
+ "cost": {
+  "coachUsd": 0.4948,
+  "learnerUsd": 0.0802,
+  "totalUsd": 0.575
+ },
+ "startedAt": "2026-12-28T22:35:00.635Z",
+ "finishedAt": "2026-12-28T22:37:10.834Z",
+ "transcript": [
+  {
+   "index": 168,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Formen, Ursachen und Folgen der Arbeitslosigkeit unterscheiden\n\nIn der erfundenen Modellregion Auental sind **900 Menschen arbeitslos**, und gleichzeitig sind **600 Stellen frei**:\n\n| Berufsgruppe | Arbeitslose | offene Stellen |\n|---|---|---|\n| Druck | 300 | 50 |\n| Pflege | 100 | 350 |\n| Handel | 500 | 200 |\n| zusammen | 900 | 600 |\n\nDazu drei Beobachtungen:\n\n- **Olga** ist Druckerin. Weil immer mehr Menschen online lesen, hat ihre Druckerei für immer geschlossen. Für die freien Stellen fehlt ihr die Ausbildung.\n- **Emre** ist gelernter Pfleger und gerade erst hergezogen. Er vergleicht Stellen und bewirbt sich.\n- **Im Handel** läuft es schlecht: Auental steckt im Abschwung, und viele Haushalte schieben Käufe auf.\n\n**Warum werden die 600 Stellen nicht einfach besetzt?** Was meinst du: Woran liegt es bei Olga, bei Emre und im Handel jeweils, dass Menschen arbeitslos sind? Eine erste Vermutung in eigenen Worten genügt, auch ohne Fachbegriffe.\n\nWenn dir die Formen der Arbeitslosigkeit noch neu sind, erkläre ich sie dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 96
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94264f00-d0b2-564c-8338-747228390c20"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Formen, Ursachen und Folgen der Arbeitslosigkeit unterscheiden\n\nAm Ende kannst du an Fällen und Daten erkennen, warum Menschen arbeitslos sind und was das für sie und die Gesellschaft bedeutet. Als Einstieg ein Rätsel:\n\nIn der Modellregion Auental sind 900 Menschen arbeitslos. Zugleich sind 600 Stellen frei.\n\n| Berufsgruppe | Arbeitslose | offene Stellen |\n|---|---|---|\n| Druck | 300 | 50 |\n| Pflege | 100 | 350 |\n| Handel | 500 | 200 |\n| zusammen | 900 | 600 |\n\n**Warum werden die freien Stellen nicht einfach besetzt?**\n\nSchreib mir deine erste Idee, sie muss noch nicht perfekt sein. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst an Beispielen. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94264f00-d0b2-564c-8338-747228390c20"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94264f00-d0b2-564c-8338-747228390c20"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Arbeitslosen passen nicht zu den freien Stellen, weil zum Beispiel jemand aus dem Druck nicht einfach ohne Ausbildung in der Pflege arbeiten kann. Außerdem gibt es im Druck (300 zu 50) und im Handel (500 zu 200) viel mehr Arbeitslose als Stellen, in der Pflege ist es umgekehrt.",
+   "coach": [
+    "Gute erste Idee, du hast den Kern getroffen: **Beruf und Ausbildung passen nicht zu den freien Stellen.** Wenn das dauerhaft so ist, etwa weil sich die Wirtschaft umbaut, heißt das **strukturelle** Arbeitslosigkeit.\n\nAuch dein Zahlenvergleich stimmt. Daraus folgt: Selbst wenn jede Stelle mit jemandem aus derselben Berufsgruppe besetzt würde, wären das nur 50 + 100 + 200 = 350 Besetzungen.\n\nDas Missverhältnis ist aber nicht der einzige mögliche Grund. Es gibt vier Formen, die sich nach der Ursache unterscheiden:\n\n| Form | Ursache |\n|---|---|\n| strukturell | Beruf, Können oder Wohnort passen auf Dauer nicht zu den Stellen |\n| friktionell | Passende Stellen gibt es, aber Suchen und Bewerben dauert |\n| konjunkturell | Im Abschwung wird zu wenig gekauft, Betriebe brauchen weniger Personal |\n| saisonal | Die Jahreszeit bremst die Arbeit, jedes Jahr wieder |\n\nProbier das jetzt an einem neuen Fall aus.\n\n**Winter auf der Ferieninsel** (erfundene Modelldaten)\n\nDie Insel Sandholm lebt vor allem vom Urlaub im Sommer.\n\n| Zeitpunkt | Arbeitslose | offene Stellen |\n|---|---|---|\n| Juli, Jahr 1 | 300 | 260 |\n| Januar, Jahr 2 | 800 | 90 |\n| Juli, Jahr 2 | 310 | 250 |\n| Januar, Jahr 3 | 810 | 95 |\n\nZwei Arbeitslose im Januar von Jahr 3:\n\n- **Ravi** steuerte die Fähre zum Festland. Seit es eine Brücke gibt, ist die Fähre für immer eingestellt. Ravi hat freie Stellen in Küchen und in der Elektrotechnik gefunden. Dafür hat er keine Ausbildung.\n- **Luise** ist Hotelkauffrau und hat selbst gekündigt. Drei Hotels, die das ganze Jahr öffnen, suchen genau ihren Beruf. Sie war bei zwei Gesprächen und wartet auf Antwort.\n\n**a)** Ordne Ravi und Luise je eine Form der Arbeitslosigkeit zu. Erkläre aus der jeweiligen Ursache, warum bei Luise schon bald wieder Lohn fließen und eine Stelle besetzt sein könnte. Warum kann beides bei Ravi länger dauern?\n\n**b)** Eine Zeitung schreibt im Januar von Jahr 3: „Seit Juli gibt es 500 Arbeitslose mehr. Sandholm steckt im Abschwung.“ Prüfe das mit der Tabelle und erkläre den Denkfehler.\n\nDanach folgen noch zwei Teile. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Dein Lernziel ist noch nicht als gemeistert gespeichert.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“. Wenn du in einem neuen Chat weitermachst, sag mir kurz, dass du beim Fall „Winter auf der Ferieninsel“ warst.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Formen, Ursachen und Folgen der Arbeitslosigkeit unterscheiden\n\nWir starten mit einem Rätsel. In der Modellregion Auental suchen 900 Menschen Arbeit, und zugleich sind 600 Stellen frei:\n\n| Berufsgruppe | Arbeitslose | offene Stellen |\n|---|---|---|\n| Druck | 300 | 50 |\n| Pflege | 100 | 350 |\n| Handel | 500 | 200 |\n| **zusammen** | **900** | **600** |\n\n**Warum werden die freien Stellen nicht einfach besetzt?** Nenne mir ein oder zwei Gründe, die dir einfallen, gern anhand der Tabelle. Es muss noch nicht perfekt sein.\n\nWenn dir das Thema neu ist, erkläre ich dir zuerst die vier Formen der Arbeitslosigkeit an Beispielen. Hast du an diesem Ziel schon gearbeitet, dann sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94264f00-d0b2-564c-8338-747228390c20"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Grund ist wahrscheinlich, dass die Arbeitslosen nicht den passenden Beruf haben: Im Druck suchen 300 Leute, es gibt aber nur 50 Stellen, während in der Pflege 350 Stellen frei sind und nur 100 suchen, und ein Drucker kann nicht einfach so als Pfleger arbeiten. Außerdem könnten die Stellen auch in einem anderen Ort sein, oder es dauert einfach eine Weile, bis Suchende und Betriebe sich finden.",
+   "coach": [
+    "Das trifft den Kern, und du hast es gut mit den Zahlen belegt. Du hast schon zwei Formen beschrieben:\n\n- **Strukturell:** Beruf, Können oder Wohnort passen auf Dauer nicht zu den freien Stellen, wie bei deinem Drucker.\n- **Friktionell:** Passende Stellen gibt es, aber das Suchen und Bewerben braucht Zeit.\n\nDazu kommen zwei weitere:\n\n- **Konjunkturell:** Im Abschwung wird weniger gekauft. Betriebe brauchen dann weniger Personal, und zwar in vielen Branchen zugleich. Im Handel könnte das mitspielen, denn dort kommen 500 Suchende auf nur 200 Stellen. Die Zahlen allein beweisen es aber nicht.\n- **Saisonal:** Die Arbeit fehlt jedes Jahr in denselben Monaten, etwa in Gärtnereien im Winter.\n\nJetzt wendest du das auf einen neuen Fall an.\n\n### Winter auf der Ferieninsel\n\nDie Modellinsel Sandholm lebt vor allem vom Urlaub im Sommer. Alle Angaben sind erfundene Modelldaten.\n\n| Zeitpunkt | Arbeitslose | offene Stellen |\n|---|---|---|\n| Juli, Jahr 1 | 300 | 260 |\n| Januar, Jahr 2 | 800 | 90 |\n| Juli, Jahr 2 | 310 | 250 |\n| Januar, Jahr 3 | 810 | 95 |\n\nZwei Arbeitslose im Januar von Jahr 3:\n\n- **Ravi** steuerte die Fähre zum Festland. Seit es eine Brücke gibt, ist die Fähre für immer eingestellt. Ravi hat freie Stellen in Küchen und in der Elektrotechnik gefunden. Dafür hat er keine Ausbildung.\n- **Luise** ist Hotelkauffrau und hat selbst gekündigt. Drei Hotels, die das ganze Jahr öffnen, suchen genau ihren Beruf. Sie war bei zwei Gesprächen und wartet auf Antwort.\n\n**a)** Ordne Ravi und Luise je eine Form der Arbeitslosigkeit zu. Erkläre aus der jeweiligen Ursache, warum bei Luise schon bald wieder Lohn fließen und eine Stelle besetzt sein könnte. Warum kann beides bei Ravi länger dauern?\n\n**b)** Eine Zeitung schreibt im Januar von Jahr 3: „Seit Juli gibt es 500 Arbeitslose mehr. Sandholm steckt im Abschwung.“ Prüfe das mit der Tabelle und erkläre den Denkfehler.\n\n**c)** Jetzt rückwärts: Erfinde für den Juli von Jahr 3 zwei Zahlen, die wirklich für konjunkturelle Arbeitslosigkeit sprechen, eine für die Arbeitslosen und eine für die offenen Stellen. Begründe deine Wahl. Nenne außerdem eine weitere Beobachtung, die dazu passen müsste.\n\n**d)** Vergleiche den üblichen Winter mit dem angenommenen Abschwung im Juli aus c). Erkläre für beide Fälle, wie sich das Einkommen der Betroffenen auf die Einnahmen der Läden auswirken kann. Wovon hängt es jeweils ab, wann die Betroffenen wieder Lohn verdienen können?\n\nBearbeite die Teile gern nacheinander oder alle auf einmal. Wenn du nicht weiterkommst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ravi ist **strukturell** arbeitslos: Seine Stelle auf der Fähre ist wegen der Brücke für immer weg, und für die freien Stellen in Küche und Elektrotechnik fehlt ihm die Ausbildung. Luise ist **friktionell** arbeitslos: Es gibt passende Stellen, sie ist nur noch im Bewerbungsprozess.\n\nBei Luise muss nur noch eine Zusage kommen, dann bekommt sie wieder Lohn und das Hotel hat seine Stelle besetzt. Ravi muss erst umlernen oder woanders eine passende Stelle finden, etwa auf einer anderen Fähre mit Umzug. Das dauert Monate oder Jahre.\n\n**b)** Rechnerisch stimmt die Zahl: 810 − 310 = 500. Aber die Zeitung vergleicht Sommer mit Winter. Man muss gleiche Monate vergleichen:\n- Januar: 800 → 810, also +10\n- Juli (Jahr 1 zu Jahr 2): 300 → 310, also +10\n\nDie offenen Stellen sind im Januar auch fast gleich (90 → 95). Der Anstieg ist also vor allem saisonal und kein Beleg für einen Abschwung.\n\n**c)** Juli, Jahr 3: **550 Arbeitslose und 120 offene Stellen.** Gegenüber Juli Jahr 2 sind das 240 Arbeitslose mehr (550 − 310) und 130 Stellen weniger (250 − 120). Das passt, weil im gleichen Monat verglichen wird und die Saison den Unterschied deshalb nicht erklärt. Dazu passen müsste, dass weniger Gäste kommen und weniger ausgegeben wird, und zwar nicht nur in Hotels, sondern auch in Läden, im Handwerk usw.\n\n**d)** In beiden Fällen haben die Betroffenen weniger Einkommen, auch wenn sie vielleicht Arbeitslosengeld bekommen. Sie geben weniger aus, und die Läden nehmen weniger ein.\n\nIm Winter passiert das jedes Jahr und man kann damit rechnen, zum Beispiel durch Rücklagen. Wann es wieder Lohn gibt, hängt vom Beginn der Sommersaison ab.\n\nIm Abschwung trifft es die Läden sogar in der Hauptsaison, wo sie eigentlich viel verdienen müssten. Dann kann es sein, dass sie selbst Leute entlassen und es sich noch verstärkt. Wann die Betroffenen wieder Lohn bekommen, hängt davon ab, wann die Nachfrage wieder steigt, und das weiß man vorher nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst.** Das Ziel zu den Formen, Ursachen und Folgen der Arbeitslosigkeit ist aus meiner Sicht erreicht und gespeichert.\n\n- **a)** Du hast beide Formen richtig aus der Ursache begründet und daraus abgeleitet, warum Ravi länger ohne Lohn bleiben dürfte als Luise.\n- **b)** Du hast den Denkfehler klar erkannt. Januar mit Januar und Juli mit Juli zu vergleichen, ist genau richtig.\n- **c)** Deine Zahlen passen, und der Hinweis auf schwache Nachfrage in mehreren Branchen ist der entscheidende Zusatz.\n- **d)** Du hast Saison und Abschwung sauber unterschieden, auch die mögliche Verstärkung durch weitere Entlassungen.\n\n**Eine Ergänzung zu d):** Folgen für die Gesellschaft gibt es auch beim Staat. Er nimmt weniger Steuern und Beiträge ein und zahlt mehr Unterstützung.\n\nAls Nächstes kommt die Abschlussaufgabe **„Eine Baufirma und drei Regionen“**. Das ist eine Prüfung, die du allein und ohne Hilfen bearbeitest und einmal vollständig abgibst. **Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6b2f4c26-a7ad-5c4a-9b48-6b3cbe659c32",
+      "savedMastery": 1,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "35f16cc1-edfb-5cf5-8711-44fa209b4db7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Baufirma und drei Regionen\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alles allein und gib **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen. Du kannst auch abgeben, was du hast, oder ohne Wertung aussteigen.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Material: Vier Menschen aus einer Baufirma\n\nAlle vier haben bei derselben Baufirma gearbeitet und sind im Januar arbeitslos.\n\n- **Mariam** ist Dachdeckerin. Ihre Baustelle steht still, weil bei Frost niemand auf das Dach darf. Das war in den letzten vier Wintern genauso. Aufträge für das Frühjahr liegen schon vor.\n- **Samira** ist Elektrikerin. Ihre Baustelle steht still, weil der Bauherr das Haus vorerst nicht weiterbaut. Er sorgt sich um sein Einkommen, wie viele andere auch. Zurzeit entlassen auch Möbelhäuser, Werkstätten und Hotels Personal.\n- **Joris** hat Baupläne gezeichnet. Das erledigt nun ein Programm, auch in anderen Firmen. Gesucht werden Leute, die solche Programme entwickeln. Das hat er nie gelernt.\n- **Levent** ist Buchhalter. Er hat gekündigt, weil er einen kürzeren Arbeitsweg möchte. Vier Betriebe in seiner Nähe suchen Buchhalter mit seiner Ausbildung. Er vergleicht die Angebote.\n\n### Material: Region Nord und Region Süd\n\nVerglichen werden der Januar im Vorjahr und der Januar in diesem Jahr.\n\n| Region und Berufsgruppe | Arbeitslose im Vorjahr | Arbeitslose in diesem Jahr | offene Stellen im Vorjahr | offene Stellen in diesem Jahr |\n|---|---|---|---|---|\n| Nord: Metall | 300 | 450 | 280 | 120 |\n| Nord: Handel | 400 | 560 | 350 | 160 |\n| Nord: IT | 300 | 390 | 270 | 130 |\n| Nord zusammen | 1 000 | 1 400 | 900 | 410 |\n| Süd: Metall | 300 | 820 | 280 | 40 |\n| Süd: Handel | 400 | 390 | 350 | 360 |\n| Süd: IT | 300 | 190 | 270 | 700 |\n| Süd zusammen | 1 000 | 1 400 | 900 | 1 100 |\n\n### Material: Region Mitte\n\nRegion Mitte hat einen langen Abschwung hinter sich. Heute ist die Nachfrage wieder so hoch wie davor. In den Stellenanzeigen stehen heute Geräte und Programme, die es vor dem Abschwung noch nicht gab.\n\n| Region Mitte | vor dem Abschwung | heute |\n|---|---|---|\n| Arbeitslose insgesamt | 1 000 | 1 300 |\n| davon länger als zwei Jahre arbeitslos | 50 | 350 |\n| offene Stellen | 900 | 1 200 |\n\n---\n\n## Aufgaben\n\n**A.** Ordne jedem der vier Menschen eine Form der Arbeitslosigkeit zu und begründe sie mit der Ursache aus dem Fall. Erschließe für Mariam und Levent, was jeweils geschehen muss, damit sie wieder Lohn verdienen und aus diesem Lohn wieder Steuern an den Staat fließen können. Nenne für Samira eine weitere Branche aus dem Material, die deine Einordnung stützt.\n\n**B.** Erschließe für Region Nord und für Region Süd, welche Form der Arbeitslosigkeit den Anstieg zum Vorjahr am besten erklärt. Begründe es jeweils mit der Entwicklung der Arbeitslosen und der offenen Stellen in den Berufsgruppen. Nenne außerdem die Form, die als Erklärung weitgehend ausscheidet, weil hier Januar mit Januar verglichen wird, und begründe das in einem Satz.\n\n**C.** Eine Beraterin schlägt vor: „In beiden Regionen sind 1 400 Menschen arbeitslos. Das Problem ist also dasselbe. In jeder Region sollen 300 Arbeitslose aus Metall und Handel in einem Kurs einen IT-Beruf lernen.“ Beurteile den Vorschlag für jede Region einzeln. Stütze dich auf die Zahlen zur IT aus diesem Jahr. Nenne außerdem für jede Region eine Maßnahme, die zur Ursache dort passt. Das kann auch der Kurs sein.\n\n**D.** Ein Kommentar behauptet: „Arbeitslosigkeit trifft nur die Arbeitslosen selbst. Und sobald die Nachfrage zurück ist, ist alles wie vorher.“ Berechne für Region Mitte, um wie viel die Zahl aller Arbeitslosen und die Zahl der länger als zwei Jahre Arbeitslosen gestiegen ist. Prüfe beide Sätze des Kommentars am Material. Erkläre dazu, warum im Abschwung Einkommen und damit Steuereinnahmen sinken können. Erschließe aus den Stellenanzeigen, warum diese Folgen für einen Teil der Betroffenen und für den Staat auch nach der Erholung anhalten können."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "35f16cc1-edfb-5cf5-8711-44fa209b4db7",
+      "expectedStateVersion": 97,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 98
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "35f16cc1-edfb-5cf5-8711-44fa209b4db7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94264f00-d0b2-564c-8338-747228390c20"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "35f16cc1-edfb-5cf5-8711-44fa209b4db7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **Mariam: saisonal.** Ursache ist der Frost, das war in den letzten vier Wintern genauso. Sie verdient wieder Lohn, sobald es wärmer wird und die Baustelle weiterläuft. Aufträge liegen schon vor. Dann zahlt sie aus dem Lohn wieder Lohnsteuer an den Staat.\n- **Samira: konjunkturell.** Der Bauherr baut nicht weiter, weil er sich wie viele andere um sein Einkommen sorgt, die Nachfrage ist also schwach. Dazu passt, dass auch Möbelhäuser Personal entlassen (ebenso Werkstätten und Hotels).\n- **Joris: strukturell.** Ein Programm übernimmt seine Arbeit dauerhaft, und für die gesuchten Entwicklerstellen fehlt ihm die Qualifikation.\n- **Levent: friktionell.** Passende Stellen gibt es, er braucht nur Zeit zum Vergleichen. Er muss sich bewerben, eine Zusage bekommen, sie annehmen und dort anfangen. Dann bekommt er Lohn, und es fließt wieder Lohnsteuer.\n\n**B.**\n**Nord: vor allem konjunkturell.** In allen Gruppen gibt es mehr Arbeitslose und weniger offene Stellen:\n- Metall: Arbeitslose +150, Stellen −160\n- Handel: Arbeitslose +160, Stellen −190\n- IT: Arbeitslose +90, Stellen −140\n- zusammen: Arbeitslose +400, Stellen −490\n\nWeil es alle Gruppen zugleich trifft, spricht das für fehlende Nachfrage.\n\n**Süd: vor allem strukturell.**\n- Metall: Arbeitslose +520, Stellen −240\n- Handel: Arbeitslose −10, Stellen +10\n- IT: Arbeitslose −110, Stellen +430\n- zusammen: Arbeitslose +400, Stellen +200\n\nInsgesamt gibt es sogar mehr offene Stellen. Sie sind aber in der IT, während die Arbeitslosen vor allem aus dem Metall kommen. Das passt also nicht zusammen.\n\n**Saisonal** scheidet in beiden Regionen weitgehend aus, weil im Januar des Vorjahres dieselbe Jahreszeit war und der Winter deshalb den Anstieg nicht erklärt.\n\n**C.**\n**Nord: Der Vorschlag passt nicht.** In der IT gibt es schon 390 Arbeitslose bei nur 130 offenen Stellen. Mit 300 Umgeschulten wären es, wenn sonst alles gleich bleibt, bis zu 690 Suchende auf 130 Stellen. Passender ist, die Nachfrage zu stärken, z. B. durch zusätzliche öffentliche Aufträge (Schulen oder Straßen sanieren). Kurzarbeit könnte außerdem weitere Entlassungen verhindern.\n\n**Süd: Der Vorschlag passt im Grundsatz.** In der IT stehen 700 offene Stellen nur 190 Arbeitslosen gegenüber, es sind also 510 Stellen mehr als Suchende. 300 zusätzliche Fachkräfte könnten dort unterkommen. Deshalb ist der Kurs meine Maßnahme für den Süden. Voraussetzung ist, dass die Leute dafür geeignet sind, dass der Kurs zu den gesuchten IT-Berufen passt und dass er einige Zeit dauern darf. Sofort hilft er also nicht.\n\n**D.**\n- Alle Arbeitslosen: 1 300 − 1 000 = **+300** (+30 %)\n- Länger als zwei Jahre: 350 − 50 = **+300** (auf das Siebenfache, +600 %)\n\nDer ganze Anstieg entspricht also dem Zuwachs bei den Langzeitarbeitslosen.\n\n**Satz 1 („trifft nur die Arbeitslosen“) ist falsch.** Im Abschwung wird weniger produziert, Menschen verlieren ihre Arbeit oder verdienen weniger. Sie geben weniger aus, dadurch haben Läden und Betriebe weniger Einnahmen und entlassen vielleicht auch Leute. Der Staat bekommt weniger Lohnsteuer, weniger Steuern auf Gewinne und weniger Mehrwertsteuer. Gleichzeitig muss er mehr Unterstützung zahlen.\n\n**Satz 2 („alles wie vorher“) ist falsch.** Die Nachfrage ist wieder so hoch wie vorher, und es gibt sogar 300 offene Stellen mehr (1 200 statt 900). Trotzdem sind 300 Menschen mehr arbeitslos. In den Anzeigen stehen neue Geräte und Programme. Wer jahrelang nicht gearbeitet hat, hat den Umgang damit wahrscheinlich nicht gelernt und vielleicht auch alte Kenntnisse verlernt. Aus der konjunkturellen Arbeitslosigkeit ist dann bei einem Teil eine strukturelle geworden. Diese Leute haben weiter kein Lohneinkommen, und dem Staat fehlen weiter Steuern, während er weiter Unterstützung zahlt. Das Material beweist aber nicht, dass das bei jedem der 350 der Grund ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist „Eine Baufirma und drei Regionen“ damit erreicht und gespeichert. Herzlichen Glückwunsch, das war eine sehr starke Arbeit.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Vier Fälle | 3 / 3 | Alle vier Formen sind aus der Ursache begründet. Der Weg zurück zu Lohn und Steuern stimmt für Mariam und Levent, und für Samira hast du weitere Branchen genannt. |\n| **B** Nord und Süd | 3 / 3 | Du hast mit den Berufsgruppen argumentiert statt nur mit den Summen: Nord konjunkturell, Süd strukturell. Saisonal hast du richtig ausgeschlossen. |\n| **C** Kursvorschlag | 3 / 3 | Jede Region ist einzeln mit den IT-Zahlen beurteilt, und beide Maßnahmen passen zur Ursache. |\n| **D** Kommentar | 3 / 3 | Beide Anstiege um 300 sind berechnet und beide Sätze widerlegt. Gut erklärt ist, wie aus konjunktureller bei einem Teil strukturelle Arbeitslosigkeit werden kann. |\n\n**Vergleich mit der Musterlösung:** Du kommst in allen Teilen zum gleichen Ergebnis. Zwei Feinheiten, ohne Punktabzug:\n\n- **Zu C:** Beim Kurs im Süden zählt auch, ob nach Kursende noch genug passende Stellen frei sind. Die heutigen 700 Stellen garantieren das nicht. Laut Musterlösung sind auch andere gut begründete Urteile möglich, etwa der Kurs im Norden als Vorbereitung auf den nächsten Aufschwung.\n- **Zu D:** Beide Zahlen sind um 300 gestiegen. Daraus folgt aber nicht, dass es dieselben Personen sind wie die zusätzlichen Arbeitslosen, denn die Tabelle zeigt nur Bestände.\n\nAls Nächstes würde **„Lohnforderung und Angebot in einer Tarifverhandlung beurteilen“** folgen. **Wollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "35f16cc1-edfb-5cf5-8711-44fa209b4db7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "35f16cc1-edfb-5cf5-8711-44fa209b4db7",
+      "expectedStateVersion": 98,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "35f16cc1-edfb-5cf5-8711-44fa209b4db7",
+      "savedMastery": 1,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "94264f00-d0b2-564c-8338-747228390c20"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 15.4
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lohnforderung und Angebot in einer Tarifverhandlung beurteilen\n\nStell dir eine Tarifrunde in den Brotfabriken von Modellland vor. Alle Zahlen sind erfunden.\n\n- Der Lohn liegt seit einem Jahr bei **20 Euro** je Stunde.\n- Die Gewerkschaft fordert **7 % mehr**, die Arbeitgeber bieten **2 %**.\n- Je Arbeitsstunde werden heute **2 % mehr** Brote gebacken und verkauft als vor einem Jahr.\n- Die Verbraucherpreise sind um **3 %** gestiegen, ebenso Verkaufs- und Einkaufspreise.\n\n**Wer hat deiner Meinung nach die besseren Gründe?** Überlege, was das Angebot und die Forderung jeweils für die Kaufkraft der Beschäftigten und für die Kosten der Betriebe bedeuten. Eine erste Vermutung mit einem Grund reicht.\n\nWenn du lieber zuerst eine Erklärung möchtest, zeige ich dir an diesem Beispiel, wie man den Verteilungsspielraum, den Reallohn und die Lohnkosten je Brot bestimmt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "94264f00-d0b2-564c-8338-747228390c20",
+      "expectedStateVersion": 99,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 100
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 100,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b727bdda-ea96-5acd-b23f-ed94777ba7a0"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.9
+   }
+  }
+ ]
+}

@@ -1,0 +1,882 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "ed949f26-8b5b-5fef-b850-c200fa0be5a5",
+ "label": "pay-by-time-or-by-output",
+ "title": "Zeitlohn oder Leistungslohn",
+ "taskId": "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0",
+ "contentSha256": "sha256:3256b179596a7f683e2b2ceb879b414636ed88bd2232f9a32c43fbf1b3684177",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "how-much-power-sellers-have",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 201,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/manual/walk-manual-transcript-201.json",
+   "finalSha256": "sha256:2d92402412b7431b7cc8c61812485cde87aa65ec9ca3891f00239494e0196d33",
+   "sha256": "sha256:40b362a07880f02f8fad78adb6297374f54fecf4c25329daa50664a236888cba",
+   "bytes": 747492,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 124,
+   "firstGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 123
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+     "completed": true,
+     "turn": 131,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 127,
+   "conversation": 19,
+   "stoppedAtGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 128,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0144d3cc8c9fa3a971ad747e5f0052763b6663faf544beea423f72fe01a480b7",
+    "rubricRevision": "sha256:56973f156ee84e899f819377b4525079a56ccc73b9857b6ee3da15f3878ba8ba",
+    "fingerprint": "sha256:35e25fd06e8de0f19bbc4062f1332fb15532d07f41706afcc9caedf4512543bd",
+    "passedAt": "2026-12-28T22:05:22.367155Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 132,
+   "taskCoverage": 1,
+   "handedInTurn": 133,
+   "evaluatedInTurn": 133,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 133,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 133,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0144d3cc8c9fa3a971ad747e5f0052763b6663faf544beea423f72fe01a480b7",
+    "rubricRevision": "sha256:56973f156ee84e899f819377b4525079a56ccc73b9857b6ee3da15f3878ba8ba",
+    "fingerprint": "sha256:35e25fd06e8de0f19bbc4062f1332fb15532d07f41706afcc9caedf4512543bd",
+    "passedAt": "2026-12-28T22:05:22.367155Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+   "toTitle": "Stückkosten und Größenvorteile bestimmen",
+   "to": {
+    "block": "when-a-product-becomes-profitable",
+    "unitId": "538b30c3-2e1a-56c3-bcb4-9ccf8a449569"
+   },
+   "turn": 134,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 123,
+   "goalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 132,
+   "goalId": "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 134,
+   "goalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:03:14.515Z",
+   "endedAt": "2026-12-28T22:03:48.786Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:03:49.340Z",
+   "endedAt": "2026-12-28T22:05:39.463Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a5009946-62bb-5e6a-8c92-732d02e8fd70": "Lohnformen aus Sicht von Beschäftigten und Arbeitgebern beurteilen",
+  "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0": "Drei Lohnmodelle für ein Callcenter",
+  "9ca61b5a-65bd-507f-b6d2-567bd58844ac": "Stückkosten und Größenvorteile bestimmen",
+  "cae7e3b6-7498-569b-bea5-e078888e1c23": "Rechtsformen von Unternehmen vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.5394,
+  "learnerUsd": 0.0901,
+  "totalUsd": 0.6295
+ },
+ "startedAt": "2026-12-28T22:03:14.515Z",
+ "finishedAt": "2026-12-28T22:05:39.463Z",
+ "transcript": [
+  {
+   "index": 123,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lohnformen aus Sicht von Beschäftigten und Arbeitgebern beurteilen\n\nDie Leitfrage: **Soll jemand nach Arbeitszeit oder nach Ergebnis bezahlt werden, und wer trägt dann das Risiko?**\n\nHenrik ist beim erfundenen Kurierdienst Kurbelpost angestellt. Eine Schicht dauert 8 Stunden. An vollen Tagen schafft er **24 Lieferungen**, an ruhigen nur **12**, weil weniger bestellt wird.\n\nZur Wahl stehen zwei Lohnformen:\n\n- **Zeitlohn:** Bezahlt wird die Arbeitszeit, hier 16 € je Stunde.\n- **Leistungslohn:** Bezahlt wird das gemessene Ergebnis, hier als Stücklohn 7 € je Lieferung.\n\nAußerdem gilt der gesetzliche Mindestlohn: ab dem 1. Januar 2027 14,60 € brutto je Arbeitsstunde. Auch beim Stücklohn darf der Monatslohn nicht darunter liegen.\n\n**Dein erster Versuch:**\n1. Was bringt jede der beiden Lohnformen an einem vollen und an einem ruhigen Tag?\n2. Zu welcher würdest du Henrik raten, und würde der Betrieb das genauso sehen?\n\nWenn du zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ca61b5a-65bd-507f-b6d2-567bd58844ac"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lohnformen aus Sicht von Beschäftigten und Arbeitgebern beurteilen\n\n1 Lernkarte dieser Lerneinheit ist fällig. Womit möchtest du anfangen?\n\n1. **Lernkarte wiederholen**\n2. **Direkt mit den Lohnformen weitermachen.** Dabei geht es um Henrik vom Kurierdienst: Soll er nach Stunden oder nach Lieferungen bezahlt werden?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ca61b5a-65bd-507f-b6d2-567bd58844ac"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ca61b5a-65bd-507f-b6d2-567bd58844ac"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann los. Henrik fährt beim erfundenen Kurierdienst Kurbelpost, eine Schicht dauert 8 Stunden. Zwei Lohnformen stehen zur Wahl:\n\n- **Zeitlohn:** bezahlt wird die Arbeitszeit, hier 16 € je Stunde.\n- **Leistungslohn (hier Stücklohn):** bezahlt wird das Ergebnis, hier 7 € je Lieferung.\n\n| | voller Tag (24 Lieferungen) | ruhiger Tag (12 Lieferungen) |\n|---|---|---|\n| Zeitlohn | 128 € | 128 € |\n| Stücklohn nach Formel | 168 € | 84 € |\n\nAn ruhigen Tagen wird einfach weniger bestellt, Henrik strengt sich genauso an. Der gesetzliche Mindestlohn gilt trotzdem. Reicht der Stücklohn über den Monat nicht dafür, muss der Betrieb aufstocken.\n\n**Deine erste Einschätzung:** Wer trägt bei jeder der beiden Lohnformen das Risiko, dass wenig bestellt wird? Und wozu verleitet der Stücklohn Henrik wohl?\n\nSchreib einfach, was du vermutest. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Beim Zeitlohn trägt der Betrieb das Risiko, weil Henrik auch an ruhigen Tagen 128 € bekommt. Beim Stücklohn trägt es vor allem Henrik (nur 84 € statt 168 €, abgesehen vom Mindestlohn), und der Stücklohn verleitet ihn wohl dazu, sich zu beeilen, also vielleicht zu schnell zu fahren oder Pausen auszulassen.",
+   "coach": [
+    "Deine Vermutung stimmt in allen Punkten. Auch den Mindestlohn als Einschränkung hast du richtig mitgedacht.\n\n**Die Sicht des Betriebs** gehört dazu: Beim Zeitlohn kostet ihn eine Lieferung am ruhigen Tag rund 10,67 € Lohn, am vollen nur 5,33 €. Dafür gibt er Henrik keinen Lohnanreiz zur Eile, aber auch keinen, mehr zu schaffen.\n\n**Dazwischen gibt es weitere Formen:**\n- **Grundlohn plus Prämie:** ein fester Betrag und ein Zuschlag je Ergebnis. So teilen sich beide das Risiko.\n- **Gewinnbeteiligung:** Die Beschäftigten bekommen einen Teil des Gewinns, also dessen, was von den Verkaufserlösen nach Abzug der Kosten übrig bleibt.\n\n**Jetzt bist du dran: Bilderrahmen nach Maß**\n\nIn einer erfundenen Rahmenwerkstatt baut Ayla einfache Bilderrahmen. Alle Rahmen sind gleich. Sie bestimmt ihr Tempo selbst, und jeder Rahmen wird am Abend mit einer Schablone geprüft. Ein Arbeitstag hat 8 Stunden. Die Chefin denkt über zwei Lohnformen nach:\n\n- Zeitlohn: 18 € je Stunde\n- Leistungslohn: 4,50 € je fehlerfreiem Rahmen\n\nAn einem normalen Tag baut Ayla 40 fehlerfreie Rahmen. Ist das gelieferte Holz besonders hart, dauert jeder Rahmen länger. Dann schafft sie nur 28, obwohl sie den ganzen Tag genauso fleißig arbeitet.\n\nIhr Kollege Tom repariert alte Rahmen. Jedes Stück ist anders beschädigt. Ob die Reparatur hält, zeigt sich oft erst nach Jahren.\n\n**a)** Berechne Aylas Tageslohn in beiden Lohnformen für beide Tage. Bestimme auch, bei wie vielen Rahmen am Tag beide Lohnformen gleich viel bringen.\n\n**b)** Erkläre für beide Lohnformen, wer das Risiko trägt, dass hartes Holz die Arbeit verlangsamt. Beurteile dann, ob der Leistungslohn für Ayla passt. Nenne einen Grund aus ihrer Sicht und einen aus Sicht der Chefin.\n\n**c)** Die Chefin sagt: „Bei Ayla bringt Leistungslohn mehr Rahmen. Also bezahle ich auch Tom nach der Zahl der reparierten Rahmen.“ Finde den Denkfehler.\n\n**d)** In einer anderen Werkstatt erhalten alle Beschäftigten denselben Zuschlag zum Grundlohn. Die Abrechnung zeigt: Bei gleichen Verkaufserlösen steigt der Zuschlag für alle, weil die Holzkosten sinken. Alle anderen Kosten bleiben gleich. Bei unveränderten Kosten sinkt der Zuschlag für alle, weil die Verkaufserlöse sinken. Welche Lohnform aus der Lektion passt zu beiden Veränderungen? Begründe deine Antwort mit beiden Angaben zur Auszahlung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann bis zum nächsten Mal. Das Lernziel habe ich noch nicht als erreicht gespeichert. Zum Weitermachen wählst du auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls deine Sitzung dann abgelaufen ist. Mach’s gut!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lohnformen aus Sicht von Beschäftigten und Arbeitgebern beurteilen\n\n**Zur Wahl:** In dieser Einheit ist 1 Lernkarte fällig. Du kannst sie zuerst wiederholen oder gleich mit dem Lernziel weitermachen.\n\n**Zum Einstieg in das Lernziel:** Henrik fährt für den erfundenen Kurierdienst Kurbelpost, eine Schicht dauert 8 Stunden. An vollen Tagen schafft er 24 Lieferungen, an ruhigen nur 12, weil weniger bestellt wird. Zwei Lohnformen stehen zur Wahl:\n\n- **Zeitlohn:** 16 € je Stunde\n- **Stücklohn:** 7 € je Lieferung (den gesetzlichen Mindestlohn lassen wir zunächst beiseite)\n\n**Was würdest du Henrik raten, und warum?** Rechne dafür beide Tage durch und überlege, wer den Nachteil hat, wenn wenig bestellt wird.\n\nEine erste Vermutung reicht. Wenn dir die Begriffe noch neu sind, erkläre ich sie dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ca61b5a-65bd-507f-b6d2-567bd58844ac"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Henrik eher zum Zeitlohn raten: Er bekommt immer 8 · 16 € = 128 €, beim Stücklohn sind es 24 · 7 € = 168 € am vollen, aber nur 12 · 7 € = 84 € am ruhigen Tag. Beim Stücklohn trägt also Henrik den Nachteil, wenn wenig bestellt wird, beim Zeitlohn dagegen Kurbelpost, weil die Firma trotz weniger Lieferungen voll zahlen muss.",
+   "coach": [
+    "Das stimmt: Deine Rechnung passt, und du hast richtig erklärt, wer bei welcher Lohnform das Risiko trägt und warum. Dein Rat ist gut begründet, wenn Henrik ein planbares Einkommen wichtiger ist als die Chance auf 168 €.\n\nJetzt geht es um die **Anreize** und die **Sicht des Arbeitgebers**, an einem neuen Fall:\n\nIn einer erfundenen Werkstatt baut **Ayla** lauter gleiche Bilderrahmen. Sie bestimmt ihr Tempo selbst, und jeder Rahmen wird am Abend mit einer Schablone geprüft. Ihr Kollege **Tom** repariert alte Rahmen. Jeder ist anders beschädigt, und ob die Reparatur hält, zeigt sich oft erst nach Jahren.\n\nDie Chefin überlegt, beide nicht mehr nach Stunden, sondern **je fertigem Stück** zu bezahlen (bei Ayla nur für fehlerfreie Rahmen).\n\n**Wie würde sich das jeweils auf das Verhalten von Ayla und Tom auswirken, und würdest du der Chefin bei jedem der beiden dazu raten?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Bei Ayla würde ich der Chefin zum Stücklohn raten: Ayla bestimmt ihr Tempo selbst, also hat sie einen Anreiz, schneller zu arbeiten. Weil nur fehlerfreie Rahmen zählen und man das am Abend mit der Schablone sieht, lohnt sich Pfuschen nicht. Sie trägt aber das Risiko für Ausschuss und könnte sich überlasten.\n\nBei Tom würde ich eher abraten und beim Zeitlohn bleiben. Er würde wahrscheinlich möglichst schnell reparieren und sich die leichten Rahmen aussuchen, wenn er kann. Ob die Reparatur hält, zeigt sich erst Jahre später, da ist er längst bezahlt, also leidet vermutlich die Qualität. Außerdem sind die Schäden verschieden, sodass ein gleicher Preis je Stück unfair wäre.",
+   "coach": [
+    "Sehr gut. Du hast die Anreize erklärt und beide Fälle sauber unterschieden: Stücklohn passt eher, wenn man das Tempo selbst beeinflussen und die Qualität gleich prüfen kann. Bei Tom misst die Stückzahl gerade das nicht, worauf es ankommt.\n\nOffen ist noch eine Lohnform **zwischen den beiden**:\n\nDie Werkstatt ist inzwischen auf 40 Beschäftigte gewachsen. Statt Stücklohn schlägt die Chefin vor: Alle bekommen einen **festen Grundlohn** und zusätzlich eine **Gewinnbeteiligung**. Dafür werden 10 % des Gewinns zu gleichen Teilen auf alle 40 verteilt. Ayla könnte durch zusätzliche Anstrengung den Gewinn um 200 € erhöhen.\n\n**Wie stark ist Aylas Anreiz dazu, und wer trägt das Risiko, wenn der Gewinn sinkt? Was spricht aus Sicht der Beschäftigten und aus Sicht der Chefin für oder gegen diesen Vorschlag?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Bei Aylas Anreiz rechne ich so: Von 200 € mehr Gewinn gehen 10 % in den Topf, also 20 €. Geteilt durch 40 Personen sind das 0,50 € für Ayla (Probe: 40 · 0,50 € = 20 €). Ihr Anreiz ist also sehr schwach, weil sie die ganze Mühe allein hat, aber fast alles an die anderen und die Chefin geht. Wahrscheinlich denken viele so und verlassen sich auf die anderen (Trittbrettfahren).\n\n**Risiko:** Sinkt der Gewinn, bekommen die Beschäftigten weniger Beteiligung, aber der Grundlohn bleibt sicher. Sie tragen also nur einen Teil des Risikos. Den Rest trägt die Chefin, weil sie auch bei schlechtem Geschäft die Grundlöhne zahlen muss.\n\n**Beschäftigte:**\n- Dafür: ein sicherer Grundlohn und bei gutem Geschäft etwas obendrauf.\n- Dagegen: Der Zusatz schwankt und hängt auch von Dingen ab, die man nicht beeinflussen kann, z. B. von der Nachfrage. Wer sich mehr anstrengt, bekommt genauso viel wie alle anderen. Falls der Grundlohn niedriger ist als der bisherige Lohn, wäre das auch ein Nachteil.\n\n**Chefin:**\n- Dafür: Die Lohnkosten sinken in schlechten Zeiten etwas mit. Die Leute fühlen sich vielleicht mehr mit der Werkstatt verbunden, helfen sich eher und achten auf Qualität, auch Tom.\n- Dagegen: Sie gibt 10 % vom Gewinn ab, ohne dass sicher ist, dass dadurch mehr geleistet wird.\n\nIch würde den Vorschlag eher als Ergänzung für den Zusammenhalt sehen, nicht als starken Leistungsanreiz.",
+   "coach": [
+    "Das war überzeugend: Du hast die 0,50 € richtig berechnet, das Trittbrettfahren erkannt, die Aufteilung des Risikos erklärt und beide Seiten abgewogen. **Das Lernziel zu den Lohnformen ist damit gemeistert und gespeichert.**\n\nEine kleine Präzisierung: Die 10 % vom Gewinn kosten die Chefin nur dann zusätzlich Geld, wenn die Beteiligung *oben auf* den bisherigen Lohn kommt. Ist der Grundlohn niedriger als vorher, kann sie auch gleich viel oder weniger zahlen.\n\nAls Nächstes ist 1 Lernkarte dieser Einheit fällig, die ich dir zuerst anbiete. Danach käme die Prüfung **„Drei Lohnmodelle für ein Callcenter“**, die zu dem passt, was du gerade gelernt hast.\n\n**Ist es für dich in Ordnung, so weiterzumachen, oder möchtest du noch Fragen zu den Lohnformen klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a5009946-62bb-5e6a-8c92-732d02e8fd70",
+      "savedMastery": 1,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Lohnmodelle für ein Callcenter\n\nDas ist eine **Prüfung** mit maximal **12 Punkten**. Bearbeite sie selbstständig und gib alle Teile **zusammen in einem Mal** ab. Vorher gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nDas erfundene Callcenter Hörnah beantwortet Anrufe für mehrere Onlineshops. Alle Angaben sind Modelldaten.\n\n**Der Standort Modellstadt.** Hier arbeiten 40 Beschäftigte, jede Person 100 Stunden im Monat. Wie viele Menschen anrufen, können sie nicht beeinflussen. Der Betrieb will eines von drei Lohnmodellen einführen. Alle Löhne sind Beträge vor Steuern und Sozialabgaben.\n\n- **Modell Fest:** 17 Euro je Stunde\n- **Modell Prämie:** 15 Euro Grundlohn je Stunde, dazu 0,75 Euro für jedes beendete Gespräch\n- **Modell Anteil:** 15 Euro Grundlohn je Stunde, dazu eine Gewinnbeteiligung. Dafür werden 20 % des Monatsgewinns gleichmäßig auf alle Beschäftigten des Standorts verteilt.\n\n| Monat | beendete Gespräche je Person | Gewinn des Standorts vor Auszahlung der Anteile |\n|---|---|---|\n| ruhig | 200 | 8 000 Euro |\n| voll | 400 | 80 000 Euro |\n\n**Ein Test in Modellstadt.** Zwei Gruppen mit je zehn Beschäftigten arbeiteten einen Monat lang gleich viele Stunden und bekamen die gleiche Art von Fragen. Es warteten immer Anrufer. Wer ein Gespräch beendete, bekam sofort das nächste. „Gelöst“ heißt: Niemand musste wegen dieser Frage noch einmal anrufen.\n\n| Gruppe | beendete Gespräche | davon mit gelöster Frage |\n|---|---|---|\n| Modell Fest | 4 000 | 3 600 |\n| Modell Prämie | 5 000 | 3 000 |\n\n**Zwei andere Standorte.** In Nord und Süd ist die Arbeit dieselbe. Früher bekamen alle nur einen festen Stundenlohn. Jetzt werden an jedem Standort zusätzlich 20 % des eigenen Gewinns gleichmäßig auf die Beschäftigten dort verteilt. Seitdem strengen sich die Beschäftigten in Süd mehr an und lösen mehr Fragen. In Nord hat sich am Verhalten nichts geändert. Eine Beispielrechnung beider Standorte zeigt, was eine Person durch besonderen Einsatz zusätzlich verdienen kann. Die Annahme ist jeweils, dass allein ihr Einsatz den Monatsgewinn um 200 Euro erhöht. In Nord bekäme diese Person dadurch selbst 1 Euro mehr, in Süd 10 Euro mehr.\n\n### Aufgaben\n\n**A.** Berechne für den Standort Modellstadt das Monatseinkommen einer Person in jedem der drei Modelle, jeweils für den ruhigen und für den vollen Monat. Benutze für alle Modelle die Zahlen der ersten Tabelle. Ordne die Modelle danach, wie stark das Einkommen schwankt, und beginne mit der kleinsten Schwankung. Erkläre dann für Modell Fest und für Modell Anteil, wer das Risiko eines ruhigen Monats trägt und warum.\n\n**B.** Die Leitung sagt nach dem Test: „Mit Prämie schaffte die Gruppe 25 % mehr Gespräche. Die Prämie steigert also die Leistung, und den Anrufern wird besser geholfen.“ Berechne für beide Gruppen, bei wie viel Prozent der Gespräche die Frage gelöst wurde. Erkläre in zwei Schritten, wie Modell Prämie zu dem Unterschied geführt haben kann. Beurteile danach die Behauptung.\n\n**C.** Berechne, wie viel vom zusätzlichen Gewinn an jedem Standort insgesamt an die Beschäftigten geht. Erschließe aus dem Mehrverdienst einer Person, wie viele Beschäftigte sich diesen Betrag in Nord und wie viele ihn in Süd teilen. Erkläre, wie der Unterschied beim persönlichen Mehrverdienst zum beobachteten Verhalten passen könnte, wenn der zusätzliche Einsatz ähnlich viel Mühe kostet.\n\n**D.** Entscheide, welches der drei Modelle der Betrieb in Modellstadt einführen soll. Stelle dazu einen Grund aus Sicht der Beschäftigten und einen Grund aus Sicht des Betriebs einander gegenüber, die für verschiedene Modelle sprechen. Stütze beide Gründe auf das Material und begründe, welcher schwerer wiegt. Nenne zum Schluss eine Bedingung im Fall, die anders sein müsste, damit du dich für ein anderes Modell entscheidest, und nenne dieses Modell."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ca61b5a-65bd-507f-b6d2-567bd58844ac"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Einkommen pro Person (100 Stunden)**\n\n| Modell | ruhiger Monat | voller Monat | Schwankung |\n|---|---|---|---|\n| Fest | 100 · 17 € = 1 700 € | 1 700 € | 0 € |\n| Prämie | 1 500 € + 200 · 0,75 € = 1 650 € | 1 500 € + 400 · 0,75 € = 1 800 € | 150 € |\n| Anteil | 1 500 € + (20 % von 8 000 € = 1 600 €) : 40 = 1 540 € | 1 500 € + (20 % von 80 000 € = 16 000 €) : 40 = 1 900 € | 360 € |\n\nReihenfolge von der kleinsten Schwankung an: Fest, Prämie, Anteil.\n\n- **Fest:** Das Risiko trägt der Betrieb. Er zahlt auch im ruhigen Monat 1 700 €, obwohl der Gewinn klein ist.\n- **Anteil:** Das Risiko wird geteilt. Die Beschäftigten verlieren im ruhigen Monat 360 € gegenüber dem vollen, obwohl sie die Zahl der Anrufe nicht beeinflussen können. Der Grundlohn von 1 500 € bleibt ihnen sicher, und diesen muss der Betrieb auch bei wenig Gewinn zahlen.\n\n**B. Der Test**\n\n- Fest: 3 600 : 4 000 = 90 % gelöst\n- Prämie: 3 000 : 5 000 = 60 % gelöst\n\nSo kann Modell Prämie dazu geführt haben:\n1. Bezahlt wird jedes beendete Gespräch, egal ob die Frage gelöst ist. Also lohnt es sich, Gespräche möglichst schnell zu beenden.\n2. Dadurch bleibt weniger Zeit zum Nachfragen und Erklären. Mehr Fragen bleiben offen, und die Leute müssen noch einmal anrufen.\n\nDie Behauptung stimmt nur zur Hälfte. Es wurden 25 % mehr Gespräche beendet (5 000 statt 4 000), aber weniger Fragen gelöst (3 000 statt 3 600). Offen blieben 2 000 statt 400. Den Anrufern wird also nicht besser geholfen. Die Leistung ist nur bei dem gestiegen, was gezählt wird. Allerdings waren es nur zwei Gruppen mit je zehn Personen in einem Monat, das ist eine kleine Grundlage.\n\n**C. Nord und Süd**\n\nVon 200 € zusätzlichem Gewinn gehen an jedem Standort 20 %, also 40 €, an die Beschäftigten.\n\n- Nord: 40 € : 1 € = 40 Beschäftigte\n- Süd: 40 € : 10 € = 4 Beschäftigte\n\nIn Nord hat man die ganze Mühe allein, bekommt aber nur 1 € davon. Man kann sich auch auf die anderen verlassen (Trittbrettfahren). In Süd sind es bei ähnlicher Mühe 10 €, das kann sich eher lohnen. In einer kleinen Gruppe sieht man außerdem vermutlich eher, wer sich anstrengt. Das passt zum Verhalten, beweist aber nicht, dass es der einzige Grund ist.\n\n**D. Entscheidung: Modell Fest**\n\n- **Grund der Beschäftigten (für Fest):** Sie bekommen sicher 1 700 €. Bei Anteil wären es im ruhigen Monat nur 1 540 €, und das wegen der Anruferzahl, die sie nicht beeinflussen können.\n- **Grund des Betriebs (für Anteil):** Die Lohnkosten gehen mit dem Geschäft mit. Im ruhigen Monat spart er gegenüber Fest 40 · 160 € = 6 400 €. Im vollen Monat zahlt er allerdings 40 · 200 € = 8 000 € mehr, dann ist aber auch der Gewinn hoch.\n\nIch finde den Grund der Beschäftigten schwerer. Ein Betrieb kann ein schlechtes Monatsergebnis meist besser auffangen als eine Person mit etwa 1 700 € brutto. Dafür bekommt er durch Anteil auch wenig Anreiz: Bei 40 Leuten bringen 200 € mehr Gewinn jeder Person nur 1 €, wie in Nord. Prämie nehme ich nicht, weil im Test die Lösungsquote auf 60 % gefallen ist.\n\n**Andere Bedingung:** Wenn sich in Modellstadt nur etwa 4 Beschäftigte den Gewinnanteil teilen würden (bei entsprechend kleinerem Standortgewinn), würde ich **Modell Anteil** wählen. Dann brächten 200 € mehr Gewinn durch eigenen Einsatz 10 € statt 1 €, und wie in Süd könnten mehr Fragen gelöst werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nAus meiner Sicht ist die Prüfung **„Drei Lohnmodelle für ein Callcenter“ damit gemeistert und gespeichert**.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Alle sechs Einkommen und die Reihenfolge Fest, Prämie, Anteil stimmen. Du hast erklärt, warum bei Fest der Betrieb das Risiko trägt und bei Anteil beide Seiten. |\n| **B** | 3 / 3 | 90 % und 60 % sind richtig. Du hast den Weg in zwei Schritten erklärt und gezeigt, dass mehr beendete Gespräche nicht bessere Hilfe bedeuten. |\n| **C** | 3 / 3 | 40 € je Standort, 40 Beschäftigte in Nord und 4 in Süd. Du hast den Anreiz gedeutet, ohne ihn als bewiesene Ursache auszugeben. |\n| **D** | 3 / 3 | Du hast zwei Gründe für verschiedene Modelle gegeneinander gewogen und eine Bedingung samt anderem Modell genannt. |\n\n**Zum Vergleich mit der Musterlösung** (ohne Einfluss auf die Punkte):\n- **Zu B:** Du hast die kleine Gruppengröße genannt. Ein weiterer Vorbehalt ist, dass wir nicht wissen, wie die Gruppen zusammengesetzt wurden. Eine könnte mehr Erfahrung gehabt haben. Außerdem sagt der Test nichts über andere Prämien, etwa eine je *gelöster* Frage.\n- **Zu D:** Auch Anteil oder Prämie lassen sich gut begründen, wenn man die Gründe anders gewichtet. Für Anteil spricht zum Beispiel, dass er den Betrieb gerade im ruhigen Monat entlastet.\n\nAls Nächstes ist 1 Lernkarte dieser Einheit fällig, die ich dir zuerst anbiete. Danach ginge es mit **„Stückkosten und Größenvorteile bestimmen“** weiter.\n\n**Ist es für dich in Ordnung, so weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0",
+      "expectedStateVersion": 87,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0",
+      "savedMastery": 1,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9ca61b5a-65bd-507f-b6d2-567bd58844ac"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 15.7
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Stückkosten und Größenvorteile bestimmen\n\nHier geht es darum, ab wann sich ein Produkt lohnt. Dazu ein Rätsel:\n\n**Selma** bindet Notizbücher. Im Januar kostet sie jedes Buch 15 €, im März nur noch 6 €. Papier und Miete sind aber nicht billiger geworden.\n\nDas weißt du über ihre Kosten:\n- Werkstatt und Maschine kosten **1 200 € im Monat**, auch wenn sie kein Buch bindet.\n- Papier und Karton kosten **3 € je Buch**.\n- Im Januar hat sie **100 Bücher** gebunden.\n\n**Wie kann es sein, dass ein Buch im März so viel weniger kostet?** Versuche auch herauszufinden, wie viele Bücher sie im März gebunden hat.\n\nEine erste Idee reicht. Wenn du magst, erkläre ich dir vorher auch die Begriffe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 89
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "cae7e3b6-7498-569b-bea5-e078888e1c23"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.8
+   }
+  }
+ ]
+}

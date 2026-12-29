@@ -1,0 +1,1015 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "335323e1-6869-5f64-adc3-adfa4f6c8014",
+ "label": "the-federal-budget",
+ "title": "Der Haushalt des Bundes",
+ "taskId": "526b9369-8191-50e6-8bbb-258260ad8f39",
+ "contentSha256": "sha256:fa20959b11b4bf3384ebf6c0666a6a32191032a1314300bf5163a402addfa188",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:f2bce0725a333966c9daa432f289b1f9d4c892cdacf23154e3371c4d3089b282",
+   "sha256": "sha256:5afc9385b4e1b526039f21c473542940997a6b6eea15ae9ffc9d4535aa960335",
+   "bytes": 834834,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 132,
+   "firstGoalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 131
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+     "completed": true,
+     "turn": 133,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c5272ab8-baa0-570b-9f31-426d1f4460f2",
+     "completed": true,
+     "turn": 138,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 135,
+   "conversation": 21,
+   "stoppedAtGoalId": "c5272ab8-baa0-570b-9f31-426d1f4460f2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 136,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c5272ab8-baa0-570b-9f31-426d1f4460f2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "526b9369-8191-50e6-8bbb-258260ad8f39",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:618d87dbdce8659bc55688b5b36bbfe3e6786afb5e3edb7fb68d0bf090ef9ed7",
+    "rubricRevision": "sha256:9e2e071fde78dd6ecf50c46c4e4f0431f804dee41059db688f71663a73506d14",
+    "fingerprint": "sha256:a56ab1f68e1f59ee6c4e16e1475a3278019c77aca00e856b78f9c362478960dd",
+    "passedAt": "2026-12-28T22:27:47.669856Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 140,
+   "taskCoverage": 1,
+   "handedInTurn": 141,
+   "evaluatedInTurn": 141,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 141,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 141,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:618d87dbdce8659bc55688b5b36bbfe3e6786afb5e3edb7fb68d0bf090ef9ed7",
+    "rubricRevision": "sha256:9e2e071fde78dd6ecf50c46c4e4f0431f804dee41059db688f71663a73506d14",
+    "fingerprint": "sha256:a56ab1f68e1f59ee6c4e16e1475a3278019c77aca00e856b78f9c362478960dd",
+    "passedAt": "2026-12-28T22:27:47.669856Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+   "toTitle": "Steuergerechtigkeit nach zwei Prinzipien beurteilen",
+   "to": {
+    "block": "the-tax-debate",
+    "unitId": "b41b54b5-40c5-5673-974e-e4dcfd268e06"
+   },
+   "turn": 142,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 131,
+   "goalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 134,
+   "goalId": "c5272ab8-baa0-570b-9f31-426d1f4460f2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 140,
+   "goalId": "526b9369-8191-50e6-8bbb-258260ad8f39",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 142,
+   "goalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:25:10.661Z",
+   "endedAt": "2026-12-28T22:26:05.324Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:26:05.988Z",
+   "endedAt": "2026-12-28T22:28:12.266Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ede2f63d-6aaf-5597-87ac-49f67d73d6a7": "Den Bundeshaushalt auswerten",
+  "c5272ab8-baa0-570b-9f31-426d1f4460f2": "Kreditfinanzierung des Staates beurteilen",
+  "526b9369-8191-50e6-8bbb-258260ad8f39": "Modellland streitet über seinen Haushalt",
+  "72bde56f-a752-5bc7-8472-24272c6075a0": "Steuergerechtigkeit nach zwei Prinzipien beurteilen",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat",
+  "a17899b9-f872-5236-a329-ec1a33d427a3": "Interessen in der Steuerpolitik erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6543,
+  "learnerUsd": 0.1125,
+  "totalUsd": 0.7668
+ },
+ "startedAt": "2026-12-28T22:25:10.661Z",
+ "finishedAt": "2026-12-28T22:28:12.266Z",
+ "transcript": [
+  {
+   "index": 131,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Bundeshaushalt auswerten\n\nDer Bund plant für 2027 Ausgaben von 555,94 Milliarden Euro, 31,40 Milliarden mehr als 2026. **Aber über wie viel davon kann das Parlament wirklich neu entscheiden?**\n\nPläne für den Kernhaushalt, Stand Ende 2026:\n\n| in Milliarden Euro | 2026 | 2027 | Änderung |\n|---|---|---|---|\n| **Einnahmen** | **524,54** | **555,94** | ≈ 6,0 % |\n| Steuern und ähnliche Abgaben | 387,36 | 391,26 | ≈ 1,0 % |\n| Nettokredite | 97,96 | 122,97 | ≈ 25,5 % |\n| andere Einnahmen | 39,22 | 41,71 | ≈ 6,3 % |\n| **Ausgaben** | **524,54** | **555,94** | ≈ 6,0 % |\n| Arbeit und Soziales | 197,34 | 203,29 | ≈ 3,0 % |\n| Schuldendienst | 30,19 | 41,39 | ≈ 37,1 % |\n| alles andere | 297,01 | 311,26 | ≈ 4,8 % |\n\n- **Nettokredite** sind neue Kredite minus Tilgung, also minus die Rückzahlung alter Kredite.\n- Der **Schuldendienst** besteht hier vor allem aus Zinsen.\n- Ein **Schwerpunkt** ist ein Bereich, für den die Politik besonders viel Geld oder deutlich mehr Geld als bisher vorsieht.\n- **Fest gebunden** sind Ausgaben, zu denen der Bund schon durch Gesetze, Verträge oder Kredite verpflichtet ist.\n\n**Deine erste Einschätzung:** Der Schuldendienst wächst mit etwa 37 % viel stärker als alles andere. Ist er deshalb ein neuer politischer Schwerpunkt? Begründe kurz.\n\nWenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ede2f63d-6aaf-5597-87ac-49f67d73d6a7"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72bde56f-a752-5bc7-8472-24272c6075a0"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Bundeshaushalt auswerten\n\nDie Frage dahinter: Der Bund plant für 2027 Ausgaben von 555,94 Milliarden Euro, 31,40 Milliarden mehr als 2026. **Wie viel davon kann das Parlament eigentlich noch neu entscheiden?**\n\nDafür stellst du drei Fragen an die Zahlen (Pläne für den Kernhaushalt, Stand Ende 2026):\n\n1. **Größe:** Welchen Anteil hat ein Posten? Arbeit und Soziales bekommt 203,29 / 555,94 ≈ 36,6 %. Das ist ein klarer Schwerpunkt.\n2. **Entwicklung:** Wächst ein Posten schneller als der ganze Haushalt (hier ≈ 6,0 %)? Dann gewinnt er an Gewicht. Ein politischer Schwerpunkt ist das aber nur, wenn die Politik sich dafür entschieden hat.\n3. **Spielraum:** geplante Ausgaben minus Ausgaben, die schon durch Gesetze, Verträge oder Kredite fest gebunden sind.\n\nProbier es jetzt selbst. Wenn dir etwas davon noch unklar ist, frag zuerst.\n\n### Mehr Geld und trotzdem nicht mehr Freiheit?\n\nDie Tabelle zeigt den Haushalt des Modelllands Hochland. Alle Beträge sind erfundene Modelldaten in Milliarden Euro.\n\n| Ausgaben | 2024 | 2025 | davon fest 2024 | davon fest 2025 |\n|---|---|---|---|---|\n| Soziales | 120 | 126 | 110 | 118 |\n| Klimaschutz | 20 | 30 | 0 | 0 |\n| Verkehr | 40 | 40 | 20 | 26 |\n| Zinsen | 10 | 16 | 10 | 16 |\n| alles andere | 60 | 63 | 45 | 50 |\n| **Summe** | **250** | **275** | **185** | **210** |\n\n**Einnahmen:** Die Steuern stiegen von 220 auf 231, die Nettokredite (neue Kredite minus Tilgung) von 20 auf 34. Andere Einnahmen blieben bei 10.\n\n**a)** Berechne, um wie viel Prozent der ganze Haushalt, die Steuern und die Ausgaben für Soziales gewachsen sind. Berechne auch den Anteil von Soziales an den Ausgaben in beiden Jahren.\n\n**b)** Nenne einen Schwerpunkt, den du an der Größe erkennst, und einen neuen Schwerpunkt, den du an der Entwicklung erkennst. Erkläre, warum du die Zinsen nicht nennst.\n\n**c)** Berechne den Spielraum in beiden Jahren. Erkläre, wohin die zusätzlichen Ausgaben geflossen sind.\n\n**d)** Jetzt rückwärts: Für 2026 will das Parlament bei gleichen Gesamtausgaben von 275 Milliarden Euro einen Spielraum von 75 Milliarden Euro. Berechne, wie hoch die festen Ausgaben dann sein dürfen. Nenne einen Weg dorthin und erkläre, warum er Zeit braucht.\n\nDu kannst mit a) anfangen oder alles auf einmal schicken. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72bde56f-a752-5bc7-8472-24272c6075a0"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wachstum und Anteil**\n- Gesamthaushalt: (275 − 250) / 250 = 25 / 250 = **10 %**\n- Steuern: (231 − 220) / 220 = 11 / 220 = **5 %**\n- Soziales: (126 − 120) / 120 = 6 / 120 = **5 %**\n- Anteil Soziales 2024: 120 / 250 = **48 %**\n- Anteil Soziales 2025: 126 / 275 ≈ **45,8 %**\n\nSoziales wächst also, verliert aber an Gewicht, weil es langsamer wächst als der ganze Haushalt.\n\n**b) Schwerpunkte**\n- Nach Größe: **Soziales**, fast die Hälfte aller Ausgaben.\n- Neu nach Entwicklung: **Klimaschutz**. Er wächst von 20 auf 30, also um 50 %, und der Anteil steigt von 8 % auf ca. 10,9 %. Nichts davon ist fest gebunden, also hat die Politik das selbst so entschieden.\n- Die **Zinsen** wachsen mit 60 % zwar noch stärker, sind aber vollständig gebunden. Sie folgen aus den Schulden und vielleicht höheren Zinssätzen. Das hat sich niemand als Ziel ausgesucht.\n\n**c) Spielraum**\n- 2024: 250 − 185 = **65**\n- 2025: 275 − 210 = **65**\n\nDer Spielraum bleibt gleich, obwohl 25 Milliarden mehr ausgegeben werden. Die festen Ausgaben sind nämlich auch um 25 gestiegen: Soziales +8, Verkehr +6, Zinsen +6, alles andere +5.\n\nInnerhalb der 65 hat sich aber etwas verschoben. Frei sind bei Soziales 10 → 8, Klimaschutz 20 → 30, Verkehr 20 → 14, Zinsen 0 → 0 und bei allem anderen 15 → 13. Probe: 8 + 30 + 14 + 13 = 65. Klimaschutz hat also mehr bekommen, weil anderswo weniger frei ist.\n\nMir ist noch aufgefallen: Von den 25 Milliarden mehr kommen nur 11 aus Steuern und 14 aus zusätzlichen Krediten.\n\n**d) Rückwärts**\nFeste Ausgaben höchstens: 275 − 75 = **200**. Das sind 10 weniger als 2025.\n\nEin Weg wäre, ein Gesetz zu ändern, das Sozialleistungen festlegt, sodass die gebundenen Ausgaben dort um 10 sinken (118 → 108). Das braucht Zeit, weil erst eine Mehrheit gefunden und das Gesetzgebungsverfahren durchlaufen werden muss. Außerdem haben sich Menschen auf die Leistungen eingestellt, sodass es vermutlich Übergangsfristen gibt. Die Kürzung wäre auch politisch umstritten.",
+   "coach": [
+    "Sehr stark, alles stimmt. **Das Lernziel „Den Bundeshaushalt auswerten“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Größe und Entwicklung:** Du hast erkannt, dass Soziales wächst und trotzdem an Gewicht verliert.\n- **Schwerpunkte:** Klimaschutz und Zinsen hast du sauber unterschieden. Entscheidend ist nicht allein das Wachstum, sondern ob die Politik es so gewählt hat.\n- **Spielraum:** Der Gesamtwert bleibt bei 65, innerhalb davon verschiebt sich aber einiges. Diese Aufschlüsselung und deine Probe gingen über die Aufgabe hinaus, ebenso der Blick auf die Finanzierung (11 aus Steuern, 14 aus Krediten).\n- **Rückwärtsrechnung:** 200 ist richtig, und dein Weg erklärt gut, warum er Zeit braucht.\n\nAls Nächstes passt **„Kreditfinanzierung des Staates beurteilen“**. Das knüpft an deine Beobachtung zu den Krediten an: Was bedeuten mehr Schulden für den Spielraum künftiger Haushalte?\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum Haushalt?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ede2f63d-6aaf-5597-87ac-49f67d73d6a7",
+      "savedMastery": 1,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c5272ab8-baa0-570b-9f31-426d1f4460f2"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kreditfinanzierung des Staates beurteilen\n\nDie Leitfrage: **Ein Kredit schafft heute Spielraum, aber was kostet er die Haushalte von morgen?**\n\nEin kurzes Beispiel mit erfundenen Zahlen: Modellland will für 20 Milliarden Euro Bahnstrecken erneuern.\n\n| | höhere Steuern | Kredit zu 3 % Zinsen |\n|---|---|---|\n| heute | Menschen und Betriebe haben 20 Milliarden weniger | keine zusätzliche Steuer |\n| solange der Kredit läuft | keine Zinsen | 20 · 0,03 = 0,6 Milliarden Zinsen pro Jahr |\n| am Ende | nichts zu tilgen | tilgen oder durch einen neuen Kredit ersetzen |\n\nDie Zinsen verkleinern den späteren Spielraum. Bringt die Investition zusätzliche Steuereinnahmen, etwa weil Betriebe besser liefern können, wirkt das dagegen. Diese Mehreinnahmen sind aber nur geschätzt.\n\nJetzt du:\n\n### Häfen oder Geld für alle?\n\nAlle Angaben sind erfundene Modelldaten. Das Modellland Küstenland plant für die kommenden Jahre jeweils 300 Milliarden Euro Einnahmen ohne Kredite und 255 Milliarden Euro feste Ausgaben. Nun will es einmal 40 Milliarden Euro zusätzlich ausgeben. Zwei Vorhaben stehen zur Wahl:\n\n- **Häfen:** Alte Häfen werden erneuert. Betriebe können danach mehr Waren verschicken. Der Staat rechnet ab dem nächsten Jahr mit 1,3 Milliarden Euro mehr Steuern pro Jahr.\n- **Zahlung:** Alle Haushalte bekommen einmal Geld. Der Staat rechnet danach mit keinen dauerhaften Mehreinnahmen.\n\nEin Kredit über 40 Milliarden Euro kostet 2,5 % Zinsen im Jahr. Dieser Schuldenstand bleibt zunächst gleich, und andere Schulden kommen nicht hinzu.\n\n**a)** Berechne den jährlichen Spielraum in den späteren Jahren ohne Vorhaben, mit Häfen auf Kredit und mit Zahlung auf Kredit.\n\n**b)** Vergleiche für die Häfen die Wege Steuern und Kredit: Wer wird heute belastet, und was belastet spätere Haushalte?\n\n**c)** Jetzt rückwärts: Die Häfen wurden mit dem Kredit bezahlt. Zehn Jahre später beträgt der Spielraum nur 44,5 Milliarden Euro. Die Mehreinnahmen von 1,3 Milliarden Euro kommen wie geplant, die Schulden für die Häfen betragen weiter 40 Milliarden Euro, und sonst ist alles gleich. Erschließe mit einer Rechnung, was sich geändert hat, und erkläre, wie es dazu kommen konnte.\n\n**d)** Ein Abgeordneter sagt: „Kredite kosten heute niemanden etwas. Also sollten wir immer Kredite nehmen und nie die Steuern erhöhen.“ Finde den Denkfehler. Entscheide dann für die Häfen zwischen Steuern und Kredit. Nenne einen Grund für jeden Weg und begründe, welcher schwerer wiegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c5272ab8-baa0-570b-9f31-426d1f4460f2",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5272ab8-baa0-570b-9f31-426d1f4460f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72bde56f-a752-5bc7-8472-24272c6075a0"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5272ab8-baa0-570b-9f31-426d1f4460f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Den Bundeshaushalt hast du heute abgeschlossen, und das ist gespeichert. „Kreditfinanzierung des Staates beurteilen“ hast du begonnen, aber noch nicht abgeschlossen.\n\nWenn du wiederkommst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, und wir machen mit „Häfen oder Geld für alle?“ weiter. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5272ab8-baa0-570b-9f31-426d1f4460f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Kreditfinanzierung des Staates beurteilen**\n\nDu hast schon den Bundeshaushalt ausgewertet. Jetzt geht es um die nächste Frage: Wenn der Staat etwas Zusätzliches bezahlen will, soll er dafür **Steuern erhöhen** oder einen **Kredit aufnehmen**? Und was bedeutet das für die Haushalte in späteren Jahren?\n\nProbier es an diesem Beispiel mit erfundenen Zahlen:\n\n> Modellland nimmt jedes Jahr ohne Kredite **100 Milliarden Euro** ein. Davon sind **88 Milliarden** fest gebunden. Nun will es **einmalig 10 Milliarden Euro** zusätzlich für neue Schulgebäude ausgeben.\n>\n> - **Weg 1:** Es erhöht einmalig die Steuern um 10 Milliarden Euro.\n> - **Weg 2:** Es nimmt einen Kredit über 10 Milliarden Euro zu 4 % Zinsen pro Jahr auf, der zunächst nicht getilgt wird.\n\n**Wie groß ist bei jedem Weg der freie Spielraum in einem späteren Jahr, und wer wird jeweils heute und wer später belastet?**\n\nSchreib einfach deine erste Idee auf, sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag es. Und falls du zu diesem Lernziel schon Aufgaben gelöst hast, nenn mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5272ab8-baa0-570b-9f31-426d1f4460f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72bde56f-a752-5bc7-8472-24272c6075a0"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5272ab8-baa0-570b-9f31-426d1f4460f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Bei Weg 1 bleiben später 100 − 88 = **12 Mrd. €** frei, und belastet sind nur die heutigen Steuerzahler. Bei Weg 2 sind es wegen 4 % von 10 Mrd. = 0,4 Mrd. Zinsen nur **11,6 Mrd. €**, sodass heute erstmal niemand mehr zahlt, aber die späteren Steuerzahler jedes Jahr die Zinsen tragen und irgendwann auch die 10 Mrd. Schulden.",
+   "coach": [
+    "**Das stimmt.** 12 Milliarden bei Steuern und 11,6 Milliarden beim Kredit sind richtig gerechnet, und du hast die Last heute und später sauber getrennt.\n\nEine Ergänzung zu „irgendwann auch die 10 Milliarden“: Der Staat kann den alten Kredit auch durch einen neuen ersetzen. Dann verschwinden die Schulden nicht, und es fallen weiter Zinsen an, möglicherweise zu einem anderen Zinssatz.\n\nJetzt ein neuer Fall, in dem du das anwendest und auch selbst urteilst:\n\n### Häfen oder Geld für alle?\n\nAlle Angaben sind erfundene Modelldaten. Das Modellland Küstenland plant für die kommenden Jahre jeweils **300 Milliarden Euro** Einnahmen ohne Kredite und **255 Milliarden Euro** feste Ausgaben. Nun will es einmal **40 Milliarden Euro** zusätzlich ausgeben. Zwei Vorhaben stehen zur Wahl:\n\n- **Häfen:** Alte Häfen werden erneuert. Betriebe können danach mehr Waren verschicken. Der Staat rechnet ab dem nächsten Jahr mit **1,3 Milliarden Euro** mehr Steuern pro Jahr.\n- **Zahlung:** Alle Haushalte bekommen einmal Geld. Der Staat rechnet danach mit keinen dauerhaften Mehreinnahmen.\n\nEin Kredit über 40 Milliarden Euro kostet **2,5 % Zinsen** im Jahr. Dieser Schuldenstand bleibt zunächst gleich, und andere Schulden kommen nicht hinzu.\n\n**a)** Berechne den jährlichen Spielraum in den späteren Jahren ohne Vorhaben, mit Häfen auf Kredit und mit Zahlung auf Kredit.\n\n**b)** Vergleiche für die Häfen die Wege Steuern und Kredit: Wer wird heute belastet, und was belastet spätere Haushalte?\n\n**c)** Jetzt rückwärts: Die Häfen wurden mit dem Kredit bezahlt. Zehn Jahre später beträgt der Spielraum nur **44,5 Milliarden Euro**. Die Mehreinnahmen von 1,3 Milliarden Euro kommen wie geplant, die Schulden für die Häfen betragen weiter 40 Milliarden Euro, und sonst ist alles gleich. Erschließe mit einer Rechnung, was sich geändert hat, und erkläre, wie es dazu kommen konnte.\n\n**d)** Ein Abgeordneter sagt: „Kredite kosten heute niemanden etwas. Also sollten wir immer Kredite nehmen und nie die Steuern erhöhen.“ Finde den Denkfehler. Entscheide dann für die Häfen zwischen Steuern und Kredit. Nenne einen Grund für jeden Weg und begründe, welcher schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5272ab8-baa0-570b-9f31-426d1f4460f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 4
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Zinsen sind 2,5 % von 40 Mrd. = **1 Mrd. € pro Jahr**.\n- Ohne Vorhaben: 300 − 255 = **45 Mrd. €**\n- Häfen auf Kredit: 300 + 1,3 − 255 − 1 = **45,3 Mrd. €**\n- Zahlung auf Kredit: 300 − 255 − 1 = **44 Mrd. €**\n\n**b)**\n- **Steuern:** Die heutigen Steuerzahler zahlen die 40 Mrd. sofort. Später gibt es keine Zinsen und keine Schuld, der Spielraum ist 45 + 1,3 = 46,3 Mrd. €.\n- **Kredit:** Heute zahlt niemand zusätzlich. Spätere Haushalte tragen 1 Mrd. Zinsen im Jahr, und die 40 Mrd. Schulden bleiben. Weil die Häfen 1,3 Mrd. bringen, liegt der Spielraum mit 45,3 Mrd. trotzdem über dem ohne Vorhaben.\n\n**c)** Ohne Zinsen wären es 46,3 Mrd. Es sind aber nur 44,5 Mrd., also betragen die Zinsen 46,3 − 44,5 = **1,8 Mrd. €**. Der Zinssatz ist 1,8 / 40 = **4,5 %** statt 2,5 %.\nProbe: 300 + 1,3 − 255 − 1,8 = 44,5.\nErklärung: Der alte Kredit ist vermutlich ausgelaufen und wurde durch einen neuen ersetzt (Anschlussfinanzierung), und inzwischen waren die Zinsen gestiegen. Jetzt ist der Spielraum sogar kleiner als ohne Häfen (45 Mrd.).\n\n**d)** Der Denkfehler: Dass heute niemand mehr zahlt, heißt nicht, dass der Kredit nichts kostet. Die Kosten kommen später als Zinsen und eventuell Tilgung, und sie verkleinern den Spielraum. Außerdem kann der Zins steigen, wie in c).\n\nIch würde mich für den **Kredit** entscheiden.\n- Grund für Kredit: Die Häfen nützen viele Jahre, also ist es fair, wenn auch die späteren Nutzer mitzahlen. Außerdem müssen die Steuern heute nicht auf einen Schlag um 40 Mrd. steigen, was Haushalte und Betriebe stark belasten würde.\n- Grund für Steuern: Es entstehen keine Zinsen und kein Zinsrisiko, der spätere Spielraum ist größer.\n\nFür mich wiegt der Grund für den Kredit schwerer, weil 40 Mrd. mehr als 13 % der Jahreseinnahmen sind und die Häfen bei 2,5 % mehr einbringen (1,3 Mrd.), als sie an Zinsen kosten (1 Mrd.). Das gilt aber nur, solange der Zins niedrig bleibt. Ab über 3,25 % (1,3 / 40) reichen die Mehreinnahmen nicht mehr für die Zinsen. Deshalb sollte man den Zins möglichst lange festschreiben oder einen Teil tilgen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst, alle vier Teile stimmen. Das Lernziel „Kreditfinanzierung des Staates beurteilen“ ist damit gemeistert und gespeichert.**\n\n- **a) und b):** Du hast Zinsen und Mehreinnahmen richtig verrechnet und die Last heute und später für beide Wege verglichen.\n- **c):** Du hast aus dem Spielraum auf den Zinssatz von 4,5 % zurückgerechnet und ihn mit der Anschlussfinanzierung schlüssig erklärt.\n- **d):** Du hast den Denkfehler benannt und beide Seiten abgewogen. Besonders stark ist die Grenze von 3,25 %, ab der die Mehreinnahmen die Zinsen nicht mehr decken. Damit zeigst du, unter welcher Bedingung dein Urteil gilt.\n\nAls Nächstes ist in dieser Einheit **1 Lernkarte fällig**. Danach folgt als Vorschlag die Abschlussaufgabe **„Modellland streitet über seinen Haushalt“**.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du erst noch Fragen zur Kreditfinanzierung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5272ab8-baa0-570b-9f31-426d1f4460f2",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5272ab8-baa0-570b-9f31-426d1f4460f2",
+      "savedMastery": 1,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "526b9369-8191-50e6-8bbb-258260ad8f39"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **fällige Lernkarte** ist gestartet. Beantworte und bewerte sie bitte direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit der Abschlussaufgabe **„Modellland streitet über seinen Haushalt“** weiter. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 88,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Modellland streitet über seinen Haushalt**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile (A bis D) selbstständig und gib sie **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Die Beträge in den Tabellen stehen in Milliarden Euro.\n\n### Material: Der Haushalt\n\n| Einnahmen | 2021 | 2025 |\n|---|---|---|\n| Steuern | 260 | 325 |\n| Nettokredite | 30 | 20 |\n| andere Einnahmen | 10 | 15 |\n| **Summe** | 300 | 360 |\n\n| Ausgaben | 2021 | 2025 | davon 2025 fest gebunden | gebunden durch |\n|---|---|---|---|---|\n| Soziales | 140 | 161 | 150 | gesetzliche Ansprüche |\n| Bildung und Forschung | 40 | 44 | 14 | zugesagte Stipendien |\n| Wohnungsbau | 20 | 36 | 12 | Bauverträge |\n| Zinsen | 8 | 15 | 15 | Kreditverträge |\n| alles andere | 92 | 104 | 79 | Gehälter und Mietverträge |\n| **Summe** | 300 | 360 | nicht angegeben | |\n\n### Material: Die Schulden\n\nAm Jahresanfang 2021 hatte Modellland 400 Milliarden Euro Schulden. Danach nahm es jedes Jahr Nettokredite auf:\n\n| Jahr | 2021 | 2022 | 2023 | 2024 | 2025 |\n|---|---|---|---|---|---|\n| Nettokredite | 30 | 25 | 23 | 22 | 20 |\n\nDie Zinsausgaben eines Jahres ergeben sich so: Schulden am Jahresanfang mal durchschnittlicher Zinssatz dieses Jahres.\n\n### Material: Die Brücken\n\nVon 2026 bis 2030 will Modellland viele Brücken sanieren. Das kostet zusätzlich 10 Milliarden Euro im Jahr, zusammen 50 Milliarden Euro. Die Brücken halten danach etwa 60 Jahre. Zwei Wege stehen zur Wahl.\n\n- **Weg Steuern:** Von 2026 bis 2030 zahlen die Menschen zusammen jedes Jahr 10 Milliarden Euro mehr Einkommensteuer.\n- **Weg Kredit:** Von 2026 bis 2030 nimmt der Staat jedes Jahr 10 Milliarden Euro zusätzliche Nettokredite auf. Von 2031 bis einschließlich 2050 zahlt er auf diese Schulden jedes Jahr 4 % Zinsen. In dieser Zeit bleiben sie gleich hoch. Auslaufende Kredite ersetzt er zum gleichen Zinssatz.\n\nBeide Wege lassen sich mischen. Für den Teil aus Krediten gelten dann dieselben Bedingungen.\n\nGute Brücken helfen den Betrieben. Ab 2031 rechnet der Staat deshalb mit zusätzlichen Steuereinnahmen. Eine hohe Schätzung nennt 2,6 Milliarden Euro im Jahr, eine niedrige 0,8 Milliarden Euro im Jahr. Diese Einnahmen kämen auf beiden Wegen und bei jeder Mischung.\n\n---\n\n### Aufgaben\n\n**A.** Eine Sprecherin der Regierung sagt: „Für Bildung und Forschung geben wir 2025 4 Milliarden Euro mehr aus als 2021. Das zeigt: Hier liegt unser neuer Schwerpunkt.“ Beurteile diese Aussage, indem du die Entwicklung dieses Postens mit der Entwicklung des ganzen Haushalts vergleichst. Bestimme dann den Bereich, bei dem die Zahlen am ehesten für einen neuen Schwerpunkt sprechen, und belege ihn mit einer Rechnung. Erkläre auch, ob die gestiegenen Zinsausgaben ein politischer Schwerpunkt sind. Berechne außerdem den Anteil der Nettokredite an den Einnahmen in beiden Jahren.\n\n**B.** Bei der Beratung des Haushalts 2025 lagen die Zahlen der Tabelle vor. Ein Abgeordneter wollte 12 Milliarden Euro für den Hochwasserschutz umschichten. Die gesamten Ausgaben sollten gleich bleiben, und alle festen Verpflichtungen sollten erfüllt werden. Er sagte: „Soziales ist der größte Posten. Also können wir die 12 Milliarden Euro am leichtesten dort wegnehmen.“ Beurteile diesen Schluss mit einer Rechnung und erkläre, was die Bindung bei Soziales bedeutet. Nenne einen Bereich, aus dem der ganze Betrag kommen könnte, und belege das mit einer Rechnung. Berechne außerdem den Spielraum des gesamten Haushalts 2025.\n\n**C.** Ein Leserbrief behauptet: „Die Nettokredite sinken seit 2021 jedes Jahr. Also sinken auch die Schulden. Dass die Zinsausgaben gestiegen sind, muss ein Druckfehler sein.“ Berechne die Schulden am Jahresanfang 2025 und erkläre den Denkfehler. Schließe dann aus den Zinsausgaben von 2021 und 2025 auf die zwei Ursachen ihres Anstiegs und belege jede Ursache mit Zahlen. Nimm zum Schluss an, dass die Zinsausgaben 2025 noch so hoch wären wie 2021. Der Ausgabenrahmen bliebe bei 360 Milliarden Euro, die übrigen Bindungen blieben unverändert. Um wie viel Milliarden Euro wäre der Spielraum 2025 dann größer?\n\n**D.** Eine Ministerin schlägt vor: „Wir bezahlen die Sanierung je zur Hälfte mit Steuern und mit Krediten. Dann haben die Haushalte von 2031 bis 2050 auch bei der niedrigen Schätzung mindestens so viel Spielraum wie ohne Sanierung.“ Prüfe diese Aussage mit einer Rechnung für ein Jahr. Berechne auch, wie viel Geld der Staat für die Brücken höchstens leihen darf, damit der Spielraum bei der niedrigen Schätzung nicht sinkt. Welche Aufteilung empfiehlst du? Berücksichtige die Steuerlast von 2026 bis 2030 und die Haushaltsfolgen von 2031 bis 2050. Nenne einen Grund für Kredite und einen Grund für Steuern. Stütze beide Gründe auf das Material. Erkläre bei mindestens einem davon, wie Zinsen oder Mehreinnahmen den späteren Spielraum verändern. Begründe, welcher Grund schwerer wiegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "526b9369-8191-50e6-8bbb-258260ad8f39"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "526b9369-8191-50e6-8bbb-258260ad8f39",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 90
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "526b9369-8191-50e6-8bbb-258260ad8f39",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "72bde56f-a752-5bc7-8472-24272c6075a0"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "526b9369-8191-50e6-8bbb-258260ad8f39",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Schwerpunkt**\n- Bildung und Forschung: 40 → 44 Mrd., also +4 Mrd. oder **+10 %**.\n- Gesamthaushalt: 300 → 360 Mrd., also **+20 %**.\n- Anteil Bildung: 40/300 = 13,3 % → 44/360 = 12,2 %.\n\nDie Aussage ist nicht haltbar. Die 4 Mrd. mehr stimmen, aber der Posten wächst langsamer als der Haushalt, und sein Anteil sinkt.\n\nAm ehesten spricht es beim **Wohnungsbau** für einen neuen Schwerpunkt: 20 → 36 Mrd. sind **+80 %**, der Anteil steigt von 6,7 % auf 10 %.\n\nDie Zinsen wachsen prozentual noch stärker (8 → 15 Mrd., +87,5 %, Anteil 2,7 % → 4,2 %). Sie sind aber kein politischer Schwerpunkt, denn sie folgen aus Kreditverträgen, also aus Schuldenstand und Zinssatz.\n\nAnteil der Nettokredite: 2021 30/300 = **10 %**, 2025 20/360 = **5,6 %**.\n\n**B. Hochwasserschutz**\n- Bei Soziales sind nur 161 − 150 = **11 Mrd.** frei. Das reicht nicht für 12 Mrd.\n- Der größte Posten ist also nicht der mit dem meisten freien Geld. Die 150 Mrd. beruhen auf gesetzlichen Ansprüchen. Wer die Voraussetzungen erfüllt, muss das Geld bekommen, und ändern ließe sich das nur durch eine Gesetzesänderung.\n- Möglich wäre der **Wohnungsbau**: 36 − 12 = **24 Mrd.** frei, das reicht für die 12 Mrd. Es blieben dort 24 Mrd., davon 12 gebunden und 12 frei.\n- Spielraum insgesamt: gebunden sind 150 + 14 + 12 + 15 + 79 = 270, also 360 − 270 = **90 Mrd.**\n\n**C. Schulden und Zinsen**\n- Schulden Anfang 2025: 400 + 30 + 25 + 23 + 22 = **500 Mrd.**\n- Denkfehler: Nettokredite sind die *zusätzlichen* Schulden eines Jahres. Wenn sie sinken, wachsen die Schulden nur langsamer. Solange sie über null liegen, steigen die Schulden. Die höheren Zinsen sind also kein Druckfehler.\n- Zinssatz 2021: 8/400 = **2 %**. Zinssatz 2025: 15/500 = **3 %**.\n- Ursache 1, mehr Schulden: 400 → 500 Mrd. Das macht 100 × 2 % = 2 Mrd.\n- Ursache 2, höherer Zinssatz: 2 % → 3 %. Das macht 500 × 1 % = 5 Mrd.\n- Probe: 2 + 5 = 7 = 15 − 8.\n- Mit Zinsen von 8 Mrd. wären 263 Mrd. gebunden und 97 Mrd. frei. Der Spielraum wäre also **7 Mrd. größer**.\n\n**D. Brücken**\n\n*Hälfte und Hälfte:* Der Kredit ist 25 Mrd., die Zinsen sind 4 % davon, also 1 Mrd. im Jahr. Bei der niedrigen Schätzung ergibt das 0,8 − 1 = **−0,2 Mrd.** gegenüber ohne Sanierung. Die Aussage der Ministerin ist **falsch**. Bei der hohen Schätzung wären es +1,6 Mrd.\n\n*Höchster Kredit:* 0,8 / 0,04 = **20 Mrd.**\n\n*Empfehlung:* **20 Mrd. Kredit und 30 Mrd. Steuern**, also 2026–2030 jedes Jahr 4 Mrd. Kredit und 6 Mrd. mehr Einkommensteuer. Von 2031 bis 2050 kostet das 0,8 Mrd. Zinsen im Jahr. Der Spielraum ändert sich bei der niedrigen Schätzung um 0 und bei der hohen um +1,8 Mrd.\n\n- **Grund für Kredite:** Die Brücken halten etwa 60 Jahre, deshalb sollten auch spätere Steuerzahler mitzahlen. Außerdem sinkt die zusätzliche Steuer von 10 auf 6 Mrd. im Jahr. 10 Mrd. wären etwa 3 % aller Steuereinnahmen von 2025 (325 Mrd.).\n- **Grund für Steuern:** Jeder Kredit bindet später Geld durch Zinsen. Bei vollem Kredit wären es 2 Mrd. im Jahr. Bei der niedrigen Schätzung sänke der Spielraum um 1,2 Mrd. jährlich. Bei reinen Steuern stiege er um 0,8 Mrd.\n\n**Schwerer wiegt für mich der Grund für Steuern**, soweit es um den Anteil über 20 Mrd. geht. Die höhere Steuer dauert nur fünf Jahre, die Zinsen laufen mindestens zwanzig Jahre und sind fest gebunden. Auf die hohe Schätzung möchte ich mich nicht verlassen. Bis 20 Mrd. ist der Kredit vertretbar, weil selbst die niedrigen Mehreinnahmen die Zinsen decken. Ein Nachteil bleibt: Die 20 Mrd. Schulden sind 2050 noch nicht getilgt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\n**Die Prüfung „Modellland streitet über seinen Haushalt“ ist gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Schwerpunkt | **3 / 3** | Bildung wächst nur um 10 % bei 20 % Gesamtwachstum. Wohnungsbau (+80 %) hast du belegt, die Zinsen als Folge früherer Kredite erklärt und die Kreditanteile (10 % und 5,6 %) richtig berechnet. |\n| **B** Hochwasserschutz | **3 / 3** | Bei Soziales sind nur 11 Mrd. frei. Du hast die gesetzliche Bindung erklärt, mit dem Wohnungsbau (24 Mrd.) eine Alternative genannt und den Spielraum von 90 Mrd. berechnet. |\n| **C** Leserbrief | **3 / 3** | Du hast Nettokredite und Schuldenstand klar getrennt (500 Mrd.), beide Ursachen belegt (mehr Schulden, Zinssatz von 2 % auf 3 %) und die 7 Mrd. bestimmt. |\n| **D** Brücken | **3 / 3** | Du hast den Vorschlag widerlegt (−0,2 Mrd.), die Kreditgrenze von 20 Mrd. hergeleitet und deine Aufteilung mit abgewogenen Gründen begründet. |\n\n**Vergleich mit der Musterlösung**\n- Deine Empfehlung (20 Mrd. Kredit, 30 Mrd. Steuern) entspricht dem dort zuerst genannten Urteil. Auch andere Aufteilungen wären bei guter Begründung voll gezählt worden, etwa alles über Kredit.\n- In **B** hätten auch Bildung und Forschung (30 Mrd. frei) oder „alles andere“ (25 Mrd. frei) gereicht. Ob eine Kürzung dort sinnvoll wäre, ist eine eigene Frage.\n- Ein Feinpunkt zu **C**, ohne Abzug: Deine Aufteilung in 2 Mrd. und 5 Mrd. hängt von der Rechenreihenfolge ab. Rechnest du zuerst den höheren Zinssatz auf die alten 400 Mrd. und danach die zusätzlichen Schulden zum neuen Satz, erhältst du 4 Mrd. und 3 Mrd. Die Summe bleibt 7 Mrd.\n\nAls Nächstes ist **„Steuergerechtigkeit nach zwei Prinzipien beurteilen“** vorgeschlagen. **Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "526b9369-8191-50e6-8bbb-258260ad8f39",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "526b9369-8191-50e6-8bbb-258260ad8f39",
+      "expectedStateVersion": 90,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "526b9369-8191-50e6-8bbb-258260ad8f39",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "72bde56f-a752-5bc7-8472-24272c6075a0"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 20.4
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Steuergerechtigkeit nach zwei Prinzipien beurteilen**\n\nDu hast schon Steuerarten und Tarife verglichen. Jetzt geht es um die Frage, wann eine Belastung **gerecht** ist. Dafür gibt es zwei Maßstäbe:\n\n- **Leistungsfähigkeitsprinzip:** Jeder trägt nach seinen finanziellen Möglichkeiten bei. Der eigene Nutzen spielt keine Rolle.\n- **Äquivalenzprinzip:** Wer eine Leistung des Staates nutzt, zahlt dafür entsprechend seinem Nutzen. Das Einkommen spielt keine Rolle.\n\nProbier beide an diesem Fall aus. Wenn du vorher lieber ein vorgerechnetes Beispiel sehen möchtest, sag es.\n\n### Wer bezahlt die Brücken?\n\nIm Modellland müssen viele Straßenbrücken repariert werden. Zwei erfundene Parteien machen Vorschläge. Alle Zahlen sind Modelldaten.\n\n- **Partei Fluss:** Die Steuer auf Benzin steigt um **10 Cent je Liter**.\n- **Partei Berg:** Auf den Teil des Einkommens über **3 000 Euro im Monat** kommt ein Zuschlag von **0,8 %**.\n\n| | Herr Adler | Frau Novak |\n|---|---|---|\n| Einkommen im Monat | 2 000 Euro | 8 000 Euro |\n| Benzin im Monat | 100 Liter | 40 Liter |\n\nFür die Rechnung gilt: Beide fahren so viel wie bisher, und die Tankstellen schlagen die ganze Steuer auf den Preis. Beide Autos verbrauchen je Kilometer gleich viel. Wer mehr fährt, fährt hier auch öfter über die Brücken.\n\n**a)** Berechne für beide Vorschläge, wie viel Euro Herr Adler und Frau Novak im Monat mehr zahlen. Gib jeweils auch den Anteil am Einkommen an.\n\n**b)** Ordne jedem Vorschlag das Prinzip zu, dem er folgt. Begründe es mit dem Merkmal, nach dem sich der Betrag richtet.\n\n**c)** Ein Politiker sagt: „Frau Novak fährt weniger und soll bei Partei Berg trotzdem mehr zahlen. Das verstößt gegen das Leistungsfähigkeitsprinzip.“ Finde den Denkfehler.\n\n**d)** Welchen Vorschlag hältst du für gerechter? Stelle einen Grund nach jedem der beiden Prinzipien gegenüber und begründe, welcher schwerer wiegt. Nenne einen Einwand gegen dein Urteil.\n\n**e)** Zusatzfrage zu Steuerarten: Welchem der beiden Prinzipien folgen die **Einkommensteuer**, die **Umsatzsteuer** und die **Kraftfahrzeugsteuer**? Begründe jeweils, wie gut das Prinzip passt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 92
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a17899b9-f872-5236-a329-ec1a33d427a3"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72bde56f-a752-5bc7-8472-24272c6075a0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.6
+   }
+  }
+ ]
+}

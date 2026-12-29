@@ -1,0 +1,873 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "b6ca5c30-22f3-5ba5-8403-fc66e2f6f44c",
+ "label": "revenue-and-profit",
+ "title": "Umsatz ist noch kein Gewinn",
+ "taskId": "9d770349-5075-55b9-8d28-245cd5e46a7a",
+ "contentSha256": "sha256:9778b411fbedf5695cab13a17fd98ac68341fbfc9f5582cd520d947601c31125",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 240,
+  "conversations": 40,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/manual/walk-manual-transcript-240.json",
+   "finalSha256": "sha256:952d86fd0e78b370b470e94e7bbbaeef01f4ae60582ec4b17215a49d4c3c158a",
+   "sha256": "sha256:6f61e3cbb14de90bcd0ab275cf52bf354a48e6f00cf9e3ec8841785379e891ce",
+   "bytes": 904397,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 107,
+   "firstGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 106
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+     "completed": true,
+     "turn": 112,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 109,
+   "conversation": 19,
+   "stoppedAtGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 110,
+   "newLearningSession": true,
+   "resumedAtGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9d770349-5075-55b9-8d28-245cd5e46a7a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:45654b87b898c4c94d1e459deccb3bf8c62dcb81f4f902a00aa39a3414c84d50",
+    "rubricRevision": "sha256:8cdc7c45cf6685fafb166bf502008b85d8cd9c114ecb726211ba2688f3230d2f",
+    "fingerprint": "sha256:7eb0fd60d01df43fcbaaff3d729c2f1623be16cc309e5f615050e603b5f5abb7",
+    "passedAt": "2026-12-28T21:40:56.499883Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 114,
+   "taskCoverage": 1,
+   "handedInTurn": 115,
+   "evaluatedInTurn": 115,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 115,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 115,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:45654b87b898c4c94d1e459deccb3bf8c62dcb81f4f902a00aa39a3414c84d50",
+    "rubricRevision": "sha256:8cdc7c45cf6685fafb166bf502008b85d8cd9c114ecb726211ba2688f3230d2f",
+    "fingerprint": "sha256:7eb0fd60d01df43fcbaaff3d729c2f1623be16cc309e5f615050e603b5f5abb7",
+    "passedAt": "2026-12-28T21:40:56.499883Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+   "toTitle": "Eigene Stärken und Interessen mit beruflichen Anforderungen vergleichen",
+   "to": {
+    "block": "self-employment-or-employment",
+    "unitId": "c6023344-90fd-59b9-b5c6-5012b8ae16a5"
+   },
+   "turn": 116,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 106,
+   "goalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 114,
+   "goalId": "9d770349-5075-55b9-8d28-245cd5e46a7a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 116,
+   "goalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:39:15.085Z",
+   "endedAt": "2026-12-28T21:39:36.384Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:39:36.950Z",
+   "endedAt": "2026-12-28T21:41:12.614Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ec9f6e23-31ed-5909-9251-ae7e496d085d": "Umsatz, Kosten und Gewinn berechnen",
+  "9d770349-5075-55b9-8d28-245cd5e46a7a": "Ein Wochenende am Eisstand",
+  "96ab60e8-7645-5c34-84be-62e1c2a3cb16": "Eigene Stärken und Interessen mit beruflichen Anforderungen vergleichen",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung",
+  "0d8cb18d-7fd9-56f5-8009-8045d44f4127": "Ein gemeinsames Projekt planen, steuern und auswerten"
+ },
+ "cost": {
+  "coachUsd": 0.499,
+  "learnerUsd": 0.0761,
+  "totalUsd": 0.5751
+ },
+ "startedAt": "2026-12-28T21:39:15.085Z",
+ "finishedAt": "2026-12-28T21:41:12.614Z",
+ "transcript": [
+  {
+   "index": 106,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Umsatz, Kosten und Gewinn berechnen\n\nDamit beginnt die Einheit „Umsatz ist noch kein Gewinn“. Die Grundidee kennst du schon: **Gewinn = Umsatz − Gesamtkosten**. Neu ist die Unterscheidung: **Feste Kosten** hängen nicht von der verkauften Menge ab, **veränderliche Kosten** wachsen mit ihr.\n\n**Dein Fall: bedruckte Taschen auf dem Flohmarkt**\n\nTarek und Mia bedrucken Stofftaschen und verkaufen sie auf einem Flohmarkt. Sie haben diese Kosten:\n\n- Standgebühr: 60 € am Tag\n- Leihgebühr für die Druckpresse: 90 € am Tag\n- unbedruckte Tasche: 3 € je Stück\n- Farbe: 1 € je Tasche\n\nSie bedrucken eine Tasche erst, wenn jemand sie kauft. Übrige Taschen und Farbe geben sie ohne Kosten zurück. Am ersten Tag verkaufen sie 40 Taschen für je 9 €.\n\n**a)** Ordne die vier Kosten den festen und den veränderlichen Kosten zu. Berechne für den ersten Tag Umsatz, Gesamtkosten und Gewinn oder Verlust.\n\n**b)** Mia möchte wissen, was ein Tag mit 50 verkauften Taschen kostet. Sie sagt: „Ich teile die Gesamtkosten vom ersten Tag durch 40 und nehme das Ergebnis mal 50.“ Finde ihren Denkfehler und berechne die richtigen Gesamtkosten.\n\n**c)** Tarek will den Preis auf 10 € erhöhen. Er sagt: „Jede Tasche bringt dann 1 € mehr. Also haben wir am Tag 40 € mehr Gewinn.“ Am nächsten Tag probieren sie es aus und verkaufen 30 Taschen. Berechne das Ergebnis dieses Tages. Was hat Tarek übersehen?\n\n**d)** Jetzt rückwärts: An einem anderen Tag kostet eine Tasche wieder 9 €. Am Abend haben die beiden 50 € Verlust. Wie viele Taschen haben sie verkauft?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "96ab60e8-7645-5c34-84be-62e1c2a3cb16"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Umsatz, Kosten und Gewinn berechnen**\n\nDie Frage dahinter: Kann ein Laden voller Kundschaft sein und trotzdem Verlust machen?\n\nElif verkauft Handyhüllen. Im Mai ist ihr Laden fast immer voll:\n\n- Sie verkauft **300 Hüllen** für je **10 €**.\n- Jede Hülle kostet sie im Einkauf **4 €**.\n- Sie zahlt im Monat **1.500 € Miete** und **600 € Lohn** für eine Aushilfe.\n\n**Was meinst du:** Macht Elif Gewinn oder Verlust? Rechne es aus, so wie du es angehen würdest, und sag dazu, welche Kosten sich ändern würden, wenn sie mehr Hüllen verkauft.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst. Und falls du schon früher an diesem Ziel gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "96ab60e8-7645-5c34-84be-62e1c2a3cb16"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Elif macht trotz vollem Laden **Verlust**.\n\n- Umsatz: 300 · 10 € = 3.000 €\n- Einkauf: 300 · 4 € = 1.200 €\n- Miete und Lohn: 1.500 € + 600 € = 2.100 €\n- Gesamtkosten: 1.200 € + 2.100 € = 3.300 €\n- Gewinn: 3.000 € − 3.300 € = **−300 €**, also 300 € Verlust\n\nProbe: Pro Hülle bleiben 10 € − 4 € = 6 €. 300 · 6 € = 1.800 €, das sind 300 € weniger als die 2.100 € für Miete und Lohn.\n\nWenn sie mehr Hüllen verkauft, steigen nur die Einkaufskosten (4 € pro Stück). Miete und Lohn bleiben gleich, zumindest solange sie nicht mehr Personal oder einen größeren Laden braucht.",
+   "coach": [
+    "**Alles richtig**: Umsatz, Gesamtkosten und Verlust stimmen, und du hast feste und veränderliche Kosten sauber getrennt. Deine Probe mit den 6 € pro Hülle ist besonders nützlich.\n\nJetzt fehlt noch, was passiert, wenn sich **Preis und Menge** ändern. Dafür ein neuer Fall:\n\nTarek und Mia bedrucken Stofftaschen und verkaufen sie auf dem Flohmarkt.\n\n- Standgebühr: 60 € am Tag\n- Leihgebühr für die Druckpresse: 90 € am Tag\n- Tasche: 3 € je Stück\n- Farbe: 1 € je Tasche\n\nBedruckt wird erst beim Kauf; übrige Taschen und Farbe geben sie ohne Kosten zurück. Am ersten Tag verkaufen sie **40 Taschen für je 9 €**.\n\n1. Tarek will den Preis auf **10 €** erhöhen und sagt: „Dann haben wir bei jeder Tasche 1 € mehr, also 40 € mehr Gewinn am Tag.“ Tatsächlich verkaufen sie dann nur **30 Taschen**. Was kommt wirklich heraus, und was hat Tarek übersehen?\n2. Mia schlägt stattdessen **8 €** vor, und sie verkaufen **60 Taschen**. Lohnt sich das im Vergleich zum ersten Tag? Erkläre, wie sich Umsatz und Kosten dabei verändern."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Umsatz, Kosten und Gewinn berechnen**\n\nEs gehört zum Abschnitt „Umsatz ist noch kein Gewinn“: Ein Geschäft kann viel einnehmen und trotzdem draufzahlen.\n\nElif verkauft in ihrem Laden Handyhüllen. Im Mai ist der Laden fast immer voll:\n\n- Sie verkauft **300 Hüllen** für je **10 €**.\n- Jede Hülle kostet sie im Einkauf **4 €**.\n- Für den Monat zahlt sie **1.500 € Miete** und **600 € Lohn** für eine Aushilfe.\n\n**Macht Elif Gewinn oder Verlust, und woran liegt das?** Rechne so, wie du es für richtig hältst. Eine erste Idee reicht. Wenn dir Begriffe wie Umsatz oder feste Kosten noch nicht klar sind, erkläre ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "96ab60e8-7645-5c34-84be-62e1c2a3cb16"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, sie macht **Verlust**, obwohl der Laden voll ist.\n\n- Einnahmen: 300 · 10 € = 3.000 €\n- Einkauf: 300 · 4 € = 1.200 €\n- Miete und Lohn: 1.500 € + 600 € = 2.100 €\n- Kosten zusammen: 1.200 € + 2.100 € = 3.300 €\n- Ergebnis: 3.000 € − 3.300 € = **−300 €**\n\nProbe: Pro Hülle bleiben 10 € − 4 € = 6 € übrig, mal 300 sind das 1.800 €. Das reicht nicht für die 2.100 € Miete und Lohn, es fehlen 300 €.\n\nEs liegt also daran, dass die Ausgaben, die sie jeden Monat sowieso hat, höher sind als das, was beim Verkaufen nach dem Einkauf übrig bleibt.",
+   "coach": [
+    "**Richtig, Elif macht 300 € Verlust.** Deine Rechnung stimmt, und die Probe zeigt gut, warum: Die 6 €, die je Hülle übrig bleiben, reichen bei 300 Stück noch nicht für Miete und Lohn. Solche Kosten, die nicht von der verkauften Menge abhängen, heißen **feste Kosten**. Der Einkauf der Hüllen gehört zu den **veränderlichen Kosten**, weil er mit jeder Hülle wächst.\n\nJetzt ein neuer Fall, in dem sich Menge und Preis ändern:\n\n**Bedruckte Taschen auf dem Flohmarkt**\n\nTarek und Mia bedrucken Stofftaschen und verkaufen sie auf einem Flohmarkt. Diese Kosten haben sie:\n\n- Standgebühr: 60 € am Tag\n- Leihgebühr für die Druckpresse: 90 € am Tag\n- unbedruckte Tasche: 3 € je Stück\n- Farbe: 1 € je Tasche\n\nSie bedrucken eine Tasche erst, wenn jemand sie kauft. Übrige Taschen und Farbe geben sie ohne Kosten zurück. Am ersten Tag verkaufen sie 40 Taschen für je 9 €.\n\n**a)** Ordne die vier Kosten den festen und den veränderlichen Kosten zu. Berechne für den ersten Tag Umsatz, Gesamtkosten und Gewinn oder Verlust.\n\n**b)** Mia möchte wissen, was ein Tag mit 50 verkauften Taschen kostet. Sie sagt: „Ich teile die Gesamtkosten vom ersten Tag durch 40 und nehme das Ergebnis mal 50.“ Finde ihren Denkfehler und berechne die richtigen Gesamtkosten.\n\n**c)** Tarek will den Preis auf 10 € erhöhen. Er sagt: „Jede Tasche bringt dann 1 € mehr. Also haben wir am Tag 40 € mehr Gewinn.“ Am nächsten Tag probieren sie es aus und verkaufen 30 Taschen. Berechne das Ergebnis dieses Tages. Erkläre, was Tarek übersehen hat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 4
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n- Fest: Standgebühr 60 € und Druckpresse 90 €, zusammen 150 € am Tag.\n- Veränderlich: Tasche 3 € und Farbe 1 €, zusammen 4 € je verkaufter Tasche.\n\nErster Tag:\n- Umsatz: 40 · 9 € = 360 €\n- Gesamtkosten: 150 € + 40 · 4 € = 310 €\n- Ergebnis: 360 € − 310 € = **50 € Gewinn**\n\n**b) Mias Fehler**\nSie rechnet 310 € : 40 = 7,75 € und dann 7,75 € · 50 = 387,50 €. Damit tut sie so, als würden auch Standgebühr und Presse mit jeder Tasche wachsen. Die bleiben aber bei 150 €.\n\nRichtig: 150 € + 50 · 4 € = **350 €**\n\n**c) Tag mit 10 € Preis**\n- Umsatz: 30 · 10 € = 300 €\n- Kosten: 150 € + 30 · 4 € = 270 €\n- Ergebnis: 300 € − 270 € = **30 € Gewinn**\n\nDas sind 20 € weniger als am ersten Tag, nicht 40 € mehr. Tarek hat übersehen, dass bei einem höheren Preis weniger Leute kaufen können. Seine 40 € hätten nur gestimmt, wenn wieder 40 Taschen weggegangen wären.\n\nProbe: Am ersten Tag bleiben je Tasche 9 € − 4 € = 5 €, also 40 · 5 € − 150 € = 50 €. Am zweiten Tag 6 €, also 30 · 6 € − 150 € = 30 €. Passt.\n\nOb wirklich nur der Preis schuld ist, weiß man nach einem Tag aber nicht sicher. Vielleicht war auch einfach weniger los auf dem Flohmarkt.",
+   "coach": [
+    "**Alles richtig, und das Lernziel „Umsatz, Kosten und Gewinn berechnen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Du hast die Kosten sauber nach fest und veränderlich getrennt und den Tagesgewinn von 50 € richtig berechnet.\n- **b)** Du hast den Fehler genau getroffen: Die 150 € wachsen nicht mit der Menge.\n- **c)** 30 € Gewinn stimmt, also 20 € weniger als am ersten Tag. Du hast mit den wirklich verkauften 30 Taschen gerechnet.\n\nBesonders gut ist dein letzter Gedanke: Ein einzelner Tag beweist nicht, dass der höhere Preis schuld war. Auch Wetter oder Andrang können eine Rolle spielen.\n\nAls Nächstes ist **1 Lernkarte** aus diesem Abschnitt fällig. Danach käme die Abschlussaufgabe **„Ein Wochenende am Eisstand“**, die wie eine Klassenarbeit ohne Hilfen abläuft.\n\n**Möchtest du jetzt die Karte wiederholen, oder hast du erst noch Fragen zum Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ec9f6e23-31ed-5909-9251-ae7e496d085d",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9d770349-5075-55b9-8d28-245cd5e46a7a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist gestartet. Beantworte und bewerte sie direkt in der Kartenansicht und schreib mir danach einfach **„weiter“**. Dann geht es mit „Ein Wochenende am Eisstand“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-j9",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 67,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ein Wochenende am Eisstand**\n\nDas ist eine Prüfungsaufgabe mit **höchstens 12 Punkten**. Bearbeite alle Teile A bis D allein und gib sie zusammen **einmal** ab. Vorher gibt es keine Hinweise und keine Rückmeldung zu einzelnen Teilen.\n\n---\n\n*Alle Angaben sind erfunden.*\n\nNora betreibt an einem Wochenende einen Eisstand am See. Ihr Freund Deniz hilft ihr beim Planen. Eine Kugel Eis kostet an beiden Tagen 1,80 Euro. Zu jeder Kugel gehört genau eine Waffel.\n\n**Noras Kostenliste**\n\n| Posten | Betrag |\n|---|---|\n| Standmiete | 90 Euro am Tag |\n| Leihgebühr für die Kühltruhe | 35 Euro am Tag |\n| Lohn für eine Aushilfe | 55 Euro am Tag |\n| Eismasse | 0,45 Euro je Kugel |\n| Waffel | 0,15 Euro je Kugel |\n\nStand, Kühltruhe und Aushilfe hat Nora für beide Tage gebucht. Sie kann nichts mehr absagen und muss diese Beträge auch zahlen, wenn der Stand geschlossen bleibt. Eismasse und Waffeln bezahlt sie nur für die verkauften Kugeln. Den Rest gibt sie ohne Kosten zurück. Weitere Kosten gibt es nicht.\n\n**Verkaufte Kugeln**\n\n| Tag | Wetter | Kugeln |\n|---|---|---|\n| Samstag | Sonne | 240 |\n| Sonntag | Regen | 100 |\n\n## Aufgaben\n\n**A.** Deniz schreibt für Nora die Gesamtkosten auf: 504 Euro für Samstag und 60 Euro für Sonntag. Seine Summe für das ganze Wochenende stimmt. Die veränderlichen Kosten hat Deniz für beide Tage richtig angesetzt. Ordne die fünf Posten den festen und den veränderlichen Kosten zu. Berechne dann für Samstag und für Sonntag jeweils die richtigen Gesamtkosten, den Umsatz und den Gewinn oder Verlust. Erkläre, welchen Fehler Deniz gemacht hat. Begründe außerdem in einem Satz, warum seine Summe für das Wochenende trotzdem stimmt.\n\n**B.** Nora sagt über den Sonntag: „Hätte ich den Stand geschlossen gelassen, wäre das Ergebnis für diesen Tag genau 0 Euro gewesen: kein Gewinn und kein Verlust.“ Beurteile diese Aussage. Entscheide dann, ob am Sonntag Öffnen oder Schließen für Noras Ergebnis besser war. Erkläre dabei, was jede verkaufte Kugel zum Ergebnis beiträgt. Gib auch an, um wie viele Euro sich die beiden Ergebnisse unterscheiden.\n\n**C.** Deniz schlägt für einen weiteren sonnigen Samstag einen Preis von 1,50 Euro je Kugel vor. Er schätzt, dass Nora dann 300 Kugeln verkauft. Die Beträge in der Kostenliste bleiben gleich. Deniz sagt: „Der Umsatz ist dann höher als an deinem ersten Samstag. Also ist auch der Gewinn höher.“ Erkläre zuerst, wie die Preissenkung Umsatz, Kosten und Gewinn verändern würde, wenn Nora wieder 240 Kugeln verkauft. Prüfe dann beide Sätze für die geschätzte Menge mit einer Rechnung. Begründe dein Urteil, indem du vergleichst, wie sich Umsatz und Kosten ändern. Nenne zum Schluss einen Grund, warum das Ergebnis in Wirklichkeit anders ausfallen kann als in deiner Rechnung.\n\n**D.** Einige Wochen später verkauft Nora an einem Samstag wieder 240 Kugeln für je 1,80 Euro. Das Ergebnis dieses Tages ist aber um 36 Euro schlechter als am ersten Samstag. Genau ein Betrag in ihrer Kostenliste hat sich geändert. Welcher es ist, weißt du nicht. Begründe zuerst, warum der Umsatz nicht die Ursache ist. Nenne dann zwei mögliche Ursachen: einen Posten aus den festen und einen Posten aus den veränderlichen Kosten. Berechne für beide, um wie viel Euro sich der Betrag in der Liste geändert haben muss. Gib zum Schluss für beide Ursachen an, um wie viele Euro sie das Ergebnis an einem Tag mit nur 100 verkauften Kugeln verschlechtern würden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9d770349-5075-55b9-8d28-245cd5e46a7a"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9d770349-5075-55b9-8d28-245cd5e46a7a",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 69
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9d770349-5075-55b9-8d28-245cd5e46a7a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "96ab60e8-7645-5c34-84be-62e1c2a3cb16"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9d770349-5075-55b9-8d28-245cd5e46a7a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gesamtkosten, Umsatz und Ergebnis**\n\n- **Fest** (pro Tag): Standmiete 90 €, Kühltruhe 35 €, Aushilfe 55 €, zusammen 180 €\n- **Veränderlich** (je Kugel): Eismasse 0,45 € und Waffel 0,15 €, zusammen 0,60 €\n\n| | Samstag | Sonntag |\n|---|---|---|\n| Gesamtkosten | 180 + 240 · 0,60 = **324 €** | 180 + 100 · 0,60 = **240 €** |\n| Umsatz | 240 · 1,80 = **432 €** | 100 · 1,80 = **180 €** |\n| Ergebnis | **108 € Gewinn** | **60 € Verlust** |\n\nDeniz' Fehler: Er hat die festen Kosten beider Tage (360 €) auf den Samstag geschrieben (360 + 144 = 504 €) und für Sonntag nur die veränderlichen 60 € angesetzt.\n\nSeine Summe stimmt trotzdem (504 + 60 = 324 + 240 = 564 €), weil alle Kosten einmal vorkommen und nur dem falschen Tag zugeordnet sind.\n\n**B. Sonntag: öffnen oder schließen?**\n\nNoras Aussage ist falsch. Bei geschlossenem Stand hätte sie keinen Umsatz und keine veränderlichen Kosten, müsste aber die 180 € festen Kosten zahlen. Das Ergebnis wäre also **180 € Verlust**.\n\nJede verkaufte Kugel bringt 1,80 € − 0,60 € = 1,20 €, die helfen, die festen Kosten zu decken. Bei 100 Kugeln sind das 120 €.\n\nÖffnen war besser: 60 € Verlust statt 180 € Verlust, also ein Unterschied von **120 €**.\n\n**C. Preis 1,50 €**\n\nBei wieder 240 Kugeln:\n- Umsatz: 240 · 1,50 = 360 € (72 € weniger)\n- Kosten: 324 € (unverändert, weil sie nicht vom Preis abhängen)\n- Gewinn: 36 € (72 € weniger)\n\nBei 300 Kugeln:\n- Umsatz: 300 · 1,50 = 450 €\n- Kosten: 180 + 300 · 0,60 = 360 €\n- Gewinn: **90 €**\n\nDer erste Satz stimmt für die Schätzung: Der Umsatz ist mit 450 € höher als 432 €. Der zweite Satz ist falsch: Der Gewinn ist mit 90 € niedriger als 108 €. Der Umsatz steigt nämlich nur um 18 €, die Kosten steigen wegen der 60 zusätzlichen Kugeln aber um 36 € (324 € auf 360 €). Zusammen ergibt das 18 € weniger Gewinn.\n\nIn Wirklichkeit kann es anders kommen, weil die 300 Kugeln nur geschätzt sind. Bei anderem Wetter oder weniger Betrieb am See werden vielleicht weniger verkauft.\n\n**D. Ergebnis 36 € schlechter**\n\nMenge und Preis sind gleich wie am ersten Samstag, der Umsatz ist also wieder 432 €. Deshalb müssen die Kosten um 36 € gestiegen sein (Gewinn 72 € statt 108 €).\n\n- **Fester Posten:** z. B. die Standmiete ist um **36 €** gestiegen (90 € auf 126 €).\n- **Veränderlicher Posten:** z. B. die Eismasse ist um 36 € : 240 = **0,15 € je Kugel** teurer geworden (0,45 € auf 0,60 €).\n\nAn einem Tag mit 100 Kugeln:\n- Höhere Standmiete: Das Ergebnis ist um **36 €** schlechter, weil die Miete nicht von der Menge abhängt.\n- Teurere Eismasse: Das Ergebnis ist um 100 · 0,15 = **15 €** schlechter.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Ein Wochenende am Eisstand“ ist damit gemeistert und gespeichert. Stark gemacht!\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Kosten richtig zugeordnet, beide Tage richtig berechnet (108 € Gewinn, 60 € Verlust), Deniz' Fehler gefunden und die gleiche Summe begründet. |\n| **B** | 3/3 | Aussage widerlegt (geschlossen wären es 180 € Verlust), Beitrag von 1,20 € je Kugel erklärt, Unterschied von 120 € genannt. |\n| **C** | 3/3 | Beide Mengen richtig gerechnet, beide Sätze geprüft, Mehrumsatz (18 €) mit Mehrkosten (36 €) verglichen und eine Grenze der Rechnung genannt. |\n| **D** | 3/3 | Umsatz als Ursache ausgeschlossen, einen festen und einen veränderlichen Posten beziffert und für 100 Kugeln verglichen (36 € bzw. 15 €). |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Sie begründet die gleiche Summe etwas genauer: Am Sonntag fehlen genau die 180 €, die am Samstag zu viel sind. Deine Begründung trifft denselben Gedanken.\n- **C:** Die 90 € kannst du auch kürzer prüfen: 300 · 0,90 € − 180 € = 90 €. Je Kugel bleiben dann nur noch 0,90 € statt 1,20 €.\n- **D:** Kühltruhe oder Lohn statt Miete und Waffel statt Eismasse wären genauso richtig gewesen.\n\nAls Nächstes käme **„Eigene Stärken und Interessen mit beruflichen Anforderungen vergleichen“**.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum Eisstand?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9d770349-5075-55b9-8d28-245cd5e46a7a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9d770349-5075-55b9-8d28-245cd5e46a7a",
+      "expectedStateVersion": 69,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9d770349-5075-55b9-8d28-245cd5e46a7a",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "96ab60e8-7645-5c34-84be-62e1c2a3cb16"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.6,
+    "learner": 12
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eigene Stärken und Interessen mit beruflichen Anforderungen vergleichen**\n\nDer neue Abschnitt heißt „Selbstständig oder angestellt“: Welche Art zu arbeiten passt zu wem?\n\nLeyla (18) dreht und schneidet gern Videos und überlegt: **eigene Videofirma gründen** oder **eine Stelle im Schnittteam einer Filmfirma** suchen? Das weiß man über sie:\n\n- Ihr Film für den Sportverein musste nicht verbessert werden.\n- Sie spricht ungern Fremde an.\n- Sie hat zwei Fristen vergessen.\n- In der Film-AG hat sie Absprachen immer eingehalten, und Kritik baut sie ein.\n\n**Was würdest du Leyla im Moment raten, und warum?** Überlege dabei, was man in einer eigenen Firma können muss und was als Angestellte. Eine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0d8cb18d-7fd9-56f5-8009-8045d44f4127"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "96ab60e8-7645-5c34-84be-62e1c2a3cb16",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 1.7
+   }
+  }
+ ]
+}

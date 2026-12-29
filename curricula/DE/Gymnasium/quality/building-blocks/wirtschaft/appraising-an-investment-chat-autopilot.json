@@ -1,0 +1,805 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "9189459d-e529-5920-b66d-74c9862d4ed4",
+ "label": "appraising-an-investment",
+ "title": "Eine Investition beurteilen",
+ "taskId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+ "contentSha256": "sha256:d2702a1b5f2262c573e433fe1682067f7c12c4df65d2c59b120d4c3791938e1d",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ac900c0fb37549e37456364be93765f8bfce96e026192e00b58d19381c113597"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "schools-of-thought-in-economic-policy",
+   "who-bears-the-tax-burden",
+   "eu-competition-policy",
+   "how-much-power-buyers-have",
+   "when-new-technologies-replace-old-ones",
+   "appraising-an-investment",
+   "financing-an-investment",
+   "co-determination-on-the-supervisory-board"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 71,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-lk/autopilot/walk-autopilot-transcript-71.json",
+   "finalSha256": "sha256:8717538b2b4b2ef5c688a9e09c9ee09df3ecc87ef2ee266100668f7f89d6ba6e",
+   "sha256": "sha256:d8dc55025367d2d6f1b04ec1908a51abc4ec456dbd6f31c4cea940fd4f416db2",
+   "bytes": 302514,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 59,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 44,
+   "firstGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+   "chosenBy": "backend",
+   "startedInTurn": 43
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+     "completed": true,
+     "turn": 48,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 46,
+   "conversation": 11,
+   "stoppedAtGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 47,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:568836efe47112836cf3c91eb48a4d7e4d8d31bcb321ded688601eb1239d9451",
+    "rubricRevision": "sha256:c79d5fa93782faceece62e4b96a92e230591c225badfbe60aff5bd3cba12063a",
+    "fingerprint": "sha256:d9cd6abbb14ce6858160914c802558c7be343dfb599d1510c39d7ac62ab342e1",
+    "passedAt": "2026-12-28T22:31:29.339717Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 50,
+   "taskCoverage": 1,
+   "handedInTurn": 51,
+   "evaluatedInTurn": 51,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 51,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 51,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:568836efe47112836cf3c91eb48a4d7e4d8d31bcb321ded688601eb1239d9451",
+    "rubricRevision": "sha256:c79d5fa93782faceece62e4b96a92e230591c225badfbe60aff5bd3cba12063a",
+    "fingerprint": "sha256:d9cd6abbb14ce6858160914c802558c7be343dfb599d1510c39d7ac62ab342e1",
+    "passedAt": "2026-12-28T22:31:29.339717Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+   "toTitle": "Finanzierungsentscheidungen zielbezogen beurteilen",
+   "to": {
+    "block": "financing-an-investment",
+    "unitId": "d2ecd0ba-ff90-5d52-926e-6df28d112af0"
+   },
+   "turn": 51,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 43,
+   "goalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 50,
+   "goalId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 3
+  },
+  {
+   "turn": 51,
+   "goalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:29:25.747Z",
+   "endedAt": "2026-12-28T22:29:51.498Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:29:52.267Z",
+   "endedAt": "2026-12-28T22:31:37.456Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d": "Investitionsalternativen statisch und dynamisch beurteilen",
+  "25799515-e9d3-5c5c-a8db-5f8807bce8c1": "Neue Wärme für die Gewächshäuser",
+  "15d18bd1-0ae1-58c8-89fd-623bebe12041": "Finanzierungsentscheidungen zielbezogen beurteilen",
+  "7ce532b7-a93b-5032-a2ea-0f161fb92f25": "Falkental zwischen Auspuff und Akku",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung"
+ },
+ "cost": {
+  "coachUsd": 0.5313,
+  "learnerUsd": 0.1162,
+  "totalUsd": 0.6475
+ },
+ "startedAt": "2026-12-28T22:29:25.747Z",
+ "finishedAt": "2026-12-28T22:31:37.456Z",
+ "transcript": [
+  {
+   "index": 43,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Schöpferische Zerstörung im Falkental**\n\n1. Elektroautos sind eine Neuerung und im Betrieb günstiger, deshalb kaufen immer mehr Menschen sie.\n2. Dadurch werden weniger Verbrenner gekauft. Weil Elektroautos keinen Auspuff haben, sinkt die Nachfrage nach Auspuffanlagen.\n3. Bei den Zulieferern gehen Aufträge zurück, und Stellen fallen weg (Zerstörung).\n4. Gleichzeitig entsteht Nachfrage nach Neuem, etwa nach Teilen zur Stromsteuerung. Die Elektronikbetriebe schaffen dafür neue Stellen (das Schöpferische).\n5. Arbeit und Kapital müssen von alten in neue Verwendungen wandern. Das geht nicht automatisch, weil fast alle Betroffenen nur Metall bearbeitet haben, gefragt ist aber Elektrotechnik.\n\nDie Maschinen verlieren an Wert, obwohl sie noch laufen, weil ihr Wert davon abhängt, was man mit ihren Produkten künftig noch verdienen kann. Werden weniger Auspuffanlagen gekauft, bringen die Maschinen weniger Erlöse. Sind sie auf Auspuffanlagen spezialisiert, kann man sie auch kaum anders nutzen oder gut verkaufen. Sie sind also wirtschaftlich veraltet, nicht technisch kaputt.\n\nRechnung: 8 000 − 5 000 = **3 000 Stellen** fallen ohne Hilfe weg. 3 000 − 1 800 = **1 200 Stellen** werden rechnerisch nicht ersetzt. In Wirklichkeit können es mehr sein, wenn den Betroffenen die Kenntnisse fehlen.\n\n**B. Birkau und Lohfeld**\n\nIn Lohfeld wechselten 650 von 1 000 (65 %), in Birkau nur 50 von 1 000 (5 %). Das sind 600 Personen mehr in Lohfeld.\n\nBesetzung der neuen Stellen:\n- Birkau: 50 / 700 ≈ **7,1 %**\n- Lohfeld: 650 / 700 ≈ **92,9 %**\n\nMögliche Bedingung für Birkau: Die Betriebe bekommen das Geld nur, solange sie ihre Beschäftigten in der alten Produktion halten. Dann lohnt es sich für sie, niemanden zu entlassen, auch wenn die Nachfrage sinkt, und so bleiben 900 Stellen erhalten. Die Beschäftigten haben eine sichere Stelle und wenig Anlass, umzulernen und zu wechseln. Deshalb könnten die neuen Betriebe nur schwer Leute bekommen.\n\nAndere Erklärung: Die Tachometer-Betriebe in Birkau hatten vielleicht noch länger Aufträge, z. B. für Ersatzteile oder Oldtimer. Dann wären die 900 Stellen auch ohne eine solche Bedingung geblieben, und kaum jemand hätte wechseln wollen. Die Zahlen zeigen nur das Ergebnis und nicht die Ursache. Beide Städte bekamen gleich viel Geld, die Bedingungen sind aber nicht überliefert.\n\n**C. Behauptung des Verbands**\n\n| Bis Ende Jahr 4 | Umbauhilfe | Batteriewerk |\n|---|---|---|\n| Wechsel von Betroffenen | 1 500 | 300 |\n| neue Stellen in geförderten Betrieben | 1 500 | 2 000 |\n\nAnteil der Betroffenen im Batteriewerk: 300 / 2 000 = **15 %**.\n\nBei der Umbauhilfe wechseln 1 200 Betroffene mehr, das Batteriewerk bringt aber 500 neue Stellen mehr. **„In jeder Hinsicht besser“ stimmt also nicht.** Außerdem ist bei der Umbauhilfe unsicher, ob die Stellen dauerhaft bleiben, während das Werk mindestens 15 Jahre zugesichert ist. Dafür gibt es die Stellen der Umbauhilfe schon bis Ende Jahr 3, die des Werks erst am Ende von Jahr 4.\n\nWechsel im selben Betrieb: Das Geld gibt es nur, wenn die Hallen auf Kühlplatten umgestellt werden, also entsteht die neue Arbeit beim bisherigen Arbeitgeber. Der bezahlte Kurstag in Elektrotechnik sorgt dafür, dass die Metallarbeiter die fehlenden Kenntnisse erwerben, ohne Lohn zu verlieren. Ihre Metallkenntnisse können sie vermutlich teilweise weiter nutzen.\n\n**D. Entscheidung: Ich würde die Umbauhilfe bezahlen.**\n\n*Wirkungskette für die Umbauhilfe (Läden):*\n- Ursache: Die meisten Stellen fallen in den ersten zwei Jahren weg (M1), und die Umbauhilfe schafft bis Ende Jahr 3 schrittweise 1 500 Stellen für Betroffene (M2).\n- Zwischenschritt: Viele behalten ihr Einkommen und kaufen weiter im Tal ein.\n- Folge: Läden mit wenig Rücklagen überstehen die kritische Zeit eher und müssen seltener schließen.\n\n*Wirkungskette für das Batteriewerk (Läden und Dienstleister):*\n- Ursache: Bei der Eröffnung ziehen 1 700 Fachleute mit Familien ins Tal (M2).\n- Zwischenschritt: Es gibt zusätzliche Kundschaft, die dort einkauft, wo heute schon Beschäftigte der Zulieferer einkaufen (M1).\n- Folge: Läden und z. B. Handwerker haben mehr Umsatz und stellen vielleicht selbst ein, und das auf längere Sicht (mindestens 15 Jahre).\n\n*Abwägung:* Die Wirkung des Werks ist wahrscheinlich größer, weil Menschen neu ins Tal kommen. Sie setzt aber erst nach vier Jahren ein. Bis dahin können Läden mit wenig Rücklagen schon geschlossen haben. (Falls während der Bauzeit Bauarbeiter im Tal einkaufen, hilft das etwas, dazu steht aber nichts im Material.) Die Umbauhilfe wirkt vorher und hilft 1 500 statt 300 Betroffenen beim Wechsel. Deshalb gewichte ich sie höher. Allerdings löst auch sie nicht alles: Von 3 000 wegfallenden Stellen ersetzt sie nur die Hälfte, und weil der Aufbau bis Jahr 3 dauert, kann es am Anfang trotzdem eine Lücke geben.\n\n*Bedingung für eine andere Entscheidung:* Wenn sich zeigt, dass die Autohersteller nach der Förderung nicht genug Kühlplatten bestellen (z. B. weil sie keine längerfristigen Verträge abschließen wollen), würde ich das Batteriewerk wählen. Dann ändert sich die erste Kette: Nach dem Ende der dreijährigen Förderung fehlen die Aufträge → die neuen Stellen fallen weg und die Einkommen sinken → die Läden verlieren die Kundschaft doch, nur später. Das Werk ist dagegen für mindestens **15 Jahre** zugesichert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Nach meiner Bewertung beherrschst du „Falkental zwischen Auspuff und Akku“, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Die Kette vom Elektroauto über die sinkende Nachfrage bis zur neuen Arbeit ist lückenlos. Den Wertverlust der Maschinen erklärst du über die künftigen Erlöse. 3 000 und 1 200 stimmen. |\n| **B** | 3 / 3 | Du belegst den Unterschied mit 650 gegenüber 50 und erklärst, wie die Bedingung Stellen sichert und den Wechsel bremst. Deine Gegenerklärung (längere Aufträge) ist plausibel. 7,1 % und 92,9 % stimmen. |\n| **C** | 3 / 3 | Du trennst sauber zwischen Wechseln Betroffener (1 500 gegenüber 300) und neuen Stellen insgesamt (1 500 gegenüber 2 000). Umbau, Kurstag und der Anteil von 15 % sind richtig. |\n| **D** | 3 / 3 | Beide Wirkungsketten sind vollständig und verbinden Material 1 mit Material 2. Du wägst zeitlich ab, nennst eine klare Umschlagbedingung und die 15 Jahre. |\n\n**Vergleich mit der Musterlösung**\n- **Andere Erklärung in B:** Die Musterlösung vermutet, dass in Lohfeld mehr Beschäftigte die nötigen Kenntnisse mitbrachten. Dein Weg über die Auftragslage ist genauso gültig.\n- **Entscheidung in D:** Auch die Musterlösung hält die Umbauhilfe für möglich, lässt aber ebenso das Batteriewerk gelten.\n\n**Ein Tipp ohne Punktabzug:** Dein Satz, die Wirkung des Werks sei „wahrscheinlich größer“, ist eine Annahme. Wie viel die zuziehenden Familien im Tal ausgeben, steht nicht im Material. In einer Klausur kannst du das ausdrücklich so kennzeichnen.\n\nAls Nächstes käme „Investitionsalternativen statisch und dynamisch beurteilen“. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7ce532b7-a93b-5032-a2ea-0f161fb92f25",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7ce532b7-a93b-5032-a2ea-0f161fb92f25",
+      "expectedStateVersion": 28,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7ce532b7-a93b-5032-a2ea-0f161fb92f25",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 20.3
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Investitionsalternativen statisch und dynamisch beurteilen\n\nDie Leitfrage: **Welche Investition lohnt sich, und was spricht trotz der Zahlen vielleicht dagegen?**\n\nSamiras Bäckerei braucht einen neuen Ofen. Beide Modelle kosten 30 000 € und halten drei Jahre. Die Rückflüsse sind das, was der Ofen pro Jahr an Mehreinnahmen und Einsparungen bringt, abzüglich der laufenden Ausgaben:\n\n| Rückfluss in € | Jahr 1 | Jahr 2 | Jahr 3 | Summe |\n|---|---|---|---|---|\n| Ofen A | 16 000 | 12 000 | 8 000 | 36 000 |\n| Ofen B | 6 000 | 12 000 | 19 200 | 37 200 |\n\n**Welchen Ofen würdest du nehmen, und warum?** Eine erste Vermutung reicht, du musst noch nichts ausrechnen.\n\nWenn dir die Verfahren noch neu sind, erkläre ich sie dir zuerst an diesem Beispiel. Falls du an dem Thema schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "15d18bd1-0ae1-58c8-89fd-623bebe12041"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde erst mal Ofen B nehmen, weil er über die drei Jahre insgesamt 1 200 € mehr zurückbringt. Allerdings kommt bei A das Geld früher rein, und ich weiß nicht, wie stark das zählt. Kannst du mir die Verfahren an dem Beispiel erklären?",
+   "coach": [
+    "Dein Gedanke ist richtig: B bringt 1 200 € mehr. Offen ist nur, *wann* das Geld kommt. Die beiden Arten von Verfahren gehen damit unterschiedlich um.\n\n## 1. Statische Verfahren: der Zeitpunkt zählt kaum\n\n**Gewinnvergleich:** Alle Rückflüsse minus Kaufpreis, geteilt durch die Nutzungsjahre.\n- A: (36 000 − 30 000) / 3 = **2 000 € pro Jahr**\n- B: (37 200 − 30 000) / 3 = **2 400 € pro Jahr**\n\n**Amortisationsdauer:** Wann ist der Kaufpreis wieder drin? Wir nehmen an, dass das Geld gleichmäßig übers Jahr fließt.\n- A: Nach 2 Jahren sind 28 000 € da, es fehlen 2 000 €. Also 2 + 2 000/8 000 = **2,25 Jahre**.\n- B: Nach 2 Jahren sind 18 000 € da, es fehlen 12 000 €. Also 2 + 12 000/19 200 = **2,625 Jahre**.\n\n## 2. Dynamisches Verfahren: früheres Geld ist mehr wert\n\nAngenommen, Samira könnte ihr Geld auch anderswo zu 10 % anlegen. Das ist ihr **Kalkulationszinssatz**. 110 € in einem Jahr sind dann heute nur 100 € wert. Deshalb wird jeder Rückfluss **abgezinst**: für jedes Jahr Wartezeit einmal durch 1,1 teilen.\n\n**Kapitalwert** = Summe der abgezinsten Rückflüsse − Kaufpreis (Rückflüsse jeweils am Jahresende)\n\n- A: 16 000/1,1 + 12 000/1,1² + 8 000/1,1³ − 30 000 ≈ **+473 €**\n- B: 6 000/1,1 + 12 000/1,1² + 19 200/1,1³ − 30 000 ≈ **−203 €**\n\nA bringt also etwas mehr als 10 % pro Jahr, B etwas weniger. Obwohl B in der Summe vorne liegt, kommt sein Geld zu spät.\n\n## 3. Die Empfehlung\n\nZahlen allein reichen nicht:\n- **Risiko:** Die Rückflüsse sind geschätzt. A liegt nur knapp im Plus, B hängt stark am dritten Jahr.\n- **Nicht bezifferbar:** B heizt zum Beispiel die Backstube weniger auf.\n\nEine gute Empfehlung nennt Ergebnis, Risiko und den stärksten Gegengrund und wägt sie ab.\n\n## Jetzt du\n\nTom hat einen Bootsverleih. Er will **entweder** Kajaks für 12 000 € **oder** Tretboote für 24 000 € kaufen. Beide nutzt er drei Jahre, danach sind sie nichts mehr wert. Der Kalkulationszinssatz ist **5 %**, weil sein Geld sonst so viel bringen würde.\n\n| Rückfluss in € | Jahr 1 | Jahr 2 | Jahr 3 |\n|---|---|---|---|\n| Kajaks | 8 000 | 4 000 | 3 000 |\n| Tretboote | ? | 10 000 | 12 000 |\n\nDie Tretboote bringen im ersten Jahr 11 000 € zusätzliche Einnahmen. Dafür fallen in diesem Jahr 3 000 € laufende Ausgaben an. Für die Amortisationsdauer verteilt sich der Rückfluss gleichmäßig über das Jahr, für den Kapitalwert kommt er am Jahresende.\n\nKajaks stören die Vögel am Ufer weniger als Tretboote. Tretboote können auch Gäste nutzen, die nicht in ein Kajak steigen können. In einem verregneten Sommer kommen weniger Gäste.\n\n**a)** Berechne den fehlenden Rückfluss. Bestimme dann für beide Anlagen den durchschnittlichen Gewinn pro Jahr und die Amortisationsdauer.\n\n**b)** Berechne beide Kapitalwerte und deute sie in je einem Satz.\n\n**c)** Toms Schwester sagt: „Die Kajaks haben ihr Geld früher zurück. Also bringen sie uns auch mehr ein.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Bei welchem Rückfluss im dritten Jahr wäre der Kapitalwert der Tretboote genau null? Nutze dein Ergebnis für eine Empfehlung an Tom. Nenne darin auch einen Grund, der sich nicht beziffern lässt, und einen Grund gegen deine Empfehlung.\n\nDu kannst mit a) anfangen oder alles auf einmal schicken. Schreib deine Rechenwege mit auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel ist noch nicht abgeschlossen. Du hast aber schon gut erkannt, dass neben der Summe auch zählt, wann das Geld kommt.\n\nBeim nächsten Mal steigen wir mit Toms Bootsverleih bei a) ein. Starte dafür auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Wenn du in einem neuen Chat weitermachst, kenne ich die Aufgabe und deinen Stand von heute möglicherweise nicht. Kopiere dir deshalb die Aufgabe, falls du genau dort weitermachen willst.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Investitionsalternativen statisch und dynamisch beurteilen\n\nAm Ende sollst du zwei Investitionen durchrechnen und begründet eine empfehlen können. Frühere Gespräche sehe ich nicht. **Was hast du zu diesem Ziel schon selbst gelöst?** Falls noch nichts, starte mit dieser Aufgabe. Kennst du sie schon, bekommst du eine neue.\n\n### Kajaks oder Tretboote?\n\nTom führt einen erfundenen Bootsverleih an einem See. Er will **entweder** Kajaks für 12 000 € **oder** Tretboote für 24 000 € kaufen. Beide nutzt er drei Jahre, danach sind sie nichts mehr wert. Er rechnet mit einem Kalkulationszinssatz von 5 %, weil sein Geld sonst so viel bringen würde.\n\n| Rückfluss in € | Jahr 1 | Jahr 2 | Jahr 3 |\n|---|---|---|---|\n| Kajaks | 8 000 | 4 000 | 3 000 |\n| Tretboote | ? | 10 000 | 12 000 |\n\n- Die Tretboote bringen im ersten Jahr 11 000 € zusätzliche Einnahmen. Dafür fallen in diesem Jahr 3 000 € laufende Ausgaben an.\n- Für die Amortisationsdauer gilt: Der Rückfluss verteilt sich gleichmäßig über das Jahr.\n- Für den Kapitalwert gilt: Er kommt am Jahresende.\n- Kajaks stören die Vögel am Ufer weniger als Tretboote.\n- Tretboote können auch Gäste nutzen, die nicht in ein Kajak steigen können.\n- In einem verregneten Sommer kommen weniger Gäste.\n\n**a)** Berechne den fehlenden Rückfluss. Bestimme dann für beide Anlagen den durchschnittlichen Gewinn pro Jahr und die Amortisationsdauer.\n\n**b)** Berechne beide Kapitalwerte und deute sie in je einem Satz.\n\n**c)** Toms Schwester sagt: „Die Kajaks haben ihr Geld früher zurück. Also bringen sie uns auch mehr ein.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Bei welchem Rückfluss im dritten Jahr wäre der Kapitalwert der Tretboote genau null? Nutze dein Ergebnis für eine Empfehlung an Tom. Nenne darin auch einen Grund, der sich nicht beziffern lässt, und einen Grund gegen deine Empfehlung.\n\nDu kannst die Teile auch nacheinander schicken. Wenn dir Gewinnvergleich, Amortisation oder Kapitalwert noch unklar sind, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "15d18bd1-0ae1-58c8-89fd-623bebe12041"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich habe dazu noch nichts gelöst, also mache ich diese Aufgabe.\n\n**a) Rückfluss, Gewinn, Amortisation**\n\nFehlender Rückfluss: 11 000 − 3 000 = **8 000 €**\n\nDurchschnittlicher Gewinn = (Summe der Rückflüsse − Anschaffung) : 3\n- Kajaks: (15 000 − 12 000) : 3 = **1 000 € pro Jahr**\n- Tretboote: (30 000 − 24 000) : 3 = **2 000 € pro Jahr**\n\nDie Abschreibung ist damit abgezogen, kalkulatorische Zinsen habe ich beim Gewinn nicht berücksichtigt.\n\nAmortisationsdauer (aufaddiert):\n- Kajaks: 8 000 + 4 000 = 12 000, also **2 Jahre**\n- Tretboote: nach 2 Jahren 18 000, es fehlen 6 000 von 12 000 im dritten Jahr, also **2,5 Jahre**\n\n**b) Kapitalwerte (5 %)**\n\n- Kajaks: 8 000/1,05 + 4 000/1,05² + 3 000/1,05³ − 12 000 = 7 619,05 + 3 628,12 + 2 591,51 − 12 000 = **1 838,68 €**\n- Tretboote: 8 000/1,05 + 10 000/1,05² + 12 000/1,05³ − 24 000 = 7 619,05 + 9 070,29 + 10 366,05 − 24 000 = **3 055,39 €**\n\nDeutung: Mit den Kajaks bekommt Tom sein Geld mit 5 % Verzinsung zurück und hat auf heute gerechnet noch 1 838,68 € zusätzlich. Bei den Tretbooten sind es 3 055,39 € zusätzlich gegenüber der Anlage zu 5 %.\n\n**c) Denkfehler**\n\nDie Amortisationsdauer zeigt nur, wann das eingesetzte Geld wieder da ist, also eher das Risiko. Was danach noch kommt und wie groß der Überschuss ist, sagt sie nicht. Die Kajaks sind zwar früher bezahlt, haben aber den kleineren Gewinn und den kleineren Kapitalwert.\n\n**d) Rückwärts und Empfehlung**\n\nx/1,05³ = 24 000 − 7 619,05 − 9 070,29 = 7 310,66\nx = 7 310,66 · 1,157625 ≈ **8 463 €**\n\nProbe ohne Runden: 24 000 · 1,157625 − 8 000 · 1,1025 − 10 000 · 1,05 = 27 783 − 8 820 − 10 500 = 8 463.\n\nEmpfehlung: **Tretboote.** Ihr Kapitalwert ist um etwa 1 217 € höher. Der Rückfluss im dritten Jahr könnte von 12 000 € um 3 537 € (rund 29 %) sinken, bevor der Kapitalwert null wird. Das heißt aber nur, dass sie sich dann noch gerade lohnen. Schon bei einem Rückgang um mehr als etwa 1 400 € (1 217 · 1,157625) wären die Kajaks besser, wenn deren Zahlen gleich bleiben.\n\nNicht bezifferbarer Grund dafür: Auch Gäste, die nicht in ein Kajak steigen können, können mitfahren.\n\nGrund dagegen: Die Tretboote stören die Vögel am Ufer stärker. Außerdem binden sie doppelt so viel Geld, und bei einem verregneten Sommer ist das riskanter.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Das Lernziel „Investitionsalternativen statisch und dynamisch beurteilen“ ist gemeistert und gespeichert.**\n\n- **a) und b):** Rückfluss, Gewinne, Amortisationsdauern und Kapitalwerte stimmen. Beide Verfahren hast du sauber angewendet und gedeutet.\n- **c):** Du hast den Kern getroffen: Die Amortisationsdauer ignoriert, was nach der Rückzahlung noch kommt.\n- **d):** Der kritische Rückfluss von rund 8 463 € stimmt. Besonders stark ist deine Unterscheidung: Die Tretboote lohnen sich noch bis zu diesem Wert, verlieren ihren Vorsprung vor den Kajaks aber schon bei rund 1 400 € weniger.\n\nEin Zusatz für deine Empfehlung: Diese 1 400 € sind nur etwa 12 % vom dritten Rückfluss. Die Wahl der Tretboote ist also deutlich wackliger, als die 29 % vermuten lassen. Ein Regensommer träfe allerdings vermutlich auch die Kajaks.\n\nIn dieser Lerneinheit sind noch **2 Karteikarten fällig**. Danach kann es mit dem nächsten Thema weitergehen.\n\n**Wollen wir mit den 2 Karten weitermachen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "25799515-e9d3-5c5c-a8db-5f8807bce8c1"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 12.6
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit sind **2 Karteikarten** fällig. Übe sie direkt in der Kartenansicht und bewerte sie dort selbst.\n\nWenn du fertig bist, schreib „weiter“, dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "9189459d-e529-5920-b66d-74c9862d4ed4",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 30,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten sind durch. Als Nächstes kommt eine Prüfungsaufgabe, hier ist sie vollständig.\n\nDein aktives Lernziel: Neue Wärme für die Gewächshäuser\n\nDas funktioniert wie eine Klausur: Du bearbeitest alle Teile allein und gibst einmal gesammelt ab. Bewertet wird erst danach. **Maximal 12 Punkte.**\n\n---\n\n*Alle Angaben sind erfunden.*\n\nDer Gartenbaubetrieb Grünwinkel heizt seine Gewächshäuser mit Gas. Das kostet 40 000 Euro im Jahr. Nun soll eine Wärmepumpe die Gasheizung ersetzen oder entlasten. Zwei Modelle stehen zur Wahl. Der Preis enthält den Einbau und wird sofort bezahlt.\n\n- **Luft** kostet 50 000 Euro. Die Pumpe versorgt sofort alle Gewächshäuser. An Frosttagen muss Gas helfen.\n- **Erde** kostet 70 000 Euro. Die Gewächshäuser werden nach und nach angeschlossen. Bis dahin heizt dort weiter Gas.\n\nDie Tabelle zeigt alle laufenden Ausgaben für die Heizung nach dem Kauf: Strom, Wartung und restliches Gas.\n\n| Ausgaben in Euro | Jahr 1 | Jahr 2 | Jahr 3 | Jahr 4 |\n|---|---|---|---|---|\n| mit Luft | 24 000 | 24 000 | 24 000 | 24 000 |\n| mit Erde | 30 000 | 20 000 | 12 000 | 8 000 |\n\nDer Rückfluss eines Jahres ist die Ersparnis gegenüber der Gasheizung. Weitere Einnahmen entstehen nicht. Der Betrieb hat sein Gelände für vier Jahre gepachtet, also gegen Geld zur Nutzung bekommen. Danach sind die Pumpen für ihn nichts mehr wert. Der Kalkulationszinssatz beträgt 8 %, weil andere Vorhaben im Betrieb so viel bringen. Für die Amortisationsdauer gilt: Der Rückfluss verteilt sich gleichmäßig über das Jahr. Für den Kapitalwert gilt: Er kommt am Jahresende.\n\n**Risiken**\n- **Strompreis:** Steigt er dauerhaft, sinkt der Rückfluss bei Luft um 1 000 Euro in jedem Jahr, bei Erde um 500 Euro in jedem Jahr.\n- **Pacht:** Der Besitzer des Geländes darf den Vertrag schon nach drei Jahren beenden. Dann entfällt der Rückfluss des vierten Jahres.\n\n**Weitere Angaben**\n- Luft brummt hörbar. Die Nachbarn haben sich schon einmal über Lärm beschwert.\n- Erde arbeitet leise und kann die Gewächshäuser im Sommer kühlen. Das macht die Arbeit dort angenehmer.\n- Für Erde muss gebohrt werden. Der Hof ist dann mehrere Wochen für Kunden schwer zu erreichen.\n- Luft ist in zwei Tagen eingebaut.\n\n---\n\n**A.** Berechne für beide Pumpen die Rückflüsse der vier Jahre, den durchschnittlichen Gewinn pro Jahr und die Amortisationsdauer. Gib für jedes der beiden Verfahren an, welche Pumpe vorn liegt. Prüfe dann, ob bei einem Pachtende nach drei Jahren noch eine Pumpe ihren Preis zurückverdient. Erkläre das mit der Amortisationsdauer und gib an, welche Pumpe dann ohne Abzinsen den geringeren Verlust hat.\n\n**B.** Eine Verkäuferin rät: „Zählt einfach alle Rückflüsse zusammen und zieht den Preis ab. Wo mehr übrig bleibt, habt ihr auch bei 8 % die bessere Pumpe.“ Berechne die Kapitalwerte beider Pumpen. Gib außerdem für jedes Jahr an, wie viel Erde mehr oder weniger zurückbringt als Luft. Beurteile damit den Rat und erkläre, ob sich der Aufpreis von 20 000 Euro für Erde bei 8 % lohnt.\n\n**C.** Die Mitinhaberin rechnet mit denselben Preisen und Rückflüssen, aber mit einem anderen Zinssatz. Sie erhält als Kapitalwert für Luft rund 8 078 Euro und für Erde rund 10 352 Euro. Erschließe, ob ihr Zinssatz über oder unter 8 % liegt. Erkläre in zwei Schritten, warum sich beide Kapitalwerte dadurch in diese Richtung ändern und warum sich einer stärker ändert als der andere. Nutze dafür, wie sich die Rückflüsse über die Jahre verteilen. Bestimme dann durch Probieren, welchen dieser Zinssätze sie verwendet hat: 4 %, 6 %, 10 % oder 12 %. Gib deine Probe für eine der Pumpen mit an.\n\n**D.** Empfiehl dem Betrieb eine der beiden Pumpen. Stütze dich auf drei Punkte: auf die Kapitalwerte bei 8 %, auf eines der beiden Risiken und auf einen Grund aus dem Material, der sich nicht beziffern lässt. Erkläre beim Risiko, welche Pumpe es härter trifft und warum. Mindestens einer der drei Punkte soll gegen deine Empfehlung sprechen. Begründe, warum er für dich weniger wiegt. Nenne zum Schluss eine Änderung der Angaben, bei der du die andere Pumpe empfehlen würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "25799515-e9d3-5c5c-a8db-5f8807bce8c1"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "25799515-e9d3-5c5c-a8db-5f8807bce8c1"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "15d18bd1-0ae1-58c8-89fd-623bebe12041"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Statische Verfahren**\n\nRückfluss = 40 000 € Gas minus Ausgaben mit Pumpe:\n\n| in € | Jahr 1 | Jahr 2 | Jahr 3 | Jahr 4 | Summe |\n|---|---|---|---|---|---|\n| Luft | 16 000 | 16 000 | 16 000 | 16 000 | 64 000 |\n| Erde | 10 000 | 20 000 | 28 000 | 32 000 | 90 000 |\n\nDurchschnittlicher Gewinn:\n- Luft: (64 000 − 50 000) : 4 = **3 500 € pro Jahr**\n- Erde: (90 000 − 70 000) : 4 = **5 000 € pro Jahr**\n\nAmortisationsdauer:\n- Luft: 50 000 : 16 000 = **3,125 Jahre**\n- Erde: nach 3 Jahren 58 000, es fehlen 12 000 von 32 000, also **3,375 Jahre**\n\nBeim Gewinnvergleich liegt Erde vorn, bei der Amortisation Luft.\n\nBei einem Pachtende nach drei Jahren verdient keine Pumpe ihren Preis zurück, weil beide Amortisationsdauern über 3 Jahren liegen. Ohne Abzinsen verliert Luft 2 000 € (48 000 − 50 000) und Erde 12 000 € (58 000 − 70 000). Luft hat also den geringeren Verlust.\n\n**B. Kapitalwerte bei 8 %**\n\n- Luft: 16 000 · (1/1,08 + 1/1,08² + 1/1,08³ + 1/1,08⁴) − 50 000 = 52 994 − 50 000 = **2 994 €**\n- Erde: 9 259 + 17 147 + 22 227 + 23 521 − 70 000 = 72 154 − 70 000 = **2 154 €**\n\nErde minus Luft je Jahr: −6 000, +4 000, +12 000, +16 000, zusammen +26 000 €.\n\nNach der Regel der Verkäuferin läge Erde vorn (20 000 € gegen 14 000 € Überschuss). Bei 8 % liegt aber Luft um 840 € vorn, der Rat ist also falsch. Die Mehrrückflüsse von Erde kommen vor allem spät und sind abgezinst weniger wert. Der Aufpreis von 20 000 € **lohnt sich nicht**, denn die abgezinsten Mehrrückflüsse betragen nur rund 19 160 €.\n\n**C. Anderer Zinssatz**\n\nBeide Kapitalwerte sind höher als bei 8 %, also liegt ihr Zinssatz **unter 8 %**.\n\n1. Bei einem kleineren Zinssatz wird weniger abgezinst. Jeder Rückfluss hat einen höheren Barwert, der Preis bleibt gleich, also steigt der Kapitalwert.\n2. Je später ein Rückfluss kommt, desto stärker wirkt der Zins, weil öfter abgezinst wird. Erde hat die großen Rückflüsse in den Jahren 3 und 4 und steigt deshalb stärker (um 8 198 € statt 5 084 €).\n\nProbe mit 4 % für Luft: 15 385 + 14 793 + 14 224 + 13 677 − 50 000 = **8 078 €**. Das passt.\nZur Kontrolle Erde: 9 615 + 18 491 + 24 892 + 27 354 − 70 000 = 10 352 €. Sie hat mit **4 %** gerechnet.\n\n**D. Empfehlung: Luft**\n\n1. **Kapitalwert:** Bei 8 % hat Luft 2 994 € und Erde 2 154 €, außerdem braucht Luft 20 000 € weniger Kapital.\n2. **Risiko Pacht:** Endet sie nach drei Jahren, fällt bei Luft ein Barwert von 16 000/1,08⁴ = 11 760 € weg, bei Erde 23 521 €. Die Kapitalwerte sind dann −8 767 € und −21 367 €. Erde trifft es härter, weil ihr größter Rückfluss im vierten Jahr liegt.\n3. **Dagegen spricht:** Luft brummt, und die Nachbarn haben sich schon einmal beschwert. Erde ist leise und kann im Sommer kühlen. Das wiegt für mich weniger, weil der Betrieb bei Erde viel Geld auf ein Gelände setzt, das er vielleicht schon nach drei Jahren verliert. Auch die wochenlangen Bohrungen, die Kunden behindern, entfallen bei Luft. Den Lärm sollte man aber vorher mit den Nachbarn klären.\n\n**Änderung, bei der ich Erde empfehlen würde:** Der Strompreis steigt dauerhaft, und die vier Pachtjahre sind fest zugesichert. Dann gilt:\n- Luft: 2 994 − 1 000 · 3,3121 = −318 €\n- Erde: 2 154 − 500 · 3,3121 = 498 €\n\nDann wäre Erde besser.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Neue Wärme für die Gewächshäuser“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Statischer Vergleich | 3 / 3 | Rückflüsse, Gewinne (3 500 € / 5 000 €) und Amortisationsdauern (3,125 / 3,375 Jahre) stimmen. Den Fall Pachtende hast du richtig begründet. |\n| **B** Kapitalwerte und Rat | 3 / 3 | 2 994 € gegen 2 154 € stimmt. Du hast den Rat klar widerlegt und mit dem späten Rückfluss von Erde erklärt. |\n| **C** Anderer Zinssatz | 3 / 3 | Die Richtung und beide Erklärungsschritte stimmen, 4 % hast du mit der Probe belegt. |\n| **D** Empfehlung | 3 / 3 | Du hast gewichtet statt nur aufgezählt, ein Gegenargument entkräftet und eine passende Änderung genannt. |\n\n**Zwei Hinweise aus der Musterlösung, ohne Punktabzug:**\n- **Teil C:** Am präzisesten ist die Formulierung, dass der Barwert eines späten Rückflusses bei sinkendem Zins *prozentual* stärker steigt. Dass der Zuwachs bei Erde auch in Euro größer ist, liegt zusätzlich an den höheren späten Beträgen.\n- **Teil D:** Bei einem Pachtende nach drei Jahren sind beide Kapitalwerte negativ. Könnte der Betrieb die Gasheizung behalten, wäre das dann finanziell besser als jede der beiden Pumpen.\n\nAuch eine Empfehlung für Erde wäre möglich gewesen, wenn sie gut begründet ist. Für Erde spräche, dass der Vorsprung von Luft mit 840 € klein ist und bei dauerhaft höherem Strompreis kippt.\n\nAls Nächstes käme **„Finanzierungsentscheidungen zielbezogen beurteilen“**.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+      "expectedStateVersion": 33,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "25799515-e9d3-5c5c-a8db-5f8807bce8c1",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "15d18bd1-0ae1-58c8-89fd-623bebe12041",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.4,
+    "learner": 18.5
+   }
+  }
+ ]
+}

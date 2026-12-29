@@ -1,0 +1,794 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "0e0b663d-9acf-5133-b9c6-4c5c83751e7d",
+ "label": "organising-production",
+ "title": "Fertigung organisieren",
+ "taskId": "61996326-2d84-54df-8191-61c8f205ffbd",
+ "contentSha256": "sha256:f96efe736f8e890c8174a14336a6aef225acd49317516c59e8f701ff7b634b6a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment organising-production: 2 learner message(s) before the hand-in",
+  "pause Fertigung organisieren: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3530a6ddda804ca9ca35be9a21607e61e3e601595521917d1ce479c84f03a76c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 39,
+  "sequence": [
+   "making-a-legal-claim",
+   "what-each-party-owes",
+   "what-makes-an-act-a-criminal-offence",
+   "choosing-a-sentence",
+   "merchants-trading-names-and-the-commercial-register",
+   "when-a-business-cannot-pay-its-bills",
+   "strategic-decisions",
+   "decisions-under-risk",
+   "sorting-money-in-the-mind",
+   "other-influences-on-demand",
+   "demand-for-one-firm-s-product",
+   "setting-prices-with-market-power",
+   "sharing-out-working-hours",
+   "workforce-planning-and-development",
+   "organising-production",
+   "developing-new-products",
+   "spreading-investment-risk",
+   "hedging-and-speculation",
+   "economics-in-stories",
+   "making-a-recommendation",
+   "the-rise-and-fall-of-a-trading-centre",
+   "how-goods-acquire-new-meanings",
+   "when-a-sale-goes-wrong",
+   "judging-a-legal-rule",
+   "business-strategy",
+   "leadership-and-organisational-culture",
+   "responsible-purchasing",
+   "economic-leverage",
+   "alternative-economic-systems",
+   "how-rules-shape-behaviour",
+   "inflation-and-unemployment",
+   "nudges",
+   "making-production-leaner",
+   "sustainable-investing",
+   "supervising-digital-financial-services",
+   "resource-wealth-and-low-incomes",
+   "small-loans",
+   "who-benefits-from-a-development-strategy",
+   "data-and-artificial-intelligence-in-business"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 436,
+  "conversations": 78,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-frei/manual/walk-manual-transcript-436.json",
+   "finalSha256": "sha256:5bd0bfc2162dc5b8dd3e12fcd72d73e61a8885638203ef165cc867bbf69f3b84",
+   "sha256": "sha256:0f97f42ad10147c8045a18573803cac31c050aab6d552b7fab392caab2e072c5",
+   "bytes": 1871719,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 112,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 169,
+   "firstGoalId": "8964ef4b-5056-5449-8a6c-7c5d97f698be",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 168
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8964ef4b-5056-5449-8a6c-7c5d97f698be",
+     "completed": true,
+     "turn": 171,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 173,
+   "conversation": 29,
+   "stoppedAtGoalId": "61996326-2d84-54df-8191-61c8f205ffbd",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 174,
+   "newLearningSession": true,
+   "resumedAtGoalId": "61996326-2d84-54df-8191-61c8f205ffbd",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "61996326-2d84-54df-8191-61c8f205ffbd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1a54ddb51c4d11df182e7fa7e4fbd0d1e9a18fbec2b0b6e2036787c736ab6a11",
+    "rubricRevision": "sha256:c4b6fcc09c778d6aedb13c7ca9a38dca9125eba62563d0ad3f4d92bcbef7509a",
+    "fingerprint": "sha256:62cc9b4824b26db7226fd99c5b8b17afd1b3779828c25a8248bc7d883ed786fc",
+    "passedAt": "2026-12-28T23:31:24.937857Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 172,
+   "taskCoverage": 1,
+   "handedInTurn": 175,
+   "evaluatedInTurn": 175,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 175,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 175,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1a54ddb51c4d11df182e7fa7e4fbd0d1e9a18fbec2b0b6e2036787c736ab6a11",
+    "rubricRevision": "sha256:c4b6fcc09c778d6aedb13c7ca9a38dca9125eba62563d0ad3f4d92bcbef7509a",
+    "fingerprint": "sha256:62cc9b4824b26db7226fd99c5b8b17afd1b3779828c25a8248bc7d883ed786fc",
+    "passedAt": "2026-12-28T23:31:24.937857Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0489aa68-7059-51dd-92bb-6d801c568449",
+   "toTitle": "Produktentwicklung im Lebenszyklus analysieren",
+   "to": {
+    "block": "developing-new-products",
+    "unitId": "942175d7-3e21-55ae-9f44-d1c853f6a3d8"
+   },
+   "turn": 176,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 168,
+   "goalId": "8964ef4b-5056-5449-8a6c-7c5d97f698be",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 172,
+   "goalId": "61996326-2d84-54df-8191-61c8f205ffbd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 176,
+   "goalId": "0489aa68-7059-51dd-92bb-6d801c568449",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:29:39.608Z",
+   "endedAt": "2026-12-28T23:30:36.308Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:30:37.225Z",
+   "endedAt": "2026-12-28T23:31:48.982Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8964ef4b-5056-5449-8a6c-7c5d97f698be": "Baustellen- und Inselfertigung vergleichen",
+  "61996326-2d84-54df-8191-61c8f205ffbd": "Yachten, Jollen und Bürostühle: Betrieb Wellholz ordnet seine Hallen",
+  "0489aa68-7059-51dd-92bb-6d801c568449": "Produktentwicklung im Lebenszyklus analysieren",
+  "7a2435f2-0ce7-5179-81a5-2ef5c313e3dd": "Portfoliorenditen berechnen und Grenzen der Diversifikation erklären"
+ },
+ "cost": {
+  "coachUsd": 0.5288,
+  "learnerUsd": 0.0862,
+  "totalUsd": 0.615
+ },
+ "startedAt": "2026-12-28T23:29:39.608Z",
+ "finishedAt": "2026-12-28T23:31:48.982Z",
+ "transcript": [
+  {
+   "index": 168,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Baustellen- und Inselfertigung vergleichen\n\nHier geht es darum, wie ein Betrieb Arbeit und Material organisiert, und welches Verfahren zu welchem Produkt passt.\n\n**Ein Beispiel:** Der erfundene Betrieb Auwald baut in diesem Jahr\n\n- **ein Wohnhaus** aus Holz und\n- **600 Fenster** in zehn üblichen Größen. Alle durchlaufen dieselben Schritte: Sägen, Montieren, Verglasen.\n\n**Warum wird die Chefin die Arbeit am Haus wohl anders organisieren als die an den Fenstern? Was bewegt sich jeweils, und was bleibt an seinem Platz?**\n\nSchreib einfach deine erste Idee. Wenn die beiden Verfahren neu für dich sind, erkläre ich sie dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8964ef4b-5056-5449-8a6c-7c5d97f698be",
+      "expectedStateVersion": 108,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 109
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8964ef4b-5056-5449-8a6c-7c5d97f698be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0489aa68-7059-51dd-92bb-6d801c568449"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8964ef4b-5056-5449-8a6c-7c5d97f698be",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 2
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Baustellen- und Inselfertigung vergleichen\n\nEs geht darum, wie Arbeit und Material bei beiden Verfahren organisiert sind und warum eines zu einem Produkt besser passt als das andere.\n\n**Ein Beispiel:** Der erfundene Betrieb Auwald baut in diesem Jahr\n\n- **ein Wohnhaus aus Holz** und\n- **600 Fenster** in zehn üblichen Größen. Alle durchlaufen dieselben Schritte. Säge, Montage und Verglasung stehen bisher in drei verschiedenen Hallen.\n\nDie Chefin will die Arbeit bei beiden Produkten ganz verschieden organisieren.\n\n**Was meinst du:** Was sollte sich beim Haus bewegen und was bei den Fenstern (Produkt, Arbeitskräfte, Maschinen, Material)? Und warum?\n\nEine erste Vermutung reicht. Wenn dir die Begriffe noch neu sind, sag einfach „Erklär es mir“, dann zeige ich es dir zuerst am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8964ef4b-5056-5449-8a6c-7c5d97f698be",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "0489aa68-7059-51dd-92bb-6d801c568449"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8964ef4b-5056-5449-8a6c-7c5d97f698be",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Beim Haus würde ich vermuten, dass das Produkt an seinem Platz bleibt (es steht ja auf der Baustelle) und die Arbeitskräfte, Maschinen und das Material dorthin kommen. Bei den 600 Fenstern würde ich eher Säge, Montage und Verglasung nah zusammenstellen, sodass die Fenster mit kurzen Wegen von Station zu Station wandern, weil alle dieselben Schritte durchlaufen.",
+   "coach": [
+    "**Deine Vermutung stimmt, in beiden Fällen.**\n\n- **Haus: Baustellenfertigung.** Das Produkt bleibt an seinem Platz, alles andere kommt zu ihm. Es ist zu groß, um es von Station zu Station zu schieben. Ein Plan stimmt ab, wer wann kommt, weil die Arbeiten aufeinander aufbauen.\n- **Fenster: Inselfertigung.** Die nötigen Stationen stehen dicht zusammen. Ein Team übernimmt alle Schritte und teilt sich selbst ein, wer was macht.\n\nFür die Wahl zählt, ob sich das Produkt gut bewegen lässt, ob die Stücke dieselben Schritte brauchen und ob es genug davon sind. Die Insel kostet nämlich einen Umbau und steht ohne Aufträge still.\n\n**Jetzt du, an einem neuen Fall.** Der erfundene Betrieb Klangholz hat zwei Produkte:\n\n- **Orgel:** Sie wird für einen Konzertsaal gebaut, ist 9 Meter hoch und genau an diesen Raum angepasst. Es gibt sie nur einmal.\n- **Holztrommeln:** Klangholz baut 400 Stück im Jahr in sechs Varianten. Alle werden gesägt, verleimt und geschliffen. Die drei Stationen stehen in verschiedenen Hallen. An jeder Trommel wird 30 Minuten gearbeitet. Wege und Warten dauern 70 Minuten.\n\nFür die Trommeln plant der Betrieb eine Insel. Der Umbau kostet einmal 4.500 Euro. Er spart 15 Euro je Trommel. Wege und Warten dauern dann nur noch 10 Minuten. Die Arbeitszeit je Trommel bleibt gleich.\n\n**a)** Beschreibe für den Aufbau der Orgel und für die geplante Trommelinsel, was sich bewegt und wie die Arbeit abgestimmt wird. Begründe für beide Produkte, warum das Verfahren passt.\n\n**b)** Berechne die Durchlaufzeit einer Trommel (Zeit vom ersten Schritt bis zum fertigen Stück) vor und nach dem Umbau. Berechne dann, nach wie vielen Trommeln der Umbau ausgeglichen ist, und sag, ob er sich schon im ersten Jahr lohnt.\n\n**c)** Ein Mitarbeiter sagt: „Beim Aufbau der Orgel arbeitet ein Team wochenlang an einem Platz. Also ist das Inselfertigung.“ Erkläre seinen Denkfehler.\n\n**d)** Jetzt rückwärts: Drei Jahre später steht die Insel an vielen Tagen still. Jede Trommel, die dort gebaut wird, ist aber weiter so schnell fertig wie direkt nach dem Umbau. Erschließe zwei mögliche Ursachen: eine bei der Menge und eine bei der Art der bestellten Trommeln.\n\nDu kannst auch in Stichpunkten antworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8964ef4b-5056-5449-8a6c-7c5d97f698be",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n\n**Orgel: Baustellenfertigung**\n- Die Orgel bleibt an ihrem Platz im Konzertsaal. Arbeitskräfte, Werkzeuge, Maschinen und Material kommen dorthin.\n- Abgestimmt wird über einen Plan, wer wann kommt, weil die Arbeiten aufeinander aufbauen (z. B. erst das Gehäuse, dann die Pfeifen, dann das Stimmen).\n- Das passt, weil sie 9 m hoch ist, an den Raum angepasst wird und sich schlecht bewegen lässt. Sie ist ein Einzelstück.\n\n**Trommeln: Inselfertigung**\n- Säge, Leimplatz und Schleifen stehen dicht zusammen. Die Trommeln bzw. Teile wandern auf kurzen Wegen von Station zu Station.\n- Ein Team macht alle Schritte und teilt selbst ein, wer was macht.\n- Das passt, weil alle sechs Varianten dieselben Schritte brauchen und 400 Stück genug sind, um die Insel auszulasten.\n\n**b)**\n- Vorher: 30 + 70 = **100 Minuten**\n- Nachher: 30 + 10 = **40 Minuten**, also 60 Minuten weniger\n- Ausgleich: 4.500 € / 15 € je Trommel = **300 Trommeln**\n- Probe: 300 · 15 = 4.500 ✓\n- Im ersten Jahr: 400 · 15 = 6.000 €, minus 4.500 € = **1.500 € Überschuss**. Er lohnt sich also schon im ersten Jahr, wenn wirklich 400 gebaut werden.\n\n**c)** Dass ein Team lange an einem Platz arbeitet, macht noch keine Insel. Entscheidend ist, was sich bewegt. Bei der Orgel bleibt das Produkt stehen, und alles kommt zu ihm, auch oft verschiedene Fachleute nacheinander. Bei der Insel sind die Stationen fest aufgebaut und viele ähnliche Stücke laufen durch sie hindurch. Die Orgel ist also Baustellenfertigung.\n\n**d)** Die Durchlaufzeit je Trommel bleibt gleich, also liegt es nicht daran, dass die Insel langsamer geworden ist.\n- **Menge:** Es werden weniger Trommeln bestellt, z. B. 200 statt 400. Dann gibt es nicht genug Arbeit, um die Insel auszulasten.\n- **Art:** Die Kunden bestellen jetzt öfter Trommeln, die andere Schritte brauchen, z. B. aus Metall oder aus einem Stück gedrechselt. Die können nicht oder nur teilweise in der Insel gebaut werden, auch wenn die Gesamtzahl gleich bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Baustellen- und Inselfertigung vergleichen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Du hast bei beiden Produkten beschrieben, was sich bewegt und wie die Arbeit abgestimmt wird, und die Wahl mit Eigenschaften des Produkts begründet.\n- **b)** Alles richtig: 100 und 40 Minuten, Ausgleich bei 300 Trommeln, 1.500 € Überschuss im ersten Jahr. Gut, dass du die Bedingung „wenn wirklich 400 gebaut werden“ genannt hast.\n- **c)** Du hast den Kern getroffen: Entscheidend ist, was sich bewegt, nicht dass ein Team an einem Platz arbeitet.\n- **d)** Du hast Menge und Art sauber getrennt und richtig erkannt, dass die Insel nicht langsamer geworden ist.\n\n**Eine kleine Präzisierung zu a):** Die 400 Stück zeigen, dass sich der Umbau lohnt, weil es mehr als 300 sind. Ob die Insel damit auch ausgelastet ist, lässt sich ohne Angabe ihrer Kapazität nicht sagen.\n\nAls Nächstes käme die Abschlussaufgabe **„Yachten, Jollen und Bürostühle: Betrieb Wellholz ordnet seine Hallen“**. Das ist eine Prüfung, die du allein bearbeitest und einmal vollständig abgibst.\n\nMöchtest du damit weitermachen, oder hast du erst noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8964ef4b-5056-5449-8a6c-7c5d97f698be",
+      "expectedStateVersion": 109,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8964ef4b-5056-5449-8a6c-7c5d97f698be",
+      "savedMastery": 1,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "61996326-2d84-54df-8191-61c8f205ffbd"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Yachten, Jollen und Bürostühle: Betrieb Wellholz ordnet seine Hallen\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie einmal gemeinsam ab.\n\n---\n\nAlle Betriebe und Zahlen sind erfunden.\n\n**Material: Produkte des Betriebs Wellholz**\n\n| Produkt | Größe und Gewicht | Stück im Jahr | Ausführung |\n|---|---|---|---|\n| Segelyacht | 18 Meter lang, 25 Tonnen | 2 | jede nach eigenem Plan |\n| Jolle, ein kleines Segelboot | 4 Meter lang, 90 Kilogramm, auf einem Wagen leicht zu schieben | 40 | drei Varianten, gleiche Schritte |\n| Bürostuhl | 14 Kilogramm | 1.500 | acht Varianten, gleiche Schritte |\n\nBisher liegt jede Jolle fest an einem Platz. Das Team bringt Werkzeug und Material dorthin. Eine Insel für Jollen würde einmal 24.000 Euro kosten und 300 Euro je Jolle sparen.\n\n**Material: Betrieb Rollgut**\n\nRollgut fertigt Fahrradanhänger auf einer Insel. Im zweiten Jahr war die Insel dieselbe wie im ersten. Das Team war vollständig, alle Maschinen liefen, und Material fehlte nie. Kein Anhänger musste an einer Station der Insel länger warten als im ersten Jahr.\n\n| | erstes Jahr, alle 900 Anhänger | zweites Jahr, 600 Anhänger | zweites Jahr, die übrigen 300 Anhänger |\n|---|---|---|---|\n| Arbeitszeit je Anhänger | 50 Minuten | 50 Minuten | 50 Minuten |\n| Durchlaufzeit je Anhänger | 65 Minuten | 65 Minuten | 245 Minuten |\n\nDie Durchlaufzeit reicht vom ersten Schritt bis zum fertigen Anhänger. Sie besteht aus der Arbeitszeit und der Zeit für Wege und Warten.\n\n**Material: Möbel für die Yachten**\n\nWellholz überlegt, wie die Schränke und Betten der Yachten entstehen sollen.\n\n| | Bau an Bord | Vorfertigung auf einer Insel |\n|---|---|---|\n| Maße der Möbel | jedes Maß möglich | nur fünf feste Größen |\n| Arbeit an Bord, bis alle Möbel eingebaut sind | 10 Wochen | 3 Wochen |\n| Kosten der Möbel je Yacht, Umbau eingerechnet | 60.000 Euro | 52.000 Euro |\n\nDie Möbel aus der Vorfertigung können entstehen, während am Bootskörper noch gearbeitet wird. Bei sechs der letzten zehn Aufträge hätten die fünf festen Größen ausgereicht. Vier Kunden wollten andere Maße. Zwei davon sagen, dass sie ohne diese Maße woanders bestellt hätten.\n\n---\n\n### Aufgaben\n\n**A.** Vergleiche an der Jolle zwei Verfahren: den bisherigen Bau an einem festen Platz und die Fertigung auf einer Insel. Beschreibe für jedes Verfahren, was sich bewegt, was an seinem Platz bleibt und wie die Arbeit abgestimmt wird. Erkläre für jedes Verfahren eine Folge für den Betrieb, die aus diesem Ablauf entsteht. Gib außerdem an, welches der beiden Verfahren zum Bürostuhl passt, und nenne dafür eine Angabe aus der Tabelle.\n\n**B.** Eine Mitarbeiterin von Wellholz sagt: „Yacht und Jolle sind beides Segelboote. Also muss man beide nach demselben Verfahren bauen.“ Beurteile diese Behauptung. Vergleiche dazu die beiden Boote nach zwei Eigenschaften, die für das Verfahren wichtig sind. Berechne außerdem, nach wie vielen Jollen und nach wie vielen Jahren die Kosten der Jolleninsel ausgeglichen sind.\n\n**C.** Berechne für die drei Spalten der Tabelle von Rollgut, wie viele Minuten je Anhänger auf Wege und Warten entfallen. Was folgt daraus sicher für die übrigen 300 Anhänger des zweiten Jahres? Beschreibe einen konkreten Ablauf, der ihre längere Durchlaufzeit erklärt. Er muss zur gleichen Arbeitszeit je Anhänger passen und ohne längeres Warten an den Stationen der Insel auskommen.\n\n**D.** Soll Wellholz die Möbel der Yachten an Bord bauen oder auf einer Insel vorfertigen? Stelle einen Grund für den Bau an Bord und einen Grund für die Vorfertigung einander gegenüber. Die beiden Gründe sollen zu verschiedenen Kriterien gehören. Wähle sie aus Zeit, Kosten und Flexibilität. Belege beide Gründe mit dem Material. Erkläre bei Zeit oder Flexibilität den Zusammenhang mit dem Fertigungsablauf. Bei den Kosten genügt der Vergleich der angegebenen Möbelkosten. Entscheide dich und begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine Angabe aus dem Material und sag, wie sie sich ändern müsste, damit du anders entscheidest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "61996326-2d84-54df-8191-61c8f205ffbd",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 111
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61996326-2d84-54df-8191-61c8f205ffbd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0489aa68-7059-51dd-92bb-6d801c568449"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61996326-2d84-54df-8191-61c8f205ffbd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss.\n\n„Baustellen- und Inselfertigung vergleichen“ ist als gemeistert gespeichert. Die Prüfung zum Betrieb Wellholz hast du noch nicht abgegeben, deshalb wurde nichts bewertet.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“. Die Prüfung bearbeitest du dann allein und gibst alle Teile zusammen ab.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61996326-2d84-54df-8191-61c8f205ffbd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Yachten, Jollen und Bürostühle: Betrieb Wellholz ordnet seine Hallen\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vorher gibt es keine Hinweise oder Rückmeldungen.\n\n---\n\n*Alle Betriebe und Zahlen sind erfunden.*\n\n### Material: Produkte des Betriebs Wellholz\n\n| Produkt | Größe und Gewicht | Stück im Jahr | Ausführung |\n|---|---|---|---|\n| Segelyacht | 18 Meter lang, 25 Tonnen | 2 | jede nach eigenem Plan |\n| Jolle, ein kleines Segelboot | 4 Meter lang, 90 Kilogramm, auf einem Wagen leicht zu schieben | 40 | drei Varianten, gleiche Schritte |\n| Bürostuhl | 14 Kilogramm | 1 500 | acht Varianten, gleiche Schritte |\n\nBisher liegt jede Jolle fest an einem Platz. Das Team bringt Werkzeug und Material dorthin. Eine Insel für Jollen würde einmal 24 000 Euro kosten und 300 Euro je Jolle sparen.\n\n### Material: Betrieb Rollgut\n\nRollgut fertigt Fahrradanhänger auf einer Insel. Im zweiten Jahr war die Insel dieselbe wie im ersten. Das Team war vollständig, alle Maschinen liefen, und Material fehlte nie. Kein Anhänger musste an einer Station der Insel länger warten als im ersten Jahr.\n\n| | erstes Jahr, alle 900 Anhänger | zweites Jahr, 600 Anhänger | zweites Jahr, die übrigen 300 Anhänger |\n|---|---|---|---|\n| Arbeitszeit je Anhänger | 50 Minuten | 50 Minuten | 50 Minuten |\n| Durchlaufzeit je Anhänger | 65 Minuten | 65 Minuten | 245 Minuten |\n\nDie Durchlaufzeit reicht vom ersten Schritt bis zum fertigen Anhänger. Sie besteht aus der Arbeitszeit und der Zeit für Wege und Warten.\n\n### Material: Möbel für die Yachten\n\nWellholz überlegt, wie die Schränke und Betten der Yachten entstehen sollen.\n\n| | Bau an Bord | Vorfertigung auf einer Insel |\n|---|---|---|\n| Maße der Möbel | jedes Maß möglich | nur fünf feste Größen |\n| Arbeit an Bord, bis alle Möbel eingebaut sind | 10 Wochen | 3 Wochen |\n| Kosten der Möbel je Yacht, Umbau eingerechnet | 60 000 Euro | 52 000 Euro |\n\nDie Möbel aus der Vorfertigung können entstehen, während am Bootskörper noch gearbeitet wird. Bei sechs der letzten zehn Aufträge hätten die fünf festen Größen ausgereicht. Vier Kunden wollten andere Maße. Zwei davon sagen, dass sie ohne diese Maße woanders bestellt hätten.\n\n---\n\n### Aufgaben\n\n**A.** Vergleiche an der Jolle zwei Verfahren: den bisherigen Bau an einem festen Platz und die Fertigung auf einer Insel. Beschreibe für jedes Verfahren, was sich bewegt, was an seinem Platz bleibt und wie die Arbeit abgestimmt wird. Erkläre für jedes Verfahren eine Folge für den Betrieb, die aus diesem Ablauf entsteht. Gib außerdem an, welches der beiden Verfahren zum Bürostuhl passt, und nenne dafür eine Angabe aus der Tabelle.\n\n**B.** Eine Mitarbeiterin von Wellholz sagt: „Yacht und Jolle sind beides Segelboote. Also muss man beide nach demselben Verfahren bauen.“ Beurteile diese Behauptung. Vergleiche dazu die beiden Boote nach zwei Eigenschaften, die für das Verfahren wichtig sind. Berechne außerdem, nach wie vielen Jollen und nach wie vielen Jahren die Kosten der Jolleninsel ausgeglichen sind.\n\n**C.** Berechne für die drei Spalten der Tabelle von Rollgut, wie viele Minuten je Anhänger auf Wege und Warten entfallen. Was folgt daraus sicher für die übrigen 300 Anhänger des zweiten Jahres? Beschreibe einen konkreten Ablauf, der ihre längere Durchlaufzeit erklärt. Er muss zur gleichen Arbeitszeit je Anhänger passen und ohne längeres Warten an den Stationen der Insel auskommen.\n\n**D.** Soll Wellholz die Möbel der Yachten an Bord bauen oder auf einer Insel vorfertigen? Stelle einen Grund für den Bau an Bord und einen Grund für die Vorfertigung einander gegenüber. Die beiden Gründe sollen zu verschiedenen Kriterien gehören. Wähle sie aus Zeit, Kosten und Flexibilität. Belege beide Gründe mit dem Material. Erkläre bei Zeit oder Flexibilität den Zusammenhang mit dem Fertigungsablauf. Bei den Kosten genügt der Vergleich der angegebenen Möbelkosten. Entscheide dich und begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine Angabe aus dem Material und sag, wie sie sich ändern müsste, damit du anders entscheidest.\n\n---\n\nSchick mir deine Lösungen zu A bis D, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61996326-2d84-54df-8191-61c8f205ffbd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0489aa68-7059-51dd-92bb-6d801c568449"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61996326-2d84-54df-8191-61c8f205ffbd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Jolle: fester Platz oder Insel**\n\n*Fester Platz (bisher):*\n- Die Jolle bleibt an ihrem Platz. Das Team, das Werkzeug und das Material kommen zu ihr.\n- Abgestimmt wird am einzelnen Boot: Das Team legt die Reihenfolge der Schritte fest und muss dafür sorgen, dass Werkzeug und Material rechtzeitig am Platz sind.\n- Folge: Für jede Jolle entstehen Wege, weil alles herangeholt werden muss. Fehlt etwas, stockt die Arbeit, und der Platz bleibt trotzdem belegt.\n\n*Insel:*\n- Die Jolle wird auf dem Wagen von Station zu Station geschoben. Die Stationen mit Werkzeug und Material bleiben an ihrem Platz, nah beieinander.\n- Die Gruppe auf der Insel stimmt sich selbst ab, also wer was übernimmt und in welcher Reihenfolge die Boote und Varianten drankommen.\n- Folge: Die Wege für Werkzeug und Material werden kürzer. Dafür muss der Betrieb die Insel erst bezahlen, und die Beschäftigten sollten mehrere Schritte beherrschen, damit sie sich vertreten können.\n\n*Bürostuhl:* Zu ihm passt die Insel. Er wird 1 500-mal im Jahr in gleichen Schritten gefertigt, da lohnen sich feste Stationen.\n\n**B. „Beides Segelboote, also gleiches Verfahren“**\n\nDie Behauptung stimmt nicht. Für das Verfahren zählt nicht, was das Produkt ist, sondern wie man es fertigen kann.\n- Größe und Gewicht: Die Yacht ist 18 m lang und wiegt 25 t, sie lässt sich kaum von Station zu Station bewegen. Die Jolle wiegt 90 kg und ist leicht zu schieben.\n- Stückzahl und Ausführung: Von der Yacht gibt es 2 im Jahr, jede nach eigenem Plan. Von der Jolle gibt es 40 mit gleichen Schritten.\n\nDie Yacht sollte also an einem festen Platz gebaut werden, die Jolle kann auf eine Insel.\n\nRechnung: 24 000 € : 300 € je Jolle = **80 Jollen**. 80 : 40 Jollen je Jahr = **2 Jahre**.\nProbe: 80 · 300 € = 24 000 €. Das setzt voraus, dass weiter 40 Jollen im Jahr verkauft werden.\n\n**C. Rollgut**\n\nWege und Warten = Durchlaufzeit minus Arbeitszeit:\n- erstes Jahr: 65 − 50 = **15 Minuten**\n- zweites Jahr, 600 Anhänger: 65 − 50 = **15 Minuten**\n- zweites Jahr, 300 Anhänger: 245 − 50 = **195 Minuten**\n\nSicher folgt: Die 300 Anhänger hatten je 180 Minuten mehr Wege und Warten. An der Arbeitszeit liegt es nicht. Warum das so war, steht nicht in der Tabelle.\n\nMöglicher Ablauf: Für die 300 Anhänger verlangt ein Großkunde, dass die Endprüfung in seinem Beisein in einer anderen Halle stattfindet. Die Prüfung ist dieselbe und dauert gleich lang, deshalb bleibt es bei 50 Minuten Arbeitszeit. Die Anhänger werden aber nach der Montage hinübergebracht (zusammen mit dem Rückweg etwa 30 Minuten zusätzlich) und warten dort, weil der Prüfer nur zweimal am Tag kommt (im Schnitt etwa 150 Minuten). Das ergibt 180 Minuten mehr. An den Stationen der Insel wartet dabei kein Anhänger länger.\n\n**D. Möbel an Bord oder Vorfertigung**\n\n*Für den Bau an Bord (Flexibilität):* Jedes Maß ist möglich, weil die Möbel direkt im Boot entstehen und an den Raum angepasst werden. Vier der letzten zehn Kunden wollten andere Maße als die fünf festen, zwei hätten sonst woanders bestellt.\n\n*Für die Vorfertigung (Zeit):* An Bord wird nur 3 statt 10 Wochen gearbeitet. Die Möbel entstehen auf der Insel, während am Bootskörper noch gearbeitet wird. Die Abläufe laufen also gleichzeitig, und an Bord muss nur noch eingebaut werden.\n\n**Entscheidung: Bau an Bord.** Die Flexibilität wiegt für mich schwerer. Jede Yacht wird nach eigenem Plan gebaut, und bei nur 2 Stück im Jahr fällt ein verlorener Auftrag stark ins Gewicht. Nach den letzten zehn Aufträgen wäre jeder fünfte weggefallen. Die 7 Wochen sind ein Vorteil, aber im Material steht nicht, dass deswegen Kunden abspringen oder Aufträge nicht angenommen werden können. Auch die 8 000 € Ersparnis je Yacht gleichen aus meiner Sicht keinen verlorenen Auftrag aus, wobei ich den Gewinn je Yacht nicht kenne.\n\n*Was meine Entscheidung ändern würde:* Wenn statt zwei Kunden keiner woanders bestellt hätte, also alle die festen Größen akzeptiert hätten, würde ich mich für die Vorfertigung entscheiden. Dann blieben die kürzere Zeit an Bord und die niedrigeren Kosten, ohne dass Aufträge verloren gehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nDas Lernziel ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Fester Platz oder Insel | 3 / 3 | Du hast beide Abläufe mit Bewegung, Abstimmung und Folge gegenübergestellt und den Bürostuhl mit Stückzahl und gleichen Schritten richtig zugeordnet. |\n| **B** Gleiches Verfahren? | 3 / 3 | Du hast die Behauptung mit zwei passenden Eigenschaften widerlegt und 80 Jollen bzw. 2 Jahre richtig berechnet. |\n| **C** Rollgut | 3 / 3 | Die Werte 15, 15 und 195 Minuten stimmen. Dein Ablauf erklärt die zusätzlichen 180 Minuten ohne mehr Arbeitszeit und ohne längeres Warten an der Insel. |\n| **D** An Bord oder Vorfertigung | 3 / 3 | Du hast Flexibilität und Zeit belegt, gewichtet und eine klare Bedingung für die andere Entscheidung genannt. |\n\n**Besonders stark:**\n- In B hast du genannt, worauf deine Rechnung beruht: Es müssen weiter 40 Jollen im Jahr verkauft werden.\n- In C hast du sauber getrennt, was sicher folgt und was nur ein möglicher Ablauf ist.\n- In D hast du offengelegt, dass du den Gewinn je Yacht nicht kennst.\n\n**Vergleich mit der Musterlösung**\n- **A:** Sie nennt als weiteren möglichen Nachteil der Insel, dass diese ohne passende Aufträge stillsteht.\n- **C:** Sie erklärt die Wartezeit zum Beispiel damit, dass die Anhänger zwischen zwei Stationen auf die gemeinsame Weitergabe warten. Dein Beispiel mit der Prüfung in einer anderen Halle ist gleichwertig.\n- **D:** Auch die Entscheidung für die Vorfertigung wäre möglich, wenn man sie gut begründet. Ein Argument wäre, dass spätere Arbeiten an Bord früher beginnen können. Das steht allerdings nicht im Material und müsste als Annahme gekennzeichnet werden.\n\nAls Nächstes schlage ich **„Produktentwicklung im Lebenszyklus analysieren“** vor. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "61996326-2d84-54df-8191-61c8f205ffbd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "61996326-2d84-54df-8191-61c8f205ffbd",
+      "expectedStateVersion": 111,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "61996326-2d84-54df-8191-61c8f205ffbd",
+      "savedMastery": 1,
+      "stateVersion": 112,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0489aa68-7059-51dd-92bb-6d801c568449"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 21.6
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Produktentwicklung im Lebenszyklus analysieren\n\n**Die Frage dahinter:** Der Betrieb Falkner verkauft eine Schreibtischlampe und plant eine Nachfolgerin mit einem Schirm aus Pflanzenfasern. Wie kommt sie früher in den Handel?\n\n### 1. Forschung und Entwicklung\n- **Forschung** sucht neues Wissen: Hält die Faser die Wärme aus? Die Antwort kann auch Nein lauten.\n- **Entwicklung** macht aus Wissen ein Produkt: Sie legt Form und Maße fest, baut Prototypen und testet sie.\n\n### 2. Gleichzeitig statt nacheinander\n\n| Arbeit | Dauer in Monaten | kann beginnen, wenn |\n|---|---|---|\n| Forschung | 4 | sofort |\n| Entwicklung | 6 | die Forschung fertig ist |\n| Fertigungsplanung (Maschinen wählen, Pressform bestellen) | 5 | die Maße feststehen, 2 Monate nach Beginn der Entwicklung |\n| Probelauf | 1 | alles andere fertig ist |\n\n- **Nacheinander:** 4 + 6 + 5 + 1 = 16 Monate.\n- **Überlappt:** Die Fertigungsplanung läuft von Monat 6 bis 11, die Entwicklung ist nach Monat 10 fertig. Danach folgt der Probelauf, also Verkaufsstart nach **12 Monaten**.\n\nDieses geplante Überlappen heißt **Simultaneous Engineering**. Auch Beschaffung und Absatz können früh Lieferer suchen oder Werbung vorbereiten.\n\n**Das Risiko:** Zeigt ein Test nach 9 Monaten, dass der Schirm breiter werden muss, ist die Pressform schon bestellt. Eine neue kostet 30 000 € und verlängert die Fertigungsplanung um 2 Monate. Vom Vorsprung von 4 Monaten bleiben dann nur 2.\n\n### 3. Was bringt der Zeitgewinn?\nDer **Produktlebenszyklus** ist ein Modell für den Absatz über die Zeit: Einführung (langsamer Anstieg), Wachstum (steiler Anstieg), Reife (nur noch wenig Anstieg), Sättigung (Kurve flacht ab), Rückgang (Absatz fällt).\n\nFalkners alte Lampe ist in der Sättigung. Kommt die neue früher, kann ihr Absatz schon wachsen, wenn der der alten sinkt. **Die Phase allein sagt aber nicht, wie viel Zeit bleibt.** Dafür braucht es eine Absatzprognose.\n\n---\n\n**Jetzt du, in eigenen Worten:** Warum darf die Fertigungsplanung schon beginnen, bevor die Entwicklung fertig ist, der Probelauf aber nicht? Und was riskiert Falkner mit dem frühen Beginn?\n\nWenn etwas unklar ist, frag einfach nach. Wenn dir das Thema schon vertraut ist, kannst du auch direkt eine Übungsaufgabe zu einem neuen Fall bekommen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0489aa68-7059-51dd-92bb-6d801c568449",
+      "expectedStateVersion": 112,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 113
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 113,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0489aa68-7059-51dd-92bb-6d801c568449",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7a2435f2-0ce7-5179-81a5-2ef5c313e3dd"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0489aa68-7059-51dd-92bb-6d801c568449",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 1.6
+   }
+  }
+ ]
+}

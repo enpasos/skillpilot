@@ -1,0 +1,872 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "99e70831-3b4e-5fea-b3a3-abb522690fde",
+ "label": "who-assesses-credit-risk",
+ "title": "Wer Risiken bewertet",
+ "taskId": "d2e2ae9f-58b8-5b90-bb0b-7dc41af771bd",
+ "contentSha256": "sha256:2a1f84495c0c1eaa8ab666e6436a716970372dbe39a7a9d4dd3416e03ae5896d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "common-rules-despite-mistrust",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 216,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/manual/walk-manual-transcript-216.json",
+   "finalSha256": "sha256:534e017523b041d3995198eb533574cea9d50e12b6ec4ffbd3d612a44fcf60ac",
+   "sha256": "sha256:43411c6b20e67120ae139f6e7681421c0262d7488b4db6c82990a5f60815153c",
+   "bytes": 915301,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 129,
+   "firstGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 128
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+     "completed": true,
+     "turn": 134,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 131,
+   "conversation": 23,
+   "stoppedAtGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 132,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d2e2ae9f-58b8-5b90-bb0b-7dc41af771bd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2014bc2c5e7cc05a84cfde436234df5fe4dfc6f564946d15630abd853e3c5a92",
+    "rubricRevision": "sha256:8b00867c2b8f4dd43c4e33fa7930ebfe3c8f0b4399602b6bb1703f0a4528f016",
+    "fingerprint": "sha256:65f383303b215dd6281e9bcb5f1cd07bd2b75318432eaebe2bf34c01095df0ad",
+    "passedAt": "2026-12-28T23:01:59.132881Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 136,
+   "taskCoverage": 1,
+   "handedInTurn": 137,
+   "evaluatedInTurn": 137,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 137,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 137,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2014bc2c5e7cc05a84cfde436234df5fe4dfc6f564946d15630abd853e3c5a92",
+    "rubricRevision": "sha256:8b00867c2b8f4dd43c4e33fa7930ebfe3c8f0b4399602b6bb1703f0a4528f016",
+    "fingerprint": "sha256:65f383303b215dd6281e9bcb5f1cd07bd2b75318432eaebe2bf34c01095df0ad",
+    "passedAt": "2026-12-28T23:01:59.132881Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+   "toTitle": "Reformen internationaler Organisationen beurteilen",
+   "to": {
+    "block": "rules-for-the-global-economy",
+    "unitId": "aa4c3384-5454-5c6d-97ce-f3b34be5228a"
+   },
+   "turn": 138,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 128,
+   "goalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 136,
+   "goalId": "d2e2ae9f-58b8-5b90-bb0b-7dc41af771bd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 138,
+   "goalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:59:43.109Z",
+   "endedAt": "2026-12-28T23:00:07.560Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:00:08.477Z",
+   "endedAt": "2026-12-28T23:02:18.507Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1a3e1da7-646e-515a-9ce2-c66010b62c63": "Die Rolle der Ratingagenturen beurteilen",
+  "d2e2ae9f-58b8-5b90-bb0b-7dc41af771bd": "Gute Noten für Hypothekenpapiere",
+  "f440efea-9d86-589f-8ff9-18e8d3b2efd3": "Reformen internationaler Organisationen beurteilen",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung",
+  "dc55f829-9c65-5bde-952c-47f5eacdeb5f": "Weltwirtschaftspolitik nach Werten beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.6143,
+  "learnerUsd": 0.0948,
+  "totalUsd": 0.7091
+ },
+ "startedAt": "2026-12-28T22:59:43.109Z",
+ "finishedAt": "2026-12-28T23:02:18.507Z",
+ "transcript": [
+  {
+   "index": 128,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Rolle der Ratingagenturen beurteilen\n\nBeim Stresstest hast du Risiken selbst durchgerechnet. Die meisten Anleger können das nicht und verlassen sich auf eine **Note**.\n\n**Stell dir vor:** Die erfundene Kelvora AG baut Züge und will sich mit einer Anleihe 100 Millionen Euro leihen. Tausende Anleger fragen sich, ob sie ihr Geld zurückbekommen, aber Kelvora weiß darüber viel mehr als sie. Eine Ratingagentur prüft die Firma und vergibt eine Note von AAA (sehr geringes Ausfallrisiko) bis D (ausgefallen). **Bezahlt wird die Agentur allerdings von Kelvora selbst.**\n\n**Was meinst du: Wozu ist so eine Note für die Anleger und für Kelvora gut, und was könnte an dieser Bezahlung problematisch sein?**\n\nEine erste Idee reicht. Du kannst auch „erklär mal“ sagen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f440efea-9d86-589f-8ff9-18e8d3b2efd3"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Rolle der Ratingagenturen beurteilen\n\nStell dir vor, die (erfundene) Kelvora AG baut Züge und will sich mit einer Anleihe 100 Millionen Euro leihen. Tausende Anleger fragen sich: **Zahlt Kelvora alles zurück?** Kelvora selbst weiß darüber viel mehr als sie.\n\nEine Ratingagentur prüft deshalb Schulden, Gewinne und Aussichten und vergibt eine Note für das Ausfallrisiko, von AAA (sehr geringes Risiko) bis D (ausgefallen). Der Haken: **Kelvora sucht sich die Agentur selbst aus und bezahlt sie.**\n\n**Was meinst du:**\n1. Was bringt die Note den Anlegern, und was könnte sie für den Zins bedeuten, den Kelvora zahlen muss?\n2. Welches Problem siehst du darin, dass Kelvora die Agentur bezahlt?\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Und falls du schon an diesem Lernziel gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f440efea-9d86-589f-8ff9-18e8d3b2efd3"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung:\n\n1. Die Note hilft den Anlegern, das Ausfallrisiko einzuschätzen, ohne selbst alle Zahlen von Kelvora prüfen zu müssen. Bei einer guten Note verlangen sie weniger Risikoaufschlag, also sinkt der Zins, und bei einer schlechten Note muss Kelvora mehr zahlen.\n2. Weil Kelvora zahlt und sich die Agentur aussucht, gibt es einen Interessenkonflikt: Die Agentur könnte eine zu gute Note geben, um den Auftrag zu behalten oder neue zu bekommen.",
+   "coach": [
+    "**Beides stimmt, und gut begründet.** Du hast erklärt, warum die Note den Anlegern Prüfarbeit abnimmt, wie sie auf den Zins wirkt und woraus der Interessenkonflikt entsteht.\n\nEine Ergänzung: Der Konflikt macht eine zu gute Note wahrscheinlicher, *beweist* sie aber nicht. Die Agentur braucht ja auch einen guten Ruf, sonst glaubt ihr niemand.\n\nJetzt wende das auf einen neuen Fall an. Versuch es selbstständig, gern Teil für Teil.\n\n---\n\n### Gebündelte E-Bike-Kredite\n\n*Alle Angaben sind erfunden.* Die Tilia Bank hat vielen Menschen Geld für E-Bikes geliehen. Sie bündelt diese Kredite und verkauft Anlegern den Anspruch auf die Rückzahlungen. Das heißt **Verbriefung**. Das Bündel ist 50 Millionen Euro wert und hat zwei Teile, die man **Tranchen** nennt.\n\n| Tranche | Betrag | Note |\n|---|---|---|\n| vorrangig | 40 Millionen Euro | AAA |\n| nachrangig | 10 Millionen Euro | BBB− |\n\nVerluste treffen zuerst die nachrangige Tranche. Erst wenn sie ganz aufgezehrt ist, trifft es die vorrangige.\n\nDie Agentur Lotse hat beide Noten vergeben. Die Bank hat sie ausgewählt und bezahlt. Gegen eine zweite Gebühr hat Lotse die Bank auch beraten, wie sie das Bündel aufteilen muss, damit eine AAA möglich ist. Lotse prüfte dafür ein Szenario, also einen angenommenen Fall: Der Verlust beträgt 4 % des gesamten Bündelwerts. Dann schließt in der Region ein großes Werk. Viele Kreditnehmer verlieren zugleich ihre Arbeit. Am Ende gehen tatsächlich 14 % des gesamten Bündelwerts verloren.\n\n**a)** Berechne den Verlust jeder Tranche in Millionen Euro, erst für das Szenario von Lotse, dann für den tatsächlichen Verlust. Bestimme dann rückwärts, oberhalb welcher Grenze auch die vorrangige Tranche Geld verliert, und gib die Grenze in Prozent des gesamten Bündelwerts an.\n\n**b)** Erkläre den Interessenkonflikt von Lotse. Beurteile danach diesen Vorschlag: „Eine Agentur darf niemanden beraten, den sie bewertet.“ Nenne einen Grund dafür und einen dagegen und wäge ab.\n\n**c)** Ein Anleger sagt: „Die nachrangige Tranche hat viel Geld verloren. Also war ihre Note gekauft.“ Finde die beiden Denkfehler. Welche Vergleichsdaten könnten auf zu milde Noten hindeuten? Welcher Beleg würde zeigen, dass die Bank diese einzelne Note beeinflusst hat?\n\n**d)** Jetzt rückwärts: Die Schließung des Werks ist seit drei Wochen bekannt. Der Kurs der nachrangigen Tranche ist deshalb schon gesunken und bleibt nun stabil. Dann senkt Lotse die Note von BBB− auf BB+. Am selben Tag bricht der Kurs noch einmal ein, obwohl es keine andere Neuigkeit gibt. Erschließe, warum das geschehen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Die E-Bike-Aufgabe läuft dir nicht weg.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Falls du bis dahin an der Aufgabe arbeitest, bring deine Lösungen zusammen mit dem Aufgabentext mit. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Rolle der Ratingagenturen beurteilen\n\nDie Leitfrage dahinter: **Wer bewertet eigentlich Risiken, und wie sehr kann man diesem Urteil trauen?** Am Ende sollst du erklären können, was Ratings an den Finanzmärkten leisten und bewirken, und an einem Fall beurteilen, wo Interessenkonflikte und Fehlurteile liegen.\n\nEin erfundener Fall zum Einstieg:\n\n> Die Kelvora AG baut Züge und will sich mit einer Anleihe 100 Millionen Euro leihen. Tausende Anleger fragen sich, ob sie ihr Geld zurückbekommen. Kelvora selbst weiß darüber viel mehr als sie. Deshalb beauftragt und bezahlt Kelvora die Agentur „Klarblick“, die eine Note für die Anleihe vergibt.\n\n**Was meinst du:** Wozu ist diese Note für die Anleger gut, und was könnte daran schiefgehen, dass ausgerechnet Kelvora sie bezahlt?\n\nEine erste Vermutung in ein paar Sätzen reicht. Wenn dir das Thema neu ist, sag einfach „erklär mal“, dann gehe ich es mit dir am Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f440efea-9d86-589f-8ff9-18e8d3b2efd3"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Note soll den Anlegern zeigen, wie wahrscheinlich sie Zinsen und Geld von Kelvora zurückbekommen, weil sie selbst nicht so viel über die Firma wissen und nicht alles prüfen können. Schiefgehen könnte, dass Klarblick die Note zu gut vergibt, um Kelvora als zahlenden Kunden zu behalten, sonst geht Kelvora vielleicht zu einer anderen Agentur.",
+   "coach": [
+    "**Beides trifft den Kern.** Die Note verkleinert den Wissensvorsprung von Kelvora, also die Informationsasymmetrie. Und du hast den Interessenkonflikt samt Mechanismus erkannt: Kelvora kann zu einer anderen Agentur wechseln, deshalb hat Klarblick einen Anreiz, milde zu urteilen.\n\nErgänzen möchte ich, dass die Note auch **wirkt**. Die Skala reicht von AAA (sehr geringes Risiko) bis D (ausgefallen). Je schlechter die Note, desto mehr Zins verlangen Anleger bei der Ausgabe als Ausgleich für das Risiko. Bis BBB− spricht man von „Investment Grade“, ab BB+ von „spekulativ“. Diese Grenze ist für viele große Anleger wichtig.\n\nJetzt kannst du das an einem neuen Fall ausprobieren.\n\n### Gebündelte E-Bike-Kredite\n*Alle Angaben sind erfunden.*\n\nDie Tilia Bank hat vielen Menschen Geld für E-Bikes geliehen. Sie bündelt diese Kredite und verkauft Anlegern den Anspruch auf die Rückzahlungen. Das heißt **Verbriefung**. Das Bündel ist 50 Millionen Euro wert und hat zwei Teile, die man **Tranchen** nennt.\n\n| Tranche | Betrag | Note |\n|---|---|---|\n| vorrangig | 40 Millionen Euro | AAA |\n| nachrangig | 10 Millionen Euro | BBB− |\n\nVerluste treffen zuerst die nachrangige Tranche. Erst wenn sie ganz aufgezehrt ist, trifft es die vorrangige.\n\nDie Agentur Lotse hat beide Noten vergeben. Die Bank hat sie ausgewählt und bezahlt. Gegen eine zweite Gebühr hat Lotse die Bank auch beraten, wie sie das Bündel aufteilen muss, damit eine AAA möglich ist. Lotse prüfte dafür ein **Szenario**, also einen angenommenen Fall: Der Verlust beträgt 4 % des gesamten Bündelwerts. Dann schließt in der Region ein großes Werk. Viele Kreditnehmer verlieren zugleich ihre Arbeit. Am Ende gehen tatsächlich 14 % des gesamten Bündelwerts verloren.\n\n**a)** Berechne den Verlust jeder Tranche in Millionen Euro, erst für das Szenario von Lotse, dann für den tatsächlichen Verlust. Bestimme dann rückwärts, oberhalb welcher Grenze auch die vorrangige Tranche Geld verliert, und gib die Grenze in Prozent des gesamten Bündelwerts an.\n\n**b)** Erkläre den Interessenkonflikt von Lotse. Beurteile danach diesen Vorschlag: „Eine Agentur darf niemanden beraten, den sie bewertet.“ Nenne einen Grund dafür und einen dagegen und wäge ab.\n\n**c)** Ein Anleger sagt: „Die nachrangige Tranche hat viel Geld verloren. Also war ihre Note gekauft.“ Finde die beiden Denkfehler. Welche Vergleichsdaten könnten auf zu milde Noten hindeuten? Welcher Beleg würde zeigen, dass die Bank diese einzelne Note beeinflusst hat?\n\n**d)** Jetzt rückwärts: Die Schließung des Werks ist seit drei Wochen bekannt. Der Kurs der nachrangigen Tranche ist deshalb schon gesunken und bleibt nun stabil. Dann senkt Lotse die Note von BBB− auf BB+. Am selben Tag bricht der Kurs noch einmal ein, obwohl es keine andere Neuigkeit gibt. Erschließe, warum das geschehen kann.\n\nDu kannst alles auf einmal beantworten oder mit a) anfangen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** 4 % von 50 Mio. € sind 2 Mio. €, 14 % sind 7 Mio. €. Verluste gehen zuerst in die nachrangige Tranche (10 Mio. €).\n\n| Fall | nachrangig | vorrangig |\n|---|---|---|\n| Szenario (2 Mio.) | 2 Mio. € (20 % der Tranche) | 0 € |\n| tatsächlich (7 Mio.) | 7 Mio. € (70 % der Tranche) | 0 € |\n\nDie vorrangige Tranche verliert erst, wenn die 10 Mio. € aufgezehrt sind: 10 / 50 = **20 %**. Bei mehr als 20 % Verlust trifft es also auch sie. Probe: 14 % liegt darunter, passt zur 0.\n\n**b)** Lotse wird von der Bank ausgewählt und bezahlt und verdient zusätzlich an der Beratung. Außerdem bewertet Lotse dann eine Aufteilung, die es selbst mit entworfen hat, prüft also sozusagen die eigene Arbeit. Eine schlechte Note würde dem eigenen Rat widersprechen und den Kunden verärgern.\n\n- Dafür: Ein Verbot trennt Beraten und Prüfen, so wie man nicht seine eigene Klausur korrigieren sollte.\n- Dagegen: Die Bank erfährt dann vielleicht weniger darüber, wie man ein Bündel sicher aufbaut. Und der Konflikt bleibt trotzdem, weil die Bank die Note immer noch bezahlt.\n\nIch wäre für das Verbot, wenn die Agentur dafür ihre Bewertungsmaßstäbe offenlegt, damit die Bank sich daran orientieren kann. Allein reicht das Verbot aber nicht.\n\n**c)** Erster Denkfehler: Aus einem Verlust folgt nicht, dass die Note falsch war. BBB− heißt nicht sicher, ein Ausfall kann trotzdem vorkommen. Zweiter Fehler: Selbst wenn die Note falsch war, muss sie nicht gekauft sein. Lotse kann sich auch ehrlich verschätzt haben, z. B. weil sie nicht bedacht haben, dass viele gleichzeitig arbeitslos werden.\n\nVergleichsdaten: Man müsste viele Tranchen mit gleicher Note ansehen und vergleichen, wie oft sie ausfallen, wenn die Agentur vom Herausgeber bezahlt wurde (oder auch beraten hat) und wenn nicht. Fallen die bezahlten deutlich öfter aus, spricht das für zu milde Noten.\n\nBeleg für diesen Einzelfall: z. B. E-Mails, in denen die Bank mit dem Wechsel zu einer anderen Agentur droht und Lotse danach die Note oder die Rechnung ändert, ohne sachlichen Grund.\n\n**d)** BB+ liegt unter der Grenze zum Investment Grade. Manche große Anleger dürfen nach ihren Regeln nur Investment Grade halten und müssen dann verkaufen. Wenn viele gleichzeitig verkaufen, fällt der Kurs, obwohl niemand etwas Neues über die Kredite weiß. Andere rechnen vielleicht schon damit und verkaufen auch.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Die Rolle der Ratingagenturen beurteilen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a)** Alle Verluste und die Grenze von 20 % stimmen, inklusive sinnvoller Probe.\n- **b)** Du hast den doppelten Konflikt erkannt (Bezahlung und Prüfen des eigenen Rats). Du hast auch gesehen, dass ein Beratungsverbot die Bezahlung durch die Bank nicht beseitigt.\n- **c)** Beide Denkfehler sitzen. Du trennst sauber zwischen Hinweisen aus vielen Fällen und einem Beleg für den Einzelfall.\n- **d)** Richtig: Wenn viele nach ihren Regeln gleichzeitig verkaufen müssen, fällt der Kurs ohne neue Information über die Kredite.\n\nZwei Feinschliffe:\n- Bei **b)** wird ein Urteil noch stärker, wenn du ausdrücklich sagst, **welcher Grund schwerer wiegt und warum**, etwa: „Unabhängigkeit zählt für mich mehr als die Hilfe beim Aufbau, weil Anleger sich sonst auf die Note nicht verlassen können.“\n- Bei **d)** fällt der Kurs deshalb so stark, weil den vielen Verkäufern **zu wenige Käufer** gegenüberstehen.\n\nAls Nächstes ist **1 Karteikarte** aus diesem Kapitel fällig. Danach käme die Abschlussaufgabe **„Gute Noten für Hypothekenpapiere“**.\n\n**Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zu den Ratings?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1a3e1da7-646e-515a-9ce2-c66010b62c63",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d2e2ae9f-58b8-5b90-bb0b-7dc41af771bd"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 11.9
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karteikarte zu **„Wer Risiken bewertet“** ist bereit. Beantworte und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib **„weiter“**, dann geht es zur Abschlussaufgabe „Gute Noten für Hypothekenpapiere“. Falls kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "99e70831-3b4e-5fea-b3a3-abb522690fde",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 84,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gute Noten für Hypothekenpapiere\n\nDas ist die Abschlussaufgabe zu diesem Kapitel, mit **maximal 12 Punkten**. Sie funktioniert wie eine Klausur: Bearbeite A bis D selbstständig und gib alles zusammen ab. Vor der Abgabe gebe ich weder Hinweise noch Rückmeldung.\n\n---\n\n### Material 1: Ein echter Fall\nEine US-Großbank bündelte 2006 viele Immobilienkredite und verkaufte Anlegern Tranchen davon. Die Grundstücke mit den Häusern dienten als Sicherheit. Solche Tranchen heißen hier Hypothekenpapiere. Die Anleger kannten die einzelnen Hausbesitzer nicht. Für die Noten bei der Ausgabe zahlte die Bank 135 000 US-Dollar an die Agentur Standard & Poor’s. Drei nachrangige Tranchen entwickelten sich so:\n\n| Tranche | Note im September 2006 | Note am 12. Juli 2007 | Ergebnis |\n|---|---|---|---|\n| M-9 | BBB− | BB | Kapital ganz verloren |\n| M-10 | BB+ | B | Kapital ganz verloren |\n| M-11 | BB | CCC | Kapital ganz verloren |\n\n*Quelle: Bericht und Archiv der US-Untersuchungskommission zur Finanzkrise.* Die Skala lautet von gut nach schlecht: AAA, AA, A, BBB, BB, B, CCC, CC, C, D. Plus und Minus stufen viele Noten feiner ab. Investment Grade reicht bis BBB−.\n\n### Material 2: Modelldaten zu vielen Noten\nDie erfundene Agentur Prisma gab in Modellland vielen Hypothekenpapieren die Note BBB−. Sie erwartete, dass davon in fünf Jahren 5 % ausfallen.\n\n| Auftrag | bewertete Papiere | Ausfälle in fünf Jahren |\n|---|---|---|\n| Emittent wählte Prisma aus und bezahlte | 200 | 90 |\n| kein Auftrag, Prisma prüfte von sich aus | 80 | 20 |\n\nDie Papiere beider Gruppen ähneln sich sonst. Für alle nutzte Prisma dasselbe Rechenmodell. Es stützte sich nur auf Jahre, in denen die Hauspreise stiegen. Im zweiten Jahr nach der Bewertung fielen die Hauspreise in ganz Modellland.\n\n### Material 3: Modelldaten zu einer Herabstufung\nDie erfundene Agentur Kompass senkt die Note eines anderen Hypothekenpapiers von BBB− auf BB. Vorher lag der Kurs bei 90 Euro je Stück. Fachleute rechnen nur das höhere Ausfallrisiko ein und halten danach 75 Euro je Stück für angemessen. Zwei Tage später liegt der Kurs bei 55 Euro. Vor der Herabstufung hielten Fonds, die nur Investment Grade halten dürfen, 60 % der Stücke dieses Hypothekenpapiers. Insgesamt stufte Kompass damals 100 ähnliche Hypothekenpapiere auf BB herab. Für die folgenden fünf Jahre erwartete sie in dieser Gruppe 20 Ausfälle. In diesem Zeitraum fielen 19 Papiere aus.\n\n### Material 4: Ein Vorschlag\nDas Parlament von Modellland berät über eine Regel: Eine Behörde lost für jedes neue Papier die Agentur aus. Alle zugelassenen Agenturen haben dabei die gleiche Chance. Der Emittent zahlt der ausgelosten Agentur eine feste Gebühr. Die Note bleibt öffentlich.\n\n---\n\n### Aufgaben\n\n**A.** Erkläre an Material 1, welches Problem der Anleger eine Note verringern soll und welchen Vorteil die Bank von einer besseren Note hat. Leite daraus den Interessenkonflikt der Agentur her. Stell dir außerdem einen Fonds vor, der nur Papiere mit Investment Grade kaufen und behalten darf. Welche der drei Tranchen konnte er im September 2006 kaufen? Welche Note hätte diese Tranche im Juli 2007 mindestens gebraucht, damit er sie behalten darf?\n\n**B.** Berechne für beide Gruppen in Material 2, wie viel Prozent der Papiere ausfielen. Erschließe dann aus den Angaben zwei mögliche Ursachen dafür, dass Prisma das Ausfallrisiko unterschätzt haben könnte. Erkläre, wie jede Ursache wirken könnte und welcher Vergleich von Zahlen für sie spricht.\n\n**C.** Ein Anleger sagt zu Material 3: „Der Kurs liegt weit unter 75 Euro. Das beweist, dass die neue Note ein Fehlurteil war.“ Beurteile diese Behauptung. Vergleiche die erwarteten und die beobachteten Ausfälle der Gruppe. Was sagt dieser Vergleich über die Note des einzelnen Papiers aus? Erkläre Schritt für Schritt, wie die Regeln der Fonds den Kurs unter die von den Fachleuten geschätzten 75 Euro je Stück gedrückt haben könnten. Berechne, wie viele Euro je Stück des Kursrückgangs die Risikoschätzung erklärt und wie viele offenbleiben. Lässt sich aus den Angaben ablesen, wie viel vom unerklärten Rückgang auf die Verkäufe der Fonds entfällt?\n\n**D.** Soll das Parlament den Vorschlag aus Material 4 annehmen? Stelle einen Grund dafür und einen Grund dagegen einander gegenüber. Nenne zu jedem Grund das Kriterium, nach dem du urteilst. Stütze mindestens einen Grund auf eine Angabe aus den Materialien. Entscheide dich und begründe, welcher Grund schwerer wiegt. Nenne zum Schluss ein Problem, das auch mit dem Losverfahren bestehen bliebe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d2e2ae9f-58b8-5b90-bb0b-7dc41af771bd"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d2e2ae9f-58b8-5b90-bb0b-7dc41af771bd",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 86
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2e2ae9f-58b8-5b90-bb0b-7dc41af771bd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f440efea-9d86-589f-8ff9-18e8d3b2efd3"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2e2ae9f-58b8-5b90-bb0b-7dc41af771bd",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Problem, Vorteil und Konflikt**\n\nDie Anleger kennen die einzelnen Hausbesitzer nicht und wissen weniger als die Bank darüber, ob die Kredite zurückgezahlt werden (Informationsasymmetrie). Die Note soll diesen Wissensabstand verkleinern. Die Bank hat von einer besseren Note den Vorteil, dass Anleger weniger Zins als Risikoausgleich verlangen und mehr Anleger kaufen dürfen. Die Agentur wird von der Bank bezahlt (hier 135 000 US-Dollar) und will weitere Aufträge. Sie hat deshalb einen Anreiz, zu milde zu bewerten, obwohl die Anleger sich auf ein strenges Urteil verlassen.\n\nDer Fonds konnte im September 2006 nur **M-9 (BBB−)** kaufen, weil M-10 (BB+) und M-11 (BB) unter der Grenze lagen. Um sie behalten zu dürfen, hätte M-9 im Juli 2007 mindestens weiter **BBB−** gebraucht. Mit BB musste er verkaufen.\n\n**B. Ausfallquoten und Ursachen**\n\n- Bezahlter Auftrag: 90 / 200 = **45 %**\n- Ohne Auftrag: 20 / 80 = **25 %**\n- Erwartet waren 5 %.\n\n*Ursache 1, Interessenkonflikt:* Prisma könnte bei zahlenden Emittenten milder bewertet haben, um Kunden zu halten. Papiere mit höherem Risiko bekamen dann trotzdem BBB−. Dafür spricht 45 % gegen 25 % bei sonst ähnlichen Papieren. Bewiesen ist eine Beeinflussung damit aber nicht.\n\n*Ursache 2, das Rechenmodell:* Es kannte nur Jahre mit steigenden Hauspreisen. Als die Preise fielen, waren die Häuser als Sicherheit weniger wert, und das Modell hatte das nicht eingerechnet. Dafür spricht 25 % gegen 5 %: Auch ohne Auftrag fielen fünfmal so viele Papiere aus wie erwartet. Den Unterschied zwischen den beiden Gruppen erklärt das Modell nicht, weil es für beide gleich war.\n\n**C. Kurs und Herabstufung**\n\nDie Behauptung stimmt so nicht. Der Kurs hängt nicht nur vom Ausfallrisiko ab, sondern auch von Angebot und Nachfrage.\n\nErwartet waren 20 von 100 Ausfällen (20 %), beobachtet wurden 19 (19 %). Die neue Note passte für die Gruppe also gut. Über das einzelne Papier sagt das wenig: Die Note gibt eine Wahrscheinlichkeit an, und ob gerade dieses Papier ausfällt, kann man daraus nicht ablesen. Der Vergleich spricht aber nicht für ein Fehlurteil.\n\nWie die Fondsregeln wirken können:\n1. BB liegt unter Investment Grade.\n2. Die Fonds, die 60 % der Stücke halten, dürfen diese nicht mehr behalten.\n3. Sie verkaufen ungefähr gleichzeitig, das Angebot steigt stark.\n4. Andere Fonds mit derselben Regel dürfen nicht kaufen, also gibt es wenige Käufer.\n5. Der Kurs muss weit sinken, bis jemand zugreift, auch unter 75 Euro. Wer das erwartet, verkauft vielleicht schnell mit.\n\nRechnung: Der Rückgang ist 90 − 55 = 35 Euro. Durch die Risikoschätzung erklärt sind 90 − 75 = **15 Euro**, offen bleiben 75 − 55 = **20 Euro**.\n\nWie viel von den 20 Euro auf die Fondsverkäufe entfällt, lässt sich **nicht** ablesen. Die 60 % sagen nur, wie viel die Fonds vorher hielten, nicht, wie viel sie in den zwei Tagen verkauft haben und wie stark das den Kurs bewegt hat. Auch Panik oder andere Nachrichten könnten mitwirken.\n\n**D. Losverfahren**\n\n*Dafür (Kriterium Unabhängigkeit):* Die Bank kann sich die Agentur nicht mehr aussuchen. Eine strenge Note kostet die Agentur also keine künftigen Aufträge. In Material 2 fielen die Papiere mit selbst gewählter und bezahlter Agentur deutlich öfter aus (45 % gegen 25 %).\n\n*Dagegen (Kriterium Anreiz zu guter Qualität):* Jede zugelassene Agentur bekommt gleich viele Chancen, egal wie gut sie arbeitet. Dann lohnt es sich weniger, Geld in bessere Prüfungen und Modelle zu stecken.\n\n*Urteil:* Ich würde den Vorschlag annehmen. Die Unabhängigkeit wiegt für mich schwerer, weil Anleger die Note sonst nicht für ehrlich halten können. Dem Qualitätsproblem kann man eher abhelfen: Die Behörde könnte Ausfallquoten vergleichen und schlechten Agenturen die Zulassung entziehen. Allerdings gilt die 45-zu-25-Zahl nicht direkt für das Losverfahren, denn dort zahlt der Emittent weiterhin, und getestet wurde es nicht.\n\n*Was bleibt:* Falsche Modelle. Auch eine ausgeloste Agentur kann nur mit Daten aus Jahren steigender Preise rechnen und sich stark verschätzen (25 % statt 5 % sogar ohne Auftrag).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden 🎉\n\nDie Abschlussaufgabe **„Gute Noten für Hypothekenpapiere“** ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Du führst den Interessenkonflikt aus dem Nutzen für Anleger und Bank her. M-9 und die Mindestnote BBB− stimmen. |\n| **B** | 3 / 3 | 45 % und 25 % sind richtig. Du gibst zwei Ursachen mit je passendem Vergleich an und sagst klar, dass der Unterschied keine Beeinflussung beweist. |\n| **C** | 3 / 3 | Du trennst sauber zwischen Gruppe und einzelnem Papier. Die Verkaufskette ist schlüssig, 15 € und 20 € stimmen, und du überschätzt nicht, was die Daten zeigen. |\n| **D** | 3 / 3 | Zwei Gründe mit Kriterien, ein Materialbezug, eine begründete Gewichtung und ein verbleibendes Problem. |\n\n### Zum Vergleich mit der Musterlösung\n- **B:** Zu den fallenden Hauspreisen nennt sie den Weg noch genauer: Wer nicht zahlen kann, wendet den Ausfall manchmal durch einen rechtzeitigen Hausverkauf ab. Bei fallenden Preisen deckt der Erlös die Restschuld seltener.\n- **D:** Das Losverfahren schwächt den Anreiz zu guter Prüfung nur dann, wenn sorgfältige Arbeit **bisher** zu mehr Aufträgen geführt hat. Diese Voraussetzung könntest du mitnennen. Die Ablehnung wäre bei guter Begründung genauso richtig gewesen.\n- **Weiteres Restproblem:** Auch mit Losverfahren müssten viele Fonds nach einer Herabstufung weiter gleichzeitig verkaufen.\n\nBesonders stark fand ich deinen Hinweis, dass der Vergleich 45 % gegen 25 % das Losverfahren selbst nicht getestet hat.\n\nDamit ist das Kapitel **„Wer Risiken bewertet“** abgeschlossen. Als Nächstes schlage ich **„Reformen internationaler Organisationen beurteilen“** vor.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d2e2ae9f-58b8-5b90-bb0b-7dc41af771bd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d2e2ae9f-58b8-5b90-bb0b-7dc41af771bd",
+      "expectedStateVersion": 86,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d2e2ae9f-58b8-5b90-bb0b-7dc41af771bd",
+      "savedMastery": 1,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f440efea-9d86-589f-8ff9-18e8d3b2efd3"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reformen internationaler Organisationen beurteilen\n\nDamit beginnt ein neues Kapitel: **Regeln für die Weltwirtschaft**. Ein echter Fall zum Einstieg:\n\n> Im Dezember 2023 beschloss der Internationale Währungsfonds (IWF), alle **Quoten** um 50 % zu erhöhen. Die Quote legt fest, wie viel ein Mitglied einzahlt, und sie bestimmt weitgehend sein Stimmgewicht. Am 30. Oktober 2026 war die Erhöhung noch immer nicht wirksam.\n\nZwei Dinge dazu:\n- Ein Quotenbeschluss braucht **mindestens 85 % aller Stimmen**.\n- Wirksam wird die Erhöhung erst, wenn Mitglieder mit mindestens **85 % der maßgeblichen Quoten** zugestimmt haben. Ein Land zahlt die höhere Quote auch erst, wenn es selbst zugestimmt hat.\n\nDie USA hielten am 29. Oktober 2026 **16,49 % der Stimmen**.\n\n**Was meinst du:** Was bedeutet dieser Anteil für die Macht der USA? Und warum kann ein Beschluss gefasst sein, ohne dass er schon wirkt?\n\nEine erste Vermutung reicht. Wenn du lieber erst hören willst, wie eine solche Organisation die Weltwirtschaft mitsteuert (**Global Governance**), sag einfach „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 88
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dc55f829-9c65-5bde-952c-47f5eacdeb5f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.7
+   }
+  }
+ ]
+}

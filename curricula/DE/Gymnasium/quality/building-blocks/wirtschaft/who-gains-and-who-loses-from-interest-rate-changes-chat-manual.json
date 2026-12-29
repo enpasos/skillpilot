@@ -1,0 +1,912 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "fb5054fe-02d4-5278-ba65-b5e0d4837388",
+ "label": "who-gains-and-who-loses-from-interest-rate-changes",
+ "title": "Wem Zinsen nützen und schaden",
+ "taskId": "e68e71ca-ed94-5a77-bbad-ce781533312d",
+ "contentSha256": "sha256:51c4c980908b2020ce1729ffcf8e4436f3d1c7949f4cdf94eb4798eb1fcc8748",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 217,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/manual/walk-manual-transcript-217.json",
+   "finalSha256": "sha256:2a9545253591e972a6d5bd68c0ae3b50a57ac3c8759e63f9fb5541ee7a855390",
+   "sha256": "sha256:7d211aa2a89bbfb52078ecee9d3251c52859971c176592addc95316b9c92f12b",
+   "bytes": 821521,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 140,
+   "firstGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 139
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+     "completed": true,
+     "turn": 145,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 142,
+   "conversation": 25,
+   "stoppedAtGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 143,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e68e71ca-ed94-5a77-bbad-ce781533312d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ba984210b4aff5dcc0330ee654999b23ed8661a3f7a14dd2b4abafa16dad0d6c",
+    "rubricRevision": "sha256:4125eea6b901d9c11770fd3d5f39597af7155afd1abd5b50d7e25d1ee6b95611",
+    "fingerprint": "sha256:1da47d86eedc94da5da7ad3b8541a16d215fb528350fe3527c1b670b8306c78e",
+    "passedAt": "2026-12-28T22:30:12.736426Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 147,
+   "taskCoverage": 1,
+   "handedInTurn": 148,
+   "evaluatedInTurn": 148,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 148,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 148,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ba984210b4aff5dcc0330ee654999b23ed8661a3f7a14dd2b4abafa16dad0d6c",
+    "rubricRevision": "sha256:4125eea6b901d9c11770fd3d5f39597af7155afd1abd5b50d7e25d1ee6b95611",
+    "fingerprint": "sha256:1da47d86eedc94da5da7ad3b8541a16d215fb528350fe3527c1b670b8306c78e",
+    "passedAt": "2026-12-28T22:30:12.736426Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+   "toTitle": "Geld-, Fiskal- und Ordnungspolitik zusammen beurteilen",
+   "to": {
+    "block": "monetary-and-fiscal-policy-together",
+    "unitId": "3598ce25-8b6a-5121-9b94-73e25a591012"
+   },
+   "turn": 149,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 139,
+   "goalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 147,
+   "goalId": "e68e71ca-ed94-5a77-bbad-ce781533312d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 149,
+   "goalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:28:17.413Z",
+   "endedAt": "2026-12-28T22:28:44.921Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:28:45.557Z",
+   "endedAt": "2026-12-28T22:30:28.565Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f70be9a9-3ec5-52e8-84b0-213f2061856c": "Preis- und Zinsniveauwirkungen makroökonomisch analysieren",
+  "e68e71ca-ed94-5a77-bbad-ce781533312d": "Drei Jahre in Modellland",
+  "0fda1400-25bc-518f-9dea-848c8104a8d4": "Geld-, Fiskal- und Ordnungspolitik zusammen beurteilen",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik",
+  "643cb9b3-5b7c-59f6-8383-1af413426c88": "Veränderungen auf dem Arbeitsmarkt beschreiben"
+ },
+ "cost": {
+  "coachUsd": 0.528,
+  "learnerUsd": 0.0773,
+  "totalUsd": 0.6053
+ },
+ "startedAt": "2026-12-28T22:28:17.413Z",
+ "finishedAt": "2026-12-28T22:30:28.565Z",
+ "transcript": [
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Preis- und Zinsniveauwirkungen makroökonomisch analysieren\n\nDie Frage dazu: **Wem nützen höhere Zinsen, und wem schaden sie?**\n\nKarla hat 10 000 Euro gespart. Ihr Bruder Anton schuldet der Bank 100 000 Euro. In Modellland steigt der Zins für neue Verträge von 2 % auf 5 %. Zur Vereinfachung gilt er für Sparen und Leihen. Die Preise steigen um 3 % im Jahr.\n\n**Gewinnt Karla, und verliert Anton?** Was ist deine erste Vermutung, und was müsstest du noch über die beiden Verträge wissen? Stichworte reichen.\n\nWenn dir der Unterschied zwischen Nominalzins und Realzins noch neu ist, erkläre ich ihn dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0fda1400-25bc-518f-9dea-848c8104a8d4"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Preis- und Zinsniveauwirkungen makroökonomisch analysieren\n\nEs geht darum, wem Zinsen nützen und wem sie schaden. Ein erfundener Fall dazu:\n\n> Karla hat **10.000 €** gespart. Ihre Bank passt den Sparzins an den Zins für neue Verträge an. Ihr Bruder Anton schuldet der Bank **100.000 €**, zu **2 %** für viele Jahre fest vereinbart.\n>\n> In Modellland steigt der Zins für neue Verträge von **2 %** auf **5 %**. Die Preise steigen um **3 %** im Jahr.\n\n**Was meinst du: Gewinnt Karla, und verliert Anton? Warum?**\n\nEine erste Vermutung reicht, sie muss noch nicht stimmen. Wenn dir nominaler und realer Zins noch nichts sagen, erkläre ich sie dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0fda1400-25bc-518f-9dea-848c8104a8d4"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0fda1400-25bc-518f-9dea-848c8104a8d4"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Karla gewinnt nur scheinbar: Sie bekommt zwar 5 % statt 2 %, aber nach 3 % Preissteigerung bleiben ihr real nur etwa 2 %. Anton verliert nicht, weil sein Zins fest bei 2 % liegt und die Preise um 3 % steigen, seine Schulden also real weniger wert werden.",
+   "coach": [
+    "Bei Anton liegst du richtig: Er zahlt weiter **2.000 € Zinsen im Jahr**. Sein Realzins beträgt ungefähr 2 % − 3 % = **−1 %**, und seine Schuld verliert an Kaufkraft.\n\nBei Karla stimmt deine Rechnung, aber sie gewinnt **nicht nur scheinbar**. Bei 3 % Inflation lag ihr Realzins vorher bei etwa 2 % − 3 % = **−1 %**, jetzt liegt er bei etwa **+2 %**. Vorher verlor ihr Guthaben an Kaufkraft, jetzt gewinnt es welche.\n\nJetzt drehen wir die Lage um. Probier es selbst:\n\n### Wenn die Preise fallen\n\nAlle Angaben sind erfundene Modelldaten. In einem Modellland ändern sich Zinsen und Preise so:\n\n| | altes Jahr | neues Jahr |\n|---|---|---|\n| Zins für neue Verträge | 4 % | 2 % |\n| Inflationsrate | 3 % | −1 % |\n\nIm neuen Jahr fallen die Preise also um 1 %.\n\n- **Herr Lund** hat zu Beginn des neuen Jahres 5.000 € auf dem Sparkonto. Seine Bank passt den Zins jedes Jahr an den Zins für neue Verträge an.\n- **Die Gärtnerei Ahorn** schuldet der Bank in beiden Jahren durchgehend 50.000 €. Der Zins ist noch viele Jahre auf 4 % festgelegt. Sie verkauft in beiden Jahren gleich viele Pflanzen. Im alten Jahr nahm sie damit 200.000 € ein. Im neuen Jahr sinken ihre Verkaufspreise um 1 %.\n\n**a)** Berechne für Herrn Lunds Konto den ungefähren Realzins in beiden Jahren. Berechne auch, wie viel sein Guthaben am Ende des neuen Jahres in Preisen des Jahresanfangs wert ist. Teile dafür durch 0,99, weil die Preise um 1 % gefallen sind.\n\n**b)** Herr Lund sagt: „Mein Zins ist nur noch halb so hoch. Also geht es mir als Sparer schlechter.“ Finde den Denkfehler.\n\n**c)** Berechne für die Gärtnerei die Zinsen in Euro und den ungefähren Realzins in beiden Jahren. Erkläre, warum der Kredit im neuen Jahr schwerer wiegt.\n\n**d)** Jetzt rückwärts: Neue Kredite sind billiger geworden. Trotzdem zahlt der Staat im neuen Jahr genauso viele Zinsen wie im alten. Seine Schulden sind gleich hoch geblieben. Erkläre, wie das an seinen alten Krediten liegen kann. Nenne auch eine Möglichkeit, wie seine Zinsausgaben später sinken können.\n\nSchreib deine Rechnungen und Begründungen auf. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das Lernziel ist noch nicht als beherrscht gespeichert.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Preis- und Zinsniveauwirkungen makroökonomisch analysieren\n\nEs geht darum, **wem Zinsen nützen und wem sie schaden**. Dafür ein Beispiel aus Modellland:\n\n- **Karla** hat 10 000 € gespart. Ihre Bank hebt den Zins von 2 % auf 5 % an.\n- Ihr Bruder **Anton** schuldet der Bank 100 000 €. Sein Zins ist für viele Jahre auf 2 % festgeschrieben.\n- Die **Preise** steigen um 3 % im Jahr, vor und nach der Zinserhöhung.\n\n**Was meinst du: Wie steht Karla nach der Zinserhöhung da und wie Anton? Und warum?**\n\nEine erste Vermutung reicht völlig. Wenn dir Nominal- und Realzins noch nichts sagen, erkläre ich sie dir zuerst. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0fda1400-25bc-518f-9dea-848c8104a8d4"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Karla steht besser da, weil ihr Zins von 5 % jetzt über der Preissteigerung von 3 % liegt, sodass ihr Erspartes real um etwa 2 % wächst (vorher ist es um etwa 1 % geschrumpft). Bei Anton ändert sich durch die Erhöhung nichts, weil sein Zins fest ist, und er profitiert sogar, da er nur 2 % zahlt, während die Preise um 3 % steigen und seine Schulden real weniger wert werden.",
+   "coach": [
+    "Ja, das stimmt, und du hast es gut begründet. Karlas Realzins steigt von etwa −1 % auf etwa +2 %. Antons Realzins liegt unverändert bei etwa −1 %, denn an seinem Vertrag und an der Inflation ändert sich nichts. Er profitiert also schon vorher, nicht erst durch die Erhöhung.\n\nEine Ergänzung: Im Alltag spürt Anton diese Entlastung erst, wenn auch sein Einkommen mit den Preisen steigt.\n\nJetzt drehen wir die Lage um und schauen auf ein Unternehmen und den Staat. Alle Angaben sind erfundene Modelldaten:\n\n| | altes Jahr | neues Jahr |\n|---|---|---|\n| Zins für neue Verträge | 4 % | 2 % |\n| Inflationsrate | 3 % | −1 % (Preise fallen) |\n\n**1. Gärtnerei Ahorn:** Sie schuldet der Bank in beiden Jahren durchgehend 50 000 €, der Zins ist noch viele Jahre auf 4 % festgelegt. Sie verkauft in beiden Jahren gleich viele Pflanzen. Im alten Jahr nahm sie damit 200 000 € ein, im neuen Jahr sinken ihre Verkaufspreise um 1 %.\n\nBerechne für beide Jahre die Zinsen in Euro und den ungefähren Realzins. Erkläre dann, warum der Kredit im neuen Jahr schwerer wiegt.\n\n**2. Staat:** Neue Kredite sind billiger geworden. Trotzdem zahlt der Staat im neuen Jahr genauso viele Zinsen wie im alten, bei gleich hohen Schulden. Wie kann das an seinen alten Krediten liegen? Und wie könnten seine Zinsausgaben später sinken?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Gärtnerei Ahorn**\n\nZinsen:\n- Altes Jahr: 50 000 € · 0,04 = 2 000 €\n- Neues Jahr: 50 000 € · 0,04 = 2 000 €\n\nRealzins (ungefähr Zins minus Inflation):\n- Altes Jahr: 4 % − 3 % = 1 %\n- Neues Jahr: 4 % − (−1 %) = 5 %\n\nDer Kredit wiegt im neuen Jahr schwerer, weil die Zinsen in Euro gleich bleiben, die Einnahmen aber sinken: 200 000 € · 0,99 = 198 000 €. Die Gärtnerei muss also mehr Pflanzen verkaufen, um dieselben 2 000 € zu verdienen. Auch die Schuld von 50 000 € ist real mehr wert, weil die Preise gefallen sind. Zur Kontrolle: Der Anteil der Zinsen an den Einnahmen steigt von 1,00 % auf etwa 1,01 %. Das ist nur wenig, beim Realzins sieht man den Unterschied deutlicher.\n\n**2. Staat**\n\nDie alten Kredite haben vermutlich einen festen Zins, der noch weiterläuft. Der niedrigere Zins von 2 % gilt nur für neue Verträge, deshalb ändern sich die Zinsausgaben bei gleicher Schuldenhöhe erst einmal nicht.\n\nSpäter können sie sinken, wenn alte Kredite auslaufen und der Staat sie durch neue zu 2 % ersetzt. Das passiert nach und nach. Voraussetzung ist, dass die Zinsen dann noch so niedrig sind und die Schulden nicht stark steigen.",
+   "coach": [
+    "Beides ist richtig. **„Preis- und Zinsniveauwirkungen makroökonomisch analysieren“ ist damit aus meiner Sicht sicher beherrscht und gespeichert.**\n\n- **Gärtnerei:** Zinsen und Realzinsen stimmen. Entscheidend ist, dass die 2 000 € gleich bleiben, während Preise und Einnahmen sinken. Dass du den kleinen Anteil an den Einnahmen mit dem Realzins verglichen hast, ist eine gute Kontrolle.\n- **Staat:** Du hast die feste Zinsbindung erkannt und auch, dass die Ausgaben erst beim Ersetzen alter Kredite nach und nach sinken. Deine Voraussetzungen dazu sind richtig.\n\nAls Nächstes ist **1 Lernkarte** aus diesem Halbjahr fällig. Danach folgt als Vorschlag die Prüfungsaufgabe **„Drei Jahre in Modellland“**, die diese Einheit abschließt.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f70be9a9-3ec5-52e8-84b0-213f2061856c",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e68e71ca-ed94-5a77-bbad-ce781533312d"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte aus dem Halbjahr Q2 ist bereit. Bearbeite sie direkt im Kartenfenster: Überleg dir erst die Antwort, deck die Karte dann auf und bewerte dich.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit dem nächsten Schritt weiter. Falls kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-q2",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 83,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Jahre in Modellland\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie dann gesammelt in einer vollständigen Abgabe ab. Vorher gebe ich keine Hinweise und prüfe keine Teilergebnisse.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Zur Vereinfachung gilt für Sparen und Leihen derselbe Zins. Zinsen werden am Ende jedes Jahres gezahlt. Die Inflationsrate gibt an, wie stark die Preise vom Anfang bis zum Ende des Jahres steigen.\n\n| | Jahr 1 | Jahr 2 | Jahr 3 |\n|---|---|---|---|\n| Zins für neue Verträge | 2 % | 5 % | 5 % |\n| Inflationsrate | 1 % | 6 % | 3 % |\n\n**Frau Noll** hat ein Sparkonto. Die Bank passt den Zins zu Beginn jedes Jahres an den Zins für neue Verträge an. Zu Beginn von Jahr 2 liegen dort 20 000 Euro. Sie zahlt nichts ein und hebt nichts ab.\n\n**Zwei Haushalte** haben je 200 000 Euro Schulden. Haushalt Falk hat den Kredit zu Beginn von Jahr 1 aufgenommen, Haushalt Orth zu Beginn von Jahr 2. Beide haben den damaligen Zins für zehn Jahre fest vereinbart. In dieser Zeit zahlen sie nur Zinsen und tilgen nichts. Ihre Einkommen steigen jedes Jahr so stark wie die Preise.\n\n**Die Werkstatt Lindholz** hat zu Beginn von Jahr 1 eine Maschine gekauft. Zu Beginn von Jahr 3 prüft sie den Kauf einer zweiten Maschine und verzichtet. Für jede Maschine rechnet sie mit einem neuen Kredit über den vollen Kaufpreis von 300 000 Euro. Im ersten Jahr tilgt sie nichts. Bei beiden erwartet die Werkstatt den gleichen jährlichen Überschuss in Euro. Überschuss heißt hier: Alle Kosten außer den Zinsen sind schon abgezogen. Ist der erwartete Überschuss höher als die Zinsen eines Jahres, kauft sie die Maschine. Sonst verzichtet sie.\n\n**Der Staat** hat in allen drei Jahren 400 Milliarden Euro Schulden. In Jahr 1 zahlt er auf alle Kredite einen festen Zins von 2 %. Zu Beginn von Jahr 2 laufen Kredite über 40 Milliarden Euro aus. Er ersetzt sie durch gleich hohe neue. Alle anderen Kredite laufen in Jahr 2 unverändert weiter. Seine Steuereinnahmen steigen jedes Jahr so stark wie die Preise.\n\n### Aufgaben\n\n**A.** Berechne für das Konto von Frau Noll den ungefähren Realzins in jedem der drei Jahre. Erkläre für den Wechsel von Jahr 1 zu Jahr 2 und für den Wechsel von Jahr 2 zu Jahr 3, ob sich ihre Lage als Sparerin verbessert oder verschlechtert und woran das liegt. Berechne außerdem, wie viel Euro ihr Guthaben am Ende von Jahr 2 in Preisen vom Beginn dieses Jahres wert ist.\n\n**B.** Berechne, wie viel Euro Zinsen die Haushalte Falk und Orth in Jahr 3 jeweils zahlen. Erkläre, welchen der beiden Haushalte der Zinsanstieg trifft und warum. Haushalt Falk sagt: „Unser Zins ist fest. Also bleibt auch unser Realzins von Jahr 2 zu Jahr 3 gleich.“ Prüfe diese Aussage. Berechne dazu den ungefähren Realzins in beiden Jahren und begründe dein Ergebnis.\n\n**C.** Erschließe aus den beiden Entscheidungen der Werkstatt, zwischen welchen Beträgen der erwartete jährliche Überschuss einer Maschine liegen muss. Gib an, welcher Grenzbetrag noch möglich ist. Erkläre, warum die Werkstatt bei gleichem Überschuss einmal kauft und einmal verzichtet. In Jahr 3 verzichten viele Betriebe auf solche Maschinen. Die Hersteller haben aber noch genug Aufträge für die nächsten Monate. Erkläre, warum die Hersteller deshalb möglicherweise erst später Arbeitsstunden kürzen.\n\n**D.** Ein Kommentar über Jahr 2 lautet: „Neue Kredite kosten nun 5 % statt 2 %. Der Staat zahlt deshalb schon in diesem Jahr 12 Milliarden Euro mehr Zinsen. Die Inflation macht ihm außerdem die alten Schulden schwerer.“ Beurteile beide Behauptungen, die zu den Zinsausgaben und die zur Inflation. Berechne dazu, um wie viel die Zinsausgaben in Jahr 2 gegenüber Jahr 1 wirklich steigen. Nenne außerdem eine mögliche Belastung des Staates durch steigende Preise, auf die der Kommentar zu Recht hätte hinweisen können."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e68e71ca-ed94-5a77-bbad-ce781533312d"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e68e71ca-ed94-5a77-bbad-ce781533312d",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e68e71ca-ed94-5a77-bbad-ce781533312d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0fda1400-25bc-518f-9dea-848c8104a8d4"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e68e71ca-ed94-5a77-bbad-ce781533312d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Frau Noll**\n\nRealzins ≈ Zins − Inflation:\n- Jahr 1: 2 % − 1 % = **+1 %**\n- Jahr 2: 5 % − 6 % = **−1 %**\n- Jahr 3: 5 % − 3 % = **+2 %**\n\nVon Jahr 1 zu Jahr 2 **verschlechtert** sich ihre Lage. Der Zins steigt zwar um 3 Prozentpunkte, die Inflation aber um 5 Prozentpunkte. Ihr Guthaben verliert deshalb an Kaufkraft.\n\nVon Jahr 2 zu Jahr 3 **verbessert** sich ihre Lage. Der Zins bleibt bei 5 %, die Inflation sinkt von 6 % auf 3 %. Die Preise steigen also weiter, nur langsamer als der Zins das Guthaben wachsen lässt.\n\nGuthaben Ende Jahr 2: 20 000 € · 1,05 = 21 000 €\nIn Preisen vom Jahresbeginn: 21 000 € / 1,06 ≈ **19 811 €**\nKontrolle: Das sind knapp 1 % weniger als 20 000 €, passend zum Realzins.\n\n**B. Falk und Orth**\n\nZinsen in Jahr 3:\n- Falk: 200 000 € · 0,02 = **4 000 €**\n- Orth: 200 000 € · 0,05 = **10 000 €**\n\nDer Zinsanstieg trifft **Orth**, weil sie den Kredit erst in Jahr 2 aufgenommen und damit 5 % für zehn Jahre festgeschrieben haben. Falk hat vorher abgeschlossen und zahlt weiter 2 %.\n\nFalks Aussage ist **falsch**:\n- Realzins Jahr 2: 2 % − 6 % = −4 %\n- Realzins Jahr 3: 2 % − 3 % = −1 %\n\nFest ist nur der Nominalzins. Der Realzins hängt auch von der Inflation ab. Weil sie sinkt, steigt Falks Realzins um 3 Prozentpunkte. Er ist zwar noch negativ, aber die Schuld wird real langsamer entwertet, und das Einkommen wächst nur noch um 3 % statt um 6 %.\n\n**C. Werkstatt Lindholz**\n\n- Jahr 1 (Kauf): 300 000 € · 0,02 = 6 000 €, also Überschuss **> 6 000 €**\n- Jahr 3 (Verzicht): 300 000 € · 0,05 = 15 000 €, also Überschuss **≤ 15 000 €**\n\nDamit gilt: **6 000 € < Überschuss ≤ 15 000 €**. Der Grenzbetrag 15 000 € ist noch möglich, weil nur gekauft wird, wenn der Überschuss höher als die Zinsen ist. 6 000 € ist nicht möglich.\n\nDer Überschuss ist gleich, aber die Zinsen sind von 6 000 € auf 15 000 € gestiegen. In Jahr 1 deckt der Überschuss die Zinsen, in Jahr 3 nicht mehr.\n\nDie Hersteller arbeiten zunächst ihre früher eingegangenen Aufträge ab. Dafür brauchen sie ihre Beschäftigten noch. Erst wenn dieser Bestand abgebaut ist und zu wenig neue Aufträge nachkommen, sinkt die Produktion, und dann werden möglicherweise Arbeitsstunden gekürzt. Kommen bis dahin wieder genug Aufträge, kann die Kürzung auch ausbleiben.\n\n**D. Kommentar zum Staat**\n\nZinsausgaben:\n- Jahr 1: 400 Mrd. € · 0,02 = 8 Mrd. €\n- Jahr 2: 360 Mrd. € · 0,02 + 40 Mrd. € · 0,05 = 7,2 + 2 = 9,2 Mrd. €\n- Anstieg: **1,2 Mrd. €**\n\nDie erste Behauptung ist **falsch**. Die 12 Mrd. € wären 3 % auf die gesamten 400 Mrd. €. Das würde nur stimmen, wenn alle Kredite schon zu Jahr 2 ersetzt würden. Tatsächlich sind es nur 40 Mrd. €.\n\nDie zweite Behauptung ist auch **falsch**. Inflation macht alte Schulden real leichter: Die 400 Mrd. € bleiben nominal gleich, die Steuereinnahmen steigen aber um 6 %. In Preisen vom Jahresbeginn sind die Schulden am Jahresende nur noch 400 / 1,06 ≈ 377 Mrd. € wert. Allerdings steigen die Zinsausgaben um 15 % (von 8 auf 9,2 Mrd. €), also stärker als die Steuereinnahmen. Das liegt aber am höheren Zins der neuen Kredite und macht die alten Schulden selbst nicht schwerer.\n\nZu Recht hätte der Kommentar darauf hinweisen können, dass auch die **Ausgaben** des Staates teurer werden können, etwa für Bauaufträge und Material oder durch höhere Löhne im öffentlichen Dienst.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Aus meiner Sicht beherrschst du „Drei Jahre in Modellland“ damit, und die Prüfung ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A: Frau Noll** | 3 / 3 | Alle drei Realzinsen stimmen (+1 %, −1 %, +2 %). Du hast beide Wechsel mit Zins und Inflation erklärt und die 19 811 € richtig berechnet. |\n| **B: Falk und Orth** | 3 / 3 | 4 000 € und 10 000 € stimmen, der Anstieg trifft nur Orth. Falks Aussage hast du mit dem Anstieg des Realzinses von −4 % auf −1 % widerlegt. |\n| **C: Werkstatt** | 3 / 3 | Die Grenzen 6 000 € < Überschuss ≤ 15 000 € sind richtig, auch die Randfälle. Die Verzögerung hast du mit dem Auftragsbestand erklärt. |\n| **D: Kommentar** | 3 / 3 | Beide Behauptungen hast du begründet widerlegt: Die Zinsausgaben steigen nur um 1,2 Mrd. €, und Inflation macht alte Schulden leichter. Auch die mögliche Belastung passt. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt inhaltlich mit ihr überein. Bei D bist du sogar weiter gegangen: Du hast getrennt, dass die stärker steigenden Zinsausgaben vom Zins der neuen Kredite kommen und die alten Schulden dadurch nicht schwerer werden.\n\nAls Nächstes wird **„Geld-, Fiskal- und Ordnungspolitik zusammen beurteilen“** vorgeschlagen. **Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e68e71ca-ed94-5a77-bbad-ce781533312d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e68e71ca-ed94-5a77-bbad-ce781533312d",
+      "expectedStateVersion": 85,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e68e71ca-ed94-5a77-bbad-ce781533312d",
+      "savedMastery": 1,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0fda1400-25bc-518f-9dea-848c8104a8d4"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 16
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geld-, Fiskal- und Ordnungspolitik zusammen beurteilen\n\nDie drei Werkzeuge kennst du schon einzeln. Jetzt geht es darum, ob sie sich beim selben Ziel **helfen oder im Weg stehen**.\n\nIn einem Modellland (alle Zahlen erfunden), das für den ganzen Euroraum steht, ist Energie plötzlich viel teurer. Die Inflationsrate liegt bei 8 %, die Betriebe sind fast ausgelastet, und manche Haushalte können kaum noch heizen. Das Ziel ist **weniger Preisdruck**, denn die Europäische Zentralbank will mittelfristig wieder 2 % Inflation erreichen. Geplant sind drei Maßnahmen:\n\n1. Die Europäische Zentralbank **erhöht den Leitzins**.\n2. Neue Energieanbieter **dürfen auf Dauer die vorhandenen Leitungen nutzen**. Das tun sie nach etwa zwei Jahren.\n3. Der Staat **zahlt allen Haushalten 500 €**, finanziert mit neuen Schulden.\n\n**Was ist dein erster Eindruck: Welche Maßnahmen helfen beim Ziel, welche behindern es, und warum?**\n\nEine grobe Vermutung reicht. Wenn du lieber erst eine Erklärung an diesem Beispiel möchtest, sag einfach Bescheid. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "643cb9b3-5b7c-59f6-8383-1af413426c88"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.7
+   }
+  }
+ ]
+}

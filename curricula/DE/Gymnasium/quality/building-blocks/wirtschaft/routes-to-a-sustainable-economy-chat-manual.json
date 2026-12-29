@@ -1,0 +1,1030 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "ca2370b9-1108-580b-b1ef-301932719453",
+ "label": "routes-to-a-sustainable-economy",
+ "title": "Wege zu nachhaltigem Wirtschaften",
+ "taskId": "65a91bf0-8d83-5ce4-b0ef-e8d9c0c8768f",
+ "contentSha256": "sha256:f6d16669449682e9501ad1e9ec1884a9f2c280868ef36ce769360a71b5777516",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:99d03aa4aedb56bbeecc6828dcc38f0a4d635608029d2fa9bd2d8908b9f5164f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 15,
+  "sequence": [
+   "when-everyone-spends-less",
+   "gross-domestic-product",
+   "measuring-prosperity",
+   "checking-figures-and-headlines",
+   "costs-borne-by-others",
+   "goods-that-benefit-everyone",
+   "when-anyone-can-use-a-resource",
+   "when-one-side-knows-more",
+   "when-firms-join-forces",
+   "choosing-the-right-rules",
+   "production-and-the-environment",
+   "routes-to-a-sustainable-economy",
+   "prices-and-rules-in-environmental-policy"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 190,
+  "conversations": 29,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e2/manual/walk-manual-transcript-190.json",
+   "finalSha256": "sha256:95406be0b914050c874dfbe8febace8689fbe3350dc81fc05d01034d4fdc723c",
+   "sha256": "sha256:8315fd821764d2dc0ae9b89b68dfc176e91fdc5d63d787bc9d89055c72e0ec3e",
+   "bytes": 662389,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 137,
+   "firstGoalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 136
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+     "completed": true,
+     "turn": 140,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d36664f5-1dc2-5e4b-bda0-0a288407d2af",
+     "completed": true,
+     "turn": 146,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 143,
+   "conversation": 24,
+   "stoppedAtGoalId": "d36664f5-1dc2-5e4b-bda0-0a288407d2af",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 25,
+   "turn": 144,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d36664f5-1dc2-5e4b-bda0-0a288407d2af",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "65a91bf0-8d83-5ce4-b0ef-e8d9c0c8768f",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:63f98c23834f2f2d04e2080850744ca9d23bbc8c040cca2db8d67877999a5cd3",
+    "rubricRevision": "sha256:3dbf3878d03540ee42df27286048602e9cdc41c2a3a75b3b3c47b1266fd989c8",
+    "fingerprint": "sha256:bbd0ef679f5516adc1abed174c57abd27c545e4e311ce1cb3efdae44ef190ca3",
+    "passedAt": "2026-12-28T22:06:22.959212Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 147,
+   "taskCoverage": 1,
+   "handedInTurn": 148,
+   "evaluatedInTurn": 148,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 148,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 148,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:63f98c23834f2f2d04e2080850744ca9d23bbc8c040cca2db8d67877999a5cd3",
+    "rubricRevision": "sha256:3dbf3878d03540ee42df27286048602e9cdc41c2a3a75b3b3c47b1266fd989c8",
+    "fingerprint": "sha256:bbd0ef679f5516adc1abed174c57abd27c545e4e311ce1cb3efdae44ef190ca3",
+    "passedAt": "2026-12-28T22:06:22.959212Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+   "toTitle": "Umweltpolitische Instrumente vergleichen",
+   "to": {
+    "block": "prices-and-rules-in-environmental-policy",
+    "unitId": "d8022e70-71f5-55e3-a6a0-cdade4c3c6a5"
+   },
+   "turn": 149,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 136,
+   "goalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 142,
+   "goalId": "d36664f5-1dc2-5e4b-bda0-0a288407d2af",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 147,
+   "goalId": "65a91bf0-8d83-5ce4-b0ef-e8d9c0c8768f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 149,
+   "goalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 24,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:03:51.007Z",
+   "endedAt": "2026-12-28T22:04:56.656Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 25,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:04:57.248Z",
+   "endedAt": "2026-12-28T22:06:41.293Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "78ba2a34-a3e7-55e8-a538-d5945280f6b8": "Effizienz, Suffizienz und Konsistenz unterscheiden",
+  "d36664f5-1dc2-5e4b-bda0-0a288407d2af": "Ein Nachhaltigkeitsziel prüfbar machen",
+  "65a91bf0-8d83-5ce4-b0ef-e8d9c0c8768f": "Rechenzentren in Modellland: Wohin geht der Strom?",
+  "625b61ec-8561-5179-b59e-d3742b19c0e2": "Umweltpolitische Instrumente vergleichen",
+  "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6": "Wirtschaftliche Informationen gezielt recherchieren",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.5739,
+  "learnerUsd": 0.1077,
+  "totalUsd": 0.6816
+ },
+ "startedAt": "2026-12-28T22:03:51.007Z",
+ "finishedAt": "2026-12-28T22:06:41.293Z",
+ "transcript": [
+  {
+   "index": 136,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Effizienz, Suffizienz und Konsistenz unterscheiden\n\nDu hast gerade gesehen, dass bei Silberdose weniger CO₂ je Dose noch keine Entlastung insgesamt bedeutet. Jetzt geht es darum, **welche Wege** es gibt, nachhaltiger zu wirtschaften, und wo sie an Grenzen stoßen.\n\nEin Fall dazu: Der erfundene Betrieb Perlbach verkauft **1 000 000 Einwegflaschen** Limonade im Jahr. In jeder stecken **30 g neuer Kunststoff**, zusammen also 30 t. Perlbach will davon wegkommen und überlegt drei Dinge:\n\n1. Die Flasche wiegt nur noch 24 g.\n2. Es gibt Mehrwegflaschen, die mit Solarstrom gespült werden.\n3. Die Leute trinken öfter Leitungswasser und kaufen weniger Flaschen.\n\n**Deine erste Idee:** Worin unterscheiden sich diese drei Wege, und welcher passt wohl zu **Effizienz**, **Suffizienz** und **Konsistenz**? Und kann es sein, dass die leichtere Flasche am Ende weniger bringt als erhofft?\n\nVermuten ist ausdrücklich erlaubt. Wenn dir die Begriffe neu sind, erkläre ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 24,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Effizienz, Suffizienz und Konsistenz unterscheiden**\n\nEs geht um die Frage, auf welchen Wegen man nachhaltiger wirtschaften kann, und warum eine sparsamere Technik allein manchmal weniger bringt als erhofft.\n\nEin erfundener Betrieb, Perlbach, verkauft im Jahr 1 000 000 Limonaden in Einwegflaschen. In jeder Flasche stecken 30 g neuer Kunststoff, zusammen also 30 t. Diese Menge soll sinken.\n\n**Welche Ideen hast du dafür?** Nenne gern zwei oder drei möglichst verschiedene und sag jeweils kurz, *was* sich dadurch ändert. Es muss noch nicht mit den Fachbegriffen sein.\n\nWenn dir die Begriffe neu sind oder du an diesem Ziel schon gearbeitet hast, sag es einfach. Dann erkläre ich sie dir zuerst, oder du erzählst mir kurz, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Man könnte die Flaschen dünner machen (weniger Kunststoff pro Flasche) oder auf Mehrweg bzw. recycelten Kunststoff umstellen, sodass das Material im Kreislauf bleibt. Oder die Leute kaufen weniger Limo in Flaschen und trinken z. B. öfter Leitungswasser, dann sinkt die Stückzahl.",
+   "coach": [
+    "Das passt: Du hast drei verschiedene Hebel gefunden, nämlich weniger Material pro Flasche, Material im Kreislauf und weniger Flaschen. Dafür gibt es diese Begriffe:\n\n- **Effizienz:** dieselbe Leistung mit weniger Aufwand (dünnere Flasche)\n- **Konsistenz:** Stoffe im Kreislauf führen oder erneuerbare Energie nutzen (Mehrweg, Recycling)\n- **Suffizienz:** mit weniger auskommen (weniger Flaschen kaufen)\n\nDazu kommt ein Haken: Wenn eine sparsamere Technik selbst zusätzliche Nutzung auslöst und dadurch ein Teil der Einsparung verloren geht, heißt das **Rückprall-Effekt**.\n\nJetzt du, an einem neuen Fall:\n\n### Das gedämmte Haus\n\nEin erfundenes Wohnhaus verbraucht im Jahr 100 000 kWh Energie zum Heizen. Die Bewohner sammeln drei Ideen:\n\n- **Idee Dämmung:** Die Wände werden gedämmt. Dann braucht das Haus für dieselbe Wärme 40 % weniger Energie.\n- **Idee Quelle:** Statt Erdgas heizen Sonnenwärme und Strom aus Windkraft das Haus.\n- **Idee Pullover:** Alle heizen auf 20 statt 22 Grad und ziehen sich wärmer an.\n\n**a)** Ordne jede Idee der Effizienz, der Konsistenz oder der Suffizienz zu. Begründe jede Zuordnung in einem Satz.\n\n**b)** Das Haus setzt nur die Dämmung um. Danach heizen die Bewohner auch Zimmer, die früher kalt blieben, weil das nun weniger kostet. Der Zähler zeigt 68 000 kWh im Jahr. Das Wetter war gleich. Berechne die erwartete und die tatsächliche Einsparung. Wie viel Prozent der erwarteten Einsparung hat der Rückprall-Effekt aufgezehrt?\n\n**c)** Eine Bewohnerin sagt: „Es gab einen Rückprall-Effekt. Also hat die Dämmung der Umwelt nichts gebracht.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Das Nachbarhaus hat vorher ebenso viel verbraucht und dieselbe Dämmung bekommen. Dort beträgt der Rückprall-Effekt 100 %. Erschließe, wie viel Energie das Nachbarhaus jetzt verbraucht. Schlage eine Maßnahme der Suffizienz vor, die dort helfen könnte, und nenne ihre Grenze.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Dämmung → Effizienz:** Man bekommt dieselbe Wärme mit weniger Energie.\n- **Quelle → Konsistenz:** Die Energie kommt aus erneuerbaren Quellen statt aus Erdgas. Die Menge muss dabei nicht sinken.\n- **Pullover → Suffizienz:** Die Bewohner begnügen sich mit weniger Raumwärme.\n\n**b)**\n- Erwarteter Verbrauch: 100 000 · 0,6 = 60 000 kWh, also eine erwartete Einsparung von 40 000 kWh.\n- Tatsächliche Einsparung: 100 000 − 68 000 = 32 000 kWh.\n- Durch den Rückprall verloren: 40 000 − 32 000 = 8 000 kWh.\n- Anteil: 8 000 / 40 000 = **20 %**.\n\nProbe: 80 % von 40 000 sind 32 000, das passt.\n\n**c)** Der Denkfehler ist, dass „ein Teil der Einsparung geht verloren“ mit „alles geht verloren“ verwechselt wird. Das Haus verbraucht immer noch 32 000 kWh weniger als vorher, also 32 %. Außerdem sind jetzt mehr Zimmer warm.\n\n**d)** Bei 100 % Rückprall wird die ganze erwartete Einsparung von 40 000 kWh wieder verbraucht. Das Nachbarhaus liegt also bei 60 000 + 40 000 = **100 000 kWh**, so viel wie vorher.\n\nEine Maßnahme der Suffizienz wäre, nur die Zimmer zu heizen, die man wirklich nutzt, und dort die Temperatur auf 20 Grad zu begrenzen. Die Grenze ist, dass das freiwillig ist und auf Komfort verzichtet werden muss, sodass vielleicht nicht alle mitmachen. Außerdem kann man nicht beliebig wenig heizen, zum Beispiel wegen der Gesundheit oder wegen Schimmel.",
+   "coach": [
+    "Alles richtig. Die Zuordnungen sind sauber begründet, die 20 % stimmen, und du trennst klar zwischen „weniger gespart“ und „nichts gespart“. Auch rückwärts hast du richtig geschlossen: 100 % Rückprall heißt Verbrauch wie vorher.\n\nDie Grenzen von Effizienz und Suffizienz hast du gezeigt. Es fehlt nur noch die **Konsistenz**:\n\nDas Haus heizt jetzt komplett mit Sonnenwärme und Windstrom. Ein Bewohner sagt: „Damit ist unser Heizen für die Umwelt kein Problem mehr, wir können so viel verbrauchen, wie wir wollen.“\n\n**Was stimmt daran nicht? Erkläre, wo dieser Weg an Grenzen stößt.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.8,
+    "learner": 6.4
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Daran stimmt nicht, dass Sonnen- und Windenergie zwar erneuerbar sind, die Anlagen, um sie zu nutzen, aber nicht kostenlos für die Umwelt. Für Solarkollektoren, Windräder, Leitungen und Speicher braucht man Material und Energie bei der Herstellung, außerdem Flächen, und Windräder können z. B. Vögel oder die Landschaft beeinträchtigen.\n\nAuch die Menge an Ökostrom ist begrenzt, vor allem im Winter, wenn man viel heizt und wenig Sonne da ist oder gerade kein Wind weht. Verbraucht das Haus mehr, fehlt der Strom woanders, und dort muss dann vielleicht ein Gaskraftwerk einspringen.\n\nKonsistenz ändert also die Art der Energie, aber nicht, dass man auf die Menge achten muss. Deshalb ist es sinnvoll, sie mit Effizienz (Dämmung) und Suffizienz (nicht unnötig heizen) zu verbinden.",
+   "coach": [
+    "Stark, das war der fehlende Baustein. Du hast gleich zwei Grenzen der Konsistenz gezeigt: Die Anlagen brauchen selbst Material, Energie und Fläche, und der Ökostrom ist begrenzt, gerade im Winter. Auch dein Schluss stimmt, dass man die drei Wege verbinden sollte.\n\n**Nach meiner Einschätzung beherrschst du „Effizienz, Suffizienz und Konsistenz unterscheiden“, und das ist jetzt gespeichert.** Du hast die Maßnahmen begründet zugeordnet, den Rückprall-Effekt vorwärts und rückwärts angewendet und Grenzen erklärt.\n\nIn dieser Einheit ist gerade **1 Lernkarte** fällig. Danach wäre als nächstes Thema **„Ein Nachhaltigkeitsziel prüfbar machen“** dran.\n\nMöchtest du so weitermachen, also erst die Karte und dann das neue Thema, oder hast du noch Fragen zu diesem Ziel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karte ist jetzt in der Kartenansicht bereit. Beantworte und bewerte sie dort, und schreib danach einfach **„weiter“**. Dann geht es mit „Ein Nachhaltigkeitsziel prüfbar machen“ los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-e2",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 81,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ein Nachhaltigkeitsziel prüfbar machen**\n\nIm letzten Ziel ging es um Wege zu nachhaltigem Wirtschaften. Jetzt geht es darum, wie man nachprüfen kann, ob man damit angekommen ist.\n\nDie Regierung eines erfundenen Modelllands sagt: **„Getränkeverpackungen sollen nachhaltiger werden.“** Einige Jahre später meint die eine Seite, das sei gelungen, die andere bestreitet es.\n\n**Was müsste in dem Ziel stehen, damit man den Streit entscheiden kann? Und was könnte der Staat tun, um es zu erreichen?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d36664f5-1dc2-5e4b-bda0-0a288407d2af",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d36664f5-1dc2-5e4b-bda0-0a288407d2af",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d36664f5-1dc2-5e4b-bda0-0a288407d2af",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 24,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann bis zum nächsten Mal. Heute hast du „Effizienz, Suffizienz und Konsistenz unterscheiden“ abgeschlossen, das war gute Arbeit.\n\nWenn du weitermachen möchtest und diese Lernsitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach noch einmal „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d36664f5-1dc2-5e4b-bda0-0a288407d2af",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 25,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ein Nachhaltigkeitsziel prüfbar machen\n\nDie Regierung von Modellland sagt: **„Getränkeverpackungen sollen nachhaltiger werden.“** Einige Jahre später behauptet eine Seite, das sei gelungen, und die andere bestreitet es. Entscheiden lässt sich der Streit nicht, weil der Maßstab fehlt.\n\n**Deine erste Idee:** Was müsste die Regierung festlegen, damit später jeder nachprüfen kann, ob das Ziel erreicht wurde?\n\nEin Versuch in Stichworten reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Falls du an dem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, denn frühere Gespräche sehe ich hier nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d36664f5-1dc2-5e4b-bda0-0a288407d2af",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d36664f5-1dc2-5e4b-bda0-0a288407d2af",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Regierung müsste eine messbare Größe festlegen, zum Beispiel den Anteil der Mehrwegverpackungen oder die Recyclingquote, dazu den heutigen Ausgangswert, einen Zielwert und ein Jahr, bis zu dem er erreicht sein soll. Außerdem sollte klar sein, wer das misst und mit welchen Daten.",
+   "coach": [
+    "Das ist ein starker Anfang. Du hast alle vier Angaben genannt: **Kennzahl, Ausgangswert, Zielwert und Frist**. Auch dein Zusatz, wer mit welchen Daten misst, ist sinnvoll, denn sonst geht der Streit bei den Zahlen weiter.\n\nMehrwegquote und Recyclingquote messen allerdings Verschiedenes. Welche Kennzahl passt, hängt davon ab, was die Regierung mit „nachhaltiger“ meint.\n\nWende das jetzt auf einen neuen Fall an und ordne auch eine Maßnahme zu:\n\n### Das Wasser unter den Feldern\n\nIn einer erfundenen Modellregion pumpen Gemüsebetriebe Grundwasser auf ihre Felder. Im Jahr 2026 waren es zusammen 30 Millionen Kubikmeter. Der Regen füllt jedes Jahr nur 24 Millionen Kubikmeter nach. Sonst entnimmt niemand Grundwasser. Die Regionalregierung sagt: „Wir wollen das Grundwasser nachhaltig nutzen.“ Zwei Maßnahmen stehen zur Wahl:\n\n- **Entgelt:** Jeder Betrieb zahlt 10 Cent für jeden Kubikmeter Grundwasser, den er pumpt.\n- **Pauschale:** Jeder Betrieb zahlt 500 Euro im Jahr, egal wie viel er pumpt.\n\n**a)** Mache aus dem Satz der Regierung ein prüfbares Ziel mit Kennzahl, Ausgangswert, Zielwert und Frist. Begründe deinen Zielwert mit den Angaben. Die Frist legst du selbst fest.\n\n**b)** Entscheide, welche Maßnahme besser zu deiner Kennzahl passt. Begründe mit einer Wirkungskette.\n\n**c)** Der Verband der Betriebe schlägt ein anderes Ziel vor: „Bis 2031 sollen 80 % der Betriebe Tropfschläuche nutzen.“ Tropfschläuche bringen das Wasser sparsam direkt an die Pflanze. Nenne die Angabe, die in diesem Ziel fehlt. Erkläre dann, wie das Ziel erreicht werden kann, obwohl der Grundwasservorrat weiter schrumpft.\n\n**d)** Ein Antrag lautet: „Betriebe und Anwohner sollen über Zielwert und Maßnahme mitentscheiden.“ Beurteile ihn. Nenne den stärksten Grund dafür und den stärksten Grund dagegen und begründe, was für dich schwerer wiegt.\n\nStichworte oder kurze Sätze genügen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d36664f5-1dc2-5e4b-bda0-0a288407d2af",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Kennzahl: Grundwasser, das alle Betriebe zusammen pro Jahr pumpen (in Mio. m³)\n- Ausgangswert: 30 Mio. m³ (2026)\n- Zielwert: höchstens 24 Mio. m³ pro Jahr\n- Frist: ab 2031\n\nBegründung: Nur 24 Mio. m³ werden nachgefüllt, und sonst entnimmt niemand etwas. Aktuell schrumpft der Vorrat um 30 − 24 = 6 Mio. m³ im Jahr. Die Entnahme muss also um 6/30 = 20 % sinken. Damit schrumpft er nicht weiter, er füllt sich aber auch nicht wieder auf.\n\n**b)** Das Entgelt passt besser. Wirkungskette: Jeder gepumpte Kubikmeter kostet 10 Cent → Wasser sparen lohnt sich → die Betriebe bewässern gezielter, nutzen sparsamere Technik oder bauen weniger durstiges Gemüse an → die Entnahme sinkt.\n\nDie Pauschale bleibt bei 500 Euro, egal wie viel man pumpt. Ein zusätzlicher Kubikmeter kostet durch sie nichts, also gibt sie keinen Anreiz zum Sparen. Ob 10 Cent aber reichen, um auf 24 Mio. zu kommen, weiß man nicht. Das müsste man mit Wasserzählern nachprüfen und den Satz notfalls erhöhen.\n\n**c)** Es fehlt der Ausgangswert: Wie viel Prozent der Betriebe nutzen heute schon Tropfschläuche? Außerdem misst die Kennzahl nicht die Wassermenge.\n\nDas Ziel kann erreicht sein, obwohl der Vorrat schrumpft: 80 % der Betriebe nutzen Tropfschläuche, bauen aber mit dem gesparten Wasser mehr Fläche an. Dann pumpen sie zum Beispiel immer noch 27 Mio. m³, und der Vorrat sinkt um 3 Mio. m³ im Jahr. Es könnte auch sein, dass die 20 % ohne Tropfschläuche die großen Betriebe mit dem meisten Verbrauch sind.\n\n**d)**\n- Stärkster Grund dafür: Die Betroffenen tragen die Folgen (Kosten für die Betriebe, Wasservorrat für die Anwohner). Wenn sie mitentscheiden, akzeptieren sie die Regel eher und bringen Wissen über die Lage vor Ort ein.\n- Stärkster Grund dagegen: Die Betriebe haben ein eigenes Interesse an einem lockeren Zielwert und könnten eine wirksame Maßnahme verwässern oder verzögern.\n\nMein Urteil: Ich würde dem Antrag nur teilweise zustimmen. Über die Maßnahme und die Übergangszeit sollen beide mitentscheiden. Die Obergrenze von 24 Mio. m³ sollte aber nicht verhandelbar sein, weil sonst der Vorrat weiter schrumpft. Beim Zielwert wiegt für mich also der Grund dagegen schwerer, bei der Maßnahme der Grund dafür.",
+   "coach": [
+    "Alle vier Teile sind schlüssig gelöst. **„Ein Nachhaltigkeitsziel prüfbar machen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Dein Ziel hat alle vier Angaben, und du begründest die Obergrenze mit der Nachfüllmenge. Du hast auch richtig erkannt, dass 24 Mio. m³ den Verlust nur stoppen und den Vorrat nicht wieder auffüllen.\n- **b)** Entscheidend ist dein Punkt, dass beim Entgelt jeder gesparte Kubikmeter Geld spart und bei der Pauschale nicht. Gut ist auch dein Vorbehalt, ob 10 Cent ausreichen.\n- **c)** Du hast den fehlenden Ausgangswert gefunden. Du hast außerdem gezeigt, dass die Schlauchquote erfüllt sein kann, während weiter zu viel gepumpt wird.\n- **d)** Du wägst ab und trennst sinnvoll zwischen der Obergrenze und dem Weg dorthin.\n\nAls Nächstes ist die Abschlussaufgabe dieser Einheit vorgeschlagen, **„Rechenzentren in Modellland: Wohin geht der Strom?“**. Sie läuft wie eine kleine Klausur: Du bearbeitest sie allein und gibst einmal vollständig ab.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum jetzigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d36664f5-1dc2-5e4b-bda0-0a288407d2af",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d36664f5-1dc2-5e4b-bda0-0a288407d2af",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rechenzentren in Modellland: Wohin geht der Strom?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen einmal ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\nRechenzentren sind Gebäude mit vielen Computern. Sie erledigen Rechenaufträge, zum Beispiel für Videos oder Suchanfragen. Dafür brauchen sie Strom. Eine Gigawattstunde (GWh) sind 1 000 000 Kilowattstunden (kWh).\n\n### Material: Der Plan der Betreiber\n\nDie Betreiber der Rechenzentren schreiben: „Mit unserem Effizienzplan schonen wir die Umwelt. Ausgediente Computer lassen wir zerlegen, und ihre Metalle stecken später in neuen Geräten. Neue Prozessoren erledigen denselben Rechenauftrag mit weniger Strom. Außerdem startet auf unseren Videoseiten nach einem Video nicht mehr von selbst das nächste. Viele Menschen schauen dann weniger Videos.“\n\n### Material: Das Rechenzentrum Datenhain\n\n| | 2024 | 2026 |\n|---|---|---|\n| Strom je Auftrag in kWh | 0,10 | 0,06 |\n| Aufträge im Jahr in Millionen | 200 | 280 |\n\nIm Jahr 2025 hat Datenhain neue Prozessoren eingebaut und danach den Preis je Auftrag gesenkt. Alle anderen Bedingungen blieben gleich. Der Strom für die Aufträge kostet Datenhain im Jahr nun weniger als früher. Vom gesparten Geld hat Datenhain eine Leuchtwand gekauft, die Tag und Nacht läuft. Ihr Strom ist in der Tabelle nicht enthalten.\n\n### Material: Alle Rechenzentren in Modellland zusammen\n\n| | 2021 | 2026 |\n|---|---|---|\n| Gesamter Strom, auf die Aufträge umgelegt, in kWh je Auftrag | 0,08 | 0,06 |\n| gesamter Strom im Jahr in GWh | 400 | 600 |\n| davon aus Kohle und Gas in GWh | 200 | 300 |\n\nIm Modell entstehen je Kilowattstunde aus Kohle oder Gas in allen Jahren gleich viele Treibhausgase. Beim übrigen Strom entstehen keine.\n\nDie Sprecherin der Rechenzentren sagt: „Wir brauchen je Auftrag 25 % weniger Strom als 2021. Also belasten wir das Klima heute weniger als damals.“\n\nDie Regierung sagt: „Alle Rechenzentren zusammen sollen das Klima weniger belasten.“ Sie denkt an zwei Maßnahmen:\n\n- **Abgabe:** Rechenzentren zahlen dem Staat 5 Cent für jede Kilowattstunde Strom aus Kohle oder Gas.\n- **Zuschuss:** Kauft ein Rechenzentrum sparsamere Prozessoren, bezahlt der Staat ein Viertel der Kosten.\n\n---\n\n### Aufgaben\n\n**A.** Der Plan der Betreiber enthält drei Vorhaben. Nenne sie und ordne jedes der Effizienz, der Konsistenz oder der Suffizienz zu. Begründe jede Zuordnung damit, was sich durch das Vorhaben ändert. Nenne außerdem eine Grenze des Vorhabens, das du der Konsistenz zuordnest.\n\n**B.** Die neuen Prozessoren haben bei Datenhain auf zwei Wegen zusätzlichen Stromverbrauch ausgelöst. Erkläre beide Wege Schritt für Schritt. Gib an, welcher ein direkter und welcher ein indirekter Rückprall-Effekt ist. Berechne dann, ab welchem Jahresverbrauch der Leuchtwand die ganze Einsparung aufgezehrt wäre, die die Tabelle für 2026 gegenüber 2024 zeigt. Entscheide, ob das Material zeigt, dass es so weit gekommen ist, und begründe deine Antwort.\n\n**C.** Erschließe aus der Tabelle für ganz Modellland, wie viele Aufträge die Rechenzentren im Jahr 2021 und im Jahr 2026 erledigt haben. Beurteile dann die Behauptung der Sprecherin. Sag, was daran stimmt, und erkläre, warum ihr Schluss trotzdem richtig oder falsch ist.\n\n**D.** Mache aus dem Satz der Regierung ein prüfbares Ziel mit Kennzahl, Ausgangswert aus dem Jahr 2026, Zielwert und Frist. Wähle es so, dass im Modell sicher weniger Treibhausgase entstehen als 2026, wenn das Ziel erreicht ist. Zielwert und Frist legst du selbst fest. Ordne deinem Ziel eine der beiden Maßnahmen zu. Begründe mit einer Wirkungskette aus mindestens zwei Schritten, wie sie deine Kennzahl verbessern kann. Nenne zum Schluss einen Einwand gegen diese Maßnahme."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "65a91bf0-8d83-5ce4-b0ef-e8d9c0c8768f",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "65a91bf0-8d83-5ce4-b0ef-e8d9c0c8768f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "65a91bf0-8d83-5ce4-b0ef-e8d9c0c8768f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Drei Vorhaben**\n- **Computer zerlegen und Metalle wiederverwenden: Konsistenz.** Es ändert sich die Art des Stoffstroms: Metalle werden nicht zu Abfall, sondern bleiben im Kreislauf.\n- **Neue Prozessoren: Effizienz.** Derselbe Rechenauftrag braucht weniger Strom.\n- **Kein automatischer Start des nächsten Videos: Suffizienz.** Es wird weniger nachgefragt, weil die Menschen weniger Videos schauen.\n\nGrenze der Konsistenz: Zerlegen und Aufbereiten brauchen selbst Energie, und nicht alle Metalle lassen sich vollständig zurückgewinnen. Es braucht also weiter neue Rohstoffe.\n\n**B. Datenhain**\n- **Direkter Rückprall:** neue Prozessoren → weniger Strom je Auftrag → Auftrag wird billiger, Datenhain senkt den Preis → mehr Nachfrage nach genau dieser Leistung (200 auf 280 Mio. Aufträge) → dafür wird zusätzlicher Strom gebraucht. Weil alles andere gleich blieb, lässt sich der Anstieg auf den Preis zurückführen.\n- **Indirekter Rückprall:** neue Prozessoren → Stromkosten sinken → Datenhain kauft vom gesparten Geld die Leuchtwand → Strom wird für etwas anderes zusätzlich verbraucht.\n\nRechnung:\n- 2024: 0,10 kWh · 200 Mio. = 20 Mio. kWh = 20 GWh\n- 2026: 0,06 kWh · 280 Mio. = 16,8 Mio. kWh = 16,8 GWh\n- Einsparung: 3,2 GWh\n\nDie Einsparung wäre ganz aufgezehrt, wenn die Leuchtwand **3,2 GWh (3 200 000 kWh) im Jahr** verbraucht. Bei mehr als 3,2 GWh wäre der Gesamtverbrauch höher als 2024.\n\nDas Material zeigt nicht, dass es so weit gekommen ist, denn der Verbrauch der Leuchtwand wird nirgends genannt. Man weiß nur, dass sie Tag und Nacht läuft.\n\n**C. Ganz Modellland**\n- 2021: 400 000 000 kWh : 0,08 = 5 Mrd. Aufträge\n- 2026: 600 000 000 kWh : 0,06 = 10 Mrd. Aufträge\n\nRichtig ist, dass je Auftrag 25 % weniger Strom gebraucht wird (0,02 : 0,08 = 25 %). Der Schluss ist aber **falsch**: Die Zahl der Aufträge hat sich verdoppelt, deshalb stieg der Gesamtstrom von 400 auf 600 GWh. Der Strom aus Kohle und Gas stieg von 200 auf 300 GWh, also um 50 %. Da je kWh gleich viele Treibhausgase entstehen, belasten die Rechenzentren das Klima heute um 50 % mehr als 2021.\n\n**D. Prüfbares Ziel**\n- Kennzahl: Strom aus Kohle und Gas, den alle Rechenzentren zusammen im Jahr verbrauchen (in GWh)\n- Ausgangswert: 300 GWh (2026)\n- Zielwert: höchstens 210 GWh im Jahr (30 % weniger)\n- Frist: ab 2032\n\nIst das erreicht, entstehen im Modell sicher weniger Treibhausgase als 2026, weil nur der Kohle- und Gasstrom welche verursacht.\n\nMaßnahme: **die Abgabe.** Wirkungskette: Jede kWh aus Kohle oder Gas wird um 5 Cent teurer → für die Rechenzentren lohnt es sich, auf anderen Strom umzusteigen und Strom zu sparen → der Verbrauch von Kohle- und Gasstrom sinkt. Wenn sie die Kosten an die Kunden weitergeben, werden außerdem Aufträge teurer, die Nachfrage wächst weniger und es wird weniger Strom gebraucht.\n\nDer Zuschuss passt schlechter, weil sparsamere Prozessoren wie bei Datenhain zu mehr Aufträgen führen können.\n\nEinwand gegen die Abgabe: Rechenzentren könnten Aufträge ins Ausland verlagern. Dann sinkt die Zahl in Modellland, aber die Treibhausgase entstehen nur woanders.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nNach meiner Bewertung ist **„Rechenzentren in Modellland“** damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was gezeigt ist |\n|---|---|---|\n| **A** | 3 / 3 | Alle drei Vorhaben sind richtig zugeordnet und mit der jeweiligen Änderung begründet. Die Grenze der Konsistenz (Energiebedarf, unvollständige Rückgewinnung) ist treffend. |\n| **B** | 3 / 3 | Du erklärst den direkten und den indirekten Rückprall-Effekt Schritt für Schritt, berechnest die Schwelle von 3,2 GWh und erkennst, dass der Verbrauch der Leuchtwand fehlt. |\n| **C** | 3 / 3 | 5 und 10 Milliarden Aufträge stimmen. Du widerlegst den Schluss mit dem Strom aus Kohle und Gas (plus 50 %), auf den es für das Klima ankommt. |\n| **D** | 3 / 3 | Dein Ziel hat alle vier Angaben und bedeutet sicher weniger Treibhausgase. Dazu kommen eine Wirkungskette und ein passender Einwand. |\n\n**Zum Vergleich mit der Musterlösung** (zwei Ergänzungen, ohne Abzug):\n- **Zu C:** Ob die vielen neuen Aufträge selbst ein Rückprall-Effekt sind, lässt sich aus den Zahlen nicht ablesen. Sie können auch andere Gründe haben.\n- **Zu D:** Deine Kennzahl ist besser als der gesamte Strom. Der könnte nämlich von 600 auf 480 GWh sinken, während der Strom aus Kohle und Gas auf 320 GWh steigt. Auch der Zuschuss wäre mit einer begründeten Wirkungskette voll gewertet worden.\n\nAls Nächstes ist **„Umweltpolitische Instrumente vergleichen“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "65a91bf0-8d83-5ce4-b0ef-e8d9c0c8768f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "65a91bf0-8d83-5ce4-b0ef-e8d9c0c8768f",
+      "expectedStateVersion": 85,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "65a91bf0-8d83-5ce4-b0ef-e8d9c0c8768f",
+      "savedMastery": 1,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 15.2
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Umweltpolitische Instrumente vergleichen\n\nVorhin ging es darum, ein Ziel prüfbar zu machen und eine passende Maßnahme zuzuordnen. Jetzt vergleichst du die Instrumente selbst.\n\n**Der Fall (erfundene Zahlen):** In Modellland stoßen eine Glashütte und eine Papierfabrik je 1 000 Tonnen CO₂ im Jahr aus. Künftig sollen es zusammen nur noch 1 200 Tonnen sein. Eine Tonne zu vermeiden kostet die Glashütte 100 Euro und die Papierfabrik 30 Euro. Jede kann höchstens 800 Tonnen vermeiden.\n\nDer Staat überlegt: **Jeder Betrieb darf nur noch 600 Tonnen ausstoßen.**\n\n**Deine erste Idee:** Erreicht diese Vorschrift das Ziel günstig? Und wie ginge es vielleicht billiger?\n\nEine grobe Rechnung oder ein paar Stichworte reichen. Wenn dir Steuern, Subventionen oder Emissionszertifikate noch neu sind, erkläre ich sie dir zuerst an diesem Fall."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "625b61ec-8561-5179-b59e-d3742b19c0e2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.6
+   }
+  }
+ ]
+}

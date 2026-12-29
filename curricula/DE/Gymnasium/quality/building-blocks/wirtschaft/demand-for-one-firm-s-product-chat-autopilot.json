@@ -1,0 +1,817 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "433d843b-25d5-5a26-9d45-35cbc0325f2d",
+ "label": "demand-for-one-firm-s-product",
+ "title": "Die Nachfrage bei einem einzelnen Anbieter",
+ "taskId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+ "contentSha256": "sha256:b3fc1642166a7e7e88785d28b8d451bc41eaf7b451a9691205cd342de5cc9859",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment demand-for-one-firm-s-product: 2 learner message(s) before the hand-in",
+  "pause Die Nachfrage bei einem einzelnen Anbieter: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:3530a6ddda804ca9ca35be9a21607e61e3e601595521917d1ce479c84f03a76c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "frei",
+  "focus": "Erweiterungen ohne festes Halbjahr",
+  "blocks": 39,
+  "sequence": [
+   "what-each-party-owes",
+   "making-a-legal-claim",
+   "what-makes-an-act-a-criminal-offence",
+   "choosing-a-sentence",
+   "merchants-trading-names-and-the-commercial-register",
+   "when-a-business-cannot-pay-its-bills",
+   "strategic-decisions",
+   "decisions-under-risk",
+   "sorting-money-in-the-mind",
+   "other-influences-on-demand",
+   "demand-for-one-firm-s-product",
+   "setting-prices-with-market-power",
+   "sharing-out-working-hours",
+   "workforce-planning-and-development",
+   "organising-production",
+   "developing-new-products",
+   "spreading-investment-risk",
+   "hedging-and-speculation",
+   "economics-in-stories",
+   "making-a-recommendation",
+   "the-rise-and-fall-of-a-trading-centre",
+   "how-goods-acquire-new-meanings",
+   "when-a-sale-goes-wrong",
+   "judging-a-legal-rule",
+   "business-strategy",
+   "leadership-and-organisational-culture",
+   "responsible-purchasing",
+   "economic-leverage",
+   "alternative-economic-systems",
+   "how-rules-shape-behaviour",
+   "inflation-and-unemployment",
+   "nudges",
+   "making-production-leaner",
+   "sustainable-investing",
+   "supervising-digital-financial-services",
+   "resource-wealth-and-low-incomes",
+   "small-loans",
+   "who-benefits-from-a-development-strategy",
+   "data-and-artificial-intelligence-in-business"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 381,
+  "conversations": 78,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-frei/autopilot/walk-autopilot-transcript-381.json",
+   "finalSha256": "sha256:2dea126fed19550062e3e9dbcc6faeafd52a88d2e3ab4815abf08e8d1e6ac2e2",
+   "sha256": "sha256:cd7e837905e59f5a7d7ea77bd5d1d3647ed76083d180c5a23ca02831ee7c4441",
+   "bytes": 1549730,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 112,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 113,
+   "firstGoalId": "8820a8d9-605a-565b-bc13-1961a4df60ed",
+   "chosenBy": "backend",
+   "startedInTurn": 112
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8820a8d9-605a-565b-bc13-1961a4df60ed",
+     "completed": true,
+     "turn": 114,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 117,
+   "conversation": 21,
+   "stoppedAtGoalId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 118,
+   "newLearningSession": true,
+   "resumedAtGoalId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:56c9e00fccbf882b0ef1cde9bfb4bd8450d88c8ae0a4bec62ce6ba1cf00a9432",
+    "rubricRevision": "sha256:d4a4b77b250ada1e223cb776096eb938a8304d390240246306ee703c79cfc9e1",
+    "fingerprint": "sha256:b3e85e6fbf0a2d9c73228cec07f76ac7a70d2ca293c43548351492aae14d18a1",
+    "passedAt": "2026-12-28T23:18:22.808155Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 116,
+   "taskCoverage": 1,
+   "handedInTurn": 119,
+   "evaluatedInTurn": 119,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 119,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 119,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:56c9e00fccbf882b0ef1cde9bfb4bd8450d88c8ae0a4bec62ce6ba1cf00a9432",
+    "rubricRevision": "sha256:d4a4b77b250ada1e223cb776096eb938a8304d390240246306ee703c79cfc9e1",
+    "fingerprint": "sha256:b3e85e6fbf0a2d9c73228cec07f76ac7a70d2ca293c43548351492aae14d18a1",
+    "passedAt": "2026-12-28T23:18:22.808155Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "646c5663-bf14-5b4a-893e-be01df701d54",
+   "toTitle": "Gewinn bei einheitlichen und getrennten Preisen vergleichen",
+   "to": {
+    "block": "setting-prices-with-market-power",
+    "unitId": "c52fa90c-883f-51bd-9e42-d8629b63ca07"
+   },
+   "turn": 119,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 112,
+   "goalId": "8820a8d9-605a-565b-bc13-1961a4df60ed",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 116,
+   "goalId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 20
+  },
+  {
+   "turn": 119,
+   "goalId": "646c5663-bf14-5b4a-893e-be01df701d54",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:16:06.318Z",
+   "endedAt": "2026-12-28T23:17:29.834Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:17:30.929Z",
+   "endedAt": "2026-12-28T23:18:30.462Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8820a8d9-605a-565b-bc13-1961a4df60ed": "Die Preis-Absatz-Kurve eines einzelnen Anbieters zeichnen und erklären",
+  "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2": "Haarschnitte in Modellstadt",
+  "646c5663-bf14-5b4a-893e-be01df701d54": "Gewinn bei einheitlichen und getrennten Preisen vergleichen",
+  "7c44a67a-5b89-5eb2-ae76-09945298d0ee": "Bus, Fahrrad und Fernreisen in der Modellregion",
+  "dd38e0c5-d77b-5893-815c-548ea2a84429": "Wirkungen flexibler Arbeitszeitmodelle analysieren",
+  "adb8664a-8185-5ec6-a99f-db779d31aa37": "Lernkarten - Absatz und Wettbewerbsstrategien"
+ },
+ "cost": {
+  "coachUsd": 0.6149,
+  "learnerUsd": 0.0933,
+  "totalUsd": 0.7082
+ },
+ "startedAt": "2026-12-28T23:16:06.318Z",
+ "finishedAt": "2026-12-28T23:18:30.462Z",
+ "transcript": [
+  {
+   "index": 112,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Nordstadt**\n\nPreisänderung der Monatskarte: 10 / 50 = **+20 %**\n\n- Leihradfahrten: 3.000 / 20.000 = +15 %, also 15 % / 20 % = **+0,75**. Sie sind ein **Substitut**: Weil der Bus teurer ist, steigen manche Leute aufs Leihrad um und fahren die Strecke damit statt mit dem Bus.\n- Fahrradboxen: −40 / 400 = −10 %, also −10 % / 20 % = **−0,5**. Sie sind ein **Komplement**: Die Box wird zusammen mit dem Bus genutzt (Rad am Stadtrand abstellen, mit dem Bus weiter). Wer wegen des Preises nicht mehr Bus fährt, braucht auch die Box nicht mehr.\n\nDie 0,75 sagt **nicht**, wie die Busfahrten auf den Leihradpreis reagieren. Sie misst nur die Richtung \"Buspreis ändert sich, Leihradmenge reagiert\". Umgekehrt kann die Reaktion ganz anders stark sein, zum Beispiel wenn es viel mehr Busfahrten als Leihradfahrten gibt. Dafür bräuchte man eigene Daten.\n\n**B. Haushalt Sommer**\n\nEinkommensänderung: 250 / 2.500 = **+10 %**\n\n- Busfahrten: −16 / 200 = −8 %, also −8 % / 10 % = **−0,8**, ein **inferiores** Gut. Möglicher Grund: Mit mehr Geld fährt der Haushalt öfter Auto oder Taxi.\n- Übernachtungen: 2 / 8 = +25 %, also 25 % / 10 % = **2,5**, ein **normales** Gut. Möglicher Grund: Fernreisen sind verzichtbar, und man gönnt sie sich erst, wenn Geld übrig ist.\n\nDass der Haushalt häufiger auf Fernreise geht, belegt die Tabelle **nicht**. Sie zählt Übernachtungen, nicht Reisen. Er kann genauso oft fahren und nur länger bleiben, etwa einmal 10 statt 8 Nächte.\n\n**C. Südstadt und Weststadt**\n\nWenn sich nur der Buspreis ändert, gilt: Leihräder = 0,75 · Preisänderung und Boxen = −0,5 · Preisänderung. Die beiden Mengen müssen sich also in entgegengesetzte Richtungen ändern.\n\n- **Südstadt:** Aus den Leihrädern folgt −6 % / 0,75 = −8 %. Probe mit den Boxen: −0,5 · (−8 %) = +4 %. Das passt. Die Aussage kann stimmen, die Monatskarte ist dann um **8 % billiger** geworden.\n- **Weststadt:** Aus den Leihrädern folgt +6 % / 0,75 = +8 %. Dann müssten die Boxen um −0,5 · 8 % = −4 % sinken. Sie sind aber um 4 % gestiegen. Die Höhe stimmt, die Richtung nicht. Die Aussage **passt nicht**, es muss sich noch etwas anderes geändert haben.\n\n**D. Oststadt**\n\nDie 12 % setzen sich (näherungsweise addiert) aus zwei Wirkungen zusammen:\n\n12 % = Wirkung des Buspreises (+10 %) + Einkommenselastizität · 5 %\n\nNächstes Jahr bleibt nur die Wirkung des Buspreises, also 12 % − Einkommenselastizität · 5 %.\n\n- **Normales Gut** (Elastizität positiv): Das höhere Einkommen hat einen Teil der 12 % verursacht. Ohne diesen Teil liegt die Änderung **unter +12 %**. Beispiel: Bei einer Elastizität von 1 wären es 12 − 5 = 7 %.\n- **Inferiores Gut** (Elastizität negativ): Das höhere Einkommen hat den Anstieg gebremst. Ohne diese Bremse liegt die Änderung **über +12 %**. Beispiel: Bei −1 wären es 12 + 5 = 17 %.\n\nDie Daten tragen den Schluss der Planerin also **nicht**. Sie schreibt alles dem Buspreis zu, obwohl sich auch das Einkommen geändert hat. Recht hätte sie nur, wenn die Einkommenselastizität genau 0 wäre, und das zeigen die Daten nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Zum Bestehen waren 10 nötig. Die Prüfung „Bus, Fahrrad und Fernreisen in der Modellregion“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Nordstadt | 3 / 3 | 0,75 (Substitut) und −0,5 (Komplement), beide mit dem Verhalten der Menschen begründet. Du hast auch erkannt, dass 0,75 nichts über die umgekehrte Richtung aussagt. |\n| **B** Haushalt Sommer | 3 / 3 | −0,8 (inferior) und 2,5 (normal) mit passenden Gründen. Übernachtungen hast du sauber von Reisen unterschieden. |\n| **C** Süd- und Weststadt | 3 / 3 | Beide Mengen gegeneinander geprüft: Südstadt passt mit 8 % billigerer Monatskarte, Weststadt passt nicht. |\n| **D** Oststadt | 3 / 3 | Beide Fälle richtig: beim normalen Gut unter +12 %, beim inferioren darüber. Du hast klar gesagt, dass die Daten den Schluss nicht tragen. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Für die umgekehrte Frage bräuchte man genau die Kreuzpreiselastizität der Busfahrten zum Leihradpreis.\n- **C:** In Weststadt genügen schon die Vorzeichen: Mehr Leihradfahrten verlangen einen teureren Bus, mehr Boxen einen billigeren. Es muss sich also noch etwas anderes geändert haben.\n- **D:** Die Musterlösung argumentiert allein über die Richtung des Einkommenseffekts. Deine Zahlenbeispiele veranschaulichen das gut, als Näherung, wie du selbst angemerkt hast.\n\nAls Nächstes käme **„Die Preis-Absatz-Kurve eines einzelnen Anbieters zeichnen und erklären“**.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7c44a67a-5b89-5eb2-ae76-09945298d0ee",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7c44a67a-5b89-5eb2-ae76-09945298d0ee",
+      "expectedStateVersion": 59,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7c44a67a-5b89-5eb2-ae76-09945298d0ee",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8820a8d9-605a-565b-bc13-1961a4df60ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8820a8d9-605a-565b-bc13-1961a4df60ed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 14.8
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Preis-Absatz-Kurve eines einzelnen Anbieters zeichnen und erklären\n\n**Worum es geht:** Die Preis-Absatz-Kurve zeigt, wie viel *ein* Anbieter bei jedem eigenen Preis verkauft, **solange die anderen ihre Preise nicht ändern**. Du sollst sie zeichnen, ihren Verlauf mit den Marktbedingungen erklären und sie von der Gesamtnachfrage unterscheiden.\n\nWas du in früheren Gesprächen dazu gemacht hast, sehe ich nicht. Hast du schon etwas davon gelöst, und wenn ja, was? Und hier ist eine Aufgabe, die alles verbindet:\n\n### Die Suppenbar in der Mittagspause\n\nIn einer erfundenen Großstadt verkaufen 40 kleine Lokale ein Mittagessen. Zusammen sind es 4 000 Essen am Tag. Die Gerichte sind ähnlich, aber nicht gleich. Alle anderen Lokale verlangen 8 Euro und bleiben dabei. Nur die Suppenbar probiert Preise aus:\n\n| Preis in Euro je Essen | 10 | 9 | 8 | 7 | 6 | 5 |\n|---|---|---|---|---|---|---|\n| Essen der Suppenbar je Tag | 10 | 60 | 70 | 80 | 130 | 180 |\n\n**a)** Zeichne die Preis-Absatz-Kurve der Suppenbar auf Papier. Beschreibe sie dann so, dass man sie nachzeichnen kann: beide Achsen mit Einheit, alle Punkte, den Verlauf und die Knicke.\n\n**b)** Gib den monopolistischen Bereich an. Erkläre für die Preise in diesem Bereich, darüber und darunter, warum die Kurve dort steil oder flach ist.\n\n**c)** Die Suppenbar erhöht ihren Preis allein von 8 auf 10 Euro. In allen Lokalen zusammen werden weiter 4 000 Essen verkauft. Der Koch sagt: „Unsere Kurve zeigt, dass jetzt 60 Menschen weniger mittags essen gehen.“ Erkläre seinen Denkfehler. Sag auch, was die Kurve der Gesamtnachfrage stattdessen zeigen würde.\n\n**d)** Jetzt rückwärts: Ein Jahr später verlangen die anderen Lokale immer noch 8 Euro. Die Suppenbar verkauft bei 8 Euro weiter 70 Essen, bei 9 Euro aber nur noch 30. Erschließe eine mögliche Ursache und erkläre, was sie für den Spielraum der Suppenbar bedeutet.\n\nSchick mir am besten ein Foto deiner Zeichnung zusammen mit deinen Antworten. Du kannst auch mit a) anfangen. Wenn dir das Thema noch neu ist oder du unsicher bist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8820a8d9-605a-565b-bc13-1961a4df60ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd38e0c5-d77b-5893-815c-548ea2a84429"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8820a8d9-605a-565b-bc13-1961a4df60ed",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "dd38e0c5-d77b-5893-815c-548ea2a84429"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8820a8d9-605a-565b-bc13-1961a4df60ed",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, dazu habe ich noch nichts gelöst. Ich versuche es direkt. Ein Foto schicke ich nicht, ich beschreibe meine Zeichnung.\n\n**a)** Waagerechte Achse: Menge der Suppenbar in Essen je Tag, von 0 bis 200. Senkrechte Achse: Preis in Euro je Essen, von 0 bis 10.\n\nPunkte (Menge | Preis): (10|10), (60|9), (70|8), (80|7), (130|6), (180|5), mit geraden Strecken verbunden. Die Kurve fällt von links oben nach rechts unten:\n- von 10 auf 9 Euro flach (+50 Essen je Euro)\n- von 9 auf 7 Euro steil (+10 Essen je Euro)\n- von 7 auf 5 Euro wieder flach (+50 Essen je Euro)\n\nDie Knicke liegen bei (60|9) und (80|7). Die Kurve ist also doppelt geknickt.\n\n**b)** Der monopolistische Bereich geht von 7 bis 9 Euro (60 bis 80 Essen).\n- **Darin steil:** Die Gerichte sind nicht gleich, und die Suppenbar hat Stammgäste, die zum Beispiel die Suppe, die Lage oder die Bedienung mögen. Bei kleinen Preisänderungen wechseln deshalb nur wenige.\n- **Über 9 Euro flach:** Der Preisabstand zu den 8 Euro der anderen wird so groß, dass viele zur Konkurrenz gehen.\n- **Unter 7 Euro flach:** Die Suppenbar ist so viel billiger, dass viele Gäste der anderen Lokale zu ihr kommen.\n\n**c)** Von 8 auf 10 Euro sinkt der Absatz der Suppenbar von 70 auf 10, also um 60 Essen. Die Kurve zeigt aber nur, was bei *diesem einen* Anbieter passiert. Die 60 Gäste gehen nicht unbedingt gar nicht mehr essen, sondern essen woanders, denn insgesamt sind es weiter 4 000 Essen.\n\nDie Gesamtnachfrage würde die Menge aller 40 Lokale zusammen zeigen, abhängig vom Preisniveau insgesamt. Hier hat sich nur ein Preis von 40 geändert, und die Gesamtmenge bleibt bei 4 000. Weniger Mittagessen wären erst zu erwarten, wenn alle Lokale teurer würden.\n\n**d)** Bei 9 Euro sind es jetzt 70 − 30 = 40 Essen weniger als bei 8 Euro, vorher waren es nur 10 weniger. Eine mögliche Ursache: Ein neues Lokal in der Nähe bietet sehr ähnliche Suppen für 8 Euro an, oder eine App macht den Vergleich leichter. Die Gäste reagieren dann empfindlicher auf einen Aufpreis.\n\nFür die Suppenbar heißt das, dass der obere Knick jetzt ungefähr bei 8 Euro liegt und der monopolistische Bereich nach oben weggefallen ist. Sie kann kaum noch mehr verlangen als die anderen, ohne viele Gäste zu verlieren. Ich bin nur unsicher, ob bei einem neuen Konkurrenten nicht auch der Absatz bei 8 Euro sinken müsste.",
+   "coach": [
+    "Stark, alles stimmt. **Das Lernziel „Die Preis-Absatz-Kurve eines einzelnen Anbieters zeichnen und erklären“ ist gemeistert und gespeichert.**\n\n- **a)** Achsen, Punkte, Steigungen und die Knicke bei (60|9) und (80|7) sind richtig. Deine Beschreibung reicht zum Nachzeichnen.\n- **b)** Du hast den Bereich von 7 bis 9 Euro richtig bestimmt und den Verlauf erklärt: innen Präferenzen, außen Wechsel zur oder von der Konkurrenz.\n- **c)** Der Denkfehler ist klar erklärt. Etwas schärfer formuliert: Die Gesamtnachfrage zeigt, wie viele Essen alle Lokale zusammen verkaufen, **wenn überall derselbe Preis gilt**.\n- **d)** Die Kette stimmt: leichterer Vergleich oder ähnlicherer Ersatz, dadurch stärkere Reaktion auf den Aufpreis und weniger Spielraum nach oben.\n\n**Zu deinem Zweifel:** Er ist berechtigt. Ein neues, sehr ähnliches Lokal für 8 Euro würde wahrscheinlich auch bei 8 Euro Gäste abziehen. Dort werden aber weiter 70 Essen verkauft. Deshalb passt die **Vergleichs-App** besser: Bei gleichem Preis gibt es keinen Preisvorteil zu entdecken, bei 9 Euro dagegen schon. Mit dem neuen Lokal bräuchtest du eine Zusatzannahme, die den Verlust bei 8 Euro ausgleicht.\n\nAls Nächstes ist **1 Lernkarte aus dieser Einheit fällig**. Danach kannst du zum Beispiel die Prüfung „Haarschnitte in Modellstadt“ zum selben Thema angehen oder mit „Gewinn bei einheitlichen und getrennten Preisen vergleichen“ weitermachen.\n\nWollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zur Kurve?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8820a8d9-605a-565b-bc13-1961a4df60ed",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8820a8d9-605a-565b-bc13-1961a4df60ed",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 12.2
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** aus dieser Einheit fällig. Übe sie direkt in der Kartenansicht und schreib mir danach „weiter“, dann machen wir mit dem nächsten Thema weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "adb8664a-8185-5ec6-a99f-db779d31aa37",
+      "practiceScopeId": "economics-extensions",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 61,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.4,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Haarschnitte in Modellstadt\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Du bearbeitest alle Teile allein und gibst sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe nichts. Zeichne für Teil A auf Papier und beschreibe die Zeichnung wie verlangt. Ein Foto kannst du zusätzlich mitschicken.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Material: Modellstadt\n\nIn Modellstadt gibt es 60 Friseursalons und viele Kunden. Kein Salon ist viel größer als die anderen. Die Salons unterscheiden sich in Stil, Lage und Team. In jedem Stadtteil liegen mehrere Salons. Die Preise hängen nur im Schaufenster. Der Salon Haargenau hat sieben Wochen lang Preise getestet. Außer den Preisen hat sich nichts geändert. Jeder Kunde lässt sich in einer Woche höchstens einmal die Haare schneiden.\n\n| Woche | Preis bei Haargenau in Euro | Preis in jedem anderen Salon in Euro | Haarschnitte bei Haargenau | Haarschnitte in allen 60 Salons zusammen |\n|---|---|---|---|---|\n| 1 | 30 | 30 | 90 | 6 000 |\n| 2 | 26 | 30 | 134 | 6 000 |\n| 3 | 34 | 30 | 82 | 6 000 |\n| 4 | 24 | 30 | 174 | 6 000 |\n| 5 | 28 | 30 | 94 | 6 000 |\n| 6 | 36 | 30 | 42 | 6 000 |\n| 7 | 36 | 36 | 81 | 5 400 |\n\n### Material: Modelldorf\n\nIn Modelldorf gibt es nur zwei Salons, Kammerton und Lockenwerk. Der nächste Ort ist weit entfernt. Beide verlangten 30 Euro und hatten je 90 Haarschnitte in der Woche. Dann senkte Kammerton den Preis auf 24 Euro und blieb dabei. In der ersten Woche danach hatte Kammerton 160 Haarschnitte, in der vierten Woche nur noch 95. Am Angebot von Kammerton hatte sich in dieser Zeit nichts geändert. Beide Salons zusammen hatten in jeder dieser vier Wochen 180 Haarschnitte.\n\n### Aufgaben\n\n**A.** Zeichne auf Papier die Preis-Absatz-Kurve von Haargenau für den Fall, dass alle anderen Salons 30 Euro verlangen. Beschreibe deine Zeichnung so, dass man sie nachzeichnen kann. Gib an, welche Größe mit welcher Einheit auf welcher Achse steht. Nenne alle Punkte mit Menge und Preis. Gib in deiner Beschreibung an, dass benachbarte Punkte mit geraden Strecken verbunden sind. Beschreibe, zwischen welchen Preisen die Kurve steil und wo sie flach ist. Gib außerdem an, welche Woche nicht zu dieser Kurve gehört, und begründe das.\n\n**B.** In den Wochen 6 und 7 verlangt Haargenau denselben Preis. Vergleiche beide Wochen mit Woche 1. Erkläre, was in Woche 6 vermutlich mit den Kunden geschieht, die Haargenau verliert, und warum der Salon in Woche 7 viel weniger Kunden verliert. Erkläre damit den Unterschied zwischen der Preis-Absatz-Kurve von Haargenau und der Gesamtnachfrage nach Haarschnitten. Nenne außerdem zwei Punkte der Gesamtnachfrage mit Menge und Preis.\n\n**C.** Die Inhaberin von Haargenau sagt: „Von 30 auf 34 Euro habe ich nur 8 Kunden verloren. Die Leute mögen eben meinen Salon. Erhöhe ich noch einmal um 4 Euro, verliere ich also wieder etwa 8 Kunden.“ Beurteile diese Schätzung. Nutze dazu die Daten und zwei Marktbedingungen: eine, die Kunden bei Haargenau hält, und eine, die ihnen das Wechseln leicht macht. Gib außerdem den monopolistischen Bereich von Haargenau als Preisspanne an.\n\n**D.** Welche Reaktion von Lockenwerk könnte die Entwicklung zwischen der ersten und der vierten Woche erklären? Begründe mit den Wochendaten, warum Lockenwerk dazu Anlass hätte. In Modellstadt senkt Haargenau den Preis von 30 auf 24 Euro. Berechne den durchschnittlichen Verlust je anderem Salon und Woche. Erkläre, warum ein Salon mit einem so kleinen Verlust weniger Anlass für eine Reaktion hat als Lockenwerk."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 63
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "646c5663-bf14-5b4a-893e-be01df701d54"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Die Prüfung „Haarschnitte in Modellstadt“ wird jetzt nicht bewertet. Du kannst sie beim nächsten Mal bearbeiten. Starte dafür am besten auf [skillpilot.com](https://skillpilot.com/) erneut „Lernen starten“, denn die aktuelle Lernsitzung gilt nur 24 Stunden.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Haarschnitte in Modellstadt\n\nDas ist eine Prüfungsaufgabe und läuft wie eine Klausur. Du bearbeitest alle Teile selbstständig und gibst sie **einmal vollständig** ab. Vorher gibt es keine Hinweise oder Rückmeldungen. Insgesamt sind **12 Punkte** möglich. Deine Zeichnung aus A kannst du als gut lesbares Foto hier hochladen.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Material: Modellstadt\n\nIn Modellstadt gibt es 60 Friseursalons und viele Kunden. Kein Salon ist viel größer als die anderen. Die Salons unterscheiden sich in Stil, Lage und Team. In jedem Stadtteil liegen mehrere Salons. Die Preise hängen nur im Schaufenster. Der Salon Haargenau hat sieben Wochen lang Preise getestet. Außer den Preisen hat sich nichts geändert. Jeder Kunde lässt sich in einer Woche höchstens einmal die Haare schneiden.\n\n| Woche | Preis bei Haargenau in Euro | Preis in jedem anderen Salon in Euro | Haarschnitte bei Haargenau | Haarschnitte in allen 60 Salons zusammen |\n|---|---|---|---|---|\n| 1 | 30 | 30 | 90 | 6 000 |\n| 2 | 26 | 30 | 134 | 6 000 |\n| 3 | 34 | 30 | 82 | 6 000 |\n| 4 | 24 | 30 | 174 | 6 000 |\n| 5 | 28 | 30 | 94 | 6 000 |\n| 6 | 36 | 30 | 42 | 6 000 |\n| 7 | 36 | 36 | 81 | 5 400 |\n\n### Material: Modelldorf\n\nIn Modelldorf gibt es nur zwei Salons, Kammerton und Lockenwerk. Der nächste Ort ist weit entfernt. Beide verlangten 30 Euro und hatten je 90 Haarschnitte in der Woche. Dann senkte Kammerton den Preis auf 24 Euro und blieb dabei. In der ersten Woche danach hatte Kammerton 160 Haarschnitte, in der vierten Woche nur noch 95. Am Angebot von Kammerton hatte sich in dieser Zeit nichts geändert. Beide Salons zusammen hatten in jeder dieser vier Wochen 180 Haarschnitte.\n\n### Aufgaben\n\n**A.** Zeichne auf Papier die Preis-Absatz-Kurve von Haargenau für den Fall, dass alle anderen Salons 30 Euro verlangen. Beschreibe deine Zeichnung so, dass man sie nachzeichnen kann. Gib an, welche Größe mit welcher Einheit auf welcher Achse steht. Nenne alle Punkte mit Menge und Preis. Gib in deiner Beschreibung an, dass benachbarte Punkte mit geraden Strecken verbunden sind. Beschreibe, zwischen welchen Preisen die Kurve steil und wo sie flach ist. Gib außerdem an, welche Woche nicht zu dieser Kurve gehört, und begründe das.\n\n**B.** In den Wochen 6 und 7 verlangt Haargenau denselben Preis. Vergleiche beide Wochen mit Woche 1. Erkläre, was in Woche 6 vermutlich mit den Kunden geschieht, die Haargenau verliert, und warum der Salon in Woche 7 viel weniger Kunden verliert. Erkläre damit den Unterschied zwischen der Preis-Absatz-Kurve von Haargenau und der Gesamtnachfrage nach Haarschnitten. Nenne außerdem zwei Punkte der Gesamtnachfrage mit Menge und Preis.\n\n**C.** Die Inhaberin von Haargenau sagt: „Von 30 auf 34 Euro habe ich nur 8 Kunden verloren. Die Leute mögen eben meinen Salon. Erhöhe ich noch einmal um 4 Euro, verliere ich also wieder etwa 8 Kunden.“ Beurteile diese Schätzung. Nutze dazu die Daten und zwei Marktbedingungen: eine, die Kunden bei Haargenau hält, und eine, die ihnen das Wechseln leicht macht. Gib außerdem den monopolistischen Bereich von Haargenau als Preisspanne an.\n\n**D.** Welche Reaktion von Lockenwerk könnte die Entwicklung zwischen der ersten und der vierten Woche erklären? Begründe mit den Wochendaten, warum Lockenwerk dazu Anlass hätte. In Modellstadt senkt Haargenau den Preis von 30 auf 24 Euro. Berechne den durchschnittlichen Verlust je anderem Salon und Woche. Erkläre, warum ein Salon mit einem so kleinen Verlust weniger Anlass für eine Reaktion hat als Lockenwerk."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "646c5663-bf14-5b4a-893e-be01df701d54"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Preis-Absatz-Kurve von Haargenau (alle anderen verlangen 30 €)**\n\nAuf der waagerechten Achse steht die Menge in Haarschnitten pro Woche (0 bis 200), auf der senkrechten der Preis in Euro je Haarschnitt (ab 20 bis 40, Achse unten als unterbrochen markiert).\n\nPunkte (Menge | Preis), von oben nach unten:\n(42 | 36), (82 | 34), (90 | 30), (94 | 28), (134 | 26), (174 | 24)\n\nBenachbarte Punkte sind mit geraden Strecken verbunden. Die Kurve fällt von links oben nach rechts unten.\n\n- **Steil** ist sie zwischen 34 € und 28 €: Dort ändert sich die Menge nur um 2 Haarschnitte je Euro (82 → 90 → 94).\n- **Flach** ist sie zwischen 36 € und 34 € sowie zwischen 28 € und 24 €: Dort sind es 20 Haarschnitte je Euro.\n\n**Woche 7** gehört nicht dazu. Dort verlangen die anderen Salons 36 € statt 30 €. Die Kurve gilt aber nur, wenn die Preise der anderen gleich bleiben.\n\n**B. Wochen 6 und 7 im Vergleich zu Woche 1**\n\n- Woche 6: Nur Haargenau erhöht auf 36 €. Die Menge sinkt von 90 auf 42, also um 48. Alle Salons zusammen bleiben bei 6 000. Die verlorenen Kunden gehen also vermutlich zu anderen Salons.\n- Woche 7: Alle erhöhen auf 36 €. Haargenau sinkt nur von 90 auf 81, also um 9 (10 %). Ein Wechsel lohnt sich nicht, weil es anderswo genauso teuer ist. Die Gesamtmenge sinkt um 600 (ebenfalls 10 %). Manche lassen sich also seltener die Haare schneiden.\n\nDie Preis-Absatz-Kurve von Haargenau zeigt die Menge eines Salons, wenn nur er seinen Preis ändert. Dabei spielt das Abwandern zur Konkurrenz eine große Rolle. Die Gesamtnachfrage zeigt, wie viele Haarschnitte insgesamt nachgefragt werden, wenn alle den Preis ändern. Sie reagiert hier schwächer.\n\nZwei Punkte der Gesamtnachfrage: **(6 000 | 30 €)** und **(5 400 | 36 €)**.\n\n**C. Schätzung der Inhaberin**\n\nDie Schätzung ist falsch. Die 8 Kunden stimmen für den Schritt von 30 auf 34 € (90 → 82). Man darf das aber nicht einfach fortschreiben. Schon von 34 auf 36 € sinkt die Menge von 82 auf 42, also um 40. Bei 38 € dürften es höchstens 42 Kunden sein. Sie würde gegenüber 34 € also mindestens 40 Kunden verlieren statt 8. Der genaue Wert bei 38 € wurde nicht getestet.\n\n- Das hält Kunden: Die Salons unterscheiden sich in Stil, Lage und Team, deshalb haben manche eine Vorliebe für Haargenau.\n- Das erleichtert den Wechsel: In jedem Stadtteil liegen mehrere Salons, und die Preise sind im Schaufenster sichtbar.\n\nBei kleinen Preisunterschieden überwiegt die Vorliebe, bei größeren wechseln viele.\n\n**Monopolistischer Bereich: 28 € bis 34 €.**\n\n**D. Modelldorf und Modellstadt**\n\nLockenwerk hat vermutlich nach der ersten Woche seinen Preis auch gesenkt, etwa auf 24 €. Dadurch kommen Kunden zurück.\n\n- Woche 1: Kammerton 160, Lockenwerk 180 − 160 = 20. Lockenwerk verliert 70 von 90 Kunden (etwa 78 %). Das ist ein starker Anlass zu reagieren.\n- Woche 4: Kammerton 95, Lockenwerk 85. Lockenwerk hat fast alles zurückgewonnen.\n\nModellstadt: Haargenau steigt von 90 auf 174, also um 84. Die Gesamtmenge bleibt 6 000, diese Kunden kommen also von den 59 anderen Salons.\n\n84 / 59 ≈ **1,4 Haarschnitte je Salon und Woche**\n\nDie anderen hatten vorher im Schnitt (6 000 − 90) / 59 ≈ 100 Haarschnitte. Der Verlust ist also nur etwa 1,4 %. Das fällt kaum auf und ist von normalen Schwankungen schwer zu unterscheiden. Eine eigene Preissenkung würde dagegen bei allen Kunden des Salons Einnahmen kosten. Deshalb lohnt sich eine Reaktion kaum. Bei Lockenwerk trifft der ganze Verlust einen einzigen Konkurrenten und ist sehr groß.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** „Haarschnitte in Modellstadt“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Achsen mit Einheiten, alle sechs Punkte, gerade Verbindungsstrecken, steile und flache Abschnitte richtig. Woche 7 hast du mit den geänderten Konkurrenzpreisen ausgeschlossen. |\n| **B** | 3/3 | Abwandern in Woche 6 und fehlender Preisvorteil in Woche 7 sind gut erklärt. Die Kurve eines Salons hast du sauber von der Gesamtnachfrage getrennt, beide Punkte stimmen. |\n| **C** | 3/3 | Die Fortschreibung hast du mit dem Verlust von 40 Kunden zwischen 34 € und 36 € widerlegt. Beide Marktbedingungen und der Bereich von 28 € bis 34 € stimmen. |\n| **D** | 3/3 | Die Preissenkung von Lockenwerk ist mit den Wochendaten begründet. 84/59 ≈ 1,4 ist richtig und mit dem geringen Anlass zur Reaktion verbunden. |\n\nEin Foto der Zeichnung lag nicht bei. Bewertet habe ich deine Beschreibung, mit der man die Kurve vollständig nachzeichnen kann.\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt im Kern zu denselben Ergebnissen. Einen Unterschied gibt es bei den Schaufensterpreisen in C. Du liest sie als Hilfe beim Wechseln, weil die Preise sichtbar sind. Die Musterlösung betont das „nur“: Weil die Preise *nur* im Schaufenster hängen, vergleicht nicht jeder, und das hält Kunden bei Haargenau. Deine zwei Bedingungen tragen auch so.\n\nAls Nächstes käme **„Gewinn bei einheitlichen und getrennten Preisen vergleichen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+      "expectedStateVersion": 63,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "61a7e67a-b3b7-58eb-9d90-7c6f5c4d60f2",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "646c5663-bf14-5b4a-893e-be01df701d54",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "646c5663-bf14-5b4a-893e-be01df701d54",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 25.6,
+    "learner": 18.2
+   }
+  }
+ ]
+}

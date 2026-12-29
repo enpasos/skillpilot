@@ -1,0 +1,607 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "3598ce25-8b6a-5121-9b94-73e25a591012",
+ "label": "monetary-and-fiscal-policy-together",
+ "title": "Geld- und Fiskalpolitik zusammen",
+ "taskId": "83a8bbd3-c579-5b0d-b546-c2e9a16e424e",
+ "contentSha256": "sha256:2f4061305eb07d7eb16f2369733e963b4035ba331724dc2f197b9715aa6c3329",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Geld- und Fiskalpolitik zusammen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 193,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/autopilot/walk-autopilot-transcript-193.json",
+   "finalSha256": "sha256:f669563ac1913f9a163394bb11649842731e86d1fb2a89e547db7f09a7ffff06",
+   "sha256": "sha256:1528d4846120e82b0f8120fa63637c297beab68a10a1689421bb35831278ad20",
+   "bytes": 717857,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 138,
+   "firstGoalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+   "chosenBy": "backend",
+   "startedInTurn": 137
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+     "completed": true,
+     "turn": 139,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 140,
+   "conversation": 27,
+   "stoppedAtGoalId": "83a8bbd3-c579-5b0d-b546-c2e9a16e424e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 141,
+   "newLearningSession": true,
+   "resumedAtGoalId": "83a8bbd3-c579-5b0d-b546-c2e9a16e424e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "83a8bbd3-c579-5b0d-b546-c2e9a16e424e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5c4b3279441503cad85184395e71d4591a40062d109a85af0d1498f62aca1669",
+    "rubricRevision": "sha256:76683b3fe569dc0f2eac5a773d57e44bd46fd2b032db71a8ea55f9659ebbc63f",
+    "fingerprint": "sha256:4758307b828900cd207372fe7729ad0e8610075d6bc7cbe0516522a2f1d40970",
+    "passedAt": "2026-12-28T22:28:51.687995Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 141,
+   "taskCoverage": 1,
+   "handedInTurn": 142,
+   "evaluatedInTurn": 142,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 142,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 142,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5c4b3279441503cad85184395e71d4591a40062d109a85af0d1498f62aca1669",
+    "rubricRevision": "sha256:76683b3fe569dc0f2eac5a773d57e44bd46fd2b032db71a8ea55f9659ebbc63f",
+    "fingerprint": "sha256:4758307b828900cd207372fe7729ad0e8610075d6bc7cbe0516522a2f1d40970",
+    "passedAt": "2026-12-28T22:28:51.687995Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+   "toTitle": "Veränderungen auf dem Arbeitsmarkt beschreiben",
+   "to": {
+    "block": "changing-patterns-of-work",
+    "unitId": "74c615c8-c5ef-54b4-af97-be77397bb789"
+   },
+   "turn": 142,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 137,
+   "goalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 139,
+   "goalId": "83a8bbd3-c579-5b0d-b546-c2e9a16e424e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 142,
+   "goalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:27:30.666Z",
+   "endedAt": "2026-12-28T22:28:07.495Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:28:08.050Z",
+   "endedAt": "2026-12-28T22:29:00.236Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0fda1400-25bc-518f-9dea-848c8104a8d4": "Geld-, Fiskal- und Ordnungspolitik zusammen beurteilen",
+  "83a8bbd3-c579-5b0d-b546-c2e9a16e424e": "Teures Heizen, volle Auftragsbücher: Modellland sucht den richtigen Mix",
+  "643cb9b3-5b7c-59f6-8383-1af413426c88": "Veränderungen auf dem Arbeitsmarkt beschreiben",
+  "e68e71ca-ed94-5a77-bbad-ce781533312d": "Drei Jahre in Modellland"
+ },
+ "cost": {
+  "coachUsd": 0.3725,
+  "learnerUsd": 0.0856,
+  "totalUsd": 0.4581
+ },
+ "startedAt": "2026-12-28T22:27:30.666Z",
+ "finishedAt": "2026-12-28T22:29:00.236Z",
+ "transcript": [
+  {
+   "index": 137,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Frau Noll**\n\nRealzins ≈ Zins − Inflationsrate\n- Jahr 1: 2 % − 1 % = **1 %**\n- Jahr 2: 5 % − 6 % = **−1 %**\n- Jahr 3: 5 % − 3 % = **2 %**\n\nVon Jahr 1 zu Jahr 2 **verschlechtert** sich ihre Lage, obwohl der Zins von 2 % auf 5 % steigt. Die Inflation steigt noch stärker (um 5 Prozentpunkte, der Zins nur um 3), und ihr Guthaben verliert Kaufkraft.\n\nVon Jahr 2 zu Jahr 3 **verbessert** sie sich: Der Zins bleibt gleich, aber die Inflation sinkt von 6 % auf 3 %. Die Preise steigen weiter, nur langsamer.\n\nGuthaben Ende Jahr 2: 20 000 € · 1,05 = 21 000 €. In Preisen vom Jahresanfang: 21 000 € / 1,06 ≈ **19 811,32 €**. Das ist rund 1 % weniger als 20 000 € und passt zum Realzins.\n\n**B. Falk und Orth**\n\n- Falk (fest 2 %): 200 000 € · 0,02 = **4 000 €**\n- Orth (fest 5 %): 200 000 € · 0,05 = **10 000 €**\n\nDer Zinsanstieg trifft **Orth**, weil der Kredit erst nach dem Anstieg aufgenommen wurde. Falk hat den alten Zins vorher für zehn Jahre festgeschrieben.\n\nFalks Aussage ist **falsch**:\n- Realzins Jahr 2: 2 % − 6 % = **−4 %**\n- Realzins Jahr 3: 2 % − 3 % = **−1 %**\n\nFest ist nur der Nominalzins. Weil die Inflation sinkt, steigt Falks Realzins. Die Schuld wird weiterhin in Kaufkraft leichter, aber langsamer. Auch das Einkommen wächst nur noch um 3 % statt um 6 %.\n\n**C. Werkstatt Lindholz**\n\n- Jahr 1: Zinsen 300 000 € · 0,02 = 6 000 €. Sie kauft, also ist der Überschuss größer als 6 000 €.\n- Jahr 3: Zinsen 300 000 € · 0,05 = 15 000 €. Sie verzichtet, also ist der Überschuss höchstens 15 000 €.\n\n**6 000 € < Überschuss ≤ 15 000 €**\n\n15 000 € ist noch möglich, weil sie nur kauft, wenn der Überschuss *höher* als die Zinsen ist. 6 000 € ist nicht möglich.\n\nDer Überschuss ist gleich, aber die Finanzierung ist teurer geworden: Bei 2 % bleibt nach Zinsen etwas übrig, bei 5 % nicht mehr.\n\nDie Hersteller arbeiten zuerst noch die alten Bestellungen ab. Die fehlenden neuen Aufträge merkt man in der Produktion erst, wenn dieser Auftragsbestand aufgebraucht ist. Dann könnten Arbeitsstunden gekürzt werden. Das muss aber nicht passieren, z. B. wenn bis dahin neue Aufträge aus anderen Quellen kommen.\n\n**D. Kommentar zum Staat**\n\nZinsausgaben:\n- Jahr 1: 400 Mrd. · 0,02 = 8 Mrd. €\n- Jahr 2: 360 Mrd. · 0,02 + 40 Mrd. · 0,05 = 7,2 + 2 = 9,2 Mrd. €\n- Anstieg: **1,2 Mrd. €**\n\nDie erste Behauptung ist **falsch**. Die 12 Mrd. € (400 Mrd. · 3 %) wären nur richtig, wenn alle Kredite neu zu 5 % aufgenommen würden. Es werden aber nur 40 Mrd. € ersetzt. Wenn später weitere alte Kredite auslaufen und der Zins hoch bleibt, steigen die Ausgaben weiter.\n\nDie zweite Behauptung ist auch **falsch**. Bei 6 % Inflation verlieren die 400 Mrd. € Schulden an Kaufkraft. Die Steuereinnahmen steigen um 6 %, die Schuldsumme bleibt gleich, also wiegen die alten Schulden leichter. Die Zinsausgaben steigen zwar um 15 % (von 8 auf 9,2 Mrd. €) und damit stärker als die Steuereinnahmen, das liegt aber an den neuen Zinsen und nicht daran, dass die Inflation die alten Schulden schwerer macht.\n\nZu Recht hätte der Kommentar sagen können, dass durch die steigenden Preise auch die **Ausgaben des Staates** teurer werden können, etwa für Material, Bauaufträge oder höhere Löhne im öffentlichen Dienst.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist „Drei Jahre in Modellland“ damit erreicht und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Frau Noll | 3 / 3 | Realzinsen 1 %, −1 % und 2 % richtig, beide Wechsel über das Zusammenspiel von Zins und Inflation begründet, Guthaben ≈ 19 811 € |\n| **B** Falk und Orth | 3 / 3 | 4 000 € und 10 000 €, nur Orth vom Anstieg getroffen, die Aussage mit −4 % und −1 % widerlegt |\n| **C** Werkstatt | 3 / 3 | 6 000 € < Überschuss ≤ 15 000 € samt richtiger Grenze, Wirkung des Auftragsbestands erklärt |\n| **D** Kommentar | 3 / 3 | 1,2 statt 12 Mrd. € gezeigt, Inflation macht alte Schulden leichter, eine berechtigte Belastung genannt |\n\n**Vergleich mit der Musterlösung:** Du kommst in allen Teilen zum selben Ergebnis. In zwei Punkten gehst du etwas weiter:\n- Bei C schränkst du richtig ein, dass Arbeitsstunden nicht zwingend wegfallen.\n- Bei D trennst du sauber: Die Zinsausgaben wachsen schneller als die Steuereinnahmen, aber wegen der neuen Zinsen, nicht weil die alten Schulden schwerer würden.\n\nAls nächstes Thema steht **„Geld-, Fiskal- und Ordnungspolitik zusammen beurteilen“** an. Wollen wir damit weitermachen, oder möchtest du noch bei der Prüfung bleiben und etwas nachfragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e68e71ca-ed94-5a77-bbad-ce781533312d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e68e71ca-ed94-5a77-bbad-ce781533312d",
+      "expectedStateVersion": 56,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e68e71ca-ed94-5a77-bbad-ce781533312d",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 14.3
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geld-, Fiskal- und Ordnungspolitik zusammen beurteilen\n\nDie Kernfrage lautet: **Ziehen mehrere politische Maßnahmen beim selben Ziel an einem Strang, oder bremsen sie sich gegenseitig?** Dafür prüfst du bei jeder Maßnahme, wie sie Schritt für Schritt auf das Ziel wirkt, und vergleichst dann Richtung, Stärke und Zeitpunkt.\n\n### Wenn die Preise fallen\n\nIn einem anderen Modellland fürchten viele Menschen um ihre Arbeit und kaufen weniger. Die Betriebe haben freie Maschinen und zu wenig Aufträge. Das Preisniveau ist im letzten Jahr um 1 % gesunken. **Das Ziel lautet: Die Nachfrage soll steigen, damit das Preisniveau nicht weiter fällt.** Drei Maßnahmen sind geplant.\n\n- **Zinssenkung:** Die Zentralbank senkt den Leitzins. Dadurch steigt die Nachfrage im Modell um 5 Milliarden Euro.\n- **Sparpaket:** Der Staat will keine neuen Schulden machen. Er vergibt deshalb Aufträge für 8 Milliarden Euro weniger an Firmen im Inland.\n- **Gründungsregel:** Wer einen Reparaturbetrieb gründet, braucht künftig keine Genehmigung mehr. Gründer kaufen Werkzeug, oft auf Kredit. Nach etwa einem Jahr bieten die neuen Betriebe ihre Dienste an.\n\nWeitere Runden des Multiplikators bleiben außer Acht. Alle Zahlen sind erfunden.\n\n**a)** Ordne jede Maßnahme der Geldpolitik, der Fiskalpolitik oder der Ordnungspolitik zu. Erkläre dann für die Zinssenkung und für das Sparpaket Schritt für Schritt, wie sie auf das Ziel wirken.\n\n**b)** Berechne, wie sich die Nachfrage durch Zinssenkung und Sparpaket zusammen ändert. Entscheide, ob sich die beiden beim Ziel ergänzen oder behindern.\n\n**c)** Jetzt rückwärts: Die Regierung gibt das Sparpaket auf. Stattdessen will sie Geld an Haushalte mit niedrigem Einkommen zahlen, bezahlt mit neuen Schulden. Diese Haushalte geben 80 Cent je Euro im Inland aus. Zinssenkung und Zahlung sollen die Nachfrage zusammen um 9 Milliarden Euro erhöhen. Berechne, wie hoch die Zahlung sein muss.\n\n**d)** Ein Berater sagt: „Neue Betriebe drücken die Preise. Die Gründungsregel behindert also die Zinssenkung, und wir müssen sie streichen.“ Nenne einen Grund, der für diese Aussage spricht, und einen, der dagegen spricht. Wäge beide ab und entscheide.\n\nDu kannst alles auf einmal oder Teil für Teil lösen. Wenn du lieber zuerst eine Erklärung an einem Beispiel möchtest, sag einfach Bescheid. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "643cb9b3-5b7c-59f6-8383-1af413426c88"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich probiere alles auf einmal.\n\n**a)**\n- Zinssenkung: Geldpolitik\n- Sparpaket: Fiskalpolitik\n- Gründungsregel: Ordnungspolitik\n\n*Zinssenkung:* Leitzins sinkt → Banken können Kredite billiger vergeben → Haushalte und Betriebe leihen sich eher Geld, und Sparen lohnt sich weniger → sie kaufen und investieren mehr → die Nachfrage steigt (+5 Mrd.) → das Preisniveau fällt weniger stark oder gar nicht mehr.\n\n*Sparpaket:* Der Staat vergibt weniger Aufträge → die Firmen haben weniger Umsatz und noch mehr freie Maschinen → die Nachfrage sinkt (−8 Mrd.) → die Betriebe senken eher die Preise → das Preisniveau fällt weiter.\n\n**b)** +5 Mrd. − 8 Mrd. = **−3 Mrd. Euro**\nDie beiden behindern sich. Das Sparpaket ist stärker als die Zinssenkung, deshalb sinkt die Nachfrage trotz Zinssenkung.\n\n**c)** Die Zinssenkung bringt 5 Mrd., also muss die Zahlung noch 9 − 5 = 4 Mrd. Nachfrage bringen.\nVon jedem Euro werden 0,80 € im Inland ausgegeben: Zahlung · 0,8 = 4 Mrd., also Zahlung = 4 : 0,8 = **5 Mrd. Euro**.\nProbe: 5 · 0,8 = 4 und 4 + 5 = 9. Passt.\n\n**d)**\n- Dafür: Nach etwa einem Jahr gibt es mehr Betriebe und mehr Konkurrenz. Wenn die Nachfrage dann immer noch schwach ist, könnten die Preise für Reparaturen weiter sinken.\n- Dagegen: Vorher kaufen die Gründer Werkzeug, oft auf Kredit. Das erhöht erst mal die Nachfrage, und der niedrige Zins macht diese Kredite billiger.\n\nAbwägung: Ich würde die Regel **nicht streichen**. Jetzt, wo die Preise fallen, hilft sie eher ein bisschen. Der preisdrückende Effekt kommt später und betrifft nur Reparaturen, nicht das ganze Preisniveau. Bis dahin kann die Nachfrage schon wieder höher sein. Sicher ist das aber nicht, und wie stark die Wirkungen sind, steht nicht da. Deshalb würde ich nach einem Jahr nochmal prüfen, wie sich die Preise entwickelt haben.",
+   "coach": [
+    "**Stark gelöst. Nach meiner Einschätzung beherrschst du das Lernziel, und es ist jetzt als gemeistert gespeichert.**\n\n- **a)** Alle drei Maßnahmen sind richtig zugeordnet, und beide Wirkungsketten führen lückenlos bis zum Ziel.\n- **b)** −3 Milliarden Euro ist richtig, ebenso dein Schluss, dass sich die beiden Maßnahmen behindern.\n- **c)** Du hast sauber rückwärts gerechnet (5 Milliarden Euro) und das Ergebnis mit einer Probe geprüft.\n- **d)** Du hast beide Zeitpunkte getrennt: erst mehr Nachfrage durch die Gründer, später mehr Konkurrenz. Gut ist auch, dass du die begrenzte Reichweite (nur Reparaturen) und die Unsicherheit benennst.\n\nEine kleine Schärfung zu d): Dein „Dafür“-Grund zieht vor allem, weil zusätzliches Angebot bei schwacher Nachfrage auf ohnehin fallende Preise trifft. Ob das ins Gewicht fällt, hängt davon ab, wie viele Betriebe tatsächlich entstehen.\n\nAls Nächstes steht die Prüfungsaufgabe **„Teures Heizen, volle Auftragsbücher: Modellland sucht den richtigen Mix“** an (12 Punkte). Du bearbeitest sie ohne Hilfen und gibst sie einmal vollständig ab.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0fda1400-25bc-518f-9dea-848c8104a8d4",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "83a8bbd3-c579-5b0d-b546-c2e9a16e424e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83a8bbd3-c579-5b0d-b546-c2e9a16e424e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Ergebnis von eben ist gespeichert, und die Prüfungsaufgabe hast du noch nicht begonnen.\n\nWenn du weitermachen möchtest und diese Lernsitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83a8bbd3-c579-5b0d-b546-c2e9a16e424e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Teures Heizen, volle Auftragsbücher: Modellland sucht den richtigen Mix\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile (A–D) selbstständig und gib sie einmal gesammelt ab. Vorher gebe ich keine Hinweise und prüfe auch keine Teile. Wenn du nicht weiterkommst, kannst du abgeben, was du hast, oder die Prüfung ohne Bewertung verlassen.\n\n---\n\n*Alle Angaben sind erfundene Modelldaten.*\n\n### Material: Die Lage\n\nModellland hat eine eigene Zentralbank. Ein Preisindex zeigt, wie teuer ein Warenkorb im Vergleich zum Ausgangsjahr ist. Die Inflationsrate ist die Veränderung des Preisindex für den ganzen Warenkorb gegenüber dem Vorjahr in Prozent.\n\n| | Ausgangsjahr | Jahr 1 | Jahr 2 |\n|---|---|---|---|\n| Preisindex ganzer Warenkorb | 100 | 105 | 111,3 |\n| Preisindex Energie für Haushalte | 100 | 150 | 150 |\n| Preisindex alle übrigen Güter | 100 | 100 | 107 |\n| Auslastung der Betriebe | 82 % | 84 % | 97 % |\n\nDie Auslastung gibt an, welchen Teil ihrer möglichen Produktion die Betriebe nutzen. Die Betriebe haben langfristige Energieverträge mit festen Preisen. Ihre Kosten je Stück sind in beiden Jahren gleich geblieben. Im Jahr 2 bekommen sie mehr Aufträge, als sie ausführen können. Viele dieser Käufe werden mit Krediten bezahlt.\n\n### Material: Der Plan\n\nJetzt beginnt das Jahr 3. Das Ziel lautet: Im Jahr 4 soll die Inflationsrate wieder nahe bei 2 % liegen. Drei Maßnahmen sollen sofort beginnen.\n\n- **Zinsschritt:** Die Zentralbank erhöht den Leitzins. Dadurch sinkt die Nachfrage im Jahr 3 um 12 Milliarden Euro. Der Zinsschritt dämpft den Preisdruck voraussichtlich bis ins Jahr 4.\n- **Energierabatt:** Der Staat übernimmt im Jahr 3 für alle Haushalte 1/3 des Energiepreises. Der Rabatt wird direkt im Preis abgezogen und zählt deshalb im Preisindex mit. Der Preisindex für Energie sinkt dadurch im Jahr 3 auf 100. Danach zahlen die Haushalte wieder den vollen Preis. Dieser volle Preis bleibt die ganze Zeit gleich. Der Rabatt kostet 25 Milliarden Euro und wird mit neuen Schulden bezahlt. Von jedem Euro, den die Haushalte dadurch sparen, geben sie 60 Cent für andere Güter im Inland aus. Ohne den Rabatt läge die Inflationsrate im Jahr 4 voraussichtlich noch etwas über 2 %.\n- **Marktregel:** Wer im Handwerk oder im Transport einen Betrieb gründen will, braucht bisher eine Genehmigung. Sie wird selten erteilt. Künftig fällt sie auf Dauer weg. Die ersten neuen Betriebe arbeiten voraussichtlich nach 15 Monaten. Für Fahrzeuge und Maschinen brauchen Gründer meist einen Kredit.\n\nNeue Staatsschulden ändern im Modell weder die Zinsen noch die Käufe anderer. Weitere Runden des Multiplikators bleiben außer Acht.\n\n---\n\n### Aufgaben\n\n**A.** Berechne die Inflationsrate für das Jahr 1 und für das Jahr 2. Gib für beide Jahre an, welche Güter den Warenkorb teurer gemacht haben. Erkläre dann, welche Ursache die Inflation im Jahr 2 hat, und stütze dich dabei auf zwei Angaben aus dem Material.\n\n**B.** Ein Minister sagt: „Der Rabatt drückt im Jahr 3 die Inflationsrate. Er ergänzt also den Zinsschritt.“ Prüfe zuerst nur die direkte Wirkung des Energiepreises auf die gemessene Inflationsrate. Nimm dazu an, dass die Preise der übrigen Güter mit und ohne Rabatt gleich verlaufen. Erkläre die Wirkung im Jahr 3 und beim Ende des Rabatts im Jahr 4. Beurteile, ob dieser direkte Effekt den Zinsschritt im Zieljahr unterstützt oder ihm entgegenwirkt. Berechne anschließend, wie Zinsschritt und Rabatt zusammen die Nachfrage im Jahr 3 verändern. Gib an, wie das bei der Lage der Betriebe eher auf die Preise der übrigen Güter wirkt.\n\n**C.** Das Ministerium prüft statt des Rabatts eine andere Hilfe. Haushalte mit niedrigem Einkommen sollen im Jahr 3 zusammen 8 Milliarden Euro bekommen. Sie geben 75 Cent je Euro im Inland aus. Im Bericht steht: „Zinsschritt, Hilfe und ihre Finanzierung senken die Nachfrage zusammen um 10 Milliarden Euro.“ Wie die Hilfe finanziert wird, steht nicht im Bericht. Erschließe mit einer Rechnung, ob der Staat die Hilfe allein mit neuen Schulden bezahlen kann. Beschreibe eine Finanzierung, die zum Bericht passt. Zeige, wer dadurch im Inland wie viel weniger kauft. Nenne außerdem ein Ziel, das diese Hilfe erreicht, der Zinsschritt allein aber nicht.\n\n**D.** Beurteile, ob sich Zinsschritt und Marktregel beim Ziel für das Jahr 4 eher ergänzen oder eher behindern. Nenne für beide Sichtweisen je einen Grund aus dem Material und erkläre, wie er im Zieljahr wirkt. Begründe, welcher Grund für dich schwerer wiegt. Eine Abgeordnete sagt: „Für das Inflationsziel im Jahr 4 kommt es vor allem auf den Zinsschritt an.“ Nimm dazu zum Schluss kurz und begründet Stellung und beziehe dich dabei auf mindestens eine Maßnahme des Staates."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "83a8bbd3-c579-5b0d-b546-c2e9a16e424e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "643cb9b3-5b7c-59f6-8383-1af413426c88"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "83a8bbd3-c579-5b0d-b546-c2e9a16e424e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.1
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Inflationsraten und Ursache**\n\n- Jahr 1: (105 − 100) / 100 = **5 %**\n- Jahr 2: (111,3 − 105) / 105 = 6,3 / 105 = **6 %**\n\nIm Jahr 1 hat nur die Energie den Warenkorb teurer gemacht (100 → 150), die übrigen Güter blieben bei 100. Im Jahr 2 blieb die Energie bei 150, und die übrigen Güter wurden um 7 % teurer.\n\nDie Inflation im Jahr 2 ist eine **Nachfrageinflation**. Die Betriebe sind zu 97 % ausgelastet und bekommen mehr Aufträge, als sie ausführen können, viele davon mit Krediten bezahlt. Deshalb können sie höhere Preise verlangen. An den Kosten liegt es nicht, denn die Stückkosten sind gleich geblieben.\n\n**B. Energierabatt**\n\n*Direkte Wirkung:* Im Jahr 3 sinkt der Energieindex von 150 auf 100, also um ein Drittel. Das drückt die gemessene Inflationsrate. Im Jahr 4 fällt der Rabatt weg, und der Index steigt von 100 wieder auf 150, also um 50 %. Das erhöht die Inflationsrate im Jahr 4, obwohl der volle Energiepreis gar nicht gestiegen ist.\n\nIm Zieljahr wirkt der direkte Effekt also dem Zinsschritt **entgegen**. Der Minister schaut nur auf das Jahr 3.\n\n*Nachfrage im Jahr 3:* Rabatt: 0,6 · 25 = +15 Mrd. Euro. Zusammen mit dem Zinsschritt: −12 + 15 = **+3 Mrd. Euro**.\n\nDie Nachfrage steigt also, obwohl die Betriebe schon an der Grenze sind. Das erhöht eher den Preisdruck bei den übrigen Gütern.\n\n**C. Andere Hilfe**\n\nNur mit Schulden: Die Hilfe bringt 0,75 · 8 = +6 Mrd. Euro. Zusammen: −12 + 6 = −6 Mrd. Euro. Im Bericht stehen aber −10 Mrd. Euro. **Allein mit neuen Schulden geht es also nicht.**\n\nDie Finanzierung muss die Käufe um 4 Mrd. Euro senken, denn −12 + 6 − 4 = −10.\n\nPassend wäre z. B. eine zusätzliche Steuer von 8 Mrd. Euro für Haushalte mit hohem Einkommen. Ich nehme an, dass sie je Euro Steuer 50 Cent weniger im Inland kaufen (den Rest nehmen sie vom Sparen). Dann kaufen sie 0,5 · 8 = 4 Mrd. Euro weniger.\n\nZiel, das der Zinsschritt allein nicht erreicht: Haushalte mit niedrigem Einkommen werden bei den hohen Energiekosten entlastet (sozialer Ausgleich).\n\n**D. Zinsschritt und Marktregel**\n\n*Ergänzen:* Die neuen Betriebe arbeiten nach etwa 15 Monaten, also ungefähr ab April von Jahr 4. Dann gibt es mehr Angebot in Handwerk und Transport, was bei der hohen Auslastung die Preise dämpft. Gleichzeitig dämpft der Zinsschritt die Nachfrage.\n\n*Behindern:* Gründer brauchen meist Kredite für Fahrzeuge und Maschinen. Durch den höheren Leitzins werden diese teurer. Dann gründen weniger Leute oder erst später, und im Jahr 4 fehlt dieses Angebot.\n\n*Gewichtung:* Für mich überwiegt das Ergänzen. Die Genehmigung war eine große Hürde, weil sie selten erteilt wurde. Die höheren Zinsen bremsen Gründungen, verhindern sie aber wahrscheinlich nicht alle. Allerdings hilft die Marktregel im Jahr 4 nur begrenzt, weil sie spät wirkt und nur zwei Bereiche betrifft.\n\n*Zur Abgeordneten:* Ich stimme nur teilweise zu. Der Zinsschritt ist wichtig, weil er bis ins Jahr 4 dämpft. Es kommt aber auch darauf an, was der Staat mit dem Rabatt macht. Schon ohne Rabatt läge die Inflation noch etwas über 2 %. Mit Rabatt kommt im Jahr 4 der Preissprung bei der Energie dazu, und die zusätzliche Nachfrage aus Jahr 3 kann noch nachwirken. Der Verzicht auf den Rabatt ist für das Ziel deshalb mindestens so wichtig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Nach meiner Bewertung beherrschst du das Ziel „Teures Heizen, volle Auftragsbücher“, und es ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | 5 % und 6 % stimmen. Du hast die Güter beiden Jahren richtig zugeordnet und die Nachfrageinflation mit Auslastung und Aufträgen belegt. Gut war, dass du den Kostendruck ausdrücklich ausgeschlossen hast. |\n| **B** | 3/3 | Du hast erkannt, dass das Ende des Rabatts die gemessene Rate im Jahr 4 erhöht, obwohl der volle Preis gleich bleibt. Auch die +3 Mrd. Euro und die Folge für die Preise stimmen. |\n| **C** | 3/3 | Du hast gezeigt, dass Schulden allein nicht reichen, und eine passende Steuer mit offen genannter Annahme (50 Cent je Euro) durchgerechnet. Auch das soziale Ziel passt. |\n| **D** | 3/3 | Beide Gründe wirken bei dir im Zieljahr, du hast sie gewichtet und die Grenzen der Marktregel genannt. Deine Stellungnahme bezieht den Rabatt begründet ein. |\n\n**Vergleich mit der Musterlösung**\n- **C:** Es geht auch anders. Der Staat kauft für 4 Mrd. Euro weniger ein und leiht sich die übrigen 4 Mrd. Euro. Auch so sinkt die Nachfrage insgesamt um 10 Mrd. Euro.\n- **B und D:** Dein Argument zum direkten Preiseffekt stimmt. Wie sich die *gesamte* Inflationsrate im Jahr 4 mit und ohne Rabatt unterscheidet, hängt aber auch davon ab, wie sich die Preise der übrigen Güter entwickeln.\n- **D:** Das Urteil ist offen. Wer die Kreditkosten stärker gewichtet, kann auch begründet zum Ergebnis „behindern“ kommen.\n\nAls Nächstes käme **„Veränderungen auf dem Arbeitsmarkt beschreiben“**. Ist es in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "83a8bbd3-c579-5b0d-b546-c2e9a16e424e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "83a8bbd3-c579-5b0d-b546-c2e9a16e424e",
+      "expectedStateVersion": 58,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "83a8bbd3-c579-5b0d-b546-c2e9a16e424e",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "643cb9b3-5b7c-59f6-8383-1af413426c88",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 17.8
+   }
+  }
+ ]
+}

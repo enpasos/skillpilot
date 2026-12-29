@@ -1,0 +1,954 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "07f494cf-c8e5-5935-b32b-da8f556e1b3f",
+ "label": "what-product-labels-tell-us",
+ "title": "Was Siegel und Kennzeichnungen belegen",
+ "taskId": "2a21341b-686f-5464-87a6-0ba740904d48",
+ "contentSha256": "sha256:8a8328fa2aac8bf9b5e764519e9e46c53742931412c8a1a31a49d76baea1e5cd",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 177,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/manual/walk-manual-transcript-177.json",
+   "finalSha256": "sha256:b2d0fffea3147f0d47d2b58ac9929cf2799346d9e6466af22f2072212d2559f8",
+   "sha256": "sha256:25dab4a60b2eb46a06054467699c891913d0b86ec406e3e608e1d610e9e62ed0",
+   "bytes": 612573,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 108,
+   "firstGoalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 107
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+     "completed": true,
+     "turn": 111,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c386592a-b259-538c-9929-25775af99b83",
+     "completed": true,
+     "turn": 116,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 113,
+   "conversation": 19,
+   "stoppedAtGoalId": "c386592a-b259-538c-9929-25775af99b83",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 114,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c386592a-b259-538c-9929-25775af99b83",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2a21341b-686f-5464-87a6-0ba740904d48",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7c8c30692d97ec9dba4ba586384e749f123bcd78e4b93e8caff23b004883ef18",
+    "rubricRevision": "sha256:071fe662b32a5758a1fc59d3124209768e3dd37741f088e9e1c3c1977916bf76",
+    "fingerprint": "sha256:9ff831b4720bcbda4bc0c8c2b617c496f992f04799cd72e2c52ba509440c0b44",
+    "passedAt": "2026-12-28T21:41:31.208496Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 117,
+   "taskCoverage": 0.93,
+   "handedInTurn": 118,
+   "evaluatedInTurn": 118,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 118,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 118,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:7c8c30692d97ec9dba4ba586384e749f123bcd78e4b93e8caff23b004883ef18",
+    "rubricRevision": "sha256:071fe662b32a5758a1fc59d3124209768e3dd37741f088e9e1c3c1977916bf76",
+    "fingerprint": "sha256:9ff831b4720bcbda4bc0c8c2b617c496f992f04799cd72e2c52ba509440c0b44",
+    "passedAt": "2026-12-28T21:41:31.208496Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+   "toTitle": "Zweck und Wirkung von Rechtsregeln untersuchen",
+   "to": {
+    "block": "why-we-need-laws",
+    "unitId": "2f5df184-de04-569f-b926-f133ca6dcbe3"
+   },
+   "turn": 119,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 107,
+   "goalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 112,
+   "goalId": "c386592a-b259-538c-9929-25775af99b83",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 117,
+   "goalId": "2a21341b-686f-5464-87a6-0ba740904d48",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 119,
+   "goalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:39:06.650Z",
+   "endedAt": "2026-12-28T21:40:11.854Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:40:12.377Z",
+   "endedAt": "2026-12-28T21:41:50.432Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "722b6a2e-352b-5f57-9ae1-2ac20934adce": "Siegel und Produktinformationen prüfen",
+  "c386592a-b259-538c-9929-25775af99b83": "Verbraucherschutz durch staatliche Regeln erklären",
+  "2a21341b-686f-5464-87a6-0ba740904d48": "Zwei Honiggläser in Modellland",
+  "bb7f2a2a-95c3-5375-8323-51a808e945e6": "Zweck und Wirkung von Rechtsregeln untersuchen",
+  "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5": "Vertragsschluss und Vertragsfolgen erklären"
+ },
+ "cost": {
+  "coachUsd": 0.549,
+  "learnerUsd": 0.1105,
+  "totalUsd": 0.6595
+ },
+ "startedAt": "2026-12-28T21:39:06.650Z",
+ "finishedAt": "2026-12-28T21:41:50.432Z",
+ "transcript": [
+  {
+   "index": 107,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Siegel und Produktinformationen prüfen\n\nBei der Handcreme ging es darum, wer wirbt und warum. Jetzt geht es darum, was ein Siegel oder Test wirklich belegt: **Von wem** stammt die Angabe, **was** wurde geprüft und **wie unabhängig**?\n\nProbier es direkt an diesem Fall. Wenn dir etwas neu ist, erkläre ich es dir vorher.\n\n### Welche Brotdose hält dicht?\n\nVera (13) sucht eine Brotdose, aus der keine Soße läuft. Sie darf höchstens 15 Euro kosten. Zwei Dosen gefallen ihr.\n\n- **Knusperfach**, 12 Euro, Siegel „Zweites Leben“: Das Siegel vergibt ein Umweltverein, der keine Dosen verkauft. Ein fremdes Labor prüft jedes Jahr, ob die Dose aus altem, wiederverwertetem Kunststoff besteht.\n- **Klickfix**, 14 Euro, Siegel „Garantiert dicht“: Das Siegel hat der Hersteller selbst entworfen. Eine Prüfung für das Siegel nennt er nicht.\n\nVera sucht im Netz nach „Brotdose dicht Test“ und findet drei Treffer:\n\n- **Treffer Shop:** „Die besten Brotdosen“, Seite eines Online-Shops, darüber steht „Anzeige“.\n- **Treffer Hersteller:** „Unser Dichtetest“, Seite des Herstellers von Klickfix. Ein Video zeigt eine einzige Dose, die nicht ausläuft.\n- **Treffer Magazin:** „Brotdosen im Vergleich“, Seite eines Verbrauchermagazins. Es nimmt kein Geld von Herstellern und hat von jedem Modell 10 Dosen im Laden gekauft. Alle wurden mit Wasser gefüllt und geschüttelt. Bei Knusperfach blieben 9 Dosen dicht, bei Klickfix 6.\n\n**a)** Kläre für beide Siegel: Von wem stammt es? Was wurde geprüft? Wie unabhängig war die Prüfung?\n\n**b)** Entscheide, welcher Treffer Vera am meisten hilft. Begründe auch, warum die beiden anderen schwächer sind.\n\n**c)** Veras Bruder sagt: „Knusperfach hat ein unabhängig geprüftes Siegel. Also ist die Dose dicht.“ Erkläre seinen Denkfehler. Empfiehl Vera eine Dose. Begründe deine Wahl mit dem Test und sag, was für ihre Soße offenbleibt.\n\n**d)** Jetzt rückwärts: Kunden sollen dem Siegel „Garantiert dicht“ vertrauen können. Beschreibe, was sich dafür an dem Siegel ändern müsste."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 69
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Siegel und Produktinformationen prüfen\n\nDu weißt schon, wie man Werbung und Empfehlungen in sozialen Medien untersucht. Jetzt geht es darum, was Siegel und Angaben auf einer Verpackung wirklich belegen, damit du eine Kaufentscheidung gut begründen kannst.\n\n**Ein Beispiel:** Emre (14) will Erdbeerjoghurt kaufen. Beide Becher enthalten 150 g.\n\n| Joghurt | Preis | Siegel |\n|---|---|---|\n| Löffelglück | 0,90 Euro | „Fit-Stern“ |\n| Wiesenlöffel | 1,20 Euro | „Weidezeit“ |\n\n**Deine erste Idee:** Was müsste Emre über die beiden Siegel herausfinden, bevor er sich auf sie verlassen kann?\n\nDu kannst einfach drauflos vermuten. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Emre sollte herausfinden, wer die Siegel „Fit-Stern“ und „Weidezeit“ vergibt, welche Kriterien dahinterstecken und wer das kontrolliert. Es könnte ja sein, dass ein Hersteller sich so ein Siegel einfach selbst ausgedacht hat.",
+   "coach": [
+    "Genau, das sind die drei entscheidenden Fragen: **Von wem** stammt das Siegel, **was** wurde geprüft und **wie unabhängig**? Auch dein Verdacht ist berechtigt, denn Hersteller können sich Siegel selbst ausdenken.\n\nBei Emre ist das so: Den „Fit-Stern“ vergibt der Hersteller selbst, und eine Prüfung ist nicht genannt. „Weidezeit“ kommt von einem Verein, der keine Milch verkauft. Fremde Prüfer kontrollieren jedes Jahr, ob die Kühe oft auf der Weide sind. *Unabhängig* heißt: Wer prüft, hat keinen Vorteil von einem guten Ergebnis.\n\nJetzt du, an einem neuen Fall:\n\n### Welche Brotdose hält dicht?\n\nVera (13) sucht eine Brotdose, aus der keine Soße läuft. Sie darf höchstens 15 Euro kosten. Zwei Dosen gefallen ihr:\n\n- **Knusperfach**, 12 Euro, Siegel „Zweites Leben“: Das Siegel vergibt ein Umweltverein, der keine Dosen verkauft. Ein fremdes Labor prüft jedes Jahr, ob die Dose aus altem, wiederverwertetem Kunststoff besteht.\n- **Klickfix**, 14 Euro, Siegel „Garantiert dicht“: Das Siegel hat der Hersteller selbst entworfen. Eine Prüfung für das Siegel nennt er nicht.\n\nVera sucht im Netz nach „Brotdose dicht Test“ und findet drei Treffer:\n\n- **Shop:** „Die besten Brotdosen“, Seite eines Online-Shops, darüber steht „Anzeige“.\n- **Hersteller:** „Unser Dichtetest“, Seite des Herstellers von Klickfix. Ein Video zeigt eine einzige Dose, die nicht ausläuft.\n- **Magazin:** „Brotdosen im Vergleich“, Seite eines Verbrauchermagazins. Es nimmt kein Geld von Herstellern und hat von jedem Modell 10 Dosen im Laden gekauft. Alle wurden mit Wasser gefüllt und geschüttelt. Bei Knusperfach blieben 9 Dosen dicht, bei Klickfix 6.\n\n**a)** Kläre für beide Siegel: Von wem stammt es? Was wurde geprüft? Wie unabhängig war die Prüfung?\n\n**b)** Entscheide, welcher Treffer Vera am meisten hilft. Begründe auch, warum die beiden anderen schwächer sind.\n\n**c)** Veras Bruder sagt: „Knusperfach hat ein unabhängig geprüftes Siegel. Also ist die Dose dicht.“ Erkläre seinen Denkfehler. Empfiehl Vera eine Dose. Begründe deine Wahl mit dem Test und sag, was für ihre Soße offenbleibt.\n\n**d)** Jetzt rückwärts: Kunden sollen dem Siegel „Garantiert dicht“ vertrauen können. Beschreibe, was sich dafür an dem Siegel ändern müsste."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **„Zweites Leben“ (Knusperfach):** Es stammt von einem Umweltverein, der keine Dosen verkauft. Geprüft wird, ob die Dose aus wiederverwertetem Kunststoff besteht. Die Prüfung ist unabhängig, weil ein fremdes Labor jedes Jahr prüft und der Verein an den Dosen nichts verdient.\n- **„Garantiert dicht“ (Klickfix):** Es stammt vom Hersteller selbst. Angeblich geht es um die Dichtheit, aber eine Prüfung wird nicht genannt, also weiß man nicht, was wirklich getestet wurde. Unabhängig ist es nicht, weil der Hersteller einen Vorteil hat, wenn die Dose gut dasteht.\n\n**b)** Am meisten hilft das **Magazin**. Es nimmt kein Geld von Herstellern, hat die Dosen selbst im Laden gekauft, 10 Stück pro Modell getestet und alle gleich behandelt (Wasser rein und schütteln).\n- Der **Shop** ist schwächer, weil es eine Anzeige ist und der Shop etwas verkaufen will. Von einem Test steht da auch nichts.\n- Der **Hersteller** ist schwächer, weil er für sein eigenes Produkt wirbt. Außerdem sieht man nur eine einzige Dose. Das kann Zufall sein, oder er hat eine gute ausgesucht.\n\n**c)** Der Denkfehler: Das Siegel ist zwar unabhängig geprüft, aber nur für das Material (alter Kunststoff). Über die Dichtheit sagt es gar nichts.\n\nIch empfehle **Knusperfach**. Im Test blieben 9 von 10 Dosen dicht (90 %), bei Klickfix nur 6 von 10 (60 %). Sie kostet 12 Euro und liegt damit unter den 15 Euro (3 Euro bleiben übrig).\nOffen bleibt: Getestet wurde nur mit Wasser, nicht mit Soße, die vielleicht fettig oder dicker ist. Außerdem war 1 von 10 Dosen undicht, Vera könnte also so eine erwischen. Und wie dicht die Dose nach längerem Benutzen ist, weiß man auch nicht. Sie könnte sie zu Hause erst einmal mit Wasser ausprobieren.\n\n**d)** Das Siegel müsste von einer Stelle vergeben werden, die keine Dosen verkauft, nicht vom Hersteller selbst. Es müsste klare Kriterien geben, die man nachlesen kann, zum Beispiel: Von 10 gefüllten und geschüttelten Dosen darf keine auslaufen. Fremde Prüfer müssten das regelmäßig, etwa jedes Jahr, kontrollieren, mit Dosen aus dem Laden. Wenn eine Dose durchfällt, müsste das Siegel wieder weg.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist sehr gut gelöst:\n\n- **a) und b):** Du hast sauber getrennt, wer dahintersteht, was geprüft wurde und wie. Auch dein Hinweis, dass ein einzelnes Video Zufall oder ausgesucht sein kann, trifft es.\n- **c):** Du hast den Denkfehler genau erkannt: Ein Siegel belegt nur das, was geprüft wurde. Stark ist auch, was du alles als offen nennst.\n- **d):** Unabhängige Vergabe, klare Kriterien, regelmäßige Kontrolle und Entzug ergeben zusammen ein glaubwürdiges Siegel.\n\nSiegel und Testberichte hast du damit gezeigt. Es fehlen noch die **Pflichtangaben**: Das sind Angaben, die ein Hersteller laut Gesetz machen *muss*, zum Beispiel den Zuckergehalt. Behörden kontrollieren sie mit Stichproben.\n\n### Welcher Müsliriegel?\n\nJonas möchte pro Pause möglichst wenig Zucker essen und isst immer genau einen Riegel. Beide kosten gleich viel.\n\n| | Riegel Gipfel | Riegel Sprint |\n|---|---|---|\n| Gewicht eines Riegels | 40 g | 25 g |\n| Zucker je 100 g (Nährwerttabelle) | 20 g | 28 g |\n\nSeine Schwester sagt: „Nimm Gipfel. Die Zuckerangabe ist Pflicht, also hat die Behörde genau deinen Riegel geprüft und bestätigt, dass er gesünder ist.“\n\n**a)** Kläre für die Zuckerangabe: Von wem stammt sie? Wer kontrolliert was, und wie unabhängig ist diese Kontrolle?\n\n**b)** Was stimmt an der Aussage der Schwester nicht?\n\n**c)** Welchen Riegel sollte Jonas nehmen? Begründe mit einer Rechnung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Zuckerangabe stammt vom **Hersteller**. Er muss sie laut Gesetz auf die Verpackung schreiben. Kontrolliert wird von **Behörden**, die mit **Stichproben** prüfen, ob die Angaben stimmen. Diese Kontrolle ist unabhängig, weil die Behörde keine Riegel verkauft und nichts davon hat, wenn das Ergebnis gut ausfällt. Sie prüft aber nicht jedes Produkt.\n\n**b)** An der Aussage der Schwester stimmen zwei Dinge nicht:\n- Pflicht heißt nur, dass der Hersteller die Angabe machen **muss**. Es heißt nicht, dass die Behörde genau diesen Riegel geprüft hat, denn sie macht nur Stichproben.\n- Die Angabe bestätigt nicht, dass Gipfel gesünder ist. Sie sagt nur, wie viel Zucker drin ist, und die Behörde vergibt dafür kein Urteil.\n\n**c)** Die Tabelle gilt je 100 g, die Riegel sind aber unterschiedlich schwer:\n- Gipfel: 20 g · 40/100 = **8 g Zucker**\n- Sprint: 28 g · 25/100 = **7 g Zucker**\n\nJonas sollte **Sprint** nehmen, weil er damit pro Pause 1 g weniger Zucker isst, obwohl der Anteil je 100 g höher ist. Probe: 8/40 = 20 % und 7/25 = 28 %, das passt. Der Sprint-Riegel ist allerdings kleiner, vielleicht macht er also weniger satt. Und ob er insgesamt gesünder ist, sagt der Zucker allein nicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig.\n\n- **a):** Du hast unterschieden: Der Hersteller macht die Angabe, die Behörde kontrolliert sie mit Stichproben und hat keinen Vorteil vom Ergebnis.\n- **b):** „Pflicht“ heißt nicht, dass genau dieser Riegel geprüft wurde. Und die Angabe ist kein Gesundheitsurteil.\n- **c):** 8 g gegen 7 g stimmt. Du hast erkannt, dass hier die Menge pro Riegel zählt und nicht der Wert je 100 g.\n\nMeiner Einschätzung nach beherrschst du **„Siegel und Produktinformationen prüfen“**, und das ist jetzt gespeichert.\n\nAls Nächstes käme **„Verbraucherschutz durch staatliche Regeln erklären“**: Welches Problem soll eine Regel lösen, wem hilft sie und wen kostet sie etwas? Wollen wir damit weitermachen, oder hast du noch Fragen zu Siegeln und Pflichtangaben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "722b6a2e-352b-5f57-9ae1-2ac20934adce",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c386592a-b259-538c-9929-25775af99b83"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verbraucherschutz durch staatliche Regeln erklären\n\nEben hast du Pflichtangaben *geprüft*. Jetzt geht es darum, warum der Staat sie überhaupt vorschreibt, wem das nützt und wer dafür bezahlt.\n\n**Ein Beispiel:** Nele (13) sieht zwei Gläser Pistaziencreme. Beide sind grün und zeigen Pistazien, beide kosten 3 Euro. In einem stecken aber 45 % Pistazien, im anderen nur 7 % und grüner Farbstoff. Die viel teurer herzustellende Creme mit 45 % kostet den Hersteller 4 Euro je Glas.\n\nStell dir vor, es gäbe **keine Regel** und auf den Gläsern stünde nichts über den Anteil.\n\n**Deine erste Idee:** Was passiert dann wohl mit der Creme mit den vielen Pistazien, und warum?\n\nVermute einfach. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c386592a-b259-538c-9929-25775af99b83",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c386592a-b259-538c-9929-25775af99b83",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c386592a-b259-538c-9929-25775af99b83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. **„Siegel und Produktinformationen prüfen“** ist gespeichert. **„Verbraucherschutz durch staatliche Regeln erklären“** haben wir erst angefangen.\n\nWenn du weitermachen möchtest, wähle auf skillpilot.com wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c386592a-b259-538c-9929-25775af99b83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Verbraucherschutz durch staatliche Regeln erklären**\n\nDu hast schon Siegel und Produktinformationen geprüft. Jetzt geht es darum, **warum der Staat manche Angaben vorschreibt**, wem das hilft und wen es etwas kostet.\n\nNele (13) steht im Laden vor zwei Gläsern Pistaziencreme. Beide sind grün und zeigen Pistazien auf dem Etikett. In einem stecken 45 % Pistazien, im anderen nur 7 % und grüner Farbstoff.\n\nStell dir vor, es gäbe **keine Regel** und auf den Gläsern stünde nichts über den Anteil. Beide kosten 3 €, die Creme mit vielen Pistazien kostet in der Herstellung aber mehr.\n\n**Was weiß der Hersteller, was Nele nicht weiß? Und was könnte deshalb mit der guten Creme auf dem Markt passieren?**\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c386592a-b259-538c-9929-25775af99b83",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c386592a-b259-538c-9929-25775af99b83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Hersteller weiß, wie viele Pistazien wirklich drin sind, Nele sieht das aber nicht. Weil beide gleich aussehen und gleich viel kosten, würde sich die teurer herzustellende gute Creme kaum lohnen und könnte vom Markt verschwinden, sodass am Ende vor allem die billige mit 7 % übrig bleibt.",
+   "coach": [
+    "**Genau richtig.** Du hast die ganze Kette erklärt: Nele weiß weniger als der Hersteller, deshalb bekommt die teurere Creme keinen höheren Preis, und deshalb kann sie vom Markt verschwinden. Das nennt man **ungleiche Information**.\n\nHier setzt eine EU-Regel an: Wirbt ein Glas im Namen oder Bild mit Pistazien, muss in der Regel der Anteil in Prozent daraufstehen.\n\nWem so eine Regel hilft und wen sie etwas kostet, probierst du jetzt an einem neuen Fall aus.\n\n### Wie lange hält der Akku?\n\n*Alle Zahlen sind Modelldaten.*\n\nIn Modellland kaufen viele Jugendliche Kopfhörer mit Akku. Manche Akkus sind nach einem Jahr schwach, andere erst nach fünf Jahren. Im Laden sieht man das nicht. Akkus, die lange halten, sind in der Herstellung teurer.\n\nDer Staat führt eine Regel ein: Auf der Packung muss stehen, wie viele Ladungen der Akku schafft, bis er schwach wird. Eine Behörde kontrolliert mit Stichproben.\n\nDie Messung kostet einmal 4 000 € je Modell. Die Firma Klangwolke verkauft von ihrem Modell 20 000 Kopfhörer. Die Werkstatt Ohrmuschel verkauft von ihrem Modell 500 Kopfhörer.\n\n**a)** Erkläre in drei Schritten, was ohne die Regel mit den guten Akkus auf dem Markt geschehen kann.\n\n**b)** Berechne für beide Betriebe die Kosten der Messung je Kopfhörer. Erkläre, wen die Regel je Stück stärker belastet und warum.\n\n**c)** Ein Kunde sagt: „Die Regel kostet nur die Firmen etwas. Und ab jetzt halten alle Akkus lange.“ Finde die beiden Denkfehler.\n\n**d)** Jetzt rückwärts: Eine andere Regel in Modellland schreibt eine Angabe am Preisschild von Nudeln vor. Vorher kauften viele Kunden die große Packung, weil sie dachten: „Groß ist je 100 g immer billiger.“ Seit der Regel greifen viele zur kleinen Packung. Erschließe, welche Angabe die Regel verlangen könnte und welches Problem sie löst.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c386592a-b259-538c-9929-25775af99b83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n1. Die Hersteller wissen, wie lange ihr Akku hält, die Käufer sehen es im Laden nicht.\n2. Deshalb wollen die Käufer für einen guten Akku nicht mehr zahlen, weil sie ihn nicht von einem schlechten unterscheiden können.\n3. Die teureren guten Akkus lohnen sich dann für die Hersteller nicht und können vom Markt verschwinden.\n\n**b)**\nKlangwolke: 4 000 € : 20 000 = 0,20 € je Kopfhörer\nOhrmuschel: 4 000 € : 500 = 8 € je Kopfhörer\nProbe: 0,20 € · 20 000 = 4 000 € und 8 € · 500 = 4 000 €\n\nDie Werkstatt Ohrmuschel wird je Stück viel stärker belastet, nämlich 40-mal so stark. Die Messung kostet für jedes Modell gleich viel, aber Ohrmuschel kann den Betrag nur auf wenige Kopfhörer verteilen.\n\n**c)**\n1. Die Regel kostet nicht nur die Firmen etwas. Sie können die Messkosten über höhere Preise an die Kunden weitergeben, und die Kontrollen der Behörde kosten Geld, meistens Steuergeld.\n2. Die Regel schreibt nur eine Angabe vor, keine Mindesthaltbarkeit. Es darf weiterhin schwache Akkus geben, man erkennt sie jetzt aber und kann selbst entscheiden. Außerdem wird nur mit Stichproben kontrolliert, also fällt nicht jede falsche Angabe auf.\n\n**d)**\nDie Regel könnte verlangen, dass am Preisschild der Grundpreis steht, also der Preis je 100 g (oder je kg). Vorher konnte man die Packungen schwer vergleichen, weil man selbst rechnen musste, und hat sich auf die Faustregel „groß ist billiger“ verlassen. Jetzt sieht man, dass die kleine Packung manchmal je 100 g günstiger ist. Die Regel gleicht also fehlende bzw. schwer erkennbare Information aus.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr starke Lösung, alle vier Teile stimmen.** Das Lernziel **„Verbraucherschutz durch staatliche Regeln erklären“ ist damit geschafft und gespeichert.**\n\n- **a)** Deine drei Schritte führen lückenlos vom fehlenden Wissen über den Preis bis zum Angebot.\n- **b)** 0,20 € und 8 € je Kopfhörer sind richtig. Du hast den Unterschied mit der Stückzahl begründet und sogar die Probe gemacht.\n- **c)** Du hast beide Denkfehler gefunden: Auch Käufer und Steuerzahler können Kosten tragen, und eine Pflichtangabe schreibt keine Mindestlebensdauer vor.\n- **d)** Der Grundpreis passt genau, weil man damit die Packungen direkt vergleichen kann.\n\nEine kleine Ergänzung: So eine Regel hilft nicht nur den Käufern. Auch **Hersteller guter Akkus** profitieren, weil ihr Vorteil jetzt sichtbar wird.\n\nAls Nächstes käme die Prüfungsaufgabe **„Zwei Honiggläser in Modellland“**, der Abschluss dieser Einheit. Dort bearbeitest du alles selbstständig und gibst einmal komplett ab. **Wollen wir damit weitermachen, oder hast du noch Fragen zum Verbraucherschutz?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c386592a-b259-538c-9929-25775af99b83",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c386592a-b259-538c-9929-25775af99b83",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2a21341b-686f-5464-87a6-0ba740904d48"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zwei Honiggläser in Modellland**\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Du arbeitest allein und gibst **einmal alles zusammen (A bis D)** ab. Vorher gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\n*Alle Zahlen sind Modelldaten.*\n\n**Die Regel.** Seit einem Jahr müssen die Hersteller in Modellland auf jedem Honigglas angeben, in welchem Land der Honig erzeugt wurde. Bei Mischungen geben sie auch den Anteil jedes Landes an. Eine aus Steuern finanzierte Behörde macht Stichproben.\n\n**Zwei Gläser im Laden, je 500 g**\n\n| | Summtal | Blütenpfad |\n|---|---|---|\n| Hersteller | kleine Imkerei | Großbetrieb |\n| Preis | 6,50 € | 5,00 € |\n| Herkunft | Modellland | 60 % Westland, 40 % Südland |\n| Siegel | „Goldwabe“ | „Bienenwiese“ |\n| Wer vergibt das Siegel? | Verband der Honigbetriebe, Summtal ist Mitglied | Naturverein, der keinen Honig verkauft |\n| Was wird geprüft? | Geschmack | Blumenwiesen ohne Pflanzenschutzmittel bei den Bienen |\n| Wie wird geprüft? | Der Betrieb schickt einmal selbst ein Glas ein, der Verband probiert. | Fremde Prüfer kommen jedes Jahr unangemeldet. |\n\nEine Imkerei ist ein Betrieb, der Bienen hält und Honig erzeugt. Pflanzenschutzmittel sind Stoffe gegen Schädlinge und Unkraut. Manche schaden auch Bienen.\n\n**Testbericht.** Ein Verbrauchermagazin hat beide Honige selbst im Laden gekauft. Es nimmt kein Geld von Honigbetrieben. Zehn geübte Personen haben probiert, ohne die Marke zu kennen. Urteil zum Geschmack: Summtal „sehr gut“, Blütenpfad „befriedigend“.\n\n**Der Honigmarkt.** Vor der Regel stand die Herkunft auf keinem Glas. Honig aus Modellland ist in der Herstellung teurer als Honig aus anderen Ländern. Viele Kunden sagten schon damals, dass sie für ihn mehr zahlen würden. Außer der Regel hat sich nichts Wichtiges geändert.\n\n| | drei Jahre vor der Regel | kurz vor der Regel | heute |\n|---|---|---|---|\n| Preis je Glas, Honig aus Modellland | 5,00 € | 5,00 € | 6,50 € |\n| Preis je Glas, Honig aus anderen Ländern | 5,00 € | 5,00 € | 5,00 € |\n| Zahl der Imkereien in Modellland | 90 | 60 | 72 |\n\n**Kosten der Regel für die Betriebe**\n\n| | Summtal | Blütenpfad |\n|---|---|---|\n| Ausgaben für Nachweise und Etiketten im Jahr | 300 € | 1 200 € |\n| verkaufte Gläser im Jahr | 600 | 60 000 |\n| Preiserhöhung je Glas wegen dieser Kosten, im heutigen Preis enthalten | 0,30 € | keine |\n\n---\n\n### Aufgaben\n\n**A.** Der Verkäufer sagt: „Siegel ist Siegel. Beide Gläser sind gleich zuverlässig geprüft.“ Kläre für beide Siegel, von wem sie stammen, was geprüft wird und wie unabhängig die Prüfung ist. Beurteile damit die Aussage des Verkäufers. Wer gibt die Herkunft an, und wer kontrolliert diese Angabe? Nenne eine Eigenschaft, über die die „Goldwabe“ nichts belegt. Sag auch, was die Herkunftsangabe über den Schutz der Bienen aussagt.\n\n**B.** Ein Imker sagt: „Vor der Regel wollte niemand Honig aus Modellland. Deshalb gab es immer weniger Imkereien.“ Finde eine andere Erklärung für den Rückgang. Sie soll zu den Preisen vor der Regel und zu den Aussagen der Kunden passen. Begründe jeden Schritt deiner Erklärung. Prüfe an einer Entwicklung seit der Regel, ob deine Erklärung zu den Zahlen passt. Nenne außerdem zwei Gruppen, denen die Regel hilft.\n\n**C.** Eine Abgeordnete schlägt vor: „Der Staat soll jedem Betrieb 0,10 € für jedes verkaufte Glas zahlen. Dann deckt das Geld bei beiden Betrieben genau die Ausgaben für Nachweise und Etiketten. Die Kunden zahlen für die Regel ja bisher nichts.“ Nimm an, dass beide Betriebe weiter gleich viele Gläser verkaufen wie bisher. Prüfe für jeden Betrieb mit einer Rechnung, ob der Zuschuss die gesamten Ausgaben für Nachweise und Etiketten genau decken würde. Erkläre den Unterschied zwischen den Betrieben. Beurteile dann den letzten Satz der Abgeordneten. Gib außerdem an, wer die Kontrollen der Behörde bezahlt.\n\n**D.** Leander (15) möchte seiner Nachbarin ein Glas Honig schenken. Er hat 7 €. Der Nachbarin sind guter Geschmack und der Schutz der Bienen wichtig. Empfiehl Leander ein Glas. Nutze für den Geschmack das Ergebnis des Testberichts und begründe, wie verlässlich es ist. Erkläre für den Schutz der Bienen, was eine Siegelprüfung dazu belegt oder offenlässt. Wäge beide Gründe ab. Nenne zum Schluss einen Einwand gegen deine Entscheidung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2a21341b-686f-5464-87a6-0ba740904d48",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 73
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2a21341b-686f-5464-87a6-0ba740904d48",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bb7f2a2a-95c3-5375-8323-51a808e945e6"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2a21341b-686f-5464-87a6-0ba740904d48",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die beiden Siegel**\n\n*Goldwabe:* Sie stammt vom Verband der Honigbetriebe, in dem Summtal selbst Mitglied ist. Geprüft wird nur der Geschmack. Der Betrieb schickt einmal selbst ein Glas ein. Das ist wenig unabhängig, weil der Verband eigene Interessen hat und Summtal ein besonders gutes Glas aussuchen kann.\n\n*Bienenwiese:* Sie stammt von einem Naturverein, der keinen Honig verkauft. Geprüft wird, ob es bei den Bienen Blumenwiesen ohne Pflanzenschutzmittel gibt. Fremde Prüfer kommen jedes Jahr unangemeldet. Das ist deutlich unabhängiger.\n\nDer Verkäufer hat also nicht recht: Die Siegel prüfen Verschiedenes und sind nicht gleich zuverlässig.\n\nDie Herkunft geben die Hersteller selbst an, eine aus Steuern finanzierte Behörde kontrolliert sie mit Stichproben. Die Goldwabe belegt zum Beispiel nichts über den Schutz der Bienen. Auch die Herkunftsangabe sagt darüber nichts aus, denn das Land verrät nicht, wie die Bienen gehalten werden.\n\n**B. Andere Erklärung für den Rückgang**\n\n1. Vor der Regel stand die Herkunft auf keinem Glas. Die Kunden konnten Honig aus Modellland also nicht erkennen.\n2. Deshalb konnten sie dafür nicht mehr zahlen, obwohl viele das gewollt hätten. Beide Sorten kosteten 5,00 €.\n3. Honig aus Modellland ist aber teurer in der Herstellung. Bei gleichem Preis blieb den Imkereien weniger Gewinn, oder sie machten sogar Verlust.\n4. Darum gaben einige auf: Aus 90 Imkereien wurden 60.\n\n*Prüfung:* Seit der Regel ist die Herkunft sichtbar, Honig aus Modellland kostet 6,50 € statt 5,00 €, und die Zahl der Imkereien stieg von 60 auf 72 (+12). Das passt zu meiner Erklärung. Hätte niemand diesen Honig gewollt, wäre ein höherer Preis bei mehr Betrieben kaum zu erwarten.\n\nDie Regel hilft den Kunden, die Honig aus Modellland wollen, und den Imkereien in Modellland.\n\n**C. Zuschuss**\n\nSummtal: 600 · 0,10 € = 60 €, Ausgaben 300 €. Es fehlen 240 €.\nBlütenpfad: 60 000 · 0,10 € = 6 000 €, Ausgaben 1 200 €. Es sind 4 800 € zu viel.\n\nDer Zuschuss deckt also bei keinem genau. Je Glas sind die Ausgaben bei Summtal 300 € : 600 = 0,50 € und bei Blütenpfad 1 200 € : 60 000 = 0,02 €. Die kleine Imkerei kann die Ausgaben nur auf wenige Gläser verteilen.\n\nDer letzte Satz stimmt nicht: Bei Summtal sind 0,30 € je Glas wegen dieser Kosten im Preis, die Kunden zahlen also mit (600 · 0,30 € = 180 € im Jahr). Bei Blütenpfad gibt es keine Preiserhöhung deswegen. Die Kontrollen der Behörde bezahlen die Steuerzahler, also auch Leute, die gar keinen Honig kaufen.\n\n**D. Empfehlung für Leander**\n\nBeide Gläser kann er bezahlen (6,50 € und 5,00 € bei 7 €). Ich empfehle **Blütenpfad**.\n\n*Geschmack:* Summtal ist mit „sehr gut“ besser als Blütenpfad mit „befriedigend“. Der Test ist ziemlich verlässlich, weil das Magazin selbst eingekauft hat, kein Geld von Honigbetrieben nimmt und die zehn geübten Personen die Marke nicht kannten. Es sind aber nur zehn Personen, und Geschmack ist auch persönlich.\n\n*Bienen:* Die Bienenwiese belegt durch unabhängige, jährliche und unangemeldete Prüfungen, dass es bei den Bienen Blumenwiesen ohne Pflanzenschutzmittel gibt. Offen bleibt, ob die Bienen auch weiter weg auf behandelte Flächen fliegen und wie sie sonst gehalten werden. Bei Summtal ist zum Bienenschutz nichts belegt. Das heißt aber nicht, dass er dort schlecht ist.\n\n*Abwägung:* Der Nachbarin ist beides wichtig. „Befriedigend“ ist immer noch in Ordnung, beim Bienenschutz gibt es dagegen nur bei Blütenpfad einen Nachweis. Deshalb wiegt das für mich mehr.\n\n*Einwand:* Ein Geschenk soll vor allem schmecken, und Summtal schmeckt laut Test deutlich besser. Außerdem kommt der Blütenpfad-Honig aus Westland und Südland, falls sie lieber heimische Imkereien unterstützen möchte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden!** Die Prüfung **„Zwei Honiggläser in Modellland“** ist damit geschafft und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Siegel und Herkunft | 3 / 3 | Du hast Vergabestelle, Prüfgegenstand und Unabhängigkeit für beide Siegel verglichen. Hersteller und Behörde hast du richtig zugeordnet und die Lücken zum Bienenschutz benannt. |\n| **B** Rückgang der Imkereien | 3 / 3 | Deine Kette von der unsichtbaren Herkunft bis zur Aufgabe von Betrieben ist schlüssig. Du hast sie am Anstieg von 60 auf 72 geprüft und zwei Gruppen genannt. |\n| **C** Zuschuss | 3 / 3 | Die Rechnungen stimmen (240 € zu wenig, 4 800 € zu viel). Du hast den Unterschied erklärt, den Beitrag der Summtal-Kunden gesehen und die Steuerzahler genannt. |\n| **D** Empfehlung | 3 / 3 | Du hast die Verlässlichkeit des Tests begründet, den Bienennachweis eingeordnet, klar abgewogen und einen Einwand genannt. |\n\n**Im Vergleich mit der Musterlösung:**\n- **Bei B** hält sie fest, dass die Tabelle nichts darüber sagt, wie viel Gewinn die Betriebe machen. Ein möglicher Verlust ist also eine Vermutung. Du hattest ihn auch nur als Möglichkeit formuliert.\n- **Bei C** kannst du noch ergänzen, dass Summtal die übrigen 0,20 € je Glas selbst trägt.\n- **Bei D** ist auch Summtal eine gleichwertige Wahl, wenn man den deutlichen Geschmacksunterschied stärker gewichtet. Entscheidend ist die begründete Abwägung.\n\nAls Nächstes wäre **„Zweck und Wirkung von Rechtsregeln untersuchen“** dran. **Wollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2a21341b-686f-5464-87a6-0ba740904d48",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2a21341b-686f-5464-87a6-0ba740904d48",
+      "expectedStateVersion": 73,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2a21341b-686f-5464-87a6-0ba740904d48",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bb7f2a2a-95c3-5375-8323-51a808e945e6"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 15.7
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zweck und Wirkung von Rechtsregeln untersuchen**\n\nBeim Verbraucherschutz hast du gesehen, was eine staatliche Regel bewirken soll. Jetzt geht es darum, **wer eine Regel durchsetzen kann** und was das für ihre Wirkung bedeutet.\n\n**Der Fall:** Ruben (24) steht ein Fahrrad im Weg. Wütend tritt er dagegen, um es zu beschädigen. Das Rad gehört Emma (18). Die Reparatur kostet 90 €.\n\nZwei Regeln passen dazu:\n\n> **§ 823 BGB** (Bürgerliches Gesetzbuch): „Wer vorsätzlich oder fahrlässig […] das Eigentum […] eines anderen widerrechtlich verletzt, ist dem anderen zum Ersatz des daraus entstehenden Schadens verpflichtet.“\n\n> **§ 303 StGB** (Strafgesetzbuch): „Wer rechtswidrig eine fremde Sache beschädigt oder zerstört, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.“\n\nDabei unterscheidet man zwei Bereiche:\n- **Privatrecht** regelt, was Menschen oder Betriebe einander schulden.\n- **Öffentliches Recht** regelt, was der Staat anordnen, verbieten oder bestrafen darf.\n\n**Was meinst du: Welcher Paragraf gehört zu welchem Bereich? Und bekommt Emma ihre 90 € schon dadurch, dass Ruben bestraft wird?**\n\nSchreib deine erste Idee mit kurzer Begründung. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bb7f2a2a-95c3-5375-8323-51a808e945e6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 1.5
+   }
+  }
+ ]
+}

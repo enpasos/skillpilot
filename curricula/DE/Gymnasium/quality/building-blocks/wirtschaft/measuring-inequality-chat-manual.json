@@ -1,0 +1,815 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "0c5954b3-fbad-53e1-b547-42d0e8cb6d6e",
+ "label": "measuring-inequality",
+ "title": "Ungleichheit messen",
+ "taskId": "5ba074fe-5ba0-5f24-bef9-14507d636edc",
+ "contentSha256": "sha256:f6271a53a561ba47c45e85df8aade606227e91284722951293868d873f9b5930",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:f2bce0725a333966c9daa432f289b1f9d4c892cdacf23154e3371c4d3089b282",
+   "sha256": "sha256:5afc9385b4e1b526039f21c473542940997a6b6eea15ae9ffc9d4535aa960335",
+   "bytes": 834834,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 159,
+   "firstGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 158
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+     "completed": true,
+     "turn": 165,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 161,
+   "conversation": 25,
+   "stoppedAtGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 162,
+   "newLearningSession": true,
+   "resumedAtGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5ba074fe-5ba0-5f24-bef9-14507d636edc",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:78b9fdd2a60827d6b96e3b57aa322d2158ddf7d121333bf1a8ee215eca4b2539",
+    "rubricRevision": "sha256:c571264f08031dcdc78bba2d27d2c91bce0de97d44c3409a2df1de6597fecc38",
+    "fingerprint": "sha256:fdd138e079ec533b6b97abf61731737438ae8ea7214baa21f96a4302d7bbb641",
+    "passedAt": "2026-12-28T22:34:30.784432Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 166,
+   "taskCoverage": 1,
+   "handedInTurn": 167,
+   "evaluatedInTurn": 167,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 167,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 167,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:78b9fdd2a60827d6b96e3b57aa322d2158ddf7d121333bf1a8ee215eca4b2539",
+    "rubricRevision": "sha256:c571264f08031dcdc78bba2d27d2c91bce0de97d44c3409a2df1de6597fecc38",
+    "fingerprint": "sha256:fdd138e079ec533b6b97abf61731737438ae8ea7214baa21f96a4302d7bbb641",
+    "passedAt": "2026-12-28T22:34:30.784432Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+   "toTitle": "Ungleiche Bildungs- und Einkommenschancen erklären",
+   "to": {
+    "block": "family-background-education-and-income",
+    "unitId": "0a5f1b1e-01d2-5809-ae66-bfecf1629ee0"
+   },
+   "turn": 168,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 158,
+   "goalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 166,
+   "goalId": "5ba074fe-5ba0-5f24-bef9-14507d636edc",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 168,
+   "goalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:32:07.431Z",
+   "endedAt": "2026-12-28T22:32:38.490Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:32:39.083Z",
+   "endedAt": "2026-12-28T22:34:52.013Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "424bae9f-8f2e-5093-a17d-ee5eadb6edde": "Einkommens- und Vermögensverteilung messen",
+  "5ba074fe-5ba0-5f24-bef9-14507d636edc": "Talmark zu zwei Zeitpunkten",
+  "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b": "Ungleiche Bildungs- und Einkommenschancen erklären",
+  "577f0e2d-643a-5a0c-833b-301622a6cb00": "Vorstellungen sozialer Gerechtigkeit anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.5375,
+  "learnerUsd": 0.1335,
+  "totalUsd": 0.671
+ },
+ "startedAt": "2026-12-28T22:32:07.431Z",
+ "finishedAt": "2026-12-28T22:34:52.013Z",
+ "transcript": [
+  {
+   "index": 158,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Einkommens- und Vermögensverteilung messen**\n\nJetzt geht es um die Frage: **Wie ungleich ist etwas verteilt, und wie kann man das messen?**\n\n**Ein Beispiel:** In einem Modellhaus leben fünf Haushalte. Sie haben im Monat 1 000, 1 500, 2 000, 2 500 und 3 000 Euro Einkommen, zusammen 10 000 Euro.\n\nFür die **Lorenzkurve** ordnest du die Haushalte von arm nach reich und zählst ihre Anteile am Gesamteinkommen von unten zusammen:\n\n| Haushalte bis hier | Einkommen bis hier |\n|---|---|\n| 20 % | 10 % |\n| 40 % | 25 % |\n| 60 % | 45 % |\n| 80 % | 70 % |\n| 100 % | 100 % |\n\nDie zweite Zeile heißt: Die ärmsten 40 % der Haushalte haben zusammen 25 % des Einkommens.\n\nIm Diagramm steht waagerecht der Anteil der Haushalte und senkrecht der Anteil am Einkommen, beide von 0 bis 100 %. Die Kurve beginnt bei (0 | 0) und verbindet die Punkte aus der Tabelle mit geraden Linien.\n\n**Überleg mal:** Wie sähe die Linie aus, wenn alle fünf Haushalte gleich viel verdienten? Und was würde es bedeuten, wenn die Kurve eines anderen Hauses viel weiter **unter** dieser Linie läge?\n\nDanach zeichnest du selbst eine Kurve und lernst den **Gini-Koeffizienten** kennen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+      "expectedStateVersion": 100
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 101
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {},
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Einkommens- und Vermögensverteilung messen**\n\nDie Leitfrage lautet: Wie ungleich ist etwas verteilt, und wie kann man das sichtbar machen und vergleichen?\n\n**Ein Beispiel:** Fünf Haushalte haben monatlich 1 000, 1 500, 2 000, 2 500 und 3 000 €, zusammen 10 000 €.\n\nFür die **Lorenzkurve** ordnest du die Haushalte vom ärmsten zum reichsten und zählst ihre Einkommensanteile schrittweise zusammen:\n\n| Haushalte (von unten) | 20 % | 40 % | 60 % | 80 % | 100 % |\n|---|---|---|---|---|---|\n| Anteil am Gesamteinkommen | 10 % | 25 % | 45 % | 70 % | 100 % |\n\nWaagerecht trägst du den Anteil der Haushalte ab, senkrecht den Anteil am Einkommen, beide von 0 bis 100 %. Die Kurve beginnt bei (0 | 0). Hätten alle gleich viel, läge sie auf der Diagonalen.\n\nDer **Gini-Koeffizient** ist die Fläche zwischen Diagonale und Kurve, geteilt durch die ganze Dreiecksfläche unter der Diagonalen. Im Beispiel ergibt das 0,2. Je größer der Wert, desto ungleicher ist die Verteilung.\n\n**Jetzt du:** In einem anderen Haus haben fünf Haushalte **1 000, 1 000, 2 000, 2 000 und 4 000 €**.\n\n1. Berechne die Punkte der Lorenzkurve.\n2. Zeichne sie auf Papier, zusammen mit der Diagonalen und der Kurve aus dem Beispiel. Schick mir gern ein Foto.\n3. In welchem Haus ist das Einkommen ungleicher verteilt? Begründe das mit den Kurven.\n\nWenn dir ein Schritt unklar ist, frag einfach, dann erkläre ich ihn genauer."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Punkte der Lorenzkurve**\n\nGesamteinkommen: 1 000 + 1 000 + 2 000 + 2 000 + 4 000 = 10 000 €, also sind 1 000 € = 10 %.\n\n| Haushalte (von unten) | 0 % | 20 % | 40 % | 60 % | 80 % | 100 % |\n|---|---|---|---|---|---|---|\n| Einkommen aufsummiert | 0 € | 1 000 € | 2 000 € | 4 000 € | 6 000 € | 10 000 € |\n| Anteil | 0 % | 10 % | 20 % | 40 % | 60 % | 100 % |\n\n**2. Zeichnung**\n\nIch habe beide Kurven und die Diagonale auf Karopapier gezeichnet, ein Foto kann ich gerade nicht schicken. Beide Kurven starten bei (0 | 0), laufen bei 20 % durch denselben Punkt (10 %) und enden bei (100 | 100). Dazwischen liegt die neue Kurve unter der aus dem Beispiel.\n\n**3. Vergleich**\n\n| Haushalte | 20 % | 40 % | 60 % | 80 % |\n|---|---|---|---|---|\n| Beispiel | 10 % | 25 % | 45 % | 70 % |\n| neues Haus | 10 % | 20 % | 40 % | 60 % |\n\nIm neuen Haus ist das Einkommen ungleicher verteilt. Seine Kurve liegt nirgends über der anderen und zwischen 20 % und 100 % darunter, also weiter von der Diagonalen weg. Zum Beispiel haben die unteren 80 % dort nur 60 % des Einkommens statt 70 %. Die Fläche zur Diagonalen ist damit größer und der Gini-Koeffizient auch.\n\nZur Kontrolle habe ich die Fläche unter der neuen Kurve mit Trapezen berechnet: 0,2 · (0,05 + 0,15 + 0,30 + 0,50 + 0,80) = 0,36. Dann ist Gini = (0,5 − 0,36) / 0,5 = 0,28, also größer als 0,2.",
+   "coach": [
+    "**Alles richtig.** Die Punkte stimmen, der Vergleich ist sauber mit der Lage der Kurven begründet, und auch deine Gini-Rechnung mit 0,28 passt.\n\nJetzt ein schwierigerer Fall, diesmal mit **Nettovermögen** (Besitz minus Schulden). Die Länder Norland und Südland sind erfunden, die Haushalte vom ärmsten zum reichsten geordnet:\n\n| Haushalte (von unten) | 20 % | 40 % | 60 % | 80 % | 100 % |\n|---|---|---|---|---|---|\n| Norland: Anteil am Vermögen | −5 % | 5 % | 20 % | 45 % | 100 % |\n| Südland: Anteil am Vermögen | 2 % | 8 % | 20 % | 38 % | 100 % |\n\n1. Was bedeutet der Punkt (20 | −5) in Norland, und was ändert sich dadurch an deiner Zeichnung?\n2. In welchem Land ist das Vermögen ungleicher verteilt? Schau dir zuerst an, wie die Kurven zueinander liegen, und entscheide dann mit einer passenden Rechnung.\n3. Jemand sagt: „Das Land mit dem kleineren Gini ist also das gerechtere, und den Menschen geht es dort besser.“ Was hältst du davon? Begründe dein Urteil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Einkommens- und Vermögensverteilung messen**\n\nDie Leitfrage lautet: Wie ungleich ist etwas verteilt, und wie kann man das zeichnen und vergleichen?\n\n**Beispiel:** Fünf Haushalte haben im Monat 1 000, 1 500, 2 000, 2 500 und 3 000 € Einkommen, zusammen 10 000 €.\n\n**1. Lorenzkurve:** Ordne die Haushalte von arm nach reich, berechne ihre Anteile und zähle sie nacheinander zusammen.\n\n| Haushalte bis hier | eigener Anteil des neuen Haushalts | Einkommen bis hier |\n|---|---|---|\n| 20 % | 10 % | 10 % |\n| 40 % | 15 % | 25 % |\n| 60 % | 20 % | 45 % |\n| 80 % | 25 % | 70 % |\n| 100 % | 30 % | 100 % |\n\nWaagerecht trägst du den Anteil der Haushalte ab, senkrecht ihren Anteil am Einkommen, beide von 0 bis 100 %. Die Kurve beginnt bei (0 | 0), läuft zum Beispiel durch (40 | 25) und endet bei (100 | 100). Hätten alle gleich viel, wäre sie die gerade Diagonale. Hier hängt sie darunter durch.\n\n**2. Gini-Koeffizient:** Er fasst diesen „Durchhang“ in einer Zahl zusammen:\n\nGini = Fläche zwischen Diagonale und Kurve ÷ gesamte Fläche unter der Diagonale\n\nBei 0 haben alle gleich viel. Je größer der Wert, desto ungleicher ist die Verteilung.\n\n**Jetzt du:** Angenommen, der reichste Haushalt bekommt 2 000 € mehr, also 5 000 €, und alle anderen bleiben gleich. **Was passiert mit dem Punkt (40 | 25) und mit dem Gini, und warum?** Eine erste Vermutung reicht.\n\nWenn etwas unklar ist, frag einfach. Und falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 101,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Punkt rutscht nach unten auf etwa (40 | 20,8), weil die zwei ärmsten Haushalte weiter 2 500 € haben, das Gesamteinkommen aber auf 12 000 € steigt. Dann hängt die Kurve stärker durch und der Gini wird größer, obwohl niemand weniger Geld hat als vorher.",
+   "coach": [
+    "**Genau richtig.** Die zwei ärmsten Haushalte haben weiterhin 2 500 €, das sind jetzt nur noch 2 500 / 12 000 ≈ 20,8 %. Auch die anderen inneren Punkte sinken, deshalb wächst die Fläche zwischen Diagonale und Kurve und damit der Gini. Dein letzter Halbsatz trifft den Kern: **Der Gini misst Anteile, nicht, wie viel Geld jemand in Euro hat.**\n\nJetzt zeichnest du selbst und vergleichst zwei Länder.\n\n### Zwei Modellländer im Vergleich\n\nArval und Belor sind erfundene Modellländer. In beiden sind die Haushalte nach ihrem Jahreseinkommen geordnet und in fünf gleich große Gruppen geteilt.\n\nFür **Arval** kennst du das durchschnittliche Jahreseinkommen je Haushalt, vom ärmsten bis zum reichsten Fünftel: 10 000, 20 000, 30 000, 40 000 und 100 000 €.\n\nFür **Belor** kennst du die Punkte der Lorenzkurve, beide Angaben in Prozent: (0 | 0), (20 | 10), (40 | 24), (60 | 42), (80 | 65) und (100 | 100).\n\n**a)** Berechne für Arval den Anteil jedes Fünftels am gesamten Einkommen und die Punkte der Lorenzkurve. Zeichne die Kurven beider Länder und die Diagonale auf Papier. Beschreibe die Achsen, die Punkte für Arval und die Lage der Kurven.\n\n**b)** Verbindest du die Fünftelpunkte mit geraden Linien, ergeben sich die Gini-Koeffizienten ≈ 0,24 und 0,40. Ordne sie zu und begründe das mit den Kurven. Gehe dann rückwärts: Bestimme aus den Punkten für Belor den Anteil jedes einzelnen Fünftels.\n\n**c)** Mika sagt: „Ein Gini von 0,40 bedeutet: 40 % der Haushalte sind arm.“ Finde den Denkfehler und sage, was der Wert wirklich bedeutet.\n\n**d)** Im nächsten Jahr hat jeder Haushalt in Arval genau 10 000 € mehr. Lea sagt: „Alle bekommen gleich viel dazu. Also bleibt der Gini gleich.“ Prüfe das. Berechne dazu die neuen Anteile und vergleiche, um wie viel Prozent das Einkommen des ärmsten Fünftels und das gesamte Einkommen steigen.\n\nSchick mir deine Lösung, die Zeichnung am besten als gut lesbares Foto. Du kannst auch mit a) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Arval: Gesamteinkommen (je ein Haushalt pro Fünftel) = 10 000 + 20 000 + 30 000 + 40 000 + 100 000 = 200 000 €.\n\n| Fünftel | Anteil | Punkt der Lorenzkurve |\n|---|---|---|\n| 1 | 10/200 = 5 % | (20 \\| 5) |\n| 2 | 10 % | (40 \\| 15) |\n| 3 | 15 % | (60 \\| 30) |\n| 4 | 20 % | (80 \\| 50) |\n| 5 | 50 % | (100 \\| 100) |\n\nProbe: 5 + 10 + 15 + 20 + 50 = 100 %.\n\nZeichnung (auf Papier, ich beschreibe sie): Waagerecht steht der Anteil der Haushalte von 0 bis 100 %, senkrecht der Anteil am Einkommen von 0 bis 100 %. Die Diagonale geht von (0 | 0) nach (100 | 100). Arval verbindet (0 | 0) mit den Punkten oben. Die Kurve von Belor liegt zwischen Diagonale und Arval, also überall im Inneren über Arval. Nur an den Endpunkten treffen sich alle.\n\n**b)** Arval hat 0,40 und Belor 0,24, weil Arval stärker durchhängt und die Fläche zur Diagonale damit größer ist.\n\nEinzelne Anteile für Belor (Differenzen): 10 %, 24 − 10 = 14 %, 42 − 24 = 18 %, 65 − 42 = 23 %, 100 − 65 = 35 %. Zusammen sind das 100 %.\n\n**c)** Mika verwechselt den Gini mit einem Anteil von Haushalten. 0,40 heißt: Die Fläche zwischen Diagonale und Kurve ist 40 % der gesamten Dreiecksfläche unter der Diagonale. Er beschreibt, wie ungleich die ganze Verteilung ist (0 = alle gleich). Wie viele Haushalte arm sind, kann man daraus nicht ablesen, dafür bräuchte man eine Armutsgrenze.\n\n**d)** Neue Einkommen: 20 000, 30 000, 40 000, 50 000, 110 000 €, zusammen 250 000 €.\n\n- Anteile: 8 %, 12 %, 16 %, 20 %, 44 %\n- Lorenzpunkte: (20 | 8), (40 | 20), (60 | 36), (80 | 56), (100 | 100)\n- Ärmstes Fünftel: von 10 000 auf 20 000 € = +100 %\n- Gesamteinkommen: von 200 000 auf 250 000 € = +25 %\n\nLea liegt falsch. Das Einkommen der Ärmsten wächst viel stärker als das gesamte, also steigt ihr Anteil. Die Kurve rückt näher an die Diagonale und der Gini sinkt.\n\nNachgerechnet mit Trapezen: Die Fläche unter der Kurve ist 0,1 · (8 + 28 + 56 + 92 + 156) % = 34 %. Die Fläche unter der Diagonale ist 50 %. Gini = (50 − 34)/50 = **0,32** statt 0,40.\n\nGleich viele Euro für alle lassen den Gini also nicht gleich. Gleich bliebe er, wenn alle Einkommen um denselben Prozentsatz steigen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, a) bis d).** Deine Rechnungen stimmen, auch die Flächen: Arval hat 0,40, Belor ≈ 0,24 und Arval im Folgejahr 0,32. Besonders gut ist der Schluss in d): Gleiche Eurobeträge senken den Gini, gleiche Prozentsätze lassen ihn unverändert.\n\nOffen sind noch zwei Sonderfälle: **Vermögen mit Schulden** und **Kurven, die sich schneiden**. Dafür eine letzte, kurze Aufgabe.\n\n*Nettovermögen* ist Besitz minus Schulden und kann deshalb negativ sein. In zwei Modellländern sind die Haushalte nach Nettovermögen geordnet. Die Werte sind die **zusammengezählten** Anteile am gesamten Nettovermögen:\n\n| ärmste … der Haushalte | 20 % | 40 % | 60 % | 80 % | 100 % |\n|---|---|---|---|---|---|\n| Cesta | −5 % | 0 % | 15 % | 40 % | 100 % |\n| Dorin | 0 % | 5 % | 15 % | 30 % | 100 % |\n\n1. Zeichne beide Lorenzkurven. Was musst du an den Achsen ändern, und was bedeutet der erste Punkt von Cesta?\n2. Vergleiche die beiden Gini-Koeffizienten.\n3. Jemand sagt: „In welchem Land das Vermögen ungleicher verteilt ist, sagt mir der Gini vollständig.“ Stimmt das? Begründe mit deinen Kurven."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 26,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Zeichnung** (auf Papier, ich beschreibe sie)\n\nWaagerecht steht wieder der Anteil der Haushalte (0 bis 100 %), senkrecht der Anteil am Nettovermögen. Die senkrechte Achse muss jetzt **unter null** reichen, zum Beispiel von −10 % bis 100 %.\n\n- Diagonale: (0 | 0) bis (100 | 100)\n- Cesta: (0 | 0), (20 | −5), (40 | 0), (60 | 15), (80 | 40), (100 | 100)\n- Dorin: (0 | 0), (20 | 0), (40 | 5), (60 | 15), (80 | 30), (100 | 100)\n\nDer Punkt (20 | −5) bedeutet: Die ärmsten 20 % in Cesta haben zusammen mehr Schulden als Besitz. Ihr Nettovermögen ist negativ und entspricht −5 % des gesamten Nettovermögens. Die Kurve fällt also zuerst. Erst bei 40 % ist sie wieder bei null, weil das zweite Fünftel (+5 %) diese Schulden rechnerisch ausgleicht.\n\n**2. Gini-Vergleich** (Trapeze, Breite jeweils 0,2)\n\n- Fläche unter Cesta: 0,2 · (−5 + 0 + 15 + 40 + 100/2) % = 0,2 · 100 % = 20 %. Die Fläche unter der Achse zählt dabei negativ.\n- Fläche unter Dorin: 0,2 · (0 + 5 + 15 + 30 + 100/2) % = 0,2 · 100 % = 20 %.\n- Gini für beide: (50 − 20) / 50 = **0,60**\n\nBeide Gini-Koeffizienten sind gleich.\n\n**3. Die Aussage stimmt nicht.**\n\nDie Verteilungen sind trotz gleichem Gini verschieden, und die Kurven schneiden sich bei (60 | 15).\n\n- Unten liegt Cesta tiefer: Die ärmsten 20 % haben −5 % statt 0 %, die ärmsten 40 % haben 0 % statt 5 %.\n- Oben liegt Cesta höher: Die ärmsten 80 % haben 40 % statt 30 %. Das reichste Fünftel hat also in Cesta 60 %, in Dorin 70 %.\n\nIn Cesta ist die Lage am unteren Ende schlechter (Schulden), in Dorin ist das Vermögen stärker an der Spitze konzentriert. Welches Land „ungleicher“ ist, hängt davon ab, worauf man schaut. Der Gini fasst nur die Gesamtfläche zusammen und zeigt nicht, wo die Ungleichheit sitzt. Dafür braucht man die Kurven oder die einzelnen Anteile.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle drei Teile stimmen. Das Lernziel „Einkommens- und Vermögensverteilung messen“ ist damit nach meiner Einschätzung erreicht und gespeichert.** 🎉\n\n- **Zeichnung:** Du hast die Achse unter null verlängert und richtig erklärt, was (20 | −5) bedeutet.\n- **Gini:** Beide Länder haben 0,60, und die negative Fläche hast du korrekt abgezogen.\n- **Deutung:** Du hast am Schnittpunkt gezeigt, dass derselbe Gini verschiedene Verteilungen verdecken kann: Schulden unten in Cesta, stärkere Konzentration oben in Dorin.\n\nIn dieser Einheit ist **1 Lernkarte** fällig. Möchtest du sie jetzt machen? Danach könnte es mit „Talmark zu zwei Zeitpunkten“ weitergehen, einer Prüfungsaufgabe zu Lorenzkurven und Gini. Du kannst auch erst noch Fragen zum gerade Gelernten stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+      "expectedStateVersion": 101,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "424bae9f-8f2e-5093-a17d-ee5eadb6edde",
+      "savedMastery": 1,
+      "stateVersion": 102,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5ba074fe-5ba0-5f24-bef9-14507d636edc"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 8.6
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Talmark zu zwei Zeitpunkten**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen ab. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\nIm Modellland Talmark leben im Jahr 1 und im Jahr 10 gleich viele Haushalte. Auch die Preise sind in beiden Jahren gleich. Für jedes Jahr werden die Haushalte neu geordnet und in Fünftel geteilt, einmal nach dem Einkommen und einmal nach dem Nettovermögen.\n\n**Material 1: Verfügbares Jahreseinkommen der Fünftel in Milliarden Euro**\n\nDas verfügbare Einkommen ist das Geld, das den Haushalten nach Steuern und Sozialbeiträgen zum Ausgeben oder Sparen bleibt. Staatliche Geldleistungen sind eingerechnet.\n\n| Fünftel nach Einkommen | Jahr 1 | Jahr 10 |\n|---|---|---|\n| ärmstes | 32 | 35 |\n| zweites | 48 | 55 |\n| drittes | 72 | 85 |\n| viertes | 96 | 125 |\n| reichstes | 152 | 200 |\n| zusammen | 400 | 500 |\n\n**Material 2: Nettovermögen**\n\nIm Jahr 1 hatten die Fünftel, vom ärmsten bis zum reichsten, diese Anteile am gesamten Nettovermögen: −2 %, 2 %, 10 %, 25 % und 65 %.\n\nFür das Jahr 10 sind die Punkte der Lorenzkurve bekannt, beide Angaben in Prozent: (0 | 0), (20 | 0), (40 | 3), (60 | 11), (80 | 29) und (100 | 100).\n\n**Material 3: Gini-Koeffizienten aus den geradlinig verbundenen Fünftelpunkten**\n\n| | Jahr 1 | Jahr 10 |\n|---|---|---|\n| Einkommen | ≈ 0,29 | 0,32 |\n| Nettovermögen | ≈ 0,63 | ≈ 0,63 |\n\n**Material 4: Wer steht im Jahr 10 wo?**\n\nBei 60 % der Haushalte im ärmsten Fünftel nach Nettovermögen sind alle Erwachsenen jünger als 30 Jahre. Viele von ihnen haben gerade erst angefangen zu sparen. Im reichsten Fünftel nach Nettovermögen stammen 45 % des Vermögens aus Erbschaften.\n\n---\n\n### Aufgaben\n\n**A.** Eine Redaktion hat Lorenzkurven der Einkommen gezeichnet. Das sind ihre Punkte, beide Angaben in Prozent:\n\n- Jahr 1: (0 | 0), (20 | 8), (40 | 20), (60 | 38), (80 | 62), (100 | 100)\n- Jahr 10: (0 | 0), (20 | 8,75), (40 | 22,5), (60 | 43,75), (80 | 75), (100 | 125)\n\nSie schreibt: „Die Kurve für das Jahr 10 liegt über der Kurve für das Jahr 1. Also ist das Einkommen jetzt gleicher verteilt.“ Die Kurve für das Jahr 1 stimmt, die Kurve für das Jahr 10 nicht.\n\nNenne den unmöglichen Endpunkt und finde mit Material 1 den Rechenfehler. Zeichne die richtigen Kurven für beide Jahre und die Diagonale auf Papier. Zeige die Zeichnung im Chat oder beschreibe sie so, dass man sie nachzeichnen kann. Erkennbar sein müssen beide Achsen mit Einheit und Skala, die Punkte beider Jahre und die Lage der Linien zueinander. Beurteile damit die Aussage der Redaktion. Erkläre dabei, warum die Lage der Kurven zu den beiden Gini-Koeffizienten der Einkommen passt.\n\n**B.** Ein Blog schreibt: „Der Gini-Koeffizient der Nettovermögen ist im Jahr 10 so hoch wie im Jahr 1. Also hat sich an der Verteilung nichts geändert.“\n\nBestimme aus Material 2 den Anteil jedes einzelnen Fünftels im Jahr 10. Beurteile dann die Behauptung. Belege mit den Höhenunterschieden der Kurven oder mit einem Flächenvergleich, ob die Gini-Koeffizienten auch vor dem Runden gleich sind. Gib außerdem an, was der Anteil −2 % im Jahr 1 bedeutet.\n\n**C.** Eine Zeitung schreibt: „Der Gini-Koeffizient der Einkommen ist gestiegen. Das ärmste Fünftel kann sich im Jahr 10 also weniger leisten als das ärmste Fünftel im Jahr 1.“\n\nBeurteile diesen Schluss. Vergleiche dazu für das ärmste Fünftel den Betrag und den Anteil in beiden Jahren und beachte die Angabe zu den Preisen. Erkläre die Entwicklung des Anteils damit, um wie viel Prozent sich das Einkommen dieses Fünftels und das gesamte Einkommen verändert haben. Berechne außerdem, welchen Betrag das ärmste Fünftel im Jahr 10 hätte, wenn sein Anteil so hoch wäre wie im Jahr 1.\n\n**D.** Ein Redner sagt: „Im Jahr 10 beträgt der Gini-Koeffizient beim Nettovermögen ≈ 0,63 und beim Einkommen nur 0,32. Damit ist bewiesen: Das Vermögen in Talmark ist ungerecht verteilt.“\n\nErkläre, was die beiden Werte belegen und was nicht. Formuliere danach einen Grund, der für das Urteil „ungerecht“ spricht, und einen Grund, der dagegen spricht. Stütze jeden Grund auf eine Angabe aus Material 4. Entscheide, welcher Grund für dich schwerer wiegt, und begründe das. Nenne zum Schluss eine weitere Angabe über Talmark, die nicht im Material steht und die für dein Urteil wichtig wäre."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5ba074fe-5ba0-5f24-bef9-14507d636edc",
+      "expectedStateVersion": 102,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 103
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 103,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5ba074fe-5ba0-5f24-bef9-14507d636edc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5ba074fe-5ba0-5f24-bef9-14507d636edc",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Einkommen**\n\n**Fehler:** Der Endpunkt (100 | 125) ist unmöglich, denn alle Haushalte zusammen haben genau 100 % des Einkommens. Die Redaktion hat im Jahr 10 durch 400 (Summe von Jahr 1) statt durch 500 geteilt, zum Beispiel 35/400 = 8,75 %.\n\n**Richtig:**\n\n| Fünftel | Jahr 1: Anteil / zusammen | Jahr 10: Anteil / zusammen |\n|---|---|---|\n| 1 | 8 % / 8 % | 7 % / 7 % |\n| 2 | 12 % / 20 % | 11 % / 18 % |\n| 3 | 18 % / 38 % | 17 % / 35 % |\n| 4 | 24 % / 62 % | 25 % / 60 % |\n| 5 | 38 % / 100 % | 40 % / 100 % |\n\n**Zeichnung:** Waagerecht steht der Anteil der Haushalte (0 bis 100 %, Schritte von 20), senkrecht der Anteil am Einkommen (0 bis 100 %).\n- Diagonale: von (0 | 0) nach (100 | 100)\n- Jahr 1: (0|0), (20|8), (40|20), (60|38), (80|62), (100|100)\n- Jahr 10: (0|0), (20|7), (40|18), (60|35), (80|60), (100|100)\n\nJahr 10 liegt an allen inneren Punkten **unter** Jahr 1, und beide liegen unter der Diagonale.\n\n**Urteil:** Die Aussage ist falsch, das Einkommen ist ungleicher verteilt. Die Fläche zwischen Diagonale und Kurve ist im Jahr 10 größer, deshalb steigt der Gini. Kontrolle über Trapeze: Die Fläche unter der Kurve ist 35,6 % im Jahr 1 und 34 % im Jahr 10. Das ergibt Gini 0,288 ≈ 0,29 und 0,32.\n\n**B. Nettovermögen**\n\n**Anteile im Jahr 10:** 0 %, 3 %, 8 %, 18 %, 71 % (zusammen 100 %).\n**Jahr 1 zusammengezählt:** −2, 0, 10, 35, 100.\n\n**Höhenunterschiede (Jahr 10 minus Jahr 1) bei 20, 40, 60, 80 %:** +2, +3, +1, −6. Zusammen ist das 0. Weil alle Trapeze gleich breit sind, sind die Flächen genau gleich: jeweils 18,6 %. Der Gini ist also auch ungerundet gleich, nämlich (50 − 18,6)/50 = 0,628.\n\n**Urteil:** Die Behauptung ist falsch. Die Kurven schneiden sich zwischen 60 und 80 %. Die unteren drei Fünftel zusammen haben mehr Anteil als vorher (11 % statt 10 %), das vierte Fünftel weniger (18 % statt 25 %) und das reichste mehr (71 % statt 65 %). Gleicher Gini heißt nicht gleiche Verteilung.\n\n**−2 % im Jahr 1:** Das ärmste Fünftel hatte zusammen mehr Schulden als Besitz. Sein negatives Nettovermögen entsprach 2 % des gesamten Nettovermögens.\n\n**C. Ärmstes Fünftel**\n\n- Betrag: 32 → 35 Mrd. €, also +3/32 ≈ +9,4 %\n- Anteil: 8 % → 7 %\n- Gesamteinkommen: 400 → 500 Mrd. €, also +25 %\n\nDer Schluss ist falsch. Die Preise und die Zahl der Haushalte sind gleich, deshalb kann sich das ärmste Fünftel mit 35 Mrd. € **mehr** leisten, auch je Haushalt. Sein Anteil sinkt nur, weil sein Einkommen langsamer wächst als das gesamte. Mit 8 % Anteil hätte es 0,08 · 500 = **40 Mrd. €**, also 5 Mrd. € mehr. Es müssen aber nicht dieselben Haushalte wie im Jahr 1 sein.\n\n**D. Gerechtigkeit**\n\n**Was die Werte belegen:** Im Jahr 10 ist das Nettovermögen deutlich ungleicher verteilt als das Einkommen. Sie belegen nicht, dass das ungerecht ist, denn dafür braucht man einen Maßstab. Sie zeigen auch nicht, wie die Ungleichheit entstanden ist oder wer wo steht.\n\n**Dafür („ungerecht“):** 45 % des Vermögens im reichsten Fünftel stammen aus Erbschaften. Dieser Teil wurde nicht durch eigene Leistung erworben und gibt manchen einen viel besseren Start. Das sind rund 0,45 · 71 % ≈ 32 % des gesamten Nettovermögens.\n\n**Dagegen:** Bei 60 % der Haushalte im ärmsten Fünftel sind alle Erwachsenen unter 30. Wenig Vermögen ist am Anfang des Sparens normal und kann sich im Lauf des Lebens ändern.\n\n**Abwägung:** Für mich wiegt der Erbschaftsgrund schwerer, gemessen an der Chancengerechtigkeit. Das Alter erklärt nur einen Teil des unteren Endes: 40 % dieser Haushalte sind nicht so jung. Und es erklärt nicht, warum oben so viel liegt. Allerdings stammen 55 % des Vermögens im reichsten Fünftel nicht aus Erbschaften, deshalb würde ich nicht die ganze Verteilung ungerecht nennen.\n\n**Weitere wichtige Angabe:** Wie viele Haushalte aus dem ärmsten Fünftel schaffen es später, Vermögen aufzubauen, und hängt das davon ab, ob ihre Eltern Vermögen hatten?\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Prüfung „Talmark zu zwei Zeitpunkten“ ist damit nach meiner Einschätzung erreicht und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Unmöglichen Endpunkt und Fehler (Division durch 400 statt 500) gefunden, beide Kurven richtig beschrieben und mit Fläche und Gini begründet. |\n| **B** | 3/3 | Einzelanteile bestimmt, Gleichheit der Gini-Werte über die Höhenunterschiede exakt belegt und −2 % richtig gedeutet. |\n| **C** | 3/3 | Betrag und Anteil sauber getrennt, mit den Wachstumsraten erklärt und die 40 Mrd. € berechnet. |\n| **D** | 3/3 | Gesagt, was die Werte belegen und was nicht, beide Seiten mit Material 4 gestützt, gewichtet und eine passende weitere Angabe genannt. |\n\n**Zur Musterlösung:** Sie kommt in allen Teilen auf dieselben Ergebnisse. In D zeigt sie, dass auch das umgekehrte Urteil zählt: Wer die kurze Sparzeit schwerer gewichtet, kann den Abstand für vertretbar halten.\n\nDu bist in zwei Punkten sogar weiter gegangen: In C hast du angemerkt, dass es nicht dieselben Haushalte wie im Jahr 1 sein müssen. In D hast du dein Urteil auf den geerbten Teil begrenzt.\n\n**Eine Kleinigkeit ohne Punktabzug:** „40 % dieser Haushalte sind nicht so jung“ ist etwas ungenau. Das Material sagt nur, dass bei 40 % nicht *alle* Erwachsenen unter 30 sind.\n\nIn dieser Einheit ist wieder **1 Lernkarte** fällig. Möchtest du sie jetzt machen? Danach wäre „Ungleiche Bildungs- und Einkommenschancen erklären“ das nächste Thema. Fragen zur Prüfung kannst du natürlich auch vorher stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5ba074fe-5ba0-5f24-bef9-14507d636edc",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5ba074fe-5ba0-5f24-bef9-14507d636edc",
+      "expectedStateVersion": 103,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5ba074fe-5ba0-5f24-bef9-14507d636edc",
+      "savedMastery": 1,
+      "stateVersion": 104,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 19.9
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ungleiche Bildungs- und Einkommenschancen erklären**\n\n**Worum es geht:** Schätzungsweise 78 von 100 jungen Menschen mit mindestens einem Elternteil mit Hochschulabschluss begannen ein Studium, sonst nur 25 von 100 (DZHW, Jahrgang 2021/22). Liegt das an den Eltern?\n\nDrei Ideen helfen dabei:\n- **Zusammenhang ist nicht gleich Ursache.** Die Wirkung kann andersherum laufen, oder ein drittes Merkmal wie der Wohnort steckt dahinter.\n- **Gleiches mit Gleichem vergleichen:** Bleibt ein Abstand zwischen Gruppen, die sich in einem Merkmal nicht unterscheiden, erklärt dieses Merkmal ihn nicht allein.\n- **Das Los nutzen:** Wird etwas zufällig zugeteilt, lässt sich seine Wirkung viel besser abschätzen.\n\nProbier es direkt aus. Wenn du lieber erst eine ausführlichere Erklärung möchtest, sag Bescheid.\n\n### Zwei Stadtteile, zwei Aussichten\n\nAlle Angaben sind erfundene Modelldaten. In Modellstadt bewerben sich Jugendliche aus den Stadtteilen Nord und Süd um Ausbildungsplätze. Die Tabelle zählt Bewerbungen und Einladungen zum Gespräch.\n\n| Stadtteil | gute Noten: Bewerbungen | gute Noten: Einladungen | andere Noten: Bewerbungen | andere Noten: Einladungen |\n|---|---|---|---|---|\n| Nord | 40 | 20 | 160 | 32 |\n| Süd | 120 | 84 | 80 | 24 |\n\nInnerhalb jeder Notengruppe kommt jede einzelne Note in beiden Stadtteilen mit demselben Anteil vor.\n\nEin Verein macht einen Test. Er verschickt 400 erfundene Bewerbungen mit gleichem Inhalt. Das Los entscheidet, ob als Adresse Nord oder Süd darauf steht. Mit der Adresse Nord gibt es auf 200 Bewerbungen 60 Einladungen, mit der Adresse Süd auf 200 Bewerbungen 90.\n\n**a)** Berechne für jeden Stadtteil, wie viel Prozent aller Bewerbungen in der Tabelle zu einer Einladung führten. Beschreibe den Zusammenhang in einem Satz, ohne eine Ursache zu behaupten.\n\n**b)** Ein Betrieb sagt: „Der Unterschied liegt nur an den Noten.“ Prüfe das mit der Tabelle.\n\n**c)** Berechne die beiden Anteile im Test des Vereins. Erkläre, warum der Test mehr über die Rolle der Adresse aussagt als die Tabelle und wann das Ergebnis für Diskriminierung spricht. Nenne eine Frage, die der Test offen lässt.\n\n**d)** Jetzt rückwärts: Familien in Süd verdienen im Durchschnitt doppelt so viel wie Familien in Nord. Ihr Nettovermögen ist im Durchschnitt aber achtmal so hoch. Erschließe zwei Ursachen, die den größeren Abstand beim Vermögen erklären können. Erkläre dann in zwei Schritten, wie Ungleichheit zu ungleichem politischem Einfluss führen kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 105
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "577f0e2d-643a-5a0c-833b-301622a6cb00"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.6
+   }
+  }
+ ]
+}

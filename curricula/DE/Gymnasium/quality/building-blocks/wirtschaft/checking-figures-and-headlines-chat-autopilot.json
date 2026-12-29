@@ -1,0 +1,801 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "220c6838-af1c-551c-9fa8-236352f7baef",
+ "label": "checking-figures-and-headlines",
+ "title": "Zahlen und Schlagzeilen prüfen",
+ "taskId": "f7dbc07f-1b88-598c-b238-af8b08c83915",
+ "contentSha256": "sha256:cc57e89a0f977f6f105b4896238f8e5df30f77f6290189f55d91b94837fc02b9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:99d03aa4aedb56bbeecc6828dcc38f0a4d635608029d2fa9bd2d8908b9f5164f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 15,
+  "sequence": [
+   "when-everyone-spends-less",
+   "gross-domestic-product",
+   "measuring-prosperity",
+   "checking-figures-and-headlines",
+   "costs-borne-by-others",
+   "goods-that-benefit-everyone",
+   "when-anyone-can-use-a-resource",
+   "when-one-side-knows-more",
+   "when-firms-join-forces",
+   "choosing-the-right-rules",
+   "production-and-the-environment",
+   "routes-to-a-sustainable-economy",
+   "prices-and-rules-in-environmental-policy"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 167,
+  "conversations": 29,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e2/autopilot/walk-autopilot-transcript-167.json",
+   "finalSha256": "sha256:d28fbac87c1e1b0edcd32db2b6190039a90efdbe1b8462c1ac6121f4c4a9a55b",
+   "sha256": "sha256:7619f5b481aa8837967d84824344d1902309ed9613ffbb6674cf63cb93befdab",
+   "bytes": 591713,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 35,
+   "firstGoalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+   "chosenBy": "backend",
+   "startedInTurn": 34
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+     "completed": true,
+     "turn": 37,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "bd9ec397-86ee-58ec-8327-7e1f28550026",
+     "completed": true,
+     "turn": 42,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 38,
+   "conversation": 7,
+   "stoppedAtGoalId": "bd9ec397-86ee-58ec-8327-7e1f28550026",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 39,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bd9ec397-86ee-58ec-8327-7e1f28550026",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f7dbc07f-1b88-598c-b238-af8b08c83915",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e921b6beac1af5d391ac5d0117d990a51776d814eb9342f0498e8ad4978bcb99",
+    "rubricRevision": "sha256:caa16f4f411e1c417fc38b8aa630004059a954a26404017da344aeb2102dcba7",
+    "fingerprint": "sha256:52638498619c6261b74096e8f9136c8d8fa1446dab3e6524d84901f609c7d39b",
+    "passedAt": "2026-12-28T21:43:56.478069Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 43,
+   "taskCoverage": 1,
+   "handedInTurn": 44,
+   "evaluatedInTurn": 44,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 44,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 44,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e921b6beac1af5d391ac5d0117d990a51776d814eb9342f0498e8ad4978bcb99",
+    "rubricRevision": "sha256:caa16f4f411e1c417fc38b8aa630004059a954a26404017da344aeb2102dcba7",
+    "fingerprint": "sha256:52638498619c6261b74096e8f9136c8d8fa1446dab3e6524d84901f609c7d39b",
+    "passedAt": "2026-12-28T21:43:56.478069Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+   "toTitle": "Eine wirtschaftliche Untersuchungsfrage präzisieren",
+   "to": {
+    "block": "investigating-your-own-question",
+    "unitId": "85ce2360-058e-5711-8b6c-a8798626936f"
+   },
+   "turn": 44,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 34,
+   "goalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 37,
+   "goalId": "bd9ec397-86ee-58ec-8327-7e1f28550026",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 42,
+   "goalId": "f7dbc07f-1b88-598c-b238-af8b08c83915",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 44,
+   "goalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:41:41.827Z",
+   "endedAt": "2026-12-28T21:42:29.879Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:42:30.548Z",
+   "endedAt": "2026-12-28T21:44:03.861Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "26ebbe6e-6512-520d-80a4-2e7e80f29f72": "Wirtschafts-, Sozial- und Umweltstatistiken auswerten",
+  "bd9ec397-86ee-58ec-8327-7e1f28550026": "Wirtschaftspolitische Medienbeiträge beurteilen",
+  "f7dbc07f-1b88-598c-b238-af8b08c83915": "Mieten in der Schlagzeile",
+  "d76af11e-7fb3-5e81-a622-9f3642efedaf": "Eine wirtschaftliche Untersuchungsfrage präzisieren",
+  "c9758fee-c686-5748-9c58-0cce21154b4a": "Arvia und Belmar: zwei Länder kaufen weniger"
+ },
+ "cost": {
+  "coachUsd": 0.5113,
+  "learnerUsd": 0.1275,
+  "totalUsd": 0.6388
+ },
+ "startedAt": "2026-12-28T21:41:41.827Z",
+ "finishedAt": "2026-12-28T21:44:03.861Z",
+ "transcript": [
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Reales BIP je Einwohner (in Preisen des Jahres 1)**\n\nRechenweg: Im Jahr 4 teile ich das nominale BIP durch 1,05 und danach durch die Einwohnerzahl.\n\n| | Jahr 1 | Jahr 4 | Veränderung |\n|---|---|---|---|\n| Arvia | 400 Mrd. / 10 Mio. = **40 000 €** | 403,2 / 1,05 = 384 Mrd.; / 10 Mio. = **38 400 €** | −1 600 / 40 000 = **−4 %** |\n| Belmar | 180 Mrd. / 6 Mio. = **30 000 €** | 185,22 / 1,05 = 176,4 Mrd.; / 6,125 Mio. = **28 800 €** | −1 200 / 30 000 = **−4 %** |\n\nProbe: 28 800 · 6,125 Mio. = 176,4 Mrd.\n\nDie Aussage ist **falsch**. Gestiegen ist nur das nominale BIP (Arvia +0,8 %, Belmar +2,9 %). Die Preise sind stärker gestiegen, nämlich um 5 %, und in Belmar gibt es außerdem mehr Einwohner. Real je Einwohner ist die Produktion in beiden Ländern gesunken.\n\nErsparnisse werden nicht automatisch investiert. Unternehmen investieren, wenn sie erwarten, dass sich das lohnt. Wenn die Haushalte in Arvia weniger kaufen, rechnen die Betriebe mit weniger Absatz und haben schon freie Kapazitäten. Dann bauen sie keine neuen Anlagen, auch wenn bei den Banken mehr Geld liegt. Die Nachfrage fehlt also, die Produktion sinkt und Stellen fallen weg.\n\n**B. HDI und CO₂**\n\n- Arvia: (8,1 − 9,0) / 9,0 = **−10 %**\n- Belmar: (5,4 − 5,0) / 5,0 = **+8 %**\n\nDer HDI misst drei Dinge: Gesundheit (Lebenserwartung), Bildung (Schuljahre) und Einkommen je Einwohner. Umwelt und CO₂ kommen darin nicht vor.\n\nDeshalb ist der Schluss **falsch**. Belmar hat einen höheren HDI (0,850 auf 0,856), passend zur gestiegenen Lebenserwartung, stößt aber mehr CO₂ aus, unter anderem wohl wegen der Autofahrten. Arvia hat einen niedrigeren HDI (0,900 auf 0,892), wozu das gesunkene Einkommen passt, stößt aber weniger CO₂ aus, vermutlich weil weniger produziert und gekauft wird. „In jeder Hinsicht“ stimmt also für keines der beiden Länder.\n\n**C. Frau Sommer und Herr Kaya**\n\n- **Frau Sommer:** Gut leben heißt für sie, so zu leben, dass auch spätere Generationen noch gute Bedingungen haben (Umwelt, Nachhaltigkeit). Kennzahl: **CO₂ je Einwohner**, weil es um die Hitze geht, mit der die Enkel leben müssen. Er stieg von 5,0 auf 5,4 t. Nicht erfasst werden z. B. andere Umweltschäden wie Lärm, Flächenverbrauch oder Artensterben.\n- **Herr Kaya:** Gut leben heißt für ihn, Zeit für Familie und Nachbarschaft zu haben. Kennzahl: **freie Stunden der Beschäftigten pro Woche**, weil diese Zeit erst die Treffen und das Abholen möglich macht. Sie stiegen von 30 auf 34. Nicht erfasst wird, wie die Zeit genutzt wird und ob die Beziehungen gut sind. Auch ob das Einkommen dabei noch reicht, sieht man nicht.\n\n**D. Reicht das reale BIP je Einwohner?**\n\n- **Dafür, dass es etwas Wichtiges sagt:** Es zeigt, wie viel je Person produziert wird, und daran hängen Einkommen und Arbeitsplätze. In Arvia sank es um 4 %, 300 000 Menschen verloren ihre Arbeit und die Zufriedenheit fiel von 7,0 auf 6,4.\n- **Dagegen, dass es allein reicht:** In Belmar sank es ebenfalls um 4 %, trotzdem stiegen HDI, freie Zeit, Lebenserwartung und Zufriedenheit (6,8 auf 7,1). Dieselbe Veränderung kann also ganz Verschiedenes bedeuten. Außerdem ist es ein Durchschnitt: In Arvia trifft der Verlust vor allem die Arbeitslosen, während die meisten anderen so viel verdienen wie vorher. „Allen“ geht es bei Wachstum also auch nicht automatisch besser.\n\n**Entscheidung:** Der Bericht soll das reale BIP je Einwohner **und** weitere Kennzahlen enthalten, z. B. Arbeitslosigkeit, HDI, CO₂ je Einwohner, freie Zeit und Zufriedenheit. Der zweite Grund wiegt für mich schwerer, weil die Zahl allein zu falschen Urteilen führen kann: Arvia und Belmar sähen gleich aus, obwohl die Ursachen und Folgen ganz verschieden sind.\n\n**Einwand:** Mit vielen Kennzahlen gibt es oft kein klares Ergebnis, weil sie in verschiedene Richtungen zeigen. Dann kann sich die Regierung die günstigen heraussuchen. Man müsste deshalb vorher festlegen, welche Kennzahlen jedes Jahr berichtet werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\n**Nach meiner Bewertung hast du die Prüfung „Arvia und Belmar: zwei Länder kaufen weniger“ gemeistert, und das ist gespeichert.** Bestanden ist sie ab 10 Punkten.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Alle vier Werte und beide Veränderungen (−4 %) stimmen, die Aussage ist klar widerlegt. Die ausbleibenden Investitionen erklärst du mit erwartetem Absatz und freien Kapazitäten. |\n| **B** | 3 / 3 | Du sagst richtig, was der HDI misst und dass die Umwelt fehlt, prüfst beide Länder und berechnest −10 % und +8 %. |\n| **C** | 3 / 3 | Beide Vorstellungen sind aus den Aussagen erschlossen, die Kennzahlen begründet und für beide eine Grenze genannt. |\n| **D** | 3 / 3 | Beide Gründe sind am Material belegt, du gewichtest sie begründet und nennst einen Einwand. |\n\n**Zum Vergleich mit der Musterlösung**\n- **B:** Sie spricht einen Punkt ausdrücklich aus, der bei dir eher mitschwingt: Beim HDI ist ein *höherer* Wert günstig, beim CO₂-Ausstoß ein *niedrigerer*. Deshalb führen zwei in dieselbe Richtung laufende Zahlen zu gegensätzlichen Urteilen.\n- **C:** Als Grenze der freien Stunden nennt sie auch, dass man nicht sieht, ob andere *zur selben Zeit* frei haben. Gerade für Herrn Kayas Nachbarschaftstreffen ist das wichtig.\n- **D:** Auch die Gegenentscheidung, nur das reale BIP je Einwohner zu berichten, wäre mit guter Begründung möglich. Den Satz „geht es allen besser“ müsste man dann aber streichen.\n\nAls Nächstes käme **„Wirtschafts-, Sozial- und Umweltstatistiken auswerten“**. **Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c9758fee-c686-5748-9c58-0cce21154b4a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c9758fee-c686-5748-9c58-0cce21154b4a",
+      "expectedStateVersion": 22,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c9758fee-c686-5748-9c58-0cce21154b4a",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 16
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschafts-, Sozial- und Umweltstatistiken auswerten\n\nEs gehört zur Einheit „Zahlen und Schlagzeilen prüfen“: Eine Zahl kann richtig sein und trotzdem einen schiefen Eindruck machen. Wir prüfen dafür drei Dinge: **Quelle, Bezugsgröße und Zeitraum**.\n\nEin Hersteller von Müllautos wirbt in Modellland: **„Der Müllberg wächst: 10 % mehr Hausmüll!“** Als Quelle nennt er das Statistikamt. Das sind die Modelldaten:\n\n| Jahr | Hausmüll in Tonnen | Einwohner |\n|---|---|---|\n| 2015 | 500 000 | 1 000 000 |\n| 2020 | 400 000 | 1 000 000 |\n| 2025 | 440 000 | 1 100 000 |\n\n**Dein erster Eindruck:** Jemand liest die Werbung und sagt: „Also wirft jeder immer mehr weg.“ Stützen die Zahlen das? Begründe kurz, gern mit einer Rechnung.\n\nEs muss noch nicht perfekt sein. Wenn dir das Thema neu ist, sag einfach „Erklär mir das“, dann gehen wir das Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d76af11e-7fb3-5e81-a622-9f3642efedaf"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d76af11e-7fb3-5e81-a622-9f3642efedaf"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, das stützen die Zahlen nicht. Ich rechne den Hausmüll pro Einwohner aus (Tonnen : Einwohner):\n\n- 2015: 500 000 : 1 000 000 = 0,5 t = 500 kg\n- 2020: 400 000 : 1 000 000 = 0,4 t = 400 kg\n- 2025: 440 000 : 1 100 000 = 0,4 t = 400 kg\n\nDie 10 % stimmen für die Gesamtmenge von 2020 bis 2025, denn (440 000 − 400 000) : 400 000 = 10 %. Die Einwohnerzahl ist aber auch um 10 % gestiegen, deshalb wirft pro Kopf niemand mehr weg als 2020. Gegenüber 2015 ist es sogar weniger: pro Kopf 20 % (500 → 400 kg) und insgesamt 12 % (500 000 → 440 000 t).\n\nDie Werbung nimmt also als Startjahr genau den niedrigen Wert von 2020. Und als Hersteller von Müllautos hat die Firma vermutlich ein Interesse daran, dass der Müllberg groß wirkt.",
+   "coach": [
+    "**Richtig, und sauber belegt.** Du hast auf die Einwohnerzahl bezogen, beide Zeiträume verglichen und das Interesse der Firma erkannt. Die 10 % selbst bleiben dabei richtig.\n\nEine Feinheit: „Pro Kopf wirft niemand mehr weg“ geht zu weit. Die 400 kg sind ein **Durchschnitt**. Er blieb gleich, aber einzelne Personen können trotzdem mehr oder weniger wegwerfen als 2020.\n\nJetzt wendest du das auf einen neuen Fall an.\n\n### Mehr Arbeitslose oder weniger?\n\nDas Statistikamt von Modellland veröffentlicht diese Modelldaten. Es zählt alle Menschen, die sich arbeitslos gemeldet haben. Erwerbspersonen sind alle, die arbeiten oder Arbeit suchen.\n\n| Jahr | Arbeitslose | Erwerbspersonen | Lohnindex (2015 entspricht 100) |\n|---|---|---|---|\n| 2015 | 120 000 | 1 500 000 | 100 |\n| 2020 | 90 000 | 1 500 000 | 120 |\n| 2025 | 99 000 | 1 800 000 | 126 |\n\n**a)** Berechne, um wie viel Prozent sich die Zahl der Arbeitslosen von 2020 bis 2025 verändert hat. Berechne dann für beide Jahre den Anteil der Arbeitslosen an den Erwerbspersonen. Erkläre, warum die beiden Rechnungen einen verschiedenen Eindruck machen.\n\n**b)** Ein Artikel behauptet: „Von 2020 bis 2025 stiegen die Löhne um 6 %.“ Finde den Denkfehler und berechne den richtigen Wert. Gib an, ob man aus dem Index ablesen kann, wie viel Euro die Menschen verdienen.\n\n**c)** Eine Firma vermittelt Personal gegen Geld. Sie fragt 200 Betriebe, die alle schon ihre Kunden sind. Davon finden 150 zu wenig Personal. Die Firma schreibt: „Drei von vier Betrieben im Land finden zu wenig Personal.“ Beurteile, welche Aussage die Umfrage stützt und welche nicht.\n\n**d)** Jetzt rückwärts: Eine Zeitung titelt: „Zahl der Arbeitslosen bis 2025 um 17,5 % gesunken!“ Die Rechnung stimmt. Finde heraus, mit welchem Jahr die Zeitung vergleicht, und rechne nach. Schreib dann eine zweite Schlagzeile, die ebenfalls stimmt, aber den gegenteiligen Eindruck macht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 4.2
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Veränderung der Zahl: (99 000 − 90 000) : 90 000 = 0,10, also **+10 %** Arbeitslose von 2020 bis 2025.\n\nAnteil an den Erwerbspersonen:\n- 2020: 90 000 : 1 500 000 = **6,0 %**\n- 2025: 99 000 : 1 800 000 = **5,5 %**\n\nDer Anteil ist um 0,5 Prozentpunkte gesunken. Die erste Rechnung klingt nach einer Verschlechterung, die zweite nach einer Verbesserung. Das liegt daran, dass die Erwerbspersonen stärker gewachsen sind (+20 %) als die Arbeitslosen (+10 %).\n\n**b)** Der Fehler ist, dass die 6 Indexpunkte (126 − 120) als 6 % gelesen werden. Prozent muss man aber auf den Wert von 2020 beziehen: 6 : 120 = **5 %**. Probe: 120 · 1,05 = 126.\n\nWie viel Euro die Menschen verdienen, kann man nicht ablesen. Der Index zeigt nur die Veränderung im Vergleich zu 2015 (= 100).\n\n**c)** 150 : 200 = 75 %. Die Umfrage stützt nur: \"Drei von vier der befragten Kundenbetriebe finden zu wenig Personal.\"\n\nSie stützt nicht, dass das für drei von vier Betrieben im ganzen Land gilt. Es wurden nur Kunden befragt, und wer eine Personalvermittlung bezahlt, hat wahrscheinlich eher Probleme, Leute zu finden. Die Stichprobe ist also nicht repräsentativ. Auch mehr befragte Kunden würden daran nichts ändern. Außerdem hat die Firma ein Interesse an einem großen Personalmangel, weil sie damit Geld verdient.\n\n**d)** Vor dem Rückgang um 17,5 % muss gelten: alter Wert · 0,825 = 99 000, also alter Wert = 120 000. Die Zeitung vergleicht also mit **2015**.\nProbe: (99 000 − 120 000) : 120 000 = −21 000 : 120 000 = −17,5 %.\n\nZweite Schlagzeile: **\"Zahl der Arbeitslosen seit 2020 um 10 % gestiegen!\"** Sie stimmt auch, wirkt aber gegenteilig, weil sie mit dem niedrigen Wert von 2020 vergleicht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alle vier Teile sind richtig.** Damit ist „Wirtschafts-, Sozial- und Umweltstatistiken auswerten“ aus meiner Sicht erreicht und **als beherrscht gespeichert**.\n\n- **a)** Du hast Anzahl und Anteil getrennt, Prozent und Prozentpunkte richtig benutzt und den Unterschied mit der gewachsenen Bezugsgröße erklärt.\n- **b)** 5 % statt 6 Indexpunkte stimmt, und der Index zeigt keine Eurobeträge.\n- **c)** Du hast die Aussage auf die befragten Kunden begrenzt. Stark ist auch dein Hinweis, dass eine größere Zahl befragter Kunden die Auswahl nicht verbessert.\n- **d)** 2015 ist das richtige Vergleichsjahr, und deine Gegen-Schlagzeile stimmt und wirkt tatsächlich umgekehrt.\n\nAls Nächstes käme **„Wirtschaftspolitische Medienbeiträge beurteilen“**, also Zeitungstexte und Karikaturen kritisch prüfen. Passt es, dorthin weiterzugehen, oder möchtest du noch bei Fragen zu den Statistiken bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+      "expectedStateVersion": 23,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd9ec397-86ee-58ec-8327-7e1f28550026",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd9ec397-86ee-58ec-8327-7e1f28550026",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) einfach wieder über **„Lernen starten“**.\n\nBis bald und eine gute Zeit!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd9ec397-86ee-58ec-8327-7e1f28550026",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftspolitische Medienbeiträge beurteilen\n\nEs geht um die Frage, ob eine Schlagzeile oder Karikatur wirklich trägt, was sie behauptet. Dafür ein erfundener Fall:\n\n> Seit Januar 2025 zahlen die Cafés in Modellstadt **0,50 € Abgabe** für jeden Einwegbecher, den sie ausgeben. Der Leiter des Café-Verbands schreibt in der Zeitung:\n>\n> **„Becherabgabe ruiniert unsere Cafés!** Im Januar nahmen sie 10 % weniger ein als im Dezember. Die Abgabe muss weg. Mit Sozialer Marktwirtschaft hat sie nichts zu tun.“\n>\n> Daneben steht eine Karikatur: Ein riesiger Becher mit der Aufschrift „Abgabe“ zerdrückt ein winziges Café.\n\n**Was ist dein erster Eindruck?**\n1. Was will der Beitrag beim Publikum erreichen, und woran erkennst du das?\n2. Reicht die Zahl von 10 % als Begründung? Was müsstest du noch wissen?\n\nEine grobe Idee genügt, es wird noch nichts bewertet. Wenn dir das Thema neu ist, sag einfach „erklär’s mir“, dann gehen wir den Fall zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd9ec397-86ee-58ec-8327-7e1f28550026",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d76af11e-7fb3-5e81-a622-9f3642efedaf"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd9ec397-86ee-58ec-8327-7e1f28550026",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Verbandsleiter will, dass die Leute gegen die Abgabe sind, das sieht man an „ruiniert“, „muss weg“ und dem riesigen Becher, der das winzige Café zerdrückt. Die 10 % reichen mir nicht, weil der Januar nach Weihnachten vielleicht immer schwächer ist, also bräuchte ich den Vergleich mit Januar 2024 oder mit ähnlichen Cafés ohne Abgabe.",
+   "coach": [
+    "Das trifft es. Du hast die **Absicht** (Ablehnung der Abgabe) an Wortwahl, Forderung und Bild festgemacht. Du hast auch erkannt, dass ein Rückgang noch nichts über seine **Ursache** sagt, und mit Januar 2024 und Cafés ohne Abgabe zwei sinnvolle Vergleiche vorgeschlagen.\n\nEinen davon kannst du jetzt prüfen. Die Stadt nennt die Einnahmen aller Cafés zusammen:\n\n| Januar 2024 | Dezember 2024 | Januar 2025 |\n|---|---|---|\n| 180.000 € | 200.000 € | 180.000 € |\n\n**a)** Zerlege das Argument des Verbandsleiters: Was ist seine **Schlussfolgerung**, was sein **Beleg** und welche **Annahme** setzt er stillschweigend voraus? Was bleibt nach diesen Zahlen davon übrig?\n\n**b)** Er sagt auch: „Mit Sozialer Marktwirtschaft hat sie nichts zu tun.“ Nenne einen Grund, der für ihn spricht, und einen, der gegen ihn spricht. Wie urteilst du?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd9ec397-86ee-58ec-8327-7e1f28550026",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Schlussfolgerung:** Die Becherabgabe ruiniert die Cafés und muss deshalb weg.\n- **Beleg:** Im Januar 2025 nahmen sie 10 % weniger ein als im Dezember.\n- **Stillschweigende Annahme:** Der Rückgang kommt von der Abgabe, ohne sie wären die Einnahmen also gleich geblieben.\n\nNachgerechnet: (180.000 − 200.000) / 200.000 = −10 %, die Zahl stimmt. Gegenüber Januar 2024 ist es aber (180.000 − 180.000) / 180.000 = 0 %. Der Rückgang sieht also eher nach dem normalen Januar aus, und der Beleg trägt „ruiniert“ nicht.\n\nGanz widerlegt ist er damit aber nicht. Vielleicht wäre der Januar 2025 ohne Abgabe besser gewesen als der von 2024. Außerdem ist das die Summe aller Cafés, einzelne könnten trotzdem verlieren, und Einnahmen sagen noch nichts über den Gewinn.\n\n**b)**\n- **Für ihn:** Zur Sozialen Marktwirtschaft gehören freie Märkte und unternehmerische Freiheit, und die Abgabe ist ein Eingriff des Staates, der die Cafés belasten kann.\n- **Gegen ihn:** Der Staat darf eingreifen, wenn der Markt Kosten nicht berücksichtigt, hier den Müll, den sonst die Allgemeinheit bezahlt. Die Abgabe verbietet nichts, man kann weiter Einwegbecher nehmen oder einen eigenen mitbringen.\n\n**Mein Urteil:** Ich finde seine Aussage falsch, weil die Abgabe zur Sozialen Marktwirtschaft passen kann. Ob 0,50 € angemessen sind, hängt für mich davon ab, ob dadurch wirklich weniger Müll entsteht und ob die Cafés nicht zu stark belastet werden.",
+   "coach": [
+    "Das ist sehr stark. Du hast Beleg und Annahme sauber getrennt und gezeigt, dass der Vergleich mit Januar 2024 „ruiniert“ nicht trägt. Du hast auch richtig gesehen, was offen bleibt: Summe statt einzelner Cafés, Einnahmen statt Gewinn und die Frage, wie der Januar 2025 ohne Abgabe gelaufen wäre. Dein Urteil zur Sozialen Marktwirtschaft wägt beide Seiten ab und nennt, wovon es abhängt.\n\nEines fehlt noch: eine Karikatur gründlich für sich lesen. Hier ist eine neue, ebenfalls erfunden. In Modellstadt ist der Bus gerade versuchsweise kostenlos, bezahlt aus Steuern.\n\n> Ein Bus mit der Aufschrift **„Gratis!“** kommt die Straße entlang. Die Fahrgäste winken fröhlich. Der Bus hat keine Räder. Gebückte Menschen tragen ihn auf dem Rücken. Auf ihren Jacken steht **„Steuern“**.\n\n1. Was sagt die Karikatur aus, und was will sie beim Publikum erreichen? Deute dafür mindestens zwei Bildelemente.\n2. Wie gut ist diese Aussage durch die Karikatur begründet? Was trifft daran zu, und was lässt sie offen oder setzt sie nur voraus?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd9ec397-86ee-58ec-8327-7e1f28550026",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Aussage und Absicht**\n\nDie Karikatur sagt: Der Bus ist nicht wirklich gratis, sondern wird von den Steuerzahlern bezahlt. Das Publikum soll den kostenlosen Bus skeptisch sehen und vielleicht ablehnen.\n\n- **„Gratis!“ und die winkenden Fahrgäste:** Sie freuen sich und sehen nur den Vorteil, nicht, wer dafür aufkommt.\n- **Gebückte Menschen mit „Steuern“:** Die Steuerzahler tragen die Kosten, und die gebückte Haltung soll zeigen, dass das eine schwere Last ist.\n- **Fehlende Räder:** Von allein fährt der Bus nicht, ohne das Steuergeld käme er nicht voran.\n\n**2. Wie gut ist das begründet?**\n\n**Zutreffend** ist, dass „gratis“ nur heißt, dass man beim Einsteigen nichts zahlt. Fahrer, Fahrzeuge und Sprit kosten trotzdem Geld, und hier kommt es aus Steuern.\n\n**Nur vorausgesetzt oder offen** bleibt aber:\n- Dass die Last schwer ist. Die Karikatur nennt keine Zahl, also weiß man nicht, wie viel der kostenlose Bus zusätzlich kostet. Vorher wurde er vielleicht auch schon teilweise aus Steuern bezahlt.\n- Dass Fahrgäste und Träger verschiedene Leute sind. Fahrgäste zahlen ja oft selbst Steuern.\n- Dass es sich nicht lohnt. Der Nutzen fehlt fast ganz, zum Beispiel weniger Autoverkehr und Abgase oder dass Menschen mit wenig Geld mobiler sind. Ob das wirklich eintritt, müsste der Versuch erst zeigen.\n\n**Mein Urteil:** Die Karikatur begründet gut, dass der Bus nicht kostenlos ist, aber nicht, dass er eine schlechte Idee ist. Dafür müsste man Kosten und Nutzen vergleichen. Sie zeigt das nur als Bild und belegt es nicht.",
+   "coach": [
+    "Deine Analyse der Karikatur ist vollständig. Du hast Aussage und Absicht aus den Bildelementen abgeleitet und klar getrennt: Dass der Bus Geld kostet, trifft zu. Dass er deshalb eine schlechte Idee ist, zeigt das Bild nicht. Auch dein Hinweis, dass Fahrgäste selbst Steuern zahlen können, ist ein guter Einwand.\n\n**„Wirtschaftspolitische Medienbeiträge beurteilen“ hast du damit gemeistert, und das ist gespeichert.**\n\nAls Nächstes steht die Prüfungsaufgabe **„Mieten in der Schlagzeile“** an (12 Punkte). Du bearbeitest sie allein und gibst alle Teile einmal gemeinsam ab, die Rückmeldung kommt danach.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd9ec397-86ee-58ec-8327-7e1f28550026",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd9ec397-86ee-58ec-8327-7e1f28550026",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f7dbc07f-1b88-598c-b238-af8b08c83915",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f7dbc07f-1b88-598c-b238-af8b08c83915",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 6
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Mieten in der Schlagzeile\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile (A–D) allein und gib sie **einmal gemeinsam** ab.\n\nM1 und M2 sind erfunden. Die Portalzahlen sind Modelldaten. M3 enthält amtliche Zahlen für Deutschland.\n\n### M1: Zeitungsbeitrag mit Tabelle\n\n> „**Mieten explodieren: 28 % mehr!** Ein Wohnungsportal im Internet hat alle Wohnungen ausgewertet, die auf seiner Seite in Modellstadt zur Miete angeboten wurden. Das Ergebnis ist ein Schock: Alle Mieter in Deutschland zahlten 2025 28 % mehr als 2020. Der Staat muss jetzt alle Mieten für zehn Jahre einfrieren. Keine Miete darf dann mehr steigen. Gebaut wird trotzdem so viel wie bisher. Nur so bleibt unsere Soziale Marktwirtschaft sozial.“\n\nDas Portal hat auch die Stadt Modellhafen ausgewertet. Die Angebotsmiete ist die durchschnittliche Miete in den Anzeigen, ohne Betriebs- und Heizkosten.\n\n| Stadt | Angebotsmiete 2025 in Euro je Quadratmeter | Index der Angebotsmiete 2025 (2020 entspricht 100) |\n|---|---|---|\n| Modellstadt | 12,80 | 128 |\n| Modellhafen | 14,70 | 105 |\n\n### M2: Karikatur\n\nEin Mietshaus fliegt wie eine Rakete in den Himmel. Auf ihm steht „Miete“. Am Boden steht eine Familie auf einer Leiter. Auf der Leiter steht „Lohn“. Sie ist viel zu kurz, um das Haus zu erreichen. Daneben liegt eine Figur mit der Aufschrift „Staat“ im Liegestuhl und schläft.\n\n### M3: Amtliche Statistik\n\nIndex der tatsächlich gezahlten Nettokaltmieten in Deutschland, Jahresdurchschnitte, 2020 entspricht 100. Quelle: Statistisches Bundesamt (Destatis), Verbraucherpreisindex, Position CC13-0411 „Tatsächliche Nettokaltmiete“, Stand Ende 2026. [GENESIS-Tabelle 61111-0003](https://genesis.destatis.de/datenbank/online/statistic/61111/table/61111-0003)\n\n| 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |\n|---|---|---|---|---|---|\n| 100 | 101,4 | 103,2 | 105,4 | 107,7 | 110,0 |\n\nNettokaltmiete heißt: Miete ohne Betriebs- und Heizkosten. Erfasst werden laufende Mietverträge und Wohnungen, die zum ersten Mal oder wieder neu vermietet werden. Laufende Verträge haben das größte Gewicht. Das sind Verträge von Menschen, die schon in ihrer Wohnung leben.\n\n### Aufgaben\n\n**A.** Berechne mit M3, um wie viel Prozent die Nettokaltmieten in Deutschland von 2020 bis 2025 und von 2022 bis 2025 gestiegen sind. Runde auf eine Nachkommastelle. Beurteile dann die Behauptung aus M1, dass alle Mieter in Deutschland 2025 28 % mehr zahlten als 2020. Sag dazu, wofür die 28 % tatsächlich gelten. Erkläre außerdem zwei Unterschiede zwischen den Daten des Portals und den Daten in M3.\n\n**B.** Eine Leserin schreibt: „Modellhafen hat nur den Index 105, Modellstadt hat 128. Also ist die durchschnittliche Angebotsmiete je Quadratmeter 2025 in Modellhafen niedriger.“ Beurteile den Schluss der Leserin. Erkläre dabei an den beiden Städten, was die Mietindizes zeigen und was sie nicht zeigen. Wie hoch hätte die durchschnittliche Angebotsmiete je Quadratmeter in Modellhafen 2020 sein müssen, damit sie 2025 beim Index 105 genauso hoch gewesen wäre wie in Modellstadt? Zeige deinen Rechenweg und runde auf Cent.\n\n**C.** Arbeite heraus, was die Karikatur M2 behauptet und welche Absicht sie verfolgt. Deute dazu mindestens zwei Bildelemente. Die Karikatur stellt auch zwei Entwicklungen gegenüber. Erschließe, welche Daten im Material fehlen, um diesen Vergleich zu prüfen. Gib auch an, für welchen Ort und welchen Zeitraum diese Daten gelten müssten.\n\n**D.** Wofür will M1 seine Leser gewinnen, und mit welcher Formulierung versucht der Beitrag das? Nenne außerdem eine Annahme, die der Beitrag bei seiner Forderung an den Staat macht, ohne sie zu belegen. Beurteile dann, ob diese Forderung zur Sozialen Marktwirtschaft passt. Stelle dazu einen Grund dafür und einen Grund dagegen einander gegenüber. Stütze jeden Grund auf ein Grundprinzip der Sozialen Marktwirtschaft und beziehe ihn auf den Fall. Entscheide dich und begründe, welcher Grund schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f7dbc07f-1b88-598c-b238-af8b08c83915",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Nettokaltmieten und die 28 %**\n\n- 2020 bis 2025: (110,0 − 100) / 100 = **10,0 %**\n- 2022 bis 2025: (110,0 − 103,2) / 103,2 = 6,8 / 103,2 ≈ **6,6 %**\n- Probe: 103,2 · 1,066 ≈ 110,0\n\nDie Behauptung ist **falsch**. Die gezahlten Nettokaltmieten in Deutschland sind im Durchschnitt nur um 10,0 % gestiegen, nicht um 28 %. Ein Durchschnitt sagt außerdem nichts darüber, was *alle* Mieter zahlen, bei manchen kann es mehr sein und bei anderen weniger. Die 28 % gelten nur für die durchschnittliche Angebotsmiete je Quadratmeter in den Anzeigen dieses einen Portals in Modellstadt.\n\nZwei Unterschiede:\n1. **Art der Miete:** Das Portal erfasst verlangte Mieten in Anzeigen, also für neu angebotene Wohnungen. M3 erfasst tatsächlich gezahlte Mieten, vor allem aus laufenden Verträgen, die sich oft langsamer ändern.\n2. **Ort und Auswahl:** Das Portal zeigt nur eine Stadt und nur, was auf seiner Seite stand. M3 ist eine amtliche Statistik für ganz Deutschland.\n\n**B. Schluss der Leserin**\n\nDer Schluss ist **falsch**. 2025 kostet der Quadratmeter in Modellhafen 14,70 € und in Modellstadt 12,80 €, Modellhafen ist also teurer.\n\nDer Index zeigt nur, wie stark sich die Miete einer Stadt gegenüber ihrem *eigenen* Wert von 2020 verändert hat: Modellstadt +28 %, Modellhafen +5 %. Er zeigt nicht, wie hoch die Miete in Euro ist, und eignet sich allein nicht zum Vergleich der Höhe.\n\nAusgangswerte 2020:\n- Modellstadt: 12,80 / 1,28 = 10,00 €\n- Modellhafen: 14,70 / 1,05 = 14,00 €\n\nGesuchter Wert für Modellhafen 2020: x · 1,05 = 12,80, also x = 12,80 / 1,05 ≈ **12,19 € je Quadratmeter**.\nProbe: 12,19 · 1,05 ≈ 12,80. Tatsächlich waren es 14,00 €.\n\n**C. Karikatur**\n\nBehauptung: Die Mieten steigen viel schneller als die Löhne, Familien können da nicht mehr mithalten, und der Staat tut nichts.\n\n- **Haus als Rakete:** Die Mieten steigen sehr schnell und steil.\n- **Zu kurze Leiter „Lohn“:** Die Löhne reichen nicht, um die Miete zu erreichen.\n- **Schlafender „Staat“ im Liegestuhl:** Der Staat ist untätig, obwohl er handeln müsste.\n\nAbsicht: Das Publikum soll sich über die Untätigkeit ärgern und ein Eingreifen des Staates fordern.\n\nFehlende Daten: Im Material steht nichts zu den **Löhnen**. Man bräuchte einen Index der Löhne, am besten der Nettolöhne der Mieterhaushalte, und zwar für denselben Ort und Zeitraum wie die Mieten. Die Karikatur selbst nennt beides nicht. Passend zum Fall wäre Modellstadt von 2020 bis 2025, mit Löhnen und Mieten (Angebotsmieten und möglichst auch gezahlte Mieten). Will man die Aussage für Deutschland prüfen, bräuchte man die deutschen Löhne 2020 bis 2025 zum Vergleich mit M3.\n\n**D. Forderung von M1**\n\nDer Beitrag will die Leser dafür gewinnen, dass der Staat alle Mieten für zehn Jahre einfriert. Dafür nutzt er „Mieten explodieren“, „ein Schock“ und „Nur so bleibt unsere Soziale Marktwirtschaft sozial“.\n\nUnbelegte Annahme: „Gebaut wird trotzdem so viel wie bisher.“ Das ist fraglich, weil sich Bauen weniger lohnen kann, wenn die Mieten nicht steigen dürfen, die Baukosten aber schon.\n\n- **Dafür (Sozialprinzip, sozialer Ausgleich):** Wohnen ist ein Grundbedürfnis. Ein Mietstopp schützt Mieter mit wenig Einkommen in Modellstadt davor, aus ihrer Wohnung verdrängt zu werden.\n- **Dagegen (freie Preisbildung auf Märkten, dazu Eigentum und Vertragsfreiheit):** Die Miete zeigt an, dass Wohnungen knapp sind. Friert man sie ein, lohnen sich Neubau und vielleicht auch Sanierungen weniger. Die Knappheit bleibt oder wächst, und Wohnungssuchende finden noch schwerer etwas.\n\n**Entscheidung:** Die Forderung passt so **nicht** zur Sozialen Marktwirtschaft. Der Grund dagegen wiegt schwerer, weil der Stopp alle Mieten überall und zehn Jahre lang festlegt, auch für Leute, die gar keinen Schutz brauchen. Er hilft vor allem denen, die schon eine Wohnung haben, und schafft keine neue. Besser passen gezielte Hilfen wie Wohngeld, sozialer Wohnungsbau oder eine befristete Begrenzung dort, wo Wohnungen besonders knapp sind.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 12 von 12 Punkten: bestanden\n\nAus meiner Sicht hast du **„Mieten in der Schlagzeile“** damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Statistik und 28 % | 3 / 3 | Beide Anstiege stimmen (10,0 % und 6,6 %), mit dem richtigen Ausgangswert. Du hast die 28 % auf die Anzeigen dieses Portals in Modellstadt begrenzt und zwei Unterschiede zu M3 erklärt. |\n| **B** Indexvergleich | 3 / 3 | Du hast Veränderung und Höhe sauber getrennt, mit den Eurobeträgen belegt und die 12,19 € richtig berechnet. |\n| **C** Karikatur | 3 / 3 | Du hast drei Bildelemente gedeutet, Behauptung und Absicht abgeleitet und die fehlenden Lohndaten mit Ort und Zeitraum benannt. |\n| **D** Mietstopp | 3 / 3 | Absicht und Wortwahl, die unbelegte Annahme zum Bauen, zwei Gründe mit Prinzipien und ein begründetes Urteil sind alle da. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Sie betont, dass die 28 % und die 10 % **beide richtig sein können**, weil sie verschiedene Fragen beantworten. Das steckt in deinen Unterschieden und ist als Satz im Abitur nützlich.\n- **D:** Als weitere unbelegte Annahme nennt sie das „**Nur so**“, also dass es keinen anderen Weg gäbe. Deine Alternativen wie Wohngeld und sozialer Wohnungsbau widerlegen genau das.\n- **D:** Auch das **Gegenurteil** wäre mit guter Begründung möglich gewesen, etwa weil Wohnen so wichtig ist und der Stopp befristet ist.\n\nAls Nächstes käme **„Eine wirtschaftliche Untersuchungsfrage präzisieren“**: wie man aus einem Wirtschaftsthema eine Frage macht, die sich mit Daten beantworten lässt.\n\nWollen wir damit weitermachen, oder möchtest du vorher noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f7dbc07f-1b88-598c-b238-af8b08c83915",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f7dbc07f-1b88-598c-b238-af8b08c83915",
+      "expectedStateVersion": 25,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f7dbc07f-1b88-598c-b238-af8b08c83915",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d76af11e-7fb3-5e81-a622-9f3642efedaf",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 17.4
+   }
+  }
+ ]
+}

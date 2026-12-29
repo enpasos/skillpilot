@@ -1,0 +1,841 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "d53debd1-34fb-5c2b-928e-05ca71b01020",
+ "label": "when-goods-are-faulty",
+ "title": "Wenn die Ware nicht stimmt",
+ "taskId": "e18fafff-2a0c-5fa6-9eab-eebad51ad531",
+ "contentSha256": "sha256:985747e2fa065741bdcb25874dc528512034babb69cfd221d13c0979476799ee",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 150,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/autopilot/walk-autopilot-transcript-150.json",
+   "finalSha256": "sha256:6cb129e0ecac30f023d6b30cac564a1d41b7a654e62bd6497b4c3187a7d2c529",
+   "sha256": "sha256:b4350bf83a087700babbe987eb95f14f8ced1b003c21b83161932eabf5ed523b",
+   "bytes": 524795,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 124,
+   "firstGoalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+   "chosenBy": "backend",
+   "startedInTurn": 123
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+     "completed": true,
+     "turn": 126,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+     "completed": true,
+     "turn": 132,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 127,
+   "conversation": 25,
+   "stoppedAtGoalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 128,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e18fafff-2a0c-5fa6-9eab-eebad51ad531",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b66c592977416fe6242ea30c3d73158c7ac081f51a24d30650eea6133dddf1a3",
+    "rubricRevision": "sha256:b0c2e1eb09c08314dd2fde29aec47964c813131f44e51b9120823188a22d6550",
+    "fingerprint": "sha256:abfff38882e8bf04706d5b55ea76759c5542abb3317a28c2bd9ef11e5cb0d617",
+    "passedAt": "2026-12-28T21:46:14.981893Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 133,
+   "taskCoverage": 1,
+   "handedInTurn": 134,
+   "evaluatedInTurn": 134,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 134,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 134,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b66c592977416fe6242ea30c3d73158c7ac081f51a24d30650eea6133dddf1a3",
+    "rubricRevision": "sha256:b0c2e1eb09c08314dd2fde29aec47964c813131f44e51b9120823188a22d6550",
+    "fingerprint": "sha256:abfff38882e8bf04706d5b55ea76759c5542abb3317a28c2bd9ef11e5cb0d617",
+    "passedAt": "2026-12-28T21:46:14.981893Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+   "toTitle": "Urheberrecht und Persönlichkeitsrecht beachten",
+   "to": {
+    "block": "the-law-online",
+    "unitId": "f230e82e-41b0-5cff-8276-ab4d038ba54d"
+   },
+   "turn": 134,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 123,
+   "goalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 126,
+   "goalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 132,
+   "goalId": "e18fafff-2a0c-5fa6-9eab-eebad51ad531",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 134,
+   "goalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:43:39.581Z",
+   "endedAt": "2026-12-28T21:44:24.147Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:44:24.705Z",
+   "endedAt": "2026-12-28T21:46:20.088Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b": "Verbraucherrechte beim Kauf zuordnen",
+  "c4faf50c-8778-5540-8276-87840cc81e05": "Verbraucherrechte bei einer Reklamation geltend machen",
+  "e18fafff-2a0c-5fa6-9eab-eebad51ad531": "Reklamationen im Laden Freiluft",
+  "f6a445cb-50d9-5d22-80af-e669509758b0": "Urheberrecht und Persönlichkeitsrecht beachten",
+  "673b7406-cb30-5651-abdc-2db8cce6d0bb": "Drei Käufe im Musikladen",
+  "mem_de_gym_economics_business_law": "Lernkarten - Verträge und Wirtschaftsrecht"
+ },
+ "cost": {
+  "coachUsd": 0.5358,
+  "learnerUsd": 0.1293,
+  "totalUsd": 0.6651
+ },
+ "startedAt": "2026-12-28T21:43:39.581Z",
+ "finishedAt": "2026-12-28T21:46:20.088Z",
+ "transcript": [
+  {
+   "index": 123,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Idas Einigung**\n\n- In Satz 1 macht Ida ein Angebot (Antrag): Keyboard für 70 Euro.\n- Satz 2 klingt wie eine Zustimmung, ändert aber den Preis. Nach § 150 Abs. 2 gilt das als Ablehnung von Idas Angebot, verbunden mit einem neuen Antrag über 80 Euro. Deshalb besteht noch keine Einigung.\n- In Satz 3 nimmt Ida diesen neuen Antrag aus Satz 2 an. Jetzt sind sich beide einig: Keyboard für 80 Euro. Die 95 Euro vom Preisschild spielen dafür keine Rolle.\n- Pflicht des Verkäufers (§ 433 Abs. 1): Er muss Ida das Keyboard übergeben und ihr das Eigentum daran verschaffen. Genau das durfte Ida verlangen.\n- Pflicht von Ida (§ 433 Abs. 2): Sie muss 80 Euro zahlen und das Keyboard abnehmen. Das durfte der Verkäufer verlangen.\n\n**B. Ist Idas Kauf wirksam?**\n\n- Ida ist 14, also beschränkt geschäftsfähig.\n- Sie hat vollständig bezahlt: 50 € + 30 € = 80 €. Damit hat sie ihre Leistung bewirkt.\n- Die 50 Euro kommen von den Eltern zur freien Verfügung.\n- Die 30 Euro kommen von der Oma, also von einer Dritten, ebenfalls zur freien Verfügung und mit Zustimmung der Eltern.\n\nDamit ist § 110 erfüllt. Der Kauf gilt von Anfang an als wirksam, auch wenn die Eltern vom Keyboard nichts wissen.\n\nWären die 30 Euro nur für Schulbücher gedacht gewesen, dann hätte Ida einen Teil mit Geld bezahlt, das sie dafür nicht verwenden durfte. Die 50 Euro allein reichen nicht für 80 Euro. § 110 würde nicht greifen, und der Kauf wäre schwebend unwirksam. Er hinge von der Genehmigung der Eltern ab (§ 108 Abs. 1).\n\n**C. Maliks Raten**\n\nDie Behauptung des Ladens ist falsch.\n\n- Malik ist 17 und beschränkt geschäftsfähig.\n- § 110 greift erst, wenn er die vertragsmäßige Leistung bewirkt hat, also den ganzen Preis. Bezahlt sind 3 · 30 € = 90 € von 120 €. Es fehlen 30 €. Dass das Geld frei verfügbar war, reicht allein nicht.\n- Deshalb war der Kauf bis jetzt schwebend unwirksam (§ 108 Abs. 1). Die Eltern verweigern die Genehmigung, also ist er endgültig unwirksam. Ihr Nein kommt nicht zu spät.\n\n**Malik muss die letzte Rate nicht zahlen.** Malik muss dem Laden den Verstärker zurückgeben, und der Laden muss Malik die 90 Euro zurückzahlen.\n\n**D. Nadias Rücktritt**\n\nBis zum 20. Mai muss Folgendes passiert sein:\n\n1. Die Lieferung war fällig (seit dem 3. Mai), und der Laden hat nicht geliefert.\n2. Nadia hat dem Laden eine angemessene Frist zur Lieferung gesetzt, zum Beispiel am 4. Mai: „Liefern Sie bis zum 18. Mai.“\n3. Diese Frist ist abgelaufen, ohne dass die Gitarre kam.\n\nAm 4. Mai war die Lieferung zwar schon fällig und ausgeblieben, aber es fehlte die erfolglos abgelaufene angemessene Frist. Der genaue Tag war Nadia nicht besonders wichtig und der Laden hat die Lieferung nie verweigert. Ich sehe deshalb keinen Grund, warum die Frist hier entbehrlich gewesen wäre.\n\nTrotzdem konnte Nadia schon am 4. Mai die Lieferung verlangen, also dass der Laden ihr die Gitarre übergibt und ihr das Eigentum daran verschafft (§ 433 Abs. 1).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** „Drei Käufe im Musikladen“ ist damit nach meiner Bewertung gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was gezählt hat |\n|---|---|---|\n| **A** | 3 / 3 | § 150 Abs. 2 richtig angewendet, Annahme erst mit Satz 3, für beide Seiten Pflicht und passendes Recht genannt |\n| **B** | 3 / 3 | Vollständige Zahlung und Herkunft beider Beträge geprüft, Schulbuch-Variante richtig gelöst |\n| **C** | 3 / 3 | Behauptung des Ladens widerlegt: keine letzte Rate, Verstärker zurück, 90 € zurück |\n| **D** | 3 / 3 | Erfolglos abgelaufene angemessene Frist erschlossen und Lieferanspruch am 4. Mai genannt |\n\n**Zum Vergleich mit der Musterlösung:** Deine Lösung stimmt inhaltlich mit ihr überein. Bei **D** lässt sie für den 4. Mai zwei Möglichkeiten offen: Nadia hatte noch gar keine Frist gesetzt, oder die Frist lief noch. Dein Beispiel „Liefern Sie bis zum 18. Mai“ passt dazu. Gut war auch, dass du geprüft hast, ob die Frist ausnahmsweise entbehrlich war, obwohl die Aufgabe das nicht ausdrücklich verlangt hat.\n\nAls Nächstes käme **„Verbraucherrechte beim Kauf zuordnen“**. **Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "673b7406-cb30-5651-abdc-2db8cce6d0bb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "673b7406-cb30-5651-abdc-2db8cce6d0bb",
+      "expectedStateVersion": 56,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "673b7406-cb30-5651-abdc-2db8cce6d0bb",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 14
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Verbraucherrechte beim Kauf zuordnen\n\nEs geht darum, was du tun kannst, wenn mit einem Einkauf etwas nicht stimmt. Hier ein Fall zum Einstieg:\n\n> Leonie (18) kauft im Laden Kopfhörer für 60 €. Nach 3 Wochen bleibt die linke Seite stumm. Sie hat die Kopfhörer normal benutzt. Der Verkäufer sagt: „Dafür gibt es einen Gutschein.“\n\n**Was meinst du: Muss Leonie sich mit dem Gutschein zufriedengeben? Was könnte sie stattdessen verlangen, und warum?**\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, sag „Erklär mir das“, dann gehen wir den Fall gemeinsam mit den passenden Gesetzesstellen durch. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6a445cb-50d9-5d22-80af-e669509758b0"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Leonie muss den Gutschein nicht nehmen. Weil die Kopfhörer nach nur 3 Wochen bei normaler Benutzung kaputt sind, ist das ein Mangel, und sie kann wegen der Gewährleistung erst mal Reparatur oder neue Kopfhörer verlangen, das Geld zurück aber wahrscheinlich erst, wenn das nicht klappt.",
+   "coach": [
+    "**Richtig, das passt.** Du hast den Mangel mit dem Fall begründet (nach 3 Wochen bei normaler Benutzung kaputt). Du hast auch die Reihenfolge getroffen: erst Reparatur oder Ersatz, Geld zurück in der Regel erst, wenn das nicht klappt. Welches von beidem, darf Leonie wählen. Nur wenn ihre Wahl für den Verkäufer unverhältnismäßig teuer wäre, darf er sie ablehnen.\n\nJetzt wendest du das selbst auf neue Fälle an, mit Gesetzesauszug.\n\n### Lampe, Pullover, Tastatur\n\n3 Personen haben privat in einem Laden eingekauft.\n\n- **Nele** (19) hat eine Schreibtischlampe für 35 € gekauft. Nach 5 Monaten flackert sie ständig. Nele hat sie normal benutzt.\n- **Oskar** (18) hat einen Pullover für 40 € gekauft. Er passt und ist in Ordnung. Zu Hause gefällt Oskar die Farbe nicht mehr.\n- **Samira** (22) hat eine Tastatur für 70 € gekauft. Von Anfang an reagieren 10 Tasten nicht. Am 1. April meldet sie das dem Laden und gibt die Tastatur zur Reparatur ab. Der Laden sagt, die Reparatur dauere höchstens 2 Wochen. Am 30. April ist immer noch nichts geschehen.\n\n**Gesetzesauszug (BGB)**\n\n- **§ 434 Absatz 3:** „[…] entspricht die Sache den objektiven Anforderungen, wenn sie 1. sich für die gewöhnliche Verwendung eignet […]“\n- **§ 437:** „Ist die Sache mangelhaft, kann der Käufer, wenn die Voraussetzungen der folgenden Vorschriften vorliegen […], 1. nach § 439 Nacherfüllung verlangen, 2. […] von dem Vertrag zurücktreten oder nach § 441 den Kaufpreis mindern […]“\n- **§ 439 Absatz 1:** „Der Käufer kann als Nacherfüllung nach seiner Wahl die Beseitigung des Mangels oder die Lieferung einer mangelfreien Sache verlangen.“\n- **§ 477 Absatz 1:** „Zeigt sich innerhalb eines Jahres seit Gefahrübergang ein von den Anforderungen nach § 434 […] abweichender Zustand der Ware, so wird vermutet, dass die Ware bereits bei Gefahrübergang mangelhaft war […].“\n\n**a)** Prüfe für Nele und für Oskar, ob ein Mangel vorliegt. Nenne für beide das passende Recht oder begründe, warum es keines gibt.\n\n**b)** Der Verkäufer sagt zu Nele: „Nach 5 Monaten müssen Sie beweisen, dass die Lampe schon beim Kauf einen Fehler hatte.“ Finde den Denkfehler mit § 477 BGB.\n\n**c)** Samira hat genug vom Warten. Nenne die beiden Rechte, zwischen denen sie jetzt zusätzlich wählen kann. Erkläre, warum das jetzt möglich ist und was sie jeweils behält oder zurückbekommt.\n\n**d)** Jetzt rückwärts: Ein anderer Kunde bringt nach 2 Wochen einen Regenschirm mit gebrochenem Griff zurück. Der Laden lehnt Reparatur, Ersatz und Geld zu Recht ab. Erschließe eine mögliche Ursache und begründe sie.\n\nAntworte gern in Stichpunkten, aber jeweils mit Begründung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Nele:** Es liegt ein Mangel vor. Eine Schreibtischlampe, die ständig flackert, eignet sich nicht für die gewöhnliche Verwendung (§ 434 Abs. 3 Nr. 1), und sie hat sie normal benutzt. Sie kann Nacherfüllung verlangen (§ 437 Nr. 1, § 439), also nach ihrer Wahl Reparatur oder eine neue Lampe.\n- **Oskar:** Es liegt kein Mangel vor, weil der Pullover passt und in Ordnung ist. Dass ihm die Farbe nicht mehr gefällt, ist sein eigenes Risiko. Er hat also kein Recht auf Umtausch oder Geld zurück. Ein Widerrufsrecht gibt es beim Kauf im Laden auch nicht, der Laden könnte ihn höchstens freiwillig aus Kulanz umtauschen lassen.\n\n**b)** Der Verkäufer dreht die Beweislast um. Nach § 477 wird innerhalb eines Jahres vermutet, dass die Ware schon bei der Übergabe mangelhaft war. 5 Monate liegen unter 12 Monaten. Nele muss also nur zeigen, dass die Lampe flackert, und der Verkäufer müsste beweisen, dass sie beim Kauf in Ordnung war.\n\n**c)** Samira kann jetzt **zurücktreten** oder **den Preis mindern** (§ 437 Nr. 2). Das geht, weil sie zuerst die Nacherfüllung verlangt hat und eine angemessene Zeit abgelaufen ist: Versprochen waren höchstens 2 Wochen, vom 1. bis 30. April sind es 29 Tage, und nichts ist passiert.\n- Rücktritt: Sie gibt die Tastatur zurück (bzw. der Laden behält sie) und bekommt die 70 € wieder.\n- Minderung: Sie behält die Tastatur (bekommt sie also zurück) und erhält einen Teil der 70 € erstattet, passend dazu, wie viel weniger die Tastatur mit dem Fehler wert ist.\n\n**d)** Eine mögliche Ursache: Der Kunde ist selbst auf den Schirm getreten oder hat ihn als Stock benutzt, und dabei ist der Griff gebrochen. Dann war der Schirm bei der Übergabe in Ordnung, es ist also kein Mangel, für den der Laden haftet. Die Vermutung aus § 477 gilt zwar nach 2 Wochen, der Laden kann sie aber widerlegen, zum Beispiel wenn man am Griff deutliche Trittspuren sieht.",
+   "coach": [
+    "**Alle vier Teile stimmen. Das Lernziel „Verbraucherrechte beim Kauf zuordnen“ ist damit geschafft und gespeichert.**\n\n- **a)** Du hast Neles Mangel sauber mit § 434 begründet und bei Oskar richtig erkannt, dass Nichtgefallen kein Mangel ist. Auch der Hinweis zum fehlenden Widerrufsrecht beim Ladenkauf stimmt.\n- **b)** Den Denkfehler hast du genau getroffen: Im ersten Jahr muss der Verkäufer das Gegenteil beweisen.\n- **c)** Die beiden Rechte, die Begründung und die Folgen passen. Eine Ergänzung: Ein Rücktritt geht nicht bei einem nur unerheblichen Mangel. 10 ausgefallene Tasten sind aber klar erheblich.\n- **d)** Eine schlüssige Ursache. Du hast auch gesehen, dass der Laden die Vermutung aus § 477 erst widerlegen muss.\n\nVor dem nächsten Thema ist noch **1 Lernkarte** aus dieser Einheit fällig. Danach käme **„Verbraucherrechte bei einer Reklamation geltend machen“**: Dabei formulierst du selbst, was du vom Verkäufer verlangst.\n\n**Ist es für dich okay, so weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, für heute ist Schluss. „Verbraucherrechte beim Kauf zuordnen“ ist gespeichert, du hast also einen guten Stand erreicht.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn die Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist heute **1 Lernkarte** fällig. Übe sie direkt in der Kartenansicht und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6a445cb-50d9-5d22-80af-e669509758b0"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_business_law",
+      "practiceScopeId": "economics-j8",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 58,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "c4faf50c-8778-5540-8276-87840cc81e05",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Verbraucherrechte bei einer Reklamation geltend machen**\n\nStell dir vor: Tarik hat am 4. Mai in einem Laden einen Rucksack für 80 Euro gekauft. Auf dem Etikett steht „wasserdicht“. Am 1. Juni dringt bei Regen Wasser durch eine Naht. Wütend tippt er an den Laden:\n\n> „Euer Rucksack ist Schrott! Geld her!“\n\n**Warum hilft ihm diese Nachricht wohl kaum? Und was könnte er stattdessen vom Laden verlangen?**\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, sag „erklär mal“, dann gehe ich es mit dir an Tariks Fall durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6a445cb-50d9-5d22-80af-e669509758b0"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die Nachricht hilft nicht, weil er weder sagt, was genau kaputt ist, noch wann er den Rucksack gekauft hat, und nur schimpft. Er könnte wohl sachlich den Mangel beschreiben und erst mal eine Reparatur oder einen neuen Rucksack verlangen, statt gleich sein Geld zurück.",
+   "coach": [
+    "Gut vermutet, du triffst beide Punkte. Der Nachricht fehlen die Angaben, mit denen der Laden den Fall prüfen kann, und mit „Geld her“ überspringt Tarik einen Schritt.\n\nDas fehlende Bindeglied: Das Wort „wasserdicht“ auf dem Etikett darf Tarik beim Wort nehmen. Lässt der Rucksack Wasser durch, hat er einen **Mangel** (§ 434 BGB). Dann steht zuerst die **Nacherfüllung** an (§ 439 BGB): Der Laden bekommt die Chance, den Fehler zu beheben. In eine gute Nachricht gehören fünf Bausteine: **Kauf, Mangel, Recht, Forderung und Termin**.\n\nJetzt bist du dran, mit einem neuen Fall.\n\n### Der Drucker, der Papier frisst\n\nJaron (21) hat am 3. September im Laden einen Drucker für 110 Euro gekauft. Auf der Packung steht: „Druckt beide Seiten automatisch“. Am 5. September probiert er das zum ersten Mal aus. Das Papier bleibt jedes Mal stecken. Einseitig druckt das Gerät gut. Jaron möchte den Drucker gern weiter benutzen. Er schreibt am selben Tag:\n\n> „Ihr habt mich betrogen! Das Ding taugt nichts. Überweist mir sofort alles zurück, sonst erzähle ich überall, wie mies ihr seid!“\n\n**§ 439 Absatz 1 BGB:** „Der Käufer kann als Nacherfüllung nach seiner Wahl die Beseitigung des Mangels oder die Lieferung einer mangelfreien Sache verlangen.“\n\n**a)** Begründe mit dem Gesetzesauszug, welche Forderung Jaron ändern sollte und was er stattdessen verlangen kann.\n\n**b)** Schreib die Nachricht neu. Benutze die fünf Bausteine Kauf, Mangel, Recht, Forderung und Termin.\n\n**c)** Der Laden antwortet: „Dafür ist der Hersteller zuständig. Als Entgegenkommen schenken wir Ihnen einen Gutschein über 20 Euro.“ Schreib für Jaron eine sachliche Antwort in zwei bis vier Sätzen.\n\n**d)** Jetzt rückwärts: Im Oktober behält Jaron den Drucker und bekommt vom Laden 30 Euro zurück. So steht es ihm nach dem Gesetz zu. Ohne Mangel ist der Drucker 110 Euro wert. Erschließe, welches Recht er genutzt hat. Nenne einen möglichen Grund, warum er es schon nutzen durfte. Berechne, wie viel der Drucker mit dem Mangel wert ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Jaron sollte die Forderung ändern, dass ihm sofort alles zurücküberwiesen wird. Nach § 439 Abs. 1 kann er zuerst Nacherfüllung verlangen, und dabei darf er wählen: Der Fehler wird beseitigt, oder er bekommt einen mangelfreien Drucker. Das passt auch dazu, dass er das Gerät weiter benutzen möchte. Die Beschimpfung und die Drohung sollte er weglassen.\n\n**b)**\n„Guten Tag,\nam 3. September habe ich bei Ihnen einen Drucker für 110 Euro gekauft *(Kauf)*. Auf der Packung steht ‚Druckt beide Seiten automatisch‘. Am 5. September blieb beim beidseitigen Drucken aber jedes Mal das Papier stecken, nur einseitig klappt es *(Mangel)*. Nach § 439 BGB habe ich Anspruch auf Nacherfüllung *(Recht)*. Ich bitte Sie, mir einen mangelfreien Drucker zu liefern *(Forderung)*, und zwar bis zum 19. September *(Termin)*.\nMit freundlichen Grüßen, Jaron“\n\n**c)** „Vielen Dank für Ihre Antwort. Ich habe den Drucker aber bei Ihnen gekauft, deshalb sind Sie als Verkäufer für den Mangel zuständig und nicht nur der Hersteller. Den Gutschein nehme ich nicht als Ersatz an. Bitte liefern Sie mir bis zum 19. September einen mangelfreien Drucker.“\n\n**d)** Er hat die **Minderung** genutzt: Er behält die Ware und zahlt weniger. Das durfte er zum Beispiel, weil der Laden bis zum gesetzten Termin nichts gemacht hat oder die Reparatur nicht geklappt hat.\n\nRechnung: Der Preis (110 €) entspricht hier genau dem Wert ohne Mangel (110 €). Also sinkt der Preis genau auf den Wert mit Mangel: 110 € − 30 € = **80 €**.\nProbe: 110 € · 80/110 = 80 €, er bekommt also 30 € zurück.",
+   "coach": [
+    "Das ist stark gelöst, alle vier Teile stimmen:\n\n- **a)** Du hast Nacherfüllung samt Wahlrecht richtig aus dem Gesetz begründet.\n- **b)** Alle fünf Bausteine sind drin, sachlich und ohne Drohung.\n- **c)** Der entscheidende Punkt sitzt: Jaron hat den Drucker beim Laden gekauft.\n- **d)** Minderung, Grund und die 80 Euro sind richtig.\n\nBevor das Ziel abgeschlossen ist, fehlen noch drei Situationen, die anders liegen. Kurze Antworten mit Begründung reichen.\n\n**1. Die Kopfhörer**\nLea hat privat im Laden Kopfhörer für 60 Euro gekauft. Der rechte Hörer bleibt stumm. Sie hat das am 2. März gemeldet, der Laden hat eine Reparatur zugesagt. Am 10. April ist immer noch nichts passiert, und Lea will die Kopfhörer nicht mehr haben.\n\n*§ 437 BGB (gekürzt): Ist die Sache mangelhaft, kann der Käufer unter den gesetzlichen Voraussetzungen Nacherfüllung verlangen, vom Vertrag zurücktreten oder den Kaufpreis mindern.*\n\nWelches Recht passt jetzt, und warum? Schreib dazu Leas Forderung an den Laden in ein bis drei Sätzen.\n\n**2. Die Jacke**\nBen hat im Laden eine Jacke gekauft. Sie ist einwandfrei, aber nach drei Tagen gefällt ihm die Farbe nicht mehr. Was kann er vom Laden verlangen? Schreib, was er dort sagen sollte.\n\n**3. Der Schreibtisch**\nMira hat einen Schreibtisch gekauft, der am 1. März geliefert werden sollte. Am 5. März ist noch nichts da, und sie will sofort ihr Geld zurück.\n\n*§ 323 Absatz 1 BGB (gekürzt): Wird eine fällige Leistung nicht erbracht, kann der Käufer zurücktreten, wenn er erfolglos eine angemessene Frist zur Leistung bestimmt hat.*\n\nWas sollte Mira dem Händler jetzt schreiben?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Kopfhörer:** Hier passt der **Rücktritt**. Der Mangel ist seit dem 2. März gemeldet, und nach über fünf Wochen ist trotz Zusage nichts passiert. Lea hat dem Laden also genug Zeit zur Nacherfüllung gegeben. Minderung passt nicht, weil sie die Kopfhörer nicht behalten will.\n\nForderung: „Ich habe den stummen rechten Hörer am 2. März gemeldet, die zugesagte Reparatur ist bis heute, 10. April, nicht erfolgt. Deshalb trete ich vom Kaufvertrag zurück. Bitte erstatten Sie mir die 60 Euro gegen Rückgabe der Kopfhörer bis zum 24. April.“\n\n**2. Jacke:** Verlangen kann Ben nichts, weil die Jacke keinen Mangel hat. Beim Kauf im Laden gibt es auch nicht automatisch ein Widerrufsrecht wie beim Onlinekauf. Er kann nur freundlich um Kulanz bitten: „Die Jacke ist in Ordnung, aber die Farbe gefällt mir doch nicht. Wäre ein Umtausch oder ein Gutschein möglich?“ Der Laden darf auch Nein sagen, außer er hat vorher ein Umtauschrecht zugesagt.\n\n**3. Schreibtisch:** Mira kann noch nicht sofort ihr Geld zurückverlangen, weil sie nach § 323 Abs. 1 zuerst eine angemessene Frist setzen muss.\n\n„Guten Tag, der Schreibtisch, den ich bei Ihnen gekauft habe, sollte am 1. März geliefert werden und ist bis heute, 5. März, nicht da. Bitte liefern Sie ihn bis zum 19. März. Wenn die Frist ohne Lieferung abläuft, werde ich vom Vertrag zurücktreten und mein Geld zurückverlangen.“",
+   "coach": [
+    "Alle drei Fälle sind richtig gelöst. **„Verbraucherrechte bei einer Reklamation geltend machen“ ist damit gemeistert und gespeichert.**\n\n- **Kopfhörer:** Du hast den Rücktritt mit der verstrichenen Zeit begründet, und deine Forderung nennt Rückgabe, Betrag und Termin.\n- **Jacke:** Ohne Mangel gibt es keinen Anspruch, nur die Bitte um Kulanz. Den Unterschied zum Onlinekauf hast du selbst mitgedacht.\n- **Schreibtisch:** Erst die Frist, dann der Rücktritt, und genau so steht es in deiner Nachricht.\n\nAls Nächstes kommt die Abschlussaufgabe **„Reklamationen im Laden Freiluft“**. Sie läuft wie eine kleine Klassenarbeit: Du löst alles allein und gibst einmal ab.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Reklamation?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c4faf50c-8778-5540-8276-87840cc81e05",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e18fafff-2a0c-5fa6-9eab-eebad51ad531",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e18fafff-2a0c-5fa6-9eab-eebad51ad531",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Reklamationen im Laden Freiluft**\n\nDu kannst maximal **12 Punkte** erreichen. Bearbeite alle Teile allein und gib sie zusammen in **einer** Nachricht ab.\n\n---\n\nDer erfundene Laden Freiluft verkauft Sachen für Ausflüge. 5 Personen haben dort privat etwas gekauft, alle direkt im Laden.\n\n**Ennos Zelt.** In Ennos Kaufvertrag steht: „Zelt mit 12 Heringen“. Heringe sind Metallhaken, die ein Zelt am Boden festhalten. Zu Hause öffnet Enno die verschlossene Packung und findet nur 8 Heringe. Sonst ist alles in Ordnung.\n\n**Gretas Windjacke.** Auf dem Etikett steht: „Hält Wind und leichten Regen ab. Nicht für starken Regen.“ Bei leichtem Regen bleibt Greta trocken. In einem Gewitter mit starkem Regen wird sie nass. Sie verlangt eine neue Jacke.\n\n**Pavels Luftmatratze.** Pavel hat statt 60 Euro nur 40 Euro bezahlt, weil der Laden Platz für neue Ware brauchte. Nach 2 Wochen verliert die Matratze Luft. Der Laden stellt fest: Eine Naht war schon beim Verkauf undicht. Vorher wusste das niemand. An der Kasse hängt ein Schild: „Reduzierte Ware ist vom Umtausch ausgeschlossen.“ Der Laden sagt: „Das Schild gilt auch für Sie. Wir müssen also nichts tun. Sie bekommen höchstens einen Gutschein über 10 Euro.“\n\n**Jules Stirnlampe.** Heute ist der 16. Juni. Jule will die Lampe nicht behalten, sondern ihr Geld zurück. Auf ihrem Notizzettel steht:\n- 2. Juni: Stirnlampe gekauft, 45 Euro\n- 5. Juni: Lampe geht immer nach etwa 5 Minuten aus\n- 6. Juni: im Laden gemeldet und zur Reparatur abgegeben, Verkäufer hat gegähnt\n- 14. Juni: Lampe abgeholt, angeblich repariert\n- 15. Juni: geht wieder nach etwa 5 Minuten aus, Nudeln im Dunkeln verschüttet\n- So ein Saftladen!\n\n**Rafaels Klappstuhl.** Rafael hat einen Klappstuhl für 70 Euro gekauft. Eine Armlehne wackelt, weil von Anfang an eine Schraube fehlt. Rafael verlangt einen neuen Stuhl. Der Laden lehnt das ab und bietet nur die Reparatur an. Nach § 439 Absatz 4 BGB darf er das hier.\n\n---\n\n### Gesetzesauszug (BGB)\n\n- **§ 434 Absatz 2:** „Die Sache entspricht den subjektiven Anforderungen, wenn sie 1. die vereinbarte Beschaffenheit hat, […] und 3. mit dem vereinbarten Zubehör […] übergeben wird.“\n- **§ 434 Absatz 3:** „[…] entspricht die Sache den objektiven Anforderungen, wenn sie 1. sich für die gewöhnliche Verwendung eignet, 2. eine Beschaffenheit aufweist, die bei Sachen derselben Art üblich ist und die der Käufer erwarten kann unter Berücksichtigung […] der öffentlichen Äußerungen, die von dem Verkäufer […], insbesondere in der Werbung oder auf dem Etikett, abgegeben wurden […]“\n- **§ 437:** „Ist die Sache mangelhaft, kann der Käufer, wenn die Voraussetzungen der folgenden Vorschriften vorliegen […], 1. nach § 439 Nacherfüllung verlangen, 2. […] von dem Vertrag zurücktreten oder nach § 441 den Kaufpreis mindern […]“\n- **§ 439 Absatz 1:** „Der Käufer kann als Nacherfüllung nach seiner Wahl die Beseitigung des Mangels oder die Lieferung einer mangelfreien Sache verlangen.“\n- **§ 439 Absatz 2:** „Der Verkäufer hat die zum Zwecke der Nacherfüllung erforderlichen Aufwendungen, insbesondere Transport-, Wege-, Arbeits- und Materialkosten zu tragen.“\n- **§ 439 Absatz 4:** „Der Verkäufer kann die vom Käufer gewählte Art der Nacherfüllung […] verweigern, wenn sie nur mit unverhältnismäßigen Kosten möglich ist. […] Der Anspruch des Käufers beschränkt sich in diesem Fall auf die andere Art der Nacherfüllung […].“ Unverhältnismäßig heißt hier, dass die gewählte Lösung für das, was sie bringt, viel zu teuer ist. Beim Vergleich zählen der Wert der Ware ohne Mangel, die Bedeutung des Mangels und die Nachteile der anderen Lösung für den Käufer. Hat die andere Lösung für den Käufer einen erheblichen Nachteil, etwa eine sehr lange Wartezeit, spricht das gegen die Ablehnung.\n\nSubjektive Anforderungen sind das, was Käufer und Verkäufer vereinbart haben. Objektive Anforderungen sind das, was man bei solcher Ware normalerweise erwarten darf. Eine Ware muss beide erfüllen, sonst hat sie einen Mangel.\n\n**Vereinfachte Regel zu § 437 Nummer 2:** Rücktritt oder Minderung kommen meist erst infrage, wenn die Nacherfüllung nach der Meldung zu lange dauert oder misslingt. Dasselbe gilt, wenn der Verkäufer jede Nacherfüllung verweigert, die er noch schuldet. Bei einem unerheblichen Mangel ist kein Rücktritt möglich.\n\n**Vereinfachte Regel zu § 476:** Hat eine Ware einen Mangel, kann ein Händler Nacherfüllung, Rücktritt und Minderung gegenüber Verbrauchern nicht im Voraus durch eigene Regeln ausschließen.\n\n---\n\n### Aufgaben\n\n**A.** Prüfe für Enno und für Greta, ob die Ware einen Mangel hat. Nenne jeweils die passende Stelle aus § 434 BGB und die Angabe aus dem Fall, auf die es ankommt. Erkläre bei Greta, welchen Schutz man von einer solchen Jacke erwarten darf. Gib an, ob Enno und Greta deshalb Nacherfüllung verlangen können. Beschreibe außerdem, wie der Laden Ennos Problem lösen kann, ohne das ganze Zelt zu ersetzen.\n\n**B.** Beurteile die Begründung, die der Laden Pavel gibt. Erkläre dazu, für welche Fälle das Schild gelten kann und warum es für Pavels Matratze nicht passt. Nenne das Recht, das Pavel wegen der undichten Naht schon hatte, bevor der Laden ablehnte. Gib außerdem an, ob er den Gutschein annehmen muss.\n\n**C.** Schreib für Jule eine sachliche Nachricht an den Laden. Benutze vom Notizzettel nur, was der Laden wissen muss. Aus der Nachricht muss hervorgehen, welches Recht Jule jetzt nutzt, warum sie es schon nutzen darf und welchen Betrag sie verlangt. Nenne auch, was mit der Lampe geschieht, und einen Termin mit Datum.\n\n**D.** Erschließe mit § 439 Absatz 4 BGB, warum der Laden Rafael einen neuen Stuhl verweigern darf. Vergleiche die Kosten beider Lösungen und erkläre, was die Reparatur für Rafael leisten müsste. Schreib dann eine sachliche Antwort von Rafael an den Laden, in der er verlangt, was ihm jetzt noch zusteht. Gib außerdem an, wer die Kosten dafür trägt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e18fafff-2a0c-5fa6-9eab-eebad51ad531",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Enno und Greta**\n\n**Enno:** Das Zelt hat einen **Mangel**. Im Vertrag steht „Zelt mit 12 Heringen“, in der verschlossenen Packung waren aber nur 8. Nach § 434 Abs. 2 Nr. 3 fehlt damit vereinbartes Zubehör. Enno kann deshalb **Nacherfüllung** verlangen. Der Laden muss nicht das ganze Zelt ersetzen, er kann einfach die 4 fehlenden Heringe nachliefern und so den Mangel beseitigen.\n\n**Greta:** Die Jacke hat **keinen Mangel**. Nach § 434 Abs. 3 Nr. 2 kommt es darauf an, was man erwarten darf, auch wegen des Etiketts. Dort steht „Hält Wind und leichten Regen ab. Nicht für starken Regen.“ Erwarten darf man also Schutz vor Wind und leichtem Regen, aber nicht vor einem Gewitter. Bei leichtem Regen blieb Greta trocken, die Jacke eignet sich also auch für die gewöhnliche Verwendung (Nr. 1). Sie kann **keine Nacherfüllung** und damit keine neue Jacke verlangen.\n\n**B. Pavel**\n\nDie Begründung des Ladens ist **falsch**. Das Schild kann für den Umtausch einwandfreier Ware gelten, zum Beispiel wenn jemandem die reduzierte Matratze nur nicht mehr gefällt. Pavels Matratze hat aber einen Mangel: Die Naht war schon beim Verkauf undicht. Die Rechte bei Mängeln kann der Händler nach der Regel zu § 476 nicht im Voraus ausschließen. Dass Pavel nur 40 statt 60 Euro bezahlt hat und vorher niemand von der undichten Naht wusste, ändert daran nichts.\n\nSchon vor der Ablehnung hatte Pavel das Recht auf **Nacherfüllung** (§ 437 Nr. 1, § 439 Abs. 1), also nach seiner Wahl Reparatur oder eine mangelfreie Matratze. Den Gutschein über 10 Euro **muss er nicht annehmen**. Weil der Laden alles verweigert, kommen jetzt auch Rücktritt oder Minderung infrage.\n\n**C. Jules Nachricht**\n\n„Guten Tag,\nam 2. Juni habe ich bei Ihnen eine Stirnlampe für 45 Euro gekauft. Sie geht immer nach etwa 5 Minuten aus. Ich habe das am 6. Juni gemeldet und die Lampe zur Reparatur abgegeben. Am 14. Juni habe ich sie zurückbekommen, aber am 15. Juni ging sie wieder nach etwa 5 Minuten aus. Da die Reparatur misslungen ist, trete ich vom Kaufvertrag zurück (§ 437 Nr. 2 BGB). Bitte erstatten Sie mir bis zum 30. Juni die 45 Euro. Die Lampe gebe ich Ihnen dafür zurück.\nMit freundlichen Grüßen, Jule“\n\nDas Gähnen, die Nudeln und den „Saftladen“ habe ich weggelassen. Der Rücktritt ist auch nicht ausgeschlossen, weil der Mangel nicht unerheblich ist: Eine Lampe, die nach 5 Minuten ausgeht, ist kaum brauchbar.\n\n**D. Rafael**\n\n**Warum der Laden den neuen Stuhl verweigern darf:** Es fehlt nur eine Schraube. Die Reparatur kostet bloß eine Schraube und ein paar Minuten Arbeit, also sehr wenig. Ein neuer Stuhl hat ohne Mangel einen Wert von etwa 70 Euro (der Kaufpreis), dazu käme der Aufwand für den Austausch. Genaue Kosten nennt der Fall nicht, aber der neue Stuhl ist deutlich teurer und bringt Rafael nicht mehr als die Reparatur. Außerdem ist der Mangel klein und leicht zu beheben. Deshalb wäre die Lieferung unverhältnismäßig teuer (§ 439 Abs. 4).\n\n**Was die Reparatur leisten muss:** Die Armlehne muss danach fest und sicher sein, sodass der Stuhl wie ein mangelfreier benutzbar ist. Sie darf für Rafael auch keinen erheblichen Nachteil bringen, etwa eine sehr lange Wartezeit.\n\n**Rafaels Antwort:**\n„Guten Tag, ich bin damit einverstanden, dass Sie den Stuhl reparieren, statt ihn zu ersetzen. Bitte setzen Sie innerhalb von 14 Tagen ab heute die fehlende Schraube ein, sodass die Armlehne fest ist. Die Kosten dafür tragen nach § 439 Abs. 2 BGB Sie. Mit freundlichen Grüßen, Rafael“\n\n**Kosten:** Der **Laden** trägt alle nötigen Kosten, also Material, Arbeit und auch Transport oder Wege.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\n**„Reklamationen im Laden Freiluft“ ist in meiner Bewertung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Enno und Greta | 3 / 3 | Fehlendes Zubehör bei Enno, kein Mangel bei Greta, jeweils mit der passenden Stelle. Die 4 Heringe zum Nachliefern sind genannt. |\n| **B** Pavel | 3 / 3 | Du trennst den Umtausch einwandfreier Ware klar von den Rechten bei Mängeln. Pavel darf den Gutschein ablehnen. |\n| **C** Jule | 3 / 3 | Sachlich, mit Kauf, Mangel, gescheiterter Reparatur, Rücktritt, 45 Euro, Rückgabe und Datum. |\n| **D** Rafael | 3 / 3 | Du vergleichst Kosten und Nutzen, verlangst die Reparatur und weist dem Laden die Kosten zu. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Bei D setzt sie zusätzlich darauf, dass der Laden die Schraube vielleicht gleich einsetzen kann. Dann könnte Rafael den Stuhl sofort wieder benutzen, was zeigt, dass ihm die Reparatur keinen Nachteil bringt. Deine Frist von 14 Tagen ist genauso in Ordnung. Ein festes Datum wäre in einer echten Nachricht noch etwas eindeutiger als „ab heute“.\n\nAls Nächstes käme **„Urheberrecht und Persönlichkeitsrecht beachten“**: Was darf man von fremden Texten und Bildern in eigenen Arbeiten verwenden?\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Abschlussaufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e18fafff-2a0c-5fa6-9eab-eebad51ad531",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e18fafff-2a0c-5fa6-9eab-eebad51ad531",
+      "expectedStateVersion": 60,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e18fafff-2a0c-5fa6-9eab-eebad51ad531",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f6a445cb-50d9-5d22-80af-e669509758b0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 16
+   }
+  }
+ ]
+}

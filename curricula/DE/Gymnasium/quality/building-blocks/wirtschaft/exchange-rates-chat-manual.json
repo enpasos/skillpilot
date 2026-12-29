@@ -1,0 +1,938 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "6b9257e7-345e-5d15-976c-51c3fcbe15c0",
+ "label": "exchange-rates",
+ "title": "Wechselkurse",
+ "taskId": "fd46096e-021f-538a-b0ea-debf9e9d43c9",
+ "contentSha256": "sha256:dc7952daac8c1bb6592685a9a994ea10c9a5cedd7968c9b40c6564818dc8ea15",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 267,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/manual/walk-manual-transcript-267.json",
+   "finalSha256": "sha256:4df45c3022da58668b614f011f814de0ab5c7053638ed9c399595ff677f6a724",
+   "sha256": "sha256:8b897fad4f124e26c343a537ae815fc115577a28dff3d1ad827c77b9f239a978",
+   "bytes": 1120400,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 98,
+   "firstGoalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 97
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+     "completed": true,
+     "turn": 100,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "99541aa7-c590-5f5d-8e89-fe2e39da7a9c",
+     "completed": true,
+     "turn": 105,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 102,
+   "conversation": 17,
+   "stoppedAtGoalId": "99541aa7-c590-5f5d-8e89-fe2e39da7a9c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 103,
+   "newLearningSession": true,
+   "resumedAtGoalId": "99541aa7-c590-5f5d-8e89-fe2e39da7a9c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "fd46096e-021f-538a-b0ea-debf9e9d43c9",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1518a558471f30bba3d44d02c322a59e47f851d2603630fcda2eb1e98b42e6ff",
+    "rubricRevision": "sha256:685b20e17fc0142080a1e13bcc0126c49717874c6f2e52f6fba7558dee5e1700",
+    "fingerprint": "sha256:487ab63531d2370c1de95b4a33873e853a393691b1e8657aedf374053f03b0bb",
+    "passedAt": "2026-12-28T22:44:07.457608Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 106,
+   "taskCoverage": 1,
+   "handedInTurn": 107,
+   "evaluatedInTurn": 107,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 107,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 107,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1518a558471f30bba3d44d02c322a59e47f851d2603630fcda2eb1e98b42e6ff",
+    "rubricRevision": "sha256:685b20e17fc0142080a1e13bcc0126c49717874c6f2e52f6fba7558dee5e1700",
+    "fingerprint": "sha256:487ab63531d2370c1de95b4a33873e853a393691b1e8657aedf374053f03b0bb",
+    "passedAt": "2026-12-28T22:44:07.457608Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+   "toTitle": "Eingriffe am Devisenmarkt bewerten",
+   "to": {
+    "block": "fixed-or-floating-exchange-rates",
+    "unitId": "069a3471-98fe-550f-ae08-6f6288220d4a"
+   },
+   "turn": 108,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 97,
+   "goalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 101,
+   "goalId": "99541aa7-c590-5f5d-8e89-fe2e39da7a9c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 106,
+   "goalId": "fd46096e-021f-538a-b0ea-debf9e9d43c9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 108,
+   "goalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:41:37.285Z",
+   "endedAt": "2026-12-28T22:42:28.975Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:42:29.682Z",
+   "endedAt": "2026-12-28T22:44:24.877Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1b783ed4-6b3a-5f16-8f3c-e7b95c288766": "Die Bildung von Wechselkursen erklären",
+  "99541aa7-c590-5f5d-8e89-fe2e39da7a9c": "Folgen von Wechselkursschwankungen analysieren",
+  "fd46096e-021f-538a-b0ea-debf9e9d43c9": "Velora erhöht die Zinsen",
+  "9ebddb42-c799-5cf3-bfbc-f611ac66207b": "Eingriffe am Devisenmarkt bewerten",
+  "6f75cdff-7d32-533b-8fe9-3d003b7af241": "Akteure des Geld- und Kapitalmarkts analysieren"
+ },
+ "cost": {
+  "coachUsd": 0.5967,
+  "learnerUsd": 0.1189,
+  "totalUsd": 0.7156
+ },
+ "startedAt": "2026-12-28T22:41:37.285Z",
+ "finishedAt": "2026-12-28T22:44:24.877Z",
+ "transcript": [
+  {
+   "index": 97,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Bildung von Wechselkursen erklären\n\nBisher ging es um Waren und Einkommen. Jetzt geht es um den Preis, der beim Handel mit dem Ausland oft mitentscheidet: den Wechselkurs.\n\n> **Karim** plant eine Reise in die USA. Hotel und Mietwagen kosten **1 320 Dollar**.\n> Im Januar bekommt er für 1 Euro **1,10 Dollar**. Er braucht also 1 200 Euro.\n> Im Juni bekommt er für 1 Euro **1,20 Dollar**. Nun reichen 1 100 Euro.\n\nAm **Devisenmarkt** wird eine Währung gegen eine andere getauscht. Der **Wechselkurs** ist hier der Preis eines Euro in Dollar. Er ist also von 1,10 auf 1,20 gestiegen. Bei einem **flexiblen** Kurs legt ihn niemand fest, sondern er bildet sich am Markt.\n\n**Deine erste Idee:** Wie könnte es dazu gekommen sein, dass ein Euro im Juni mehr Dollar wert ist? Überlege mit **Angebot und Nachfrage**: Wer könnte plötzlich mehr Euro haben wollen (oder weniger loswerden wollen), und warum?\n\nEine Vermutung genügt. Wenn du lieber zuerst eine Erklärung mit Zahlen möchtest, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6f75cdff-7d32-533b-8fe9-3d003b7af241"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Bildung von Wechselkursen erklären\n\nEs geht darum, warum ein Euro mal mehr und mal weniger Dollar wert ist. Ein Beispiel:\n\nKarim plant eine Reise in die USA. Hotel und Mietwagen kosten **1 320 Dollar**.\n\n| Zeitpunkt | Kurs: 1 Euro = | Karim zahlt |\n|---|---|---|\n| Januar | 1,10 Dollar | 1 200 Euro |\n| Juni | 1,20 Dollar | 1 100 Euro |\n\nDie Reise wird billiger, weil er für jeden Euro mehr Dollar bekommt: Der Euro hat **aufgewertet**. Spannend ist, *warum* sich der Kurs ändert.\n\n**Deine erste Idee:** Stell dir vor, Kunden in den USA bestellen plötzlich viel mehr deutsche Maschinen und müssen sie in Euro bezahlen. Was passiert am Devisenmarkt mit dem Angebot oder der Nachfrage nach Euro, und was folgt daraus für den Kurs?\n\nEine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon daran gearbeitet hast, schreib mir kurz dazu, was du bereits gelöst hast, dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6f75cdff-7d32-533b-8fe9-3d003b7af241"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die US-Kunden brauchen Euro zum Bezahlen und tauschen dafür Dollar ein, also steigt die Nachfrage nach Euro. Dadurch wird der Euro teurer, er wertet auf und man bekommt für 1 Euro mehr Dollar als vorher.",
+   "coach": [
+    "Genau richtig. Du hast die ganze Kette: Die Kunden brauchen Euro, die Nachfrage nach Euro steigt, der Euro wertet auf.\n\nJetzt probierst du es selbst an einem neuen Fall mit Zinsen, Erwartungen und der Angebotsseite.\n\n**Euro gegen Pfund**\n\nAm Devisenmarkt wird der Euro gegen das britische Pfund getauscht. Der Kurs ist flexibel. Alle Zahlen sind erfundene Modelldaten, die Mengen stehen in Milliarden Euro im Monat.\n\n| Pfund je Euro | nachgefragt | angeboten |\n|---|---|---|\n| 0,80 | 25 | 15 |\n| 0,90 | 20 | 20 |\n| 1,00 | 15 | 25 |\n\n**a)** Entscheide für jede Person, ob sie Euro anbietet oder nachfragt:\n- Eine Touristin aus London tauscht Pfund für ihre Einkäufe in Berlin.\n- Ein Teehändler aus Bremen bezahlt seine englische Lieferantin in Pfund und tauscht dafür Euro.\n- Eine Anlegerin aus Leeds tauscht Pfund für eine Anlage in Euro.\n\n**b)** Viele Anleger erwarten nun, dass der Euro bald weniger Pfund wert ist. Bei jedem Kurs wollen sie zusammen 10 Milliarden Euro mehr in Pfund tauschen. Bestimme den neuen Kurs und die neue Menge. Erkläre, wie der Markt dorthin kommt.\n\n**c)** Jetzt rückwärts: Geh wieder von der Tabelle aus. In einem anderen Fall steigt der Kurs von 0,90 auf 1,00 Pfund, und die getauschte Menge steigt von 20 auf 25 Milliarden Euro. Nur eine Kurve hat sich verschoben. Erschließe, welche es war. Nenne eine mögliche Ursache aus dem Handel und eine aus dem Bereich Zinsen.\n\n**d)** Ein Freund sagt: „Erwartungen sind nur Meinungen. Solange sich Handel und Zinsen nicht ändern, bleibt der Kurs gleich.“ Finde den Denkfehler.\n\nSchreib deine Antworten in eigenen Worten, gern kurz. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Touristin aus London: Sie gibt Pfund und will Euro, also **fragt sie Euro nach**.\n- Teehändler aus Bremen: Er gibt Euro und will Pfund, also **bietet er Euro an**.\n- Anlegerin aus Leeds: Sie gibt Pfund für eine Anlage in Euro, also **fragt sie Euro nach**.\n\n**b)** Wer Euro in Pfund tauscht, bietet Euro an. Das Angebot steigt also bei jedem Kurs um 10:\n\n| Kurs | nachgefragt | angeboten neu |\n|---|---|---|\n| 0,80 | 25 | 25 |\n| 0,90 | 20 | 30 |\n| 1,00 | 15 | 35 |\n\nNeuer Kurs: **0,80 Pfund je Euro**, neue Menge: **25 Milliarden Euro**.\n\nBeim alten Kurs von 0,90 werden 30 angeboten, aber nur 20 nachgefragt, also gibt es einen Angebotsüberschuss von 10. Deshalb sinkt der Kurs (der Euro wertet ab). Dabei wird der Euro für Käufer billiger, die Nachfrage steigt von 20 auf 25 und das Angebot geht von 30 auf 25 zurück, bis beides gleich ist.\n\n**c)** Kurs und Menge steigen beide, also hat sich die **Nachfrage** nach Euro nach rechts verschoben. Probe: Beim Angebot aus der Tabelle gehören zum Kurs 1,00 genau 25, die Nachfrage muss dort also jetzt 25 statt 15 sein.\n- Handel: Briten kaufen mehr Waren aus dem Euroraum, zum Beispiel deutsche Autos.\n- Zinsen: Die Zinsen im Euroraum steigen im Vergleich zu den britischen, deshalb wollen mehr Anleger ihr Geld in Euro anlegen.\n\n**d)** Der Denkfehler ist, dass Erwartungen nicht nur Meinungen bleiben, sondern die Leute danach handeln. Wer glaubt, dass der Euro bald weniger wert ist, tauscht ihn jetzt schon in Pfund. Dadurch steigt das Angebot und der Kurs sinkt sofort, auch wenn sich Handel und Zinsen nicht ändern, so wie in b) von 0,90 auf 0,80. Die Erwartung kann sich damit sogar selbst erfüllen.",
+   "coach": [
+    "Alles richtig, von a) bis d).\n\n- **Angebot und Nachfrage:** Du hast bei jeder Person geprüft, welche Währung sie hat und welche sie braucht. Den Weg zum neuen Kurs (0,80 Pfund, 25 Milliarden Euro) hast du sauber über den Angebotsüberschuss von 10 beim alten Kurs erklärt.\n- **Rückwärts schließen:** Steigen Kurs und Menge gemeinsam, hat sich die Nachfrage nach rechts verschoben. Deine Ursachen aus Handel und Zinsen passen beide.\n- **Erwartungen:** Du hast den Kern getroffen: Die Leute handeln nach ihren Erwartungen, deshalb bewegt sich der Kurs schon heute.\n\nAus meiner Sicht beherrschst du das Lernziel **„Die Bildung von Wechselkursen erklären“**, und es ist als gemeistert gespeichert.\n\nAls Nächstes käme **„Folgen von Wechselkursschwankungen analysieren“**: Wem nützt eine Auf- oder Abwertung, und wem schadet sie?\n\nSollen wir damit weitermachen, oder hast du noch Fragen zu den Wechselkursen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b783ed4-6b3a-5f16-8f3c-e7b95c288766",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "99541aa7-c590-5f5d-8e89-fe2e39da7a9c"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Folgen von Wechselkursschwankungen analysieren\n\nJetzt geht es darum, was ein neuer Kurs mit Menschen und Betrieben macht. Das Umrechnen kennst du von Karims Reise, deshalb kannst du direkt an einem Fall loslegen. Wenn du lieber zuerst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid.\n\n**Vasen, Helme und zwei Friseursalons**\n\nDer Euro fällt in einem erfundenen Fall von 1,25 auf 1,00 Dollar.\n\n- Die Werkstatt Tonwerk verkauft Vasen in die USA, bisher für 50 Dollar je Stück. Alle ihre Kosten zahlt sie in Euro.\n- Der Laden Radhof kauft jeden Monat Fahrradhelme in den USA für zusammen 2 000 Dollar. In Deutschland verkauft er sie für zusammen 2 400 Euro.\n\n**a)** Berechne für beide Kurse, wie viele Euro Tonwerk je Vase bekommt und wie viele Euro Radhof im Monat für die Helme zahlt. Sag, wem die Abwertung zunächst nützt und wem sie schadet.\n\n**b)** Tonwerk überlegt, den Preis nach der Abwertung auf 40 Dollar zu senken. Berechne den Erlös je Vase in Euro und erkläre, warum das klug sein kann.\n\n**c)** Jetzt rückwärts: Zwei Friseursalons kaufen und verkaufen nichts im Ausland. Nach der Abwertung nimmt der eine mehr ein, der andere weniger. Erschließe für jeden Salon eine Wirkungskette, die dazu passt.\n\n**d)** In einem Kommentar steht: „Der Euro ist schwach. Das ist schlecht für Deutschland.“ Finde den Denkfehler und nenne zwei Angaben, die man für ein Urteil über die gesamte Wirtschaft braucht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "99541aa7-c590-5f5d-8e89-fe2e39da7a9c",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99541aa7-c590-5f5d-8e89-fe2e39da7a9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ebddb42-c799-5cf3-bfbc-f611ac66207b"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99541aa7-c590-5f5d-8e89-fe2e39da7a9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. **„Die Bildung von Wechselkursen erklären“** ist gespeichert. Beim neuen Lernziel zu den Folgen von Wechselkursschwankungen hast du noch nichts abgegeben, dort steigst du einfach wieder ein.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Die jetzige Lernsitzung gilt nur 24 Stunden.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99541aa7-c590-5f5d-8e89-fe2e39da7a9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Folgen von Wechselkursschwankungen analysieren\n\nDer Euro steigt von 1,10 auf 1,20 Dollar. Karim freut sich, denn seine USA-Reise wird billiger. Im (erfundenen) Werk Tannhof, das Pumpen in die USA verkauft, macht man sich dagegen Sorgen.\n\n**Wie kann derselbe Kurs dem einen nützen und dem anderen schaden?** Probier es an diesem Fall: Tannhof verkauft eine Pumpe für 26 400 Dollar und zahlt seine Löhne in Euro. Was ändert sich für das Werk, und was könnte daraus für die Beschäftigten folgen?\n\nSchreib einfach deine erste Idee, gern mit kurzer Rechnung. Sie muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99541aa7-c590-5f5d-8e89-fe2e39da7a9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ebddb42-c799-5cf3-bfbc-f611ac66207b"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99541aa7-c590-5f5d-8e89-fe2e39da7a9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Tannhof bekommt für die 26 400 Dollar nach dem Tausch weniger Euro, nämlich 26 400 / 1,10 = 24 000 € vorher und 26 400 / 1,20 = 22 000 € jetzt, also 2 000 € weniger pro Pumpe (Probe: 22 000 · 1,20 = 26 400). Die Löhne in Euro bleiben aber gleich, deshalb sinkt der Gewinn, und wenn das länger so bleibt, könnte es weniger Überstunden oder Neueinstellungen geben oder sogar Stellen wegfallen.",
+   "coach": [
+    "Richtig gerechnet, und deine Kette stimmt: weniger Euro je Pumpe, gleiche Löhne in Euro, sinkender Gewinn, mögliche Folgen für die Beschäftigten. Das gilt, solange der Dollarpreis gleich bleibt und Tannhof keine Kosten in Dollar hat.\n\nJetzt drehen wir die Richtung um und schauen über den Exporteur hinaus.\n\n### Vasen, Helme und zwei Friseursalons\n\nDer Euro fällt in einem erfundenen Fall von 1,25 auf 1,00 Dollar.\n\n- Die Werkstatt Tonwerk verkauft Vasen in die USA, bisher für 50 Dollar je Stück. Alle ihre Kosten zahlt sie in Euro.\n- Der Laden Radhof kauft jeden Monat Fahrradhelme in den USA für zusammen 2 000 Dollar. In Deutschland verkauft er sie für zusammen 2 400 Euro.\n\n**a)** Berechne für beide Kurse, wie viele Euro Tonwerk je Vase bekommt und wie viele Euro Radhof im Monat für die Helme zahlt. Sag, wem die Abwertung zunächst nützt und wem sie schadet.\n\n**b)** Tonwerk überlegt, den Preis nach der Abwertung auf 40 Dollar zu senken. Berechne den Erlös je Vase in Euro und erkläre, warum das klug sein kann.\n\n**c)** Jetzt rückwärts: Zwei Friseursalons kaufen und verkaufen nichts im Ausland. Nach der Abwertung nimmt der eine mehr ein, der andere weniger. Erschließe für jeden Salon eine Wirkungskette, die dazu passt.\n\n**d)** In einem Kommentar steht: „Der Euro ist schwach. Das ist schlecht für Deutschland.“ Finde den Denkfehler und nenne zwei Angaben, die man für ein Urteil über die gesamte Wirtschaft braucht.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99541aa7-c590-5f5d-8e89-fe2e39da7a9c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Umrechnung: Euro = Dollar / Kurs\n\n| | Kurs 1,25 | Kurs 1,00 |\n|---|---|---|\n| Tonwerk, je Vase (50 $) | 50 / 1,25 = 40 € | 50 / 1,00 = 50 € |\n| Radhof, Helme im Monat (2 000 $) | 2 000 / 1,25 = 1 600 € | 2 000 / 1,00 = 2 000 € |\n\nDie Abwertung nützt zunächst Tonwerk (10 € mehr je Vase bei gleichen Kosten). Sie schadet Radhof: Von den 2 400 € Verkaufserlös bleiben nach dem Einkauf nur noch 400 € statt 800 €, und davon gehen noch die anderen Kosten ab.\n\n**b)** 40 $ / 1,00 = 40 € je Vase, also genauso viel wie vor der Abwertung. Für die Kunden in den USA wird die Vase aber 10 $ bzw. 20 % billiger. Deshalb kann Tonwerk wahrscheinlich mehr Vasen verkaufen. Klug ist das, wenn die Nachfrage stark genug steigt und die Werkstatt auch mehr herstellen kann. Sonst wäre es besser, bei 50 $ zu bleiben.\n\n**c)**\n- Salon mit mehr Einnahmen: Er liegt in der Nähe eines exportstarken Betriebs. Euro fällt → der Betrieb verkauft mehr ins Ausland → mehr Überstunden oder Stellen → die Beschäftigten haben mehr Einkommen → sie gehen öfter zum Friseur.\n- Salon mit weniger Einnahmen: Seine Kundschaft arbeitet bei einem Importbetrieb oder gibt viel für importierte Sachen wie Heizöl aus. Euro fällt → Importe werden teurer → weniger Geld übrig (oder Kurzarbeit) → sie gehen seltener zum Friseur.\n\nDas sind nur mögliche Ketten, beweisen kann man sie mit den Angaben nicht.\n\n**d)** Der Denkfehler ist, von einer Gruppe auf ganz Deutschland zu schließen. Ein schwacher Euro hat Gewinner (z. B. Tonwerk) und Verlierer (z. B. Radhof). Für ein Urteil über die gesamte Wirtschaft bräuchte man zum Beispiel:\n1. wie viel Deutschland in fremder Währung exportiert und importiert,\n2. wie stark die verkauften und gekauften Mengen auf die Preisänderungen reagieren.",
+   "coach": [
+    "Alle vier Teile sind richtig.\n\n- **a)** Deine Werte stimmen, und du hast richtig erkannt, dass Radhof von seinen 400 € noch weitere Kosten bezahlen muss.\n- **b)** Du hast den Kern getroffen: gleicher Erlös je Vase, aber ein niedrigerer Preis für die Kunden. Ob sich das lohnt, hängt wie gesagt von Nachfrage und Kapazität ab.\n- **c)** Beide Ketten sind schlüssig bis zum Friseursalon, und du kennzeichnest sie zu Recht als nur mögliche Erklärungen.\n- **d)** Der Fehlschluss von einer Gruppe auf alle ist genau der Punkt, und beide Angaben helfen beim Urteil.\n\nNach meiner Einschätzung beherrschst du das Ziel **„Folgen von Wechselkursschwankungen analysieren“**, und es ist als gemeistert gespeichert.\n\nAls Nächstes ist die Prüfungsaufgabe **„Velora erhöht die Zinsen“** vorgeschlagen, die diese Lerneinheit abschließt. Du bearbeitest sie selbstständig, ohne Hilfen, und gibst sie einmal vollständig ab.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zu den Wechselkursfolgen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "99541aa7-c590-5f5d-8e89-fe2e39da7a9c",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "99541aa7-c590-5f5d-8e89-fe2e39da7a9c",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "fd46096e-021f-538a-b0ea-debf9e9d43c9"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 9.9
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Velora erhöht die Zinsen\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Die Zeichnung zu A kannst du als gut lesbares Foto hochladen.\n\n---\n\nVelora und Nordia sind Modellländer. Alle Betriebe und Zahlen sind erfunden. Alle Wechselkurse sind flexibel. Zum Euroraum gehören die EU-Staaten, die den Euro eingeführt haben.\n\n### Material: Euro und Taler\n\nDas Modellland Velora zahlt mit Talern. Die Tabelle zeigt den Markt für Euro vor der Zinserhöhung. Die Mengen stehen in Milliarden Euro im Jahr.\n\n| Taler je Euro | nachgefragt | angeboten |\n|---|---|---|\n| 2,00 | 44 | 24 |\n| 2,25 | 40 | 30 |\n| 2,50 | 36 | 36 |\n| 2,75 | 32 | 42 |\n\nNun steigen in Velora die Zinsen. Anleger aus dem Euroraum wollen deshalb zusätzlich Geld in Velora anlegen, bei jedem Kurs 20 Milliarden Euro im Jahr. Sonst ändert sich nichts.\n\n### Material: Zwei Betriebe im Euroraum\n\nBeide Betriebe verkaufen Waren nach Velora und kaufen dort Teile ein. Mengen und vereinbarte Preise bleiben zunächst gleich. Angaben je Monat:\n\n| | Webstuhlwerk Lindgrün | Lampenwerk Sandfuchs |\n|---|---|---|\n| Einnahmen aus Velora | 100 000 Taler | 20 000 Taler |\n| Ausgaben für Teile aus Velora | 30 000 Taler | 80 000 Taler |\n| Einnahmen im Euroraum | 0 Euro | 60 000 Euro |\n| Kosten im Euroraum | 25 000 Euro | 30 000 Euro |\n\n### Material: Euro und Kronen\n\nDas Modellland Nordia zahlt mit Kronen. Auf dem Markt für Euro gegen Kronen hat sich genau eine Kurve verschoben.\n\n| | vorher | nachher |\n|---|---|---|\n| Kronen je Euro | 8 | 9 |\n| getauschte Menge in Milliarden Euro im Jahr | 20 | 16 |\n\nDrei Meldungen kommen als Erklärung infrage. Für die genannten Käufe und Reisen tauschen die Käufer ihre Währung in die Währung des Anbieters.\n\n- **Erste Meldung:** Kunden in Nordia kaufen mehr Maschinen aus dem Euroraum.\n- **Zweite Meldung:** Anleger, die gerade Euro in Kronen tauschen wollten, erwarten, dass ein Euro bald noch mehr Kronen wert ist.\n- **Dritte Meldung:** Haushalte aus dem Euroraum buchen mehr Reisen nach Nordia.\n\n### Material: Die gesamte Wirtschaft des Euroraums\n\n- Der Euroraum kauft in Velora jedes Jahr Energie für 40 Milliarden Taler. Menge und Preis in Talern stehen fest. Bezahlt wird sofort zum neuen Kurs. Die Energie lässt sich kaum ersetzen. Haushalte mit wenig Einkommen geben einen besonders großen Teil davon für Energie aus.\n- Die anderen Exporteure des Euroraums stellen ihre Waren samt allen Teilen im Euroraum her. Sie lassen ihre Preise in Euro gleich. Die Betriebe passen die Zahl der bezahlten Arbeitsstunden an die Bestellmenge an. Der Stundenlohn bleibt gleich. Die Kunden in Velora reagieren nur langsam. Nach etwa einem Jahr haben sich die Einnahmen dieser Exporteure aus Velora um 6 Milliarden Euro im Jahr geändert. Ob sie steigen oder sinken, musst du selbst erschließen.\n\n---\n\n## Aufgaben\n\n**A.** Zeichne auf Papier die drei Kurven für den Markt für Euro gegen Taler als Geraden. Beschreibe deine Zeichnung so, dass man sie nachzeichnen kann: beide Achsen mit Einheit, für jede der drei Kurven zwei Punkte, den alten und den neuen Schnittpunkt. Begründe, welche Kurve sich durch die Zinserhöhung in welche Richtung verschiebt. Erkläre dann in zwei Schritten, wie der Markt vom alten zum neuen Kurs kommt.\n\n**B.** Berechne für beide Betriebe den Gewinn im Monat beim alten Kurs und bei deinem neuen Kurs aus Teil A. Erkläre, warum der neue Kurs die beiden Betriebe verschieden trifft, obwohl beide nach Velora verkaufen. Nenne für den Betrieb, der nun schlechter dasteht, eine mögliche Reaktion und einen Nachteil dieser Reaktion.\n\n**C.** Erschließe aus dem Kurs und der Menge auf dem Markt für Euro gegen Kronen, welche Kurve sich in welche Richtung verschoben hat. Entscheide, welche der drei Meldungen dazu passt, und erkläre, wie sie wirkt. Begründe für die beiden anderen Meldungen, warum sie nicht passen. Gib außerdem an, ob die Krone gegenüber dem Euro auf- oder abgewertet hat.\n\n**D.** Ein Kommentator sagt über den neuen Kurs zwischen Euro und Taler: „Für die Wirtschaft im Euroraum zählt nur, was der Kurs mit den Exporten macht. Geht es den Exporteuren besser, geht es allen besser. Geht es ihnen schlechter, geht es allen schlechter.“ Beurteile diese Behauptung. Berechne dafür, um wie viele Euro sich die jährlichen Ausgaben für Energie aus Velora ändern. Erkläre je eine Wirkungskette für die Exporte und für die Energie bis zu den Haushalten. Gib bei der Energie an, unter welcher Bedingung sich die Kaufkraft bei gleichem Einkommen ändert. Wäge anhand des Materials ab, ob für den Euroraum der Nutzen oder der Schaden überwiegt oder ob die Angaben für ein Gesamturteil nicht ausreichen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fd46096e-021f-538a-b0ea-debf9e9d43c9",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd46096e-021f-538a-b0ea-debf9e9d43c9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ebddb42-c799-5cf3-bfbc-f611ac66207b"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd46096e-021f-538a-b0ea-debf9e9d43c9",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "# Abgabe „Velora erhöht die Zinsen“\n\n## A. Markt für Euro gegen Taler\n\n**Zeichnung**\n- x-Achse: Menge an Euro in Mrd. € pro Jahr. y-Achse: Kurs in Taler je Euro.\n- **Nachfrage N** (fallend): Punkte (44 | 2,00) und (32 | 2,75)\n- **Angebot alt A₁** (steigend): Punkte (24 | 2,00) und (42 | 2,75)\n- **Angebot neu A₂** (parallel zu A₁, um 20 nach rechts): Punkte (44 | 2,00) und (62 | 2,75)\n- Alter Schnittpunkt: **(36 | 2,50)**. Neuer Schnittpunkt: **(44 | 2,00)**.\n\n**Begründung:** Anleger aus dem Euroraum brauchen Taler, um in Velora anzulegen. Dafür bieten sie Euro an. Deshalb verschiebt sich das **Angebot an Euro nach rechts**, bei jedem Kurs um 20 Mrd. €.\n\n**Anpassung**\n1. Beim alten Kurs 2,50 werden 56 Mrd. € angeboten, aber nur 36 Mrd. € nachgefragt. Es gibt einen Angebotsüberschuss von 20 Mrd. €, also sinkt der Kurs.\n2. Mit sinkendem Kurs steigt die nachgefragte Menge (36 → 44) und sinkt die angebotene (56 → 44), bis beide bei **2,00 Taler je Euro** gleich sind. Der Euro wertet ab, der Taler auf.\n\n## B. Die zwei Betriebe (Gewinn je Monat)\n\nEuro = Taler / Kurs\n\n| | Lindgrün, 2,50 | Lindgrün, 2,00 | Sandfuchs, 2,50 | Sandfuchs, 2,00 |\n|---|---|---|---|---|\n| Einnahmen aus Velora | 40 000 € | 50 000 € | 8 000 € | 10 000 € |\n| Einnahmen Euroraum | 0 € | 0 € | 60 000 € | 60 000 € |\n| Teile aus Velora | −12 000 € | −15 000 € | −32 000 € | −40 000 € |\n| Kosten Euroraum | −25 000 € | −25 000 € | −30 000 € | −30 000 € |\n| **Gewinn** | **3 000 €** | **10 000 €** | **6 000 €** | **0 €** |\n\n**Warum verschieden?** Entscheidend ist der Saldo in Talern. Lindgrün nimmt 70 000 Taler mehr ein, als es ausgibt, und jeder Taler ist jetzt mehr Euro wert. Sandfuchs gibt 60 000 Taler mehr aus, als es einnimmt, muss diese also teurer kaufen.\n\n**Reaktion von Sandfuchs:** Die Teile bei einem Anbieter im Euroraum kaufen. Nachteil: Die Umstellung braucht Zeit, und die Teile könnten teurer sein oder schlechter passen.\n\n## C. Euro gegen Kronen\n\nDer Kurs steigt (8 → 9), die Menge sinkt (20 → 16). Das passt nur dazu, dass sich das **Angebot an Euro nach links** verschoben hat.\n\n- **Zweite Meldung passt:** Die Anleger erwarten, dass der Euro noch mehr Kronen bringt. Deshalb warten sie mit dem Tausch oder behalten ihre Euro. Das Angebot an Euro sinkt, der Kurs steigt und die Menge fällt.\n- **Erste Meldung passt nicht:** Kunden in Nordia brauchen mehr Euro, die Nachfrage steigt. Dann würde der Kurs zwar steigen, die Menge aber auch.\n- **Dritte Meldung passt nicht:** Haushalte aus dem Euroraum tauschen mehr Euro in Kronen, das Angebot steigt. Dann würde der Kurs sinken und die Menge steigen.\n\nDie **Krone hat abgewertet**: Für 1 Euro muss man jetzt 9 statt 8 Kronen zahlen.\n\n## D. Beurteilung der Behauptung\n\n**Energie:** 40 Mrd. / 2,50 = 16 Mrd. €, neu 40 Mrd. / 2,00 = 20 Mrd. €. Das sind **4 Mrd. € Mehrausgaben pro Jahr**.\n\n**Kette Exporte:** Euro wertet ab → Waren mit gleichem Europreis werden in Talern 20 % billiger (100 € kosten 200 statt 250 Taler) → die Kunden in Velora bestellen nach und nach mehr → die Einnahmen **steigen** um 6 Mrd. € → mehr bezahlte Arbeitsstunden bei gleichem Stundenlohn → die Haushalte dieser Beschäftigten haben mehr Einkommen.\n\n**Kette Energie:** Euro wertet ab → dieselbe Energie kostet in Euro 25 % mehr → da sie sich kaum ersetzen lässt, steigen die Ausgaben → bei gleichem Einkommen sinkt die Kaufkraft, **sofern die höheren Kosten an die Haushalte weitergegeben werden** (höhere Energie- oder Warenpreise). Tragen die Betriebe sie selbst, sinkt stattdessen ihr Gewinn. Haushalte mit wenig Einkommen trifft eine Preiserhöhung besonders stark.\n\n**Abwägung:** Die Behauptung ist falsch. Auch wenn es den Exporteuren besser geht, können andere verlieren, zum Beispiel ein Haushalt ohne Beschäftigten in diesen Betrieben, der mehr für Energie zahlt, oder ein Betrieb wie Sandfuchs.\n\nFür die Wirtschaft insgesamt spricht, dass 6 Mrd. € mehr Exporteinnahmen mehr sind als 4 Mrd. € Mehrausgaben, und die Exportwaren samt Teilen im Euroraum hergestellt werden. Dagegen spricht:\n- Die 6 Mrd. € sind erst nach etwa einem Jahr erreicht, die Energie wird sofort teurer.\n- Die Gewinne und Verluste treffen verschiedene Leute.\n- Über andere Importe, Importeure, Anleger und Preise wissen wir zu wenig.\n- Mehr Einnahmen sind auch nicht dasselbe wie mehr Wohlstand, denn dafür muss mehr gearbeitet und produziert werden.\n\nMein Urteil: Die Angaben **reichen für ein Gesamturteil nicht aus**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Einschätzung ist **„Velora erhöht die Zinsen“** gemeistert und so gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Markt für Euro gegen Taler | 3 / 3 | Angebot nach rechts, neuer Schnittpunkt (44 \\| 2,00), Überschuss von 20 Mrd. € und Anpassung in zwei Schritten. Achsen und alle Punkte stimmen. |\n| **B** Zwei Betriebe | 3 / 3 | Alle vier Gewinne richtig (3 000 → 10 000 € und 6 000 → 0 €), mit dem Saldo in Talern erklärt, dazu Reaktion und Nachteil. |\n| **C** Euro gegen Kronen | 3 / 3 | Gesunkenes Angebot aus Kurs und Menge erschlossen, zweite Meldung begründet, beide anderen ausgeschlossen, Abwertung der Krone genannt. |\n| **D** Behauptung des Kommentators | 3 / 3 | 4 Mrd. € Mehrausgaben, beide Ketten bis zu den Haushalten, Bedingung für die Kaufkraft und ein begründet offenes Urteil. |\n\nZur Zeichnung: Ich habe deine Beschreibung bewertet, die Skizze auf Papier selbst habe ich nicht gesehen. In einer schriftlichen Prüfung solltest du sie mit abgeben.\n\n**Vergleich mit der Musterlösung**\n- **B:** Sie nennt als Reaktion auch höhere Preise im Euroraum, mit dem Risiko, Kunden zu verlieren. Dein Wechsel zu einem Lieferanten im Euroraum ist ebenso gültig.\n- **D:** Sie lässt ein positives, ein negatives und ein offenes Urteil zu, wenn beide Wirkungen abgewogen werden. Besonders wichtig für dein offenes Urteil: Die 6 Mrd. € sind Einnahmen der Betriebe, nicht automatisch zusätzlicher Lohn. Deshalb kann man sie nicht einfach gegen die 4 Mrd. € Energiekosten verrechnen.\n\nAls Nächstes ist **„Eingriffe am Devisenmarkt bewerten“** vorgeschlagen. Dabei geht es darum, wie eine Zentralbank einer Auf- oder Abwertung entgegenwirken kann.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fd46096e-021f-538a-b0ea-debf9e9d43c9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fd46096e-021f-538a-b0ea-debf9e9d43c9",
+      "expectedStateVersion": 66,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fd46096e-021f-538a-b0ea-debf9e9d43c9",
+      "savedMastery": 1,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9ebddb42-c799-5cf3-bfbc-f611ac66207b"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 23.6
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eingriffe am Devisenmarkt bewerten\n\nKann eine Zentralbank den Wechselkurs einfach festhalten?\n\nIm Modellland Talland (erfunden) kostet ein Taler lange 0,50 Euro. Dann kaufen Kunden im Euroraum weniger Waren aus Talland. Beim Kurs von 0,50 Euro sieht der Markt jetzt so aus, in Milliarden Taler im Monat:\n\n| angeboten | nachgefragt |\n|---|---|\n| 40 | 20 |\n\nDie Zentralbank möchte den Kurs trotzdem halten. Sie hat 40 Milliarden Euro an Devisenreserven.\n\n**Was könnte sie tun, und wie lange hält sie das durch?**\n\nSchreib deine erste Idee, gern mit kurzer Rechnung. Sie darf noch unfertig sein. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6f75cdff-7d32-533b-8fe9-3d003b7af241"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.7
+   }
+  }
+ ]
+}

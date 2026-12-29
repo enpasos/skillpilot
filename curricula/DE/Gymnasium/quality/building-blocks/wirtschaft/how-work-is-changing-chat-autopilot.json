@@ -1,0 +1,753 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "6287436b-02a0-58f5-ab8d-0db0044da3be",
+ "label": "how-work-is-changing",
+ "title": "Arbeit verändert sich",
+ "taskId": "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086",
+ "contentSha256": "sha256:32b3a8510623c34e6e8f62fc5adb0b581fc3adcf0a95e9a8a7d98b96f44b9b53",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 205,
+  "conversations": 36,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/autopilot/walk-autopilot-transcript-205.json",
+   "finalSha256": "sha256:5d170597e5eb3f148351a9b0d1d712b6d73464e38a9ca74b427333f94e7f6a76",
+   "sha256": "sha256:1e1533f23d843219b3c5c4cd4c1e22b74f517dae6ce2ee5a7f959c4a1fea6080",
+   "bytes": 716528,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 126,
+   "firstGoalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+   "chosenBy": "backend",
+   "startedInTurn": 125
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+     "completed": true,
+     "turn": 128,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "21dd1fce-730a-5470-bcc3-76195941ee83",
+     "completed": true,
+     "turn": 132,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 129,
+   "conversation": 27,
+   "stoppedAtGoalId": "21dd1fce-730a-5470-bcc3-76195941ee83",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 130,
+   "newLearningSession": true,
+   "resumedAtGoalId": "21dd1fce-730a-5470-bcc3-76195941ee83",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0e5bc229142ff39b072758b170c0df4e442d163d16fcb09f7dcb8713ad76be21",
+    "rubricRevision": "sha256:102b20f309de506b74e9b368a44bfc4bcf6c590dcec10fb1e7cf90cf7c7ac8aa",
+    "fingerprint": "sha256:ee6a9cf4b7a11fc0c1ab8fd042026ad52fa92ea8e96c54406df090235d2515e3",
+    "passedAt": "2026-12-28T21:47:29.575800Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 133,
+   "taskCoverage": 1,
+   "handedInTurn": 134,
+   "evaluatedInTurn": 134,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 134,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 134,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0e5bc229142ff39b072758b170c0df4e442d163d16fcb09f7dcb8713ad76be21",
+    "rubricRevision": "sha256:102b20f309de506b74e9b368a44bfc4bcf6c590dcec10fb1e7cf90cf7c7ac8aa",
+    "fingerprint": "sha256:ee6a9cf4b7a11fc0c1ab8fd042026ad52fa92ea8e96c54406df090235d2515e3",
+    "passedAt": "2026-12-28T21:47:29.575800Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+   "toTitle": "Arbeit, prekäre Beschäftigung und Arbeitslosigkeit beurteilen",
+   "to": {
+    "block": "when-work-becomes-insecure",
+    "unitId": "fbc6bd4a-bf89-5bb1-a8b2-aa120dc95585"
+   },
+   "turn": 134,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 125,
+   "goalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 128,
+   "goalId": "21dd1fce-730a-5470-bcc3-76195941ee83",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 132,
+   "goalId": "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 134,
+   "goalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:45:22.172Z",
+   "endedAt": "2026-12-28T21:46:04.338Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:46:04.859Z",
+   "endedAt": "2026-12-28T21:47:35.257Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9cb6bd3b-1ecf-57af-8127-853fc969d7f5": "Entwicklungen der Arbeitswelt beurteilen",
+  "21dd1fce-730a-5470-bcc3-76195941ee83": "Digitalisierung der Arbeitswelt bewerten",
+  "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086": "Roboter im Versandlager",
+  "60ec0ead-a218-563b-8627-58f5cf661fcc": "Arbeit, prekäre Beschäftigung und Arbeitslosigkeit beurteilen",
+  "df321bf2-270f-5c53-ba6d-4889527e24ae": "Das Spinntal nach der großen Zeit der Textilfabriken"
+ },
+ "cost": {
+  "coachUsd": 0.4808,
+  "learnerUsd": 0.1228,
+  "totalUsd": 0.6036
+ },
+ "startedAt": "2026-12-28T21:45:22.172Z",
+ "finishedAt": "2026-12-28T21:47:35.257Z",
+ "transcript": [
+  {
+   "index": 125,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Anteile und der Satz des Stadtrats**\n\nAnteil der Industrie (Industrie / zusammen):\n- 1980: 36 000 / 60 000 = **60 %**\n- 2000: 18 000 / 50 000 = **36 %**\n- 2020: 19 800 / 60 000 = **33 %**\n\nVon 1980 bis 2020 ist der Anteil der Landwirtschaft **gesunken** und der Anteil der Dienstleistungen **gestiegen**.\n\nDer Satz des Stadtrats:\n- 1980 bis 2000: Der Anteil sinkt von 60 % auf 36 %, die Zahl sinkt von 36 000 auf 18 000. Hier trifft der Satz zu.\n- 2000 bis 2020: Der Anteil sinkt von 36 % auf 33 %, die Zahl **steigt** aber von 18 000 auf 19 800. Hier trifft er nicht zu.\n\nGrund: Die Gesamtzahl ist von 50 000 auf 60 000 gewachsen, also um 20 %. Die Industrie ist nur um 10 % gewachsen. Sie wächst langsamer als das Ganze, deshalb sinkt ihr Anteil. Der Satz stimmt also nicht allgemein.\n\n**B. Von der Wirkung zur Ursache**\n\n*Café Spindel:* Die Beschäftigten in der Industrie haben sich von 1980 bis 2000 halbiert (36 000 auf 18 000). Zwischenschritt: Vermutlich hat auch die Textilfabrik neben dem Café Stellen abgebaut oder ganz geschlossen. Dadurch haben dort weniger Leute Mittagspause, und es kommen nur noch etwa 30 statt 90 Gäste. Am Essen und an den Preisen liegt es offenbar nicht.\n\nFehlende Angabe: Wie viele Menschen haben 1980 und 1998 in genau dieser Fabrik gearbeitet?\n\n*Pflegeschule:* Die Dienstleistungen sind von 21 000 auf 30 000 Beschäftigte gewachsen, während die Industrie 18 000 verloren hat. Zwischenschritt: Viele Fabrikbeschäftigte haben ihre Arbeit verloren, und in der Pflege, einer Dienstleistung, wurde vermutlich Personal gesucht. Deshalb wollen viele umschulen, und die 40 Plätze sind sofort voll. Dass gerade die Pflege gewachsen ist, zeigt Tabelle 1 allerdings nicht.\n\n**C. Diagramm**\n\n*Fehler 1:* Die Achse beginnt bei 5 % statt bei 0. Die Säule des Elektrohandwerks (11 cm, also 60 %) sieht elfmal so hoch aus wie die der Textilindustrie (1 cm, also 10 %). In Wirklichkeit ist der Anteil nur sechsmal so groß.\n\n*Fehler 2:* Die Überschrift spricht davon, wo die meisten *arbeiten*, gezeigt wird aber der Anteil an den *Unternehmen*. Man glaubt, im Elektrohandwerk seien die meisten Beschäftigten. Dort sind es aber die wenigsten (1 200), die meisten sind in der Pflege (2 800).\n\n*Protokoll:*\n- Formeln: in E2 `=C2/C$6`, bis E5 heruntergezogen und als Prozent formatiert. Für die Pflege steht in E5 `=C5/C$6` = 2 800 / 8 000 = 35 %.\n- Ausgewählte Bereiche: A2:A5 (Branchennamen) und E2:E5 (Prozentwerte)\n- Überschrift: „Anteil der Branchen an den Beschäftigten der befragten Unternehmen 2020“\n- Waagerechte Achse: „Branche“\n- Senkrechte Achse: „Anteil an allen Beschäftigten der befragten Unternehmen in %“, Einheit Prozent, Anfang 0, Schrittweite 5, bis 40\n- Säulen: Textilindustrie **20 %**, Maschinenbau **30 %**, Elektrohandwerk **15 %**, Pflege **35 %** (zusammen 100 %)\n\n**D. Noor**\n\nJannis hat bei den Unternehmen recht (120 = 4 · 30), bei den Ausbildungsplätzen nicht: Beide Branchen haben **je 120**. Pro Unternehmen sind es im Maschinenbau 120 / 30 = 4 Plätze, im Elektrohandwerk 120 / 120 = 1 Platz.\n\n- Für den Maschinenbau spricht: Im Schnitt gibt es 4 Ausbildungsplätze je Betrieb, sie lernt also eher mit anderen zusammen.\n- Für das Elektrohandwerk spricht: Es gibt Betriebe in ihrem Dorf und in der Nähe, der Weg ist also kurz.\n\nEntscheidung: Sie soll **zuerst im Maschinenbau** suchen. Der Grund mit den anderen Auszubildenden wiegt für mich schwerer, weil es bei durchschnittlich 1 Platz je Betrieb im Elektrohandwerk gut sein kann, dass sie dort allein ist. Der Weg kostet zwar etwa 2 Stunden am Tag, ist aber mit dem Bus machbar. Die 4 sind nur ein Durchschnitt, deshalb sollte sie beim Betrieb nachfragen, wie viele dort wirklich lernen und ob noch ein Platz frei ist.\n\n**Wäscherei**\n\nSie soll in der **Pflege** werben. Bezahlt wird je beschäftigte Person, also zählt die Zahl der Beschäftigten. Die Pflege hat mit **2 800** die meisten (Maschinenbau 2 400, Textil 1 600, Elektro 1 200). Das ist die höchstmögliche Einnahmequelle, ob die Betriebe wirklich Kunden werden, ist damit noch offen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden mit 12 von 12 Punkten 🎉\n\nNach meiner Bewertung hast du die volle Punktzahl erreicht (Bestehensgrenze: 10). **Die Prüfung ist als bestanden gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Wandel und Stadtrat** | 3 / 3 | Alle Anteile stimmen (60 %, 36 %, 33 %). Du hast beide Zeiträume geprüft und gezeigt, dass die Gesamtzahl (+20 %) stärker wächst als die Industrie (+10 %). |\n| **B. Ursachen** | 3 / 3 | Beide Wirkungsketten beginnen bei Tabelle 1 und haben einen Zwischenschritt. Du hast eine passende fehlende Angabe genannt. |\n| **C. Diagramm** | 3 / 3 | Beide Fehler mit ihrer Wirkung erklärt. Bereiche, Achsen, alle vier Werte und die Formel sind vollständig. |\n| **D. Noor und Wäscherei** | 3 / 3 | Jannis mit den richtigen Zahlen widerlegt, beide Gründe abgewogen, für die Wäscherei die Beschäftigten gezählt. |\n\n**Besonders stark:** Du hast Vermutungen als solche gekennzeichnet, etwa zur Fabrik neben dem Café. Du hast auch gesagt, was Tabelle 1 nicht zeigt (dass gerade die Pflege gewachsen ist).\n\n**Vergleich mit der Musterlösung:**\n- **Landwirtschaft und Dienstleistungen:** Die Musterlösung nennt auch Zahlen (5 % → 3 % und 35 % → 64 %). Verlangt war nur die Richtung.\n- **Pflegeschule:** Du könntest die Kette noch ergänzen: Die Umschulung vermittelt die Kenntnisse, die für den Wechsel fehlen.\n- **Noor:** Die Musterlösung zeigt, dass auch „zuerst im Elektrohandwerk“ gut begründbar ist, wenn ihr der kurze Weg wichtiger ist. Deine Entscheidung zählt genauso.\n\nAls Nächstes käme **„Entwicklungen der Arbeitswelt beurteilen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei der Prüfung bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "df321bf2-270f-5c53-ba6d-4889527e24ae",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "df321bf2-270f-5c53-ba6d-4889527e24ae",
+      "expectedStateVersion": 53,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "df321bf2-270f-5c53-ba6d-4889527e24ae",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 21.2
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Entwicklungen der Arbeitswelt beurteilen\n\n**Die Frage dahinter:** Nele (16) hat schon alte Radios repariert und überlegt, eine Ausbildung beim Heizungsbetrieb Warmbach zu machen. Früher baute der Betrieb fast nur Gasheizungen ein, heute oft Wärmepumpen. Passt der Beruf noch zu ihr?\n\nArbeit verändert sich vor allem durch **neue Technik**, durch **Klimaschutz** und dadurch, dass es **mehr alte Menschen** gibt. Dieselbe Veränderung kann für Beschäftigte eine **Chance** (möglicher Vorteil) und ein **Risiko** (möglicher Nachteil) sein. Um abzuwägen, fragst du:\n\n- Wie stark trifft es genau diese Person?\n- Lässt sich der Nachteil verkleinern?\n\n**Probier es aus:** Die Heizungen bei Warmbach melden Fehler jetzt über das Internet. Was könnte daran für die Beschäftigten gut sein, und was schlecht?\n\nAntworte einfach mit deiner ersten Idee. Wenn du lieber erst ein vollständig durchgerechnetes Beispiel zum Abwägen sehen möchtest, erkläre ich es dir. Und falls du zu diesem Lernziel schon Aufgaben gelöst hast, schreib kurz dazu, welche, dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "21dd1fce-730a-5470-bcc3-76195941ee83"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Gut ist, dass der Betrieb Fehler früh sieht, man muss vielleicht seltener umsonst hinfahren und kann gleich das richtige Ersatzteil mitnehmen. Schlecht könnte sein, dass man ständig erreichbar sein muss, also mehr Druck hat, und dass ältere Kollegen mit der neuen Technik erst zurechtkommen müssen.",
+   "coach": [
+    "Das ist ein guter Start. Du hast auf beiden Seiten etwas Treffendes gefunden: gezielter hinfahren und das passende Ersatzteil mitnehmen als Chance, ständige Erreichbarkeit und Umlernen als Risiko.\n\nJetzt kommt das Abwägen. Ein Risiko ist nicht für alle gleich schwer: Die Erreichbarkeit am Abend trifft jemanden mit festem Training oder kleinen Kindern stärker als andere. Wechselt sich das Team ab, wird dieser Nachteil kleiner.\n\n**Erste Entwürfe vom Programm**\n\nTarik (15) zeichnet gern. Für die Schülerzeitung hat er Titelbilder gestaltet und dabei gut verstanden, was die Redaktion wollte. Er überlegt, eine Ausbildung bei der erfundenen Werbeagentur Linienreich zu machen. Dort hat sich zweierlei verändert:\n\n- **Entwürfe:** Ein Programm mit künstlicher Intelligenz macht die ersten Entwürfe. Es hat aus vielen Beispielen gelernt, selbst Bilder zu erzeugen. Die Beschäftigten zeichnen weniger. Sie wählen aus, verbessern und sprechen mehr mit der Kundschaft. Eine Schulung für das Programm gibt es nicht. Alle müssen es abends allein lernen.\n- **Arbeitsort:** An 3 von 5 Tagen arbeiten alle zu Hause. Der Weg zur Agentur fällt dann weg. Auch abends kommen noch Nachrichten.\n\nÜber Tarik weiß man noch: Wenn er zu Hause arbeitet, findet er oft kein Ende.\n\n**a)** Nenne zu jeder der beiden Veränderungen eine Chance und ein Risiko für die Beschäftigten.\n\n**b)** Welches Risiko wiegt für Tarik am schwersten? Begründe es damit, wie stark es ihn trifft und ob es sich verkleinern lässt. Entscheide dann, ob für ihn die Chancen oder die Risiken überwiegen.\n\n**c)** Ein Freund rät: „Nimm einen Beruf, an dem sich nie etwas ändert. Dann bist du sicher.“ Erkläre den Denkfehler.\n\n**d)** Jetzt rückwärts: In einer zweiten Agentur gibt es dieselben beiden Veränderungen. Trotzdem sagt Tarik: „Hier überwiegen für mich klar die Chancen.“ Erschließe zwei Bedingungen, die dort anders sein können. Leite aus einer der beiden Bedingungen eine Frage ab, die er vor der Bewerbung stellen sollte.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Chancen und Risiken**\n\n*Entwürfe mit KI:*\n- Chance: Die ersten Entwürfe gehen schneller, und man hat mehr Zeit zum Verbessern und für Gespräche mit der Kundschaft. Man lernt auch ein neues Programm.\n- Risiko: Man muss es ohne Schulung abends allein lernen. Außerdem zeichnet man weniger selbst.\n\n*3 von 5 Tagen zu Hause:*\n- Chance: Der Weg fällt weg, man spart Zeit und Fahrtkosten.\n- Risiko: Abends kommen noch Nachrichten, Arbeit und Freizeit vermischen sich.\n\n**b) Schwerstes Risiko für Tarik**\n\nAm schwersten wiegt das fehlende Arbeitsende zu Hause.\n- Wie stark: Er findet dort oft kein Ende, und das betrifft 3 von 5 Tagen. Mit den Nachrichten und dem Lernen am Abend wird es noch mehr.\n- Verkleinern: Das ginge mit festen Zeiten, ab denen keine Nachrichten beantwortet werden müssen, und mit Schulung in der Arbeitszeit. Beides gibt es bei Linienreich aber anscheinend nicht. Allein schafft er das wahrscheinlich schwer.\n\nDass er weniger zeichnet, ist auch ein Nachteil. Er kann aber gut verstehen, was jemand will, und das passt zum Auswählen und zu den Kundengesprächen.\n\nEntscheidung: Bei Linienreich überwiegen für ihn im Moment die Risiken. Der gesparte Weg nützt ihm wenig, wenn er die Zeit dann doch weiterarbeitet.\n\n**c) Denkfehler**\n\nEinen Beruf, an dem sich nie etwas ändert, gibt es praktisch nicht, weil Technik, Klimaschutz und Alterung fast überall etwas verändern. Außerdem ist Veränderung nicht automatisch schlecht, sie kann auch Chancen bringen. Besser ist zu schauen, was sich ändert, wie es einen selbst trifft und ob man den Nachteil verkleinern kann.\n\n**d) Rückwärts**\n\n1. Es gibt eine Schulung für das Programm während der Arbeitszeit, sodass er nicht abends allein lernen muss.\n2. Es gibt feste Arbeitszeiten, und nach Feierabend muss niemand auf Nachrichten antworten.\n\nFrage zu Bedingung 2: „Bis wann muss man an Tagen zu Hause erreichbar sein, und wird erwartet, dass man abends noch antwortet?“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Dieses Lernziel hast du nach meiner Einschätzung erreicht, und es ist gespeichert.** 🎉\n\n- **a)** Du hast zu beiden Veränderungen je eine Chance und ein Risiko genannt.\n- **b)** Das war besonders stark. Du hast das Gewicht mit Tariks Eigenart begründet, geprüft, ob sich das Risiko verkleinern lässt, und klar entschieden. Auch seine Stärke, zu verstehen, was jemand will, hast du gut eingebracht.\n- **c)** Du hast erkannt, dass es kaum unveränderliche Berufe gibt und Veränderung auch Chancen bringt.\n- **d)** Beide Bedingungen passen genau zu den Problemen bei Linienreich, und deine Frage kann er so vor der Bewerbung stellen.\n\nEin Gedanke zur Ergänzung bei c): Mehr Sicherheit als die Suche nach einem „festen“ Beruf gibt die Bereitschaft dazuzulernen, dazu Stärken, die in vielen Berufen zählen.\n\nAls Nächstes käme **„Digitalisierung der Arbeitswelt bewerten“**: Welche Tätigkeiten ersetzt, verändert oder schafft digitale Technik? Ist es für dich okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9cb6bd3b-1ecf-57af-8127-853fc969d7f5",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21dd1fce-730a-5470-bcc3-76195941ee83",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21dd1fce-730a-5470-bcc3-76195941ee83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel „Entwicklungen der Arbeitswelt beurteilen“ ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald und eine schöne Zeit!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21dd1fce-730a-5470-bcc3-76195941ee83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Digitalisierung der Arbeitswelt bewerten\n\nDie Leitfrage lautet: **Was macht digitale Technik mit der Arbeit in einem Beruf, und ist das gut oder schlecht?**\n\n**Ein Beispiel:** Jelena arbeitet als Verkäuferin in einem (erfundenen) Supermarkt. Nun kommen Kassen, an denen die Kundschaft selbst scannt und zahlt. So ändern sich die Arbeitsstunden des Kassenteams pro Tag:\n\n| Tätigkeit | vorher | nachher | Wirkung |\n|---|---|---|---|\n| Kassieren | 40 | 16 | großenteils ersetzt |\n| Kundschaft helfen | 6 | 10 | verändert (jetzt auch Geräte erklären) |\n| Neue Kassen betreuen | 0 | 8 | neu |\n\n- **Nicht der ganze Beruf verschwindet**, sondern es verschieben sich einzelne Tätigkeiten.\n- **Neue Aufgaben gleichen nicht automatisch alles aus:** 24 Stunden fallen weg, 12 kommen hinzu. Es bleiben 12 Stunden weniger pro Tag.\n- **Die Folgen entscheiden Menschen:** Die Leitung kann Stellen streichen oder das Team für die Beratung schulen. Gibt es einen Betriebsrat, redet er mit.\n\n**Abwägen** heißt, Chancen und Risiken für die Beschäftigten *und* für die Gesellschaft zu vergleichen:\n\n| | Chance | Risiko |\n|---|---|---|\n| Beschäftigte | weniger eintönige Arbeit | weniger Stunden und Lohn |\n| Gesellschaft | frei gewordene Kräfte können anderswo Personallücken füllen, wenn die Anforderungen passen | wer länger keine Stelle findet, kann öffentliche Unterstützung brauchen |\n\nDabei helfen drei Fragen: Wie viele trifft es? Wie schwer? Lässt sich der Nachteil verkleinern?\n\n**Jetzt du, mit einem anderen Beruf:** In einer Bibliothek gibt es neuerdings einen Automaten, an dem man Bücher selbst ausleiht und zurückgibt. Welche Tätigkeit wird dadurch wohl **ersetzt**, welche **verändert** und welche **neu geschaffen**? Eine erste Vermutung mit kurzer Begründung reicht.\n\nWenn du lieber zuerst etwas nachfragen möchtest, frag einfach. Und falls du zu diesem Ziel schon Aufgaben gelöst hast, sag mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "21dd1fce-730a-5470-bcc3-76195941ee83",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "60ec0ead-a218-563b-8627-58f5cf661fcc"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21dd1fce-730a-5470-bcc3-76195941ee83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: **Ersetzt** wird vor allem das Verbuchen beim Ausleihen und Zurückgeben, weil das jetzt der Automat macht. **Verändert** wird die Hilfe für Besucher, weil man nun auch den Automaten erklären muss, und **neu** ist, den Automaten zu betreuen, etwa bei Störungen oder wenn ein Buch nicht erkannt wird.",
+   "coach": [
+    "Das passt gut. Du hast alle drei Wirkungen sauber unterschieden und jeweils an einer konkreten Tätigkeit festgemacht. Das Entscheidende: Ersetzt wird nur das Verbuchen, nicht der ganze Beruf in der Bibliothek.\n\nJetzt wendest du das selbst an einem neuen Fall an, mit Rechnen und Abwägen.\n\n### Der Roboter im Kuhstall\n\nVor und nach der Umstellung hat der erfundene Hof Erlenbach jeweils 60 Kühe. Seit einem Jahr melkt dort ein Roboter. Die Tabelle zeigt die Arbeitsstunden aller Beschäftigten im Stall pro Woche.\n\n| Tätigkeit | vorher | nachher |\n|---|---|---|\n| Melken: früher von Menschen, heute holen sie nur noch Kühe, die nicht selbst zum Roboter gehen | 42 | 6 |\n| Gesundheit prüfen: früher beim Rundgang, heute zusätzlich mit den Messwerten des Roboters | 10 | 14 |\n| Roboter reinigen und warten | 0 | 8 |\n\nFrüher begann das Melken um 4 Uhr morgens. Heute können alle länger schlafen, aber der Roboter schickt auch nachts Alarm auf das Handy. Viele Höfe in der Region finden kaum noch Personal. Kleine Höfe können den Roboter nicht bezahlen, und manche geben auf.\n\n**a)** Entscheide für jede der drei Tätigkeiten, ob die Technik sie zum großen Teil ersetzt, verändert oder neu geschaffen hat. Begründe jede Entscheidung.\n\n**b)** Ein Berater sagt: „Beim Melken fallen 36 Stunden weg. Also fallen im Stall insgesamt 36 Arbeitsstunden pro Woche weg.“ Finde den Denkfehler und berechne, um wie viele Stunden die Stallarbeit pro Woche abnimmt. Berechne auch, wie viele Minuten Stallarbeit pro Woche vorher und nachher auf eine Kuh kommen.\n\n**c)** Nenne je eine Chance und ein Risiko für die Beschäftigten und für die Gesellschaft. Beurteile dann, was für dich insgesamt schwerer wiegt, und begründe es.\n\n**d)** Jetzt rückwärts: Ein Nachbarhof kauft den gleichen Roboter. Die Stallarbeit je Kuh sinkt dort. Trotzdem arbeiten alle Beschäftigten auf dem ganzen Hof zusammen genauso viele Stunden wie vorher. Erschließe zwei mögliche Ursachen.\n\nSchreib deine Lösung in deinen eigenen Worten. Bei b) zeig bitte auch deinen Rechenweg."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "21dd1fce-730a-5470-bcc3-76195941ee83",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Drei Tätigkeiten**\n- **Melken: zum großen Teil ersetzt.** Der Roboter übernimmt das Melken. Die Stunden sinken von 42 auf 6, Menschen holen nur noch einzelne Kühe.\n- **Gesundheit prüfen: verändert.** Die Aufgabe gibt es weiterhin, aber jetzt kommen die Messwerte des Roboters dazu. Man muss sie lesen und deuten, und es dauert 14 statt 10 Stunden.\n- **Roboter reinigen und warten: neu geschaffen.** Vorher gab es das gar nicht (0 Stunden), jetzt sind es 8.\n\n**b) Denkfehler und Rechnung**\nDer Berater schaut nur auf das Melken. Er vergisst, dass beim Gesundheitprüfen 4 Stunden und beim Warten 8 Stunden dazukommen.\n\n- Vorher: 42 + 10 + 0 = 52 Stunden\n- Nachher: 6 + 14 + 8 = 28 Stunden\n- Abnahme: 52 − 28 = **24 Stunden pro Woche** (nicht 36)\n- Probe: −36 + 4 + 8 = −24\n\nPro Kuh und Woche:\n- Vorher: 52 · 60 = 3120 Minuten, 3120 : 60 Kühe = **52 Minuten**\n- Nachher: 28 · 60 = 1680 Minuten, 1680 : 60 Kühe = **28 Minuten**\n\n**c) Chancen, Risiken, Urteil**\n\n| | Chance | Risiko |\n|---|---|---|\n| Beschäftigte | nicht mehr um 4 Uhr aufstehen, weniger körperlich anstrengende Arbeit | Alarm in der Nacht, dazu eventuell weniger Stunden und Lohn |\n| Gesellschaft | Höfe können trotz Personalmangel weiter Milch erzeugen | kleine Höfe können nicht mithalten und geben auf |\n\nFür mich **überwiegen insgesamt die Chancen**, aber nur unter Bedingungen. Viele Höfe finden kaum Personal, deshalb hilft der Roboter, dass sie überhaupt weitermachen können, und die Arbeitszeiten werden besser. Der nächtliche Alarm trifft die Beschäftigten, lässt sich aber verkleinern, zum Beispiel durch einen Bereitschaftsplan, bei dem man sich abwechselt. Schwerer zu lösen ist das Problem der kleinen Höfe. Sie könnten sich vielleicht einen Roboter nicht leisten, auch wenn man sie fördert. Wenn viele aufgeben, würde ich mein Urteil überdenken.\n\n**d) Zwei mögliche Ursachen**\n1. Der Hof hat **mehr Kühe** angeschafft. Jede Kuh braucht weniger Zeit, aber weil es mehr sind, kann die gesamte Arbeit gleich bleiben.\n2. Die frei gewordene Zeit wird **für andere Arbeit auf dem Hof** genutzt, zum Beispiel für einen neuen Hofladen mit eigener Käseherstellung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **„Digitalisierung der Arbeitswelt bewerten“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\n- **a)** Alle drei Zuordnungen stimmen und sind mit der Tabelle begründet.\n- **b)** Du hast den Denkfehler erkannt und richtig gerechnet: 24 Stunden weniger, pro Kuh 52 statt 28 Minuten.\n- **c)** Du hast beide Seiten abgewogen, ein klares Urteil gefällt und gesagt, wann du es überdenken würdest. Das ist besonders stark.\n- **d)** Beide Ursachen sind schlüssig: mehr Kühe oder mehr Arbeit an anderer Stelle auf dem Hof.\n\n**Ein Tipp:** Trenne beim Abwägen noch deutlicher, *wie viele* ein Nachteil trifft und *wie schwer*. Das macht dein Urteil noch überzeugender.\n\nAls Nächstes steht die Prüfungsaufgabe **„Roboter im Versandlager“** an. Du bearbeitest sie allein und gibst sie einmal vollständig ab, die Rückmeldung kommt danach.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Kuhstall-Fall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "21dd1fce-730a-5470-bcc3-76195941ee83",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "21dd1fce-730a-5470-bcc3-76195941ee83",
+      "savedMastery": 1,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Roboter im Versandlager\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab.\n\n---\n\nAlle Angaben sind erfunden.\n\n**Das Lager.** Das Versandlager Kiesgrund verschickt Schulsachen. Vor einem Jahr hat Halle Nord Transportroboter bekommen. So sah die Arbeit der Fachkräfte für Lagerlogistik dort vorher und nachher aus:\n\n| Tätigkeit | vorher | nachher |\n|---|---|---|\n| Waren zum Packplatz bringen | Menschen laufen zu den Regalen und tragen die Waren zum Packplatz | Roboter bringen die Regale zum Packplatz |\n| Waren prüfen und packen | Menschen prüfen und packen und wählen die Reihenfolge selbst | Menschen prüfen und packen, ein Bildschirm gibt die Reihenfolge vor und misst ihre Zeit |\n| Roboter betreuen | kommt nicht vor | Fachkräfte räumen Wege frei und beheben kleine Störungen |\n\n| Halle Nord an einem Tag | vorher | nachher |\n|---|---|---|\n| Hilfskräfte ohne Ausbildung | 24 | 12 |\n| Fachkräfte für Lagerlogistik | 16 | 20 |\n| Personal für Technik | 0 | 8 |\n| Beschäftigte zusammen | 40 | 40 |\n| verschickte Pakete | 4 000 | 6 400 |\n\nAlle arbeiten vorher und nachher 8 Stunden am Tag. Die Verträge von 12 Hilfskräften endeten an einem festen Tag und wurden nicht verlängert. Alle neuen Beschäftigten kamen von außen.\n\n**Weitere Folgen.** Rückenschmerzen sind im Team seltener geworden. Pakete kommen 1 Tag früher an, auch in Dörfern ohne Laden. Viele Betriebe in der Region suchen Personal, verlangen aber meist eine Ausbildung.\n\n**Halle Süd.** Dort arbeitet man noch ohne Roboter, auch mit Hilfskräften. Die Leitung berät mit dem Betriebsrat, ob auch Halle Süd Roboter bekommt.\n\n**Zwei Jugendliche.** Alina und Jannis haben Halle Nord besucht. Alina hat in der Technik-AG gelernt, einen Drucker für Plastikteile einzurichten und Fehler zu beheben. Dass ihre Zeit gemessen wird, stört sie nicht. Jannis kommt mit Technik ebenso gut zurecht. Im Praktikum in einer Gärtnerei hat er sich seine Arbeit gern selbst eingeteilt. Unter Zeitdruck macht er viele Fehler.\n\n### Aufgaben\n\n**A.** Ein Besucher sagt über die Fachkräfte für Lagerlogistik: „Die Roboter bringen die Waren zum Packplatz und packen sie auch ein.“ Prüfe das am Weg eines Hefts vom Regal bis ins Paket. Erkläre dabei, was die Technik ersetzt und was sie nur verändert hat. Erkläre auch, welche Tätigkeit der Fachkräfte neu ist und warum es sie vorher nicht gab. Gib außerdem an, welcher Produktionsfaktor hier einen Teil eines anderen ersetzt.\n\n**B.** Die Leitung sagt über Halle Nord: „Vorher waren es 40 Beschäftigte, nachher sind es 40. Also haben die Roboter keine Arbeit ersetzt, und niemand im Team hatte einen Nachteil.“ Berechne die Arbeitsminuten je Paket vorher und nachher. Zeige mit der jeweiligen Paketmenge und den Minuten je Paket, wie die gleiche Gesamtarbeitszeit zustande kommt. Prüfe den ersten Teil der Behauptung am Weg eines Hefts und den zweiten an einer Angabe über die Beschäftigten.\n\n**C.** Beurteile, ob auch Halle Süd Roboter bekommen soll. Nenne einen Grund dafür und einen Grund dagegen. Einer der beiden Gründe soll die Beschäftigten betreffen, der andere die Gesellschaft. Stütze beide auf das Material. Entscheide und begründe, welcher Grund schwerer wiegt. Nenne außerdem eine Maßnahme, die den Nachteil aus deinem Grund dagegen verkleinern könnte.\n\n**D.** Alina entscheidet sich für eine Ausbildung zur Fachkraft für Lagerlogistik in Halle Nord. Jannis entscheidet sich dagegen. Beide haben gut abgewogen. Erschließe, welche Veränderung in der Halle für Alina den Ausschlag gegeben haben kann, und verbinde sie mit einer Angabe über sie. Nenne dann für Jannis eine Chance und ein Risiko, die aus den Veränderungen in der Halle entstehen. Erkläre mit einer Angabe über ihn, warum das Risiko für ihn schwerer wiegen kann. Leite zum Schluss eine Regel ab, was man wegen solcher Veränderungen bei der Berufswahl berücksichtigen sollte, und begründe sie."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Der Weg eines Hefts**\n\n1. **Vom Regal zum Packplatz:** Früher lief ein Mensch zum Regal und trug das Heft zum Packplatz. Heute bringt ein Roboter das Regal dorthin. Das Laufen und Tragen ist also zum großen Teil **ersetzt**.\n2. **Prüfen und Packen:** Das machen weiterhin Menschen, der Besucher liegt hier falsch. Die Tätigkeit ist nur **verändert**, weil jetzt ein Bildschirm die Reihenfolge vorgibt und die Zeit misst.\n3. **Neu** ist das Betreuen der Roboter (Wege frei räumen, kleine Störungen beheben). Vorher gab es das nicht, weil es keine Roboter gab.\n\nBeim Produktionsfaktor ersetzt **Kapital** (die Roboter) einen Teil der **Arbeit**.\n\n**B. Die Behauptung der Leitung**\n\nGesamte Arbeitszeit, vorher und nachher gleich: 40 · 8 h · 60 = 19 200 Minuten pro Tag.\n\n- Vorher: 19 200 : 4 000 = **4,8 Minuten je Paket**\n- Nachher: 19 200 : 6 400 = **3 Minuten je Paket**\n- Probe: 4 000 · 4,8 = 19 200 und 6 400 · 3 = 19 200\n\nJedes Paket braucht weniger Arbeit, aber es werden mehr Pakete verschickt. Deshalb bleibt die Gesamtzeit gleich.\n\n- **„Keine Arbeit ersetzt“ ist falsch:** Beim Heft ist das Laufen zum Regal und das Tragen weggefallen. Für die alten 4 000 Pakete würde man jetzt nur noch 4 000 · 3 = 12 000 Minuten brauchen, also 25 statt 40 Beschäftigte.\n- **„Niemand hatte einen Nachteil“ ist falsch:** 12 Hilfskräfte wurden nicht verlängert. Die neuen Leute kamen alle von außen. Die 40 sind also nicht dieselben 40 wie vorher.\n\n**C. Soll Halle Süd Roboter bekommen?**\n\n- **Dafür (Gesellschaft):** Pakete kommen 1 Tag früher an, auch in Dörfern ohne Laden.\n- **Dagegen (Beschäftigte):** Hilfskräfte könnten ihre Stelle verlieren. In Halle Nord sank ihre Zahl von 24 auf 12.\n\nFür mich wiegt **der Grund dagegen schwerer**. Der Vorteil erreicht zwar viele Menschen, aber 1 Tag bei Schulsachen ist meistens nicht so wichtig. Der Nachteil trifft weniger Menschen, dafür sehr hart: Sie verlieren ihr Einkommen, und ohne Ausbildung finden sie schwer etwas Neues, weil die Betriebe meist eine Ausbildung verlangen. Ich entscheide deshalb: **Halle Süd soll so noch keine Roboter bekommen**, sondern erst, wenn die Hilfskräfte abgesichert sind.\n\n**Maßnahme:** Der Betrieb bietet den Hilfskräften vor der Umstellung eine bezahlte Ausbildung zur Fachkraft oder für die Technik an und hält ihnen danach Stellen frei. Das hilft vielleicht nicht allen, verkleinert aber den Nachteil.\n\n**D. Alina und Jannis**\n\n**Alina:** Den Ausschlag kann die neue Aufgabe gegeben haben, die Roboter zu betreuen und kleine Störungen zu beheben. Das passt dazu, dass sie in der Technik-AG gelernt hat, bei einem Drucker Fehler zu beheben. Die Zeitmessung stört sie außerdem nicht.\n\n**Jannis:**\n- **Chance:** Er muss weniger laufen und tragen, und Rückenschmerzen sind im Team seltener geworden. Mit seinem Technikverständnis könnte er auch Roboter betreuen.\n- **Risiko:** Der Bildschirm gibt die Reihenfolge vor und misst die Zeit, das bedeutet Druck und wenig eigene Entscheidung.\n- Für ihn wiegt das schwerer, weil er unter Zeitdruck viele Fehler macht und sich seine Arbeit gern selbst einteilt.\n\n**Regel:** Bei der Berufswahl sollte man nicht nur auf den Berufsnamen oder das Interesse an Technik schauen, sondern darauf, wie sich die einzelnen Tätigkeiten verändern und ob diese Arbeitsweise zu einem passt. Begründung: Beide kommen mit Technik gut zurecht und entscheiden sich trotzdem verschieden, weil ihnen Zeitdruck und Selbsteinteilung unterschiedlich viel ausmachen. Außerdem können sich Berufe weiter verändern, deshalb sollte man auch bereit sein dazuzulernen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Roboter im Versandlager“ ist damit aus meiner Sicht gemeistert und gespeichert. Starke Arbeit!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Weg eines Hefts | 3 / 3 | Du hast Transport (ersetzt), Packen (verändert) und Betreuen (neu) sauber getrennt und begründet. Auch „Kapital ersetzt Arbeit“ stimmt. |\n| **B** Behauptung der Leitung | 3 / 3 | 4,8 und 3 Minuten sind richtig. Du zeigst, dass die höhere Paketmenge die Zeitersparnis ausgleicht, und widerlegst beide Teile mit Belegen. |\n| **C** Halle Süd | 3 / 3 | Je ein Grund für Gesellschaft und Beschäftigte, ein gewichtetes Urteil und eine passende Maßnahme. |\n| **D** Alina und Jannis | 3 / 3 | Chance und Risiko sind auf die Personen bezogen, und deine Regel berücksichtigt, dass sich Tätigkeiten ändern. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Zu B:** Als Nachteil nennt sie zusätzlich, dass man beim Packen die Reihenfolge nicht mehr selbst wählen kann. Den Nachteil trifft also auch, wer bleiben durfte.\n- **Zu C:** Sie zeigt, dass auch ein Ja gut begründbar ist, etwa weil weniger Tragen die Gesundheit des ganzen Teams schützt. Dein Nein mit Bedingung zählt genauso.\n\nAls Nächstes folgt **„Arbeit, prekäre Beschäftigung und Arbeitslosigkeit beurteilen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086",
+      "expectedStateVersion": 56,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 16.5
+   }
+  }
+ ]
+}

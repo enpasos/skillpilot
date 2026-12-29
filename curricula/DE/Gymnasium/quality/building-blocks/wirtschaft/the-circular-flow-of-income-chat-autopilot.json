@@ -1,0 +1,654 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "a4ba229e-7c39-59c2-9e7a-13ea24673d25",
+ "label": "the-circular-flow-of-income",
+ "title": "Der Wirtschaftskreislauf",
+ "taskId": "eb8f5236-013e-5962-be57-7a96dfdeee71",
+ "contentSha256": "sha256:04face95298b57644a0da93f9be445fa8102d5eba6a880d28cfc087e3e087969",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "sharing-the-cost-of-risk",
+   "how-the-government-raises-money",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 159,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/autopilot/walk-autopilot-transcript-159.json",
+   "finalSha256": "sha256:0fd902afc5d07e29fa0fc12923ad8460f13607b92359a2fb3dcdc236fba9a18f",
+   "sha256": "sha256:27ac18b032b9086569352834d7ff57a7a887c43961b3ec00b30564886fedb0e0",
+   "bytes": 601313,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "eb8f5236-013e-5962-be57-7a96dfdeee71",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:86cee6c48b44c8907e4bbd557653ea06693ca466513531d545680ece6399b89f",
+    "rubricRevision": "sha256:902e9cd3cd9a3c389876f1229f657e89b00cbb7842d32d77420b66a2c17b225c",
+    "fingerprint": "sha256:bfeafe5624059d9d4b1f52280d312a496e791bb9608d03b894033c4ad29ffcd6",
+    "passedAt": "2026-12-28T21:17:57.342280Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:86cee6c48b44c8907e4bbd557653ea06693ca466513531d545680ece6399b89f",
+    "rubricRevision": "sha256:902e9cd3cd9a3c389876f1229f657e89b00cbb7842d32d77420b66a2c17b225c",
+    "fingerprint": "sha256:bfeafe5624059d9d4b1f52280d312a496e791bb9608d03b894033c4ad29ffcd6",
+    "passedAt": "2026-12-28T21:17:57.342280Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+   "toTitle": "Markt- und Planwirtschaft vergleichen",
+   "to": {
+    "block": "markets-planning-and-social-protection",
+    "unitId": "8a6a2703-aec6-581f-ac73-7d4e635e1846"
+   },
+   "turn": 9,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 7,
+   "goalId": "eb8f5236-013e-5962-be57-7a96dfdeee71",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:15:47.969Z",
+   "endedAt": "2026-12-28T21:16:18.352Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:16:18.912Z",
+   "endedAt": "2026-12-28T21:18:05.911Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "641dee8e-9658-5db1-89eb-2353f8322a8a": "Geld- und Güterströme darstellen und Veränderungen erklären",
+  "eb8f5236-013e-5962-be57-7a96dfdeee71": "Das Möbelwerk schließt",
+  "97da8bdd-2ee0-5339-a582-b3bffb4aa98f": "Markt- und Planwirtschaft vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.3507,
+  "learnerUsd": 0.0862,
+  "totalUsd": 0.4369
+ },
+ "startedAt": "2026-12-28T21:15:47.969Z",
+ "finishedAt": "2026-12-28T21:18:05.911Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Geld- und Güterströme darstellen und Veränderungen erklären**\n\nEs geht darum, wie Geld und Güter zwischen Haushalten, Unternehmen und Staat fließen, und was passiert, wenn sich an einer Stelle etwas ändert.\n\nEin Einstieg: Nele kauft in der Bäckerei ein Brot für 5 Euro und sagt: „Jetzt ist das Geld weg.“\n\n**Was meinst du: Stimmt das? Wohin könnten die 5 Euro weiterwandern, und was bekommt Nele im Gegenzug?**\n\nSchreib einfach deine erste Idee, sie muss nicht perfekt sein. Wenn das Thema neu für dich ist, erkläre ich es dir auch zuerst an diesem Beispiel. Falls du schon an diesem Lernziel gearbeitet hast: Was hast du bereits gelöst? Frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97da8bdd-2ee0-5339-a582-b3bffb4aa98f"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube nicht, dass das Geld weg ist: Die Bäckerei bekommt die 5 Euro und bezahlt damit zum Beispiel Löhne, Mehl oder Steuern, so wandern sie weiter. Nele bekommt dafür das Brot, also fließt das Geld in die eine Richtung und das Gut in die andere.",
+   "coach": [
+    "Ja, das Geld ist nicht weg: **Was Nele ausgibt, nimmt die Bäckerei ein** und gibt es wieder weiter. Und du hast die zwei Richtungen richtig erkannt: Das Brot fließt dem Geld entgegen. Das nennt man **Gegenstrom**. Nur beim Mehl eine Ergänzung: Unser einfaches Modell lässt Käufe zwischen Unternehmen weg. Es betrachtet **Haushalte, Unternehmen und Staat**.\n\nJetzt wendest du das selbst an. Auf einer erfundenen Modellinsel gibt es genau diese drei Gruppen.\n\n**a) Drei Vorgänge**\n\n- Ayla arbeitet in einer Gärtnerei.\n- Familie Novak bekommt Kindergeld.\n- Ein Laden liefert dem Staat Computer für das Rathaus.\n\nGib für jeden Vorgang an, was fließt, von wem es kommt und an wen es geht. Nenne dann den direkten Gegenstrom, falls es einen gibt.\n\n**b) Ein Monat auf der Insel**\n\nDie Haushalte bekommen 48 Millionen Euro von den Unternehmen und 12 Millionen Euro vom Staat. Sie zahlen 14 Millionen Euro Steuern und geben den Rest für Einkäufe aus. Für diese Einkäufe nutzen sie nur Geld aus diesem Monat.\n\nBerechne ihre **Konsumausgaben** (das Geld für Einkäufe). Gib an, für wen dieser Betrag eine Einnahme ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a) Drei Vorgänge (was fließt, von wem, an wen, und der Gegenstrom):\n\n- **Ayla in der Gärtnerei:** Ihre Arbeitsleistung fließt vom Haushalt (Ayla) an das Unternehmen (Gärtnerei). Als Gegenstrom fließt Lohn (Geld) von der Gärtnerei an Ayla.\n- **Kindergeld:** Geld fließt vom Staat an den Haushalt Novak. Einen direkten Gegenstrom gibt es nicht, weil die Familie dafür nichts Bestimmtes liefert.\n- **Computer fürs Rathaus:** Güter (Computer) fließen vom Unternehmen (Laden) an den Staat. Als Gegenstrom fließt Geld vom Staat an den Laden.\n\nb) Konsumausgaben:\n\n- Einnahmen der Haushalte: 48 + 12 = 60 Millionen Euro\n- Nach Steuern: 60 − 14 = 46 Millionen Euro\n- Probe: 46 + 14 = 60, das passt.\n\nDie Konsumausgaben betragen **46 Millionen Euro**. Für die Unternehmen ist das eine Einnahme, weil die Haushalte bei ihnen einkaufen.",
+   "coach": [
+    "Alles richtig. Du hast bei jedem Strom die Richtung genannt und erkannt, dass das Kindergeld **keinen direkten Gegenstrom** hat. Dafür gibt es den Fachbegriff **Transferzahlung**. Auch die Rechnung stimmt, samt Probe.\n\nJetzt kommt der zweite Teil des Lernziels: Was passiert, wenn sich etwas ändert?\n\n**c) Der Radweg und die Kinokasse**\n\nDer Staat der Modellinsel lässt einen Radweg bauen. Er zahlt einer Baufirma dafür 2 Millionen Euro. Dieses Geld hat er in früheren Jahren zurückgelegt.\n\n**Erkläre mit einer Wirkungskette, warum danach auch das Kino der Insel mehr Karten verkaufen kann. Begründe jeden Schritt.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Du hast heute gut gearbeitet.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geld- und Güterströme darstellen und Veränderungen erklären\n\nEs geht darum, wie Geld und Güter zwischen **Haushalten, Unternehmen und Staat** fließen und warum eine Veränderung an einer Stelle auch andere trifft.\n\n**Zum Einstieg:** Nele kauft in der Bäckerei ein Brot für 5 Euro und sagt: „Jetzt ist das Geld weg.“\n\n**Was meinst du: Stimmt das? Beschreibe, wohin die 5 Euro von der Bäckerei aus weiterfließen könnten und was dafür jeweils in die andere Richtung geht.**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, sag „erklär es mir“, dann zeige ich es dir an diesem Beispiel. Falls du hier früher schon etwas bearbeitet hast, schreib mir kurz, was. Das kann ich von hier aus nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "97da8bdd-2ee0-5339-a582-b3bffb4aa98f"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, das stimmt nicht: Das Geld ist nur für Nele weg, die Bäckerei zahlt davon zum Beispiel Löhne an die Verkäuferin (dafür bekommt sie Arbeit), kauft Mehl bei der Mühle (dafür kommt Mehl zurück) und zahlt Steuern an den Staat, der dafür z. B. Straßen und Schulen bereitstellt. Die Verkäuferin gibt ihren Lohn dann selbst wieder aus, also läuft das Geld im Kreis weiter.",
+   "coach": [
+    "Richtig, das Geld ist nur für Nele „weg“. Du hast auch gut gesehen, dass Arbeit und Mehl als **Gegenstrom** in die andere Richtung fließen und dass sich der Kreis schließt, wenn die Verkäuferin ihren Lohn wieder ausgibt.\n\nZwei Dinge zum Schärfen:\n\n- **Steuern** haben keinen *direkten* Gegenstrom. Der Staat stellt zwar Straßen und Schulen bereit, aber du bekommst für deine Zahlung keine bestimmte Gegenleistung. Das unterscheidet eine Steuer von einem Kauf.\n- **Die Mühle** ist auch ein Unternehmen. Das einfache Modell mit Haushalten, Unternehmen und Staat lässt Käufe zwischen Unternehmen weg.\n\n**Jetzt ein neuer Fall.** Auf einer erfundenen Modellinsel gibt es Haushalte, Unternehmen und einen Staat.\n\n**a) Drei Vorgänge:**\n- Ayla arbeitet in einer Gärtnerei.\n- Familie Novak bekommt Kindergeld.\n- Ein Laden liefert dem Staat Computer für das Rathaus.\n\nGib für jeden Vorgang an, was fließt, von wem es kommt und an wen es geht. Nenne dann den direkten Gegenstrom, falls es einen gibt.\n\n**b) Wirkungskette:** Der Staat lässt einen Radweg bauen. Er zahlt einer Baufirma dafür 2 Millionen Euro. Dieses Geld hat er in früheren Jahren zurückgelegt. Erkläre mit einer Wirkungskette, warum danach auch das Kino der Insel mehr Karten verkaufen kann. Begründe jeden Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Ayla:** Ihre Arbeit fließt vom Haushalt (Ayla) an das Unternehmen (Gärtnerei). Der direkte Gegenstrom ist der Lohn, also Geld von der Gärtnerei an Ayla.\n- **Kindergeld:** Geld fließt vom Staat an den Haushalt (Familie Novak). Einen direkten Gegenstrom gibt es nicht, weil die Familie dafür nichts Bestimmtes leisten muss. Das ist wie bei der Steuer, nur in die andere Richtung.\n- **Computer:** Die Computer (Güter) fließen vom Unternehmen (Laden) an den Staat. Der direkte Gegenstrom ist die Bezahlung, also Geld vom Staat an den Laden.\n\n**b) Wirkungskette:**\n1. Der Staat zahlt 2 Millionen Euro an die Baufirma und bekommt dafür den Radweg.\n2. Die Baufirma hat dadurch einen zusätzlichen Auftrag und braucht mehr Arbeit. Sie lässt z. B. Überstunden machen oder stellt Leute ein.\n3. Deshalb fließt mehr Lohn an die Haushalte.\n4. Die Haushalte haben mehr Einkommen und geben wahrscheinlich einen Teil davon zusätzlich aus, auch fürs Kino.\n5. Das Kino verkauft mehr Karten.\n\nWeil das Geld früher zurückgelegt wurde, muss der Staat dafür jetzt nicht die Steuern erhöhen oder woanders sparen. Sonst hätten die Haushalte an anderer Stelle weniger und der Effekt könnte verpuffen.\n\nSicher ist das mit dem Kino aber nicht: Die Leute könnten das zusätzliche Geld auch sparen, oder die Baufirma hat gerade nichts zu tun und zahlt mit dem Auftrag nur die Löhne weiter. Dann gäbe es kein zusätzliches Einkommen, aber vielleicht würde niemand entlassen.",
+   "coach": [
+    "Das ist sehr gut gelöst. In a) stimmen Richtung und Gegenstrom bei allen drei Vorgängen. In b) ist jeder Schritt begründet, vom Auftrag über Arbeit, Lohn und Einkommen bis zur Kinokasse. Stark ist auch, dass du die Grenzen nennst: Die Haushalte könnten sparen, oder der Auftrag verhindert nur Entlassungen, statt neues Einkommen zu schaffen.\n\nEine Sache fehlt noch, nämlich mit den Strömen zu **rechnen**:\n\nIn einem Monat bekommen die Haushalte der Modellinsel **48 Millionen Euro** von den Unternehmen und **12 Millionen Euro** vom Staat. Sie zahlen **14 Millionen Euro** Steuern und geben den Rest für Einkäufe aus. Für diese Einkäufe nutzen sie nur Geld aus diesem Monat.\n\n**Wie hoch sind ihre Konsumausgaben, und für wen ist dieser Betrag eine Einnahme?** Schreib kurz deinen Rechenweg dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 7
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Rechenweg:**\n- Einnahmen der Haushalte: 48 Mio. € (von den Unternehmen) + 12 Mio. € (vom Staat) = 60 Mio. €\n- Abzüglich Steuern: 60 Mio. € − 14 Mio. € = **46 Mio. € Konsumausgaben**\n\nProbe: 46 + 14 = 60 Mio. €, das passt.\n\nDie 46 Millionen Euro sind eine **Einnahme für die Unternehmen**, weil die Haushalte dort einkaufen und dafür Güter und Dienstleistungen bekommen.\n\nMir fällt dabei auf: Die Unternehmen zahlen 48 Millionen an die Haushalte, bekommen von ihnen aber nur 46 Millionen zurück. Die fehlenden 2 Millionen könnten z. B. dadurch wieder reinkommen, dass der Staat bei den Unternehmen einkauft.",
+   "coach": [
+    "**Dieses Lernziel hast du aus meiner Sicht gemeistert, und es ist gespeichert.**\n\nDeine Rechnung stimmt: 60 − 14 = **46 Millionen Euro**, und das ist eine Einnahme der Unternehmen. Zusammen mit deinen Antworten davor hast du die Ströme zwischen Haushalten, Unternehmen und Staat richtig zugeordnet und eine Wirkungskette Schritt für Schritt begründet.\n\nAuch deine Beobachtung zu den 2 Millionen ist gut: Staatskäufe können diese Lücke schließen. Zahlen die Unternehmen außerdem Steuern und soll ihre Rechnung aufgehen, müsste der Staat bei ihnen für diese 2 Millionen **plus** den Steuerbetrag einkaufen.\n\nAls Nächstes steht die Abschlussaufgabe **„Das Möbelwerk schließt“** an. Sie funktioniert wie eine kleine Klassenarbeit: Du bearbeitest alle Teile allein und gibst sie einmal gesammelt ab, die Bewertung kommt danach.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zum Kreislauf?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "641dee8e-9658-5db1-89eb-2353f8322a8a",
+      "savedMastery": 1,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eb8f5236-013e-5962-be57-7a96dfdeee71",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "eb8f5236-013e-5962-be57-7a96dfdeee71",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Möbelwerk schließt\n\nDas ist die Abschlussaufgabe, maximal **12 Punkte**. Bearbeite alle Teile allein und schick mir deine Lösung **einmal vollständig**. Vorher prüfe oder kommentiere ich nichts.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Die beiden Regionen haben nichts miteinander zu tun.\n\n**Region Nord vor der Schließung**\n\nIn diesem Modell gibt es nur Haushalte, Unternehmen und den Staat. Im Monat vor der Schließung gibt jede der drei Gruppen genau so viel aus, wie sie einnimmt. In diesem Monat geschieht Folgendes:\n- Die Haushalte kaufen bei den Unternehmen für \\(90\\) Millionen Euro ein.\n- Die Haushalte zahlen \\(30\\) Millionen Euro Steuern.\n- Die Unternehmen zahlen \\(10\\) Millionen Euro Steuern.\n- Der Staat zahlt den Haushalten \\(20\\) Millionen Euro, und zwar als Löhne für seine Beschäftigten und als Kindergeld.\n- Die Unternehmen zahlen den Haushalten Löhne und Gewinne. Der Betrag ist nicht bekannt.\n- Der Staat kauft bei den Unternehmen ein. Auch dieser Betrag ist nicht bekannt.\n\n**Die Schließung**\n\nEin Möbelwerk in Region Nord schließt. Seine \\(2\\,000\\) Beschäftigten bekamen bisher zusammen \\(8\\) Millionen Euro Lohn im Monat. Sie haben kaum Erspartes und finden vorerst keine neue Arbeit. Die Möbel des Werks kauften Haushalte aus der Region. Künftig kommen diese Möbel aus einem anderen Land, und das Geld dafür fließt dorthin. Der Staat will auch nach der Schließung nur so viel ausgeben, wie er einnimmt.\n\n**Region Süd**\n\nHier können alle Geld zurücklegen und Zurückgelegtes wieder ausgeben. Einnahmen und Ausgaben müssen deshalb nicht in jedem Monat gleich sein. Die Tabelle zeigt alle Geldströme in Millionen Euro im Monat.\n\n| Geldstrom | April | Mai | Juni | Juli |\n|---|---|---|---|---|\n| Einkäufe der Haushalte | \\(50\\) | \\(50\\) | \\(56\\) | \\(56\\) |\n| Löhne und ausgezahlte Gewinne der Unternehmen an Haushalte | \\(60\\) | \\(60\\) | \\(60\\) | \\(64\\) |\n| Steuern der Haushalte | \\(25\\) | \\(19\\) | \\(19\\) | \\(19\\) |\n| Steuern der Unternehmen | \\(10\\) | \\(10\\) | \\(10\\) | \\(10\\) |\n| Einkäufe des Staates | \\(20\\) | \\(20\\) | \\(20\\) | \\(20\\) |\n| Zahlungen des Staates an Haushalte | \\(15\\) | \\(15\\) | \\(15\\) | \\(15\\) |\n\n**Aufgaben**\n\n**A.** Beschreibe im Chat alle sechs Geldströme zwischen Haushalten, Unternehmen und Staat in Region Nord vor der Schließung als Pfeile. Eine Skizze mit drei Kästen auf Papier kann dir dabei helfen. Gib zu jedem Pfeil an, von wem er kommt, an wen er geht, wofür gezahlt wird und wie hoch der Betrag ist. Berechne dafür die beiden unbekannten Beträge. Nenne außerdem den Gegenstrom zu den Einkäufen des Staates und den Gegenstrom zu den Löhnen der Unternehmen. Gib jeweils an, was fließt, von wem und an wen.\n\n**B.** Erkläre über die Einkäufe der Entlassenen und den Umsatz anderer Unternehmen, wie die Schließung in Region Nord das Einkommen von Haushalten senken kann, in denen niemand im Möbelwerk gearbeitet hat. Beginne mit der Schließung und begründe jeden Schritt der Wirkungskette. Nenne außerdem eine Einnahme des Staates, die durch die Schließung sinken kann, und begründe das in einem Satz.\n\n**C.** In einem Bericht über Region Süd steht: „Zuerst zahlten die Unternehmen mehr Löhne und Gewinne. Deshalb kauften die Haushalte mehr ein.“ Prüfe diese Behauptung mit der Tabelle. Erschließe, welcher Geldstrom sich zuerst verändert hat, und gib an, um wie viele Euro im Monat. Erkläre dann Schritt für Schritt, wie diese erste Veränderung zu den beiden anderen Veränderungen in der Tabelle geführt haben kann.\n\n**D.** Zu Region Nord sagt jemand: „Der Staat soll den Entlassenen jeden Monat die \\(8\\) Millionen Euro zahlen, die sie an Lohn verlieren. Dann ist im Kreislauf alles wieder wie vor der Schließung.“ Beurteile, ob der zweite Satz stimmt. Nenne zuerst, was daran richtig ist. Erkläre dann zwei Gründe, warum trotzdem nicht alles wie vorher ist: einen Grund, der die Arbeit oder die Güter betrifft, und einen Grund, der das Geld des Staates betrifft. Stütze beide Gründe auf das Material."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eb8f5236-013e-5962-be57-7a96dfdeee71",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine Lösung zur Abschlussaufgabe**\n\n**A. Region Nord vor der Schließung**\n\nZuerst die unbekannten Beträge. Jede Gruppe gibt so viel aus, wie sie einnimmt.\n- Haushalte: Ausgaben 90 + 30 = 120. Also Löhne und Gewinne = 120 − 20 = **100 Mio. €**.\n- Staat: Einnahmen 30 + 10 = 40. Also Einkäufe = 40 − 20 = **20 Mio. €**.\n- Probe Unternehmen: Einnahmen 90 + 20 = 110, Ausgaben 100 + 10 = 110. Passt.\n\nDie sechs Geldströme im Monat:\n1. Haushalte → Unternehmen: Einkäufe, 90 Mio. €\n2. Unternehmen → Haushalte: Löhne und Gewinne, 100 Mio. €\n3. Haushalte → Staat: Steuern, 30 Mio. €\n4. Unternehmen → Staat: Steuern, 10 Mio. €\n5. Staat → Haushalte: Löhne für Staatsbeschäftigte und Kindergeld, 20 Mio. €\n6. Staat → Unternehmen: Einkäufe, 20 Mio. €\n\nGegenströme:\n- Zu den Einkäufen des Staates: Güter und Dienstleistungen, von den Unternehmen an den Staat.\n- Zu den Löhnen der Unternehmen: Arbeit, von den Haushalten an die Unternehmen.\n\n**B. Wirkungskette**\n1. Das Werk schließt, deshalb verlieren 2 000 Beschäftigte zusammen 8 Mio. € Lohn im Monat.\n2. Sie finden keine neue Arbeit und haben kaum Erspartes. Deshalb müssen sie ihre Einkäufe kürzen, z. B. beim Friseur oder im Restaurant.\n3. Diese anderen Unternehmen haben dadurch weniger Umsatz.\n4. Weil sie weniger einnehmen und weniger zu tun ist, können sie Stunden kürzen oder Leute entlassen, und die Gewinne sinken.\n5. Damit sinkt das Einkommen von Haushalten, in denen niemand im Möbelwerk gearbeitet hat.\n\nDazu kommt, dass das Geld für die Möbel jetzt ins Ausland fließt und nicht mehr an ein Unternehmen der Region.\n\nEine Staatseinnahme, die sinken kann, sind die **Steuern der Haushalte**, weil die Entlassenen keinen Lohn mehr bekommen, von dem sie Steuern zahlen.\n\n**C. Region Süd**\n\nDie Behauptung stimmt nicht. Die Einkäufe steigen schon im Juni (50 → 56), die Löhne und Gewinne erst im Juli (60 → 64).\n\nZuerst verändert haben sich im Mai die **Steuern der Haushalte**: Sie sinken von 25 auf 19 Mio. €, also um **6 000 000 € im Monat**.\n\nSo kann es weitergegangen sein:\n1. Im Mai zahlen die Haushalte 6 Mio. weniger Steuern. Sie haben 75 eingenommen und nur 50 + 19 = 69 ausgegeben, legen also 6 zurück.\n2. Im Juni kaufen sie mit dem Spielraum mehr ein: 56 statt 50. Damit geben sie wieder 56 + 19 = 75 aus.\n3. Die Unternehmen nehmen im Juni 56 + 20 = 76 ein und geben 60 + 10 = 70 aus, also bleiben 6 mehr.\n4. Im Juli zahlen sie deshalb höhere Löhne und Gewinne: 64 statt 60 (4 der 6 Mio.).\n\nNebenbei: Der Staat nimmt ab Mai nur noch 19 + 10 = 29 ein, gibt aber weiter 35 aus. Er braucht also Zurückgelegtes. Die Tabelle zeigt die Reihenfolge, beweist aber allein nicht, dass das eine die Ursache des anderen ist.\n\n**D. Die 8 Millionen vom Staat**\n\nDer zweite Satz („alles wie vorher“) stimmt nicht.\n\nRichtig daran ist: Die Entlassenen hätten wieder so viel Geld wie vorher. Sie könnten weiter so einkaufen, und die anderen Unternehmen würden deswegen keinen Umsatz verlieren.\n\n- **Grund 1 (Arbeit und Güter):** Die 2 000 Menschen arbeiten trotzdem nicht. Der Gegenstrom Arbeit fehlt, und in der Region werden diese Möbel nicht mehr hergestellt. Das Geld, das die Haushalte für die Möbel zahlen, fließt ins Ausland und kommt nicht mehr bei einem Unternehmen der Region an.\n- **Grund 2 (Geld des Staates):** Der Staat will nur ausgeben, was er einnimmt. Die 8 Mio. hat er nicht übrig, denn vorher hat er seine 40 Mio. schon ganz ausgegeben. Er müsste also die Steuern erhöhen oder woanders kürzen, z. B. bei seinen Einkäufen. Dann haben andere weniger. Außerdem können seine Steuereinnahmen durch die Schließung noch sinken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Das Möbelwerk schließt“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| A: Kreislauf | 3 / 3 | Alle sechs Ströme mit Richtung, Zweck und Betrag, die fehlenden 100 und 20 Mio. € richtig berechnet, beide Gegenströme stimmen |\n| B: Wirkungskette | 3 / 3 | Lückenlos von der Schließung bis zu Haushalten ohne Beschäftigte im Werk, Rückgang der Steuern begründet |\n| C: Region Süd | 3 / 3 | Behauptung an der Reihenfolge widerlegt, die Steuersenkung um 6 Mio. € als erste Veränderung erkannt, die Kette erklärt |\n| D: Vorschlag | 3 / 3 | Das Richtige benannt, dazu je ein Grund zu Arbeit und Gütern und zum Staatsgeld |\n\n**Im Vergleich mit der Musterlösung** sind zwei Feinheiten interessant. Sie kosten keine Punkte:\n- **C:** Die Musterlösung erklärt den Lohnanstieg über zusätzliche Bestellungen, für die mehr bezahlte Stunden nötig sind. Du hast ihn damit erklärt, dass den Unternehmen mehr Geld bleibt. Beides ist möglich. Dein Hinweis, dass die Reihenfolge allein keine Ursache beweist, steht auch in der Musterlösung.\n- **D:** Die Musterlösung nennt die Zahlung eine **Transferzahlung**, also Geld ohne direkten Gegenstrom. Mit diesem Begriff bringst du deinen ersten Grund auf den Punkt. Dass andere Unternehmen keinen Umsatz verlieren, gilt außerdem nur, wenn die Finanzierung nicht anderswo die Ausgaben senkt. Das hast du bei Grund 2 selbst gezeigt.\n\nAls Nächstes käme **„Markt- und Planwirtschaft vergleichen“**: Wer entscheidet eigentlich, was hergestellt wird?\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "eb8f5236-013e-5962-be57-7a96dfdeee71",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eb8f5236-013e-5962-be57-7a96dfdeee71",
+      "expectedStateVersion": 8,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eb8f5236-013e-5962-be57-7a96dfdeee71",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 19.2
+   }
+  }
+ ]
+}

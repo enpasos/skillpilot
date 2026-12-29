@@ -1,0 +1,825 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "7bb251b5-ce1b-5681-a027-2dc633c713b6",
+ "label": "the-balance-of-payments",
+ "title": "Die Zahlungsbilanz",
+ "taskId": "3b1b74bd-6595-5929-af98-2c324f4fd41b",
+ "contentSha256": "sha256:20145024681e66ae61914116d2f6dc93a0a9437d2b745115320111c6647a6544",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 233,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-233.json",
+   "finalSha256": "sha256:fc54e97b1c65a4f7d8ad7ef3edbafbc61f27ec3b3625c4d70881a98d1526c01c",
+   "sha256": "sha256:64b0ef92de05777f6052ae213e68f9f18bda705f2fd3dcff74f395f85a8dfa5e",
+   "bytes": 919822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 65,
+   "firstGoalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+   "chosenBy": "backend",
+   "startedInTurn": 64
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+     "completed": true,
+     "turn": 67,
+     "conversation": 13,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+     "completed": true,
+     "turn": 72,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 68,
+   "conversation": 13,
+   "stoppedAtGoalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 69,
+   "newLearningSession": true,
+   "resumedAtGoalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3b1b74bd-6595-5929-af98-2c324f4fd41b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5643b31c67ff61bf8307633f6b06a71ee324690eedd4e5427690df83bcf50305",
+    "rubricRevision": "sha256:5351d634fce36db8f83ae7a489c35e0af2ed3b987253af0f198b2109afe81884",
+    "fingerprint": "sha256:86371c0cdb38e216b0eb67fe240b94ff8f5efde3e87ab12479e0099ab0e7111d",
+    "passedAt": "2026-12-28T22:36:10.211925Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 73,
+   "taskCoverage": 1,
+   "handedInTurn": 74,
+   "evaluatedInTurn": 74,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 74,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 74,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5643b31c67ff61bf8307633f6b06a71ee324690eedd4e5427690df83bcf50305",
+    "rubricRevision": "sha256:5351d634fce36db8f83ae7a489c35e0af2ed3b987253af0f198b2109afe81884",
+    "fingerprint": "sha256:86371c0cdb38e216b0eb67fe240b94ff8f5efde3e87ab12479e0099ab0e7111d",
+    "passedAt": "2026-12-28T22:36:10.211925Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+   "toTitle": "Internationale wirtschaftliche Verflechtung Deutschlands beurteilen",
+   "to": {
+    "block": "when-export-orders-fall",
+    "unitId": "a91323f5-382d-51aa-9514-a96a613bd501"
+   },
+   "turn": 74,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 64,
+   "goalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 67,
+   "goalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 72,
+   "goalId": "3b1b74bd-6595-5929-af98-2c324f4fd41b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 74,
+   "goalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:33:55.971Z",
+   "endedAt": "2026-12-28T22:34:37.048Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:34:37.752Z",
+   "endedAt": "2026-12-28T22:36:18.579Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a3ff6626-19b6-57f5-82f2-d3aa1848efad": "Die Teilbilanzen der Zahlungsbilanz lesen",
+  "8a453b6b-4f28-54bc-8614-4ec8d5384a85": "Leistungsbilanz und außenwirtschaftliches Gleichgewicht interpretieren",
+  "3b1b74bd-6595-5929-af98-2c324f4fd41b": "Merland, Tarsen und das Geld dazwischen",
+  "7cbcca15-e93b-57ce-8f14-ffd1a557e288": "Internationale wirtschaftliche Verflechtung Deutschlands beurteilen",
+  "20470954-f91e-5d19-ad2e-73c2d9fda93c": "Solarmodule aus Tarsia: Wie soll es weitergehen?",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung"
+ },
+ "cost": {
+  "coachUsd": 0.5425,
+  "learnerUsd": 0.1354,
+  "totalUsd": 0.6779
+ },
+ "startedAt": "2026-12-28T22:33:55.971Z",
+ "finishedAt": "2026-12-28T22:36:18.579Z",
+ "transcript": [
+  {
+   "index": 64,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Der Streit**\n\n- **Erste Maßnahme:** im Januar der Zoll der Modellunion von 30 € je Solarmodul aus Tarsia.\n- **Erste Gegenmaßnahme:** im März der Zoll von Tarsia auf Wein aus der Modellunion.\n- **Interessen:** Hellbach gewinnt durch den Zoll, weil die Konkurrenz teurer wird, und stellt Leute ein. Quist verliert, weil teurere Module weniger Aufträge bringen. Morell verliert durch die Gegenmaßnahme seinen besten Markt, obwohl das Weingut mit Solarmodulen nichts zu tun hat.\n- **Druck durch den Weinzoll:** Er trifft eine andere Branche in der Union. Die Weingüter verlieren Umsatz und vielleicht Arbeitsplätze und werden von ihrer Regierung verlangen, den Modulzoll zurückzunehmen.\n- **Juni:** Beide drohten mit Zöllen auf weitere Waren (Batterien, Maschinen). So wären noch mehr Betriebe betroffen, die dann auf ihre Regierung Druck machen.\n- **Juli:** Wer allein den Zoll abschafft, gibt sein Druckmittel ab, während der andere Zoll bleiben könnte. Die Union hätte Hellbach den Schutz genommen, ohne sicher zu sein, dass der Weinzoll fällt. Tarsia hätte den Weinzoll aufgegeben, und seine Module wären vielleicht weiter verzollt worden.\n\n**B. Die Behauptungen**\n\n*Zahler:* Zolleinnahmen: 3 Mio. Module × 30 € = 90 Mio. €.\n- Der Preis in der Union stieg von 100 € auf 120 €. Die Käufer tragen also 20 € je Modul: 3 Mio. × 20 € = **60 Mio. €**.\n- Den Anbietern aus Tarsia bleiben 120 € − 30 € = 90 € statt 100 €. Sie tragen 10 € je Modul: **30 Mio. €**.\n- Probe: 60 + 30 = 90.\n\nDie Behauptung ist **falsch**, Tarsia zahlt nur ein Drittel. Dazu zahlen die Käufer auch für die 1 Mio. heimischen Module 20 € mehr (20 Mio. €), dieses Geld geht an die eigenen Werke.\n\n*Lieferstopp:* 3 Mio. von 4 Mio. verkauften Modulen kommen aus Tarsia, also hätten **75 %** gefehlt. Die Werke stellen zwar doppelt so viel her, aber das ist nur ein Viertel der verkauften Module. Abgesichert ist die Union **nicht**.\n\n**C. Die Einigung**\n\n- **Mögliche Vereinbarung:** Beide schaffen die Zölle ab, und Tarsia begrenzt dafür seine Ausfuhr selbst auf 3 Mio. Module im Jahr (eine freiwillige Exportbeschränkung). Weil das Angebot knapp bleibt, bleibt der Preis bei 120 €.\n- **Erlös je Modul:** zweites Jahr 120 € − 30 € = **90 €**, drittes Jahr **120 €**.\n- **Vorteil für Tarsia:** 30 € mehr je Modul, zusammen 90 Mio. € im Jahr, bei gleicher Menge.\n- **Vorteil für die Union:** Der Weinzoll fällt weg, die Weingüter können wieder besser verkaufen, und die eigenen Werke bleiben trotzdem geschützt. Die angedrohten weiteren Zölle sind auch vom Tisch.\n- **Nachteil:** Die Union verliert die 90 Mio. € Zolleinnahmen, die nun praktisch bei den Anbietern aus Tarsia landen.\n- **Keine Verbesserung beim Preis:** für die Käufer der Module, zum Beispiel Handwerksbetriebe wie Quist und deren Kunden.\n\n**D. Drei Wege**\n\n| ohne Lieferungen aus Tarsia | Freihandel | Zoll | Förderung |\n|---|---|---|---|\n| verfügbare Module | 0,5 Mio. | 1 Mio. | 1,5 Mio. |\n| es fehlen | 4,5 von 5 Mio. = 90 % | 3 von 4 Mio. = 75 % | 3,5 von 5 Mio. = 70 % |\n\nDie Abgeordnete hat **nicht recht**. Entscheidend ist, wie viele Module noch da sind, und das sind bei der Förderung 0,5 Mio. mehr als beim Zoll. Weniger Einfuhr beim Zoll heißt auch, dass insgesamt weniger Module gekauft werden.\n\n**Kosten im Jahr:**\n- Freihandel: keine zusätzlichen.\n- Zoll: Die Käufer zahlen für 4 Mio. Module je 20 € mehr, also 80 Mio. €. Außerdem wird 1 Mio. Module weniger gekauft. Der Staat nimmt 90 Mio. € ein.\n- Förderung: 1,5 Mio. × 40 € = 60 Mio. € aus Steuern.\n\n**Reaktion von Tarsia:**\n- Freihandel: keine.\n- Zoll: Weinzoll, 100 Mio. € weniger Verkäufe der Weingüter.\n- Förderung: offen, Tarsia nennt sie unfair.\n\n**Meine Entscheidung: Förderung.** Am schwersten wiegt für mich die **Versorgungssicherheit**, weil die Union beim Freihandel zu 90 % von einem einzigen Land abhängt und es weder Vorräte noch andere Lieferanten gibt. Die Förderung bringt die meisten eigenen Module, hält den Preis bei 100 €, sodass Betriebe wie Quist ihre Aufträge behalten, und hat bisher keinen Gegenzoll ausgelöst.\n\n**Belastet werden** die Steuerzahler mit 60 Mio. € im Jahr. Auch die Anbieter aus Tarsia verkaufen 1 Mio. Module weniger als beim Freihandel. Auch mit Förderung fehlen bei einem Stopp noch 70 %, und ob die Werke später ohne Zuschuss bestehen, ist offen. Außerdem ist die Spalte nur eine Schätzung.\n\n**Anders entscheiden** würde ich, wenn Tarsia wegen der Förderung wieder einen Zoll auf Wein oder Maschinen erhebt oder wenn andere Länder als Lieferanten dazukommen. Dann würde ich den Freihandel wählen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (Grenze: 10). Die Prüfung ist nach meiner Bewertung geschafft und gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Streit | 3 / 3 | Maßnahme und Gegenmaßnahme stimmen, die drei Interessen sind klar getrennt. Druck, Verschärfung im Juni und Abwarten im Juli erklärst du jeweils eigenständig. |\n| **B** Behauptungen | 3 / 3 | Beide widerlegt, mit 60 Mio. € (Käufer), 30 Mio. € (Anbieter aus Tarsia) und 75 % Lücke. |\n| **C** Einigung | 3 / 3 | Die Ausfuhrbegrenzung erklärt Preis und Menge. Dazu 90 € gegenüber 120 € und ein Vorteil für jede Seite. |\n| **D** Entscheidung | 3 / 3 | Verfügbare Mengen richtig verglichen, Kosten und Reaktion einbezogen, begründet gewichtet, Belastete und Bedingung genannt. |\n\n**Zwei Ergänzungen aus der Musterlösung**\n\n- **Zu C:** Sie nennt zur Höchstmenge von 3 Mio. Modulen zusätzlich einen Mindestpreis von 120 €. Deine Lösung zählt voll, weil schon die Mengenbegrenzung den Preis hochhalten kann.\n- **Zu D:** Beim Zoll kommen nur 0,5 Mio. Module weniger aus Tarsia als bei der Förderung. Insgesamt wird nämlich 1 Mio. weniger gekauft, aber im Inland auch 0,5 Mio. weniger hergestellt. Im Ausfalljahr zählt nur diese heimische Menge.\n\nAuch ein gut begründetes Urteil für Freihandel oder Zoll hätte voll gezählt.\n\nAls Nächstes folgt das Thema **„Die Teilbilanzen der Zahlungsbilanz lesen“**. Ist es okay, wenn wir weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "20470954-f91e-5d19-ad2e-73c2d9fda93c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "20470954-f91e-5d19-ad2e-73c2d9fda93c",
+      "expectedStateVersion": 30,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "20470954-f91e-5d19-ad2e-73c2d9fda93c",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 22.9
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Teilbilanzen der Zahlungsbilanz lesen\n\nDu ordnest dabei Geschäfte mit dem Ausland den richtigen Teilbilanzen zu und erklärst, warum die Zahlungsbilanz rechnerisch immer aufgeht, obwohl ein Land trotzdem Überschüsse haben kann.\n\n**Zum Einstieg ein Fall:** Ein Betrieb im Modellland Nordau verkauft Windräder für 50 Millionen Euro ins Ausland. Die Käufer zahlen auf sein Konto bei einer ausländischen Bank.\n\n**Was hat Nordau nach diesem Geschäft weniger, und was hat es dafür mehr?**\n\nSchreib einfach deine erste Idee, sie muss nicht perfekt sein. Wenn das Thema neu für dich ist, erkläre ich es dir erst an diesem Beispiel. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7cbcca15-e93b-57ce-8f14-ffd1a557e288"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nordau hat danach die Windräder weniger, also Waren im Wert von 50 Millionen Euro. Dafür hat es mehr Geld bzw. eine Forderung gegenüber dem Ausland, weil der Betrieb jetzt 50 Millionen Euro Guthaben bei der ausländischen Bank hat.",
+   "coach": [
+    "Genau richtig. Die Waren gehen ins Ausland, und dafür entsteht ein Guthaben, also eine **Forderung** gegenüber dem Ausland.\n\nDiese beiden Seiten hält die Zahlungsbilanz fest:\n\n- **Buchung:** Export der Windräder, **Leistungsbilanz +50**\n- **Gegenbuchung:** höheres Guthaben, **Kapitalbilanz +50**\n\nDie drei Teilbilanzen:\n\n| Teilbilanz | Was sie erfasst |\n|---|---|\n| **Leistungsbilanz** | Waren, Dienstleistungen, Einkommen (Löhne, Zinsen, Gewinne), laufende Übertragungen (z. B. Geld für Lebensmittel) |\n| **Vermögensänderungsbilanz** | z. B. Zuschüsse für Bauten oder Maschinen |\n| **Kapitalbilanz** | Guthaben, Kredite, Aktien |\n\nJetzt bist du dran.\n\n### Ein Jahr in Sandrien\n\nIm Modellland Sandrien gab es in einem Jahr nur diese fünf Vorgänge mit dem Ausland. Wenn nichts anderes dabeisteht, wird über Guthaben bezahlt, die Sandrien bei ausländischen Banken hat.\n\n| Nummer | Vorgang | Millionen Euro |\n|---|---|---|\n| 1 | Gäste aus dem Ausland bezahlen Hotels in Sandrien. | 40 |\n| 2 | Sandrien importiert Medikamente. Es muss sie erst im nächsten Jahr bezahlen. | 55 |\n| 3 | Sandrien zahlt Zinsen an ausländische Banken. | 8 |\n| 4 | Ein ausländischer Fonds gibt einen Zuschuss für den Bau eines Hafens. | 10 |\n| 5 | Sandrien zahlt einen alten Kredit an eine ausländische Bank zurück. | 15 |\n\nDie Leistungs- und die Vermögensänderungsbilanz erfassen die Vorgänge, sobald sie stattfinden. Exporte sowie Einkommen und Übertragungen aus dem Ausland zählen positiv. Importe sowie Einkommen und Übertragungen ans Ausland zählen negativ. In der Kapitalbilanz steht ein Plus, wenn die Geschäfte die Nettoforderungen (Forderungen minus Verbindlichkeiten) erhöhen.\n\n**a)** Gib zu jedem Vorgang Buchung und Gegenbuchung an, jeweils mit Teilbilanz, Vorzeichen und Betrag.\n\n**b)** Berechne die drei Salden und prüfe, ob die Rechnung aufgeht. Deute den Saldo der Kapitalbilanz in einem Satz. Erkläre außerdem kurz, warum die Rechnung aufgehen muss.\n\n**c)** Alma sagt: „Die Rückzahlung des Kredits ist eine Ausgabe. Also macht sie den Saldo der Leistungsbilanz um 15 Millionen Euro kleiner.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Im nächsten Jahr hat die Leistungsbilanz den Saldo −12 Millionen Euro und die Kapitalbilanz den Saldo +3 Millionen Euro. Berechne den Saldo der Vermögensänderungsbilanz und nenne einen Vorgang, der dazu passt.\n\nDu kannst auch erst nur a) schicken. Wenn etwas unklar ist, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n\n| Nr. | Buchung | Gegenbuchung |\n|---|---|---|\n| 1 | Leistungsbilanz +40 (Export einer Dienstleistung) | Kapitalbilanz +40 (Guthaben steigt) |\n| 2 | Leistungsbilanz −55 (Import) | Kapitalbilanz −55 (Verbindlichkeit entsteht, weil erst später bezahlt wird) |\n| 3 | Leistungsbilanz −8 (Zinsen ans Ausland) | Kapitalbilanz −8 (Guthaben sinkt) |\n| 4 | Vermögensänderungsbilanz +10 (Zuschuss für Hafen) | Kapitalbilanz +10 (Guthaben steigt) |\n| 5 | Kapitalbilanz +15 (Verbindlichkeit sinkt) | Kapitalbilanz −15 (Guthaben sinkt) |\n\n**b)**\n- Leistungsbilanz: 40 − 55 − 8 = **−23**\n- Vermögensänderungsbilanz: **+10**\n- Kapitalbilanz: 40 − 55 − 8 + 10 + 15 − 15 = **−13**\n\nProbe: −23 + 10 = −13, die Rechnung geht auf.\n\nDeutung: Die Nettoforderungen von Sandrien gegenüber dem Ausland sind in diesem Jahr um 13 Millionen Euro gesunken.\n\nDie Rechnung muss aufgehen, weil jeder Vorgang doppelt gebucht wird: Zu jeder Leistung oder Übertragung gehört eine gleich große Änderung bei Forderungen oder Verbindlichkeiten. Deshalb gilt immer: Leistungsbilanz + Vermögensänderungsbilanz = Kapitalbilanz. Einzelne Teilbilanzen können trotzdem einen Überschuss oder ein Defizit haben.\n\n**c)** Alma verwechselt eine Zahlung mit einem Vorgang in der Leistungsbilanz. Bei der Rückzahlung wird keine Ware oder Dienstleistung gekauft und auch kein Einkommen gezahlt. Sandrien hat danach 15 Millionen weniger Guthaben, aber auch 15 Millionen weniger Schulden. Beides steht in der Kapitalbilanz und hebt sich auf. Nur die Zinsen für den Kredit würden die Leistungsbilanz kleiner machen.\n\n**d)** −12 + V = +3, also V = 3 + 12 = **+15 Millionen Euro**.\nProbe: −12 + 15 = 3.\nPassender Vorgang: Sandrien bekommt aus dem Ausland einen Zuschuss von 15 Millionen Euro für den Bau einer Brücke.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, a) bis d).** Das Lernziel **„Die Teilbilanzen der Zahlungsbilanz lesen“** ist damit gemeistert und gespeichert.\n\n- **Buchungen:** Du hast alle fünf Vorgänge mit Buchung und Gegenbuchung richtig zugeordnet. Auch die beiden kniffligen stimmen: der Import auf Kredit (2) und die Rückzahlung (5).\n- **Salden:** −23, +10 und −13 sind korrekt, ebenso deine Deutung. Du hast auch gut begründet, warum die Rechnung trotz Defizit in der Leistungsbilanz aufgeht.\n- **Almas Denkfehler:** Du trennst sauber zwischen der Tilgung, die nur die Kapitalbilanz berührt, und den Zinsen, die in die Leistungsbilanz gehören.\n- **Rückwärtsrechnung:** +15 Millionen Euro mit einem passenden Beispiel.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt das Thema „Leistungsbilanz und außenwirtschaftliches Gleichgewicht interpretieren“.\n\n**Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zur Zahlungsbilanz?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a3ff6626-19b6-57f5-82f2-d3aa1848efad",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Lernziel zu den Teilbilanzen ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit **„Lernen starten“**. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In diesem Halbjahr (Q3) ist **1 Lernkarte** fällig. Bearbeite sie in der Kartenansicht und sag mir danach Bescheid, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7cbcca15-e93b-57ce-8f14-ffd1a557e288"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "economics-q3",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Leistungsbilanz und außenwirtschaftliches Gleichgewicht interpretieren\n\nZwei Modellländer, Nordau und Sudria, bauen beide Pumpen:\n\n| | Nordau | Sudria |\n|---|---|---|\n| Lohnkosten je Stunde | 40 Euro | 30 Euro |\n| Pumpen je Stunde | 2 | 1 |\n| Fachkräfte und Häfen | gut ausgebildet, schnell | nicht |\n\nNordau hat seit zehn Jahren jedes Jahr einen **Leistungsbilanzüberschuss**, Sudria ein **Defizit**: Sudrias Ausgaben in der Leistungsbilanz sind also höher als seine Einnahmen.\n\n**Was ist deine erste Idee:** Wie kann es zu diesem dauerhaften Unterschied kommen, obwohl Nordau die höheren Stundenlöhne hat? Und für wen könnte das zum Problem werden?\n\nEine Vermutung reicht völlig. Wenn das Thema neu für dich ist, erkläre ich es dir auch zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7cbcca15-e93b-57ce-8f14-ffd1a557e288"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nordau schafft doppelt so viele Pumpen pro Stunde, also kostet eine Pumpe an Lohn nur 20 Euro statt 30 Euro wie in Sudria, deshalb verkauft Nordau mehr ins Ausland. Zum Problem werden könnte das für Sudria, weil es sich dafür immer weiter verschulden muss und dort Jobs verloren gehen, vielleicht aber auch für Nordau, falls Sudria die Schulden irgendwann nicht zurückzahlen kann.",
+   "coach": [
+    "Das ist eine gute Erklärung. Du hast richtig von den Stundenlöhnen auf die **Lohnkosten je Pumpe** umgerechnet (20 statt 30 Euro) und Risiken für beide Länder gesehen, auch für das Überschussland.\n\nEine Ergänzung: Niedrigere Lohnkosten je Stück helfen beim Verkauf nur, wenn andere Kosten den Vorteil nicht aufzehren und der Betrieb ihn über Preis oder Qualität an die Kunden weitergeben kann.\n\nJetzt probierst du es selbst an einem neuen Fall. Du kannst die Teile auch nacheinander beantworten.\n\n### Lampen aus Elvara\n\nZwei Modellländer stellen gleich gute Lampen her und verkaufen sie auch ins Ausland.\n\n| | Elvara | Arkon |\n|---|---|---|\n| Lohnkosten je Stunde | 36 Euro | 24 Euro |\n| Lampen je Stunde | 3 | 1,5 |\n| Stromversorgung | zuverlässig | fällt oft aus |\n| Saldo der Leistungsbilanz in jedem der letzten acht Jahre | +6 Milliarden Euro | −6 Milliarden Euro |\n\nVor diesen acht Jahren hatte keines der beiden Länder Forderungen oder Schulden gegenüber dem Ausland. Arkon bezahlt jedes Defizit ganz mit neuen Krediten aus Elvara und hat davon noch nichts zurückgezahlt. Nettoschulden sind Schulden minus Forderungen. Die Vermögensänderungsbilanz ist in beiden Ländern in jedem Jahr null. Elvara verkauft seine Lampen vor allem nach Arkon.\n\n**a)** Berechne für beide Länder die Lohnkosten je Lampe. Erkläre dann in einer Wirkungskette, wie die Stromversorgung zu Elvaras Überschuss beitragen kann.\n\n**b)** Berechne Arkons Nettoschulden nach acht Jahren. Berechne auch die Zinsen, die Arkon danach für ein Jahr zahlt, wenn für alle Kredite ein Zinssatz von 5 % gilt. Leite je ein mögliches Problem für Arkon und für Elvara ab.\n\n**c)** Ein Berater sagt: „In Arkon sind die Lohnkosten je Stunde niedriger. Also muss Arkon beim Preis im Vorteil sein.“ Finde den Denkfehler. Berechne, wie viele Lampen je Stunde Arkon bei unveränderten Lohnkosten je Stunde herstellen müsste, um Elvaras Lohnkosten je Lampe zu erreichen.\n\n**d)** Jetzt rückwärts: Einige Jahre später ist Arkons Defizit verschwunden, weil seine Exporte stark gestiegen sind. Erschließe, wofür Arkon die Kredite aus dem Ausland verwendet haben könnte. Erkläre, warum dieselben Schulden bei einer anderen Verwendung gefährlicher gewesen wären.\n\n**Zusatzfrage:** Warum kann sich ein solcher Vorsprung über viele Jahre halten?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Lohnkosten je Lampe = Stundenlohn : Lampen je Stunde\n- Elvara: 36 € : 3 = **12 €**\n- Arkon: 24 € : 1,5 = **16 €**\n\nWirkungskette: Strom ist zuverlässig → kaum Produktionsausfälle → mehr Lampen je Arbeitsstunde und pünktliche Lieferung → niedrigere Kosten je Lampe → günstigerer Preis oder verlässlicheres Angebot → mehr Exporte nach Arkon → Überschuss in der Leistungsbilanz.\n\n**b)** Nettoschulden: 8 · 6 Mrd. € = **48 Mrd. €** (vorher null, nichts zurückgezahlt)\nZinsen für ein Jahr: 48 Mrd. € · 0,05 = **2,4 Mrd. €**\n\n- Problem für Arkon: Die Zinsen fließen ins Ausland und zählen als Ausgabe in der Leistungsbilanz (Primäreinkommen). Das Defizit wird dadurch noch größer, wenn sich sonst nichts ändert, und vielleicht muss Arkon neue Kredite für die Zinsen aufnehmen.\n- Problem für Elvara: Wenn Arkon nicht zahlen kann, verliert Elvara Geld. Außerdem brechen dann die Lampenexporte ein, weil Arkon der Hauptkunde ist.\n\n**c)** Der Denkfehler: Der Berater schaut nur auf den Lohn je Stunde und nicht darauf, wie viel in der Stunde hergestellt wird.\n24 € : x = 12 € → x = **2 Lampen je Stunde** (statt 1,5)\nProbe: 24 : 2 = 12, passt.\n\n**d)** Arkon hat die Kredite wahrscheinlich investiert, z. B. in eine stabile Stromversorgung, neue Maschinen oder Ausbildung. Dadurch stieg die Produktivität, die Lampen wurden günstiger und die Exporte nahmen zu. Wäre das Geld in den Konsum geflossen, wären die Schulden und Zinsen genauso hoch, aber es gäbe keine zusätzlichen Einnahmen, mit denen man sie bezahlen könnte.\nDie Schulden sind durch das verschwundene Defizit allein aber noch nicht weg. Zum Abbauen bräuchte Arkon Überschüsse.\n\n**Zusatzfrage:** Ich denke, der Vorsprung verstärkt sich selbst: Elvara verdient mehr durch die Exporte und kann wieder in Technik und Ausbildung investieren. Arkon hat wegen der Zinsen weniger Geld dafür, und ein Stromnetz baut man auch nicht in ein, zwei Jahren.",
+   "coach": [
+    "**Sehr gut, das Lernziel „Leistungsbilanz und außenwirtschaftliches Gleichgewicht interpretieren“ ist aus meiner Sicht gemeistert und gespeichert.** 🎉\n\n- **a)** Beide Lohnkosten stimmen, und deine Wirkungskette führt nachvollziehbar von der Stromversorgung bis zum Überschuss.\n- **b)** 48 Mrd. € Nettoschulden und 2,4 Mrd. € Zinsen sind richtig. Du hast erkannt, dass die Zinsen das Defizit weiter vergrößern können und dass auch Elvara ein Risiko trägt.\n- **c)** Du hast den Denkfehler getroffen: Es zählt der Lohn im Verhältnis zur Leistung. 2 Lampen je Stunde sind richtig.\n- **d)** Du unterscheidest klar zwischen Investition und Konsum. Stark ist dein Zusatz, dass ein verschwundenes Defizit noch keine Schulden abbaut.\n- **Zusatzfrage:** Die Selbstverstärkung und die lange Bauzeit für Infrastruktur erklären gut, warum ein Vorsprung anhalten kann.\n\nAls Nächstes steht die Prüfungsaufgabe **„Merland, Tarsen und das Geld dazwischen“** an (12 Punkte). Du bearbeitest sie allein und gibst einmal alles zusammen ab, die Rückmeldung kommt danach.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8a453b6b-4f28-54bc-8614-4ec8d5384a85",
+      "savedMastery": 1,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3b1b74bd-6595-5929-af98-2c324f4fd41b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b1b74bd-6595-5929-af98-2c324f4fd41b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 10.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Merland, Tarsen und das Geld dazwischen\n\nDas ist eine Prüfungsaufgabe mit **12 Punkten**. Bearbeite sie allein und gib **alle Teile A bis D zusammen** ab.\n\n---\n\nAlle Länder und Zahlen sind erfundene Modelldaten.\n\n### Material: Merlands Jahr\n\nIm letzten Jahr gab es in Merland nur diese acht Vorgänge mit dem Ausland. Wenn nichts anderes dabeisteht, wird über Guthaben bezahlt, die Merland bei ausländischen Banken hat.\n\n| Nummer | Vorgang | Milliarden Euro |\n|---|---|---|\n| 1 | Merland exportiert Medizingeräte. | 90 |\n| 2 | Merland importiert Erdgas und Lebensmittel. Die Ware gehört bereits den Käufern in Merland. Von ihren Guthaben haben sie bisher erst 44 Milliarden Euro dafür bezahlt. | 64 |\n| 3 | Ausländische Reedereien befördern Waren für Merland und werden dafür bezahlt. | 8 |\n| 4 | Tarsen zahlt Zinsen für Kredite an Banken in Merland. | 4 |\n| 5 | Merland spendet einer Hilfsorganisation im Ausland Geld, damit sie Lebensmittel verteilen kann. Eine Gegenleistung gibt es nicht. | 9 |\n| 6 | Merland schenkt einem Nachbarland Geld für den Bau einer Bahnstrecke. | 5 |\n| 7 | Eine Versicherung in Merland kauft Aktien ausländischer Firmen. | 15 |\n| 8 | Ein Betrieb in Merland leiht sich Geld bei einer ausländischen Bank. Am Jahresende liegt es noch auf seinem Konto bei dieser Bank. | 12 |\n\nDie Leistungs- und die Vermögensänderungsbilanz erfassen die Vorgänge, sobald sie stattfinden. Eine spätere Zahlung wird getrennt in der Kapitalbilanz gebucht. Exporte sowie Einkommen und Übertragungen aus dem Ausland zählen positiv. Importe sowie Einkommen und Übertragungen ans Ausland zählen negativ. In der Kapitalbilanz steht ein Plus für Buchungen, die Merlands Nettoforderungen erhöhen, und ein Minus für Buchungen, die sie senken. Nettoforderungen sind Forderungen minus Verbindlichkeiten, jeweils gegenüber dem Ausland. Zu den Verbindlichkeiten zählen auch Aktien inländischer Firmen in ausländischem Besitz.\n\n### Material: Zehn Jahre Handel\n\nIn den zehn Jahren davor hatte Merland jedes Jahr einen Leistungsbilanzüberschuss und Tarsen jedes Jahr ein Defizit. Beide Länder stellen gleich gute Medizingeräte her.\n\n| | Merland vor zehn Jahren | Merland heute | Tarsen vor zehn Jahren | Tarsen heute |\n|---|---|---|---|---|\n| Lohnkosten je Stunde in Euro | 30 | 42 | 20 | 27 |\n| Geräte je Stunde | 2 | 3,5 | 1,25 | 1,5 |\n\n- Merland hat vor zehn Jahren begonnen, neue Berufsschulen zu bauen. Dort lernen Fachkräfte, moderne Maschinen zu bedienen. In Tarsen wurden Berufsschulen geschlossen.\n- Die Mieten für Fabrikhallen sind in Merland höher als in Tarsen.\n- Einen Teil seiner Defizite hat Tarsen mit Krediten von Banken in Merland bezahlt. Tarsen schuldet ihnen heute 80 Milliarden Euro. Mit dem Geld hat Tarsen vor allem Konsumgüter gekauft.\n- Jeder dritte Arbeitsplatz in Merlands Industrie hängt an Verkäufen nach Tarsen.\n- In Merland sind viele Brücken gesperrt, weil im Inland seit Jahren wenig investiert wird.\n\n### Aufgaben\n\n**A.** Gib für die Vorgänge 1 und 3 bis 6 Buchung und Gegenbuchung an. Nenne jeweils Teilbilanz, Vorzeichen und Betrag. Erschließe bei Vorgang 2, was sich in der Kapitalbilanz außer dem Guthaben noch ändert und um welchen Betrag. Begründe, mit welchem Betrag dieser Import in der Leistungsbilanz steht. Berechne dann den Saldo der Leistungsbilanz und den Saldo der Vermögensänderungsbilanz.\n\n**B.** In einer Zeitung stehen zwei Behauptungen:\n- Erste Behauptung: „Vorgang 7 macht den Saldo der Leistungsbilanz um 15 Milliarden Euro kleiner. Vorgang 8 macht ihn um 12 Milliarden Euro größer, denn da kommt Geld herein.“\n- Zweite Behauptung: „Die Zahlungsbilanz ist immer ausgeglichen. Also kann kein Land in der Leistungsbilanz einen Überschuss haben, und Nettoforderungen ändern sich nie.“\n\nBeurteile beide Behauptungen. Benutze für die erste die Buchung und die Gegenbuchung der beiden Vorgänge. Erkläre bei der zweiten, was „ausgeglichen“ wirklich bedeutet. Berechne außerdem, um wie viel sich Merlands Nettoforderungen durch alle acht Vorgänge zusammen ändern.\n\n**C.** Merlands Lohnkosten je Stunde sind stärker gestiegen als Tarsens. Trotzdem kaufen Kunden in vielen Ländern heute mehr Geräte aus Merland als vor zehn Jahren, und Merland nimmt mit diesen Exporten auch mehr ein. Berechne für beide Länder die Lohnkosten je Gerät vor zehn Jahren und heute. Erschließe aus dem Material, welcher Standortfaktor die Entwicklung in Merland erklären kann. Zeige in mindestens drei begründeten Schritten, wie dieser Faktor zum Überschuss beitragen kann. Erkläre dabei, unter welcher Bedingung niedrigere Lohnkosten je Gerät günstigere Angebote ermöglichen und wann die Exporterlöse trotz niedrigerer Preise steigen. Beziehe die beobachteten Exporterlöse ein. Nenne einen Grund, warum der Vorteil über Jahre anhalten kann.\n\n**D.** Eine Abgeordnete in Merland sagt: „Zehn Jahre Überschuss sind zehn Jahre Gewinn. Risiken trägt nur Tarsen.“ Beurteile diese Aussage. Leite dazu für jedes Land ein mögliches Problem ab. Stütze dich jeweils auf eine Angabe aus dem Material und erkläre, wie sie mit dem Risiko zusammenhängt. Nenne außerdem einen möglichen Vorteil für Merland, wenn mit dem Überschuss neue Forderungen an das Ausland entstehen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3b1b74bd-6595-5929-af98-2c324f4fd41b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\nDie Buchungen (LB = Leistungsbilanz, KB = Kapitalbilanz):\n\n| Nr. | Buchung | Gegenbuchung |\n|---|---|---|\n| 1 | LB, Warenhandel: +90 | KB, Guthaben: +90 |\n| 3 | LB, Dienstleistungen: −8 | KB, Guthaben: −8 |\n| 4 | LB, Primäreinkommen: +4 | KB, Guthaben: +4 |\n| 5 | LB, Sekundäreinkommen: −9 | KB, Guthaben: −9 |\n| 6 | Vermögensänderungsbilanz: −5 | KB, Guthaben: −5 |\n\nVorgang 2: Bezahlt sind erst 44 Mrd. €. Für den Rest entstehen **Verbindlichkeiten** gegenüber den ausländischen Lieferanten von 64 − 44 = 20 Mrd. €. In der KB steht also −44 (Guthaben sinken) und −20 (Verbindlichkeiten steigen). In der LB steht der Import mit **−64**, weil die Ware schon den Käufern gehört und der Vorgang zählt, sobald er stattfindet, nicht erst bei der Zahlung.\n\nSaldo LB: 90 − 64 − 8 + 4 − 9 = **+13 Mrd. €**\nSaldo Vermögensänderungsbilanz: **−5 Mrd. €**\n\n**B.**\n\nErste Behauptung: Sie ist falsch.\n- Vorgang 7: KB, Aktien +15 (Forderung entsteht), KB, Guthaben −15.\n- Vorgang 8: KB, Guthaben +12, KB, Verbindlichkeit gegenüber der Bank −12.\n\nBeide Buchungen stehen jeweils in der KB und heben sich auf. Der LB-Saldo ändert sich nicht. Dass Geld \"hereinkommt\", ist kein Einkommen, denn der Betrieb muss es zurückzahlen.\n\nZweite Behauptung: Auch falsch. \"Ausgeglichen\" heißt nur, dass jeder Vorgang doppelt gebucht wird und deshalb gilt: LB-Saldo + Saldo der Vermögensänderungsbilanz = KB-Saldo (ohne statistische Fehler). Die einzelnen Teilbilanzen können trotzdem Überschüsse haben, und dann ändern sich die Nettoforderungen.\n\nÄnderung der Nettoforderungen: 13 − 5 = **+8 Mrd. €**\nProbe über die KB: 90 − 64 − 8 + 4 − 9 − 5 + 0 + 0 = 8, passt.\n\n**C.**\n\nLohnkosten je Gerät = Stundenlohn : Geräte je Stunde\n\n| | vor zehn Jahren | heute |\n|---|---|---|\n| Merland | 30 : 2 = 15 € | 42 : 3,5 = 12 € |\n| Tarsen | 20 : 1,25 = 16 € | 27 : 1,5 = 18 € |\n\nStandortfaktor: die **Qualifikation der Fachkräfte** durch die neuen Berufsschulen.\n\nWirkungskette:\n1. Die Fachkräfte lernen, moderne Maschinen zu bedienen, also schaffen sie mehr Geräte je Stunde (2 → 3,5).\n2. Die Produktivität steigt um 75 %, der Lohn nur um 40 %, also sinken die Lohnkosten je Gerät von 15 auf 12 €.\n3. Wenn die höheren Hallenmieten und andere Kosten den Vorteil nicht aufzehren und die Betriebe ihn an die Kunden weitergeben, können sie günstiger anbieten.\n4. Die Kunden kaufen mehr. Die Erlöse steigen trotz niedrigerem Preis nur, wenn die verkaufte Menge prozentual stärker steigt, als der Preis sinkt.\n5. Laut Aufgabe werden mehr Geräte verkauft und auch mehr eingenommen. Bei unveränderten Importen und anderen Posten erhöht das den LB-Überschuss.\n\nDauer: Berufsschulen aufzubauen und Fachkräfte auszubilden dauert Jahre. Tarsen hat sogar Schulen geschlossen und kann deshalb nicht schnell aufholen.\n\n**D.**\n\nDie Aussage stimmt so nicht. Ein Überschuss ist kein Gewinn wie bei einer Firma. Er heißt nur, dass (hier zusammen mit der Vermögensänderungsbilanz gerechnet) Forderungen ans Ausland aufgebaut werden, und die können ausfallen. Risiken tragen beide.\n\n- **Merland:** Tarsen schuldet den Banken 80 Mrd. € und hat damit vor allem Konsumgüter gekauft. Daraus entstehen keine zusätzlichen Einnahmen zum Zurückzahlen, also können die Kredite ausfallen. Außerdem hängt jeder dritte Industriearbeitsplatz an Tarsen: Muss Tarsen sparen, sind diese Jobs in Gefahr.\n- **Tarsen:** Die Kredite flossen in den Konsum, trotzdem fallen Zinsen und Rückzahlung an. Dieses Geld fehlt dann für Investitionen wie Berufsschulen, und bekommt Tarsen keine neuen Kredite mehr, muss es stark sparen.\n\nMöglicher Vorteil für Merland: Neue Forderungen können Zinsen oder Dividenden bringen (wie die 4 Mrd. € in Vorgang 4), und Merland hat eine Reserve für später. Sicher ist das aber nicht. Die gesperrten Brücken zeigen auch, dass ein Teil des Geldes vielleicht besser im Inland investiert worden wäre.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten 🎉\n\nBestanden (nötig waren 10 Punkte). Aus meiner Sicht ist **„Merland, Tarsen und das Geld dazwischen“** damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Buchungen | 3 / 3 | Alle fünf Buchungspaare stimmen. Du hast Spende und Bahnzuschuss richtig getrennt, den Import mit −64 samt 20 Mrd. € neuen Verbindlichkeiten gebucht und beide Salden korrekt berechnet (+13 und −5). |\n| **B** Behauptungen | 3 / 3 | Beide Behauptungen hast du mit den Gegenbuchungen widerlegt, „ausgeglichen“ richtig erklärt und den Anstieg der Nettoforderungen um 8 Mrd. € bestimmt. |\n| **C** Wettbewerbsfähigkeit | 3 / 3 | Die Lohnkosten je Gerät stimmen, die Wirkungskette ist lückenlos, und du hast die Bedingungen für günstigere Angebote und höhere Erlöse genau genannt. |\n| **D** Urteil | 3 / 3 | Du hast für beide Länder ein Risiko mit Angaben aus dem Material begründet und einen Vorteil vorsichtig formuliert. |\n\n### Vergleich mit der Musterlösung\n\nInhaltlich deckt sich deine Lösung mit ihr. Zwei Punkte daraus können dein Bild ergänzen:\n\n- **Zu D, Tarsen:** Die Musterlösung nutzt die 4 Mrd. € Zinsen aus Vorgang 4 auch als Beleg für Tarsens Belastung: Sie drücken Tarsens Leistungsbilanz. Du hattest die Zinsen allgemein genannt und die 4 Mrd. € als Vorteil für Merland verwendet. Beides sind zwei Seiten derselben Zahlung.\n- **Zu D, Arbeitsplätze:** Exportaufträge können Stellen auch dann sichern, wenn die Leistungsbilanz ausgeglichen ist. Der Nutzen des Exports hängt also nicht am Überschuss.\n\nAls Nächstes käme das Lernziel **„Internationale wirtschaftliche Verflechtung Deutschlands beurteilen“**.\n\n**Passt es, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3b1b74bd-6595-5929-af98-2c324f4fd41b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3b1b74bd-6595-5929-af98-2c324f4fd41b",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3b1b74bd-6595-5929-af98-2c324f4fd41b",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7cbcca15-e93b-57ce-8f14-ffd1a557e288",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 16.5
+   }
+  }
+ ]
+}

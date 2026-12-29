@@ -1,0 +1,1009 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "06f29cbe-3a92-52cb-8aa1-50f4a2e9596d",
+ "label": "saving-and-investing",
+ "title": "Sparen und anlegen",
+ "taskId": "8af908ef-72d2-56c3-b4db-737a07c11b6e",
+ "contentSha256": "sha256:5a213600d05981557433c3d43148cc956ebaa09d56e2b6613bd2679b39f9d064",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 177,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/manual/walk-manual-transcript-177.json",
+   "finalSha256": "sha256:b2d0fffea3147f0d47d2b58ac9929cf2799346d9e6466af22f2072212d2559f8",
+   "sha256": "sha256:25dab4a60b2eb46a06054467699c891913d0b86ec406e3e608e1d610e9e62ed0",
+   "bytes": 612573,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 60,
+   "firstGoalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 59
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+     "completed": true,
+     "turn": 62,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "047ce369-b605-5cc6-8363-c5d288f5e938",
+     "completed": true,
+     "turn": 68,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 65,
+   "conversation": 11,
+   "stoppedAtGoalId": "047ce369-b605-5cc6-8363-c5d288f5e938",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 66,
+   "newLearningSession": true,
+   "resumedAtGoalId": "047ce369-b605-5cc6-8363-c5d288f5e938",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8af908ef-72d2-56c3-b4db-737a07c11b6e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d8d572905f10c2a68d33a078a16511f6cc9f8e58d3adf8798a57bc85f155ac3d",
+    "rubricRevision": "sha256:fc12f48db8faf3ab498d956f75c33b9740275c1383f18b0433ccc7dd4af81c9f",
+    "fingerprint": "sha256:a17e8f7cedb719a562b2fb149ac50c6a02bf8fe500ef808f47d065ae66fd8f5d",
+    "passedAt": "2026-12-28T21:30:54.008205Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 69,
+   "taskCoverage": 1,
+   "handedInTurn": 70,
+   "evaluatedInTurn": 70,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 70,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 70,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d8d572905f10c2a68d33a078a16511f6cc9f8e58d3adf8798a57bc85f155ac3d",
+    "rubricRevision": "sha256:fc12f48db8faf3ab498d956f75c33b9740275c1383f18b0433ccc7dd4af81c9f",
+    "fingerprint": "sha256:a17e8f7cedb719a562b2fb149ac50c6a02bf8fe500ef808f47d065ae66fd8f5d",
+    "passedAt": "2026-12-28T21:30:54.008205Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+   "toTitle": "Risiken einschätzen und Versicherungen auswählen",
+   "to": {
+    "block": "protecting-against-financial-risks",
+    "unitId": "2158f533-d225-5664-a94c-04954a73538e"
+   },
+   "turn": 71,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 59,
+   "goalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 64,
+   "goalId": "047ce369-b605-5cc6-8363-c5d288f5e938",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 69,
+   "goalId": "8af908ef-72d2-56c3-b4db-737a07c11b6e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 71,
+   "goalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:28:43.884Z",
+   "endedAt": "2026-12-28T21:29:35.854Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:29:36.446Z",
+   "endedAt": "2026-12-28T21:31:09.049Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "18c41f02-758b-5fb1-89e7-18ebe2c0a951": "Geldanlagen nach Sicherheit, Verfügbarkeit und Ertrag vergleichen",
+  "047ce369-b605-5cc6-8363-c5d288f5e938": "Eine Geldanlage mit Blick auf den Geldwert beurteilen",
+  "8af908ef-72d2-56c3-b4db-737a07c11b6e": "Der Jugendzirkus legt sein Geld an",
+  "9e9c1f94-4f3f-5182-8a94-82f3e038991b": "Risiken einschätzen und Versicherungen auswählen",
+  "ac31cdc4-d88e-55fd-8b72-d1dc2ca3f97f": "Lernkarten - Haushalt, Geldanlage und Beruf",
+  "1153a5a3-89b7-567b-8b8f-0128a91cde41": "Kreditarten und Kreditsicherheiten vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.5384,
+  "learnerUsd": 0.1013,
+  "totalUsd": 0.6397
+ },
+ "startedAt": "2026-12-28T21:28:43.884Z",
+ "finishedAt": "2026-12-28T21:31:09.049Z",
+ "transcript": [
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geldanlagen nach Sicherheit, Verfügbarkeit und Ertrag vergleichen\n\nEben ging es darum, Geld für die Waschmaschine zurückzulegen. Jetzt fragen wir, **wo** gespartes Geld am besten liegt. Dabei helfen drei Fragen:\n\n- **Sicherheit:** Bekomme ich mein Geld vollständig zurück?\n- **Verfügbarkeit:** Wie schnell komme ich daran?\n- **Ertrag:** Was bringt es mir?\n\n**Ein Fall zum Einstieg:** Selma (16) hat 800 € gespart. In genau zwei Jahren will sie damit Fahrstunden bezahlen. Das Angebot ist erfunden:\n\n| Anlage | Ertrag | Verfügbarkeit | Sicherheit |\n|---|---|---|---|\n| Tagesgeld | 1 % Zinsen pro Jahr | jeden Tag | hoch |\n| Festgeld | 2,5 % Zinsen pro Jahr | erst nach zwei Jahren | hoch |\n| Aktienfonds | schwankt | fast jeden Werktag | Verlust möglich |\n\n**Welche Anlage würdest du Selma empfehlen, und warum? Wie viel Geld hätte sie damit nach zwei Jahren?**\n\nSchreib deine erste Idee mit Rechenweg. Wenn dir das Zinsrechnen oder eine der Anlagen neu ist, sag Bescheid, dann erkläre ich es zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e9c1f94-4f3f-5182-8a94-82f3e038991b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geldanlagen nach Sicherheit, Verfügbarkeit und Ertrag vergleichen\n\nDie Frage dahinter: Wohin mit dem Gesparten, damit es zu dem passt, was du damit vorhast?\n\nSelma (16) hat 800 € gespart. In **genau zwei Jahren** will sie damit Fahrstunden bezahlen. Sie hat drei (erfundene) Angebote:\n\n| Anlage | Ertrag | Verfügbarkeit | Sicherheit |\n|---|---|---|---|\n| Tagesgeld | 1 % pro Jahr | jeden Tag | hoch |\n| Festgeld | 2,5 % pro Jahr | erst nach zwei Jahren | hoch |\n| Aktienfonds | schwankt | fast jeden Werktag | Verlust möglich |\n\n**Was würdest du Selma raten, und warum?** Eine erste Vermutung reicht.\n\nWenn dir Begriffe wie Festgeld oder Aktienfonds oder die Zinsrechnung noch neu sind, erkläre ich sie dir zuerst. Und falls du zu diesem Thema schon etwas gelöst hast, sag mir kurz, was: Frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e9c1f94-4f3f-5182-8a94-82f3e038991b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Selma zum Festgeld raten: Sie braucht das Geld erst genau in zwei Jahren, also stört es nicht, dass sie vorher nicht rankommt, und es bringt mehr Zinsen als das Tagesgeld bei hoher Sicherheit. Den Aktienfonds würde ich nicht nehmen, weil er gerade dann im Minus sein könnte, wenn sie die Fahrstunden bezahlen muss.",
+   "coach": [
+    "Das passt. Du hast mit Zeitpunkt, Verfügbarkeit, Zinsen und Sicherheit begründet, und dein Argument gegen den Fonds trifft den Kern: Entscheidend ist, was er **an dem Tag** wert ist, an dem Selma das Geld braucht.\n\nJetzt geht es ums Rechnen, mit einem neuen Fall.\n\nAmira (15) hat 1.200 € gespart. In genau einem Jahr muss sie davon einen Schüleraustausch bezahlen, der 1.200 € kostet. Vorher braucht sie das Geld nicht. Ihre (erfundenen) Angebote:\n\n| Anlage | Ertrag | Verfügbarkeit | Sicherheit |\n|---|---|---|---|\n| Tagesgeld | 0,5 % Zinsen für das ganze Modelljahr | jeden Tag | durch die Einlagensicherung geschützt |\n| Festgeld | 3 % Zinsen pro Jahr | erst nach einem Jahr | durch die Einlagensicherung geschützt |\n| Aktienfonds | letztes Jahr 12 % Gewinn, schwankt | Verkauf an jedem Werktag | Verlust möglich |\n\n**a)** Wie viele Euro Zinsen bekommt Amira nach einem Jahr beim Tagesgeld und beim Festgeld?\n\n**b)** Ihr Cousin sagt: „Nimm den Fonds. Der bringt 12 %. Dann hast du in einem Jahr 1.344 €.“ Wo liegt der Denkfehler? Zeig mit einem eigenen Zahlenbeispiel, was stattdessen passieren kann.\n\n**c)** Bo hatte ein Jahr lang 400 € bei einer Bank angelegt. Er bekam 6 € Zinsen und konnte jeden Tag an sein Geld.\n- Wie hoch war der Zinssatz?\n- Welche der drei Anlagearten passt zu dieser Beschreibung?\n- Beschreibe eine Lage, in der Bos Wahl besser war als ein Festgeld mit 3 %.\n\nSchreib deine Rechenwege kurz dazu. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Tagesgeld: 1.200 € · 0,005 = **6 €**\n- Festgeld: 1.200 € · 0,03 = **36 €**\n\nKurze Probe: 1 % von 1.200 € sind 12 €, die Hälfte davon ist 6 € und das Dreifache 36 €. Passt.\n\n**b)** Die 12 % sind der Gewinn vom **letzten** Jahr und nicht für das nächste versprochen. Die 1.344 € wären zwar richtig gerechnet (1.200 € · 1,12), aber nur, wenn es wieder genauso läuft.\n\nBeispiel: Der Fonds verliert 10 %. Dann hat Amira 1.200 € · 0,90 = **1.080 €**. Ihr fehlen 120 € für den Austausch, und weil sie in genau einem Jahr zahlen muss, kann sie nicht warten, bis der Kurs wieder steigt.\n\n**c)**\n- Zinssatz: 6 € / 400 € = 0,015 = **1,5 % pro Jahr** (Probe: 400 € · 0,015 = 6 €)\n- Anlageart: **Tagesgeld**, weil er Zinsen bekommen hat und jeden Tag an sein Geld konnte.\n- Lage: Nach einem halben Jahr geht Bos Fahrrad kaputt, das er für den Schulweg braucht, und er muss sofort die Reparatur bezahlen. Beim Tagesgeld kann er das Geld einfach abheben. Beim Festgeld mit 3 % hätte er zwar 12 € statt 6 € Zinsen bekommen, wäre aber nicht rechtzeitig an sein Geld gekommen.",
+   "coach": [
+    "**Alles richtig. Das Lernziel „Geldanlagen nach Sicherheit, Verfügbarkeit und Ertrag vergleichen“ ist damit gemeistert und gespeichert.**\n\n- **Zinsen:** 6 € und 36 € stimmen, und deine Probe über 1 % ist eine gute Kontrolle.\n- **Denkfehler:** Du hast erkannt, dass 1.344 € richtig gerechnet, aber nicht versprochen sind. Dein Beispiel mit 1.080 € zeigt auch, warum das hier zählt: Amira kann nicht warten.\n- **Rückwärts gerechnet:** 1,5 % und Tagesgeld passen. Beim Fahrrad wird deutlich, wann Verfügbarkeit mehr wert ist als die zusätzlichen 6 € Zinsen.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach käme „Eine Geldanlage mit Blick auf den Geldwert beurteilen“: Was kannst du dir von deinem Geld noch kaufen, wenn die Preise steigen?\n\n**Magst du mit der Lernkarte weitermachen, oder hast du erst noch eine Frage?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "047ce369-b605-5cc6-8363-c5d288f5e938"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt im Kartenfenster bereit. Deck sie dort auf und bewerte selbst, wie gut du sie wusstest.\n\nWenn du fertig bist, schreib wieder „weiter“, dann geht es mit dem Geldwert bei steigenden Preisen los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ac31cdc4-d88e-55fd-8b72-d1dc2ca3f97f",
+      "practiceScopeId": "economics-j8",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Geldanlage mit Blick auf den Geldwert beurteilen\n\nEben hast du verglichen, welche Anlage wie viele Euro bringt. Jetzt geht es darum, was man sich von diesen Euro noch **kaufen** kann.\n\nNele (14) hat 500 €. So viel kostet ein Segelcamp in diesem Sommer. Sie will aber erst nächstes Jahr mitfahren und legt das Geld bis dahin als Festgeld zu 2 % an.\n\nNimm an, die Preise steigen in diesem Jahr im Durchschnitt um 5 % (**Inflationsrate**), und das Camp wird genauso viel teurer.\n\n**Hat Nele durch die Zinsen gewonnen?** Probier es mit einer kurzen Rechnung oder einer ersten Vermutung. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "047ce369-b605-5cc6-8363-c5d288f5e938"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "047ce369-b605-5cc6-8363-c5d288f5e938",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "047ce369-b605-5cc6-8363-c5d288f5e938",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e9c1f94-4f3f-5182-8a94-82f3e038991b"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "047ce369-b605-5cc6-8363-c5d288f5e938",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. „Geldanlagen nach Sicherheit, Verfügbarkeit und Ertrag vergleichen“ hast du heute gemeistert, und das ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "047ce369-b605-5cc6-8363-c5d288f5e938",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Geldanlage mit Blick auf den Geldwert beurteilen\n\n**Die Frage dahinter:** Wenn auf deinem Konto mehr Geld liegt als vorher, kannst du dir dann auch mehr leisten?\n\n**Ein Beispiel:** Nele (14) hat 500 Euro. So viel kostet in diesem Sommer ein Segelcamp. Sie will aber erst nächstes Jahr mitfahren und legt das Geld bis dahin als Festgeld zu 2 % an.\n\nNimm an, die Preise steigen in diesem Jahr um 5 % (die **Inflationsrate**), auch der Preis für das Camp.\n\n**Hat Nele mit ihrer Anlage gewonnen?** Überlege, wie viel Geld sie nach einem Jahr hat und was das Camp dann kostet.\n\nSchreib mir deine Rechnung und dein Urteil, eine erste Idee reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "047ce369-b605-5cc6-8363-c5d288f5e938",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e9c1f94-4f3f-5182-8a94-82f3e038991b"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "047ce369-b605-5cc6-8363-c5d288f5e938",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erste Idee: Nein, sie hat nicht gewonnen.\n\n- Geld nach einem Jahr: 500 € · 1,02 = 510 €\n- Preis fürs Camp: 500 € · 1,05 = 525 €\n- 510 € − 525 € = −15 €\n\nSie hat zwar 10 € mehr auf dem Konto, ihr fehlen aber 15 € fürs Camp. Sie kann sich also weniger leisten als vorher, weil die Preise stärker gestiegen sind (5 %) als ihr Geld (2 %).",
+   "coach": [
+    "Richtig, und gut begründet: Nele hat mehr Euro, aber weniger **Kaufkraft**. Du hast dafür das Geld und den Preis getrennt ausgerechnet und dann verglichen.\n\nBei einer Anlageentscheidung zählen außerdem Sicherheit und Verfügbarkeit, nicht nur der Ertrag. Probier das an einem neuen Fall über zwei Jahre.\n\n### Die Reise nach dem Schulabschluss\n\nLotta (16) hat 1.000 Euro. In zwei Jahren will sie damit nach dem Schulabschluss verreisen. Die Reise kostet heute 1.000 Euro. Lotta überlegt, das Geld für zwei Jahre als Festgeld zu 2 % pro Jahr anzulegen. Die Zinsen kommen am Ende jedes Jahres auf das Konto und bleiben dort. Nimm an, dass alle Preise in jedem der beiden Jahre um 3 % steigen, auch der Preis der Reise. Alle Zahlen sind erfunden.\n\n**a)** Berechne, wie viel Geld Lotta beim Festgeld nach zwei Jahren bekommt und wie viel die Reise dann kostet.\n\n**b)** Berechne, wie viel diese Auszahlung in heutigen Preisen wert ist. Schließe dann rückwärts: Wie hoch müsste der Zinssatz sein, damit die Kaufkraft genau gleich bleibt?\n\n**c)** Lottas Bruder sagt: „Das Festgeld verliert Kaufkraft. Dann kannst du das Geld gleich in der Spardose lassen.“ Finde den Denkfehler und belege deine Antwort mit einer Rechnung.\n\n**d)** Ein Tagesgeld würde 1 % pro Jahr bringen. Nach zwei Jahren wären das 1.020,10 Euro. Lotta überlegt, ob sie vielleicht schon in einem Jahr verreist. Beurteile, welche der beiden Anlagen besser zu ihr passt. Gehe auf Sicherheit, Verfügbarkeit und Kaufkraft ein und sag, was für dich schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "047ce369-b605-5cc6-8363-c5d288f5e938",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.8,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Auszahlung und Reisepreis nach zwei Jahren**\n\n- Festgeld: 1.000 € · 1,02 = 1.020 €, dann 1.020 € · 1,02 = **1.040,40 €**\n- Reise: 1.000 € · 1,03 = 1.030 €, dann 1.030 € · 1,03 = **1.060,90 €**\n\nIhr fehlen also 20,50 €.\n\n**b) Wert in heutigen Preisen**\n\n- 1.040,40 € : 1,0609 ≈ **980,68 €**\n- Probe: 980,68 € · 1,0609 ≈ 1.040,40 € ✓\n\nDamit die Kaufkraft gleich bleibt, muss das Geld genauso schnell wachsen wie die Preise. Der Zinssatz müsste also **3 % pro Jahr** sein, denn 1.000 € · 1,03² = 1.060,90 €.\n\n**c) Denkfehler des Bruders**\n\nEr schaut nur darauf, *ob* Kaufkraft verloren geht, und nicht, *wie viel*.\n\n- Spardose: 1.000 € : 1,0609 ≈ 942,60 € in heutigen Preisen\n- Festgeld: ≈ 980,68 € in heutigen Preisen\n\nBeides verliert, aber die Spardose deutlich mehr. Mit dem Festgeld hat Lotta nach zwei Jahren 40,40 € mehr auf der Hand.\n\n**d) Festgeld oder Tagesgeld?**\n\n- **Kaufkraft:** Tagesgeld 1.020,10 € : 1,0609 ≈ 961,54 €, Festgeld ≈ 980,68 €. Das Festgeld ist also besser, nach zwei Jahren sind es 20,30 € mehr auf dem Konto.\n- **Verfügbarkeit:** An das Tagesgeld kommt sie jederzeit. Das Festgeld ist normalerweise zwei Jahre gebunden. Wenn sie schon nach einem Jahr reisen will, kommt sie nicht oder nur mit Nachteilen an das Geld.\n- **Sicherheit:** Beide sind ähnlich sicher, weil Guthaben bei Banken in der EU bis 100.000 € durch die Einlagensicherung geschützt sind. Beim Tagesgeld kann sich aber der Zins ändern, beim Festgeld steht er fest. Die 1.020,10 € sind also nicht garantiert.\n\n**Urteil:** Ich würde Lotta das **Tagesgeld** empfehlen. Für mich wiegt die Verfügbarkeit schwerer, weil sie vielleicht schon in einem Jahr fährt und dann mit dem Festgeld nicht zahlen könnte. Dafür verzichtet sie auf etwas Zinsen. Wäre sicher, dass sie erst in zwei Jahren reist, würde ich das Festgeld nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. Meiner Einschätzung nach beherrschst du das Lernziel, und das ist jetzt **gespeichert**.\n\n- **a) und b):** Deine Rechnungen stimmen. Du hast Jahr für Jahr gerechnet und richtig rückwärts geschlossen: Bei 3 % Zinsen und 3 % Preissteigerung bleibt die Kaufkraft gleich.\n- **c):** Du hast das Festgeld mit der Spardose verglichen statt nur mit heute. Beide verlieren Kaufkraft, die Spardose aber deutlich mehr.\n- **d):** Du hast alle drei Punkte abgewogen und dein Urteil an Lottas Ziel geknüpft. Stark ist auch, dass du sagst, wann du anders entscheiden würdest. Ebenso richtig: Beim Tagesgeld kann sich der Zins ändern, die 1.020,10 € sind also nicht garantiert.\n\nAls Nächstes käme die Abschlussaufgabe **„Der Jugendzirkus legt sein Geld an“**. Sie ist eine Prüfung, die du ohne Hilfen bearbeitest und in einem Stück abgibst. Darin vergleichst du drei Geldanlagen, rechnest mit Zinsen und entscheidest begründet.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "047ce369-b605-5cc6-8363-c5d288f5e938",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "047ce369-b605-5cc6-8363-c5d288f5e938",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8af908ef-72d2-56c3-b4db-737a07c11b6e"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 9.4
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Der Jugendzirkus legt sein Geld an\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **zusammen in einem Stück** ab. Hilfen und Rückmeldung gibt es erst nach der Abgabe.\n\n---\n\nDer erfundene Jugendzirkus Wirbelwind hat zwei Sparziele. Alle Zahlen sind Modelldaten.\n\n**Notkasse.** Der Zirkus hat 2.000 Euro für Reparaturen. Geht etwas kaputt, muss er sofort zahlen. Das kann morgen passieren oder erst in drei Jahren.\n\n**Trapez.** Der Zirkus hat 5.000 Euro für eine neue Trapezanlage. So viel kostet sie heute. Kaufen kann er sie erst in genau zwei Jahren, wenn die neue Halle fertig ist. Vorher braucht er dieses Geld nicht. Reicht es dann nicht, muss er den Rest mit zusätzlichen Auftritten verdienen oder den Kauf verschieben.\n\n**Drei Anlagen**\n\n| Anlage | Ertrag | Verfügbarkeit | Sicherheit |\n|---|---|---|---|\n| Tagesgeld | 2 % Zinsen im ersten Jahr, 0,5 % im zweiten Jahr | jederzeit sofort für Zahlungen nutzbar | durch die Einlagensicherung geschützt |\n| Festgeld | 3 % Zinsen in jedem der beiden Jahre | erst nach zwei Jahren | durch die Einlagensicherung geschützt |\n| Aktienfonds | keine festen Zinsen, der Wert schwankt | Verkauf an Werktagen zum aktuellen Wert, Auszahlung für den Trapezkauf rechtzeitig | nicht geschützt |\n\nDie Zinsen kommen am Ende jedes Jahres auf das Konto und bleiben dort. Beim Aktienfonds lag das Ergebnis nach zwei Jahren bisher zwischen insgesamt 25 % Verlust und insgesamt 20 % Gewinn.\n\n**Rückblick.** Der Zirkus hat schon zweimal 1.000 Euro für ein Jahr als Festgeld angelegt.\n\n| Jahr | Zinssatz | Inflationsrate |\n|---|---|---|\n| vor langer Zeit | 6 % | 8 % |\n| letztes Jahr | 2 % | 1 % |\n\n### Aufgaben\n\n**A.** Der Zirkus will die 5.000 Euro für das Trapez zwei Jahre lang anlegen. Berechne für jedes Jahr die Zinsen und gib an, wie viel Geld er am Ende beim Tagesgeld und wie viel er beim Festgeld hat. Nenne für jede der drei Anlagen einen Nachteil gegenüber einer anderen Anlage aus der Tabelle.\n\n**B.** Empfiehl eine Anlage für die Notkasse und begründe sie mit diesem Sparziel. Berechne, wie viele Euro Zinsen die 2.000 Euro im ersten Jahr beim Festgeld mehr bringen würden als beim Tagesgeld. Schließe danach rückwärts: Für ein drittes Sparziel wählt der Zirkus nach guter Überlegung den Aktienfonds. Erschließe zwei Umstände, unter denen diese Wahl gut passt. Begründe beide damit, wie sich der Wert des Fonds entwickelt.\n\n**C.** Emil führt die Kasse. Er schaut auf den Rückblick und sagt: „Vor langer Zeit bekamen wir 60 Euro Zinsen, letztes Jahr nur 20 Euro. Die Anlage vor langer Zeit war also besser für uns.“ Berechne für beide Jahre, wie viel der ausgezahlte Betrag in Preisen vom Anfang des jeweiligen Jahres wert war. Beurteile damit Emils Behauptung und erkläre seinen Denkfehler.\n\n**D.** Leonie schlägt für das Trapez den Aktienfonds vor: „Er kann 20 % Gewinn bringen. Damit sind wir auf jeden Fall vor steigenden Preisen geschützt.“ Nimm an, dass alle Preise in jedem der beiden Jahre um 4 % steigen, auch der Preis der Trapezanlage. Berechne, wie viel die Trapezanlage in zwei Jahren kostet und wie viele Euro dem Zirkus dann beim Festgeld fehlen oder übrig bleiben. Beurteile Leonies Begründung. Gib an, ob das Geld beim Festgeld und beim Aktienfonds rechtzeitig zum Kauf verfügbar ist. Entscheide dann selbst zwischen beiden. Nenne dafür einen Grund für das Festgeld und einen für den Aktienfonds. Stütze beide auf Angaben aus dem Material und begründe, welcher schwerer wiegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8af908ef-72d2-56c3-b4db-737a07c11b6e",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8af908ef-72d2-56c3-b4db-737a07c11b6e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e9c1f94-4f3f-5182-8a94-82f3e038991b"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8af908ef-72d2-56c3-b4db-737a07c11b6e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Trapez: zwei Jahre anlegen**\n\n| | Tagesgeld | Festgeld |\n|---|---|---|\n| Zinsen Jahr 1 | 5.000 € · 0,02 = 100 € | 5.000 € · 0,03 = 150 € |\n| Stand nach Jahr 1 | 5.100 € | 5.150 € |\n| Zinsen Jahr 2 | 5.100 € · 0,005 = 25,50 € | 5.150 € · 0,03 = 154,50 € |\n| **Ende** | **5.125,50 €** | **5.304,50 €** |\n\nNachteile:\n- **Tagesgeld:** Es bringt weniger als das Festgeld, hier 179 € weniger.\n- **Festgeld:** Man kommt erst nach zwei Jahren an das Geld, beim Tagesgeld sofort.\n- **Aktienfonds:** Er ist nicht geschützt und der Wert schwankt, anders als beim Tages- und Festgeld sind also Verluste möglich.\n\n**B. Notkasse**\n\nIch empfehle das **Tagesgeld**. Eine Reparatur kann schon morgen anfallen und muss sofort bezahlt werden. Das Tagesgeld ist jederzeit nutzbar und geschützt. Das Festgeld wäre zwei Jahre gesperrt, und beim Fonds könnte der Wert gerade dann niedrig sein.\n\nZinsen im ersten Jahr:\n- Festgeld: 2.000 € · 0,03 = 60 €\n- Tagesgeld: 2.000 € · 0,02 = 40 €\n- Das Festgeld brächte **20 € mehr**.\n\nDer Aktienfonds passt gut, wenn:\n1. **der Zirkus keinen festen Termin hat und lange warten kann.** Der Wert schwankt, und bei einem Tief muss er dann nicht verkaufen, sondern kann auf eine Erholung hoffen (sicher ist die aber nicht).\n2. **er einen Verlust verkraften kann**, z. B. weil das Ziel nicht unbedingt nötig ist oder kleiner ausfallen darf. Der Wert kann deutlich fallen (bisher bis zu 25 % in zwei Jahren), dafür gibt es die Chance auf mehr Gewinn (bisher bis zu 20 %).\n\n**C. Rückblick**\n\n- Vor langer Zeit: 1.000 € · 1,06 = 1.060 €, dann 1.060 € : 1,08 ≈ **981,48 €**\n- Letztes Jahr: 1.000 € · 1,02 = 1.020 €, dann 1.020 € : 1,01 ≈ **1.009,90 €**\n\nEmil hat nicht recht. Vor langer Zeit gab es zwar mehr Zinsen, aber die Preise stiegen stärker (8 %) als das Geld (6 %). Der Zirkus hat etwa 18,52 € Kaufkraft verloren. Letztes Jahr hat er etwa 9,90 € Kaufkraft gewonnen, also war das die bessere Anlage. Emils Denkfehler: Er vergleicht nur die Euro-Beträge der Zinsen und beachtet die Inflation nicht.\n\n**D. Trapez**\n\nPreis in zwei Jahren: 5.000 € · 1,04 · 1,04 = **5.408 €**\n\nBeim Festgeld: 5.304,50 € − 5.408 € = **−103,50 €**, es fehlen also 103,50 €.\n\n**Leonies Begründung** stimmt nicht. Die 20 % sind nur das bisher beste Ergebnis und nicht versprochen.\n- Bestfall bisher: 5.000 € · 1,20 = 6.000 €, also 592 € übrig\n- Schlechtester Fall bisher: 5.000 € · 0,75 = 3.750 €, also fehlen 1.658 €\n\nUm nur den Preis zu erreichen, bräuchte der Fonds 408 € Gewinn, das sind 8,16 % in zwei Jahren. „Auf jeden Fall geschützt“ ist also falsch.\n\n**Verfügbarkeit:** Bei beiden ist das Geld rechtzeitig da. Das Festgeld wird genau nach zwei Jahren frei, und beim Fonds kommt die Auszahlung laut Tabelle rechtzeitig.\n\n**Meine Entscheidung: Festgeld.**\n- **Grund für das Festgeld:** Es ist geschützt und hat feste 3 % pro Jahr. Der Zirkus weiß also schon jetzt, dass er 5.304,50 € bekommt und bei 4 % Preissteigerung nur 103,50 € fehlen.\n- **Grund für den Fonds:** Er kann bis zu 20 % Gewinn bringen (nach den bisherigen Werten). Dann würde es für das Trapez reichen und 592 € blieben übrig.\n\nFür mich wiegt die Sicherheit schwerer. Die kleine Lücke beim Festgeld ist planbar und lässt sich mit ein paar zusätzlichen Auftritten verdienen. Beim Fonds könnten dagegen 1.658 € oder sogar mehr fehlen, und dann müsste der Kauf vielleicht verschoben werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Damit ist die Prüfung meiner Einschätzung nach gemeistert, und das ist **gespeichert**.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Zinsen und Nachteile | 3 / 3 | Beide Jahre richtig berechnet, im zweiten Jahr auf den gewachsenen Betrag und beim Tagesgeld mit dem neuen Zinssatz. Zu jeder Anlage ein passender Nachteil. |\n| **B** Notkasse und Fonds | 3 / 3 | Tagesgeld mit dem sofortigen Zugriff begründet, 20 € Unterschied richtig. Beide Umstände für den Fonds folgen aus den Wertschwankungen. |\n| **C** Emils Behauptung | 3 / 3 | Beide Werte richtig (981,48 € und 1.009,90 €) und den Denkfehler klar benannt: Die Zinsen in Euro allein sagen nichts über die Kaufkraft. |\n| **D** Trapez | 3 / 3 | Preis (5.408 €) und Lücke (103,50 €) stimmen, Verfügbarkeit geprüft, beide Gründe gegeneinander abgewogen. |\n\n**Im Vergleich mit der Musterlösung**\n- Dein Weg und dein Urteil stimmen mit ihr überein.\n- Sie widerlegt Leonie mit einem Zwischenfall: Selbst bei 5 % Gewinn hätte der Zirkus nur 5.250 €, ihm fehlten also 158 €. Ein Gewinn allein reicht also nicht. Du hast dasselbe gezeigt, indem du die nötigen 8,16 % ausgerechnet hast.\n- Auch die Wahl des Fonds wäre möglich gewesen, wenn dem Zirkus die Chance auf volle Finanzierung wichtiger ist und er den Kauf notfalls verschieben kann und will.\n\nAls Nächstes schlage ich **„Risiken einschätzen und Versicherungen auswählen“** vor. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8af908ef-72d2-56c3-b4db-737a07c11b6e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8af908ef-72d2-56c3-b4db-737a07c11b6e",
+      "expectedStateVersion": 47,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8af908ef-72d2-56c3-b4db-737a07c11b6e",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9e9c1f94-4f3f-5182-8a94-82f3e038991b"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.5,
+    "learner": 15.9
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Risiken einschätzen und Versicherungen auswählen\n\n**Die Frage dahinter:** Gegen alles kann man sich nicht versichern. Was zuerst?\n\n**Ein Beispiel:** Nele (19) zieht für ihre Ausbildung in ein eigenes Zimmer. Sie hat **900 Euro Reserve** und **8 Euro im Monat** für Versicherungen. Zwei Angebote kosten je 5 Euro im Monat, also kann sie nur eines nehmen:\n\n- eine **Handyversicherung**\n- eine **private Haftpflichtversicherung**: Sie zahlt, wenn Nele aus Unachtsamkeit anderen schadet und den Schaden ersetzen muss.\n\nZur Einschätzung (erfundene Zahlen für 1.000 Personen in einem Jahr):\n\n| Risiko | Fälle | Schaden je Fall |\n|---|---|---|\n| Handy geht kaputt | 200 | 200 € |\n| Radunfall, bei dem man andere verletzt | 2 | 20.000 € |\n\n**Welche Versicherung würdest du Nele empfehlen, und warum?** Eine erste Idee reicht. Wenn du lieber zuerst erklärt haben möchtest, wie eine Versicherung funktioniert, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1153a5a3-89b7-567b-8b8f-0128a91cde41"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e9c1f94-4f3f-5182-8a94-82f3e038991b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.7
+   }
+  }
+ ]
+}

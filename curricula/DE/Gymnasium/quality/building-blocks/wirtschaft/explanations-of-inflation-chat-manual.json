@@ -1,0 +1,742 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "8be0dbcc-7cc1-5360-8344-6a52f150ddac",
+ "label": "explanations-of-inflation",
+ "title": "Erklärungen der Inflation",
+ "taskId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+ "contentSha256": "sha256:e593f57a41da936014a4c05a5be82ebabc8df5ca80653406876c246d79262ab9",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment explanations-of-inflation: 2 learner message(s) before the hand-in",
+  "pause Erklärungen der Inflation: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0490315192d8b223ce44c228556a1534a4f4f8a6f7b6b9cb81f787b4abf3b159"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "explaining-the-business-cycle",
+   "modelling-the-labour-market",
+   "using-models-to-guide-policy",
+   "how-banks-create-money",
+   "explanations-of-inflation",
+   "how-monetary-policy-reaches-the-economy",
+   "monetary-policy-in-booms-and-slumps",
+   "monetary-policy-in-unusual-times",
+   "sharing-costs-across-generations",
+   "limits-to-growth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-lk/manual/walk-manual-transcript-107.json",
+   "finalSha256": "sha256:fc48d96ed869052608dea745b168a25d23ca18f08eaccbe6fd2748e5a98208de",
+   "sha256": "sha256:28c45e62e7394514b139950c6d5debb2eb0546b043b2a839e6a1075cb1017949",
+   "bytes": 419414,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 70,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 43,
+   "firstGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 42
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+     "completed": true,
+     "turn": 44,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 46,
+   "conversation": 9,
+   "stoppedAtGoalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 47,
+   "newLearningSession": true,
+   "resumedAtGoalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ac197b8dcf503fb98727ef4cdd327b5afd1304d63fa241d93cb0aa2b119ca23b",
+    "rubricRevision": "sha256:b0e99724f2c5ba58725e5c381fc49e03b5f82918fffc98504d866ed5488b9604",
+    "fingerprint": "sha256:c289b38499a11259279eb1ea72bfe3100e5463c3154916e39aa071392e8b856b",
+    "passedAt": "2026-12-28T22:29:29.114136Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 45,
+   "taskCoverage": 1,
+   "handedInTurn": 48,
+   "evaluatedInTurn": 48,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 48,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 48,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:ac197b8dcf503fb98727ef4cdd327b5afd1304d63fa241d93cb0aa2b119ca23b",
+    "rubricRevision": "sha256:b0e99724f2c5ba58725e5c381fc49e03b5f82918fffc98504d866ed5488b9604",
+    "fingerprint": "sha256:c289b38499a11259279eb1ea72bfe3100e5463c3154916e39aa071392e8b856b",
+    "passedAt": "2026-12-28T22:29:29.114136Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+   "toTitle": "Zinssteuerung und Inflationsziel erklären",
+   "to": {
+    "block": "how-monetary-policy-reaches-the-economy",
+    "unitId": "84bc5929-4ac9-5e23-9545-a781d99f8d45"
+   },
+   "turn": 49,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 42,
+   "goalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 45,
+   "goalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 49,
+   "goalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:27:50.633Z",
+   "endedAt": "2026-12-28T22:28:37.925Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:28:38.664Z",
+   "endedAt": "2026-12-28T22:29:53.979Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5": "Inflationstheorien vergleichen",
+  "da38ad6b-ca93-574c-bead-4a5d44c8452d": "Geld, Energie und Preise im Euroraum",
+  "676684da-5ba2-5c2a-ba7e-a8413915c29c": "Zinssteuerung und Inflationsziel erklären",
+  "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c": "Anleihekäufe und Bilanzabbau vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.4827,
+  "learnerUsd": 0.0692,
+  "totalUsd": 0.5519
+ },
+ "startedAt": "2026-12-28T22:27:50.633Z",
+ "finishedAt": "2026-12-28T22:29:53.979Z",
+ "transcript": [
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Inflationstheorien vergleichen\n\nIn einem Modellland steigen die Preise in einem Jahr um rund 6 %. Eine Zeitung schreibt: **„Schuld ist das viele Geld.“** Passt das zu den Daten?\n\n| Größe | Wert |\n|---|---|\n| Inflationsrate | rund 6 % |\n| Wachstum der Geldmenge | 8 % |\n| Wachstum der realen Produktion | 2 % |\n| Änderung der Energiepreise | +1 % |\n| Auslastung der Betriebe | fast voll |\n\n**Werkzeug dazu: die Quantitätsgleichung** M · V = P · Y (Geldmenge · Umlaufgeschwindigkeit = Preisniveau · reale Produktion). Für kleine Änderungen gilt als Faustformel:\n\nInflationsrate ≈ Wachstum der Geldmenge + Änderung der Umlaufgeschwindigkeit − Wachstum der Produktion\n\n**Dein erster Versuch:** Vergleiche die drei Erklärungen Nachfrageinflation, Angebotsinflation (Kostendruck) und Quantitätstheorie.\n\n1. Welche passen zu diesen Daten, welche eher nicht, und woran siehst du das?\n2. Was lassen die Daten offen? Hat die Zeitung mit ihrem „Schuld ist“ recht?\n\nWenn du die Theorien oder die Gleichung erst erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "676684da-5ba2-5c2a-ba7e-a8413915c29c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Inflationstheorien vergleichen\n\nStell dir ein Modellland vor, in dem die Preise in einem Jahr um rund **6 %** steigen. Eine Zeitung schreibt: **„Schuld ist das viele Geld.“** Stimmt das?\n\n| Größe (Änderung bzw. Stand in diesem Jahr) | Wert |\n|---|---|\n| Geldmenge | +8 % |\n| reale Produktion | +2 % |\n| Energiepreise | +1 % |\n| Auslastung der Betriebe | fast voll |\n\nDrei Erklärungen stehen zur Wahl:\n\n- **Nachfrageinflation:** Es wird mehr nachgefragt, als die Betriebe zusätzlich liefern können.\n- **Angebotsinflation:** Höhere Kosten werden über die Preise weitergegeben.\n- **Quantitätstheorie:** Die Geldmenge wächst schneller als die Produktion.\n\n**Was ist dein erster Eindruck: Welche Erklärungen passen zu den Daten, welche eher nicht, und woran machst du das fest?** Und was können die Zahlen vielleicht nicht beantworten?\n\nEine vorläufige Vermutung reicht völlig. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach „Erklär's mir“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "676684da-5ba2-5c2a-ba7e-a8413915c29c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein erster Eindruck: Am besten passt die **Nachfrageinflation**, weil die Betriebe fast voll ausgelastet sind und bei mehr Nachfrage eher die Preise steigen als die Mengen. Die **Quantitätstheorie** passt auch teilweise, denn 8 % Geldmengenwachstum minus 2 % Produktionswachstum ergibt ungefähr 6 % Preisanstieg. Das gilt aber nur, wenn die Umlaufgeschwindigkeit gleich bleibt.\n\nDie **Angebotsinflation** durch Energie passt eher nicht, weil +1 % sehr wenig ist. Ob Löhne oder andere Kosten gestiegen sind, sieht man in der Tabelle aber nicht.\n\nOffen bleibt für mich, was Ursache ist: Treibt das viele Geld die Preise, oder wächst die Geldmenge, weil bei höheren Preisen mehr Kredite gebraucht werden? Also stimmt „Schuld ist das viele Geld“ so allein nicht sicher.",
+   "coach": [
+    "Sehr gut gelöst. **„Inflationstheorien vergleichen“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Nachfrageinflation:** Deine Begründung über die fast volle Auslastung trifft den Kern. Mehr Nachfrage lässt sich dann kaum durch mehr Produktion bedienen.\n- **Quantitätstheorie:** Du hast richtig gerechnet (8 % − 2 % ≈ 6 %) und die nötige Annahme einer gleichbleibenden Umlaufgeschwindigkeit genannt. Beide Erklärungen widersprechen sich hier nicht.\n- **Angebotsinflation:** Energie als Haupttreiber hältst du zu Recht für unwahrscheinlich. Gut ist auch, dass du Löhne und andere Kosten offenlässt.\n- **Ursache und Wirkung:** Das ist dein stärkster Punkt. Die Zahlen allein zeigen nicht, ob das Geld die Preise treibt oder ob die Kreditnachfrage die Geldmenge wachsen lässt. Monatsdaten zur Reihenfolge könnten helfen, würden die Ursache aber auch nicht allein beweisen.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Geld, Energie und Preise im Euroraum“** vor. Darin wendest du die Erklärungen auf Daten zum Euroraum an, und du bearbeitest sie ohne Hilfen.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Inflation bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "658308d0-c5ad-532a-a2d9-ce1f22bd3ca5",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "da38ad6b-ca93-574c-bead-4a5d44c8452d"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geld, Energie und Preise im Euroraum\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile (A bis D) selbstständig und gib sie **einmal gesammelt** ab. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\n## Material: Daten zum Euroraum\n\nDie Tabelle zeigt ausgewählte Jahre. Alle Werte sind Veränderungen gegenüber dem Vorjahr in Prozent (EZB und Eurostat, Stand Ende 2026).\n\n| Jahr | Geldmenge M3 | reales BIP | Verbraucherpreise | darunter Energie |\n|---|---|---|---|---|\n| 2012 | 3,3 | −0,9 | 2,5 | 7,6 |\n| 2015 | 4,7 | 2,1 | 0,2 | −6,8 |\n| 2016 | 5,0 | 1,8 | 0,2 | −5,1 |\n| 2020 | 12,3 | −6,0 | 0,3 | −6,8 |\n| 2021 | 6,9 | 6,4 | 2,6 | 13,0 |\n| 2022 | 4,1 | 3,7 | 8,4 | 37,0 |\n| 2023 | 0,1 | 0,4 | 5,4 | −2,0 |\n\n**So liest du die Tabelle**\n\n- M3 umfasst Bargeld, Bankguthaben und einige Anlagen, die man schnell zu Geld machen kann. Verglichen wird jeweils der Dezember mit dem Dezember davor.\n- Das reale BIP ist die reale Produktion eines Jahres.\n- Die beiden Preisspalten vergleichen Jahresdurchschnitte. Energie ist ein Teil des Verbraucherwarenkorbs.\n- Zur realen Produktion gehört ein Preisindex für die im Euroraum produzierten Endgüter und Dienstleistungen. Als Näherung dafür dient hier der Verbraucherpreisindex. Der Dezemberwert von M3 steht näherungsweise für den durchschnittlichen Geldbestand des Jahres. Rechnungen mit diesen Daten liefern deshalb nur grobe Schätzungen.\n\n**Hintergrund**\n\nIm Jahr 2020 waren wegen der Corona-Pandemie viele Geschäfte, Hotels und Restaurants zeitweise geschlossen. Nach dem russischen Angriff auf die Ukraine im Februar 2022 lieferte Russland deutlich weniger Gas nach Europa.\n\n## Aufgaben\n\n**A.** Untersuche das Jahr 2012. Gib für Nachfrageinflation, Angebotsinflation und Quantitätstheorie jeweils an, welches Muster in den Daten du erwarten würdest, und vergleiche es mit der Tabelle. Berechne dabei, welche Inflationsrate die Quantitätstheorie bei gleicher Umlaufgeschwindigkeit ungefähr erwarten ließe. Prüfe dann, ob die Energiepreise für Verbraucher beweisen, dass die Kosten der Betriebe stark gestiegen sind. Begründe damit, was du über die Ursache der Inflation sagen kannst und was offenbleibt.\n\n**B.** Ein Kommentar behauptet: „Im Jahr 2020 wuchs die Geldmenge kräftig, aber die Preise stiegen kaum. Damit ist die Quantitätsgleichung widerlegt.“ Berechne mit der Faustformel oder mit Wachstumsfaktoren, um wie viel Prozent sich die Umlaufgeschwindigkeit im Jahr 2020 ungefähr geändert hat. Nenne deine Rechenmethode. Beurteile dann den Kommentar. Unterscheide dabei zwischen der Quantitätsgleichung und der Quantitätstheorie. Erkläre auch, welches Verhalten von Haushalten oder Betrieben zu deinem Ergebnis passen könnte.\n\n**C.** Im Jahr 2023 wurde Energie billiger, und M3 wuchs kaum noch. Trotzdem stiegen die Verbraucherpreise deutlich. Schließe von dieser Wirkung auf mögliche Ursachen: Erkläre zwei Ursachen, die zu allen drei Beobachtungen passen, jeweils als Wirkungskette. Berechne außerdem den Energiepreisindex im Jahresdurchschnitt 2023, wenn du den Jahresdurchschnitt 2021 gleich 100 setzt.\n\n**D.** Eine Abgeordnete sagt: „Im Jahr 2020 wuchs die Geldmenge stark, und im Jahr 2022 war die Inflation hoch. Damit ist bewiesen, dass das Geld die einzige Ursache war.“ Beurteile diese Aussage. Nenne einen Datenbefund, der mit einem Einfluss der Geldmenge vereinbar ist. Erkläre, wie daraus über die Ausgaben höhere Preise entstehen konnten. Ziehe einen zweiten Befund für Angebotsinflation oder Nachfrageinflation heran. Wäge anhand der beiden Befunde ab, welche Erklärung oder Verbindung von Erklärungen zu 2021 und zu 2022 am besten passt. Erkläre, was die Daten über die Ursachen offenlassen, und nenne eine zusätzliche Angabe, die hier weiterhelfen würde.\n\n---\n\nSchick mir deine Antworten, wenn du mit allen vier Teilen fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "676684da-5ba2-5c2a-ba7e-a8413915c29c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Die Prüfungsaufgabe wird nicht bewertet. „Inflationstheorien vergleichen“ bleibt als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ eine neue Sitzung. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Geld, Energie und Preise im Euroraum\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**, die wie eine Klausur funktioniert. Bearbeite alle Teile A bis D selbstständig und gib sie **einmal gemeinsam** ab. Vorher gebe ich keine Hinweise und prüfe auch keine Teilergebnisse.\n\n---\n\n## Material: Daten zum Euroraum\n\nDie Tabelle zeigt ausgewählte Jahre. Alle Werte sind Veränderungen gegenüber dem Vorjahr in Prozent (EZB und Eurostat, Stand Ende 2026).\n\n| Jahr | Geldmenge M3 | reales BIP | Verbraucherpreise | darunter Energie |\n|---|---|---|---|---|\n| 2012 | 3,3 | −0,9 | 2,5 | 7,6 |\n| 2015 | 4,7 | 2,1 | 0,2 | −6,8 |\n| 2016 | 5,0 | 1,8 | 0,2 | −5,1 |\n| 2020 | 12,3 | −6,0 | 0,3 | −6,8 |\n| 2021 | 6,9 | 6,4 | 2,6 | 13,0 |\n| 2022 | 4,1 | 3,7 | 8,4 | 37,0 |\n| 2023 | 0,1 | 0,4 | 5,4 | −2,0 |\n\n**So liest du die Tabelle**\n- M3 umfasst Bargeld, Bankguthaben und einige Anlagen, die man schnell zu Geld machen kann. Verglichen wird jeweils der Dezember mit dem Dezember davor.\n- Das reale BIP ist die reale Produktion eines Jahres.\n- Die beiden Preisspalten vergleichen Jahresdurchschnitte. Energie ist ein Teil des Verbraucherwarenkorbs.\n- Zur realen Produktion gehört ein Preisindex für die im Euroraum produzierten Endgüter und Dienstleistungen. Als Näherung dafür dient hier der Verbraucherpreisindex. Der Dezemberwert von M3 steht näherungsweise für den durchschnittlichen Geldbestand des Jahres. Rechnungen mit diesen Daten liefern deshalb nur grobe Schätzungen.\n\n**Hintergrund**\nIm Jahr 2020 waren wegen der Corona-Pandemie viele Geschäfte, Hotels und Restaurants zeitweise geschlossen. Nach dem russischen Angriff auf die Ukraine im Februar 2022 lieferte Russland deutlich weniger Gas nach Europa.\n\n---\n\n## Aufgaben\n\n**A.** Untersuche das Jahr 2012. Gib für Nachfrageinflation, Angebotsinflation und Quantitätstheorie jeweils an, welches Muster in den Daten du erwarten würdest, und vergleiche es mit der Tabelle. Berechne dabei, welche Inflationsrate die Quantitätstheorie bei gleicher Umlaufgeschwindigkeit ungefähr erwarten ließe. Prüfe dann, ob die Energiepreise für Verbraucher beweisen, dass die Kosten der Betriebe stark gestiegen sind. Begründe damit, was du über die Ursache der Inflation sagen kannst und was offenbleibt.\n\n**B.** Ein Kommentar behauptet: „Im Jahr 2020 wuchs die Geldmenge kräftig, aber die Preise stiegen kaum. Damit ist die Quantitätsgleichung widerlegt.“ Berechne mit der Faustformel oder mit Wachstumsfaktoren, um wie viel Prozent sich die Umlaufgeschwindigkeit im Jahr 2020 ungefähr geändert hat. Nenne deine Rechenmethode. Beurteile dann den Kommentar. Unterscheide dabei zwischen der Quantitätsgleichung und der Quantitätstheorie. Erkläre auch, welches Verhalten von Haushalten oder Betrieben zu deinem Ergebnis passen könnte.\n\n**C.** Im Jahr 2023 wurde Energie billiger, und M3 wuchs kaum noch. Trotzdem stiegen die Verbraucherpreise deutlich. Schließe von dieser Wirkung auf mögliche Ursachen: Erkläre zwei Ursachen, die zu allen drei Beobachtungen passen, jeweils als Wirkungskette. Berechne außerdem den Energiepreisindex im Jahresdurchschnitt 2023, wenn du den Jahresdurchschnitt 2021 gleich 100 setzt.\n\n**D.** Eine Abgeordnete sagt: „Im Jahr 2020 wuchs die Geldmenge stark, und im Jahr 2022 war die Inflation hoch. Damit ist bewiesen, dass das Geld die einzige Ursache war.“ Beurteile diese Aussage. Nenne einen Datenbefund, der mit einem Einfluss der Geldmenge vereinbar ist. Erkläre, wie daraus über die Ausgaben höhere Preise entstehen konnten. Ziehe einen zweiten Befund für Angebotsinflation oder Nachfrageinflation heran. Wäge anhand der beiden Befunde ab, welche Erklärung oder Verbindung von Erklärungen zu 2021 und zu 2022 am besten passt. Erkläre, was die Daten über die Ursachen offenlassen, und nenne eine zusätzliche Angabe, die hier weiterhelfen würde.\n\n---\n\nSchick mir deine vollständige Lösung, wenn du fertig bist. Du kannst sie tippen oder als gut lesbares Foto schicken."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "676684da-5ba2-5c2a-ba7e-a8413915c29c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Meine vollständige Lösung**\n\n**A. Das Jahr 2012**\n\n| Erklärung | erwartetes Muster | Tabelle 2012 | passt? |\n|---|---|---|---|\n| Nachfrageinflation | reales BIP wächst kräftig, Preise steigen | BIP −0,9 %, Preise +2,5 % | eher nicht |\n| Angebotsinflation | Kosten steigen, Preise steigen, Produktion stagniert oder sinkt | BIP −0,9 %, Preise +2,5 %, Energie +7,6 % | passt |\n| Quantitätstheorie | M3 wächst schneller als das BIP, die Preise steigen etwa um die Differenz | M3 +3,3 %, BIP −0,9 % | nur der Richtung nach |\n\nRechnung bei gleicher Umlaufgeschwindigkeit: 1,033 / 0,991 = 1,0424, also etwa **4,2 % erwartete Inflation**. Tatsächlich waren es 2,5 %. Die Umlaufgeschwindigkeit muss also gesunken sein, um etwa 1,7 % (1,025 · 0,991 / 1,033 = 0,983).\n\nDie Energiepreise für Verbraucher **beweisen nicht**, dass die Kosten der Betriebe stark gestiegen sind. Sie messen, was Haushalte zahlen, auch Steuern und Handelsspannen. Betriebe haben andere Verträge und Preise, und Energie ist nur ein Teil ihrer Kosten.\n\nErgebnis: Angebotsinflation passt am besten, ist aber nicht bewiesen. Offen bleibt, wie stark Erzeugerpreise und Lohnstückkosten gestiegen sind und ob zum Beispiel höhere Steuern eine Rolle spielten.\n\n**B. Das Jahr 2020**\n\nMethode Wachstumsfaktoren, aus M · V = P · Y:\nV-Faktor = (1,003 · 0,94) / 1,123 = 0,9428 / 1,123 = 0,840\n\nDie Umlaufgeschwindigkeit sank also um etwa **16 %**. (Die Faustformel gäbe 0,3 − 6,0 − 12,3 = −18 %, ist bei so großen Änderungen aber ungenau.)\n\nDer Kommentar ist so falsch. Die Quantitäts**gleichung** gilt immer, weil V gerade so definiert ist, dass beide Seiten gleich sind. Sie kann nicht widerlegt werden. Die Quantitäts**theorie** nimmt dagegen an, dass V konstant ist und die Geldmenge die reale Produktion nicht beeinflusst. Dann hätte man 1,123 / 0,94 = 1,195, also rund 19,5 % Inflation erwartet. Für 2020 passt die Theorie in dieser einfachen Form also nicht. Über die lange Frist sagt ein einzelnes Jahr aber wenig.\n\nPassendes Verhalten: Haushalte konnten wegen der Schließungen weniger ausgeben oder sparten aus Vorsicht, das Geld blieb auf den Konten. Betriebe nahmen Kredite auf, um eine Reserve zu haben, und verschoben Investitionen.\n\n**C. Das Jahr 2023**\n\n1. Verzögerte Weitergabe: Energie war 2022 sehr teuer → Betriebe hatten höhere Kosten, die sie wegen laufender Verträge und Preislisten erst später weitergaben → Lebensmittel, Waren und Dienstleistungen wurden auch 2023 teurer, obwohl Energie schon etwas billiger war und M3 kaum wuchs.\n2. Zweitrundeneffekt über Löhne: Hohe Inflation 2022 senkte die Kaufkraft → Beschäftigte setzten höhere Löhne durch → die Lohnstückkosten stiegen → die Betriebe erhöhten die Preise. Das braucht weder steigende Energiepreise noch neues Geld in diesem Jahr.\n\nEnergiepreisindex: 2021 = 100; 2022 = 100 · 1,37 = 137; 2023 = 137 · 0,98 = **134,26**. Energie war also immer noch rund 34 % teurer als 2021.\n\n**D. Die Aussage der Abgeordneten**\n\nDie Aussage ist nicht bewiesen. Dass zwei Dinge nacheinander auftreten, zeigt noch keine Ursache, und erst recht nicht, dass es die einzige war.\n\nBefund 1 (vereinbar mit Geldeinfluss): M3 wuchs 2020 um 12,3 % und 2021 um 6,9 %, viel stärker als 2015/2016. Kette: viel Geld auf den Konten und günstige Kredite → nach den Öffnungen geben Haushalte und Betriebe mehr aus → die Nachfrage wächst schneller als die Produktion nachkommt → die Preise steigen.\n\nBefund 2 (Angebotsinflation): Energie wurde 2022 um 37 % teurer, passend zu den geringeren Gaslieferungen. Gleichzeitig wuchs das BIP schwächer (3,7 % nach 6,4 %).\n\nAbwägung:\n- **2021:** BIP +6,4 % und Inflation 2,6 % sprechen vor allem für Nachfrageinflation bei der Erholung, die durch das zuvor gewachsene Geld gestützt sein kann. Dazu kommt schon die teurere Energie (+13 %), auch als Gegenbewegung zu −6,8 % im Jahr 2020.\n- **2022:** Vor allem Angebotsinflation durch Energie. Weil das BIP noch um 3,7 % wuchs, hat wahrscheinlich auch die Nachfrage mitgewirkt, möglicherweise mit dem Geld aus 2020/21 im Hintergrund.\n\nOffen bleibt, wie groß der Anteil jeder Ursache war. Das Gewicht der Energie im Warenkorb fehlt, und die Umlaufgeschwindigkeit schwankt. Helfen würde die **Kerninflation** (ohne Energie und Lebensmittel): Wäre sie auch deutlich gestiegen, spräche das für breiteren Preisdruck. Allein würde sie aber Nachfrage und weitergegebene Energiekosten nicht trennen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Bewertung beherrschst du „Geld, Energie und Preise im Euroraum“, und das ist gespeichert.\n\n| Teil | Punkte | Was dich trägt |\n|---|---|---|\n| **A** | 3 / 3 | Du vergleichst alle drei Muster mit 2012, berechnest 4,2 % und erklärst, warum Verbraucherpreise für Energie nichts über die Betriebskosten beweisen. Dein Urteil lässt offen, was offen ist. |\n| **B** | 3 / 3 | Du trennst Gleichung und Theorie sauber, nennst die Methode, kommst auf rund −16 % und erklärst das passende Verhalten. |\n| **C** | 3 / 3 | Beide Wirkungsketten passen zu billigerer Energie und kaum wachsender Geldmenge. Der Index 134,26 stimmt. |\n| **D** | 3 / 3 | Du verknüpfst zwei Befunde, gewichtest beide Jahre, benennst das Offene und schlägst eine passende Zusatzangabe vor. |\n\n**Wo du noch schärfer werden kannst** (ohne Punktabzug):\n\n- **A:** „V muss also gesunken sein“ ist zu sicher formuliert. Verbraucherpreisindex und Dezemberwert von M3 sind nur Näherungen, deshalb trägt der Unterschied von 1,7 nicht viel.\n- **C:** Du könntest noch zeigen, wie höhere Ausgaben bei fast gleicher Geldmenge möglich sind: V stieg überschlägig um etwa 5,7 %. Außerdem steigt der Gesamtindex nur, wenn die übrigen Preise, nach ihrem Gewicht im Warenkorb, den Rückgang bei Energie überwiegen.\n- **D:** Das BIP-Wachstum von 6,4 % ist allein ein schwacher Beleg für Nachfragesog. Nach dem Einbruch war damit nur etwa das Niveau von 2019 erreicht (100 · 0,94 · 1,064 ≈ 100).\n\n**Vergleich mit der Musterlösung**\n\n- In **C** nennt sie neben höheren Löhnen **nachgeholte Käufe** aus angesparten Guthaben. Deine beiden Ursachen liegen auf der Kostenseite und sind genauso zulässig. Die Nachholkäufe wären eine Erklärung von der Nachfrageseite.\n- In **D** gibt sie als mögliches Urteil 2021 beiden Erklärungen Gewicht und 2022 den Kosten mehr. Du gewichtest 2021 stärker zur Nachfrage, was gut begründet ebenfalls zählt.\n- Als Zusatzangabe nennt sie die **Auslastung der Betriebe**. Damit ließe sich der Nachfragesog direkter einschätzen als mit deiner Kerninflation.\n\nAls Nächstes käme **„Zinssteuerung und Inflationsziel erklären“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "da38ad6b-ca93-574c-bead-4a5d44c8452d",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "676684da-5ba2-5c2a-ba7e-a8413915c29c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.1,
+    "learner": 20.9
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zinssteuerung und Inflationsziel erklären\n\nDu weißt schon, was der Leitzins ist und wie Banken Geld schöpfen. Jetzt verbinden wir beides: Wie kommt eine Zinsentscheidung bei Krediten und Preisen an, und woran richtet die Zentralbank sie aus?\n\n**Der Fall:** Vier Betriebe überlegen, ob sie dieses Jahr bei der erfundenen Lindenbank einen Kredit beantragen.\n\n| Vorhaben | Kredit in Millionen Euro | Ertrag im Jahr, gemessen am Kredit |\n|---|---|---|\n| Wohnhaus | 30 | 4,5 % |\n| Lagerhalle | 20 | 5,5 % |\n| Maschinen | 40 | 7 % |\n| Solardach | 10 | 9 % |\n\nIm Modell gilt:\n- Vom Ertrag gehen nur die Zinsen ab. Ein Betrieb beantragt den Kredit, wenn der Ertrag höher ist als der Kreditzins.\n- Die Bank bewilligt jeden dieser Kredite und schreibt ihn auf dem Konto gut.\n- Im selben Jahr tilgen Kunden alte Kredite über 30 Millionen Euro.\n- Die Zentralbank erhöht den Leitzins, hier den Zins auf die Guthaben der Banken bei ihr, von **2 % auf 4 %**.\n- Die Lindenbank schlägt vorher wie nachher 2 Prozentpunkte auf den Leitzins auf.\n\n**Deine erste Idee:** Was passiert mit den Vorhaben und mit dem Buchgeld? Und warum könnte die Zentralbank den Zins erhöht haben, wenn sie mittelfristig 2 % Inflation anstrebt?\n\nSchreib die Kette so auf, wie du sie dir vorstellst. Wenn du lieber erst eine Erklärung möchtest, sag einfach „erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "676684da-5ba2-5c2a-ba7e-a8413915c29c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.7
+   }
+  }
+ ]
+}

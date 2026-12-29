@@ -1,0 +1,1003 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "83298786-7580-5f7a-a2d1-da7cadc53427",
+ "label": "gross-domestic-product",
+ "title": "Das Bruttoinlandsprodukt",
+ "taskId": "f114387b-ea44-5ddc-8c87-98c37c8899c7",
+ "contentSha256": "sha256:38b25b8ac5a8c837fca8ed9396062ec3d00edf33b2cfd313ebf805960cc5aed2",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:99d03aa4aedb56bbeecc6828dcc38f0a4d635608029d2fa9bd2d8908b9f5164f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 15,
+  "sequence": [
+   "when-everyone-spends-less",
+   "gross-domestic-product",
+   "measuring-prosperity",
+   "checking-figures-and-headlines",
+   "costs-borne-by-others",
+   "goods-that-benefit-everyone",
+   "when-anyone-can-use-a-resource",
+   "when-one-side-knows-more",
+   "when-firms-join-forces",
+   "choosing-the-right-rules",
+   "production-and-the-environment",
+   "routes-to-a-sustainable-economy",
+   "prices-and-rules-in-environmental-policy"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 167,
+  "conversations": 29,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e2/autopilot/walk-autopilot-transcript-167.json",
+   "finalSha256": "sha256:d28fbac87c1e1b0edcd32db2b6190039a90efdbe1b8462c1ac6121f4c4a9a55b",
+   "sha256": "sha256:7619f5b481aa8837967d84824344d1902309ed9613ffbb6674cf63cb93befdab",
+   "bytes": 591713,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 13,
+   "firstGoalId": "b80ac264-d97a-57c2-833f-120fac428096",
+   "chosenBy": "backend",
+   "startedInTurn": 12
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b80ac264-d97a-57c2-833f-120fac428096",
+     "completed": true,
+     "turn": 16,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+     "completed": true,
+     "turn": 21,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 17,
+   "conversation": 3,
+   "stoppedAtGoalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 18,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f114387b-ea44-5ddc-8c87-98c37c8899c7",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e95ef912ba9256b9919c8a1116756394ad304b86e8064fe8bdcfb0a42c44faad",
+    "rubricRevision": "sha256:7b00af165c8f4939696b0f6c6b713fea70d013d9d487d404ca2b6e12b9c9d95f",
+    "fingerprint": "sha256:eda3c098d31d6f83b1cd35dfd56083c308047ee4e063b3270846214f360992b2",
+    "passedAt": "2026-12-28T21:39:23.486605Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 23,
+   "taskCoverage": 1,
+   "handedInTurn": 24,
+   "evaluatedInTurn": 24,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 24,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 24,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e95ef912ba9256b9919c8a1116756394ad304b86e8064fe8bdcfb0a42c44faad",
+    "rubricRevision": "sha256:7b00af165c8f4939696b0f6c6b713fea70d013d9d487d404ca2b6e12b9c9d95f",
+    "fingerprint": "sha256:eda3c098d31d6f83b1cd35dfd56083c308047ee4e063b3270846214f360992b2",
+    "passedAt": "2026-12-28T21:39:23.486605Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+   "toTitle": "Wohlstandsindikatoren vergleichen",
+   "to": {
+    "block": "measuring-prosperity",
+    "unitId": "a5d36d07-cabd-5be8-9442-7f13b514761d"
+   },
+   "turn": 24,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 12,
+   "goalId": "b80ac264-d97a-57c2-833f-120fac428096",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "f114387b-ea44-5ddc-8c87-98c37c8899c7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 11
+  },
+  {
+   "turn": 24,
+   "goalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:37:06.900Z",
+   "endedAt": "2026-12-28T21:37:47.314Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:37:47.951Z",
+   "endedAt": "2026-12-28T21:39:29.362Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b80ac264-d97a-57c2-833f-120fac428096": "Das Bruttoinlandsprodukt bestimmen und deuten",
+  "c6f05990-4c2d-56ce-9412-3a4a4bcfc488": "Nationaleinkommen aus Kreislaufdaten berechnen",
+  "f114387b-ea44-5ddc-8c87-98c37c8899c7": "Norda zieht Bilanz: Strom, Fahrräder und eine Klinik",
+  "5262a0ba-0ede-5f47-a6a2-4778d24fc95a": "Wohlstandsindikatoren vergleichen",
+  "a75082da-2718-5669-b712-02f2155431df": "Birkenland will mehr sparen",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik"
+ },
+ "cost": {
+  "coachUsd": 0.6198,
+  "learnerUsd": 0.1155,
+  "totalUsd": 0.7353
+ },
+ "startedAt": "2026-12-28T21:37:06.900Z",
+ "finishedAt": "2026-12-28T21:39:29.362Z",
+ "transcript": [
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ausgangsjahr**\n\n- Sparen = Einkommen − Konsum − Steuern = 200 − 138 − 40 = **22**\n- Investitionen: I + Staatskäufe + Exporte = Sparen + Steuern + Importe\n  I + 36 + 30 = 22 + 40 + 34, also I + 66 = 96 und **I = 30**\n- Probe über die Unternehmen: 138 + 30 + 36 + 30 − 34 = 200. Passt.\n\n**Fehler im Entwurf:** Der Staat legt zwar 40 − 36 = 4 an. Das Ausland braucht aber keinen Kredit: Es nimmt durch Birkenland 34 ein und gibt dort nur 30 aus. Also **legt es auch 4 an**. Die beiden Beträge heben sich nicht auf, sondern kommen zum Sparen dazu.\n\n| Geld in die Banken | Geld aus den Banken |\n|---|---|\n| Haushalte 22, Staat 4, Ausland 4 | Unternehmen 30 |\n| zusammen 30 | zusammen 30 |\n\nDie Investitionen sind also um 8 höher als das Sparen der Haushalte.\n\n**B. Fall 1**\n\nEinkommen = Konsum + Investitionen + Staatskäufe + Exporte − Importe\n200 = 126 + I + 39 + 25 − 34, also 200 = 156 + I und **I = 44**\n\nDie Investitionen sind also **um 14 gestiegen** (von 30 auf 44).\n\n**Begründung:** Der Konsum sinkt um 12 und die Exporte um 5, die Staatskäufe steigen nur um 3. Ohne Änderung der Investitionen fehlen den Unternehmen 12 + 5 − 3 = 14 an Verkäufen. Die Importe bleiben gleich. Nur wenn die Investitionen genau diese 14 ausgleichen, bleiben die Erlöse und damit Löhne und Gewinne bei 200. Bei weniger als 14 würde das Einkommen sinken.\n\nProbe über die Banken: Haushalte 34 + Staat 1 + Ausland 9 = 44.\n\n**C. Fall 2**\n\nSparen am Ende = 180 − 115 − 36 = **29**, also nur **7 mehr** als vorher (22). Geplant waren 12, es fehlen 5.\n\n**Wirkungskette:**\n1. Die Haushalte kürzen den Konsum um 12, weil sie mehr sparen wollen.\n2. Die Unternehmen verkaufen weniger, weil niemand die Lücke ausgleicht (Staatskäufe, Exporte und Investitionen bleiben gleich).\n3. Sie produzieren weniger und zahlen weniger Löhne und Gewinne, weil sie weniger absetzen. Das Einkommen sinkt.\n4. Die Haushalte kürzen den Konsum noch weiter, weil ihnen weniger bleibt. Dadurch sinken Absatz und Einkommen erneut, bis sich am Ende nichts mehr ändert. Steuern und Importe sinken auch mit, das bremst den Rückgang.\n5. Das Sparen steigt weniger als geplant, weil das Einkommen nach Steuern stärker gesunken ist als der zusätzliche Konsumverzicht nach der ersten Kürzung.\n\n**Beleg:** Das Einkommen nach Steuern sinkt von 160 auf 144, also **um 16**. Der Konsum wurde nach den ersten 12 noch **um 11** gekürzt (von 126 auf 115). Die Differenz von 5 geht vom Sparen ab: 12 − 5 = 7.\n\n**D. Vorschlag der Beraterin**\n\n**Umfrage:** Sie stützt die genannte Ursache nicht. Nur 9 von 100 Unternehmen bekommen keinen Kredit, aber 74 erwarten wenig Absatz und haben freie Maschinen. Außerdem sparen die Haushalte schon mehr als vorher (29 statt 22), und die Investitionen sind trotzdem nur 30. Die Bankbilanz ist: Haushalte 29 + Staat 0 + Ausland 1 = 30.\n\n**Weitere Konsumkürzung:** Ohne Ausgleich sinkt der Absatz noch mehr. Dann sind noch mehr Maschinen ungenutzt und die Erwartungen werden schlechter. Die Unternehmen investieren eher weniger als mehr. Das Einkommen sinkt weiter, und das Sparen steigt vielleicht kaum.\n\n**Entscheidung:** Die Regierung soll dem Vorschlag **nicht folgen**, weil das Problem vor allem die fehlende Nachfrage ist und nicht fehlendes Erspartes. Mehr Sparen würde das verschärfen. Die 9 Unternehmen ohne Kredit zeigen auch nicht, dass den Banken Geld fehlt, der Grund könnte z. B. sein, dass die Bank sie für zu riskant hält.\n\n**Andere Lage:** Die Unternehmen sind voll ausgelastet, erwarten viel Absatz und wollen neue Maschinen kaufen. Die Banken würden ihnen auch Kredit geben, haben aber zu wenig Einlagen dafür und lehnen deshalb viele ab. Dann könnten zusätzliche Einlagen zu mehr Investitionen führen, und die höhere Nachfrage nach Maschinen könnte den Konsumrückgang ausgleichen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** „Birkenland will mehr sparen“ ist nach meiner Einschätzung gemeistert und gespeichert. Es ist deine erste bestandene Pflichtprüfung.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Sparen 22 und Investitionen 30 stimmen. Du hast den Fehler gefunden: Das Ausland nimmt mehr ein, als es ausgibt, und legt deshalb selbst Geld an. |\n| **B** | 3 / 3 | Die Investitionen steigen um 14 auf 44. Du hast begründet, warum genau diese Lücke geschlossen werden muss. |\n| **C** | 3 / 3 | Das Sparen steigt nur um 7 statt um 12. Die Kette über Absatz, Produktion und Einkommen ist begründet und mit 16 und 11 belegt. |\n| **D** | 3 / 3 | Du hast die Ursache an der Umfrage geprüft, die Wirkung erklärt, klar entschieden und eine passende Gegenlage beschrieben. |\n\n**Zum Vergleich mit der Musterlösung**\n- **C:** Den Einkommensrückgang kann man auch über die Erlöse nachrechnen. Sie sinken von 234 auf 211, also um 23. Die Importausgaben sinken um 3. Für Löhne und Gewinne bleiben 20 weniger, genau der Rückgang von 200 auf 180.\n- **D:** Auch ein Ja wäre möglich gewesen, etwa wenn einem Rücklagen für Notfälle wichtiger sind. Dann müsste man aber das Risiko sinkender Einkommen abwägen, und dass die Investitionen „von selbst“ steigen, ließe sich trotzdem nicht begründen.\n\nAls Nächstes käme **„Das Bruttoinlandsprodukt bestimmen und deuten“**. Ist es okay, damit weiterzumachen, oder möchtest du noch etwas zur Prüfung fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a75082da-2718-5669-b712-02f2155431df",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a75082da-2718-5669-b712-02f2155431df",
+      "expectedStateVersion": 12,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a75082da-2718-5669-b712-02f2155431df",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b80ac264-d97a-57c2-833f-120fac428096",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b80ac264-d97a-57c2-833f-120fac428096",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 19.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Das Bruttoinlandsprodukt bestimmen und deuten\n\nAm Ende kannst du berechnen, wie viel ein Land in einem Jahr neu geschaffen hat. Du kannst dann auch prüfen, ob ein gestiegenes BIP wirklich mehr Produktion bedeutet.\n\nZum Einstieg ein erfundenes Modellland mit drei Betrieben:\n\n| Betrieb | verkauft | Umsatz |\n|---|---|---|\n| Forstbetrieb | Holz an das Sägewerk | 20 Mio. € |\n| Sägewerk | Bretter an das Möbelwerk | 50 Mio. € |\n| Möbelwerk | fertige Tische | 90 Mio. € |\n\nDer Forstbetrieb kauft selbst nichts ein.\n\n**Wie viel wurde in diesem Land neu geschaffen, und warum?** Eine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b80ac264-d97a-57c2-833f-120fac428096",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c6f05990-4c2d-56ce-9412-3a4a4bcfc488"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b80ac264-d97a-57c2-833f-120fac428096",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute 90 Mio. € neu geschaffen: Forst 20, Sägewerk 50 − 20 = 30 und Möbelwerk 90 − 50 = 40, zusammen 90. Alle Umsätze zu addieren (160 Mio. €) würde das Holz und die Bretter mehrfach zählen, weil sie schon im Preis der Tische stecken.",
+   "coach": [
+    "Richtig, und deine Begründung trifft den Kern: Holz und Bretter sind **Vorleistungen**, die im Tischpreis schon enthalten sind. Zählt man nur die **Wertschöpfung** jedes Betriebs (Umsatz minus Vorleistungen), erhält man das **Bruttoinlandsprodukt (BIP)**, hier 90 Mio. €.\n\nMan kann das BIP auch von der **Verwendungsseite** bestimmen, also danach, wer die neuen Güter kauft:\n\n$$\\text{BIP} = \\text{Konsum} + \\text{Investitionen} + \\text{Staatskäufe} + \\text{Exporte} - \\text{Importe}$$\n\n**Jetzt du, mit einem neuen Land** (alle Angaben in Mio. € für ein Jahr):\n\n- Die Haushalte konsumieren für 120.\n- Die Unternehmen investieren für 30.\n- Der Staat kauft für 40.\n- An das Ausland werden Güter für 25 verkauft.\n- Aus dem Ausland werden Güter für 35 eingeführt. Sie stecken in den Käufen oben schon drin.\n\n**Wie hoch ist das BIP, und warum zieht man die Importe ab, obwohl die Leute diese Güter ja tatsächlich gekauft haben?**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b80ac264-d97a-57c2-833f-120fac428096",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "BIP = Konsum + Investitionen + Staatskäufe + Exporte − Importe = 120 + 30 + 40 + 25 − 35 = **180 Mio. €**. Zur Kontrolle: Die Käufe und Exporte ergeben zusammen 215, minus 35 sind 180.\n\nDie Importe zieht man ab, weil das BIP nur misst, was im Inland neu produziert wurde. Die eingeführten Güter stecken zwar in Konsum, Investitionen oder Staatskäufen, wurden aber im Ausland hergestellt. Ohne den Abzug würde man fremde Produktion dem eigenen Land zurechnen.",
+   "coach": [
+    "Alles richtig, auch die Begründung: Entscheidend ist, **wo** produziert wurde, nicht wer kauft.\n\nJetzt fehlt noch der Vergleich zwischen zwei Jahren:\n\n- Das **nominale BIP** bewertet die Güter mit den Preisen des jeweiligen Jahres.\n- Das **reale BIP** bewertet sie mit unveränderten Preisen, hier denen des ersten Jahres.\n\n**Neuer Fall:** Im ersten Jahr beträgt das BIP eines Landes 200 Mio. €. Im zweiten Jahr beträgt das nominale BIP 210 Mio. €. Für die Preisbereinigung gilt ein Preisanstieg von 8 % gegenüber dem ersten Jahr.\n\n1. Um wie viel Prozent hat sich das nominale und um wie viel das reale BIP verändert?\n2. Eine Zeitung titelt: „Das BIP ist gestiegen, das Land produziert also mehr.“ Stimmt das? Begründe.\n\nSchreib deinen Rechenweg dazu. Runden kannst du auf eine Nachkommastelle."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b80ac264-d97a-57c2-833f-120fac428096",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Nominales BIP:**\n(210 − 200) / 200 = 10 / 200 = **+5 %**\n\n**Reales BIP** (in Preisen des ersten Jahres):\n210 / 1,08 ≈ 194,4 Mio. €\n(194,4 − 200) / 200 ≈ **−2,8 %**\n\nKontrolle: 194,4 · 1,08 ≈ 210. Passt. Einfach 5 % − 8 % = −3 % zu rechnen, wäre nur eine Näherung.\n\n**2.** Die Schlagzeile stimmt so nicht. Gestiegen ist nur das nominale BIP, also der Wert in laufenden Preisen. Weil die Preise mit 8 % stärker gestiegen sind als dieser Wert mit 5 %, ist das reale BIP gesunken. Das Land hat also rund 2,8 % weniger produziert als im ersten Jahr.",
+   "coach": [
+    "Sehr gut gelöst. Das Lernziel **„Das Bruttoinlandsprodukt bestimmen und deuten“** beherrschst du, und das ist gespeichert.\n\n- **Entstehung und Verwendung:** Du hast das BIP über die Wertschöpfung und über die Käufe berechnet und begründet, warum Vorleistungen und Importe nicht mitzählen.\n- **Nominal und real:** +5 % nominal und −2,8 % real sind richtig. Auch dein Hinweis, dass 5 % − 8 % nur eine Näherung ist, stimmt. Daraus hast du korrekt geschlossen, dass trotz höherem nominalem BIP weniger produziert wurde.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt das Thema „Nationaleinkommen aus Kreislaufdaten berechnen“.\n\n**Sollen wir mit der Karte weitermachen, oder hast du noch Fragen zum BIP?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b80ac264-d97a-57c2-833f-120fac428096",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b80ac264-d97a-57c2-833f-120fac428096",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Dein Erfolg beim BIP ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.2
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5262a0ba-0ede-5f47-a6a2-4778d24fc95a"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-e2",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nationaleinkommen aus Kreislaufdaten berechnen\n\nAyla wohnt im Modellland, arbeitet aber in einer Klinik jenseits der Grenze und bekommt dort ihren Lohn. Zum BIP ihres Wohnlandes zählt diese Arbeit nicht, denn die Klinik steht im Ausland.\n\n**Was meinst du: Wo zählt ihr Einkommen, und warum?**\n\nEin erster Gedanke reicht. Wenn das Thema neu für dich ist, erkläre ich es dir erst an einem Zahlenbeispiel. Fühlst du dich schon sicher, kannst du auch direkt eine Übungsaufgabe bekommen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5262a0ba-0ede-5f47-a6a2-4778d24fc95a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, ihr Lohn zählt zum Nationaleinkommen ihres Wohnlandes, also des Modelllandes. Beim Nationaleinkommen kommt es darauf an, wo die Person wohnt (Inländerprinzip), beim BIP dagegen darauf, wo gearbeitet wird.",
+   "coach": [
+    "Genau richtig. Aylas Lohn zählt zum Nationaleinkommen des Modelllandes, weil sie dort wohnt (Inländerprinzip). Das BIP richtet sich dagegen danach, wo produziert wird.\n\nJetzt wendest du das auf einen neuen Fall an. Arbeite möglichst selbstständig und schreib deine Rechenwege und Begründungen mit auf.\n\n### Acht Zahlungen in Talia\n\nFür das erfundene Modellland Talia liegen diese Kreislaufdaten vor. Alle Beträge sind Milliarden Euro in einem Jahr.\n\n| Zahlung | Betrag |\n|---|---|\n| Löhne inländischer Betriebe an Inländer | 140 |\n| Löhne inländischer Betriebe an Pendler, die im Ausland wohnen | 20 |\n| Löhne ausländischer Betriebe an Inländer | 8 |\n| Gewinne inländischer Betriebe an Inländer | 45 |\n| Gewinne inländischer Betriebe an Eigentümer, die im Ausland wohnen | 15 |\n| Zinsen aus dem Ausland an Inländer | 7 |\n| Renten und Arbeitslosengeld vom Staat | 30 |\n| neue Kredite der Banken an Haushalte | 12 |\n\n**Definition für dieses Modell:** Das Nationaleinkommen ist die Summe aller Primäreinkommen der Inländer. Dazu gehören Einkommen aus Arbeit und Einkommen aus Unternehmen und Vermögen, jeweils vor Steuern. Die Einkommen erhalten Personen. Als Inländer zählt, wer in Talia wohnt.\n\n**a)** Ordne die passenden Zahlungen den beiden Kategorien zu. Berechne das Nationaleinkommen.\n\n**b)** Erkläre für die Löhne der Pendler, für die Renten und das Arbeitslosengeld und für die Kredite, warum sie nicht zum Nationaleinkommen von Talia zählen.\n\n**c)** In diesem Modell entspricht das BIP der Summe der angegebenen Löhne und Gewinne der Betriebe in Talia. Berechne es. Jemand sagt: „Das BIP ist genau das, was die Einwohner verdienen.“ Erkläre den Denkfehler mit Zahlungen aus der Tabelle.\n\n**d)** Jetzt rückwärts: Im nächsten Jahr ist das BIP gleich geblieben. Das Nationaleinkommen ist um 6 Milliarden Euro gestiegen. Nenne zwei verschiedene Veränderungen, von denen jede allein das erklären könnte. Begründe beide."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung und Nationaleinkommen**\n\n- Einkommen aus Arbeit: Löhne inländischer Betriebe an Inländer (140) und Löhne ausländischer Betriebe an Inländer (8), zusammen 148.\n- Einkommen aus Unternehmen und Vermögen: Gewinne an Inländer (45) und Zinsen aus dem Ausland an Inländer (7), zusammen 52.\n\nNationaleinkommen = 148 + 52 = **200 Mrd. €**\n\n**b) Was nicht dazugehört**\n\n- **Löhne an Pendler (20):** Das ist zwar Arbeitseinkommen, aber die Empfänger wohnen im Ausland. Sie sind keine Inländer, also zählt der Lohn zum Nationaleinkommen ihres Wohnlandes.\n- **Renten und Arbeitslosengeld (30):** Das sind keine Primäreinkommen, weil man dafür im selben Jahr weder arbeitet noch Vermögen zur Verfügung stellt. Der Staat verteilt Einkommen nur um (Transfers). Würde man sie mitzählen, wäre Einkommen doppelt erfasst.\n- **Kredite (12):** Ein Kredit ist kein Einkommen, weil man ihn zurückzahlen muss. Man bekommt Geld, hat aber gleich hohe Schulden.\n\n**c) BIP und Denkfehler**\n\nBIP = 140 + 20 + 45 + 15 = **220 Mrd. €**\n\nDer Satz stimmt nicht, weil das BIP misst, was *im* Land entsteht, egal wer das Einkommen bekommt. Von den 220 gehen 20 an Pendler und 15 an Eigentümer im Ausland. Umgekehrt bekommen die Einwohner 8 Lohn und 7 Zinsen aus dem Ausland, die nicht im BIP von Talia stecken.\n\nProbe: 220 − 20 − 15 + 8 + 7 = 200. Das passt zu a).\n\n**d) BIP gleich, Nationaleinkommen +6**\n\n1. Die Zinsen aus dem Ausland steigen von 7 auf 13, z. B. weil die Zinssätze dort höher sind. Das ist Einkommen von Inländern, also steigt das Nationaleinkommen um 6. Im Inland wird dadurch nicht mehr produziert, deshalb bleibt das BIP gleich.\n2. Die Betriebe in Talia stellen statt Pendlern mehr Einwohner ein: Die Löhne an Inländer steigen von 140 auf 146, die an Pendler sinken von 20 auf 14. Die Lohnsumme im Inland bleibt gleich, also auch das BIP, aber 6 mehr gehen an Inländer. Dabei nehme ich an, dass diese Einwohner vorher kein anderes Primäreinkommen hatten, das jetzt wegfällt.",
+   "coach": [
+    "Sehr gut gelöst, alles stimmt. Das Lernziel **„Nationaleinkommen aus Kreislaufdaten berechnen“** ist aus meiner Sicht erreicht und gespeichert.\n\n- **a)** Du hast alle vier Primäreinkommen der Inländer richtig zugeordnet und kommst auf 200 Mrd. €.\n- **b)** Du begründest jeden Ausschluss einzeln: Wohnort bei den Pendlern, Umverteilung bei den Transfers, Rückzahlungspflicht beim Kredit.\n- **c)** Du erklärst den Unterschied zum BIP mit Zahlungen in beide Richtungen, und deine Probe bestätigt das Ergebnis.\n- **d)** Beide Veränderungen funktionieren. Stark ist, dass du bei der zweiten deine Annahme offenlegst: Hätten die neu Eingestellten vorher anderes Primäreinkommen gehabt, das nun wegfällt, stiege das Nationaleinkommen um weniger als 6 Mrd. €.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach könntest du zum Beispiel die Prüfung **„Norda zieht Bilanz: Strom, Fahrräder und eine Klinik“** angehen, in der es unter anderem um BIP und Nationaleinkommen geht.\n\n**Sollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zu dieser Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c6f05990-4c2d-56ce-9412-3a4a4bcfc488",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f114387b-ea44-5ddc-8c87-98c37c8899c7"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-e2",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 16,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen, es ist eine Prüfung. Hier ist sie vollständig.\n\nDein aktives Lernziel: Norda zieht Bilanz: Strom, Fahrräder und eine Klinik\n\nDie Prüfung läuft wie eine Klausur mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Hinweise oder Rückmeldungen gibt es erst danach.\n\n---\n\nNorda ist ein erfundenes Modellland mit drei Betrieben. Die Verkaufstabelle enthält alle Käufe und Verkäufe des ersten Jahres. Die Betriebe verkaufen im selben Jahr alles, was sie herstellen. Steuern auf Güter und die Abnutzung von Maschinen lassen wir weg.\n\n**Material: Verkäufe im ersten Jahr**\n\n| Verkäufer | Käufer und Gut | Millionen Euro |\n|---|---|---|\n| Windpark | Fahrradwerk: Strom für die Herstellung | 10 |\n| Windpark | Klinik: Strom für den Betrieb | 5 |\n| Windpark | Haushalte: Strom | 25 |\n| Fahrradwerk | Haushalte: neue Fahrräder | 50 |\n| Fahrradwerk | Windpark und Klinik: neue Lastenräder, die sie viele Jahre nutzen | 20 |\n| Fahrradwerk | Ausland: neue Fahrräder | 50 |\n| Klinik | Staat: Behandlungen | 60 |\n| Ausland | Fahrradwerk: Teile, die es sofort einbaut | 30 |\n| Ausland | Klinik: Medikamente, die sie im selben Jahr verbraucht | 15 |\n| Haushalte | andere Haushalte: gebrauchte Fahrräder | 6 |\n\n**Material: Einkommen im ersten Jahr**\n\nDie drei Betriebe zahlen zusammen 100 Millionen Euro Löhne. Davon gehen 24 Millionen Euro an Grenzgänger. Sie arbeiten in Norda und wohnen im Nachbarland. Zinsen und Mieten zahlen die Betriebe nicht. Was nach den Löhnen von der Wertschöpfung übrig bleibt, ist Gewinn. Vom Gewinn gehen 16 Millionen Euro an Eigentümer, die im Ausland wohnen, der Rest an Inländer.\n\nAus dem Ausland bekommen Inländer 9 Millionen Euro Löhne und 6 Millionen Euro Zinsen. Der Staat zahlt den Inländern 20 Millionen Euro Renten. Die Banken geben ihnen neue Kredite über 8 Millionen Euro.\n\n**Definition für dieses Modell:** Das Nationaleinkommen ist die Summe aller Primäreinkommen der Inländer. Dazu gehören Einkommen aus Arbeit und Einkommen aus Unternehmen und Vermögen, jeweils vor Steuern. Die Einkommen erhalten Personen. Als Inländer zählt, wer in Norda wohnt.\n\n**Material: Veränderungen gegenüber dem Vorjahr**\n\n| | nominales BIP | Preisanstieg für die Preisbereinigung des BIP |\n|---|---|---|\n| zweites Jahr | +8 % | +12,5 % |\n| drittes Jahr | +5 % | +2 % |\n\n**Material: das vierte Jahr**\n\nIm vierten Jahr eröffnet in Norda ein Akkuwerk. Die Preise bleiben gleich. Die anderen Betriebe stellen so viel her wie im dritten Jahr, und alle Einkommen außerhalb des Akkuwerks bleiben gleich. Das BIP steigt gegenüber dem dritten Jahr um 30 Millionen Euro, das Nationaleinkommen um 4 Millionen Euro. Im Rat von Norda fallen zwei Aussagen.\n\n- Frau Keller: „Das BIP ist um 30 Millionen Euro gestiegen. Also verdienen die Einwohner von Norda 30 Millionen Euro mehr.“\n- Herr Voss: „Die Einwohner verdienen nur 4 Millionen Euro mehr. Also ist auch die Produktion in Norda nur um 4 Millionen Euro gestiegen.“\n\n### Aufgaben\n\n**A.** Berechne die Wertschöpfung der drei Betriebe und daraus das BIP des ersten Jahres. Begründe, warum der Beitrag des Fahrradwerks zum BIP kleiner ist als sein Umsatz. Bestimme das BIP zur Kontrolle auch über die Verwendung und gib dabei Konsum, Investitionen, Staatskäufe, Exporte und Importe einzeln an.\n\n**B.** Ein Abgeordneter sagt: „Im zweiten Jahr ist das BIP um 8 % gewachsen, im dritten nur um 5 %. Also ist die Produktion im zweiten Jahr stärker gestiegen als im dritten.“ Berechne für beide Jahre die reale Veränderung gegenüber dem Vorjahr in Prozent, gerundet auf eine Nachkommastelle. Beurteile damit die Aussage und erkläre, wie der falsche Eindruck entsteht oder warum die Aussage stimmt. Gib außerdem an, bei welcher nominalen Veränderung des BIP im zweiten Jahr die Produktion genau so groß geblieben wäre wie im ersten.\n\n**C.** Berechne das Nationaleinkommen des ersten Jahres nach der Definition. Gib das Einkommen aus Arbeit und das Einkommen aus Unternehmen und Vermögen getrennt an. Nutze für den Gewinn dein Ergebnis aus Teil A. Ein Einwohner meint, auch die Renten und die Kredite gehörten dazu, weil die Haushalte dieses Geld ausgeben können. Erkläre für die Renten und für die Kredite je einmal, warum sie nicht zählen.\n\n**D.** Schließe von der Wirkung auf die Ursache: Berechne, wie viel Einkommen aus dem Akkuwerk an Menschen geht, die im Ausland wohnen. Nenne einen möglichen Weg, auf dem es dorthin fließt. Beurteile dann die Aussagen von Frau Keller und von Herrn Voss. Erkläre dabei, welche Frage das BIP und welche Frage das Nationaleinkommen beantwortet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "f114387b-ea44-5ddc-8c87-98c37c8899c7",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f114387b-ea44-5ddc-8c87-98c37c8899c7"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "f114387b-ea44-5ddc-8c87-98c37c8899c7",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f114387b-ea44-5ddc-8c87-98c37c8899c7"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f114387b-ea44-5ddc-8c87-98c37c8899c7",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f114387b-ea44-5ddc-8c87-98c37c8899c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5262a0ba-0ede-5f47-a6a2-4778d24fc95a"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f114387b-ea44-5ddc-8c87-98c37c8899c7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. BIP im ersten Jahr**\n\nWertschöpfung = Umsatz − Vorleistungen\n\n| Betrieb | Umsatz | Vorleistungen | Wertschöpfung |\n|---|---|---|---|\n| Windpark | 10 + 5 + 25 = 40 | 0 | 40 |\n| Fahrradwerk | 50 + 20 + 50 = 120 | 10 (Strom) + 30 (Teile) = 40 | 80 |\n| Klinik | 60 | 5 (Strom) + 15 (Medikamente) = 20 | 40 |\n\n**BIP = 40 + 80 + 40 = 160 Mio. €**\n\nDer Beitrag des Fahrradwerks (80) ist kleiner als sein Umsatz (120), weil im Umsatz der Wert von Strom und Teilen steckt. Diese hat das Werk nicht selbst geschaffen. Der Strom zählt schon beim Windpark, und die Teile wurden im Ausland produziert. Würde man den Umsatz nehmen, wäre der Strom doppelt gezählt und ausländische Produktion mitgerechnet.\n\nKontrolle über die Verwendung:\n- Konsum: 25 (Strom) + 50 (Fahrräder) = 75\n- Investitionen: 20 (Lastenräder, lange genutzt)\n- Staatskäufe: 60 (Behandlungen)\n- Exporte: 50\n- Importe: 30 + 15 = 45\n\nBIP = 75 + 20 + 60 + 50 − 45 = **160**. Das passt. Die gebrauchten Fahrräder (6) zählen nicht, weil dabei nichts neu produziert wird.\n\n**B. Reales Wachstum**\n\nIch teile den nominalen Faktor durch den Preisfaktor.\n- Zweites Jahr: 1,08 / 1,125 = 0,96, also **−4,0 %**\n- Drittes Jahr: 1,05 / 1,02 ≈ 1,0294, also **+2,9 %**\n\nDie Aussage ist falsch. Im zweiten Jahr ist die Produktion sogar gesunken, im dritten gestiegen. Der falsche Eindruck entsteht, weil das nominale BIP Mengen und Preise zusammen enthält. Im zweiten Jahr sind die Preise (12,5 %) stärker gestiegen als das nominale BIP (8 %).\n\nDie Produktion wäre gleich geblieben, wenn das nominale BIP um genau **12,5 %** gestiegen wäre (1,125 / 1,125 = 1).\n\n**C. Nationaleinkommen im ersten Jahr**\n\n- Gewinn der Betriebe: 160 − 100 = 60, davon an Inländer 60 − 16 = 44\n- Einkommen aus Arbeit: (100 − 24) + 9 = **85**\n- Einkommen aus Unternehmen und Vermögen: 44 + 6 = **50**\n- **Nationaleinkommen = 135 Mio. €**\n\nProbe: 160 − 24 − 16 + 9 + 6 = 135. Passt.\n\n- **Renten (20):** Sie sind kein Primäreinkommen, weil ihnen im selben Jahr keine Arbeit und keine Bereitstellung von Vermögen gegenübersteht. Der Staat verteilt nur Einkommen um.\n- **Kredite (8):** Sie sind kein Einkommen, weil man sie zurückzahlen muss. Dem Geld stehen gleich hohe Schulden gegenüber.\n\nDass man das Geld ausgeben kann, reicht also nicht.\n\n**D. Viertes Jahr**\n\nWeil die anderen Betriebe gleich viel herstellen, kommen die 30 Mio. € zusätzliches BIP aus dem Akkuwerk. Ohne Gütersteuern und Abnutzung entsteht daraus auch 30 Mio. € Einkommen. Bei den Inländern kommen nur 4 an, und die übrigen Einkommen sind unverändert. Also gehen **30 − 4 = 26 Mio. €** an Menschen im Ausland.\n\nEin möglicher Weg: Das Akkuwerk gehört Eigentümern im Ausland, und sein Gewinn fließt an sie (auch Löhne an Grenzgänger wären möglich).\n\n- **Frau Keller** liegt falsch. Die Einwohner verdienen nur 4 Mio. € mehr, weil 26 Mio. € des neuen Einkommens ins Ausland gehen.\n- **Herr Voss** hat mit den 4 Mio. € beim Einkommen recht, aber sein Schluss ist falsch. Die Produktion in Norda ist um 30 Mio. € gestiegen, und weil die Preise gleich bleiben, ist das auch ein realer Zuwachs.\n\nDas BIP beantwortet die Frage: Wie viel wird **in Norda** produziert, egal wer daran verdient? Das Nationaleinkommen beantwortet die Frage: Wie viel verdienen die **Einwohner von Norda**, egal wo das Einkommen entsteht?\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A. BIP** | 3 / 3 | Die Wertschöpfungen 40 + 80 + 40 = 160 stimmen. Du begründest den Abzug der Vorleistungen mit Doppelzählung und Auslandsproduktion. Die Kontrolle über die Verwendung nennt alle fünf Posten. |\n| **B. Reales Wachstum** | 3 / 3 | Du teilst die Wachstumsfaktoren richtig (−4,0 % und +2,9 %), widerlegst die Aussage mit dem Preiseffekt und nennst die Schwelle von 12,5 %. |\n| **C. Nationaleinkommen** | 3 / 3 | 85 + 50 = 135 ist richtig. Renten und Kredite hast du getrennt und zutreffend ausgeschlossen. |\n| **D. Akkuwerk** | 3 / 3 | Du berechnest 26 Mio. € für Empfänger im Ausland, nennst mögliche Zahlungswege und widerlegst beide Aussagen. |\n\n**Vergleich mit der Musterlösung:** Deine Lösung stimmt in Ergebnissen und Gedankengang damit überein. Der Kern von D lässt sich so zusammenfassen: Frau Keller und Herr Voss lesen jeweils aus einer Größe etwas ab, das nur die andere zeigt. Das BIP zeigt, wo produziert wird, das Nationaleinkommen, wer verdient. Deine beiden Schlussfragen bringen genau das auf den Punkt.\n\nAls Nächstes käme **„Wohlstandsindikatoren vergleichen“**. Dabei geht es darum, warum BIP je Einwohner, HDI und Umweltkennzahlen zu verschiedenen Urteilen führen können.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f114387b-ea44-5ddc-8c87-98c37c8899c7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f114387b-ea44-5ddc-8c87-98c37c8899c7",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f114387b-ea44-5ddc-8c87-98c37c8899c7",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 14.8
+   }
+  }
+ ]
+}

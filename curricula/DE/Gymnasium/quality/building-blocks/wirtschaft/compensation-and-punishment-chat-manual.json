@@ -1,0 +1,1182 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "62c55e6b-f91e-5269-b5f8-d1019b5cfa49",
+ "label": "compensation-and-punishment",
+ "title": "Schaden und Strafe",
+ "taskId": "ee068ead-0b1c-501b-a6c9-5f57a5891553",
+ "contentSha256": "sha256:a19180ce45a43d489d1308187adb15e4eead4b05251bc59c38d5d558ed8097d5",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 178,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/manual/walk-manual-transcript-178.json",
+   "finalSha256": "sha256:4288e3423478aa176271333e0562c07c11bb74b5fd44c7e37edbcf8c306504fe",
+   "sha256": "sha256:e16f12bcdee84b899af3588e27735bf3cb9cdd220443fe97dc8fc6312172fb43",
+   "bytes": 708864,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 135,
+   "firstGoalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 134
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+     "completed": true,
+     "turn": 137,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7159ae22-e6ac-54e6-8b62-9b697310cc5f",
+     "completed": true,
+     "turn": 141,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "51203e8f-a1f4-5072-8d32-d5b718691592",
+     "completed": true,
+     "turn": 143,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 139,
+   "conversation": 27,
+   "stoppedAtGoalId": "7159ae22-e6ac-54e6-8b62-9b697310cc5f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 140,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7159ae22-e6ac-54e6-8b62-9b697310cc5f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ee068ead-0b1c-501b-a6c9-5f57a5891553",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:922b6f5865780c9a363f5283a781cce436508a1e65c32ab423faca743fef7ae4",
+    "rubricRevision": "sha256:1d8c0d0396dea8b8b38830cefb4d763fd54f9d463ee4ce1ec82860108bdabf44",
+    "fingerprint": "sha256:73cb6b4d8e4f4e931f5da2bd7ef4fc17fda2d1b97bf011009cca22914b30a73b",
+    "passedAt": "2026-12-28T21:50:38.705664Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 145,
+   "taskCoverage": 1,
+   "handedInTurn": 146,
+   "evaluatedInTurn": 146,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 146,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 146,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:922b6f5865780c9a363f5283a781cce436508a1e65c32ab423faca743fef7ae4",
+    "rubricRevision": "sha256:1d8c0d0396dea8b8b38830cefb4d763fd54f9d463ee4ce1ec82860108bdabf44",
+    "fingerprint": "sha256:73cb6b4d8e4f4e931f5da2bd7ef4fc17fda2d1b97bf011009cca22914b30a73b",
+    "passedAt": "2026-12-28T21:50:38.705664Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+   "toTitle": "Öffentlich-rechtliche Folgen jugendlichen Handelns bestimmen",
+   "to": {
+    "block": "public-law-in-everyday-life",
+    "unitId": "ffa9cee8-d1d4-5b9f-888c-9f8e36d6285e"
+   },
+   "turn": 147,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 134,
+   "goalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 138,
+   "goalId": "7159ae22-e6ac-54e6-8b62-9b697310cc5f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 142,
+   "goalId": "51203e8f-a1f4-5072-8d32-d5b718691592",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 145,
+   "goalId": "ee068ead-0b1c-501b-a6c9-5f57a5891553",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 147,
+   "goalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:47:26.852Z",
+   "endedAt": "2026-12-28T21:48:25.219Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:48:25.702Z",
+   "endedAt": "2026-12-28T21:51:00.172Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c73bc13e-6871-50c3-82d3-90283f1f54ce": "Vorschriften zur unerlaubten Handlung und zum Strafrecht anwenden",
+  "7159ae22-e6ac-54e6-8b62-9b697310cc5f": "Rechtliche Konsequenzen widerrechtlichen Handelns abschätzen",
+  "51203e8f-a1f4-5072-8d32-d5b718691592": "Zivilprozess und Strafverfahren unterscheiden",
+  "ee068ead-0b1c-501b-a6c9-5f57a5891553": "Vier Fälle rund um den Sportplatz",
+  "537a6f0d-0cf9-5a80-82d6-618ec790e7a6": "Öffentlich-rechtliche Folgen jugendlichen Handelns bestimmen",
+  "mem_de_gym_economics_business_law": "Lernkarten - Verträge und Wirtschaftsrecht",
+  "61da4203-44c1-5e60-8880-5e8a64943675": "Öffentlich-rechtliche Regelungen beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.8385,
+  "learnerUsd": 0.13,
+  "totalUsd": 0.9685
+ },
+ "startedAt": "2026-12-28T21:47:26.852Z",
+ "finishedAt": "2026-12-28T21:51:00.172Z",
+ "transcript": [
+  {
+   "index": 134,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vorschriften zur unerlaubten Handlung und zum Strafrecht anwenden\n\nBei Kuh, Hund und Schaf ging es darum, wer einen Schaden bezahlen muss. Jetzt kommt eine zweite Frage dazu: **Kann man dafür auch bestraft werden?**\n\n**Der Fall:** Tessa (21) fährt mit dem Rad zum Bahnhof. Sie schaut auf ihr Handy und rammt das abgestellte Fahrrad von Herrn Brandt. Dessen Vorderrad ist verbogen. Hätte sie auf den Weg geschaut, hätte sie das Rad sehen und ausweichen können.\n\n**Die Vorschriften (vereinfacht)**\n\n- **§ 823 BGB:** „Wer vorsätzlich oder fahrlässig das Eigentum oder die Gesundheit eines anderen widerrechtlich verletzt, muss ihm den Schaden ersetzen, der daraus entsteht.“\n- **§ 303 StGB:** „Wer rechtswidrig eine fremde Sache beschädigt, wird mit Freiheitsstrafe oder Geldstrafe bestraft.“\n- **§ 15 StGB:** „Strafbar ist nur vorsätzliches Handeln, wenn nicht das Gesetz fahrlässiges Handeln ausdrücklich mit Strafe bedroht.“\n\n**Zwei Begriffe**\n\n- **Vorsätzlich** handelt, wer den Schaden will oder bewusst in Kauf nimmt.\n- **Fahrlässig** handelt, wer eine erkennbare Gefahr mit der nötigen Sorgfalt hätte vermeiden können.\n\n„Widerrechtlich“ und „rechtswidrig“ bedeuten hier dasselbe: Es gibt keinen Grund, der die Beschädigung rechtfertigt.\n\n**Probier es zuerst selbst:** Muss Tessa zahlen, und droht ihr auch eine Strafe? Prüfe jede der beiden Regelungen für sich und begründe mit Angaben aus dem Fall. § 303 und § 15 gehören dabei zusammen.\n\nWenn du lieber erst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "537a6f0d-0cf9-5a80-82d6-618ec790e7a6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vorschriften zur unerlaubten Handlung und zum Strafrecht anwenden\n\nDie Frage dabei: Wenn jemand etwas kaputt macht, muss er dann zahlen, wird er bestraft, beides oder nichts davon?\n\n**Der Fall**\n\nTessa (21) fährt mit dem Rad zum Bahnhof. Sie schaut auf ihr Handy und rammt das abgestellte Fahrrad von Herrn Brandt. Dessen Vorderrad ist verbogen.\n\n**Die Vorschriften (vereinfacht)**\n\n- **§ 823 BGB:** Wer vorsätzlich oder fahrlässig das Eigentum oder die Gesundheit eines anderen widerrechtlich verletzt, muss ihm den Schaden ersetzen, der daraus entsteht.\n- **§ 303 StGB:** Wer rechtswidrig eine fremde Sache beschädigt, wird mit Freiheitsstrafe oder Geldstrafe bestraft.\n- **§ 15 StGB:** „Strafbar ist nur vorsätzliches Handeln, wenn nicht das Gesetz fahrlässiges Handeln ausdrücklich mit Strafe bedroht.“\n\n*Vorsätzlich* handelt, wer den Schaden will oder bewusst in Kauf nimmt. *Fahrlässig* handelt, wer eine erkennbare Gefahr mit der nötigen Sorgfalt hätte vermeiden können. *Widerrechtlich* und *rechtswidrig* bedeuten hier, dass nichts die Beschädigung rechtfertigt.\n\n**Was meinst du: Muss Tessa zahlen, und droht ihr auch eine Strafe?** Prüfe jede Vorschrift für sich und begründe mit einer Angabe aus dem Fall. Eine erste Vermutung reicht.\n\nWenn du es lieber zuerst erklärt haben möchtest, sag das einfach. Und falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast. Dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "537a6f0d-0cf9-5a80-82d6-618ec790e7a6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Tessa muss nach § 823 BGB zahlen, weil sie durch den Blick aufs Handy fahrlässig Herrn Brandts Fahrrad beschädigt hat. Bestraft wird sie aber nicht nach § 303 StGB, weil sie das weder wollte noch bewusst in Kauf genommen hat und nach § 15 StGB fahrlässiges Handeln nur strafbar ist, wenn das Gesetz es ausdrücklich sagt, was bei § 303 nicht der Fall ist.",
+   "coach": [
+    "**Richtig, und sauber begründet.** Du hast beide Vorschriften getrennt geprüft, die Fahrlässigkeit am Blick aufs Handy festgemacht und mit § 15 erklärt, warum keine Strafe droht. Zur vollständigen Prüfung gehört noch: Tessa handelt auch widerrechtlich, denn nichts rechtfertigt den Schaden.\n\nJetzt ein neuer Fall, in dem du die anderen möglichen Ausgänge prüfst. Die drei Vorschriften von oben gelten weiter.\n\n**Der Lautsprecher im Jugendzentrum**\n\nSamira legt im Jugendzentrum Musik auf. Ihr eigener Lautsprecher steht auf einem Tisch. Kilian (21) ärgert sich über die Musik. Er stößt den Lautsprecher vom Tisch, damit er kaputtgeht, und das passiert auch.\n\n1. Schreib für § 823 BGB und für § 303 mit § 15 StGB auf, welche Merkmale erfüllt sein müssen und welche Rechtsfolge jeweils eintritt.\n2. Greift bei Kilian eine der Vorschriften, greifen beide oder keine? Begründe mit Angaben aus dem Fall.\n3. Erfinde nun eine andere Version: Kilian stößt wieder den Lautsprecher um, und er geht kaputt. Trotzdem greift **keine** der beiden Vorschriften. Erkläre für jede, warum sie nicht greift."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Merkmale und Rechtsfolgen**\n\n**§ 823 BGB:**\n- Eigentum oder Gesundheit eines anderen wird verletzt\n- widerrechtlich\n- vorsätzlich oder fahrlässig\n- daraus entsteht ein Schaden\n\nRechtsfolge: Der Schaden muss ersetzt werden.\n\n**§ 303 StGB mit § 15 StGB:**\n- eine fremde Sache wird beschädigt\n- rechtswidrig\n- vorsätzlich (fahrlässig reicht hier nicht)\n\nRechtsfolge: Freiheitsstrafe oder Geldstrafe.\n\n**2. Kilian**\n\nIch denke, **beide** Vorschriften greifen.\n- Der Lautsprecher gehört Samira, also ist es das Eigentum einer anderen und für Kilian eine fremde Sache.\n- Er ist kaputt, also ist er beschädigt und Samira hat einen Schaden.\n- Kilian stößt ihn vom Tisch, „damit er kaputtgeht“. Er handelt also vorsätzlich.\n- Dass er sich über die Musik ärgert, rechtfertigt das nicht. Es ist also widerrechtlich bzw. rechtswidrig.\n\nEr muss Samira nach § 823 BGB den Schaden ersetzen und kann nach § 303 StGB bestraft werden.\n\n**3. Andere Version**\n\nKilian steht neben dem Tisch und wird beim Tanzen von hinten so heftig geschubst, dass er gegen den Lautsprecher fällt. Er konnte das nicht kommen sehen. Der Lautsprecher fällt runter und geht kaputt.\n\n- **§ 823 BGB greift nicht:** Kilian wollte den Schaden nicht und hat ihn auch nicht in Kauf genommen. Er konnte die Gefahr auch mit Sorgfalt nicht erkennen und vermeiden. Also handelt er weder vorsätzlich noch fahrlässig.\n- **§ 303 StGB greift nicht:** Es fehlt der Vorsatz, und nach § 15 StGB wäre hier nur vorsätzliches Handeln strafbar.\n\nOb die Person, die geschubst hat, haften muss, wäre dann eine eigene Prüfung.",
+   "coach": [
+    "**Alles richtig.** Dieses Lernziel hast du nach meiner Einschätzung gemeistert, und es ist gespeichert.\n\n- **Merkmale:** Du hast beide Vorschriften vollständig zerlegt und den Unterschied getroffen: § 823 verlangt einen Schaden und lässt Fahrlässigkeit genügen, § 303 braucht hier Vorsatz.\n- **Kilian:** Beide Vorschriften greifen. Den Vorsatz hast du treffend mit „damit er kaputtgeht“ belegt.\n- **Deine Version:** Sie funktioniert, weil der Stoß unvorhersehbar kommt und Kilian ihn nicht vermeiden konnte. Dass die Haftung der schubsenden Person eigens zu prüfen wäre, ist ein guter Zusatz.\n\nAls Nächstes käme **„Rechtliche Konsequenzen widerrechtlichen Handelns abschätzen“**. Dabei schätzt du an einem lebensnahen Fall ab, welche zivil- und strafrechtlichen Folgen eine Handlung haben kann.\n\n**Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zum jetzigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c73bc13e-6871-50c3-82d3-90283f1f54ce",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7159ae22-e6ac-54e6-8b62-9b697310cc5f"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rechtliche Konsequenzen widerrechtlichen Handelns abschätzen\n\nDie Vorschriften zu Schaden und Sachbeschädigung kennst du schon. Neu ist vor allem das **Alter**: Ob jemand zahlen muss und ob er bestraft werden kann, wird getrennt geprüft. *Einsicht* heißt, man konnte erkennen, dass man für den Schaden verantwortlich ist. *Reif genug* ist, wer das Unrecht erkennen und danach handeln konnte.\n\nProbier es direkt an diesem Fall. Wenn du zuerst ein durchgerechnetes Beispiel sehen möchtest, sag das einfach.\n\n**Zwei Vorfälle im Zeltlager**\n\n**Ole (12)** ist wütend auf den Betreuer Herrn Falk. Er schneidet absichtlich ein Loch in dessen Zelt. Er weiß, dass er für so etwas geradestehen muss. Die nötige Reparatur kostet 65 Euro. Bis das Zelt wieder nutzbar ist, braucht Herr Falk ein Ersatzzelt. Die Miete dafür beträgt 18 Euro.\n\n**Romy (16)** rennt über den nassen Badesteg, obwohl Rennen dort verboten ist. Sie schaut nicht nach vorn und stößt mit Toni zusammen. Sie hat gar nicht daran gedacht, dass sie mit jemandem zusammenstoßen könnte. Toni bricht sich einen Finger, und seine Uhr zerbricht. Die Reparatur der Uhr kostet 40 Euro. Romy ist reif genug, das Unrecht zu erkennen und danach zu handeln. Sie weiß auch, dass sie für Schäden verantwortlich ist.\n\n**Vorschriften (vereinfacht)**\n\n- **§ 823 BGB:** Wer vorsätzlich oder fahrlässig Eigentum oder Gesundheit eines anderen widerrechtlich verletzt, muss den Schaden ersetzen.\n- **§ 828 BGB:** Wer unter 7 ist, ist für einen Schaden nicht verantwortlich. Wer 7 bis 17 ist, ist grundsätzlich nur mit der nötigen Einsicht verantwortlich.\n- **§ 303 mit § 15 StGB:** Wer vorsätzlich und rechtswidrig eine fremde Sache beschädigt, wird bestraft.\n- **§ 229 StGB:** Wer fahrlässig einen anderen Menschen verletzt, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.\n- **Alter im Strafrecht:** Unter 14 ist keine Strafe möglich. Von 14 bis 17 ist eine Strafe möglich, wenn jemand reif genug war.\n\n**Aufgaben**\n\na) Schätze ab, welche zivil- und strafrechtlichen Folgen Oles Tat haben kann. Berechne auch, wie viel Geld Herr Falk verlangen kann.\n\nb) Schätze die Folgen für Romy ab. Betrachte den Finger und die Uhr getrennt.\n\nc) Ein Kind im Lager sagt: „Im Gesetz stehen drei Jahre. Also muss Romy drei Jahre ins Gefängnis.“ Finde zwei Fehler.\n\nd) Jetzt rückwärts: Pepe wirft absichtlich eine Lampe von Herrn Falk kaputt. Herr Falk hat das nicht erlaubt. Pepe muss trotzdem nichts zahlen und kann nicht bestraft werden. Prüfe nur Alter, Einsicht und Reife. Welche Altersgruppen passen, und was müsste jeweils gelten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7159ae22-e6ac-54e6-8b62-9b697310cc5f",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7159ae22-e6ac-54e6-8b62-9b697310cc5f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "537a6f0d-0cf9-5a80-82d6-618ec790e7a6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7159ae22-e6ac-54e6-8b62-9b697310cc5f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Ergebnis zu „Vorschriften zur unerlaubten Handlung und zum Strafrecht anwenden“ ist gespeichert. Zu den Zeltlager-Aufgaben habe ich nichts bewertet oder gespeichert.\n\nWenn du später weitermachst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7159ae22-e6ac-54e6-8b62-9b697310cc5f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rechtliche Konsequenzen widerrechtlichen Handelns abschätzen\n\nEs geht darum, was nach einer verbotenen Handlung auf jemanden zukommen kann: **Muss er zahlen? Kann er bestraft werden? Oder beides?**\n\n## Zwei Vorfälle im Zeltlager\n\nIn einem Zeltlager gibt es an einem Tag zwei Vorfälle.\n\n**Ole (12)** ist wütend auf den Betreuer Herrn Falk. Er schneidet absichtlich ein Loch in dessen Zelt. Er weiß, dass er für so etwas geradestehen muss. Die nötige Reparatur kostet 65 Euro. Bis das Zelt wieder nutzbar ist, braucht Herr Falk ein Ersatzzelt. Die Miete dafür beträgt 18 Euro.\n\n**Romy (16)** rennt über den nassen Badesteg, obwohl Rennen dort verboten ist. Sie schaut nicht nach vorn und stößt mit Toni zusammen. Sie hat gar nicht daran gedacht, dass sie mit jemandem zusammenstoßen könnte. Toni bricht sich einen Finger, und seine Uhr zerbricht. Die Reparatur der Uhr kostet 40 Euro. Romy ist reif genug, das Unrecht zu erkennen und danach zu handeln. Sie weiß auch, dass sie für Schäden verantwortlich ist.\n\n**Vorschriften (vereinfacht)**\n- **§ 823 BGB:** Wer vorsätzlich oder fahrlässig Eigentum oder Gesundheit eines anderen widerrechtlich verletzt, muss den Schaden ersetzen.\n- **§ 828 BGB:** Wer unter 7 ist, ist für einen Schaden nicht verantwortlich. Wer 7 bis 17 ist, ist grundsätzlich nur mit der nötigen Einsicht verantwortlich.\n- **§ 303 mit § 15 StGB:** Wer vorsätzlich und rechtswidrig eine fremde Sache beschädigt, wird bestraft.\n- **§ 229 StGB:** Wer fahrlässig einen anderen Menschen verletzt, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.\n- **Alter im Strafrecht:** Unter 14 ist keine Strafe möglich. Von 14 bis 17 ist eine Strafe möglich, wenn jemand reif genug war.\n\n**Aufgaben**\n\na) Schätze ab, welche zivil- und strafrechtlichen Folgen Oles Tat haben kann. Berechne auch, wie viel Geld Herr Falk verlangen kann.\n\nb) Schätze die Folgen für Romy ab. Betrachte den Finger und die Uhr getrennt.\n\nc) Ein Kind im Lager sagt: „Im Gesetz stehen drei Jahre. Also muss Romy drei Jahre ins Gefängnis.“ Finde zwei Fehler.\n\nd) Jetzt rückwärts: Pepe wirft absichtlich eine Lampe von Herrn Falk kaputt. Herr Falk hat das nicht erlaubt. Pepe muss trotzdem nichts zahlen und kann nicht bestraft werden. Prüfe nur Alter, Einsicht und Reife. Welche Altersgruppen passen, und was müsste jeweils gelten?\n\n**Tipp:** Begründe jede Folge mit einer Vorschrift und einer Angabe aus dem Fall, und prüfe Schadenersatz und Strafe getrennt.\n\nDu kannst mit a) anfangen oder alles auf einmal lösen. Wenn dir etwas neu ist, erkläre ich es dir zuerst an einem Beispiel. Frühere Gespräche sehe ich nicht: **Hast du zu diesem Ziel schon etwas gelöst, und wenn ja, was?** Dann passe ich die Aufgabe an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7159ae22-e6ac-54e6-8b62-9b697310cc5f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "537a6f0d-0cf9-5a80-82d6-618ec790e7a6"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7159ae22-e6ac-54e6-8b62-9b697310cc5f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "537a6f0d-0cf9-5a80-82d6-618ec790e7a6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7159ae22-e6ac-54e6-8b62-9b697310cc5f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.1
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, zu diesem Ziel habe ich noch nichts gelöst. Ich probiere alles auf einmal.\n\n**a) Ole (12)**\n- **Zivilrecht:** Er muss Schadenersatz zahlen (§ 823). Er hat das Zelt, also fremdes Eigentum, absichtlich und ohne Erlaubnis beschädigt. Nach § 828 ist er mit 12 verantwortlich, wenn er die nötige Einsicht hat. Die hat er, weil er weiß, dass er dafür geradestehen muss.\n- **Betrag:** 65 € Reparatur + 18 € Ersatzzelt = **83 €**. Die Miete gehört dazu, weil er sie nur wegen des Lochs braucht.\n- **Strafrecht:** Er kann nicht bestraft werden, weil er unter 14 ist, obwohl er vorsätzlich gehandelt hat (§ 303).\n\n**b) Romy (16)**\nSie handelt fahrlässig: Sie rennt trotz Verbot und schaut nicht nach vorn. Dass sie nicht an einen Zusammenstoß gedacht hat, ändert daran nichts, weil sie daran hätte denken müssen. Einsicht und Reife hat sie laut Fall.\n- **Finger, zivil:** Gesundheit verletzt, also muss sie den Schaden ersetzen (§ 823). Ein Betrag steht nicht da.\n- **Finger, Strafe:** möglich nach § 229 (fahrlässige Körperverletzung), weil sie zwischen 14 und 17 und reif genug ist.\n- **Uhr, zivil:** Sie muss die **40 €** zahlen (§ 823, fahrlässig reicht).\n- **Uhr, Strafe:** keine, weil § 303 mit § 15 Vorsatz verlangt und sie die Uhr nicht absichtlich kaputt gemacht hat.\n\n**c) Zwei Fehler**\n1. „Bis zu drei Jahren“ ist nur die Höchstgrenze und nicht die feste Strafe.\n2. Es muss gar kein Gefängnis sein, denn § 229 nennt auch die Geldstrafe.\n\n**d) Pepe**\nEr hat vorsätzlich und widerrechtlich gehandelt, also kann es nur am Alter, an der Einsicht oder an der Reife liegen.\n- **Unter 7:** passt immer. Er muss nicht zahlen (§ 828) und kann nicht bestraft werden.\n- **7 bis 13:** passt, wenn ihm die nötige Einsicht fehlt. Strafe gibt es unter 14 sowieso nicht.\n- **14 bis 17:** passt nur, wenn ihm die Einsicht fehlt (nichts zahlen) **und** er nicht reif genug war (keine Strafe).\n- **Ab 18:** passt nach diesen Regeln nicht.",
+   "coach": [
+    "Stark gelöst, alle vier Teile stimmen. Nach meiner Einschätzung beherrschst du dieses Lernziel, und es ist **als gemeistert gespeichert**.\n\n- **a) und b):** Du hast Schadenersatz und Strafe sauber getrennt und jede Folge mit Vorschrift und Fallangabe begründet. Oles 83 € stimmen. Bei Romy hast du richtig erkannt, dass die fahrlässig zerbrochene Uhr Schadenersatz auslöst, aber keine Strafe.\n- **c):** Beide Fehler sind getroffen: Drei Jahre sind nur die Höchstgrenze, und auch eine Geldstrafe ist möglich.\n- **d):** Das war der schwierigste Teil. Du hast richtig gesehen, dass bei 14 bis 17 Jahren **beides** fehlen muss, die Einsicht und die Reife.\n\nAls Nächstes käme **„Zivilprozess und Strafverfahren unterscheiden“**: Wie werden solche Fälle vor Gericht verhandelt, und wer hat dort welche Rolle? Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7159ae22-e6ac-54e6-8b62-9b697310cc5f",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7159ae22-e6ac-54e6-8b62-9b697310cc5f",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "51203e8f-a1f4-5072-8d32-d5b718691592"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zivilprozess und Strafverfahren unterscheiden\n\nDas ist neu, deshalb zuerst kurz an einem Beispiel.\n\n**Beispiel:** Hannas Fahrrad liegt zertreten vor der Bibliothek. Sie glaubt, Juri (22) war es absichtlich, er bestreitet das. Sie will 260 € für die Reparatur und beantragt außerdem, dass die Tat verfolgt wird. Daraus können **zwei Verfahren** werden:\n\n| | Zivilprozess | Strafverfahren |\n|---|---|---|\n| Frage | Schuldet Juri Hanna Geld? | Soll der Staat Juri bestrafen? |\n| Wer bringt es vor Gericht? | Hanna | Staatsanwaltschaft |\n| Hannas Rolle | Klägerin | Zeugin |\n| Juris Rolle | Beklagter | Angeklagter |\n| Ablauf | Klage → Antwort → Verhandlung (oft Einigungsversuch, sonst Beweise) → Urteil | Ermittlungen → Anklage (oder Einstellung) → Gericht lässt sie zu → Hauptverhandlung → Urteil |\n| Ausgang | ganzer Betrag, Teil oder nichts | Verurteilung oder Freispruch |\n\nDie 260 € sind nur Hannas **Forderung**, „Juri hat es absichtlich getan“ ist nur der **Tatvorwurf**. Beides steht erst fest, wenn das Gericht es so entscheidet. Bis zu einer endgültigen Verurteilung gilt Juri als unschuldig.\n\n## Jetzt du: Das zerbrochene Handy auf dem Straßenfest\n\nAuf einem Straßenfest fällt Aylas Handy auf den Boden und zerbricht. Ayla (24) sagt: „Bennet hat es mir absichtlich aus der Hand geschlagen.“ Bennet (23) bestreitet das. Ayla verlangt 150 Euro für die Reparatur. Außerdem beantragt sie, dass die Tat verfolgt wird. Es kommt zu zwei Verfahren. Sechs Karten mit Schritten sind durcheinandergeraten:\n\n| Karte | Schritt |\n|---|---|\n| 1 | Die Staatsanwaltschaft erhebt Anklage. |\n| 2 | Ayla reicht Klage ein. |\n| 3 | Das Gericht entscheidet, ob es den Angeklagten bestraft oder freispricht. |\n| 4 | Die Polizei befragt Zeugen. |\n| 5 | Das Gericht entscheidet, ob Ayla Geld bekommt. |\n| 6 | Bennet antwortet auf die Klage. |\n\na) Ordne jede Karte dem Zivilprozess oder dem Strafverfahren zu. Bring die Karten in jedem Verfahren in die richtige Reihenfolge.\n\nb) Nenne die Rolle von Ayla und die Rolle von Bennet in jedem der beiden Verfahren. Erkläre in einem Satz je Verfahren, wozu es dient.\n\nc) Noch bevor ein Gericht entschieden hat, schreibt jemand im Chat: „Ayla hat 150 Euro eingeklagt. Also schuldet Bennet ihr das Geld. Die Staatsanwaltschaft holt es jetzt für sie.“ Finde zwei Denkfehler.\n\nd) Jetzt rückwärts: Am Ende spricht das Strafgericht Bennet vom Vorwurf der Sachbeschädigung frei. Das Zivilgericht verurteilt ihn, Ayla 150 Euro zu zahlen. Erschließe, was auf dem Straßenfest geschehen sein kann, sodass beide Urteile stimmen. Denk daran: Strafbare Sachbeschädigung verlangt Vorsatz. Für Schadenersatz genügt Fahrlässigkeit.\n\nLöse so viel du magst, gern wieder alles auf einmal. Fragen zum Beispiel beantworte ich vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "51203e8f-a1f4-5072-8d32-d5b718691592",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51203e8f-a1f4-5072-8d32-d5b718691592",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "537a6f0d-0cf9-5a80-82d6-618ec790e7a6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51203e8f-a1f4-5072-8d32-d5b718691592",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Karten zuordnen**\n- **Zivilprozess:** 2 → 6 → 5 (Ayla klagt, Bennet antwortet, das Gericht entscheidet über das Geld)\n- **Strafverfahren:** 4 → 1 → 3 (Polizei ermittelt, Staatsanwaltschaft klagt an, Gericht urteilt)\n\nKontrolle: Alle sechs Karten sind genau einmal verwendet.\n\n**b) Rollen und Zweck**\n- **Zivilprozess:** Ayla ist Klägerin, Bennet ist Beklagter. Er dient dazu zu klären, ob Bennet Ayla Geld schuldet.\n- **Strafverfahren:** Ayla ist Zeugin, Bennet ist Angeklagter. Es dient dazu zu klären, ob der Staat Bennet bestraft.\n\n**c) Zwei Denkfehler**\n1. Dass Ayla 150 € einklagt, heißt nur, dass sie das Geld fordert. Ob Bennet es schuldet, entscheidet erst das Gericht.\n2. Die Staatsanwaltschaft holt kein Geld für Ayla. Sie kümmert sich um die Strafverfolgung, und das Geld muss Ayla selbst im Zivilprozess einklagen.\n\n**d) Was passiert sein kann**\nBennet hat Ayla das Handy aus Versehen aus der Hand geschlagen. Zum Beispiel hat er im Gedränge wild mit den Armen herumgefuchtelt, ohne auf die Leute neben sich zu achten. Das ist fahrlässig, aber nicht vorsätzlich. Deshalb wird er beim Strafgericht freigesprochen, weil Sachbeschädigung Vorsatz verlangt. Beim Zivilgericht muss er trotzdem die 150 € zahlen, weil dafür Fahrlässigkeit genügt.\n\nEs könnte auch sein, dass das Strafgericht nur Zweifel hatte, ob es Absicht war, und ihn deshalb freigesprochen hat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alles richtig. Nach meiner Einschätzung ist auch dieses Lernziel gemeistert, und es ist **gespeichert**.\n\n- **a) und b):** Beide Abläufe stehen in der richtigen Reihenfolge, die Rollen stimmen, und du hast den Zweck jedes Verfahrens klar benannt.\n- **c):** Du hast die bloße Forderung sauber von der Entscheidung des Gerichts getrennt. Du hast auch erkannt, dass die Staatsanwaltschaft kein Geld für Ayla eintreibt.\n- **d):** Sehr gut, sogar mit zwei Erklärungen. Entweder war es wirklich nur fahrlässig, oder dem Strafgericht blieben Zweifel an der Absicht.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach käme die Abschlussprüfung **„Vier Fälle rund um den Sportplatz“**.\n\nMöchtest du zuerst die Karte wiederholen? Wenn du noch Fragen zu den beiden Verfahren hast, klären wir die vorher."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "51203e8f-a1f4-5072-8d32-d5b718691592",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "51203e8f-a1f4-5072-8d32-d5b718691592",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ee068ead-0b1c-501b-a6c9-5f57a5891553"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Kartenübung für deine fällige Karte gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**. Danach geht es zur Abschlussprüfung „Vier Fälle rund um den Sportplatz“. Falls du keine Kartenansicht siehst oder die Karte überspringen willst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_business_law",
+      "practiceScopeId": "economics-j10",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 85,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vier Fälle rund um den Sportplatz\n\nDas ist eine **Abschlussprüfung** mit maximal **12 Punkten**. Du bearbeitest sie allein und gibst einmal alles zusammen ab. Vorher gebe ich keine Hinweise und prüfe auch keine einzelnen Teile.\n\n---\n\nAlle Personen und Fälle sind erfunden.\n\n**Der Spiegel.** Mats (18) wirft auf dem Parkplatz am Sportplatz einem Freund einen Handball zu. Ein Schild verbietet dort Ballspiele. Mats wirft über die geparkten Autos hinweg, ohne an sie zu denken. Der Ball zerbricht den Spiegel am Auto von Frau Sandner. Das wollte Mats nicht.\n\n**Das Fenster.** Till (16) ärgert sich über den Sportverein. Er wirft einen Ball gegen ein Fenster des Vereinsheims, damit es zerbricht. Das gelingt. Im Raum brennt Licht, und man hört Stimmen. Till achtet nicht darauf. Eine Scherbe verletzt die Hand des Trainers Herrn Yildiz. Daran hatte Till nicht gedacht, und er wollte es nicht. Für die nötige Reparatur des Fensters zahlt der Verein 230 Euro. Die notwendige Fahrt zum Arzt kostet Herrn Yildiz 20 Euro. Till weiß, dass man für solche Schäden verantwortlich ist. Er ist reif genug, das Unrecht zu erkennen und danach zu handeln.\n\n**Die Tornetze.** Nachts hat jemand die Tornetze des Vereins zerschnitten. Der Schaden beträgt 400 Euro. Eine Zeugin meint, sie habe Kolja (21) erkannt. Kolja bestreitet die Tat. Die Staatsanwaltschaft hat Anklage wegen Sachbeschädigung erhoben. Die Hauptverhandlung hat noch nicht begonnen.\n\n**Die Beule.** Jule (24) hat einen Stein in Richtung des Autos von Herrn Lorenz geworfen. Das Auto hat eine Beule in der Tür. Sonst ist nichts beschädigt. Herr Lorenz verlangt für die Beule von Jule im Zivilprozess 340 Euro. Es gibt zwei Urteile:\n- Das Strafgericht verurteilt Jule wegen dieses Wurfs zu einer Geldstrafe. In Betracht kommt nur die Beschädigung des Autos nach § 303 Absatz 1 StGB oder der Versuch nach Absatz 3.\n- Das Zivilgericht weist die Klage von Herrn Lorenz ab.\n\nBeide Gerichte haben denselben Ablauf festgestellt, und beide Urteile sind richtig. Hätte Jule die Beule verursacht, hätte das Zivilgericht Herrn Lorenz den Ersatz dafür zugesprochen.\n\n### Vorschriften\n- **§ 823 Absatz 1 BGB (vereinfacht):** Wer vorsätzlich oder fahrlässig das Eigentum oder die Gesundheit eines anderen widerrechtlich verletzt, muss ihm den Schaden ersetzen, der daraus entsteht.\n- **§ 828 BGB (vereinfacht):** Wer 7 bis 17 Jahre alt ist, ist für einen Schaden grundsätzlich nur verantwortlich, wenn er die nötige Einsicht hatte.\n- **§ 15 StGB:** „Strafbar ist nur vorsätzliches Handeln, wenn nicht das Gesetz fahrlässiges Handeln ausdrücklich mit Strafe bedroht.“\n- **§ 229 StGB:** „Wer durch Fahrlässigkeit die Körperverletzung einer anderen Person verursacht, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.“\n- **§ 303 Absatz 1 StGB:** „Wer rechtswidrig eine fremde Sache beschädigt oder zerstört, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.“\n- **§ 303 Absatz 3 StGB:** „Der Versuch ist strafbar.“\n- **Alter im Strafrecht (vereinfacht):** Unter 14 Jahren ist keine Strafe möglich. Von 14 bis 17 Jahren ist eine Strafe möglich, wenn jemand reif genug war, das Unrecht zu erkennen und danach zu handeln.\n\n### Aufgaben\n\n**A.** Eine Zuschauerin sagt: „Mats und Till haben beide absichtlich geworfen. Also haben beide vorsätzlich gehandelt, und § 303 StGB greift bei beiden.“ Beurteile diese Aussage. Erkläre dazu am Spiegel und am Fenster, worauf sich der Vorsatz bei § 303 Absatz 1 mit § 15 StGB beziehen muss. Prüfe dann für Spiegel und Fenster, ob § 823 Absatz 1 BGB greift. Begründe mit Angaben aus dem Material. Nenne außerdem die Rechtsfolge jeder der beiden Vorschriften. Das Alter und die verletzte Hand lässt du in diesem Teil weg.\n\n**B.** Till sagt: „Die Verletzung an der Hand war keine Absicht. Deshalb kann mir dafür nichts passieren. Außerdem bin ich erst 16. Da muss ich weder zahlen noch mit einer Strafe rechnen.“ Beurteile beide Begründungen. Schätze dabei ab, welche zivilrechtliche und welche strafrechtliche Folge die verletzte Hand haben kann, und stütze dich auf passende Vorschriften und Angaben aus dem Material. Berechne außerdem, wie viel Geld Till für das Fenster und die Fahrt zum Arzt zusammen ersetzen muss.\n\n**C.** Ein Mitglied des Vereins schreibt: „Kolja ist angeklagt. Damit steht fest, dass er es war. Der Verein muss jetzt nichts mehr tun. Er bekommt sein Geld für die Netze aus der Geldstrafe.“ Beurteile, ob die Anklage die Tat beweist und ob die Geldstrafe dem Verein hilft. Begründe beides damit, wozu das Strafverfahren dient und wie es abläuft. Beschreibe dann den Weg der Forderung über 400 Euro im Zivilprozess: Wer klagt gegen wen, was prüft das Gericht und worüber entscheidet es im Urteil? Füge an der passenden Stelle einen weiteren Schritt des Zivilprozesses ein.\n\n**D.** Erschließe aus den beiden Urteilen, welche Beschädigung Jule wollte oder bewusst in Kauf nahm und was ihr Wurf tatsächlich bewirkt hat. Erkläre für jedes Urteil, welche Vorschrift das Gericht geprüft hat und warum sie greift oder nicht greift. Gib außerdem an, wie viel Euro Herr Lorenz im Zivilprozess gefordert hat und wie viel Euro ihm das Gericht zugesprochen hat."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 86,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ee068ead-0b1c-501b-a6c9-5f57a5891553"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ee068ead-0b1c-501b-a6c9-5f57a5891553",
+      "expectedStateVersion": 86,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 87
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 87,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ee068ead-0b1c-501b-a6c9-5f57a5891553",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "537a6f0d-0cf9-5a80-82d6-618ec790e7a6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ee068ead-0b1c-501b-a6c9-5f57a5891553",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.5,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Aussage der Zuschauerin**\n\nDie Aussage ist falsch. Beide haben zwar absichtlich **geworfen**, aber bei § 303 Abs. 1 mit § 15 muss sich der Vorsatz auf die **Beschädigung der fremden Sache** beziehen, nicht nur auf den Wurf.\n\n- **Spiegel:** Mats wollte den Ball seinem Freund zuwerfen. An die Autos hat er nicht gedacht, und den Schaden wollte er nicht. Er hatte also keinen Vorsatz, und § 303 greift nicht.\n- **Fenster:** Till wirft, *damit* das Fenster zerbricht. Er handelt vorsätzlich und rechtswidrig an einer fremden Sache, also greift § 303 Abs. 1. Rechtsfolge: Freiheitsstrafe bis zu zwei Jahren oder Geldstrafe.\n\n§ 823 Abs. 1:\n- **Spiegel:** Er greift. Das Eigentum von Frau Sandner wurde widerrechtlich verletzt. Mats handelte fahrlässig, weil er trotz Verbotsschild über geparkte Autos warf, ohne an sie zu denken.\n- **Fenster:** Er greift auch. Till hat das Eigentum des Vereins vorsätzlich und widerrechtlich verletzt.\n- **Rechtsfolge** ist in beiden Fällen Schadenersatz.\n\n**B. Tills Begründungen**\n\n**1. „Keine Absicht, also passiert nichts“:** Das ist falsch, denn auch Fahrlässigkeit kann Folgen haben. Im Raum brannte Licht und man hörte Stimmen, Till hat aber nicht darauf geachtet. Er hätte damit rechnen müssen, dass eine Scherbe jemanden verletzt.\n- Zivilrechtlich: Er hat die Gesundheit von Herrn Yildiz fahrlässig verletzt und muss den Schaden ersetzen (§ 823), also die 20 € Fahrt.\n- Strafrechtlich: Fahrlässige Körperverletzung nach § 229 ist möglich, mit Freiheitsstrafe bis zu drei Jahren oder Geldstrafe.\n\n**2. „Ich bin erst 16“:** Das ist auch falsch.\n- Zahlen: Nach § 828 ist er mit 16 verantwortlich, wenn er die nötige Einsicht hat. Er weiß, dass man für solche Schäden verantwortlich ist, und kann das Unrecht erkennen.\n- Strafe: Von 14 bis 17 ist sie möglich, wenn er reif genug war. Das ist er laut Fall.\n\n**Betrag:** 230 € + 20 € = **250 €**\n\n**C. Die Tornetze**\n\n**Anklage:** Sie beweist die Tat nicht. Sie ist nur der Vorwurf der Staatsanwaltschaft. Das Strafverfahren soll klären, ob der Staat Kolja bestraft. Nach den Ermittlungen und der Anklage muss das Gericht die Anklage zulassen, dann kommt die Hauptverhandlung mit Beweisen (z. B. die Zeugin) und dann das Urteil: Verurteilung oder Freispruch. Die Hauptverhandlung hat noch nicht begonnen. Bis zu einer endgültigen Verurteilung gilt Kolja als unschuldig.\n\n**Geldstrafe:** Sie hilft dem Verein nicht beim Geld, weil sie an den Staat geht. Das Strafverfahren dient der Bestrafung und nicht dem Schadenersatz. Der Verein muss also selbst etwas tun.\n\n**Zivilprozess:**\n1. Der Verein (Kläger) reicht Klage gegen Kolja (Beklagter) auf 400 € ein.\n2. Kolja antwortet auf die Klage.\n3. Es gibt eine Verhandlung, oft zuerst mit einem **Einigungsversuch**. Klappt der nicht, werden Beweise erhoben.\n4. Das Gericht prüft, ob Kolja die Netze vorsätzlich oder fahrlässig und widerrechtlich beschädigt hat (§ 823) und wie hoch der Schaden ist.\n5. Im Urteil entscheidet es, ob der Verein die ganzen 400 €, einen Teil oder nichts bekommt.\n\n**D. Die Beule**\n\nDas Zivilgericht hätte den Ersatz zugesprochen, wenn Jule die Beule verursacht hätte. Es hat die Klage aber abgewiesen, also **stammt die Beule nicht von ihrem Wurf**. Weil sonst nichts beschädigt ist, hat der Wurf **keinen Schaden bewirkt**. Die Beule muss eine andere Ursache haben.\n\nTrotzdem wurde Jule bestraft. Das geht dann nur wegen **Versuchs**. Also wollte sie das Auto von Herrn Lorenz beschädigen (z. B. eine Delle oder einen Kratzer machen) oder hat das bewusst in Kauf genommen.\n\n- **Strafgericht:** § 303 Abs. 1 greift nicht, weil sie nichts beschädigt hat. § 303 Abs. 3 greift, weil der Versuch strafbar ist und sie Vorsatz hatte.\n- **Zivilgericht:** § 823 Abs. 1 greift nicht, weil ihr Wurf das Eigentum nicht verletzt hat. Der bloße Versuch reicht für Schadenersatz nicht.\n- Gefordert waren **340 €**, zugesprochen wurden **0 €**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Nach meiner Einschätzung ist diese Prüfung gemeistert, und das ist **gespeichert**. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Spiegel und Fenster | 3/3 | Du hast den Vorsatz richtig auf die Beschädigung bezogen statt auf den Wurf, Mats und Till sauber getrennt und beide Rechtsfolgen genannt. |\n| **B** Verletzte Hand | 3/3 | Licht und Stimmen als Beleg für Fahrlässigkeit, § 823 BGB und § 229 StGB, Einsicht und Reife getrennt geprüft, 250 € richtig. |\n| **C** Tornetze | 3/3 | Die Anklage ist kein Beweis, die Geldstrafe geht an den Staat, und der Weg der Klage bis zum Urteil stimmt. |\n| **D** Beule | 3/3 | Aus zwei scheinbar widersprüchlichen Urteilen hast du richtig auf den Versuch geschlossen: 340 € gefordert, 0 € zugesprochen. |\n\n**Zwei Ergänzungen aus der Musterlösung**, die dich keine Punkte gekostet haben:\n- **Zu B:** Für Till gilt das Jugendstrafrecht. Welche Folge das Gericht am Ende wählt, lässt sich nicht sicher vorhersagen.\n- **Zu D:** Der Stein kann vorbeigeflogen sein oder das Auto getroffen haben, ohne Schaden anzurichten. In beiden Fällen kommt die Beule nicht von diesem Wurf.\n\nAls Nächstes käme **„Öffentlich-rechtliche Folgen jugendlichen Handelns bestimmen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ee068ead-0b1c-501b-a6c9-5f57a5891553",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ee068ead-0b1c-501b-a6c9-5f57a5891553",
+      "expectedStateVersion": 87,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ee068ead-0b1c-501b-a6c9-5f57a5891553",
+      "savedMastery": 1,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "537a6f0d-0cf9-5a80-82d6-618ec790e7a6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 18.6
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Öffentlich-rechtliche Folgen jugendlichen Handelns bestimmen\n\nBisher ging es vor allem um Schaden und Strafe. Jetzt geht es um Regeln, die **der Staat** durchsetzt, etwa Jugendschutz oder Parkordnung. Bei einem Verstoß kann eine Behörde ein **Bußgeld** verhängen. Das heißt dann *Ordnungswidrigkeit*.\n\n**Kurz am Beispiel:** Finn (15) kauft allein am Kiosk Bier. Die Inhaberin ist unsicher, wie alt er ist, prüft es aber nicht. Frag bei jeder Handlung:\n1. **Welche Regel passt?** § 9 Jugendschutzgesetz (JuSchG): Bier darf an unter 16-Jährige nicht abgegeben werden.\n2. **Wen spricht der Wortlaut an?** „Abgeben“ tut die Inhaberin, also trifft die Pflicht sie.\n3. **Welche Folge hat das für jeden?** Sie kann ein Bußgeld bekommen (§ 28: vorsätzlich oder fahrlässig). Finn bekommt für den Kauf keines.\n\nSpricht eine Regel dagegen mit „**Wer** …“ jeden an, kommt es bei Minderjährigen auf das Alter an (§ 12 OWiG, vereinfacht): Unter 14 gibt es kein Bußgeld. Von 14 bis 17 ist es möglich, wenn die Person reif genug ist, das Unrecht einzusehen und danach zu handeln.\n\n## Jetzt du: Ein Nachmittag im Café\n\nHerr Sommer führt ein eigenes Café in der Fußgängerzone der erfundenen Modellstadt. Emil (16) und sein Bruder Ben (13) sitzen dort allein an einem Tisch. Emil bestellt einen Cocktail mit Rum. Herr Sommer ist unsicher, wie alt Emil ist. Er bringt den Cocktail trotzdem, ohne das Alter zu prüfen. Danach fahren beide Brüder mit dem Rad durch die Fußgängerzone nach Hause. Beide verstehen, warum das verboten ist, und sind reif genug, sich daran zu halten.\n\n- **§ 9 Absatz 1 Nummer 1 JuSchG:** „In Gaststätten, Verkaufsstellen oder sonst in der Öffentlichkeit dürfen […] Bier, Wein […] oder Mischungen von Bier, Wein […] mit nichtalkoholischen Getränken an Kinder und Jugendliche unter 16 Jahren […] weder abgegeben noch darf ihnen der Verzehr gestattet werden.“\n- **§ 9 Absatz 1 Nummer 2 JuSchG:** „In Gaststätten, Verkaufsstellen oder sonst in der Öffentlichkeit dürfen […] andere alkoholische Getränke […] an Kinder und Jugendliche weder abgegeben noch darf ihnen der Verzehr gestattet werden.“\n- **§ 9 Absatz 2 JuSchG:** „Absatz 1 Nummer 1 gilt nicht, wenn Jugendliche von einer personensorgeberechtigten Person begleitet werden.“\n- **§ 28 Absatz 1 JuSchG:** „Ordnungswidrig handelt, wer als Veranstalter oder Gewerbetreibender vorsätzlich oder fahrlässig […] entgegen § 9 Abs. 1 ein alkoholisches Getränk an ein Kind oder eine jugendliche Person abgibt“.\n- **Regel der Modellstadt (erfunden):** „Wer in der Fußgängerzone Rad fährt, handelt ordnungswidrig.“\n\nKinder sind hier Personen unter 14 Jahren. Jugendliche sind 14 bis 17 Jahre alt. Personensorgeberechtigt sind meist die Eltern. Ein Café ist eine Gaststätte.\n\na) Bestimme, welche Nummer von § 9 Absatz 1 für Emils Cocktail gilt. Prüfe die Merkmale und nenne die Person, die diese Regel verpflichtet.\n\nb) Ein Gast sagt: „Emil hat den Cocktail bestellt. Also bekommt er das Bußgeld.“ Finde den Denkfehler. Erkläre dann, welche Folgen der Cocktail für Herrn Sommer und für Emil haben kann.\n\nc) Erkläre für beide Brüder, ob sie für das Radfahren ein Bußgeld bekommen können.\n\nd) Jetzt rückwärts: Am Nebentisch trinkt Tessa (15) ein Radler, also Bier mit Limonade. Herr Sommer hat es ihr gebracht und dabei nicht gegen § 9 verstoßen. Erschließe, wer Tessa begleitet. Erkläre auch, warum dieselbe Begleitung bei Emils Cocktail nichts ändern würde."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 89
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "61da4203-44c1-5e60-8880-5e8a64943675"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "537a6f0d-0cf9-5a80-82d6-618ec790e7a6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 1.7
+   }
+  }
+ ]
+}

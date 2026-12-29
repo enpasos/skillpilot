@@ -1,0 +1,836 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "f04a224e-279a-5c1c-90ca-c4bfa162134b",
+ "label": "adapting-a-product",
+ "title": "Das Angebot umstellen",
+ "taskId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+ "contentSha256": "sha256:a86b239ca74c5054eae68f238e5407cc53729e7f0cff409832130461355258cf",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "how-much-power-sellers-have",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 191,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/autopilot/walk-autopilot-transcript-191.json",
+   "finalSha256": "sha256:0233e66bd5d6a60c6b80f3ff0550e22c6b3516a6ed5b20e9c8426af038566aa4",
+   "sha256": "sha256:6ab692b50bb2d96ed5bdf13e1dfad3bb682139888423da75b7e5928daeb08ffd",
+   "bytes": 704348,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 166,
+   "firstGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+   "chosenBy": "backend",
+   "startedInTurn": 165
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+     "completed": true,
+     "turn": 171,
+     "conversation": 29,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 168,
+   "conversation": 28,
+   "stoppedAtGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 29,
+   "turn": 169,
+   "newLearningSession": true,
+   "resumedAtGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9d2a948977d0869b9f340a9f96b5c6d60f342736842384f32f75321c1192c9cb",
+    "rubricRevision": "sha256:ed03f1da3025c0c2f739512a3c0595777aeb4d1305c50a778c3445d0df6ea7a3",
+    "fingerprint": "sha256:87b2b0d917fb9c7e617832c7d23ae1bb17631acc44f61ccf3fe7536b0278dbe0",
+    "passedAt": "2026-12-28T22:16:39.042627Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 173,
+   "taskCoverage": 1,
+   "handedInTurn": 174,
+   "evaluatedInTurn": 174,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 174,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 174,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:9d2a948977d0869b9f340a9f96b5c6d60f342736842384f32f75321c1192c9cb",
+    "rubricRevision": "sha256:ed03f1da3025c0c2f739512a3c0595777aeb4d1305c50a778c3445d0df6ea7a3",
+    "fingerprint": "sha256:87b2b0d917fb9c7e617832c7d23ae1bb17631acc44f61ccf3fe7536b0278dbe0",
+    "passedAt": "2026-12-28T22:16:39.042627Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+   "toTitle": "Die Inselfähre und die neue Brücke",
+   "to": {
+    "block": "how-much-power-sellers-have",
+    "unitId": "43c3a93b-6e1f-5624-a5b3-5f5c0b7687e0"
+   },
+   "turn": 174,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 165,
+   "goalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 173,
+   "goalId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 3
+  },
+  {
+   "turn": 174,
+   "goalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 28,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:14:20.574Z",
+   "endedAt": "2026-12-28T22:14:48.825Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 29,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:14:49.391Z",
+   "endedAt": "2026-12-28T22:16:45.641Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "43a90b29-abf8-5430-99fa-b92f3768516b": "Eine Anpassung des Angebots begründen",
+  "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3": "Milchgetränk oder Haferdrink: Die Löffelbach GmbH muss sich entscheiden",
+  "f41db3fe-e59f-58d4-bd7e-82ebb9241f79": "Die Inselfähre und die neue Brücke",
+  "c5e9cdfa-17da-50e9-b813-c4177479d61b": "Eine neue Kletterhalle für Felsheim?",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung"
+ },
+ "cost": {
+  "coachUsd": 0.5366,
+  "learnerUsd": 0.1179,
+  "totalUsd": 0.6545
+ },
+ "startedAt": "2026-12-28T22:14:20.574Z",
+ "finishedAt": "2026-12-28T22:16:45.641Z",
+ "transcript": [
+  {
+   "index": 165,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Marktpotenzial**\n\nRechenweg: Anteil Ja × Personen in Felsheim × Besuche je Person\n\n| Gruppe | Interessierte | Besuche pro Jahr |\n|---|---|---|\n| Jugendliche | 40 % von 4 000 = 1 600 | 1 600 × 10 = 16 000 |\n| Berufstätige | 20 % von 10 000 = 2 000 | 2 000 × 15 = 30 000 |\n| Familien | 30 % von 8 000 = 2 400 | 2 400 × 4 = 9 600 |\n| **Summe** | 6 000 | **55 600** |\n\nDie 55 600 sind das, was höchstens in allen Hallen zusammen möglich wäre, und auch nur, wenn Preis und Zeiten passen. Seilschnecke ist nicht allein: Krallenwand hat schon zwei Hallen und zuletzt 2 000 + 11 400 + 500 = 13 900 Besuche. Ein Teil der Leute wird dort bleiben.\n\nMarktform: **Monopol** auf der Anbieterseite, mit **einem** unabhängigen Anbieter. Es sind zwar zwei Hallen, aber beide gehören Frau Okoro, und sie legt die Preise fest.\n\n**B. Ist die Schätzung sicher?**\n\nNein, die Behauptung stimmt nicht.\n\n1. Die Berufstätigen wurden vor einem Geschäft für Kletterausrüstung befragt. Dort sind vermutlich mehr Kletterfans als im Durchschnitt. Die Schätzung ist deshalb eher **zu hoch**, beim Anteil Ja und wahrscheinlich auch bei den Besuchen je Person.\n2. Die Umfrage lief nur in einer Woche im Januar. **Beide Richtungen** sind möglich: Im Winter oder mit Neujahrsvorsätzen haben vielleicht mehr Lust auf die Halle als sonst (zu hoch). Es kann aber auch sein, dass in dieser Woche viele wegen Prüfungen, Krankheit oder wenig Geld nach Weihnachten Nein gesagt haben (zu niedrig).\n\nNächstes Jahr: 15 % von 10 000 = 1 500 Personen, 1 500 × 9 = **13 500 Besuche**.\nProbe: 10 % wären 1 000 und 5 % sind 500, zusammen 1 500.\n\n**C. Wirkung der Werbung**\n\n- **Jugendliche:** Sie haben meist nur nachmittags Zeit, die Hallen öffnen aber erst um 18 Uhr. Auch wenn sie durch die Plakate Lust bekommen, können viele dann nicht kommen. (Außerdem sind 12 Euro mehr als ihre Grenze von 7 Euro.)\n- **Familien:** Sie sorgen sich um die Sicherheit der Kinder und haben oft keine Erfahrung, es gibt aber keine Anfängerkurse. Deshalb trauen sich viele nicht. (Auch die Zeit am Wochenende vormittags passt nicht.)\n\nMehr Plakate ändern weder die Öffnungszeiten noch den Preis und bringen auch keinen Kurs. Sie machen die Halle nur bekannter, die Hindernisse bleiben.\n\nBerufstätige: (11 400 − 9 500) / 9 500 = 1 900 / 9 500 = 0,2, also **+20 %**.\n\n**D. Strategie**\n\nZielgruppe: **Familien mit Kindern**\n- Angabe 1: 9 600 Besuche Potenzial, aber bisher nur 500 bei Krallenwand. Da ist also viel noch nicht bedient.\n- Angabe 2: Ihre Preisgrenze ist 10 Euro, das liegt 4 Euro über den Kosten von 6 Euro.\n\nVersprechen: „Bei uns klettert eure Familie am Wochenende sicher und gut angeleitet, auch ganz ohne Erfahrung.“\n\n**Beibehalten:** Punkt 2, 9 Euro je Besuch. Das liegt unter der Grenze der Familien von 10 Euro und bringt noch 3 Euro über den Kosten.\n\n**Ändern:** Punkt 3. Statt frei zu klettern gibt es für neue Familien eine Einführung mit ausgebildeter Betreuung.\n1. Die Eltern erfahren, dass jemand das Sichern erklärt und auf die Kinder achtet. Dadurch wird ihre Sorge kleiner.\n2. Sie sehen weniger Risiko und entscheiden sich eher für einen ersten Besuch. Wenn er gut läuft, kommen sie wieder.\n\nDamit das klappt, müsste auch Punkt 1 geändert werden, also am Samstag und Sonntag schon vormittags öffnen.\n\n**Scheitern kann die Strategie**, wenn Frau Okoro reagiert, also auch Familienkurse am Vormittag anbietet und den Preis senkt. Dann bleiben viele vielleicht bei der bekannten Halle. Auch könnte es für eine Familie mit vier Personen mit 36 Euro pro Besuch trotzdem zu teuer sein, weil 10 Euro nur ein Durchschnitt ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Eine neue Kletterhalle für Felsheim?“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Marktpotenzial | 3 / 3 | 16 000, 30 000 und 9 600, zusammen 55 600 Besuche. Du hast erklärt, dass die Summe für alle Anbieter gilt und Krallenwand schon Besuche hat. Das Monopol mit einem Anbieter stimmt. |\n| **B** Unsicherheit | 3 / 3 | Du hast die Behauptung zurückgewiesen und zwei Gründe mit Richtung genannt (Befragungsort, Januarwoche). 13 500 Besuche sind richtig. |\n| **C** Ursachen | 3 / 3 | Öffnungszeiten bei den Jugendlichen, fehlende Anfängerkurse bei den Familien, dazu die Begründung, warum Plakate daran nichts ändern. Der Anstieg von 20 % stimmt. |\n| **D** Strategie | 3 / 3 | Zielgruppe mit zwei Angaben, Versprechen, ein beibehaltener und ein geänderter Punkt, Wirkung in zwei Schritten und ein Risiko. |\n\n**Im Vergleich mit der Musterlösung**\n- **B:** Sie nennt noch einen weiteren starken Grund: Ein Ja in der Umfrage kostet nichts, ein Besuch kostet Geld und Zeit. Das spricht für eine zu hohe Schätzung.\n- **C:** Ob die Werbung die 20 % bei den Berufstätigen überhaupt verursacht hat, bleibt offen. Niemand weiß, wie sich die Besuche ohne Plakate entwickelt hätten.\n- **D:** Dein Versprechen nennt das Wochenende. Du hast richtig gesehen, dass dafür auch die Öffnungszeiten geändert werden müssen. Die Musterlösung wählt ebenfalls die Familien, sagt aber, dass auch die beiden anderen Gruppen begründbar wären.\n\nAls Nächstes kommt das Lernziel **„Eine Anpassung des Angebots begründen“**: Wie reagiert ein Betrieb, wenn sich Nachfrage, Technik oder Konkurrenz ändern?\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung stellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c5e9cdfa-17da-50e9-b813-c4177479d61b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5e9cdfa-17da-50e9-b813-c4177479d61b",
+      "expectedStateVersion": 79,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5e9cdfa-17da-50e9-b813-c4177479d61b",
+      "savedMastery": 1,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 18.4
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 28,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Anpassung des Angebots begründen\n\nEs geht darum, wie ein Unternehmen entscheidet, ob es sein Angebot ändern soll, wenn sich Nachfrage, Technik oder Konkurrenz verändern.\n\n**Ein Beispiel:** Emre verkauft Stadträder.\n\n- Letztes Jahr hat er 300 Räder verkauft, dieses Jahr erwartet er nur 180.\n- Weil der Lieferant mehr verlangt, kostet ein Rad jetzt 600 € statt 400 €.\n- Eine große Reparatur kostet in der Stadt weiterhin 100 €.\n\nEmre überlegt, zusätzlich einen Reparaturdienst aufzubauen.\n\n**Deine erste Idee:** Warum könnte ein Reparaturdienst gerade jetzt attraktiver sein als früher? Und was müsste Emre prüfen, bevor er sich dafür entscheidet?\n\nEine grobe Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Falls du an diesem Lernziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Am Radverkauf verdient Emre jetzt weniger, weil er weniger Räder erwartet und jedes im Einkauf mehr kostet. Die Reparatur für 100 € ist weiter gefragt, vielleicht sogar mehr, weil Leute ihr altes Rad eher reparieren, statt ein neues zu kaufen.\n\nBevor er sich entscheidet, müsste er prüfen, ob es genug Kundschaft dafür gibt, was die Reparatur ihn kostet (Werkzeug, Raum, Arbeitszeit) und ob er das überhaupt kann.",
+   "coach": [
+    "Das ist ein guter Start. Du hast die Nachfrage nach Reparaturen erkannt und mit Kundschaft, Kosten und Können wichtige Prüffragen genannt.\n\n**Eine Klarstellung:** Die 600 € sind der Preis, den die Kundschaft für ein Rad zahlt.\n\n**Warum Reparieren attraktiver wird:** Früher kostete ein Rad so viel wie 4 Reparaturen (400 : 100), jetzt so viel wie 6 (600 : 100). Reparieren ist also *im Vergleich* zum Neukauf günstiger geworden, obwohl sein Preis gleich geblieben ist. Das nennt man eine Änderung des **relativen Preises**.\n\n**Was zu deinen Prüffragen noch dazukommt:**\n- Hält die Veränderung wohl an?\n- Reicht der erwartete Absatz, um die Kosten zu decken?\n- Steht Emre besser da als **ohne** Umstellung?\n- Kann er die nötigen Zahlungen auch dann leisten, wenn es schlechter läuft?\n\nJetzt bist du dran, mit einem neuen Fall. Du kannst die Teile nacheinander lösen.\n\n### Der Ofen, der zu viel Strom braucht\n\nDie erfundene Glutnest GmbH baut Backöfen für Bäckereien. Alle Zahlen sind Modelldaten.\n\nEine Kilowattstunde Strom kostete letztes Jahr 0,20 €, jetzt kostet sie 0,25 €. Ein gedämmter Ofen spart einer Bäckerei in seiner ganzen Lebensdauer 900 Kilowattstunden Strom. Dafür kostet er einmalig 200 € mehr als der alte Ofen. Dieser Aufpreis wäre letztes Jahr genauso hoch gewesen. Ein Konkurrent bietet schon gedämmte Öfen an.\n\nDie GmbH kann beim alten Ofen bleiben oder ganz auf einen gedämmten Ofen umstellen.\n\n| pro Jahr | alter Ofen | gedämmter Ofen |\n|---|---|---|\n| Preis je Ofen | 2 000 € | 2 200 € |\n| variable Stückkosten | 1 400 € | 1 500 € |\n| gesamte Fixkosten | 90 000 € | 98 000 € |\n| erwarteter Absatz | 120 Stück | 180 Stück |\n| Absatz im schlechteren Verlauf | nicht geschätzt | 150 Stück |\n\nEin Kredit deckt die einmaligen Ausgaben für die Umstellung genau. Im ersten Jahr zahlt die GmbH dafür 3 000 € Zins und 12 000 € Rückzahlung. Beides ist in den Fixkosten nicht enthalten. Sie hat eine Geldreserve von 10 000 €. Vereinfacht ändert der Gewinn vor Zinsen die Kasse um denselben Betrag.\n\n**a)** Berechne für letztes Jahr und für jetzt, wie viele Kilowattstunden so viel kosten wie der Aufpreis. Erkläre damit, warum der gedämmte Ofen für Bäckereien attraktiver geworden ist und welchen Anreiz das der GmbH gibt.\n\n**b)** Berechne den erwarteten Gewinn mit dem alten Ofen und die Gewinnschwelle des gedämmten Ofens vor Zinsen. Berechne dann für 180 und für 150 gedämmte Öfen, wie sich die Kasse nach den Zahlungen an die Bank ändert.\n\n**c)** Die Verkaufsleiterin sagt: „Mit 150 Öfen liegen wir über der Gewinnschwelle. Also können wir die Bank aus den Einnahmen des Jahres bezahlen.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Bis zu welcher Stückzahl stünde die Kasse mit der Umstellung schlechter da als beim erwarteten Absatz von 120 alten Öfen? Gib danach eine Empfehlung. Nenne einen Grund dafür und einen dagegen und sag, welcher schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 28,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel ist noch offen und noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 29,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Anpassung des Angebots begründen\n\nEs geht darum, wie ein Unternehmen entscheidet, ob es sein Angebot umstellen soll, wenn sich Nachfrage, Technik oder Konkurrenz ändern.\n\n**Ein Beispiel zum Einstieg:** Emre verkauft Stadträder. Letztes Jahr waren es 300, dieses Jahr erwartet er nur 180. Ein Rad kostet jetzt 600 statt 400 Euro, weil der Lieferant mehr verlangt. Eine große Reparatur kostet in der Stadt weiterhin 100 Euro. Emre überlegt, zusätzlich einen Reparaturdienst aufzubauen.\n\n**Deine erste Idee:** Warum könnte ein Reparaturdienst gerade jetzt attraktiver sein als früher? Und was müsste Emre noch wissen, bevor er sich dafür entscheidet?\n\nEine grobe Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch erst an diesem Beispiel. Falls du schon an diesem Lernziel gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Weil neue Räder jetzt 600 statt 400 Euro kosten, lohnt sich eine Reparatur für 100 Euro für die Kunden vermutlich eher, also könnte die Nachfrage danach steigen. Emre müsste aber noch wissen, wie viele Leute das wirklich nutzen würden und was ihn der Reparaturdienst kostet (Werkstatt, Werkzeug, Personal) im Vergleich zu den Einnahmen.",
+   "coach": [
+    "Das passt. Du hast den **Anreiz** erkannt und mit Nachfrage und Kosten zwei wichtige offene Fragen genannt.\n\nGenauer wird es mit dem **Verhältnis der Preise**: Früher kostete ein Rad so viel wie 4 Reparaturen, jetzt so viel wie 6. Reparieren ist also im Vergleich zum Neukauf günstiger geworden.\n\nFür die Entscheidung braucht Emre außerdem den Vergleich damit, was **ohne Umstellung** passiert. Und er muss prüfen, ob er seine Zahlungen auch dann schafft, wenn es **schlechter läuft** als erwartet.\n\nProbier das jetzt selbst an einem neuen Fall. Du kannst die Teile nacheinander bearbeiten.\n\n### Der Ofen, der zu viel Strom braucht\n\nDie erfundene Glutnest GmbH baut Backöfen für Bäckereien. Alle Zahlen sind Modelldaten.\n\nEine Kilowattstunde Strom kostete letztes Jahr 0,20 Euro, jetzt kostet sie 0,25 Euro. Ein gedämmter Ofen spart einer Bäckerei in seiner ganzen Lebensdauer 900 Kilowattstunden Strom. Dafür kostet er einmalig 200 Euro mehr als der alte Ofen. Dieser Aufpreis wäre letztes Jahr genauso hoch gewesen. Ein Konkurrent bietet schon gedämmte Öfen an.\n\nDie GmbH kann beim alten Ofen bleiben oder ganz auf einen gedämmten Ofen umstellen.\n\n| pro Jahr | alter Ofen | gedämmter Ofen |\n|---|---|---|\n| Preis je Ofen in Euro | 2 000 | 2 200 |\n| variable Stückkosten in Euro | 1 400 | 1 500 |\n| gesamte Fixkosten in Euro | 90 000 | 98 000 |\n| erwarteter Absatz in Stück | 120 | 180 |\n| Absatz im schlechteren Verlauf in Stück | nicht geschätzt | 150 |\n\nEin Kredit deckt die einmaligen Ausgaben für die Umstellung genau. Im ersten Jahr zahlt die GmbH dafür 3 000 Euro Zins und 12 000 Euro Rückzahlung. Beides ist in den Fixkosten nicht enthalten. Sie hat eine Geldreserve von 10 000 Euro. Vereinfacht ändert der Gewinn vor Zinsen die Kasse um denselben Betrag.\n\n**a)** Berechne für letztes Jahr und für jetzt, wie viele Kilowattstunden so viel kosten wie der Aufpreis. Erkläre damit, warum der gedämmte Ofen für Bäckereien attraktiver geworden ist und welchen Anreiz das der GmbH gibt.\n\n**b)** Berechne den erwarteten Gewinn mit dem alten Ofen und die Gewinnschwelle des gedämmten Ofens vor Zinsen. Berechne dann für 180 und für 150 gedämmte Öfen, wie sich die Kasse nach den Zahlungen an die Bank ändert.\n\n**c)** Die Verkaufsleiterin sagt: „Mit 150 Öfen liegen wir über der Gewinnschwelle. Also können wir die Bank aus den Einnahmen des Jahres bezahlen.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Bis zu welcher Stückzahl stünde die Kasse mit der Umstellung schlechter da als beim erwarteten Absatz von 120 alten Öfen? Gib danach eine Empfehlung. Nenne einen Grund dafür und einen dagegen und sag, welcher schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich teile den Aufpreis durch den Strompreis:\n- Letztes Jahr: 200 € / 0,20 € = 1 000 kWh\n- Jetzt: 200 € / 0,25 € = 800 kWh\n\nDer Ofen spart 900 kWh. Früher waren das nur 180 € Ersparnis, weniger als der Aufpreis. Jetzt sind es 225 €, also 25 € mehr als der Aufpreis (Zinsen und Zeitpunkt der Ersparnis lasse ich weg). Für Bäckereien lohnt sich der gedämmte Ofen deshalb jetzt. Die GmbH hat einen Anreiz umzustellen, weil mehr Nachfrage zu erwarten ist und ein Konkurrent solche Öfen schon anbietet.\n\n**b)**\n- Alter Ofen: 120 · (2 000 − 1 400) − 90 000 = 72 000 − 90 000 = **−18 000 €** (Verlust)\n- Gewinnschwelle gedämmt: 98 000 / (2 200 − 1 500) = 98 000 / 700 = **140 Öfen**\n- 180 Öfen: 180 · 700 − 98 000 = 28 000 €. Minus 15 000 € an die Bank ergibt **+13 000 €** in der Kasse.\n- 150 Öfen: 150 · 700 − 98 000 = 7 000 €. Minus 15 000 € ergibt **−8 000 €**. Von der Reserve bleiben 2 000 €.\n\n**c)** Die Gewinnschwelle sagt nur, dass die Erlöse die Kosten vor Zinsen decken. Zins und Rückzahlung sind darin nicht enthalten. Bei 150 Öfen bleiben nur 7 000 €, die Bank will aber 15 000 €. Die fehlenden 8 000 € müssen aus der Reserve kommen. Damit die Einnahmen reichen, bräuchte man (98 000 + 15 000) / 700 = 161,4, also mindestens 162 Öfen.\n\n**d)** Beim alten Ofen ändert sich die Kasse um −18 000 € (ohne Umstellung kein Kredit).\n\n700 · x − 113 000 < −18 000\n700 · x < 95 000\nx < 135,7\n\n**Bis 135 Öfen** steht die GmbH mit der Umstellung schlechter da. Probe: Bei 135 sind es −18 500 €, bei 136 −17 800 €.\n\n**Empfehlung: umstellen.**\n- Dafür: Beim alten Ofen reicht die Reserve nicht einmal für ein Jahr (10 000 − 18 000 = −8 000 €). Mit der Umstellung bleibt sie selbst im schlechteren Verlauf positiv.\n- Dagegen: Die Absatzzahlen sind nur Schätzungen. Bei 150 Öfen bleiben bloß 2 000 € Puffer, und unter 136 Öfen wäre es schlechter als vorher.\n\nDas Dafür wiegt für mich schwerer, weil Weitermachen wie bisher nach diesen Zahlen nicht bezahlbar ist. Die GmbH sollte aber vorher mit der Bank über einen zusätzlichen Kreditrahmen sprechen. Außerdem müsste sie prüfen, wie es ab dem zweiten Jahr aussieht, denn bei 150 Öfen wäre die Reserve bei gleichen Zahlungen bald aufgebraucht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Richtig gelöst: Das Lernziel „Eine Anpassung des Angebots begründen“ ist damit gemeistert und gespeichert.** 🎉\n\n- **a)** Du hast mit 1 000 gegenüber 800 kWh gezeigt, warum sich der gedämmte Ofen für Bäckereien jetzt lohnt, und daraus den Anreiz für die GmbH abgeleitet.\n- **b)** Alle Werte stimmen.\n- **c)** Du hast den Denkfehler genau getroffen: Über der Gewinnschwelle zu liegen heißt noch nicht, Zins und Rückzahlung bezahlen zu können. Die 162 Öfen waren ein starker Zusatz.\n- **d)** Die Grenze von 135 Öfen ist richtig. Deine Empfehlung wägt beide Seiten ab und denkt auch an das zweite Jahr.\n\nIn diesem Abschnitt ist außerdem **1 Lernkarte fällig**, aus „Unternehmen, Rechnungswesen und Finanzierung“. Die würde ich als Nächstes machen. Danach könnte es mit **„Folgen einer Innovation für Wirtschaft und Gesellschaft analysieren“** weitergehen.\n\nIst es okay, wenn wir mit der Karte weitermachen, oder hast du noch Fragen zum Ofen-Fall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** aus diesem Abschnitt ist fällig. Bearbeite sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib einfach „weiter“, dann geht es mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-e1",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 81,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich lege dir jetzt die nächste Aufgabe vor. Statt des vorhin genannten Themas zur Innovation ist zuerst eine Prüfung an der Reihe.\n\nDein aktives Lernziel: Milchgetränk oder Haferdrink: Die Löffelbach GmbH muss sich entscheiden\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nDer Betrieb und alle Zahlen sind erfunden.\n\n**Lage.** Die Löffelbach GmbH stellt ein Milchgetränk in Flaschen her. Weil Milch teurer wurde, stieg der Preis im Laden. Jetzt sinkt der Absatz. Dank eines neuen Verfahrens könnte der Betrieb zusätzlich einen Haferdrink herstellen. Zwei andere Anbieter verkaufen in der Region schon Haferdrinks.\n\n| je Flasche in Euro | Milchgetränk | Haferdrink |\n|---|---|---|\n| Preis im Laden, letztes Jahr | 1,20 | 1,80 |\n| Preis im Laden, heute | 1,60 | 2,00 |\n| Preis, den der Betrieb heute vom Laden bekommt | 1,00 | 1,20 |\n| variable Stückkosten des Betriebs heute | 0,60 | 0,70 |\n\n**Milchgetränk.** Letztes Jahr verkaufte der Betrieb 800 000 Flaschen und machte 80 000 Euro Gewinn. Für das kommende Jahr plant er mit 550 000 Flaschen, mit und ohne Haferdrink. Seine Fixkosten von 240 000 Euro im Jahr bleiben in jedem Fall.\n\n**Markt für Haferdrink.** Zur Zielgruppe gehören 200 000 Menschen in der Region. In einer Umfrage wollten 160 von 400 Befragten Haferdrink zum heutigen Ladenpreis von 2,00 Euro je Flasche kaufen, im Schnitt 15 Flaschen im Jahr, bei allen Anbietern zusammen. Nach einem Testverkauf nimmt der Betrieb an, dass nur die Hälfte dieser Interessierten wirklich kauft, und zwar so oft wie angegeben. Er erwartet, dass die Hälfte der so verkauften Flaschen von ihm kommt. Im schlechteren Verlauf verkauft er 200 000 Flaschen Haferdrink im Jahr.\n\n**Kosten und Finanzierung.** Der Haferdrink verursacht 90 000 Euro zusätzliche Fixkosten im Jahr. Zins und Rückzahlung sind darin nicht enthalten. Die nötige Anlage kostet 150 000 Euro. Zwei Wege stehen zur Wahl. Jeder bringt genau diesen Betrag.\n- **Kredit:** 5 % Zins auf die Schulden, im ersten Jahr also auf den ganzen Betrag. Dazu kommen fünf Jahre lang 30 000 Euro Rückzahlung im Jahr.\n- **Teilhaberin:** Sie bekommt dauerhaft 30 % des gesamten Gewinns, in Jahren ohne Gewinn nichts. Über neue Produkte entscheidet sie mit.\n\nDer Betrieb hat eine Geldreserve von 60 000 Euro. Vereinfacht ändert der gesamte Gewinn vor Zinsen die Kasse um denselben Betrag. Steuern fehlen im Modell.\n\n### Aufgaben\n\n**A.** Der Verkaufsleiter sagt: „Auch der Haferdrink ist teurer geworden, und er kostet immer noch mehr als unser Milchgetränk. Also steigt niemand um, und wir haben keinen Grund, etwas Neues zu entwickeln.“ Berechne mit den Preisen im Laden für letztes Jahr und für heute, wie viele Flaschen Milchgetränk so viel kosten wie eine Flasche Haferdrink. Beurteile dann die Behauptung. Erkläre dabei in zwei Schritten, wie die Preise auf die Kunden wirken und welcher Anreiz daraus für den Betrieb entsteht.\n\n**B.** Die Geschäftsführerin sagt: „Das Marktpotenzial für Haferdrink ist viel größer als unsere Gewinnschwelle. Also machen wir mit dem Haferdrink sicher Gewinn.“ Berechne das Marktpotenzial, den erwarteten eigenen Absatz und die Gewinnschwelle des Haferdrinks vor Zinsen, jeweils in Flaschen pro Jahr. Erkläre den Denkfehler der Geschäftsführerin und sag, was stattdessen aus deinen Zahlen folgt. Nenne einen Grund, warum auch der erwartete eigene Absatz unsicher bleibt.\n\n**C.** Stell dir vor, der Betrieb hat den Haferdrink eingeführt, und ein Jahr ist vorbei. Vom Haferdrink wurden genau so viele Flaschen verkauft wie erwartet. Auch alle Preise, variablen Stückkosten und Fixkosten waren wie geplant. Trotzdem lag der gesamte Gewinn vor Zinsen 16 000 Euro unter dem Plan. Erschließe, welche Annahme des Plans nicht eingetroffen ist, und begründe, warum nur sie infrage kommt. Erkläre, wie der neue Haferdrink selbst dazu geführt haben kann und warum der Gewinn dadurch sinkt. Berechne, um wie viele Flaschen der Betrieb sich dabei verschätzt hat.\n\n**D.** Entscheide nun aus der Sicht vor der Umstellung und rechne nur mit den Angaben im Material, nicht mit dem gedachten Jahr aus Teil C. Wähle eine der beiden Finanzierungen. Berechne für sie, wie sich die Kasse im ersten Jahr nach den Zahlungen an die Bank oder an die Teilhaberin ändert, einmal im erwarteten und einmal im schlechteren Verlauf. Vergleiche beides mit dem kommenden Jahr ohne Haferdrink. Entscheide, ob der Betrieb den Haferdrink mit dieser Finanzierung einführen soll. Nenne einen Grund dafür und einen dagegen, beide mit einer Angabe aus dem Material oder aus deiner Rechnung. Einer der beiden Gründe muss die Finanzierung betreffen. Begründe, welcher Grund schwerer wiegt. Nenne zum Schluss für den Fall einer Einführung eine Entscheidung zu Arbeitsablauf, Entlohnung oder Werbung und begründe sie mit einer Angabe aus dem Material."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 25,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Preise und Anreiz**\n\nIch teile den Ladenpreis des Haferdrinks durch den des Milchgetränks:\n- Letztes Jahr: 1,80 / 1,20 = **1,5 Flaschen** Milchgetränk\n- Heute: 2,00 / 1,60 = **1,25 Flaschen**\n\nDie Behauptung stimmt so nicht. Der Haferdrink ist zwar teurer geworden und kostet immer noch mehr, aber **im Vergleich** zum Milchgetränk ist er günstiger geworden. Das Milchgetränk ist um ein Drittel teurer geworden, der Haferdrink nur um etwa 11 %.\n\n1. Weil sich das Preisverhältnis verschoben hat, lohnt sich für manche Kunden eher der Wechsel zum Haferdrink. Nicht alle steigen um, aber \"niemand\" folgt daraus nicht.\n2. Die Nachfrage nach dem Milchgetränk sinkt und die nach Haferdrink steigt vermutlich. Für den Betrieb ist das ein Anreiz, mit dem neuen Verfahren selbst Haferdrink anzubieten, um Absatz und Gewinn zu sichern.\n\n**B. Potenzial und Gewinnschwelle**\n\n- Anteil der Interessierten: 160 / 400 = 40 %, also 80 000 Menschen\n- Marktpotenzial: 80 000 · 15 = **1 200 000 Flaschen** (alle Anbieter)\n- Erwartet wirklich verkauft: die Hälfte = 600 000, davon die Hälfte beim Betrieb = **300 000 Flaschen**\n- Gewinnschwelle: 90 000 / (1,20 − 0,70) = 90 000 / 0,50 = **180 000 Flaschen**\n\nDenkfehler: Das Marktpotenzial ist nicht der eigene Absatz. Nicht alle Interessierten kaufen, und die Konkurrenten bekommen auch einen Teil. Vergleichen muss man den eigenen Absatz mit der Gewinnschwelle. Erwartet liegen 300 000 und im schlechteren Verlauf 200 000 darüber. Daraus folgt, dass nach diesen Annahmen ein Gewinn vor Zinsen zu erwarten ist, aber nicht sicher. Zins und Rückzahlung sind dabei auch noch nicht berücksichtigt.\n\nUnsicher bleiben die 300 000, weil sie auf Annahmen beruhen: Nur 400 Personen wurden befragt, und dass der Betrieb die Hälfte der Flaschen bekommt, ist bei zwei Konkurrenten nur eine Erwartung.\n\n**C. Das gedachte Jahr**\n\nHaferdrink-Absatz, Preise, variable Stückkosten und Fixkosten waren wie geplant. Vom Gewinn bleibt dann als einzige Größe der **Absatz des Milchgetränks** (geplant 550 000), die abgewichen sein kann.\n\nErklärung: Ein Teil der Haferdrink-Käufer hat vermutlich vorher das Milchgetränk des Betriebs gekauft. Der neue Haferdrink nimmt dem eigenen alten Produkt also Kunden weg. Jede fehlende Flasche bringt 1,00 − 0,60 = 0,40 € Deckungsbeitrag weniger, während die Fixkosten von 240 000 € gleich bleiben.\n\n16 000 / 0,40 = **40 000 Flaschen** weniger, also 510 000 statt 550 000.\n\n**D. Entscheidung**\n\nIch wähle die **Teilhaberin**.\n\nOhne Haferdrink: 550 000 · 0,40 − 240 000 = **−20 000 €**. Die Reserve sinkt auf 40 000 €.\n\n| Mit Haferdrink | erwartet (300 000) | schlechter (200 000) |\n|---|---|---|\n| Gewinn Milchgetränk | −20 000 | −20 000 |\n| Gewinn Haferdrink (Stück · 0,50 − 90 000) | +60 000 | +10 000 |\n| gesamter Gewinn | +40 000 | −10 000 |\n| Teilhaberin (30 %) | −12 000 | 0 |\n| **Änderung der Kasse** | **+28 000** | **−10 000** |\n| Reserve danach | 88 000 | 50 000 |\n\nGegenüber \"ohne Haferdrink\" steht die Kasse erwartet um 48 000 € und im schlechteren Verlauf um 10 000 € besser da.\n\n**Empfehlung: einführen.**\n- Dafür (Finanzierung): Die Teilhaberin bekommt in Verlustjahren nichts. Im schlechteren Verlauf bleiben deshalb 50 000 € Reserve. Beim Kredit wären 37 500 € fällig (7 500 Zins + 30 000 Rückzahlung), die Kasse würde um 47 500 € sinken und es blieben nur 12 500 €.\n- Dagegen: Sie bekommt dauerhaft 30 % vom **gesamten** Gewinn, also auch vom Milchgetränk, und entscheidet bei neuen Produkten mit. Beim Kredit wäre die Belastung nach fünf Jahren vorbei.\n\nDas Dafür wiegt für mich schwerer. Der Betrieb macht ohne Neues schon Verlust und hat nur 60 000 € Reserve. Mit dem Kredit wäre nach einem schlechten Jahr fast nichts mehr übrig. Dafür nehme ich in Kauf, in guten Jahren Gewinn abzugeben. Aber auch mit Teilhaberin macht der Betrieb im schlechteren Verlauf noch Verlust.\n\n**Werbung:** Ich würde in der Region Verkostungen in den Läden machen. Nach dem Testverkauf wird angenommen, dass nur die Hälfte der Interessierten wirklich kauft, und es gibt schon zwei Konkurrenten. Probieren könnte mehr Interessierte zum Kauf der eigenen Marke bringen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Milchgetränk oder Haferdrink“ ist damit gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Preisverhältnis 1,5 → 1,25 berechnet, die Behauptung damit widerlegt und den Anreiz für den Betrieb abgeleitet |\n| **B** | 3 / 3 | 1 200 000, 300 000 und 180 000 Flaschen richtig, Potenzial und eigenen Absatz sauber getrennt, Unsicherheit begründet |\n| **C** | 3 / 3 | Den Absatz des Milchgetränks als Ursache erschlossen, die Kundenwanderung erklärt, 40 000 Flaschen berechnet |\n| **D** | 3 / 3 | Alle Kassenwerte richtig, mit dem Jahr ohne Haferdrink verglichen, Gründe gewichtet, Werbung mit Materialangabe begründet |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Bei C** nennt sie noch eine zweite mögliche Erklärung: Das Milchgetränk könnte Regalplatz an den Haferdrink verloren haben und deshalb seltener gekauft worden sein.\n- **Bei D** wählt sie als Beispiel ebenfalls die Teilhaberin. Auch ein Nein zur Einführung mit Kredit wäre begründbar: Im schlechteren Verlauf blieben nur 12 500 € Reserve.\n- **Ein Gedanke zum Weiterdenken:** Dein Vergleich nimmt an, dass das Milchgetränk auch mit Haferdrink 550 000 Flaschen erreicht. So gibt es das Material vor. Teil C zeigt, dass diese Annahme in der Praxis wackeln kann.\n\nAls Nächstes steht die Prüfung **„Die Inselfähre und die neue Brücke“** an. Wollen wir damit weitermachen, oder möchtest du erst noch Fragen zur Löffelbach-Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+      "expectedStateVersion": 83,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3c7a60cb-19ba-5d83-ad09-e2f3c47d0eb3",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 20.7
+   }
+  }
+ ]
+}

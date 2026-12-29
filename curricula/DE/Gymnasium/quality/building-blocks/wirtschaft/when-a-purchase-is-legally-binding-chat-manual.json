@@ -1,0 +1,1010 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "651fc441-6c50-5968-a0e8-31d66c6d45f0",
+ "label": "when-a-purchase-is-legally-binding",
+ "title": "Wann ein Kauf gilt",
+ "taskId": "673b7406-cb30-5651-abdc-2db8cce6d0bb",
+ "contentSha256": "sha256:cbe8170e089f3e3d474457ed16dfae45e83570a795135b675419d934a58f408e",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 177,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/manual/walk-manual-transcript-177.json",
+   "finalSha256": "sha256:b2d0fffea3147f0d47d2b58ac9929cf2799346d9e6466af22f2072212d2559f8",
+   "sha256": "sha256:25dab4a60b2eb46a06054467699c891913d0b86ec406e3e608e1d610e9e62ed0",
+   "bytes": 612573,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 132,
+   "firstGoalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 131
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+     "completed": true,
+     "turn": 134,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5",
+     "completed": true,
+     "turn": 139,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 136,
+   "conversation": 23,
+   "stoppedAtGoalId": "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 137,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "673b7406-cb30-5651-abdc-2db8cce6d0bb",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:659fff6bf9061d4f32404836c2200610d1a0e7d8f6de2322d7e5190c21775000",
+    "rubricRevision": "sha256:fcc2e414eced27bed22a2193c0c15edc3344c97c43d361496e6fc74275874caa",
+    "fingerprint": "sha256:a4bea3e715d629836a80716be86216bbd398dfaa8a8ee349f567fa7bda04bfb9",
+    "passedAt": "2026-12-28T21:46:45.087870Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 141,
+   "taskCoverage": 1,
+   "handedInTurn": 142,
+   "evaluatedInTurn": 142,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 142,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 142,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:659fff6bf9061d4f32404836c2200610d1a0e7d8f6de2322d7e5190c21775000",
+    "rubricRevision": "sha256:fcc2e414eced27bed22a2193c0c15edc3344c97c43d361496e6fc74275874caa",
+    "fingerprint": "sha256:a4bea3e715d629836a80716be86216bbd398dfaa8a8ee349f567fa7bda04bfb9",
+    "passedAt": "2026-12-28T21:46:45.087870Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+   "toTitle": "Verbraucherrechte beim Kauf zuordnen",
+   "to": {
+    "block": "when-goods-are-faulty",
+    "unitId": "d53debd1-34fb-5c2b-928e-05ca71b01020"
+   },
+   "turn": 143,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 131,
+   "goalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 135,
+   "goalId": "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 141,
+   "goalId": "673b7406-cb30-5651-abdc-2db8cce6d0bb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 143,
+   "goalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:44:32.560Z",
+   "endedAt": "2026-12-28T21:45:17.816Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:45:18.302Z",
+   "endedAt": "2026-12-28T21:46:59.803Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5": "Vertragsschluss und Vertragsfolgen erklären",
+  "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5": "Käufe von Minderjährigen rechtlich prüfen",
+  "673b7406-cb30-5651-abdc-2db8cce6d0bb": "Drei Käufe im Musikladen",
+  "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b": "Verbraucherrechte beim Kauf zuordnen",
+  "f6a445cb-50d9-5d22-80af-e669509758b0": "Urheberrecht und Persönlichkeitsrecht beachten",
+  "mem_de_gym_economics_business_law": "Lernkarten - Verträge und Wirtschaftsrecht"
+ },
+ "cost": {
+  "coachUsd": 0.537,
+  "learnerUsd": 0.0918,
+  "totalUsd": 0.6288
+ },
+ "startedAt": "2026-12-28T21:44:32.560Z",
+ "finishedAt": "2026-12-28T21:46:59.803Z",
+ "transcript": [
+  {
+   "index": 131,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Vertragsschluss und Vertragsfolgen erklären**\n\nNachdem du gerade Regeln eingeordnet hast, geht es jetzt um eine Frage, die bei fast jedem Kauf im Alltag steckt: Ab wann ist man wirklich gebunden, und was kann man tun, wenn die andere Seite nicht liefert?\n\n**Ein Fall:** Jonas (19) zeigt Mira (20) sein Fahrrad und sagt: „Ich verkaufe es dir für 300 Euro.“ Mira antwortet sofort: „Ja, für 300 Euro nehme ich es.“ Am Samstag wollen sie Fahrrad und Geld tauschen. Niemand hat etwas unterschrieben.\n\n**Ein Gesetzesauszug dazu (§ 433 BGB, gekürzt):** „Durch den Kaufvertrag wird der Verkäufer einer Sache verpflichtet, dem Käufer die Sache zu übergeben und das Eigentum an der Sache zu verschaffen. […] Der Käufer ist verpflichtet, dem Verkäufer den vereinbarten Kaufpreis zu zahlen und die gekaufte Sache abzunehmen.“\n\nWas meinst du:\n\n1. Gibt es schon am Gesprächstag einen Vertrag, und woran machst du das fest?\n2. Was darf Mira von Jonas verlangen, und was Jonas von Mira?\n\nEine erste Vermutung reicht. Wenn du lieber erst erklärt haben möchtest, wie ein Vertrag zustande kommt, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6a445cb-50d9-5d22-80af-e669509758b0"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vertragsschluss und Vertragsfolgen erklären\n\nEs geht darum, ab wann ein Kauf wirklich gilt und was passiert, wenn jemand nicht liefert oder nicht zahlt. Fang mit diesem Fall an:\n\n> Jonas (19) zeigt Mira (20) sein Fahrrad und sagt: „Ich verkaufe es dir für 300 Euro.“ Mira antwortet sofort: „Ja, für 300 Euro nehme ich es.“ Am Samstag wollen sie Fahrrad und Geld tauschen. Niemand hat etwas unterschrieben.\n\n**Sind die beiden schon gebunden? Und warum?**\n\nSchreib einfach deine erste Vermutung, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, sag Bescheid, dann erkläre ich es dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6a445cb-50d9-5d22-80af-e669509758b0"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, ja, die beiden sind schon gebunden: Jonas hat ein Angebot gemacht und Mira hat es genau so angenommen, also ist ein Kaufvertrag entstanden. Eine Unterschrift braucht man bei einem Fahrrad wohl nicht, ein mündlicher Vertrag gilt auch.",
+   "coach": [
+    "Richtig, und gut begründet: Jonas' Angebot und Miras Annahme passen zusammen, also gilt der Kaufvertrag auch mündlich. Die Fachwörter dafür sind zwei übereinstimmende **Willenserklärungen**.\n\nJetzt geht es darum, was aus einem Vertrag folgt. Hier ist ein neuer Fall:\n\n> Lena (20) und Tom (22) vereinbaren: Tom kauft Lenas Gitarre für 150 Euro. Übergabe und Bezahlung sollen am Freitag sein. Tom kommt mit dem Geld, aber Lena bringt die Gitarre nicht mit. Sie sagt: „Ein anderer bietet mir 200 Euro.“\n\nDazu ein Gesetzesauszug aus dem BGB:\n\n> **§ 433:** (1) Durch den Kaufvertrag wird der Verkäufer einer Sache verpflichtet, dem Käufer die Sache zu übergeben und das Eigentum an der Sache zu verschaffen. Der Verkäufer hat dem Käufer die Sache frei von Sach- und Rechtsmängeln zu verschaffen. (2) Der Käufer ist verpflichtet, dem Verkäufer den vereinbarten Kaufpreis zu zahlen und die gekaufte Sache abzunehmen.\n>\n> **§ 323 (1), gekürzt:** Erbringt eine Seite eine fällige Leistung nicht oder nicht vertragsgemäß, so kann die andere vom Vertrag zurücktreten, wenn sie erfolglos eine angemessene Frist zur Leistung oder Nacherfüllung bestimmt hat.\n\nErkläre mithilfe des Auszugs:\n\n1. Welche **Pflichten und Rechte** haben Lena und Tom jeweils?\n2. Darf Lena an den anderen verkaufen, statt Tom die Gitarre zu geben? Was kann Tom **jetzt** tun, und was, wenn das nichts bringt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Pflichten und Rechte** (nach § 433):\n- Lena ist Verkäuferin. Sie muss Tom die Gitarre ohne Mängel übergeben und ihm das Eigentum daran verschaffen. Dafür darf sie die 150 Euro verlangen und dass er die Gitarre abnimmt.\n- Tom ist Käufer. Er muss die 150 Euro zahlen und die Gitarre abnehmen. Dafür darf er verlangen, dass Lena sie ihm übergibt und übereignet.\n\nDie Pflicht der einen Seite ist also das Recht der anderen.\n\n2. **Nein, Lena darf das nicht.** Der Vertrag mit Tom gilt schon, und dass ein anderer 200 Euro bietet, ändert daran nichts.\n\n- **Jetzt:** Tom kann auf der Lieferung bestehen und Lena eine angemessene Frist setzen, z. B.: „Gib mir die Gitarre bis nächsten Freitag, ich habe das Geld da.“\n- **Wenn das nichts bringt:** Nach Ablauf der Frist kann er nach § 323 vom Vertrag zurücktreten. Dann muss er nicht mehr zahlen, und falls er schon gezahlt hätte, bekäme er sein Geld zurück.\n\nIch glaube, er könnte vielleicht auch Schadensersatz verlangen, wenn er eine gleiche Gitarre woanders teurer kaufen muss. Das steht aber nicht in deinem Auszug, da bin ich mir nicht sicher.",
+   "coach": [
+    "Das war vollständig und richtig. **Das Lernziel „Vertragsschluss und Vertragsfolgen erklären“ ist gemeistert und gespeichert.**\n\n- **Pflichten und Rechte:** Du hast sie beiden Seiten sauber zugeordnet, einschließlich Eigentum, Mangelfreiheit und Abnahme.\n- **Nicht-Erfüllung:** Die Reihenfolge stimmt: erst auf Lieferung bestehen und eine angemessene Frist setzen, dann zurücktreten.\n- **Schadensersatz:** Deine Vermutung ist richtig. Unter weiteren Voraussetzungen kann Tom die Mehrkosten für eine Ersatzgitarre verlangen (§§ 280, 281 BGB), auch neben dem Rücktritt.\n\nAus dieser Einheit ist **1 Lernkarte fällig**. Danach wäre „Käufe von Minderjährigen rechtlich prüfen“ das nächste Thema.\n\nMöchtest du jetzt die Karte machen, oder hast du noch Fragen zum Vertrag?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "78eeb8fe-fd5c-5d21-81be-75c3990fc4b5",
+      "savedMastery": 1,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Käufe von Minderjährigen rechtlich prüfen\n\nDu weißt jetzt, wie ein Vertrag entsteht. Nun geht es darum, ob jemand unter 18 ihn auch **allein** abschließen kann. Probier es an diesem Fall:\n\n> Lina (15) sucht im Laden ein Handy für 240 Euro aus, und der Verkäufer ist einverstanden. Ihre Eltern wissen nichts davon.\n\n> **§ 107 BGB:** „Der Minderjährige bedarf zu einer Willenserklärung, durch die er nicht lediglich einen rechtlichen Vorteil erlangt, der Einwilligung seines gesetzlichen Vertreters.“\n\n(„Einwilligung“ heißt Zustimmung im Voraus. Gesetzliche Vertreter sind meist die Eltern.)\n\n**Braucht Lina für diesen Kauf die Zustimmung ihrer Eltern? Begründe mit dem Wortlaut.**\n\nSchreib deine erste Einschätzung. Wenn dir das Thema neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 84
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Käufe von Minderjährigen rechtlich prüfen\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Wenn du möchtest, mach zuerst die. Oder wir starten direkt mit diesem Fall:\n\n> Lina ist 15 Jahre alt und sucht im Laden ein Handy für 240 Euro aus. Der Verkäufer ist einverstanden. Ihre Eltern wissen nichts davon.\n\n**Gilt der Kauf schon? Wovon hängt das deiner Meinung nach ab?**\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, erkläre ich es dir auch gern zuerst an einem Beispiel. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, der Kauf gilt noch nicht, weil Lina erst 15 und damit nur beschränkt geschäftsfähig ist: Es kommt darauf an, ob ihre Eltern zustimmen, außer sie bezahlt das Handy komplett von ihrem Taschengeld (§ 110 BGB, „Taschengeldparagraf“).",
+   "coach": [
+    "Deine Vermutung stimmt: Du hast die Altersstufe richtig bestimmt und beide Wege genannt, die Zustimmung der Eltern und § 110 BGB.\n\nEine Ergänzung: „Von ihrem Taschengeld“ passt, wenn ihr die Eltern das Geld zur freien Verfügung oder gerade für diesen Zweck gegeben haben. Schau bei § 110 also genau auf den Wortlaut.\n\nJetzt wende das auf neue Fälle an.\n\n### Brettspiel statt Turnschuhe\n\nIn einem Kaufhaus kaufen drei Personen allein ein. Ihre Eltern wissen nichts davon.\n\n- **Jonte** (6 Jahre) kauft Sticker für 3 Euro. Er bezahlt sie ganz von seinem Taschengeld.\n- **Rosa** (12 Jahre) kauft ein Brettspiel für 45 Euro. Sie zahlt sofort bar. Das Geld haben ihr die Eltern für neue Turnschuhe gegeben.\n- **Milan** (18 Jahre) kauft Kopfhörer für 90 Euro. Er zahlt heute 30 Euro und den Rest später.\n\n> **§ 110 BGB:** „Ein von dem Minderjährigen ohne Zustimmung des gesetzlichen Vertreters geschlossener Vertrag gilt als von Anfang an wirksam, wenn der Minderjährige die vertragsmäßige Leistung mit Mitteln bewirkt, die ihm zu diesem Zweck oder zu freier Verfügung von dem Vertreter oder mit dessen Zustimmung von einem Dritten überlassen worden sind.“\n\n**a)** Bestimme für alle drei die Stufe der Geschäftsfähigkeit. Gib für Jonte und Milan an, ob der Kauf gilt.\n\n**b)** Der Verkäufer sagt: „Rosa hat alles bar bezahlt. Also gilt der Kauf sofort.“ Finde den Denkfehler mit § 110 BGB.\n\n**c)** Jetzt rückwärts: Am Abend ist Rosas Kauf doch wirksam. Erschließe, was geschehen ist, und nenne den Fachbegriff.\n\n**d)** Rosas Tante schenkt ihr ein Buch. Erkläre, warum Rosa das Geschenk ohne ihre Eltern annehmen darf, das Brettspiel aber nicht ohne Weiteres kaufen darf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Jonte (6):** Er ist noch keine 7 und damit **geschäftsunfähig** (§ 104 BGB). Der Kauf gilt **nicht**, er ist nichtig. Dass er vom Taschengeld zahlt, ändert daran nichts.\n- **Rosa (12):** Sie ist zwischen 7 und 17 und damit **beschränkt geschäftsfähig**.\n- **Milan (18):** Er ist volljährig und damit **voll geschäftsfähig**. Der Kauf **gilt**, auch wenn er einen Teil erst später zahlt. Die Eltern braucht er dafür nicht.\n\n**b)** Bar zu bezahlen reicht nicht. Nach § 110 müssen ihr die Mittel **zu diesem Zweck oder zur freien Verfügung** überlassen worden sein. Das Geld war aber für Turnschuhe gedacht, nicht für ein Brettspiel und auch nicht frei verfügbar. § 110 greift also nicht, und der Kauf ist erst einmal **schwebend unwirksam**.\n\n**c)** Die Eltern müssen davon erfahren und **nachträglich zugestimmt** haben. Das heißt **Genehmigung** (§ 108 BGB). Dadurch wird der Kauf wirksam.\n\n**d)** Durch das Geschenk bekommt Rosa nur etwas und muss nichts dafür leisten. Es ist **lediglich rechtlich vorteilhaft** (§ 107 BGB), deshalb braucht sie keine Zustimmung. Beim Brettspiel übernimmt sie die Pflicht, 45 Euro zu zahlen. Das ist auch ein rechtlicher Nachteil, selbst wenn der Preis günstig wäre. Deshalb braucht sie die Eltern, außer § 110 greift.",
+   "coach": [
+    "Alle vier Teile sind richtig und gut begründet. **„Käufe von Minderjährigen rechtlich prüfen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Alle drei Stufen stimmen. Du hast auch erkannt, dass Taschengeld bei Jonte nichts ändert und dass Milans Ratenzahlung bei einem Volljährigen keine Rolle spielt.\n- **b)** Du hast den Kern getroffen: Entscheidend ist, wofür das Geld überlassen wurde, nicht die Barzahlung.\n- **c)** „Genehmigung“ ist richtig. Die Zustimmung *vorher* heißt dagegen Einwilligung.\n- **d)** Sauber unterschieden: Das Geschenk verpflichtet Rosa zu nichts, der Kauf verpflichtet sie zum Zahlen.\n\nIn dieser Einheit sind jetzt **3 Lernkarten fällig**. Danach käme die Abschlussaufgabe **„Drei Käufe im Musikladen“**.\n\n**Möchtest du mit den Lernkarten weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1f5c3e82-dc4a-54cc-838e-66e4d434a7b5",
+      "savedMastery": 1,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "673b7406-cb30-5651-abdc-2db8cce6d0bb"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarten sind gestartet, 3 sind fällig. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib mir **„weiter“**. Dann geht es mit „Drei Käufe im Musikladen“ weiter. Falls dir keine Karten angezeigt werden, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_business_law",
+      "practiceScopeId": "economics-j8",
+      "expectedStateVersion": 85,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 85,
+      "dueCards": 3
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 3,
+    "storedRatings": 3,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Käufe im Musikladen\n\nDas ist eine Abschlussaufgabe mit höchstens **12 Punkten**. Bearbeite A bis D selbstständig und gib alles zusammen ab. Vor der vollständigen Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nDer erfundene Musikladen Halbton hat drei Kunden.\n\n### Idas Kauf\nIda ist 14 Jahre alt. An einem gebrauchten Keyboard hängt ein Preisschild mit 95 Euro. An der Kasse fallen diese Sätze:\n\n| Satz | Person | Worte |\n|---|---|---|\n| 1 | Ida | „Ich nehme das Keyboard für 70 Euro.“ |\n| 2 | Verkäufer | „Einverstanden, aber für 80 Euro.“ |\n| 3 | Ida | „Gut, für 80 Euro nehme ich es.“ |\n\nIda bezahlt sofort 80 Euro bar und nimmt das Keyboard mit. Davon sind 50 Euro gespartes Taschengeld, das ihr die Eltern zur freien Verfügung gegeben haben. Die anderen 30 Euro hat ihr die Oma zur freien Verfügung geschenkt. Die Eltern waren damit einverstanden, dass Ida diese 30 Euro ausgeben darf, wie sie möchte. Vom Keyboard wissen sie nichts.\n\n### Maliks Kauf\nMalik ist 17 Jahre alt. Er kauft einen Verstärker für 120 Euro und nimmt ihn gleich mit. Er soll ihn in vier Raten bezahlen, also in vier Teilbeträgen. Jede Rate beträgt 30 Euro. Drei Raten hat er schon bezahlt, alle von Taschengeld, das ihm die Eltern zur freien Verfügung gegeben haben. Erst jetzt erfahren seine Eltern vom Kauf. Sie sagen Malik und dem Laden, dass sie nicht zustimmen.\n\n### Nadias Kauf\nNadia ist 24 Jahre alt. Sie kauft eine Gitarre und bezahlt sie sofort. Der Laden soll am 3. Mai liefern. Der genaue Tag ist Nadia nicht besonders wichtig. Am 3. Mai kommt keine Gitarre. Am 4. Mai erklärt Nadia den Rücktritt. Dieser Rücktritt ist nicht wirksam. Am 20. Mai erklärt sie noch einmal den Rücktritt. Dieser ist wirksam. Der Laden hat in der ganzen Zeit nie gesagt, dass er die Lieferung verweigert.\n\n### Gesetzesauszug (BGB)\n- **§ 150 Absatz 2:** „Eine Annahme unter […] Änderungen gilt als Ablehnung verbunden mit einem neuen Antrag.“\n- **§ 433 Absatz 1 Satz 1:** „Durch den Kaufvertrag wird der Verkäufer einer Sache verpflichtet, dem Käufer die Sache zu übergeben und das Eigentum an der Sache zu verschaffen.“\n- **§ 433 Absatz 2:** „Der Käufer ist verpflichtet, dem Verkäufer den vereinbarten Kaufpreis zu zahlen und die gekaufte Sache abzunehmen.“\n- **§ 108 Absatz 1:** „Schließt der Minderjährige einen Vertrag ohne die erforderliche Einwilligung des gesetzlichen Vertreters, so hängt die Wirksamkeit des Vertrags von der Genehmigung des Vertreters ab.“\n- **§ 110:** „Ein von dem Minderjährigen ohne Zustimmung des gesetzlichen Vertreters geschlossener Vertrag gilt als von Anfang an wirksam, wenn der Minderjährige die vertragsmäßige Leistung mit Mitteln bewirkt, die ihm zu diesem Zweck oder zu freier Verfügung von dem Vertreter oder mit dessen Zustimmung von einem Dritten überlassen worden sind.“\n- **§ 323 Absatz 1:** „Erbringt bei einem gegenseitigen Vertrag der Schuldner eine fällige Leistung nicht […], so kann der Gläubiger, wenn er dem Schuldner erfolglos eine angemessene Frist zur Leistung […] bestimmt hat, vom Vertrag zurücktreten.“\n\nBei einem gegenseitigen Vertrag versprechen sich beide Seiten etwas im Tausch, etwa die Gitarre gegen den Kaufpreis. Schuldner ist, wer etwas leisten muss. Gläubiger ist, wer diese Leistung verlangen darf. Fällig heißt: Die Leistung muss jetzt erbracht werden.\n\n---\n\n### Aufgaben\n**A.** Erkläre mit § 150 Absatz 2 BGB, warum trotz des „Einverstanden“ in Satz 2 noch keine Einigung besteht. Zeige, welches Angebot Ida mit welchem Satz annimmt. Leite aus § 433 BGB für jede Seite eine Pflicht ab und gib an, was die andere Seite aus einem wirksamen Kaufvertrag ursprünglich verlangen durfte.\n\n**B.** Prüfe mit § 110 BGB, ob Idas Kauf wirksam ist, obwohl ihre Eltern nichts vom Keyboard wissen. Gehe auf die Zahlung und auf beide Geldbeträge ein. Gib außerdem an, was für die Wirksamkeit des Kaufs gelten würde, wenn Ida die 30 Euro der Oma nach dem Willen der Eltern nur für Schulbücher hätte ausgeben dürfen.\n\n**C.** Der Laden schreibt an Maliks Eltern: „Drei Raten sind mit erlaubtem Taschengeld bezahlt. Der Kauf ist also schon wirksam. Ihr Nein kommt zu spät, und Malik muss auch die letzte Rate zahlen.“ Beurteile diese Behauptung mit § 108 und § 110 BGB und sag ausdrücklich, ob Malik die letzte Rate noch zahlen muss. Gib außerdem an, was Malik und der Laden nach deinem Ergebnis einander noch geben müssen. Nenne dabei auch den Geldbetrag.\n\n**D.** Erschließe mit § 323 Absatz 1 BGB, was bis zum 20. Mai geschehen sein muss, damit der zweite Rücktritt wirksam ist. Erkläre, was davon am 4. Mai noch fehlte, sodass der erste Rücktritt nicht wirksam war. Gib außerdem an, was Nadia trotzdem schon am 4. Mai vom Laden verlangen konnte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "673b7406-cb30-5651-abdc-2db8cce6d0bb"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "673b7406-cb30-5651-abdc-2db8cce6d0bb",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 89
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "673b7406-cb30-5651-abdc-2db8cce6d0bb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "673b7406-cb30-5651-abdc-2db8cce6d0bb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Idas Kauf: Einigung und Pflichten**\n- Satz 1 ist Idas Angebot über 70 Euro. Der Verkäufer sagt in Satz 2 zwar „Einverstanden“, ändert aber den Preis. Nach § 150 Abs. 2 gilt das als **Ablehnung** von Idas Angebot und zugleich als **neuer Antrag** über 80 Euro. Nach Satz 2 liegen also noch keine zwei übereinstimmenden Willenserklärungen vor.\n- In **Satz 3** nimmt Ida das Angebot des Verkäufers aus **Satz 2** (Keyboard für 80 Euro) an. Damit besteht die Einigung. Ob der Vertrag auch wirksam ist, hängt wegen ihres Alters noch von B ab.\n- **Pflicht des Verkäufers** (§ 433 Abs. 1): Er muss Ida das Keyboard übergeben und ihr das Eigentum daran verschaffen. Genau das durfte Ida verlangen.\n- **Pflicht von Ida** (§ 433 Abs. 2): Sie muss 80 Euro zahlen und das Keyboard abnehmen. Das durfte der Verkäufer verlangen.\n\n**B. Ist Idas Kauf wirksam?**\n- Ida ist 14 und damit beschränkt geschäftsfähig. Der Kauf verpflichtet sie zum Zahlen, ist also nicht lediglich rechtlich vorteilhaft. Eine vorherige Zustimmung der Eltern gibt es nicht.\n- Nach § 110 muss sie die vertragsmäßige Leistung bewirkt haben. Das hat sie: Die vollen 80 Euro sind sofort bar bezahlt (50 € + 30 € = 80 €).\n- Die 50 Euro haben ihr die Eltern zur freien Verfügung überlassen.\n- Die 30 Euro stammen von der Oma, also von einer Dritten. Sie wurden zur freien Verfügung geschenkt, und die Eltern waren damit einverstanden.\n- **Ergebnis:** Der Kauf ist **von Anfang an wirksam**, auch wenn die Eltern nichts vom Keyboard wissen.\n- **Abwandlung (30 Euro nur für Schulbücher):** Dann wären diese 30 Euro nicht für das Keyboard überlassen. § 110 würde nicht greifen, weil nicht die ganze Leistung mit erlaubten Mitteln bezahlt wäre. Der ganze Kauf (nicht nur ein Teil für 50 Euro) wäre **schwebend unwirksam** und hinge von der Genehmigung der Eltern ab (§ 108 Abs. 1).\n\n**C. Maliks Kauf**\n- Die Behauptung des Ladens ist **falsch**. § 110 verlangt, dass die vertragsmäßige Leistung bewirkt ist, also der ganze Preis. Bezahlt sind erst 3 · 30 € = 90 € von 120 €. Dass das Geld erlaubtes Taschengeld war, reicht deshalb nicht.\n- Der Vertrag war also schwebend unwirksam, und nach § 108 Abs. 1 kam es auf die Genehmigung der Eltern an. Sie haben sie gegenüber Malik und dem Laden verweigert. Damit ist der Kauf **endgültig unwirksam**. Das Nein kommt nicht zu spät.\n- **Malik muss die letzte Rate nicht zahlen.**\n- Weil es keinen wirksamen Vertrag gibt, muss Malik dem Laden den **Verstärker zurückgeben**, und der Laden muss Malik die **90 Euro zurückzahlen**.\n\n**D. Nadias Rücktritt**\n- **Bis zum 20. Mai** muss Nadia dem Laden eine **angemessene Frist zur Lieferung** gesetzt haben, und diese Frist muss **erfolglos abgelaufen** sein, es kam also weiterhin keine Gitarre.\n- **Am 4. Mai** war die Lieferung zwar schon fällig (3. Mai) und nicht erbracht. Es fehlte aber die gesetzte und erfolglos abgelaufene Frist. Weil der genaue Tag nicht besonders wichtig war und der Laden die Lieferung nie verweigert hat, sehe ich auch keinen Grund, warum die Frist entbehrlich sein sollte.\n- **Trotzdem konnte sie am 4. Mai** verlangen, dass der Laden **die Gitarre liefert**, also sie ihr übergibt und ihr das Eigentum verschafft (§ 433 Abs. 1). Sie hatte ja schon bezahlt, und der Vertrag bestand weiter.\n\nKurz geprüft: 50 + 30 = 80 € bei Ida und 120 − 90 = 30 € offene Rate bei Malik. Das ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nZum Bestehen waren 10 Punkte nötig. **„Drei Käufe im Musikladen“ ist damit nach meiner Bewertung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Einigung und Pflichten | 3 / 3 | Du hast Satz 2 als Ablehnung und neuen Antrag erklärt, die Annahme in Satz 3 gezeigt und beiden Pflichten das passende Recht der Gegenseite zugeordnet. |\n| **B** Idas Kauf | 3 / 3 | Vollständige Zahlung und Herkunft beider Beträge sind geprüft, auch die Zustimmung der Eltern zum Geld der Oma. Die Abwandlung stimmt. |\n| **C** Maliks Kauf | 3 / 3 | Du hast die Behauptung widerlegt: Ohne vollständige Zahlung greift § 110 nicht, und nach dem Nein ist der Kauf unwirksam. Die Rückgabe von Verstärker und 90 Euro ist richtig. |\n| **D** Nadias Rücktritt | 3 / 3 | Du hast die erfolglos abgelaufene Frist erschlossen, ihr Fehlen am 4. Mai erklärt und den Anspruch auf Lieferung genannt. |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg deckt sich mit ihr. Bei D nennt sie noch ausdrücklich, dass am 4. Mai beides möglich war: Nadia hatte noch keine Frist gesetzt, oder die Frist lief noch. Für die volle Punktzahl reicht, dass noch keine Frist erfolglos abgelaufen war.\n\nAls Nächstes käme **„Verbraucherrechte beim Kauf zuordnen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du vorher noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "673b7406-cb30-5651-abdc-2db8cce6d0bb",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "673b7406-cb30-5651-abdc-2db8cce6d0bb",
+      "expectedStateVersion": 89,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "673b7406-cb30-5651-abdc-2db8cce6d0bb",
+      "savedMastery": 1,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 15.1
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verbraucherrechte beim Kauf zuordnen\n\nDu weißt jetzt, wann ein Kauf gilt. Nun geht es darum, was passiert, wenn mit der Ware etwas nicht stimmt.\n\n> Leonie (18) kauft im Laden Kopfhörer für 60 Euro. Nach 3 Wochen bleibt die linke Seite stumm. Leonie hat sie normal benutzt. Der Verkäufer sagt: „Dafür gibt es einen Gutschein.“\n\n**Muss sie sich damit zufriedengeben? Was könnte sie deiner Meinung nach stattdessen verlangen, und wie würde sie vorgehen?**\n\nEine erste Idee reicht. Wenn du möchtest, erkläre ich dir die Regeln auch zuerst am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 91
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f6a445cb-50d9-5d22-80af-e669509758b0"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a2eda0df-6c5e-5fb5-bc64-8f6127eae50b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.5
+   }
+  }
+ ]
+}

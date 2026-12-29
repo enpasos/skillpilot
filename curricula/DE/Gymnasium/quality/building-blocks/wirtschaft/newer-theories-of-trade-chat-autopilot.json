@@ -1,0 +1,863 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "60c5f221-7d90-5f0a-bce0-26217dcdb734",
+ "label": "newer-theories-of-trade",
+ "title": "Neuere Erklärungen des Handels",
+ "taskId": "4f439c4d-1391-5d66-b6fd-c9d00773494b",
+ "contentSha256": "sha256:d08a6aaf65b92bf2951d9a51232af14e9a8e22f1bb3c53172c31cf06bcdbddd6",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "common-rules-despite-mistrust",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 186,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-186.json",
+   "finalSha256": "sha256:474c6605d9c9cde918242c72b462702bca12d2b6c08062b200841bde2d26fda2",
+   "sha256": "sha256:cb4b16bb3f4ca62f35c2b09e2d5872b1c20f93d974a851eda5d2e3210ec6150c",
+   "bytes": 771572,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 10,
+   "firstGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+   "chosenBy": "backend",
+   "startedInTurn": 9
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+     "completed": true,
+     "turn": 12,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+     "completed": true,
+     "turn": 17,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 13,
+   "conversation": 3,
+   "stoppedAtGoalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 14,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4f439c4d-1391-5d66-b6fd-c9d00773494b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2ff12e74a383fe7d1f29150479f2c00904573452fb68c420688dc7e413a56984",
+    "rubricRevision": "sha256:3df9e5523a32ffbc74822c9d3dcd4190a336a0b00b09f1e4fb8cf0d45ef15654",
+    "fingerprint": "sha256:67377490928aba51ad835caf9196774d90356ca9264431c8ad66daedcea520f5",
+    "passedAt": "2026-12-28T22:31:10.999035Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 18,
+   "taskCoverage": 1,
+   "handedInTurn": 19,
+   "evaluatedInTurn": 19,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 19,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 19,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2ff12e74a383fe7d1f29150479f2c00904573452fb68c420688dc7e413a56984",
+    "rubricRevision": "sha256:3df9e5523a32ffbc74822c9d3dcd4190a336a0b00b09f1e4fb8cf0d45ef15654",
+    "fingerprint": "sha256:67377490928aba51ad835caf9196774d90356ca9264431c8ad66daedcea520f5",
+    "passedAt": "2026-12-28T22:31:10.999035Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+   "toTitle": "Wege zum Abbau außenwirtschaftlicher Ungleichgewichte beurteilen",
+   "to": {
+    "block": "persistent-current-account-surpluses-and-deficits",
+    "unitId": "eec28e40-1f48-5d56-baff-1feaa4324a1c"
+   },
+   "turn": 19,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 9,
+   "goalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 12,
+   "goalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 17,
+   "goalId": "4f439c4d-1391-5d66-b6fd-c9d00773494b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 19,
+   "goalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:28:48.950Z",
+   "endedAt": "2026-12-28T22:29:33.413Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:29:34.239Z",
+   "endedAt": "2026-12-28T22:31:18.145Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "575c08d4-204f-5f78-8f2f-1994db6f19ee": "Handelsmuster mit der Faktorproportionentheorie erklären",
+  "9df345ce-f02b-54c6-a5a2-07e5f50065cf": "Handel mit ähnlichen Gütern erklären",
+  "4f439c4d-1391-5d66-b6fd-c9d00773494b": "Kleidung aus Bangladesch, Maschinen aus den Niederlanden",
+  "d933fe19-5bf7-52c7-9b73-0507fbbb095c": "Wege zum Abbau außenwirtschaftlicher Ungleichgewichte beurteilen",
+  "59bd777d-0206-5e77-9680-c500302ca6a3": "Arvenia plant drei Reformen",
+  "648224f4-cc8f-5f41-9cae-6d783cd1ae77": "Hindernisse für Binnenmarktabkommen erklären und Lösungen beurteilen",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung"
+ },
+ "cost": {
+  "coachUsd": 0.6329,
+  "learnerUsd": 0.1369,
+  "totalUsd": 0.7698
+ },
+ "startedAt": "2026-12-28T22:28:48.950Z",
+ "finishedAt": "2026-12-28T22:31:18.145Z",
+ "transcript": [
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gemeinsame Regeln**\n\n**Plan Steuer:** Den Gewinnsteuersatz legt Arvenia selbst fest. Die Untergrenze von 15 % für große Unternehmensgruppen ist mit 20 % eingehalten. Keine gemeinsame Regel begrenzt den Plan.\n\n**Plan Rente:** Die Höhe des Zuschlags darf Arvenia selbst festlegen, aber für die Finanzierung mit Krediten gilt der Referenzwert. Der Minister rechnet falsch, weil er nur den Zentralstaat zählt. Gemeinden und Sozialversicherungen gehören dazu.\n- Heute: 1 + 0,6 = 1,6 Mrd. €, also 1,6 / 80 = 2 %\n- Mit Zuschlag: 1,6 + 1 = 2,6 Mrd. €, also 2,6 / 80 = **3,25 %**\n- Grenze: 3 % von 80 = 2,4 Mrd. €, also 0,2 Mrd. € darüber\n\nDer Zuschlag ist damit nicht automatisch verboten. Die EU kann aber ein Verfahren eröffnen und verlangen, das Defizit zu senken. Ohne Überschreitung wären nur 0,8 Mrd. € neue Kredite möglich, den Rest müsste Arvenia anders finanzieren.\n\n**B. Gewinnsteuer**\n\n- Einnahmen heute: (2,5 + 5,5) · 0,15 = 1,2 Mrd. €\n- Nötiger Gewinn bei 20 %: 1,2 / 0,20 = 6 Mrd. €\n- Es dürfen also höchstens 8 − 6 = **2 Mrd. €** verschwinden (25 %).\n\nDie Behauptung stimmt so allgemein nicht. Solange weniger als 2 Mrd. € verschwinden, nimmt der Staat mehr ein. Das Risiko liegt vor allem bei der Software (2,5 Mrd. €), weil sie weltweite Kunden und nur gemietete Büros hat. Ginge dieser Gewinn ganz weg, blieben 5,5 · 0,2 = 1,1 Mrd. €, also 0,1 Mrd. € weniger als heute. Handel, Handwerk und Wasserkraft sind an Kunden oder Anlagen im Land gebunden und können schlecht ausweichen. Ob die Einnahmen sinken, hängt also davon ab, wie viel tatsächlich abwandert.\n\n**C. Zuschlag**\n\nGespart wurden 1 000 − 900 = 100 Mio. €, für Importe gingen 600 Mio. € drauf, also sechsmal so viel. Das Sparen ist nicht der Hauptgrund, sondern die Importe.\n\nWirkung in zwei Schritten:\n1. Die Empfänger kaufen mit dem Zuschlag überwiegend importierte Güter, das Geld fließt an Hersteller im Ausland.\n2. Bei heimischen Herstellern kommen nur 300 Mio. € zusätzliche Nachfrage an, deshalb steigen Produktion und Beschäftigung dort nur wenig.\n\n**Änderung für Arvenia:** 500 Mio. € werden als Geld ausgezahlt und 500 Mio. € als Gutscheine für Dienste, die im Inland erbracht werden (z. B. Haushaltshilfe, Handwerk, Nahverkehr). Die Kosten bleiben bei 1 Mrd. €.\n- Ursprünglich: 0,3 · 1 000 = 300 Mio. €\n- Neu: 0,3 · 500 + 500 = **650 Mio. €**\n\nDabei nehme ich an, dass die Gutscheine voll eingelöst werden und zusätzliche Käufe sind. Ersetzt die Hälfte nur Ausgaben, die man sowieso gehabt hätte, werden 250 Mio. € frei, von denen wieder 30 % im Inland landen: 150 + 250 + 75 = 475 Mio. €. Das ist immer noch mehr als 300. Nachteile wären der Verwaltungsaufwand und weniger Wahlfreiheit für die Rentner.\n\n**Ziele in Dorvia:** Das Ziel Rentner wurde erreicht (900 Mio. € zusätzliche Käufe). Das Ziel Betriebe wurde verfehlt, denn 30 % sind weniger als die Hälfte.\n\n**D. Mindestlohn**\n\nDer Schluss ist nur rechtlich richtig. Arvenia *darf* die Höhe selbst festlegen, wirtschaftlich ist der Spielraum aber nicht unbegrenzt. In den Fabriken liegt der Mindestlohn heute schon etwa 11 % über dem in Dorvia (10 statt 9 €), danach wären es etwa 33 %, bei gleicher Leistung je Stunde. Die Fabriken könnten verlagern, Stellen abbauen oder weniger investieren. Läden, Pflegeheime und Gaststätten können kaum abwandern, könnten aber die Preise erhöhen oder Stunden kürzen.\n\n**Entscheidung:** Nicht sofort und allein auf 12 €, sondern in Schritten, zuerst auf 11 €, und dann die Beschäftigung prüfen.\n- **Dafür** (sofort) spricht: 100 000 Menschen mit niedrigem Lohn hätten bei 150 Stunden 300 € brutto mehr im Monat. 70 000 arbeiten für Kunden am Ort, wo die Abwanderungsgefahr klein ist.\n- **Dagegen** spricht: 30 000 Stellen in Exportfabriken stehen im direkten Wettbewerb, und der Abstand zu Dorvia würde sich auf einen Schlag stark vergrößern.\n\nMir wiegt der Grund dagegen schwerer, weil eine einmal verlagerte Produktion kaum zurückkommt, während man den zweiten Schritt nachholen kann.\n\n**Einwand:** Die Mehrheit (70 000) arbeitet ortsgebunden und müsste wegen der Fabriken auf einen Teil der Erhöhung warten. Außerdem zahlt Dorvia schon heute weniger, ohne dass das Material eine Abwanderung zeigt. Die Gefahr könnte also überschätzt sein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** In meiner Einschätzung beherrschst du „Arvenia plant drei Reformen“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Gemeinsame Regeln | 3/3 | Untergrenze richtig gelesen, Gesamtdefizit von 1,6 auf 2,6 Mrd. € (3,25 %), mögliches Verfahren von einem Verbot unterschieden |\n| **B** Gewinnsteuer | 3/3 | Schwelle von 2 Mrd. € berechnet, das „immer“ widerlegt, mit den Branchenmerkmalen begründet |\n| **C** Zuschlag | 3/3 | Importe als wichtigere Ursache erkannt, gleich teure Änderung mit 650 statt 300 Mio. €, beide Ziele richtig beurteilt |\n| **D** Mindestlohn | 3/3 | Recht und wirtschaftliche Folgen getrennt, abgewogen, Einwand genannt |\n\n**Im Vergleich zur Musterlösung**\n- **A:** Der Minister rechnet für den Zentralstaat richtig (2,5 %). Falsch ist seine Bezugsgröße. Das hast du erklärt, „er rechnet falsch“ ist nur etwas zu pauschal.\n- **B:** Du kannst noch zuspitzen: Bei sonst gleichen Gewinnen müssten 80 % des Softwaregewinns verschwinden, bevor der Staat nichts mehr dazugewinnt.\n- **C:** Die Musterlösung bezahlt mit 500 Mio. € kostenlose Haushaltshilfe statt Gutscheine und kommt ebenfalls auf 650 Mio. €. Deine Prüfung, was bei ersetzten Ausgaben passiert, geht darüber hinaus.\n- **D:** Die Musterlösung entscheidet sich beispielhaft für die sofortige Erhöhung, lässt aber Schritte ausdrücklich gleichwertig gelten. Merke dir: Der niedrigere Mindestlohn in Dorvia allein beweist noch nicht, dass sich eine Verlagerung lohnt. Dafür zählen die Gesamtkosten.\n\nAls nächstes Thema steht **„Handelsmuster mit der Faktorproportionentheorie erklären“** an.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "59bd777d-0206-5e77-9680-c500302ca6a3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "59bd777d-0206-5e77-9680-c500302ca6a3",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "59bd777d-0206-5e77-9680-c500302ca6a3",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 23.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Handelsmuster mit der Faktorproportionentheorie erklären**\n\nAsira und Belmar sind zwei Modellländer. Beide können Taschen und Metallteile herstellen, und beide kennen dieselben Verfahren. Trotzdem handeln sie miteinander. Wer verkauft dabei was, und warum?\n\n| | Asira | Belmar |\n|---|---|---|\n| Erwerbspersonen | 30 Millionen | 5 Millionen |\n| Kapital | 150 Milliarden Euro | 100 Milliarden Euro |\n\n| Bedarf je Stück | Arbeitsstunden | Maschinenstunden |\n|---|---|---|\n| Tasche | 4 | 1 |\n| Metallteil | 1 | 4 |\n\n**Was vermutest du: Welches Land exportiert die Taschen, und wie kommst du darauf?**\n\nEine erste Idee reicht, auch wenn du noch unsicher bist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Falls du schon an diesem Lernziel gearbeitet hast, sag mir kurz, was du bereits gelöst hast. Dann knüpfe ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "648224f4-cc8f-5f41-9cae-6d783cd1ae77"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "648224f4-cc8f-5f41-9cae-6d783cd1ae77"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass Asira die Taschen exportiert. Asira hat im Verhältnis viel Arbeit (150 Mrd. € / 30 Mio. = 5.000 € Kapital je Erwerbsperson, Belmar 20.000 €), und Taschen brauchen vor allem Arbeitsstunden, deshalb dürften sie dort relativ billig herzustellen sein.",
+   "coach": [
+    "**Ja, Asira exportiert die Taschen.** Du hast richtig das Kapital je Erwerbsperson verglichen statt der Gesamtmengen und das damit verbunden, dass Taschen arbeitsintensiv sind.\n\nJetzt kannst du das an einem neuen Fall selbst durchspielen, mit der ganzen Kette über die Kosten und mit den Voraussetzungen der Theorie.\n\n### Teppiche und Papier\n\nDie Modellländer Marun und Telva stellen handgeknüpfte Teppiche und Papier her. Beide nutzen dieselben Verfahren.\n\n| | Marun | Telva |\n|---|---|---|\n| Erwerbspersonen | 20 Millionen | 4 Millionen |\n| Kapital | 1.000 Milliarden Euro | 40 Milliarden Euro |\n\n| Bedarf je Stück | Arbeitsstunden | Maschinenstunden |\n|---|---|---|\n| Teppich | 20 | 2 |\n| Papierrolle | 2 | 8 |\n\n**a)** Berechne für beide Länder das Kapital je Erwerbsperson. Bestimme, welches Land kapitalreich und welches arbeitsreich ist. Ordne auch die beiden Güter ein.\n\n**b)** Erkläre in einer Wirkungskette, welches Gut Telva nach der Faktorproportionentheorie ausführt. Beginne bei der Ausstattung und ende beim Export.\n\n**c)** Jemand sagt: „Marun hat fünfmal so viele Arbeitskräfte wie Telva. Also führt Marun das arbeitsintensive Gut aus.“ Finde den Denkfehler.\n\n**d)** Betrachte jetzt ein eigenes Zweiländermodell. Ordan und Marun handeln ausschließlich miteinander. Für Marun gelten weiter die Angaben aus der Tabelle. Ordan führt Papier nach Marun aus und kauft dort Teppiche. Was folgt daraus im Modell für Ordans Kapital je Erwerbsperson? Nenne zwei Annahmen, die du für diesen Schluss brauchst. Erkläre an einer davon, warum der Schluss ohne sie unsicher wird.\n\nStichworte oder Pfeile reichen, solange deine Begründung erkennbar ist. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ausstattung und Güter**\n- Marun: 1.000 Mrd. € / 20 Mio. = 50.000 € Kapital je Erwerbsperson, also kapitalreich\n- Telva: 40 Mrd. € / 4 Mio. = 10.000 € je Erwerbsperson, also arbeitsreich\n- Teppich: 20 Arbeitsstunden zu 2 Maschinenstunden (10 : 1), also arbeitsintensiv\n- Papier: 2 zu 8 (1 : 4), also kapitalintensiv\n\n**b) Wirkungskette für Telva**\nViel Arbeit im Verhältnis zum Kapital → Arbeit ist im Vergleich zum Kapital relativ billig (niedriger Lohn im Verhältnis zu den Kapitalkosten) → der arbeitsintensive Teppich ist in Telva vor dem Handel relativ günstig herzustellen, verglichen mit Papier und mit Marun → Telva führt Teppiche aus (und Papier ein).\n\n**c) Denkfehler**\nEs werden absolute Mengen verglichen. Entscheidend ist das Verhältnis von Kapital zu Arbeit. Marun hat zwar fünfmal so viele Erwerbspersonen, aber 25-mal so viel Kapital (1.000 / 40). Damit ist Marun relativ kapitalreich und führt das kapitalintensive Papier aus.\n\n**d) Ordan**\nOrdan führt das kapitalintensive Papier aus, also muss Ordan im Modell relativ kapitalreicher sein als Marun. Das heißt, Ordan hat mehr als 50.000 € Kapital je Erwerbsperson.\n\nZwei Annahmen dafür:\n1. Beide Länder nutzen dieselben Produktionsverfahren.\n2. Die Nachfrage ist ähnlich, die Menschen in beiden Ländern mögen Teppiche und Papier also etwa gleich gern.\n\nZur ersten: Wenn Ordan eine viel bessere Papiertechnik hätte, könnte es Papier auch dann billiger herstellen und ausführen, wenn es weniger Kapital je Erwerbsperson hat als Marun. Dann könnte man aus dem Export nicht mehr sicher auf die Ausstattung schließen.",
+   "coach": [
+    "**Alle vier Teile stimmen. Aus meiner Sicht beherrschst du das Lernziel „Handelsmuster mit der Faktorproportionentheorie erklären“, und es ist als gemeistert gespeichert.**\n\n- **a)** Du hast beide Länder und beide Güter richtig eingeordnet, jeweils über das Verhältnis.\n- **b)** Deine Kette ist vollständig: Ausstattung → relativer Faktorpreis → relative Kosten → Export.\n- **c)** Der Vergleich 5-mal so viele Erwerbspersonen gegenüber 25-mal so viel Kapital trifft den Denkfehler genau.\n- **d)** Du hast richtig vom Exportgut auf mehr als 50.000 € je Erwerbsperson zurückgeschlossen und mit der Papiertechnik gezeigt, warum der Schluss ohne gleiche Verfahren unsicher wird.\n\nAus dieser Einheit ist jetzt **1 Lernkarte fällig**. Danach wäre „Handel mit ähnlichen Gütern erklären“ das nächste Thema.\n\n**Ist es für dich in Ordnung, so weiterzumachen, mit der Karte zuerst, oder möchtest du vorher noch Fragen klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel zur Faktorproportionentheorie ist gespeichert.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und sag mir Bescheid, wenn du fertig bist, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "648224f4-cc8f-5f41-9cae-6d783cd1ae77"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "60c5f221-7d90-5f0a-bce0-26217dcdb734",
+      "expectedStateVersion": 18,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 18,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Handel mit ähnlichen Gütern erklären**\n\nAm Ende kannst du erklären, warum ähnlich ausgestattete Länder sich gegenseitig ähnliche Güter verkaufen, und das vom Handel unterscheiden, der auf unterschiedlicher Ausstattung beruht.\n\nEin Beispiel: 2025 verkaufte Deutschland Pkw für 10,71 Milliarden US-Dollar nach Frankreich und kaufte dort Pkw für 2,87 Milliarden US-Dollar (Stand Ende 2026). Beide Länder können Autos bauen, und beide haben viel Kapital je Erwerbsperson.\n\n**Was meinst du: Warum fahren trotzdem Autos in beide Richtungen über die Grenze?** Überlege dabei, was die Käufer wollen und was es kostet, ein Automodell zu entwickeln und zu bauen.\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an einem Zahlenbeispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "648224f4-cc8f-5f41-9cae-6d783cd1ae77"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Käufer wollen Vielfalt, manche in Frankreich mögen lieber einen VW oder BMW, manche in Deutschland lieber einen Renault oder Peugeot. Weil die Entwicklung eines Modells sehr teuer ist (Fixkosten), lohnt es sich, jedes Modell nur an einem Ort in großer Stückzahl zu bauen und in beide Länder zu verkaufen, denn dann sinken die Kosten pro Auto.",
+   "coach": [
+    "Das passt gut. Du hast beide Gründe genannt und verbunden: Die Käufer wollen **Vielfalt**, und hohe **Fixkosten** verteilen sich bei großer Stückzahl auf mehr Autos, sodass die Kosten je Auto sinken.\n\nJetzt wendest du das an einem neuen Fall an und grenzt es vom Handel aufgrund unterschiedlicher Ausstattung ab.\n\n### Käse gegen Käse\n\nDie Modellländer **Alvern** und **Brisa** haben gleich viel Kapital je Erwerbsperson. In jedem Land werden im Jahr 50 000 kg Hartkäse und 50 000 kg Weichkäse gegessen. Jede Sorte verursacht im Jahr 300 000 Euro Fixkosten für einen eigenen Reifekeller, wenn ein Land sie herstellt. Die variablen Kosten betragen 6 Euro je kg.\n\nBisher stellt jedes Land beide Sorten selbst her. Nun soll Alvern nur noch Hartkäse und Brisa nur noch Weichkäse herstellen, jeweils für beide Länder.\n\n**a)** Berechne die Stückkosten je kg vor und nach der Spezialisierung. Nenne den Grund für die Veränderung.\n\n**b)** Alvern handelt mit zwei Ländern. **Comor** hat viel weniger Kapital je Erwerbsperson als Alvern. Ordne jede Zeile der Modelldaten einem der beiden Handelsmuster zu und begründe.\n\n| Partnerland | Ware | Ausfuhr Alverns in Mio. Euro | Einfuhr Alverns in Mio. Euro |\n|---|---|---|---|\n| Brisa | Käse | 0,55 | 0,50 |\n| Comor | von Hand gepflückte Blumen | 0 | 25 |\n| Comor | Melkroboter aus vollautomatischen Fabriken | 30 | 0 |\n\n**c)** Jemand sagt: „Alvern kann beide Käsesorten selbst herstellen. Dass Käse in beide Richtungen fährt, ist reine Verschwendung.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Bisher war der Transport kostenlos. Bestimme, ab welchen Transportkosten je kg eingeführter Käse nicht mehr billiger ist als Käse, den ein Land in beiden Sorten selbst herstellt. Erkläre, was das für den Handel bedeutet."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Stückkosten**\n\n- Vorher stellt jedes Land 50 000 kg je Sorte her: 300 000 € / 50 000 kg + 6 € = 6 € + 6 € = **12 € je kg**.\n- Nachher stellt ein Land 100 000 kg einer Sorte her: 300 000 € / 100 000 kg + 6 € = 3 € + 6 € = **9 € je kg**.\n\nDie Stückkosten sinken, weil sich dieselben Fixkosten auf die doppelte Menge verteilen (Größenvorteile). Die variablen Kosten bleiben gleich.\n\nProbe über beide Länder: vorher 4 Keller · 300 000 € + 200 000 kg · 6 € = 2,4 Mio. €, nachher 2 · 300 000 € + 1,2 Mio. € = 1,8 Mio. €.\n\n**b) Zuordnung**\n\n- **Brisa, Käse (0,55 / 0,50):** Handel mit ähnlichen Gütern (intraindustriell). Dieselbe Warengruppe fließt in beide Richtungen, und beide Länder sind gleich ausgestattet. Erklären lässt sich das durch Vielfalt und Größenvorteile.\n- **Comor, Blumen (0 / 25) und Melkroboter (30 / 0):** Handel aufgrund unterschiedlicher Ausstattung (interindustriell). Verschiedene Güter fließen jeweils nur in eine Richtung. Alvern hat viel Kapital und führt das kapitalintensive Gut aus (Roboter). Comor hat wenig Kapital je Erwerbsperson, also relativ viel Arbeit, und liefert das arbeitsintensive Gut (Blumen).\n\n**c) Denkfehler**\n\nDass Alvern beide Sorten herstellen *kann*, heißt nicht, dass das günstig ist. Durch die Arbeitsteilung braucht jede Sorte nur noch einen statt zwei Reifekeller. Das spart 600 000 € im Jahr, und die Menschen in beiden Ländern haben weiter beide Sorten. Verschwendet wäre eher der doppelte Keller. Das gilt, solange der Transport nicht zu teuer ist.\n\n**d) Kritische Transportkosten**\n\n9 € + t = 12 € → **t = 3 € je kg**\n\nAb 3 € ist eingeführter Käse nicht mehr billiger als selbst hergestellter in beiden Sorten (bei genau 3 € gleich teuer). Hohe Transportkosten können also die Größenvorteile aufzehren, sodass sich der Handel nicht mehr lohnt.\n\nDabei ist mir aber etwas aufgefallen: Das Land führt ja nur eine Sorte ein, die andere bekommt es für 9 € aus eigener Herstellung. Im Durchschnitt zahlt es also 9 € + t/2, und insgesamt wäre die Spezialisierung erst ab t = 6 € nicht mehr günstiger (1,8 Mio. € + 100 000 kg · t = 2,4 Mio. €). Zwischen 3 € und 6 € lohnt sie sich für die Länder zusammen noch, obwohl der eingeführte Käse allein teurer als 12 € wäre.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist alles richtig. **Nach meiner Einschätzung beherrschst du „Handel mit ähnlichen Gütern erklären“, und das Lernziel ist als gemeistert gespeichert.**\n\n- **a)** 12 € vorher und 9 € nachher stimmen, mit dem richtigen Grund. Deine Probe (2,4 gegenüber 1,8 Mio. €) bestätigt das.\n- **b)** Du hast beide Muster sauber getrennt und bei Comor sowohl die Ausstattung als auch die Richtung der Waren genutzt.\n- **c)** Du hast den Denkfehler getroffen: Selbst herstellen *können* heißt nicht günstig herstellen. Und die Auswahl bleibt erhalten.\n- **d)** 3 € je kg ist die gesuchte Grenze.\n\n**Deine Beobachtung zu d) ist stark und stimmt.** Die 3 € vergleichen nur den eingeführten Käse mit der früheren Eigenproduktion. Für beide Länder zusammen zählt auch, dass die selbst hergestellte Sorte billiger geworden ist. Deshalb lohnt sich die Spezialisierung insgesamt bis knapp unter 6 € je kg.\n\nDas gilt im Modell mit unveränderten Verbrauchsmengen. Ob der Handel zwischen 3 € und 6 € auch wirklich stattfindet, hängt von den Preisen ab: Würde jede Sorte zu ihren Kosten verkauft, wäre die eingeführte teurer als eine heimisch hergestellte für 12 €. Ein neuer heimischer Anbieter hätte dann aber nur den halben Markt für sich, solange die andere Variante ihre eigenen Käufer behält.\n\nAls Nächstes steht die Prüfungsaufgabe **„Kleidung aus Bangladesch, Maschinen aus den Niederlanden“** an. Sollen wir damit weitermachen, oder hast du noch Fragen zum Käse oder zum Handel mit ähnlichen Gütern?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9df345ce-f02b-54c6-a5a2-07e5f50065cf",
+      "savedMastery": 1,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4f439c4d-1391-5d66-b6fd-c9d00773494b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4f439c4d-1391-5d66-b6fd-c9d00773494b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 12
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Kleidung aus Bangladesch, Maschinen aus den Niederlanden**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen einmal ab. Vor der Abgabe gebe ich keine Hinweise und prüfe keine Zwischenergebnisse.\n\n---\n\n### Material 1: Deutschlands Warenhandel 2025\n\nAngaben in Milliarden Euro, vorläufig, Stand Ende 2026. Quelle: Statistisches Bundesamt, bei Maschinen auch VDMA.\n\n| Partnerland | Ware | Einfuhr nach Deutschland | Ausfuhr aus Deutschland |\n|---|---|---|---|\n| Bangladesch | alle Waren | 8,64 | 0,50 |\n| Bangladesch | Bekleidung | 7,97 | keine Angabe |\n| Niederlande | Bekleidung | 0,62 | 2,52 |\n| Niederlande | Maschinen | 3,66 | 9,03 |\n\n*Hinweis zur Statistik:* Zur Ausfuhr können auch Waren zählen, die Deutschland vorher aus einem anderen Land eingeführt hat. Wie groß dieser Teil ist, zeigt die Tabelle nicht.\n\n### Material 2: Ausstattung und Herstellung\n\nDeutschland und die Niederlande haben ähnlich viel Kapital je Erwerbsperson. Bangladesch hat je Erwerbsperson weit weniger. Nimm für den Modellvergleich an, dass beim Nähen von Bekleidung je Maschinenstunde mehr Arbeitsstunden nötig sind als bei der automatisierten Herstellung von Metallteilen.\n\n### Material 3: Verpackungsmaschinen (Modelldaten)\n\nDie Modellländer Arlen und Bregen haben gleich viel Kapital je Erwerbsperson. In jedem Land kaufen 200 Betriebe im Jahr je eine Verpackungsmaschine. Arlen baut die Varianten Kompakt und Tempo, Bregen baut die Varianten Leise und Präzise. Zuerst war die Grenze geschlossen, und jeder Betrieb kaufte im eigenen Land. Seit der Öffnung kann jeder Betrieb alle vier Varianten kaufen. Vor und nach der Öffnung werden in jedem Land alle dort angebotenen Varianten gleich oft gekauft. Jede Variante verursacht im Jahr gleich hohe Fixkosten. Die variablen Kosten betragen immer 50 000 Euro je Maschine. Der Transport kostet nichts.\n\n| | vor der Öffnung | nach der Öffnung |\n|---|---|---|\n| Varianten zur Auswahl in jedem Land | 2 | 4 |\n| Stückkosten in Euro | 90 000 | 90 000 |\n\n---\n\n### Aufgaben\n\n**A.** Berechne, wie viel Prozent der Einfuhr aus Bangladesch auf Bekleidung entfallen. Erkläre dann mit der Faktorproportionentheorie, warum die Einfuhr von Bekleidung aus Bangladesch nach Deutschland zum Modell passt. Schreib eine Wirkungskette von der Ausstattung über die Kosten bis zum Handel und nutze den Vergleich der beiden Güter aus Material 2.\n\n**B.** Eine Zeitung schreibt über Material 3: „Die Stückkosten sind gleich geblieben. Die Öffnung hat also nichts gebracht.“ Erschließe aus den Stückkosten vor der Öffnung, wie hoch die Fixkosten je Variante im Jahr sind. Berechne danach die Stückkosten für diesen Fall: Ein Land baut alle vier Varianten ohne Handel selbst und verkauft sie gleich oft an seine 200 Betriebe. Erkläre mit deinem Ergebnis, was die Öffnung den Betrieben bringt und warum die Stückkosten dabei nicht gestiegen sind.\n\n**C.** Ein Kommentar behauptet: „Deutschland verkauft den Niederlanden Maschinen für mehr Geld, als es dort für Maschinen ausgibt. Das liegt daran, dass Deutschland viel mehr Kapital je Erwerbsperson hat. Die Einfuhr niederländischer Maschinen ist überflüssig, denn Deutschland baut selbst Maschinen.“ Prüfe die genannte Ursache mit Material 2. Beurteile die Folgerung zur Einfuhr. Erkläre dazu, wie Größenvorteile und der Wunsch nach verschiedenen Varianten zu Maschinenhandel in beide Richtungen führen können. Gib an, ob die Daten zur Warengruppe „Maschinen“ zeigen, dass tatsächlich solche Varianten gehandelt werden. Nenne außerdem eine Angabe, die in Material 1 fehlt und mit der man deine Erklärung prüfen könnte.\n\n**D.** Ein anderer Kommentar sagt: „Deutschland führt Bekleidung für 2,52 Milliarden Euro in die Niederlande aus. Das beweist, dass deutsche Nähereien diese Kleidung herstellen. Damit ist die Faktorproportionentheorie für Bekleidung widerlegt.“ Prüfe zuerst, ob Material 1 diesen Beweis hergibt. Entscheide dann selbst, ob die Theorie Deutschlands Bekleidungshandel mit beiden Ländern überzeugend erklärt. Nenne dazu einen Grund aus dem Material, der für die Theorie spricht. Nenne auch einen Grund gegen sie, der bei einer Modellannahme ansetzt, die in Wirklichkeit verletzt sein kann. Begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine weitere Annahme der Theorie."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4f439c4d-1391-5d66-b6fd-c9d00773494b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Anteil und Wirkungskette**\n\n7,97 / 8,64 = 0,922, also entfallen rund **92,2 %** der Einfuhr aus Bangladesch auf Bekleidung.\n\nWirkungskette:\n- Bangladesch hat je Erwerbsperson weit weniger Kapital als Deutschland. Arbeit ist dort also relativ reichlich und Kapital knapp.\n- Deshalb ist Arbeit dort im Verhältnis zum Kapital billig.\n- Nähen braucht je Maschinenstunde mehr Arbeitsstunden als die automatisierte Herstellung von Metallteilen, ist also arbeitsintensiv.\n- Bangladesch kann Bekleidung deshalb relativ günstig herstellen und hat hier einen komparativen Vorteil. Deutschland hat ihn bei kapitalintensiven Gütern.\n- Bangladesch spezialisiert sich stärker auf Bekleidung und führt sie aus, Deutschland führt sie ein.\n\n**B. Verpackungsmaschinen**\n\nVor der Öffnung hat jedes Land 2 Varianten und 200 Käufer, also 100 Stück je Variante.\n90 000 € = F/100 + 50 000 €, also F/100 = 40 000 € und **F = 4 Mio. €** je Variante und Jahr.\n\nVier Varianten ohne Handel: 200 / 4 = 50 Stück je Variante.\n4 000 000 € / 50 + 50 000 € = **130 000 €** je Maschine.\n\nDie Zeitung liegt falsch. Die Betriebe haben nach der Öffnung 4 statt 2 Varianten zur Auswahl. Ohne Handel hätte diese Auswahl 130 000 € je Maschine gekostet, mit Handel kostet sie 90 000 €, also 40 000 € weniger.\n\nDie Stückkosten steigen nicht, weil jede Variante jetzt an beide Länder verkauft wird: 400 Käufer / 4 Varianten = 100 Stück, so viel wie vorher. Die Fixkosten verteilen sich also auf dieselbe Menge.\n\n**C. Maschinenhandel mit den Niederlanden**\n\n*Ursache:* Sie stimmt nicht. Laut Material 2 haben Deutschland und die Niederlande ähnlich viel Kapital je Erwerbsperson. Ein Ausstattungsunterschied, den es kaum gibt, kann den Überschuss (9,03 − 3,66 = 5,37 Mrd. €) nicht erklären. Woher er kommt, zeigt das Material nicht.\n\n*Folgerung:* „Überflüssig“ ist nicht richtig. Deutschland baut zwar Maschinen, aber nicht zwingend jede Variante. Die Betriebe haben unterschiedliche Anforderungen und wollen die passende Maschine. Wegen der hohen Fixkosten lohnt es sich, jede Variante nur an wenigen Orten in großer Stückzahl zu bauen und in beide Länder zu verkaufen. So fahren Maschinen in beide Richtungen, es gibt mehr Auswahl, und die Stückkosten bleiben niedrig.\n\n*Daten:* Sie zeigen nicht, dass tatsächlich solche Varianten gehandelt werden. „Maschinen“ ist eine sehr breite Warengruppe. Es könnten auch ganz verschiedene Maschinenarten oder Teile in die beiden Richtungen gehen, außerdem weitergeleitete Ware.\n\n*Fehlende Angabe:* Ein- und Ausfuhr nach einzelnen Maschinenarten (fein gegliederte Warengruppen). Wenn auch innerhalb einer Art, z. B. bei Verpackungsmaschinen, in beide Richtungen gehandelt wird, stützt das meine Erklärung.\n\n**D. Bekleidung**\n\n*Beweis:* Material 1 gibt ihn nicht her. Zur Ausfuhr können auch Waren zählen, die Deutschland vorher eingeführt hat, etwa in Bangladesch genähte Kleidung, die in die Niederlande weiterverkauft wird. Wie groß dieser Teil ist, wissen wir nicht. Die 2,52 Mrd. € beweisen also weder deutsche Näherei noch eine Widerlegung.\n\n*Grund für die Theorie:* Aus Bangladesch kommt Bekleidung für 7,97 Mrd. €, während Deutschland insgesamt nur Waren für 0,50 Mrd. € dorthin liefert. Das passt dazu, dass das arbeitsreiche Land das arbeitsintensive Gut ausführt.\n\n*Grund dagegen:* Die Theorie nimmt an, dass die Güter gleichartig (homogen) sind. Bekleidung unterscheidet sich aber nach Marke, Design und Qualität. Zwischen den ähnlich ausgestatteten Ländern Deutschland und Niederlande fließt sie in beide Richtungen (2,52 und 0,62 Mrd. €), was die Theorie allein nicht erklärt.\n\n*Entscheidung:* Für **beide** Länder zusammen erklärt die Theorie den Handel nicht überzeugend, für Bangladesch aber gut. Für diese Frage wiegt der Gegengrund schwerer, weil der Grund dafür nur den Handel mit Bangladesch betrifft und über die Niederlande nichts erklärt. Gemessen am Wert ist der Strom aus Bangladesch allerdings viel größer. Und falls die Ausfuhr in die Niederlande fast nur weitergeleitete Ware ist, verliert der Gegengrund an Gewicht, das kann ich mit dem Material nicht klären.\n\n*Weitere Annahme:* Beide Länder verwenden die gleiche Technologie (ebenso könnte man nennen: Arbeit und Kapital wandern nicht zwischen den Ländern).\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden\n\nDie Prüfungsaufgabe ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Begründung |\n|---|---|---|\n| **A** | 3 / 3 | Die Wirkungskette ist vollständig: weniger Kapital, relativ billige Arbeit, arbeitsintensives Nähen, komparativer Vorteil, Ausfuhr. Der Anteil von 92,2 % stimmt. |\n| **B** | 3 / 3 | F = 4 Mio. € und 130 000 € sind richtig. Du vergleichst bei gleicher Auswahl und erklärst die 90 000 € mit der gleichen Stückzahl je Variante. |\n| **C** | 3 / 3 | Du widerlegst die Ursache mit Material 2, erklärst den Handel in beide Richtungen, lässt offen, was die Sammelgruppe nicht zeigt, und nennst eine passende Prüfangabe. |\n| **D** | 3 / 3 | Du erkennst, dass die Ausfuhr den Herstellungsort nicht beweist, wägst zwei Gründe mit klarer Entscheidung ab und nennst eine weitere Annahme. |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **A bis C:** Deine Antworten stimmen inhaltlich mit ihr überein.\n- **D:** Die Musterlösung kommt beispielhaft zum Urteil, dass die Theorie als *erste* Erklärung überzeugt, weil die Daten für Bangladesch die vorhergesagte Richtung bestätigen. Sie lässt aber ausdrücklich auch dein Gegenurteil gelten.\n\n**Ein Tipp fürs nächste Mal:** In D stützt du dich beim Grund *für* die Theorie auch darauf, dass Deutschland nur Waren für 0,50 Mrd. € nach Bangladesch liefert. Der stärkere Beleg ist die Richtung selbst: Das arbeitsintensive Gut kommt aus dem relativ arbeitsreichen Land. Ein Ungleichgewicht der Handelswerte braucht die Theorie dafür nicht.\n\nAls Nächstes käme **„Wege zum Abbau außenwirtschaftlicher Ungleichgewichte beurteilen“**. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4f439c4d-1391-5d66-b6fd-c9d00773494b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4f439c4d-1391-5d66-b6fd-c9d00773494b",
+      "expectedStateVersion": 20,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4f439c4d-1391-5d66-b6fd-c9d00773494b",
+      "savedMastery": 1,
+      "stateVersion": 21,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 20.8
+   }
+  }
+ ]
+}

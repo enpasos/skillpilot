@@ -1,0 +1,770 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "1e75da51-6242-52bc-bdec-b4c1a39c86c1",
+ "label": "the-eu-single-market",
+ "title": "Der europäische Binnenmarkt",
+ "taskId": "9e855ef9-d93a-5bb1-90b0-cd92475d1fb8",
+ "contentSha256": "sha256:2a1a70ba07f647234519c3970c5ce14bffb580874207856e126ac0b1a3e64d81",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 233,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-233.json",
+   "finalSha256": "sha256:fc54e97b1c65a4f7d8ad7ef3edbafbc61f27ec3b3625c4d70881a98d1526c01c",
+   "sha256": "sha256:64b0ef92de05777f6052ae213e68f9f18bda705f2fd3dcff74f395f85a8dfa5e",
+   "bytes": 919822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 135,
+   "firstGoalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+   "chosenBy": "backend",
+   "startedInTurn": 134
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+     "completed": true,
+     "turn": 138,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "7f8f6648-6faa-52c5-9793-3654ef9dc36d",
+     "completed": true,
+     "turn": 142,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 139,
+   "conversation": 27,
+   "stoppedAtGoalId": "7f8f6648-6faa-52c5-9793-3654ef9dc36d",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 140,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7f8f6648-6faa-52c5-9793-3654ef9dc36d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "9e855ef9-d93a-5bb1-90b0-cd92475d1fb8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f7ebbd084ad0f03eae73c37cb5249467d4297549ae327fe0dd0a01a673a5160f",
+    "rubricRevision": "sha256:89eec8c26e8e44ef3992e944fba87b4f67460b6b589669ab9c1a4f3e7793b6c3",
+    "fingerprint": "sha256:f4264a5d7b7bcda579e71048a1f9cfbe85ea23e4a6727ba24e0d3d4c6d9b6ce4",
+    "passedAt": "2026-12-28T22:53:40.532437Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 143,
+   "taskCoverage": 1,
+   "handedInTurn": 144,
+   "evaluatedInTurn": 144,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 144,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 144,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f7ebbd084ad0f03eae73c37cb5249467d4297549ae327fe0dd0a01a673a5160f",
+    "rubricRevision": "sha256:89eec8c26e8e44ef3992e944fba87b4f67460b6b589669ab9c1a4f3e7793b6c3",
+    "fingerprint": "sha256:f4264a5d7b7bcda579e71048a1f9cfbe85ea23e4a6727ba24e0d3d4c6d9b6ce4",
+    "passedAt": "2026-12-28T22:53:40.532437Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+   "toTitle": "Vorteile und Nachteile einer Währungsunion abwägen",
+   "to": {
+    "block": "one-currency-for-many-countries",
+    "unitId": "d027d3ff-2bf4-5692-a466-96504ebe21e6"
+   },
+   "turn": 144,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 134,
+   "goalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 138,
+   "goalId": "7f8f6648-6faa-52c5-9793-3654ef9dc36d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 142,
+   "goalId": "9e855ef9-d93a-5bb1-90b0-cd92475d1fb8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 144,
+   "goalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:51:19.451Z",
+   "endedAt": "2026-12-28T22:52:13.784Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:52:14.440Z",
+   "endedAt": "2026-12-28T22:53:47.017Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9ea7d847-7425-5157-a827-ee5f8c2e8c0a": "Binnenmarktmechanismen analysieren",
+  "7f8f6648-6faa-52c5-9793-3654ef9dc36d": "Standortwettbewerb bewerten",
+  "9e855ef9-d93a-5bb1-90b0-cd92475d1fb8": "Ein Chipwerk für Haldeck oder Querin",
+  "1e93666f-a6a2-5bfe-ad07-14d8af72a8df": "Vorteile und Nachteile einer Währungsunion abwägen",
+  "4aa47afe-9e14-589d-b2dc-37d51c2f53a0": "Die Krise in Talvia und zwei Vorschläge"
+ },
+ "cost": {
+  "coachUsd": 0.4917,
+  "learnerUsd": 0.1417,
+  "totalUsd": 0.6334
+ },
+ "startedAt": "2026-12-28T22:51:19.451Z",
+ "finishedAt": "2026-12-28T22:53:47.017Z",
+ "transcript": [
+  {
+   "index": 134,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die beiden Betriebe** (alles in Millionen Lumen je Jahr)\n\n| | Einnahmen | Löhne und Material | Kreditrate | übrig |\n|---|---|---|---|---|\n| Kolibra bei 5 | 90 | 60 | 5 · 5 = 25 | **+5** |\n| Kolibra bei 8 | 90 | 60 | 5 · 8 = 40 | **−10** |\n| Paluma bei 5 | 18 · 5 = 90 | 60 | 25 | **+5** |\n| Paluma bei 8 | 18 · 8 = 144 | 60 | 40 | **+44** |\n\nDie Abwertung bringt Kolibra ins Minus (15 weniger), Paluma gewinnt 39 dazu. Kolibra verdient in Lumen, schuldet aber Dollar, deshalb wird nur die Rate teurer. Paluma verdient in Dollar, also steigen auch die Einnahmen in Lumen, und zwar stärker als die Rate.\n\nZum Dollarkurs: Die neuen Käufer zahlten mit vorhandenen Lumenguthaben. Es kam also kein neues Geld aus dem Ausland, die Lumen wechselten nur den Besitzer, und der Staat oder die Betriebe bekamen nichts. Die Fonds boten dann diese Lumen an, um Dollar zu kaufen. Die Nachfrage nach Dollar (und das Angebot an Lumen) stieg, also wurde der Dollar teurer.\n\n**B. Die beiden Banken**\n\n- **Rotfels:** Die Krise kam direkt über den Kredit an die Talvabank (40 Mio. $). Verlust: 36 − 4 = 32 Mio. $, das sind 32 / 40 = **80 %** des Kredits.\n- **Seegrund:** Sie hat der Talvabank nichts geliehen. Die Krise kam über die Angst der Geldgeber: 70 Mio. $ werden nicht verlängert.\n  1. Die anderen Banken sehen in Orvia das gleiche Muster wie in Talvia (Dollarschulden, Einnahmen in Landeswährung) und befürchten auch dort Ausfälle, obwohl bisher alle pünktlich zahlen.\n  2. Weil Seegrunds Geld nur für wenige Tage geliehen ist, will jede Bank ihres zurück, bevor die anderen es tun und nichts mehr da ist.\n- Es fehlen 70 − 40 = **30 Mio. $**. Das Eigenkapital ist noch 45, Seegrund hat also ein Zahlungsproblem und bisher keinen Verlust.\n\n**C. Die Transaktionssteuer**\n\n- Wert bei Kurs 5: 100 / 5 = 20 Mio. $. Steuer für den Verkauf: 0,2 % · 20 Mio. = **40 000 $**.\n- Wert bei Kurs 8: 100 / 8 = 12,5 Mio. $. Weniger Erlös: **7,5 Mio. $** (37,5 %).\n\nDie Behauptung überzeugt nicht. Wer 8 Lumen befürchtet, zahlt lieber 0,2 % Steuer, als 37,5 % zu verlieren. Außerdem ändert die Steuer nichts an den Ausfällen der Hotelkette und bei der Talvabank.\n\nNicht mehr gelohnt hätten sich die schnellen Geschäfte mit 0,3 % Gewinn. Bei 100 Mio. Lumen: Gewinn 0,3 Mio., Steuer beim Kauf 0,2 Mio. und beim Verkauf 0,2006 Mio., zusammen 0,4006 Mio. Das ergibt etwa 0,1 Mio. Lumen Verlust. Dadurch wäre vielleicht weniger kurzfristiges Geld ins Land geflossen, aber das heißt nicht, dass es keine Krise gegeben hätte.\n\n**D. Die Kapitalregel**\n\nDie Regel bremst bei den Verlusten der Bank:\n\n- Mit 5 %: 50 Mio. $ Eigenkapital − 90 Mio. Verlust = **−40 Mio.** Die Bank kann ihre Schulden nicht bezahlen.\n- Mit 10 %: 100 − 90 = **+10 Mio.** Die Bank bleibt zahlungsfähig, und Rotfels hätte diesen Verlust wohl nicht gehabt.\n\n(Dabei nehme ich gleich viele Kredite und den gleichen Verlust an.) Die 10 Mio. sind aber nur rund 1,1 % der restlichen 910 Mio. Kredite. Die Bank müsste neues Kapital holen oder weniger verleihen. Die Abwertung und den Abzug der Fonds verhindert die Regel nicht.\n\nKosten: Alle Betriebe mit neuen Dollarkrediten zahlen 7 statt 6 %, also 10 000 $ mehr im Jahr je 1 Mio. $ Kredit. Das trifft auch Paluma, obwohl ein teurerer Dollar für Paluma kein Problem ist. Vielleicht wird deshalb auch weniger investiert.\n\nEntscheidung: **Ja, einführen.** Der eine Prozentpunkt ist ein spürbarer, aber berechenbarer Preis. Eine Bankpleite trifft dagegen auch Sparer, andere Betriebe, Beschäftigte und ausländische Banken. Der Puffer reicht aber nur bis 100 Mio. Verlust.\n\nAusweichen: Kolibra leiht sich die Dollar direkt bei einer Bank im Ausland oder bei einer Kreditfirma, die keine Bank ist. Dann liegt das Ausfallrisiko bei diesem Kreditgeber und seinen Geldgebern. Das Wechselkursrisiko bleibt bei Kolibra, und die Krise könnte so trotzdem wieder ins Ausland getragen werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (nötig waren 10). Die Prüfung „Die Krise in Talvia und zwei Vorschläge“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Betriebe und Wechselkurs | 3/3 | Alle vier Reste stimmen. Du erklärst den Unterschied über die Währung der Einnahmen und den Kursanstieg über den Dollarkauf der Fonds. |\n| **B** Zwei Banken | 3/3 | Du trennst den direkten Verlust (80 %) klar von der Sorge der Geldgeber (30 Mio. $ fehlen), ohne Seegrund Ausfälle anzudichten. |\n| **C** Transaktionssteuer | 3/3 | 40 000 $ gegen 7,5 Mio. $ entscheidet die Frage. Auch der Vergleich mit den schnellen 0,3-%-Geschäften stimmt. |\n| **D** Kapitalregel | 3/3 | Du rechnest mit Zahlen, wägst ab, entscheidest und zeigst einen Ausweg samt Risikoträger. |\n\n**Zwei Feinheiten zur Musterlösung**, ohne Punktabzug:\n\n- **Zu C:** Du kannst den Schluss noch weiterziehen. Wenn viele Fonds trotz Steuer verkaufen und Dollar kaufen, kann der Lumen auch mit Steuer abwerten.\n- **Zu D:** Mit 10 % wäre die Talvabank nicht überschuldet gewesen. Ob sie Rotfels pünktlich hätte zahlen können, hängt aber davon ab, ob sie am Zahlungstag genug Geld zur Verfügung hat. Dein „wohl“ war also angebracht.\n\nIn D wäre auch die Gegenentscheidung mit guter Begründung voll gezählt worden: Der höhere Zins kostet auch in Jahren ohne Krise, und die Regel hält die Fonds nicht vom Abzug ab.\n\nAls Nächstes folgt **„Binnenmarktmechanismen analysieren“**. Ist es in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4aa47afe-9e14-589d-b2dc-37d51c2f53a0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4aa47afe-9e14-589d-b2dc-37d51c2f53a0",
+      "expectedStateVersion": 51,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4aa47afe-9e14-589d-b2dc-37d51c2f53a0",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 23.2
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Binnenmarktmechanismen analysieren**\n\nDie vier Freiheiten kennst du schon. Jetzt geht es darum, wann ein Staat sie einschränken darf und wem der Binnenmarkt nützt oder schadet. Wir starten mit einem Fall:\n\n> Die erfundene Firma **Sprossa** aus Estland baut Leitern und will sie auch in **Nordau** verkaufen, einem Modellland in der EU. Nordau verlangt: *„Jede Leiter muss in einem Labor in Nordau geprüft sein.“* Sprossas Leitern haben in Estland schon denselben Test bestanden.\n\n**Darf Nordau den zweiten Test verlangen?** Was meinst du, und warum?\n\nEine erste Vermutung reicht. Wenn du lieber zuerst erklärt bekommen möchtest, wie man so einen Fall prüft, sag einfach „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7f8f6648-6faa-52c5-9793-3654ef9dc36d"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Nordau darf den zweiten Test nicht einfach verlangen, weil die Leitern in Estland schon denselben Test bestanden haben und die Warenverkehrsfreiheit sonst ausgebremst wird. Eine Ausnahme ginge wohl nur, wenn es um die Sicherheit geht und der zweite Test wirklich etwas Zusätzliches bringt, was hier bei einem gleichen Test nicht so aussieht.",
+   "coach": [
+    "**Richtig, und gut begründet.** Du hast die betroffene Freiheit erkannt und gesehen, dass ein Sicherheitsgrund allein nicht reicht. Die Prüfung läuft in vier Fragen:\n\n1. **Welche Freiheit ist betroffen?** Hier der freie Warenverkehr.\n2. **Wird sie beschränkt?** Ja. Der zweite Test erschwert die Einfuhr und ist damit eine „Maßnahme gleicher Wirkung“ (Art. 34 AEUV).\n3. **Gibt es einen anerkannten Grund?** Ja, den Gesundheitsschutz (Art. 36 AEUV).\n4. **Hilft die Regel, und geht sie nicht weiter als nötig?** Hier scheitert sie: Es genügt, das Zeugnis aus Estland anzuerkennen.\n\nJetzt ein neuer Fall, in dem es um die anderen Freiheiten und um die Folgen geht.\n\n### Pflegekräfte überqueren die Grenze\n\nTalvia und Ormeria sind Modellländer in der EU. Eine Pflegekraft verdient in Talvia 3 400 Euro im Monat, in Ormeria 1 900 Euro. Jedes Jahr ziehen 300 Pflegekräfte von Ormeria nach Talvia. Talvia plant zwei Regeln für private Kliniken:\n\n- **Regel 1:** „Höchstens ein Zehntel der Stellen darf mit Staatsangehörigen anderer EU-Länder besetzt werden.“\n- **Regel 2:** „Wer Kranke pflegt, muss die Landessprache so gut können, dass er ärztliche Anweisungen sicher versteht. Das gilt für alle. Sprachzeugnisse aus jedem EU-Land zählen.“\n\n> **Art. 45 Abs. 2 AEUV:** „Sie umfasst die Abschaffung jeder auf der Staatsangehörigkeit beruhenden unterschiedlichen Behandlung der Arbeitnehmer der Mitgliedstaaten in Bezug auf Beschäftigung, Entlohnung und sonstige Arbeitsbedingungen.“\n\nMit „Sie“ ist die Freizügigkeit gemeint, also die freie Bewegung der Arbeitnehmer. Ihre Rechte nach Absatz 3 gelten „vorbehaltlich der aus Gründen der öffentlichen Ordnung, Sicherheit und Gesundheit gerechtfertigten Beschränkungen“.\n\n**a)** Ordne jedem Vorgang eine der vier Freiheiten zu:\n1. Ein Pfleger aus Ormeria tritt eine feste Stelle in Talvia an.\n2. Eine Praxis in Ormeria wertet online Röntgenbilder für eine Klinik in Talvia aus.\n3. Eine Anlegerin aus Ormeria leiht einer Klinik in Talvia Geld gegen Zinsen.\n\n**b)** Prüfe beide Regeln mit den vier Fragen.\n\n**c)** Jemand sagt: „Die Pflegekräfte verdienen in Talvia mehr. Also gewinnen alle.“ Finde den Denkfehler. Erkläre dazu die Folgen für die Pflegekräfte, die umziehen, für die Kliniken in Talvia und für die Kranken in Ormeria.\n\n**d)** Jetzt rückwärts: Ändere Regel 2 an einer Stelle so, dass sie nicht mehr gerechtfertigt ist. Begründe, woran sie dann scheitert.\n\nDu kannst alles auf einmal beantworten oder mit a) und b) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n1. Arbeitnehmerfreizügigkeit (Personen)\n2. Dienstleistungsfreiheit (die Leistung geht online über die Grenze, die Praxis bleibt in Ormeria)\n3. Kapitalverkehrsfreiheit\n\n**b) Regel 1 (höchstens ein Zehntel)**\n1. Betroffen ist die Arbeitnehmerfreizügigkeit.\n2. Sie wird beschränkt, und zwar direkt nach Staatsangehörigkeit. Das verbietet Art. 45 Abs. 2.\n3. Ich sehe keinen anerkannten Grund. Inländische Arbeitsplätze zu schützen ist keine öffentliche Ordnung, Sicherheit oder Gesundheit.\n4. Selbst wenn Talvia „Gesundheit“ sagt: Der Pass sagt nichts darüber, ob jemand gut pflegt. Die Regel hilft also nicht und ist nicht gerechtfertigt.\n\n**Regel 2 (Sprache)**\n1. Auch die Arbeitnehmerfreizügigkeit.\n2. Ja, sie wird beschränkt. Sie gilt zwar für alle, trifft aber Leute aus dem Ausland eher.\n3. Der Grund ist Gesundheitsschutz.\n4. Sie hilft, weil man Anweisungen verstehen muss, um Fehler zu vermeiden. Sie geht auch nicht zu weit, weil nur das verlangt wird, was dafür nötig ist, und Zeugnisse aus jedem EU-Land zählen. Also ist sie gerechtfertigt.\n\n**c)** Der Denkfehler ist, vom Vorteil der Umziehenden auf alle zu schließen.\n- **Umziehende:** Sie verdienen 1 500 Euro mehr im Monat (3 400 − 1 900). Sie haben aber auch Umzugskosten, sind weg von der Familie, und vielleicht ist das Leben in Talvia teurer. Trotzdem gewinnen sie wahrscheinlich, sonst würden sie nicht gehen.\n- **Kliniken in Talvia:** Sie bekommen leichter Personal und können offene Stellen besetzen. Das ist ein Vorteil.\n- **Kranke in Ormeria:** Jedes Jahr gehen 300 Pflegekräfte. Wenn nicht genug neue ausgebildet werden, wird die Versorgung schlechter. Sie verlieren also.\n\nAußerdem könnten die Pflegekräfte, die schon in Talvia sind, verlieren, weil die Löhne dort langsamer steigen.\n\n**d)** Ich ändere den letzten Satz: „Es zählen nur Sprachzeugnisse aus Talvia.“ Der Gesundheitsschutz bleibt als Grund, und die Regel hilft auch noch. Sie scheitert aber an der Erforderlichkeit, weil ein gleichwertiges Zeugnis aus einem anderen EU-Land das Ziel genauso erreicht. Das ist wie bei den Leitern mit dem zweiten Test.",
+   "coach": [
+    "**Sehr gut, a) bis d) stimmen.** Besonders stark ist d): Du hast genau eine Stelle geändert und sauber gezeigt, dass die Regel erst an der Erforderlichkeit scheitert. Für b) Regel 2 gibt es noch einen Fachbegriff: Eine Regel, die für alle gilt, aber Ausländer eher trifft, heißt **mittelbare Diskriminierung**.\n\nEines fehlt noch: was der Binnenmarkt für **Käufer** bringt und welcher Konflikt dabei entstehen kann. Dafür zurück zu den Leitern:\n\n> Nordau streicht die zweite Prüfung. Sprossa verkauft seine Leitern nun auch dort. Bisher gab es in Nordau vor allem einen heimischen Leiterbauer.\n\n**Was ändert sich für die Käufer, für den Leiterbauer in Nordau und für seine Beschäftigten? Und wo liegt der Konflikt zwischen ihnen?**\n\nErkläre jeweils kurz, *warum* es zu der Folge kommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Käufer:** Sie können jetzt zwischen mindestens zwei Anbietern wählen. Durch den Wettbewerb dürften die Preise sinken oder die Qualität und der Service besser werden, weil keiner mehr so leicht Kunden verlangen kann, was er will. Dass Sprossa günstiger wird, liegt auch daran, dass die Kosten für den zweiten Test wegfallen.\n\n**Leiterbauer in Nordau:** Er bekommt Konkurrenz und verliert wahrscheinlich Marktanteile und Gewinn, weil ein Teil der Kunden zu Sprossa wechselt. Er muss billiger oder besser werden. Er hat aber auch eine Chance, weil er selbst leichter in andere EU-Länder verkaufen kann, ohne doppelt prüfen zu lassen (wenn sein Test dort anerkannt wird).\n\n**Beschäftigte:** Wenn er weniger verkauft, könnten Stellen wegfallen oder die Löhne unter Druck geraten, weil er Kosten sparen muss. Schafft er es, mehr zu exportieren, könnte es auch gut für sie ausgehen. Als Käufer profitieren sie selbst von niedrigeren Preisen.\n\n**Konflikt:** Die Käufer wollen günstige Leitern und Auswahl, der Leiterbauer und seine Beschäftigten wollen Umsatz und sichere Arbeitsplätze. Der Vorteil verteilt sich auf viele Käufer und ist für jeden eher klein (man kauft nicht oft eine Leiter). Der Nachteil trifft wenige, aber dafür hart. Deshalb könnten diese Druck machen, die zweite Prüfung wieder einzuführen, obwohl das nach den vier Fragen nicht gerechtfertigt wäre. Besser wäre, den Betroffenen anders zu helfen, zum Beispiel mit Umschulungen.",
+   "coach": [
+    "**Das Lernziel „Binnenmarktmechanismen analysieren“ hast du aus meiner Sicht erreicht, und es ist gespeichert.**\n\n- **Vier Freiheiten:** Du hast die Fälle richtig zugeordnet, auch die online erbrachte Dienstleistung.\n- **Schranken:** Bei den Leitern, der Quote und den Sprachregeln hast du Grund und Erforderlichkeit sauber geprüft.\n- **Vorteile und Konflikte:** Du hast gut erklärt, dass sich der Nutzen auf viele Käufer verteilt, während der Nachteil wenige hart trifft.\n\nEine kleine Feinheit zum letzten Punkt: Dass dein Leiterbauer leichter exportieren kann, liegt nicht daran, dass Nordau seine Regel streicht. Es liegt daran, dass auch die anderen EU-Länder gleichwertige Nachweise anerkennen müssen. Deine Einschränkung „wenn sein Test dort anerkannt wird“ trifft also genau den Punkt.\n\nAls Nächstes kommt **„Standortwettbewerb bewerten“**: Wie attraktiv sind Länder und Regionen für Unternehmen, und was sollte die Politik dafür tun?\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zum Binnenmarkt?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f8f6648-6faa-52c5-9793-3654ef9dc36d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f8f6648-6faa-52c5-9793-3654ef9dc36d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, für heute ist Schluss. Dein Erfolg beim Binnenmarkt ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f8f6648-6faa-52c5-9793-3654ef9dc36d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Standortwettbewerb bewerten\n\nEs geht darum, warum ein Unternehmen lieber hierhin als dorthin geht, und was die Politik dafür tun sollte.\n\n**Ein Beispiel zum Einstieg:** Der erfundene Hersteller Tepiro will ein Werk für Wärmepumpen mit 500 Stellen bauen. Die schweren Pumpen müssen danach verschickt werden. Zwei Modellländer in der EU werben um ihn:\n\n| Modelldaten | Lorania | Merovia |\n|---|---|---|\n| Arbeitskosten je Stunde | 40 Euro | 24 Euro |\n| Pumpenteile je Arbeitsstunde | 4 | 2 |\n| Steuer auf Gewinne | 30 % | 20 % |\n| Güterbahnhof am Werk | ja | nein |\n\n**Welches Land würdest du Tepiro empfehlen, und warum?** Eine erste Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst an diesem Beispiel.\n\nFalls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast. Dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7f8f6648-6faa-52c5-9793-3654ef9dc36d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1e93666f-a6a2-5bfe-ad07-14d8af72a8df"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f8f6648-6faa-52c5-9793-3654ef9dc36d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung ist Lorania: Die Stunde kostet zwar 40 statt 24 Euro, aber bei 4 statt 2 Teilen pro Stunde sind die Arbeitskosten je Teil nur 10 statt 12 Euro. Außerdem ist der Güterbahnhof für die schweren Pumpen wichtig, auch wenn die Gewinnsteuer mit 30 % höher ist als in Merovia.",
+   "coach": [
+    "**Das ist richtig und gut begründet.** Du hast nicht beim Stundenlohn aufgehört, sondern die Arbeitskosten je Teil verglichen. Du hast auch abgewogen: Die höhere Steuer spricht gegen Lorania, Stückkosten und Bahn wiegen für die schweren Pumpen aber mehr.\n\nJetzt kommt ein neuer Fall, in dem es auch um Regionen und politische Maßnahmen geht.\n\n### Cadria will die Steuer senken\n\n**Material: Vier Regionen in Polen**\n\n| Region | Schwerpunkt | Angaben zur Lage |\n|---|---|---|\n| Warschau | Banken, Firmenzentralen | Hauptstadt, viele Hochschulen |\n| Oberschlesien | früher vor allem Kohle und Stahl, heute auch Autoteile | lange Erfahrung mit Industrie, Straßen und Schienen nach Westen |\n| Danzig und Gdingen | Häfen, Handel | an der Ostsee |\n| Nordosten | Milchwirtschaft | viel Grünland, wenige große Städte |\n\n**Material: Modellland Cadria**\n\nDie Unternehmen in Cadria machen zusammen 8 Milliarden Euro Gewinn im Jahr. Darauf zahlen sie 20 % Steuer. Auch das Nachbarland Norvia verlangt 20 %. Cadria will die Steuer auf 16 % senken, um Unternehmen anzuziehen.\n\n**a)** Erkläre für zwei Regionen Polens, warum der Schwerpunkt gerade dort liegt. Verbinde dann alle vier Regionen in zwei bis drei Sätzen zu einem Länderprofil.\n\n**b)** Berechne, wie viel Steuer Cadria vor und nach der Senkung einnimmt, wenn die Gewinne gleich bleiben. Rechne dann rückwärts: Wie hoch müssten die Gewinne sein, damit Cadria bei 16 % so viel einnimmt wie vorher?\n\n**c)** Der Finanzminister sagt: „Danach sind wir billiger als Norvia. Also bleiben wir auf Dauer der attraktivere Standort.“ Finde den Denkfehler.\n\n**d)** Cadria könnte die Steuer auch lassen, wie sie ist, und jedes Jahr 320 Millionen Euro mehr für Berufsschulen und Schienen ausgeben. Beurteile, welcher Weg besser ist. Nenne für jeden Weg einen Grund, wäge ab und nenne einen Einwand gegen dein Urteil.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7f8f6648-6faa-52c5-9793-3654ef9dc36d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zwei Regionen:**\n- **Danzig und Gdingen:** Die Häfen liegen an der Ostsee. Waren kommen dort per Schiff an und gehen wieder raus, deshalb sammelt sich dort der Handel.\n- **Oberschlesien:** Wegen der Kohlevorkommen sind dort früh Bergbau und Stahl entstanden. Die Erfahrung mit Industrie und die Verkehrswege nach Westen passen heute gut zu Autoteilen, auch für Lieferungen z. B. nach Deutschland.\n\n**Länderprofil:** Polen hat regional sehr unterschiedliche Schwerpunkte: Dienstleistungen und Firmenzentralen in Warschau, Industrie in Oberschlesien, Häfen und Handel an der Ostsee und Milchwirtschaft im Nordosten. Das Land ist also breit aufgestellt, aber die Regionen haben vermutlich nicht alle die gleichen Chancen, weil im Nordosten große Städte fehlen.\n\n**b)**\n- Vorher: 8 Mrd. € × 0,20 = 1,6 Mrd. €\n- Nachher: 8 Mrd. € × 0,16 = 1,28 Mrd. €, also 320 Mio. € weniger\n- Rückwärts: 1,6 Mrd. € / 0,16 = 10 Mrd. € Gewinn\n\nDie Gewinne müssten um 2 Mrd. € steigen, das sind 25 %. Probe: 10 × 0,16 = 1,6.\n\n**c)** Der Minister tut so, als ob Norvia nichts macht. Norvia kann seine Steuer auch auf 16 % oder tiefer senken, dann ist der Vorteil weg und beide nehmen weniger ein. Außerdem ist die Steuer nur ein Standortfaktor. Fachkräfte, Verkehr und Stückkosten zählen auch, \"billiger\" heißt also nicht automatisch attraktiver.\n\n**d)**\n- **Für die Steuersenkung:** Sie wirkt schnell als Signal, und Unternehmen behalten mehr Gewinn, was neue Firmen anlocken kann.\n- **Für Berufsschulen und Schienen:** Fachkräfte und gute Verkehrswege kann Norvia nicht so schnell nachmachen wie einen Steuersatz.\n\n**Mein Urteil:** Ich würde das Geld in Berufsschulen und Schienen stecken. Die Senkung kostet sicher 320 Mio. € im Jahr, aber dass die Gewinne um 25 % steigen, ist sehr unsicher.\n\n**Einwand:** Schulen und Schienen wirken erst nach vielen Jahren. Bis dahin könnten Unternehmen schon woanders gebaut haben. Wenn Cadria bereits gute Fachkräfte und Schienen hat und vor allem die Steuer abschreckt, wäre die Senkung vielleicht besser.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel „Standortwettbewerb bewerten“ ist damit erreicht und gespeichert.**\n\n- **a)** Du hast beide Schwerpunkte mit Gründen erklärt und alle vier Regionen zu einem Länderprofil verbunden.\n- **b)** Alle Rechnungen stimmen, auch die Rückwärtsrechnung mit Probe.\n- **c)** Du hast den Denkfehler erkannt: Norvia kann nachziehen, und die Steuer ist nur ein Standortfaktor.\n- **d)** Du hast beide Wege abgewogen, dich klar entschieden und einen echten Einwand genannt. Gut ist auch, dass du sagst, unter welcher Bedingung die Senkung besser wäre.\n\n**Ein Tipp zum Schärfen bei d):** Die 320 Millionen Euro sind genau der Betrag, den die Senkung bei gleichen Gewinnen kostet. Beide Wege sind also zunächst gleich teuer. Wenn du das dazusagst, wird klar, dass du sie bei gleichem Preis nach ihrer Wirkung vergleichst.\n\nAls Nächstes ist die Prüfungsaufgabe **„Ein Chipwerk für Haldeck oder Querin“** dran (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab, die Rückmeldung kommt danach.\n\n**Möchtest du jetzt damit anfangen, oder hast du vorher noch Fragen zum Standortwettbewerb?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7f8f6648-6faa-52c5-9793-3654ef9dc36d",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7f8f6648-6faa-52c5-9793-3654ef9dc36d",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9e855ef9-d93a-5bb1-90b0-cd92475d1fb8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e855ef9-d93a-5bb1-90b0-cd92475d1fb8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Chipwerk für Haldeck oder Querin\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab, schriftlich oder gesprochen.\n\n---\n\n**Alle Länder, Regionen, Firmen und Zahlen sind erfunden.**\n\n### Material: Das Werk\nBelmora und Vestria sind Modellländer in der EU. Das Unternehmen Silvaro stellt Chips her. Sie entstehen auf runden Scheiben aus Silizium. Für ein neues Werk mit 1 000 Stellen kamen zwei Regionen infrage.\n\n| | Haldeck in Belmora | Querin in Vestria |\n|---|---|---|\n| Arbeitskosten je Stunde | 48 Euro | 30 Euro |\n| Arbeitsstunden je Scheibe | 4 | 6 |\n| Stromkosten je Scheibe | 38 Euro | 80 Euro |\n| Dauer bis zur Baugenehmigung | 3 Jahre | 1 Jahr |\n| Fachkräfte für Chips in der Region | 4 000 | 500 |\n| letztes Angebot des Staates als Zuschuss | 150 Millionen Euro | 250 Millionen Euro |\n\nAlle übrigen Kosten je Scheibe sind in beiden Regionen gleich. Beide Staaten haben ihre Angebote mehrmals erhöht. Silvaro hat sich für Querin entschieden. Vestria zahlt den angebotenen Zuschuss, und die Europäische Kommission hat ihn genehmigt.\n\n### Material: Die Wartungsregel\nIn Chipwerken fließen giftige Gase durch Leitungen. Vestria plant die Regel: „Firmen aus anderen EU-Ländern dürfen solche Leitungen nur warten, wenn sie in Vestria ein eigenes Büro haben.“ Das diene dem Schutz der Gesundheit. Die Firma Ventaro aus Haldeck will die Leitungen in Querin zwei Wochen im Jahr warten. Ein Büro in Vestria hat sie nicht. Ihre Beschäftigten haben denselben Sicherheitskurs bestanden, den Vestria von eigenen Firmen verlangt.\n\n- **Artikel 56 AEUV:** „Die Beschränkungen des freien Dienstleistungsverkehrs innerhalb der Union für Angehörige der Mitgliedstaaten, die in einem anderen Mitgliedstaat als demjenigen des Leistungsempfängers ansässig sind, sind […] verboten.“\n- **Artikel 52 AEUV, vereinfacht:** Sonderregeln für Ausländer bleiben möglich, wenn sie aus Gründen der öffentlichen Ordnung, Sicherheit oder Gesundheit gerechtfertigt sind. Nach Artikel 62 gilt das auch für Dienstleistungen.\n\n### Material: Die beiden Regionen\nIn Querin ist kaum eine Fachkraft arbeitslos. Der Maschinenbauer Tervo zahlt dort seinen Elektronikern 20 Euro Lohn je Stunde. Silvaro bietet ihnen 24 Euro. In Haldeck bleiben bestellte Heizungen oft monatelang im Werk, weil den Herstellern die Chips für die Steuerung fehlen. Silvaro plant, passende Chips nach Haldeck zu liefern.\n\n### Material: Das Abkommen\nEin Rat von Fachleuten schlägt vor: Belmora und Vestria sollen vereinbaren, dass künftig keines der beiden Länder mehr Zuschüsse für Chipwerke zahlt. Geld für Ausbildung, Stromnetze und schnellere Ämter bleibt erlaubt. Ein Staat außerhalb der EU wirbt ebenfalls mit hohen Zuschüssen um Chipwerke. In Südbelmora, einer anderen Region von Belmora, ist die Arbeitslosigkeit hoch. Dort hofft man, mit einem Zuschuss selbst ein Werk zu bekommen.\n\n---\n\n## Aufgaben\n\n**A.** Prüfe mit Artikel 56 und Artikel 52, ob Vestria die Wartungsregel auf Ventaro anwenden darf. Begründe jeden Schritt mit Angaben aus dem Material. Schlage eine mildere Regel vor, die ebenso gut schützt. Ordne außerdem zwei weiteren Vorgängen je eine der vier Freiheiten zu: Eine Ingenieurin aus Haldeck tritt eine feste Stelle im Werk in Querin an. Eine Bank aus Belmora leiht Geld an die Firma in Querin, die Silvaro für das Werk gegründet hat.\n\n**B.** Jemand sagt: „Silvaro geht nach Querin, weil eine Arbeitsstunde dort weniger kostet. Deshalb ist auch die Herstellung einer Scheibe dort billiger.“ Prüfe diese Aussage. Berechne dazu für beide Regionen, was Arbeit und Strom je Scheibe zusammen kosten, und erkläre das Ergebnis. Erschließe dann aus der Tabelle einen Standortfaktor, der die Wahl von Querin erklären kann. Begründe, warum Silvaro ihn hoch gewichten könnte. Berechne außerdem, bei welchen Stromkosten je Scheibe in Querin eine Scheibe in beiden Regionen gleich viel kosten würde. Alle anderen Angaben bleiben dabei gleich.\n\n**C.** Ein Bürger aus Haldeck sagt: „In Querin gewinnen jetzt alle, und bei uns in Haldeck gewinnt niemand.“ Beurteile diese Behauptung mit zwei Wirkungsketten. Erkläre für Querin, wie ein Stellenwechsel den Elektronikern nützen und Tervo schaden kann. Erkläre für Haldeck, wie die geplanten Chiplieferungen über die Heizungshersteller auch den Käufern der Heizungen nützen können. Nenne außerdem die Freiheit des Binnenmarkts, die diese Lieferungen ermöglicht.\n\n**D.** Beurteile, ob Belmora dem Abkommen zustimmen soll. Stelle einen Grund dafür und einen Grund dagegen einander gegenüber. Nenne zu jedem Grund das Kriterium, nach dem du urteilst, und stütze ihn auf das Material. Entscheide dann und begründe, welcher Grund schwerer wiegt. Berechne außerdem, wie viel Zuschuss Vestria je Stelle zahlt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9e855ef9-d93a-5bb1-90b0-cd92475d1fb8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.8,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wartungsregel**\n\n*1. Gilt Art. 56?* Ventaro sitzt in Haldeck, also in Belmora, und will in Vestria für kurze Zeit (zwei Wochen im Jahr) eine Dienstleistung erbringen. Das fällt unter die Dienstleistungsfreiheit.\n\n*2. Ist es eine Beschränkung?* Ja. Die Regel trifft Firmen aus anderen EU-Ländern, und ein eigenes Büro nur für zwei Wochen Arbeit kostet viel Geld. Nach Art. 56 ist das grundsätzlich verboten.\n\n*3. Ausnahme nach Art. 52 (über Art. 62)?* Der Gesundheitsschutz ist wegen der giftigen Gase ein zulässiger Grund. Die Regel muss aber auch geeignet und erforderlich sein. Ein Büro macht die Arbeit an den Leitungen nicht sicherer, und Ventaros Beschäftigte haben denselben Sicherheitskurs wie die von Firmen aus Vestria. Die Regel geht also weiter als nötig.\n\n**Ergebnis:** Vestria darf die Büropflicht nicht auf Ventaro anwenden.\n\n**Mildere Regel:** Jede Firma muss den Sicherheitskurs nachweisen, den Einsatz vorher anmelden und während der Arbeiten eine Ansprechperson vor Ort mit Notfallnummer haben.\n\n**Weitere Vorgänge:**\n- Ingenieurin mit fester Stelle in Querin: Personenfreiheit (Arbeitnehmerfreizügigkeit)\n- Kredit der Bank aus Belmora: freier Kapitalverkehr\n\n**B. Kosten je Scheibe**\n\n| | Haldeck | Querin |\n|---|---|---|\n| Arbeit | 4 × 48 = 192 € | 6 × 30 = 180 € |\n| Strom | 38 € | 80 € |\n| Summe | 230 € | 260 € |\n\nDie Aussage stimmt nicht. Die Stunde ist in Querin zwar 18 € billiger, man braucht aber 6 statt 4 Stunden. Bei der Arbeit spart Querin deshalb nur 12 € je Scheibe. Der Strom kostet dort 42 € mehr. Insgesamt ist eine Scheibe in Querin 30 € teurer, weil die übrigen Kosten gleich sind.\n\n**Standortfaktor:** die Dauer bis zur Baugenehmigung, 1 statt 3 Jahre. Silvaro kann zwei Jahre früher produzieren und verkaufen. Chips werden gerade gebraucht und die Technik veraltet schnell, wer früher liefert, kann sich also Kunden sichern. Auch der um 100 Mio. € höhere Zuschuss spricht für Querin.\n\n**Gleiche Kosten:** 180 € + Strom = 230 €, also Strom = 50 € je Scheibe. Probe: 180 + 50 = 230.\n\n**C. „In Querin gewinnen alle, in Haldeck niemand“**\n\n**Querin:** Silvaro bietet 24 statt 20 € → Elektroniker wechseln → sie verdienen 4 € mehr je Stunde (20 %). Gleichzeitig verliert Tervo Leute → weil kaum eine Fachkraft arbeitslos ist, findet Tervo schwer Ersatz → Tervo muss mehr Lohn zahlen oder kann weniger Aufträge annehmen. Also gewinnen dort nicht alle.\n\n**Haldeck:** Silvaro liefert Chips nach Haldeck → den Heizungsherstellern fehlen keine Steuerungen mehr → sie können fertig bauen und ausliefern → die Käufer bekommen ihre Heizung früher. Möglich ist das durch den freien Warenverkehr.\n\n**Urteil:** Die Behauptung ist falsch bzw. viel zu pauschal. Die Einschränkung ist, dass die Lieferungen erst geplant sind. Der Vorteil für Haldeck tritt nur ein, wenn sie wirklich kommen und die Chips passen.\n\n**D. Abkommen**\n\n**Dafür (Kriterium: sparsamer Umgang mit Steuergeld):** Beide Staaten haben ihre Angebote mehrmals erhöht. Bei einem solchen Wettlauf bekommt die Firma immer mehr Geld, das dann für Ausbildung oder Netze fehlt.\n\nZuschuss je Stelle: 250 000 000 € / 1 000 = **250 000 € je Stelle**.\n\n**Dagegen (Kriterium: Versorgungssicherheit mit Chips in der EU):** Ein Staat außerhalb der EU wirbt ebenfalls mit hohen Zuschüssen und ist an das Abkommen nicht gebunden. Verzichten Belmora und Vestria, könnten neue Werke dorthin gehen. Schon jetzt fehlen in Haldeck Chips für die Heizungen.\n\n**Entscheidung:** Belmora soll dem Abkommen in dieser Form **nicht** zustimmen. Der zweite Grund wiegt für mich schwerer: Ein Werk, das außerhalb der EU entsteht, ist für viele Jahre weg, und die Abhängigkeit bei Chips trifft auch andere Branchen. Die Kosten des Wettlaufs sind aber ein echtes Problem. Besser wäre deshalb eine gemeinsame Obergrenze für Zuschüsse statt eines völligen Verbots. Mein Urteil würde sich ändern, wenn Firmen ihren Standort vor allem nach Ausbildung, Strom und Ämtern wählen und kaum nach Zuschüssen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung ist damit als erreicht gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Wartungsregel** | 3 / 3 | Du hast Schritt für Schritt geprüft: Dienstleistung, Beschränkung, Gesundheit als Grund, Büropflicht zu weitgehend. Deine mildere Regel passt, und beide Freiheiten sind richtig zugeordnet. |\n| **B. Kosten je Scheibe** | 3 / 3 | 230 € gegen 260 € widerlegt die Aussage. Du hast erklärt, warum, einen Standortfaktor begründet und die 50 € richtig berechnet. |\n| **C. Gewinner und Verlierer** | 3 / 3 | Beide Wirkungsketten sind vollständig, der freie Warenverkehr stimmt. Gut ist der Vorbehalt, dass die Lieferungen erst geplant sind. |\n| **D. Abkommen** | 3 / 3 | Zwei Gründe mit Kriterium, eine klare Gewichtung und 250 000 € je Stelle. Du sagst auch, wann sich dein Urteil ändern würde. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Sie hält wie du die schnellere Genehmigung und den höheren Zuschuss für mögliche Gründe. Sie betont, dass die Tabelle nicht zeigt, welcher den Ausschlag gab. Dein Argument, dass die Chiptechnik schnell veraltet, ist eine eigene Annahme. Kennzeichne so etwas am besten als Vermutung.\n- **D:** Sie nennt als Gegengrund vor allem die Gerechtigkeit gegenüber Südbelmora, wo ein Zuschuss Arbeitsplätze bringen könnte. Diesen Punkt hättest du zusätzlich nutzen können. Ihr Beispielurteil ist Zustimmung, deine Ablehnung ist aber genauso gültig.\n\nAls Nächstes käme **„Vorteile und Nachteile einer Währungsunion abwägen“**.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "9e855ef9-d93a-5bb1-90b0-cd92475d1fb8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9e855ef9-d93a-5bb1-90b0-cd92475d1fb8",
+      "expectedStateVersion": 54,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9e855ef9-d93a-5bb1-90b0-cd92475d1fb8",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1e93666f-a6a2-5bfe-ad07-14d8af72a8df",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 19.7
+   }
+  }
+ ]
+}

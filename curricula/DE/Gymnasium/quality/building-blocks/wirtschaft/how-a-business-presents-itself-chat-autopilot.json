@@ -1,0 +1,672 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "857b5d4a-0f1d-555b-8e44-cc0867ee4646",
+ "label": "how-a-business-presents-itself",
+ "title": "Wie sich ein Unternehmen zeigt",
+ "taskId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+ "contentSha256": "sha256:f8673631fc7f6566cebb694b3712bd386776d2df23fbbb3c5692b772bcd4a40b",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 205,
+  "conversations": 36,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/autopilot/walk-autopilot-transcript-205.json",
+   "finalSha256": "sha256:5d170597e5eb3f148351a9b0d1d712b6d73464e38a9ca74b427333f94e7f6a76",
+   "sha256": "sha256:1e1533f23d843219b3c5c4cd4c1e22b74f517dae6ce2ee5a7f959c4a1fea6080",
+   "bytes": 716528,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 62,
+   "firstGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+   "chosenBy": "backend",
+   "startedInTurn": 61
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+     "completed": true,
+     "turn": 67,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 64,
+   "conversation": 13,
+   "stoppedAtGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 65,
+   "newLearningSession": true,
+   "resumedAtGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:158eae388286bede548e3bd7874e3a9ed20a455a9062a1eb9b753e08921e0341",
+    "rubricRevision": "sha256:edfbf96901e2b4711cf552a49b7c51da9470802f707096119bc950da3ab4b529",
+    "fingerprint": "sha256:a0519ad93c07488d6d49d0b1c0a0c970ad74aa2c2ae9400eee197221b24fbe0c",
+    "passedAt": "2026-12-28T21:31:34.396039Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 68,
+   "taskCoverage": 1,
+   "handedInTurn": 69,
+   "evaluatedInTurn": 69,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 69,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 69,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:158eae388286bede548e3bd7874e3a9ed20a455a9062a1eb9b753e08921e0341",
+    "rubricRevision": "sha256:edfbf96901e2b4711cf552a49b7c51da9470802f707096119bc950da3ab4b529",
+    "fingerprint": "sha256:a0519ad93c07488d6d49d0b1c0a0c970ad74aa2c2ae9400eee197221b24fbe0c",
+    "passedAt": "2026-12-28T21:31:34.396039Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+   "toTitle": "Standorte für einen Betrieb vergleichen",
+   "to": {
+    "block": "choosing-a-business-location",
+    "unitId": "a23d62fb-00e4-58b3-a785-c789bdd28def"
+   },
+   "turn": 69,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 61,
+   "goalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 67,
+   "goalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 69,
+   "goalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:30:01.124Z",
+   "endedAt": "2026-12-28T21:30:23.178Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:30:23.762Z",
+   "endedAt": "2026-12-28T21:31:40.045Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "860ead33-2b4c-5513-8a38-b291dc387f3a": "Die Wirkung einer Unternehmenspräsentation erklären",
+  "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6": "Ein Gartenbaubetrieb, zwei Auftritte",
+  "82612f0e-cbff-5f77-a39f-92719fdfaa09": "Standorte für einen Betrieb vergleichen",
+  "c593f0c8-b605-5217-b3ad-079132248897": "Die Wäscherei Weißwind will nachts arbeiten"
+ },
+ "cost": {
+  "coachUsd": 0.4194,
+  "learnerUsd": 0.093,
+  "totalUsd": 0.5124
+ },
+ "startedAt": "2026-12-28T21:30:01.124Z",
+ "finishedAt": "2026-12-28T21:31:40.045Z",
+ "transcript": [
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n\n| Satz | Art des Ziels | Warum |\n|---|---|---|\n| 1 | wirtschaftlich | Es geht um Gewinn und neue Maschinen. |\n| 2 | sozial | Es geht um die Gesundheit der Beschäftigten. |\n| 3 | ökologisch | Es geht um Erdgas und Klima. |\n| 4 | sozial | Es geht darum, dass die Menschen im Betrieb gut leben können. |\n\nSatz 1 und Satz 4 gehören nicht zur selben Art, obwohl es bei beiden um Geld geht. Entscheidend ist, wozu das Geld dienen soll: In Satz 1 geht es um den Erfolg des Betriebs, in Satz 4 um das Leben der Beschäftigten.\n\n**Gewinn:** 30 000 € − 15 000 € − 8 000 € − 1 000 € = **6 000 €**. Der Gewinn **steigt um 6 000 € im Monat**. Die 10 · 200 € = 2 000 € sind schon in den Löhnen enthalten, deshalb ziehe ich sie nicht nochmal ab.\nProbe: Die Kosten steigen um 24 000 €, und 30 000 − 24 000 = 6 000.\n\n**B.**\n**Erste Monate bei Weißwind:** Wenn der Plan so eintritt, steigt der Gewinn, weil die Maschinen länger genutzt werden und die zusätzlichen Einnahmen höher sind als die zusätzlichen Kosten. Die Gesundheit kann leiden, weil manche nach der Nachtarbeit schlecht schlafen. Die beiden Ziele behindern sich hier also (Zielkonflikt).\n\n**Schaumkrone:** Der Gewinn im letzten Monat war niedriger als vor der Nachtarbeit und damit auch niedriger als in den ersten Monaten, denn da lag er über dem früheren Wert. Die Einnahmen und die Kosten für Energie, Wasser und Waschmittel blieben gleich. Also müssen die **übrigen Kosten zusammen** gestiegen sein, zum Beispiel Löhne, Miete, Reparaturen oder Kosten für neues Personal. Welcher Posten es war, steht nicht da.\n\n**Mögliche Erklärung:** 7 von 12 haben gekündigt. Dann muss man neue Leute suchen und einarbeiten, und vielleicht machen andere teure Überstunden. Das ist aber nur eine Vermutung und nicht bewiesen. 12 − 7 = **5 der ursprünglich Eingeteilten haben nicht gekündigt**.\n\n**Auf Dauer:** Weniger Belastung (z. B. weniger Nächte am Stück und genug freie Zeit) → die Beschäftigten bleiben gesünder → weniger kündigen → weniger Kosten für Suche und Einarbeitung → das hilft dem Gewinn. Dann könnten sich die Ziele auch fördern.\n\n**C.**\n- **Eigentümerin:** Ihr sind Gewinn und die Zukunft des Betriebs wichtig. Es kommen 6 000 € Gewinn im Monat dazu und ein neuer Kunde. Sie ist wahrscheinlich **dafür**.\n- **Beschäftigte Person mit Nachtarbeit:** Ihr sind ein gutes Einkommen und die Gesundheit wichtig. Vorteil: 200 € mehr Lohn im Monat. Nachteil: Sie muss abwechselnd nachts arbeiten und schläft vielleicht schlecht. Sie ist wahrscheinlich **skeptisch**, vor allem wenn sie früher schon Schlafprobleme hatte. Wenn sie das Geld dringend braucht, kann sie auch dafür sein.\n- **Nachbar:** Ihm ist Ruhe in der Nacht wichtig. Die Maschinen laufen nachts hinter der Wand, aber jede Nacht fahren Lieferwagen. Er ist wahrscheinlich **dagegen**.\n\n**Behauptung der Eigentümerin:** Sie ist falsch. Alle können die Zahlen richtig verstehen und trotzdem verschieden urteilen, weil ihnen Verschiedenes wichtig ist. Außerdem stehen Schlaf und Lärm gar nicht in der Gewinnrechnung. Ein Nachbar kann die 6 000 € verstehen und trotzdem dagegen sein.\n\n**D.**\n**Wand:** Sie hält den Lärm der Maschinen ab, aber nicht den Lärm der Lieferwagen. An den Emissionen ändert sie nichts. Durch die zusätzliche Wäsche wird mehr Erdgas verbrannt, also steigen die Emissionen. Die Aussage stimmt deshalb nur zum Teil: beim Maschinenlärm ja, bei der „Umwelt“ insgesamt nicht.\n\n**Meine Entscheidung:** Weißwind soll den Plan **nicht genau so** umsetzen.\n- Dafür spricht: Ein Krankenhaus, das sonst keine Wäscherei in der Nähe findet, wird versorgt, und es entstehen 8 neue Stellen.\n- Dagegen spricht: 10 Beschäftigte müssen nachts arbeiten, obwohl einige davon schon schlecht schlafen konnten, und 60 Nachbarn hören jede Nacht die Lieferwagen.\n\nFür den Plan **in dieser Form** wiegt für mich die schädliche Folge schwerer. Sie trifft die Menschen jede Nacht und kann ihre Gesundheit schädigen, und Schaumkrone zeigt, dass es auch für den Betrieb schiefgehen kann. Die Versorgung des Krankenhauses ist aber wichtig, deshalb würde ich den Plan ändern statt ganz streichen.\n\n**Änderung:** Die Lieferwagen fahren nur am Tag. Die Wäsche wird nachts gewaschen und erst morgens abgeholt und ausgeliefert. Das hilft den Nachbarn. Zusätzlich sollten möglichst nur Freiwillige nachts arbeiten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Nach meiner Einschätzung hast du die Prüfung gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Alle vier Sätze sind richtig zugeordnet. Du erklärst, dass der Zweck des Geldes zählt, und die 6 000 € mehr Gewinn stimmen. |\n| **B** | 3 / 3 | Du erkennst den Zielkonflikt und schließt richtig, dass Schaumkrones übrige Kosten zusammen gestiegen sind. Den Weg von weniger Belastung zu mehr Gewinn zeigst du klar, und 5 ist korrekt. |\n| **C** | 3 / 3 | Für alle drei Personen nennst du Anliegen, Folge und ein passendes Urteil, bei der beschäftigten Person auch Vorteil und Nachteil. Die Behauptung widerlegst du überzeugend. |\n| **D** | 3 / 3 | Du trennst Maschinenlärm, Lieferlärm und Emissionen sauber, wägst begründet ab und schlägst eine passende Änderung vor. |\n\n**Besonders stark:** In B hast du deine Erklärung mit den Kündigungen als Vermutung gekennzeichnet, nicht als Beweis.\n\n**Vergleich mit der Musterlösung:**\n- Sie führt als ein mögliches Urteil vor, den Plan so umzusetzen, weil die Versorgung des Krankenhauses schwerer wiegt. Sie nennt dein Gegenurteil aber ausdrücklich als ebenso möglich. Es zählt die Begründung.\n- Als Änderung nennt sie ebenfalls freiwillige Nachtarbeit oder Fahrten erst am Morgen.\n\nAls Nächstes käme **„Die Wirkung einer Unternehmenspräsentation erklären“**. Ist es okay, wenn wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c593f0c8-b605-5217-b3ad-079132248897",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c593f0c8-b605-5217-b3ad-079132248897",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c593f0c8-b605-5217-b3ad-079132248897",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 18.2
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Wirkung einer Unternehmenspräsentation erklären\n\nDabei geht es um die Frage, warum dasselbe Unternehmen sich verschiedenen Leuten unterschiedlich zeigen sollte. Ein Beispiel:\n\nElif Brandt leitet die Bäckerei Krümelwerk und hat diese Woche zwei Termine:\n\n- **Montag:** Sie sucht in einer 9. Klasse Auszubildende.\n- **Donnerstag:** Sie bittet eine Bank um einen Kredit über 24 000 € für einen neuen Ofen.\n\nFür solche Präsentationen helfen dir drei Fragen:\n\n1. **Adressaten:** Wer hört zu, und was will dieses Publikum wissen?\n2. **Absicht:** Was will Elif bei ihm erreichen?\n3. **Passung:** Passen Auswahl (was kommt vor?), Aufbau (in welcher Reihenfolge?) und Gestaltung (wie sieht es aus?) dazu?\n\n**Deine erste Idee:** Elif will am Donnerstag der Bank einfach dieselben Folien zeigen wie der Klasse, mit vielen Fotos aus der Backstube und wenig Text. Was könnte dabei schiefgehen, und was würdest du der Bank stattdessen zeigen?\n\nDu kannst frei drauflos antworten. Wenn du lieber erst eine Erklärung am Beispiel möchtest, sag einfach Bescheid. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir auch kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "82612f0e-cbff-5f77-a39f-92719fdfaa09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Bei der Bank könnte das schiefgehen, weil Fotos aus der Backstube nicht zeigen, ob Elif die 24 000 € zurückzahlen kann, und sie dadurch vielleicht unseriös oder schlecht vorbereitet wirkt. Ich würde der Bank stattdessen zuerst zeigen, wofür der Ofen gebraucht wird und was er kostet, und dann Zahlen zu Umsatz, Gewinn und einem Rückzahlungsplan, übersichtlich in einer Tabelle oder einem Diagramm.",
+   "coach": [
+    "Das ist eine starke erste Idee. Du gehst von der Frage aus, die die Bank wirklich hat: **Kommt das Geld zurück?** Auch dein Aufbau passt dazu: erst Zweck und Betrag, dann die Zahlen und die Rückzahlung. Zum Beispiel könnte Elif zeigen, dass nach allen Ausgaben genug übrig bleibt, um die jährliche Rate zu zahlen.\n\nJetzt wendest du das auf einen neuen Fall an, den du selbst beurteilst.\n\n**Die Kletterhalle wirbt um Schulklassen**\n\nDie erfundene Kletterhalle Steilwerk stellt sich bei einem Treffen von Sportlehrkräften vor. Sie möchte, dass Schulen dort ihren Wandertag buchen. Das zeigt sie:\n\n| Folie | Inhalt |\n|---|---|\n| 1 | 12 Zeilen in kleiner Schrift darüber, wie der Gründer als Kind auf Bäume stieg |\n| 2 | großes Foto einer Schulklasse an der Kletterwand |\n| 3 | „2 ausgebildete Trainerinnen begleiten jede Klasse.“ Darunter: „Wir sind die coolste Halle der Region!“ |\n| 4 | „9 Euro pro Kind für 2 Stunden, Schuhe inklusive.“ Darunter: Telefonnummer zum Buchen |\n\n**a)** Nenne die Adressaten und die Absicht. Schreib eine Frage auf, die den Lehrkräften vor einer Buchung wichtig ist. Nenne dann von Folie 3 die Information und die Eigenwerbung.\n\n**b)** Erkläre an je einem Beispiel, wie gut Auswahl, Aufbau und Gestaltung zu diesem Publikum passen.\n\n**c)** Die Halle möchte später von einer Bank einen Kredit für eine neue Kletterwand. Mitarbeiter Ole sagt: „Die Folien kamen bei den Lehrkräften gut an. Also zeigen wir sie auch der Bank.“ Finde den Denkfehler. Nenne eine Information, die die Bank stattdessen braucht.\n\n**d)** Jetzt rückwärts: Auf einem anderen Plakat der Halle steht: „Kletterkurs dienstags um 10 Uhr. Wir betreuen so lange dein Kleinkind. Trag dich hier für eine Probestunde ein.“ Erschließe Adressaten und Absicht. Begründe mit zwei Angaben vom Plakat.\n\nAntworte in deinen eigenen Worten, Stichpunkte mit kurzer Begründung reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Deine Idee zur Bank war gut. Das Lernziel ist noch nicht als beherrscht gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, falls deine Sitzung dann abgelaufen ist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Wirkung einer Unternehmenspräsentation erklären\n\nStell dir vor: Elif Brandt leitet die Bäckerei Krümelwerk. Am **Montag** stellt sie ihren Betrieb in einer 9. Klasse vor, weil sie Auszubildende sucht. Am **Donnerstag** geht sie zur Bank, weil sie einen Kredit über 24 000 € für einen neuen Ofen braucht.\n\n**Warum sollte sie nicht zweimal dasselbe zeigen?**\n\nDafür helfen dir drei Fragen:\n1. **Adressaten:** Wer hört oder sieht zu?\n2. **Absicht:** Was soll bei diesen Menschen passieren?\n3. **Passung:** Passen dazu die *Auswahl* (was kommt vor?), der *Aufbau* (was kommt wann?) und die *Gestaltung* (wie sieht es aus und klingt es)?\n\n**Probier es zuerst selbst:** Was würdest du der Klasse zeigen und was der Bank? Nenne jeweils ein oder zwei Dinge und sag, warum. Es muss noch nicht perfekt sein. Wenn du lieber erst ein erklärtes Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "82612f0e-cbff-5f77-a39f-92719fdfaa09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Für die Klasse würde ich zeigen, wie ein Arbeitstag in der Backstube abläuft, am besten mit Fotos und einem kurzen Bericht eines Azubis, weil die Schüler Lust auf die Ausbildung bekommen sollen. Der Bank würde ich Umsatz und Gewinn und einen Plan zeigen, wie sie die 24 000 € zurückzahlt, weil die Bank vor allem wissen will, ob sich der Ofen lohnt und das Geld sicher zurückkommt.",
+   "coach": [
+    "Das passt gut. Du hast für beide die Absicht genannt und deine Auswahl damit begründet: Die Klasse soll Lust auf die Ausbildung bekommen, die Bank will wissen, ob das Geld zurückkommt. Zur Auswahl kommen noch **Aufbau** (die Reihenfolge) und **Gestaltung** (Aussehen und Ton). Die kannst du jetzt an einem neuen Fall anwenden.\n\n### Die Kletterhalle wirbt um Schulklassen\n\nDie erfundene Kletterhalle Steilwerk stellt sich bei einem Treffen von Sportlehrkräften vor. Sie möchte, dass Schulen dort ihren Wandertag buchen. Das zeigt sie:\n\n| Folie | Inhalt |\n|---|---|\n| 1 | 12 Zeilen in kleiner Schrift darüber, wie der Gründer als Kind auf Bäume stieg |\n| 2 | großes Foto einer Schulklasse an der Kletterwand |\n| 3 | „2 ausgebildete Trainerinnen begleiten jede Klasse.“ Darunter: „Wir sind die coolste Halle der Region!“ |\n| 4 | „9 Euro pro Kind für 2 Stunden, Schuhe inklusive.“ Darunter: Telefonnummer zum Buchen |\n\n**a)** Nenne die Adressaten und die Absicht. Schreib eine Frage auf, die den Lehrkräften vor einer Buchung wichtig ist. Nenne dann von Folie 3 die Information und die Eigenwerbung.\n\n**b)** Erkläre an je einem Beispiel, wie gut **Auswahl, Aufbau und Gestaltung** zu diesem Publikum passen.\n\n**c)** Die Halle möchte später von einer Bank einen Kredit für eine neue Kletterwand. Mitarbeiter Ole sagt: „Die Folien kamen bei den Lehrkräften gut an. Also zeigen wir sie auch der Bank.“ Finde den Denkfehler. Nenne eine Information, die die Bank stattdessen braucht.\n\n**d)** Jetzt rückwärts: Auf einem anderen Plakat der Halle steht: „Kletterkurs dienstags um 10 Uhr. Wir betreuen so lange dein Kleinkind. Trag dich hier für eine Probestunde ein.“ Erschließe Adressaten und Absicht. Begründe mit zwei Angaben vom Plakat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Adressaten sind die Sportlehrkräfte. Die Absicht ist, dass ihre Schulen den Wandertag in der Halle buchen.\nEine wichtige Frage vor der Buchung wäre: „Wie wird dafür gesorgt, dass die Kinder sicher klettern und betreut werden?“\nAuf Folie 3 ist „2 ausgebildete Trainerinnen begleiten jede Klasse“ die Information, weil man das nachprüfen kann. „Wir sind die coolste Halle der Region!“ ist Eigenwerbung, weil es nur eine Behauptung ist und man „coolste“ nicht messen kann.\n\n**b)**\n- **Auswahl:** Preis, Dauer und Schuhe (Folie 4) passen gut, weil Lehrkräfte das zum Planen und für den Elternbrief brauchen. Die Kindheitsgeschichte des Gründers hilft ihnen dagegen nicht bei der Entscheidung.\n- **Aufbau:** Mit der langen Gründergeschichte anzufangen, passt schlecht, weil man am Anfang vielleicht schon abschaltet. Gut ist, dass die Telefonnummer zum Buchen am Ende steht, wenn man alles gehört hat.\n- **Gestaltung:** Das große Foto einer Schulklasse passt gut, weil man sich die eigene Klasse dort vorstellen kann. 12 Zeilen in kleiner Schrift kann man während eines Vortrags kaum lesen.\n\n**c)** Der Denkfehler ist: Nur weil die Folien bei den Lehrkräften gut ankamen, passen sie noch nicht zur Bank. Die Bank hat eine andere Absicht und andere Fragen, sie will nicht klettern gehen, sondern ihr Geld mit Zinsen zurückbekommen. Sie braucht zum Beispiel die Einnahmen und Ausgaben der Halle, damit man sieht, ob genug übrig bleibt, um die Raten zu zahlen.\n\n**d)** Adressaten sind Eltern (oder andere Betreuungspersonen) mit kleinen Kindern, die dienstagvormittags Zeit haben. Die Absicht ist, dass sie sich für eine Probestunde eintragen und vielleicht später regelmäßig in den Kurs kommen.\nBegründung: „Wir betreuen so lange dein Kleinkind“ zeigt, dass Leute mit kleinen Kindern angesprochen werden. „Dienstags um 10 Uhr“ passt zu Leuten, die vormittags nicht arbeiten oder in der Schule sind, zum Beispiel in Elternzeit.",
+   "coach": [
+    "Stark gelöst, alle vier Teile stimmen:\n\n- **a)** Adressaten, Absicht und die Frage nach der Sicherheit passen. Information und Eigenwerbung hast du richtig getrennt: Das eine lässt sich nachprüfen, das andere nicht.\n- **b)** Du hast zu Auswahl, Aufbau und Gestaltung jeweils erklärt, was das beim Publikum bewirkt, und dabei Gelungenes und weniger Gelungenes unterschieden.\n- **c)** Du hast den Denkfehler erkannt: Die Bank hat andere Fragen als die Lehrkräfte. Einnahmen und Ausgaben zeigen ihr, ob die Halle die Raten zahlen kann.\n- **d)** Du hast aus zwei Angaben auf dem Plakat schlüssig auf Adressaten und Absicht zurückgeschlossen.\n\nAus meiner Sicht beherrschst du das Lernziel **„Die Wirkung einer Unternehmenspräsentation erklären“**, und das ist jetzt gespeichert. 🎉\n\nAls Nächstes kommt die Prüfungsaufgabe **„Ein Gartenbaubetrieb, zwei Auftritte“** (12 Punkte). Du bearbeitest sie wie eine Klassenarbeit allein und gibst alles auf einmal ab. Möchtest du damit weitermachen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Gartenbaubetrieb, zwei Auftritte\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Antwort ab.\n\n---\n\nDer erfundene Betrieb Moosgrün baut und pflegt Gärten. In einer Woche stellt er sich zweimal vor.\n\n### Präsentation Schule\n\nEine Grundschule möchte einen Schulgarten. Eine Gruppe aus Lehrkräften und Eltern entscheidet, welcher Betrieb ihn bauen darf. Sie kann höchstens 8 000 Euro ausgeben. In den Sommerferien ist niemand da, der gießen kann.\n\n| Folie | Inhalt |\n|---|---|\n| 1 | zwei Fotos derselben Fläche nebeneinander. Unter „Vor dem Bau“ ist eine leere Wiese zu sehen. Unter „Bei der Ernte“ ernten Kinder im Schulgarten, den Moosgrün dort gebaut hat. |\n| 2 | Tabelle zur Motorstärke von 4 Transportern und 2 Baggern |\n| 3 | „Unser Angebot: 6 Hochbeete für 7 500 Euro, fertig in 3 Wochen.“ |\n| 4 | „Wir sind der kreativste Betrieb weit und breit!“ Darunter: „Am Dienstag zeigen wir Ihnen gern den Schulgarten auf den Fotos.“ |\n\n### Präsentation Straße\n\nMoosgrün möchte am Ende einer ruhigen Wohnstraße einen Lagerplatz für Erde und Steine einrichten. Dort wohnen viele Familien mit kleinen Kindern. Bisher fährt kaum ein Lkw durch die Straße. Die Gemeinde hört sich zuerst an, was die Nachbarn sagen. Danach entscheidet sie, ob sie den Platz erlaubt. Moosgrün lädt die Nachbarn zu einem Treffen ein.\n\n| Folie | Inhalt |\n|---|---|\n| 1 | „Moosgrün wächst: 20 % mehr Aufträge als im Vorjahr!“ |\n| 2 | Fotos von Gärten, für die Moosgrün Preise gewonnen hat, dazu laute Musik |\n| 3 | Tabelle mit 30 Zeilen in sehr kleiner Schrift. In Zeile 28 steht: „Höchstens 6 Lkw-Fahrten am Tag, nur zwischen 9 und 12 Uhr.“ |\n| 4 | „Vielen Dank!“ Danach ist das Treffen zu Ende. Fragen sind nicht vorgesehen. |\n\nNach dem Treffen unterschreiben viele Nachbarn eine Liste gegen den Lagerplatz. Eine Nachbarin sagt: „Ich weiß immer noch nicht, was da auf uns zukommt.“\n\n### Aufgaben\n\n**A.** Nenne für jede der beiden Präsentationen die Adressaten, die Absicht des Betriebs und eine Frage, die diesem Publikum wichtig ist. Nenne außerdem aus der Präsentation Schule eine Information, die man nachprüfen kann, und eine Eigenwerbung.\n\n**B.** Erkläre, wie gut die Präsentation Schule zu ihrem Publikum und ihrer Absicht passt. Nimm je ein Beispiel für Auswahl, Aufbau und Gestaltung und begründe jedes. Wenigstens ein Beispiel soll gut passen und wenigstens eines schlecht. Nenne außerdem eine Information, die diesem Publikum für seine Entscheidung noch fehlt.\n\n**C.** Schließe von der Reaktion der Nachbarn auf mögliche Ursachen in der Präsentation Straße. Erkläre zwei mögliche Ursachen. Sie sollen zu zwei verschiedenen Bereichen gehören, also zu Auswahl, Aufbau oder Gestaltung. Zeige bei jeder Ursache Schritt für Schritt, wie sie dazu beitragen kann, dass Nachbarn gegen den Platz unterschreiben. Schlage außerdem eine genaue Änderung vor, die eine deiner Ursachen behebt.\n\n**D.** Moosgrün bekommt den Auftrag der Grundschule. Danach plant der Betrieb ein zweites Treffen mit den Nachbarn. Ein Mitarbeiter sagt: „Der Auftrag beweist, dass unsere Folien aus der Schule überzeugt haben. Also zeigen wir sie jetzt auch den Nachbarn.“ Beurteile, ob der Auftrag das wirklich beweist. Nenne dazu eine andere mögliche Erklärung für den Auftrag. Wähle dann eine Folie aus der Schule und begründe, ob sie eine wichtige Frage der Nachbarn beantwortet. Nenne diese Frage. Der Mitarbeiter möchte außerdem die Zahl der Lkw-Fahrten beim zweiten Treffen verschweigen. Entscheide, ob der Betrieb das tun soll. Nenne einen Grund für deine Entscheidung und einen Einwand dagegen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Adressaten, Absicht, Fragen**\n\n*Schule:*\n- Adressaten: die Gruppe aus Lehrkräften und Eltern\n- Absicht: Moosgrün möchte den Auftrag für den Schulgarten bekommen.\n- Wichtige Frage: „Was bekommen wir für höchstens 8 000 Euro, und wer gießt in den Sommerferien?“\n\n*Straße:*\n- Adressaten: die Nachbarn, darunter viele Familien mit kleinen Kindern\n- Absicht: Die Nachbarn sollen den Lagerplatz akzeptieren und sich gegenüber der Gemeinde nicht dagegen aussprechen.\n- Wichtige Frage: „Wie viele Lkw fahren wann durch unsere Straße, und sind unsere Kinder dann noch sicher?“\n\n*Aus der Präsentation Schule:*\n- Nachprüfbare Information: „6 Hochbeete für 7 500 Euro, fertig in 3 Wochen.“\n- Eigenwerbung: „Wir sind der kreativste Betrieb weit und breit!“\n\n**B. Wie passt die Präsentation Schule?**\n\n- **Auswahl (schlecht):** Die Tabelle zur Motorstärke (Folie 2) hilft der Gruppe nicht. Sie will einen Schulgarten und muss nicht wissen, wie stark die Bagger sind. Die Folie kostet nur Zeit und Aufmerksamkeit.\n- **Aufbau (gut):** Am Anfang steht das Ergebnis mit den Fotos (Folie 1). Das weckt gleich Interesse, weil man sich den eigenen Schulgarten vorstellen kann. Danach könnte direkt das Angebot kommen, die Motorentabelle unterbricht das aber.\n- **Gestaltung (gut):** Die zwei Fotos nebeneinander mit „Vor dem Bau“ und „Bei der Ernte“ zeigen den Unterschied auf einen Blick.\n\n**Fehlende Information:** Wie wird in den Sommerferien gegossen, wenn niemand da ist (zum Beispiel durch eine automatische Bewässerung), und ist das im Preis von 7 500 Euro enthalten?\n\n**C. Mögliche Ursachen in der Präsentation Straße**\n\n**Ursache 1 (Gestaltung):** Die wichtige Angabe zu den Lkw steht in Zeile 28 einer Tabelle mit sehr kleiner Schrift.\n→ Die Nachbarn können sie beim Treffen kaum lesen oder finden.\n→ Sie wissen nicht, dass es höchstens 6 Fahrten zwischen 9 und 12 Uhr sind.\n→ Sie stellen sich vielleicht viel mehr Verkehr den ganzen Tag vor und sorgen sich um ihre Kinder.\n→ Deshalb unterschreiben sie gegen den Platz.\n\n**Ursache 2 (Aufbau):** Nach „Vielen Dank!“ ist Schluss, Fragen sind nicht vorgesehen.\n→ Die Nachbarn können ihre Sorgen nicht ansprechen und Unklares nicht nachfragen.\n→ Sie bleiben unsicher und fühlen sich vielleicht nicht ernst genommen.\n→ Die Liste ist dann ihr Weg, sich bei der Gemeinde zu äußern, und sie unterschreiben.\n\n**Änderung (zu Ursache 1):** Die Tabelle wird durch eine eigene Folie ersetzt, auf der groß steht: „Höchstens 6 Lkw-Fahrten am Tag, nur zwischen 9 und 12 Uhr.“ Sie kommt gleich als erste Folie.\n\n**D. Zweites Treffen**\n\n**Beweist der Auftrag, dass die Folien überzeugt haben?** Nein. Die Gruppe kann sich auch aus einem anderen Grund für Moosgrün entschieden haben, zum Beispiel weil es das einzige Angebot unter 8 000 Euro war oder weil ihr der Besuch im Schulgarten gefallen hat. Und selbst wenn die Folien dort überzeugt hätten, haben die Nachbarn andere Fragen.\n\n**Folie aus der Schule:** Folie 3 („6 Hochbeete für 7 500 Euro, fertig in 3 Wochen“) beantwortet die Frage der Nachbarn „Wie viele Lkw fahren wann durch unsere Straße?“ nicht. Darin geht es nur um Preis, Umfang und Bauzeit beim Schulgarten.\n\n**Lkw-Zahl verschweigen?** Nein, der Betrieb soll sie offen nennen.\n- Grund: Die Nachbarn sind vom Verkehr direkt betroffen und brauchen die Zahl, um sich ein Urteil zu bilden. Wenn sie später merken, dass etwas verschwiegen wurde, vertrauen sie Moosgrün nicht mehr.\n- Einwand: Manche Nachbarn finden 6 Fahrten am Tag bei bisher fast keinem Lkw-Verkehr viel und sind gerade wegen der Zahl dagegen.\n- Trotzdem bleibe ich dabei, weil die Fahrten sowieso auffallen würden und die Zeiten von 9 bis 12 Uhr manche Sorge verkleinern können.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** 🎉 Aus meiner Sicht ist die Prüfungsaufgabe **„Ein Gartenbaubetrieb, zwei Auftritte“** damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Für beide Auftritte stimmen Publikum, Absicht und eine passende Frage. Information und Eigenwerbung hast du richtig getrennt. |\n| **B** | 3 / 3 | Du hast Auswahl, Aufbau und Gestaltung jeweils auf die Entscheidung der Gruppe bezogen, mit Stärken und einer Schwäche. Die fehlende Angabe zum Gießen ist genau richtig. |\n| **C** | 3 / 3 | Zwei Ursachen aus verschiedenen Bereichen, jede Schritt für Schritt bis zur Unterschrift erklärt, dazu eine genaue Änderung. |\n| **D** | 3 / 3 | Der Auftrag beweist nichts über die Folien, und du hast andere Erklärungen genannt. Folie 3 hast du an einer Frage der Nachbarn geprüft und dich begründet gegen das Verschweigen entschieden, samt Einwand. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Folie 1 der Präsentation Straße** wäre eine weitere Ursache gewesen: „20 % mehr Aufträge“ ist ein Erfolg für den Betrieb. Die Nachbarn können dabei aber an mehr Lkw denken.\n- **Aufbau der Präsentation Schule:** Gut passt auch der Schluss mit dem Besuch am Dienstag, weil die Gruppe die Arbeit dann selbst prüfen kann.\n- **Lkw-Zahl:** Auch das Weglassen hätte man begründen können. Entscheidend waren ein Grund und ein Einwand gegen die eigene Entscheidung.\n\nAls Nächstes kommt **„Standorte für einen Betrieb vergleichen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.7,
+    "learner": 12.7
+   }
+  }
+ ]
+}

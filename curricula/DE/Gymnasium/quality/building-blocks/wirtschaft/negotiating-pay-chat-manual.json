@@ -1,0 +1,1091 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "4c2f00da-5aa2-5f50-a187-2ecb2a484ebe",
+ "label": "negotiating-pay",
+ "title": "Löhne aushandeln",
+ "taskId": "4962cebe-6001-519d-a147-4111f32c78e5",
+ "contentSha256": "sha256:f2d0e169331ad33fab373f9ab2c7354779bfb85d9f3e324cee9485cea443d983",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 240,
+  "conversations": 40,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/manual/walk-manual-transcript-240.json",
+   "finalSha256": "sha256:952d86fd0e78b370b470e94e7bbbaeef01f4ae60582ec4b17215a49d4c3c158a",
+   "sha256": "sha256:6f61e3cbb14de90bcd0ab275cf52bf354a48e6f00cf9e3ec8841785379e891ce",
+   "bytes": 904397,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 187,
+   "firstGoalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 186
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+     "completed": true,
+     "turn": 189,
+     "conversation": 33,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "121fea28-9943-575d-9c96-1fb2e3356f32",
+     "completed": true,
+     "turn": 195,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 192,
+   "conversation": 33,
+   "stoppedAtGoalId": "121fea28-9943-575d-9c96-1fb2e3356f32",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 34,
+   "turn": 193,
+   "newLearningSession": true,
+   "resumedAtGoalId": "121fea28-9943-575d-9c96-1fb2e3356f32",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4962cebe-6001-519d-a147-4111f32c78e5",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0b680412aea13253c67d1306379ed80d3108594845b310ce0b97da7bb19f11dc",
+    "rubricRevision": "sha256:28139a9401ee28c21b7623b9337d71e07a0f795c3af51fff88356ee2fd2e543c",
+    "fingerprint": "sha256:337ccaadd74ebbf28481d33b29a9b1f63236bf50fb5a9126d40e914dd5d48b66",
+    "passedAt": "2026-12-28T22:00:38.940441Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 197,
+   "taskCoverage": 1,
+   "handedInTurn": 198,
+   "evaluatedInTurn": 198,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 198,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 198,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0b680412aea13253c67d1306379ed80d3108594845b310ce0b97da7bb19f11dc",
+    "rubricRevision": "sha256:28139a9401ee28c21b7623b9337d71e07a0f795c3af51fff88356ee2fd2e543c",
+    "fingerprint": "sha256:337ccaadd74ebbf28481d33b29a9b1f63236bf50fb5a9126d40e914dd5d48b66",
+    "passedAt": "2026-12-28T22:00:38.940441Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+   "toTitle": "Berufswahlprofil und Anforderungsprofile abgleichen",
+   "to": {
+    "block": "exploring-careers",
+    "unitId": "40647027-2168-507e-b43a-8dca3dc88710"
+   },
+   "turn": 199,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 186,
+   "goalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 191,
+   "goalId": "121fea28-9943-575d-9c96-1fb2e3356f32",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 197,
+   "goalId": "4962cebe-6001-519d-a147-4111f32c78e5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 199,
+   "goalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 33,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:57:49.089Z",
+   "endedAt": "2026-12-28T21:58:52.469Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 34,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:58:53.068Z",
+   "endedAt": "2026-12-28T22:00:59.110Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3": "Tarifverhandlungen und Tarifautonomie erklären",
+  "121fea28-9943-575d-9c96-1fb2e3356f32": "Wirtschaftliche Wirkungen von Tarifkonflikten erklären",
+  "4962cebe-6001-519d-a147-4111f32c78e5": "Kein Bus kommt: Tarifkonflikt bei Talbus",
+  "8dee6c0a-0f76-5717-87b6-04ec89229371": "Berufswahlprofil und Anforderungsprofile abgleichen",
+  "ac31cdc4-d88e-55fd-8b72-d1dc2ca3f97f": "Lernkarten - Haushalt, Geldanlage und Beruf",
+  "71631d2d-d158-5b06-a316-e80b312503e3": "Abschluss 2: Zwei Waffelstände auf einem Markt"
+ },
+ "cost": {
+  "coachUsd": 0.6267,
+  "learnerUsd": 0.1264,
+  "totalUsd": 0.7531
+ },
+ "startedAt": "2026-12-28T21:57:49.089Z",
+ "finishedAt": "2026-12-28T22:00:59.110Z",
+ "transcript": [
+  {
+   "index": 186,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Tarifverhandlungen und Tarifautonomie erklären\n\nBisher ging es darum, was Gesetz, Vertrag und Betriebsrat im Betrieb regeln. Jetzt geht es darum, wer eigentlich die Löhne aushandelt.\n\n**Ein Fall zum Einstieg**\n\nIm erfundenen Freizeitpark Wirbelwind verdienen 200 Beschäftigte 16 Euro je Stunde. So steht es im Tarifvertrag, also in einem Vertrag, den eine Gewerkschaft hier mit dem Park geschlossen hat. Er läuft Ende Juni 2027 aus. Die Gewerkschaft fordert nun 17,60 Euro, der Park bietet 16,40 Euro.\n\n**Aus dem Grundgesetz (Artikel 9 Absatz 3)**\n\n„Das Recht, zur Wahrung und Förderung der Arbeits- und Wirtschaftsbedingungen Vereinigungen zu bilden, ist für jedermann und für alle Berufe gewährleistet.“\n\n**Außerdem wichtig:** Ab dem 1. Januar 2027 beträgt der gesetzliche Mindestlohn 14,60 Euro brutto je Stunde (Stand Ende 2026).\n\n**Deine Fragen**\n\n1. Wer entscheidet über den neuen Lohn im Park? Was gibt dabei das Gesetz vor?\n2. Wie könnte es von Forderung und Angebot bis zu einem neuen Vertrag weitergehen, auch wenn sich beide zunächst nicht einigen?\n\nVermutungen reichen für den Anfang. Wenn dir das Thema noch neu ist, sag „erklär mir das“, dann erkläre ich es dir am Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 108
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8dee6c0a-0f76-5717-87b6-04ec89229371"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 187,
+   "conversation": 33,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Tarifverhandlungen und Tarifautonomie erklären\n\nStell dir den erfundenen Freizeitpark Wirbelwind vor. Die 200 Beschäftigten verdienen laut Tarifvertrag 16 Euro je Stunde, und der Vertrag läuft Ende Juni 2027 aus. Die Gewerkschaft fordert 17,60 Euro, der Park bietet 16,40 Euro.\n\n**Wer entscheidet jetzt?** Nicht der Staat. Arbeitgeber (oder ein Arbeitgeberverband) und Gewerkschaft handeln den Lohn selbst aus. Das heißt **Tarifautonomie** und ist durch Artikel 9 Absatz 3 Grundgesetz geschützt. Das Gesetz zieht dabei nur Grenzen, ab 2027 zum Beispiel einen Mindestlohn von 14,60 Euro brutto je Stunde.\n\n**Was denkst du:** Wie könnte es vom Angebot bis zu einem neuen Vertrag weitergehen? Und dürfte die Gewerkschaft schon im Mai 2027 zum Streik für mehr Lohn aufrufen?\n\nEine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich dir zuerst den Ablauf."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8dee6c0a-0f76-5717-87b6-04ec89229371"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 188,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die beiden Seiten verhandeln weiter und treffen sich vielleicht irgendwo in der Mitte, zum Beispiel bei 17 Euro, und wenn das nicht klappt, gibt es Streik oder eine Schlichtung. Im Mai 2027 dürfte die Gewerkschaft aber, glaube ich, noch nicht für mehr Lohn streiken, weil der alte Vertrag noch bis Ende Juni läuft und da Friedenspflicht gilt.",
+   "coach": [
+    "Das passt gut. Du hast richtig erkannt, dass im Mai 2027 wegen der **Friedenspflicht** noch nicht für mehr Lohn gestreikt werden darf, solange der alte Vertrag den Lohn regelt.\n\nZwei Ergänzungen zum Ablauf:\n- Eine **Schlichtung**, bei der eine neutrale Person einen Kompromiss vorschlägt, ist keine allgemeine Pflicht. Ein **Streik** nach Ende der Friedenspflicht muss verhältnismäßig sein.\n- Am Ende steht ein neuer unterschriebener Tarifvertrag. Er muss nicht genau in der Mitte liegen, und für seine Themen gilt dann wieder die Friedenspflicht.\n\nJetzt ein neuer Fall, bei dem du mit dem Gesetzestext arbeitest.\n\n**Neuer Lohn an der Kinokasse**\n\nDie erfundene Kinokette Mondlicht gehört zu einem Arbeitgeberverband. Dieser Verband und die Gewerkschaft verhandeln im Jahr 2027 über den Lohn in vielen Kinos. Vier Ereignisse sind durcheinandergeraten:\n\n- **(K)** Die Gewerkschaft findet das Angebot zu niedrig und ruft zum Streik auf. Die Beschäftigten legen für 1 Tag die Arbeit nieder.\n- **(L)** Beide Seiten unterschreiben einen neuen Tarifvertrag mit 16 Euro je Stunde.\n- **(M)** Der Verband antwortet auf die Forderung und bietet 15,50 Euro.\n- **(N)** Die Gewerkschaft fordert 16,50 Euro.\n\nDer gesetzliche Mindestlohn beträgt ab dem 1. Januar 2027 14,60 Euro je Stunde (Stand Ende 2026).\n\n> **§ 4 TVG, Absatz 1:** „Die Rechtsnormen des Tarifvertrags, die den Inhalt, den Abschluß oder die Beendigung von Arbeitsverhältnissen ordnen, gelten unmittelbar und zwingend zwischen den beiderseits Tarifgebundenen […].“\n> **Absatz 3:** „Abweichende Abmachungen sind nur zulässig, soweit sie durch den Tarifvertrag gestattet sind oder eine Änderung der Regelungen zugunsten des Arbeitnehmers enthalten.“\n\nRechtsnormen sind hier die Regeln des Tarifvertrags.\n\n**a)** Bring die vier Ereignisse in die richtige Reihenfolge. Der alte Tarifvertrag regelte den Lohn. Vor welchem Ereignis muss er spätestens ausgelaufen sein? Begründe.\n\n**b)** Im neuen Tarifvertrag steht auch: „Alle Beschäftigten bekommen im Monat 2 Kinokarten geschenkt.“ Sortiere: Was gibt das Gesetz vor, was haben beide Seiten vereinbart? Ordne den Betrag 14,60 Euro, den Betrag 16 Euro und die Kinokarten zu.\n\n**c)** Can ist Mitglied der Gewerkschaft und arbeitet bei Mondlicht. Sein Chef will mit ihm 15,20 Euro vereinbaren. Er sagt: „Das ist mehr als der Mindestlohn, also ist es erlaubt.“ Der Tarifvertrag gestattet keine Abweichung. Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Jule arbeitet in einem anderen Kino der Stadt. Sie bekommt 15,20 Euro, und das verstößt nicht gegen § 4 TVG. Erschließe zwei mögliche Gründe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 189,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Reihenfolge: **N → M → K → L**. Erst fordert die Gewerkschaft 16,50 Euro, dann bietet der Verband 15,50 Euro, weil das zu niedrig ist, wird gestreikt, und am Ende wird der neue Vertrag mit 16 Euro unterschrieben.\nDer alte Vertrag muss spätestens **vor K (dem Streik)** ausgelaufen sein. Solange er den Lohn regelt, gilt Friedenspflicht, und für mehr Lohn darf nicht gestreikt werden. Fordern und anbieten darf man auch schon vorher.\n\n**b)**\n- **Vom Gesetz vorgegeben:** die 14,60 Euro als Mindestlohn, also die Untergrenze.\n- **Von beiden Seiten vereinbart:** die 16 Euro und die 2 Kinokarten im Monat. Das ist Tarifautonomie.\n\n**c)** Der Denkfehler ist, dass der Chef nur auf den Mindestlohn schaut. Für Can gilt zusätzlich der Tarifvertrag: Er ist in der Gewerkschaft und Mondlicht ist im Arbeitgeberverband, also sind beide tarifgebunden. Nach § 4 Abs. 1 gelten die 16 Euro dann unmittelbar und zwingend. Nach Abs. 3 wäre eine Abweichung nur erlaubt, wenn der Tarifvertrag sie gestattet (tut er nicht) oder wenn sie für Can günstiger ist. 15,20 Euro sind 0,80 Euro weniger als 16 Euro, also geht das nicht.\n\n**d)** Zwei mögliche Gründe:\n1. Jule ist nicht in der Gewerkschaft. Dann ist sie nicht tarifgebunden.\n2. Ihr Kino ist nicht im Arbeitgeberverband (und hat auch keinen eigenen Tarifvertrag mit der Gewerkschaft). Dann ist der Arbeitgeber nicht gebunden.\n\nIn beiden Fällen reicht es nach § 4 nicht für einen Anspruch auf 16 Euro, weil „beiderseits“ gebunden sein muss. Kurze Prüfung: 15,20 Euro liegen über 14,60 Euro, der Mindestlohn ist also auch eingehalten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, alle vier Teile stimmen:\n\n- **a)** Die Reihenfolge ist richtig, und du hast den Streik mit der Friedenspflicht begründet. Auch dass Fordern und Anbieten schon vorher möglich ist, stimmt.\n- **b)** Du hast die gesetzliche Untergrenze sauber von dem getrennt, was beide Seiten vereinbart haben.\n- **c)** Du hast beides geprüft: Beide sind tarifgebunden, und die Abweichung wäre für Can weder gestattet noch günstiger.\n- **d)** Beide Gründe treffen zu. Gut, dass du auch an einen eigenen Tarifvertrag des Kinos und an den Mindestlohn gedacht hast.\n\nAus meiner Sicht beherrschst du das Lernziel „Tarifverhandlungen und Tarifautonomie erklären“, und es ist gespeichert.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre als nächstes Thema „Wirtschaftliche Wirkungen von Tarifkonflikten erklären“ dran.\n\nIst es okay, wenn wir mit der Karte weitermachen, oder möchtest du noch bei Fragen zu diesem Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+      "expectedStateVersion": 108,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+      "savedMastery": 1,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "121fea28-9943-575d-9c96-1fb2e3356f32"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 190,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die Übung mit deiner fälligen Lernkarte gestartet. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit „Wirtschaftliche Wirkungen von Tarifkonflikten erklären“ los. Falls bei dir keine Karte erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ac31cdc4-d88e-55fd-8b72-d1dc2ca3f97f",
+      "practiceScopeId": "economics-j9",
+      "expectedStateVersion": 109,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 109,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 191,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftliche Wirkungen von Tarifkonflikten erklären\n\nZurück zum Freizeitpark Wirbelwind: Bevor sich Park und Gewerkschaft auf 17 Euro einigen, streiken alle 200 Beschäftigten 3 Tage lang. Eine von ihnen ist Nora. Sie arbeitet 7 Stunden am Tag für 16 Euro, und während des Streiks bekommt sie keinen Lohn (Streikgeld lassen wir weg).\n\n**Was denkst du:**\n1. Warum könnte sich der Streik für Nora trotzdem lohnen?\n2. Wer außer Nora und dem Park könnte die Folgen spüren, und wie?\n\nEine erste Idee reicht, du kannst auch schon rechnen. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "121fea28-9943-575d-9c96-1fb2e3356f32"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "121fea28-9943-575d-9c96-1fb2e3356f32",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 111
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "121fea28-9943-575d-9c96-1fb2e3356f32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8dee6c0a-0f76-5717-87b6-04ec89229371"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "121fea28-9943-575d-9c96-1fb2e3356f32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 192,
+   "conversation": 33,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. „Tarifverhandlungen und Tarifautonomie erklären“ hast du geschafft, und das ist gespeichert. „Wirtschaftliche Wirkungen von Tarifkonflikten erklären“ ist noch offen.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "121fea28-9943-575d-9c96-1fb2e3356f32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 193,
+   "conversation": 34,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftliche Wirkungen von Tarifkonflikten erklären\n\nEs geht darum, was ein Streik und der neue Tariflohn für Betriebe, Beschäftigte und Unbeteiligte bedeuten.\n\n**Unser Beispiel:** Im Freizeitpark Wirbelwind streiken alle 200 Beschäftigten 3 Tage lang. Nora ist eine von ihnen.\n\n- Sie arbeitet 7 Stunden am Tag und 35 Stunden in der Woche.\n- Bisher verdient sie 16 € je Stunde.\n- Vor dem Streik bot der Park 16,40 €.\n- Nach dem Streik einigt man sich auf 17 €.\n- Während des Streiks bekommt Nora keinen Lohn. Streikgeld lassen wir weg.\n\n**Was meinst du: Lohnt sich der Streik für Nora?** Schreib einfach deine erste Idee, gern mit einer Rechnung. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst. Falls du schon einmal daran gearbeitet hast, sag mir kurz, was du dabei gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "121fea28-9943-575d-9c96-1fb2e3356f32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8dee6c0a-0f76-5717-87b6-04ec89229371"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "121fea28-9943-575d-9c96-1fb2e3356f32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 194,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ja, es lohnt sich, aber erst nach einiger Zeit.\n\n- Verlorener Lohn: 3 Tage · 7 Stunden · 16 € = 336 €\n- Mehr als beim Angebot vor dem Streik: 17 € − 16,40 € = 0,60 € je Stunde, also 0,60 € · 35 = 21 € pro Woche\n- 336 € : 21 € = 16 Wochen (Probe: 16 · 21 € = 336 €)\n\nNach 16 Wochen hat Nora den Verlust wieder drin, danach macht sie Plus, falls sie so lange dort arbeitet. Ich habe mit 16,40 € verglichen und nicht mit 16 €, weil sie die 16,40 € auch ohne Streik hätte bekommen können.",
+   "coach": [
+    "**Das stimmt, und gut begründet.** Entscheidend ist dein Vergleich mit 16,40 €: Durch den Streik gewonnen sind nur die 0,60 €, die über dem Angebot liegen. Auch deine Einschränkung, dass Nora lange genug dort arbeiten muss, ist richtig.\n\nDie Seite der Beschäftigten hast du damit gezeigt. Jetzt fehlen noch der Betrieb und die Unbeteiligten, dafür bekommst du einen neuen Fall.\n\n**2 Tage ohne Brötchen**\n\nIn der erfundenen Großbäckerei Kornkrume streiken alle 40 Beschäftigten 2 Tage lang. Die Bäckerei beliefert Cafés und Schulkioske. Jede Person arbeitet sonst 8 Stunden am Tag für 15 € je Stunde.\n\nAn einem normalen Tag hat die Bäckerei 12.000 € Umsatz. Zutaten kosten 3.000 €, die festen Kosten betragen 2.500 €. Dazu kommt der Lohn. An einem Streiktag gibt es keinen Umsatz, keine Kosten für Zutaten und keinen Lohn. Die festen Kosten bleiben.\n\nVor dem Streik bot die Bäckerei 15,30 € je Stunde. Danach einigen sich beide Seiten auf 15,80 €. Der neue Tarifvertrag läuft 1 Jahr.\n\n- **a)** Berechne das Ergebnis der Bäckerei an einem normalen Tag und an einem Streiktag. Um wie viel Euro unterscheiden sich beide?\n- **b)** Erkläre für zwei verschiedene Dritte, wie der Streik auf sie wirkt. Einer soll einen Nachteil haben, der andere einen Vorteil.\n- **c)** 1 Jahr später zahlt die Bäckerei den höheren Lohn. Trotzdem sind Verkaufspreise und Gewinn gleich geblieben, und niemand hat Arbeitsstunden verloren. Auch die Einkaufspreise der Zutaten und die festen Kosten sind so hoch wie vorher. Der Umsatz ist gestiegen. Erschließe eine mögliche Ursache und erkläre sie."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "121fea28-9943-575d-9c96-1fb2e3356f32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 4.3
+   }
+  },
+  {
+   "index": 195,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Lohn pro Tag: 40 · 8 Std. · 15 € = 4.800 €\n- Normaler Tag: 12.000 − 3.000 − 2.500 − 4.800 = **1.700 € Gewinn**\n- Streiktag: 0 − 2.500 = **−2.500 € (Verlust)**\n- Unterschied: 1.700 − (−2.500) = **4.200 €**\n- Probe: Es fehlen 12.000 € Umsatz, dafür spart die Bäckerei 3.000 € + 4.800 € = 7.800 €. 12.000 − 7.800 = 4.200 €.\n\n**b)**\n- **Nachteil:** Die Schulkioske bekommen keine Brötchen. Sie verkaufen weniger und verdienen weniger, oder sie müssen kurzfristig woanders teurer einkaufen. Die Schülerinnen und Schüler gehen vielleicht auch leer aus.\n- **Vorteil:** Eine andere Bäckerei in der Nähe bekommt an den 2 Tagen zusätzliche Kundschaft und macht mehr Umsatz, obwohl sie mit dem Streit nichts zu tun hat.\n\n**c)**\n- Mehr Lohn pro Tag: 40 · 8 · 0,80 € = 256 €\n- Bei gleichen Preisen muss die Bäckerei also mehr verkaufen. Weil dafür auch mehr Zutaten nötig sind (ein Viertel vom Umsatz), reichen 256 € mehr Umsatz nicht. Wenn das Verhältnis gleich bleibt: 256 € : 0,75 ≈ 341 € mehr Umsatz pro Tag.\n- Probe: 341 € Umsatz − 85 € Zutaten = 256 €\n\n**Mögliche Ursache:** Die Nachfrage ist gestiegen, zum Beispiel weil eine neue Schule in der Nähe einen Kiosk eröffnet hat, der bei Kornkrume bestellt. Gleichzeitig schaffen die Beschäftigten in denselben Stunden mehr Brötchen, etwa weil sie durch den höheren Lohn motivierter sind oder die Abläufe verbessert wurden. Die Produktivität ist also gestiegen. So kann die Bäckerei mehr verkaufen und den höheren Lohn bezahlen, ohne die Preise zu erhöhen oder Gewinn zu verlieren.\n\nOb das wirklich so war, kann man aus den Angaben nicht sicher sagen. Es ist nur eine mögliche Erklärung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Richtig gelöst, in allen drei Teilen.** Dieses Lernziel ist damit nach meiner Einschätzung beherrscht und gespeichert.\n\n- **a)** Ergebnis und Unterschied stimmen, und deine Probe zeigt, warum die Ersparnis den Umsatzausfall nicht ausgleicht.\n- **b)** Beide Dritte sind gut gewählt, mit klarem Nachteil und klarem Vorteil.\n- **c)** Besonders stark ist, dass du die zusätzlichen Zutaten mitgerechnet hast: Es braucht rund 341 € mehr Umsatz am Tag, nicht nur 256 €. Deine Erklärung passt zu allen Angaben, weil mehr Nachfrage und höhere Produktivität zusammen mehr Verkauf in denselben Stunden ermöglichen. Dass höherer Lohn die Beschäftigten motiviert, ist allerdings nur eine Annahme, wie du selbst einschränkst.\n\nAls Nächstes ist **1 Lernkarte dieser Einheit fällig**. Danach käme die Prüfung „Kein Bus kommt: Tarifkonflikt bei Talbus“.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du noch Fragen zum Tarifkonflikt?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "121fea28-9943-575d-9c96-1fb2e3356f32",
+      "expectedStateVersion": 111,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "121fea28-9943-575d-9c96-1fb2e3356f32",
+      "savedMastery": 1,
+      "stateVersion": 112,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4962cebe-6001-519d-a147-4111f32c78e5"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 196,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist jetzt zum Üben bereit. Beantworte und bewerte sie im Kartenfenster und schreib mir danach **„weiter“**.\n\nFalls bei dir kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ac31cdc4-d88e-55fd-8b72-d1dc2ca3f97f",
+      "practiceScopeId": "economics-j9",
+      "expectedStateVersion": 112,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 112,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kein Bus kommt: Tarifkonflikt bei Talbus\n\nDas ist eine Prüfung mit **höchstens 12 Punkten**. Bearbeite alle Teile (A bis D) selbstständig und gib sie **einmal vollständig** ab. Vorher gibt es keine Hinweise oder Zwischenkontrollen.\n\n---\n\nDas Busunternehmen Talbus und alle Angaben zu ihm sind erfunden.\n\n**Zeitleiste 2027**\n\n| Datum | Ereignis |\n|---|---|\n| 10. Februar | Die Gewerkschaft will für die \\(100\\) Fahrerinnen und Fahrer \\(19\\) Euro je Stunde. Im Tarifvertrag stehen bisher \\(17\\) Euro. |\n| 24. Februar | Talbus ist nur zu \\(17{,}20\\) Euro bereit. Fahrer Emre will am nächsten Tag streiken. Die Gewerkschaft lehnt das ab. |\n| 31. März | Der alte Tarifvertrag läuft aus. |\n| 8. April | Die Gespräche enden ohne Ergebnis. |\n| 19. April bis 22. April | Die Gewerkschaft ruft zum Streik auf. Alle Fahrerinnen und Fahrer streiken \\(4\\) Tage lang. Kein Bus fährt. |\n| 3. Mai | Eine frühere Richterin, der beide Seiten vertrauen, schlägt \\(18\\) Euro vor. |\n| 7. Mai | Beide Seiten unterschreiben einen neuen Tarifvertrag mit \\(18\\) Euro je Stunde. Er gilt vom 1. Juni 2027 bis zum 31. Mai 2029 und erlaubt keine Ausnahmen. |\n\n**Ein normaler Tag bei Talbus**\n\n| Posten | Betrag in Euro |\n|---|---|\n| Einnahmen aus Einzeltickets | \\(6\\,000\\) |\n| Einnahmen aus Monatskarten, auf den Tag umgerechnet | \\(20\\,000\\) |\n| Lohn der Fahrerinnen und Fahrer | \\(13\\,600\\) |\n| Treibstoff | \\(4\\,400\\) |\n| übrige Kosten | \\(7\\,000\\) |\n\nAn einem Streiktag fallen die Einzeltickets, der Lohn der Fahrerinnen und Fahrer und der Treibstoff weg. Alles andere bleibt gleich. Die Monatskarten sind im Voraus bezahlt, und Talbus erstattet nichts.\n\n**Nach dem Streik.** Viele Menschen kamen an den Streiktagen zu spät zur Arbeit oder zur Schule. Bis Ende April kündigten \\(500\\) Fahrgäste ihre Monatskarte für \\(40\\) Euro im Monat. Ein Krankenhaus kauft bei Talbus Monatskarten für seine Beschäftigten. Es drohte zu kündigen, falls noch einmal gestreikt wird.\n\n**Nach dem neuen Tarifvertrag.** Um die höheren Lohnkosten aufzufangen, plant Talbus für August zwei Änderungen. Das Einzelticket kostet dann \\(2{,}80\\) Euro statt \\(2{,}50\\) Euro. Der letzte Bus am Abend fährt nicht mehr. Mit dieser Fahrt entfallen auch die dafür zusätzlich bezahlten Arbeitsstunden.\n\n**Fahrerin Lene.** Sie ist Mitglied der Gewerkschaft und arbeitet \\(8\\) Stunden am Tag. Ohne den Streik hätte sie an allen \\(4\\) Streiktagen gearbeitet. In ihrem Arbeitsvertrag stehen \\(17\\) Euro je Stunde, auch noch im Juni.\n\n**Recht**\n\n- Gesetzlicher Mindestlohn ab dem 1. Januar 2027: \\(14{,}60\\) Euro je Stunde (Stand Ende 2026)\n- Artikel 9 Absatz 3 Grundgesetz: „Das Recht, zur Wahrung und Förderung der Arbeits- und Wirtschaftsbedingungen Vereinigungen zu bilden, ist für jedermann und für alle Berufe gewährleistet.“\n- § 4 Absatz 1 TVG: „Die Rechtsnormen des Tarifvertrags, die den Inhalt, den Abschluß oder die Beendigung von Arbeitsverhältnissen ordnen, gelten unmittelbar und zwingend zwischen den beiderseits Tarifgebundenen […].“ Rechtsnormen sind hier die Regeln des Tarifvertrags.\n\n**Aufgaben**\n\n**A.** Erkläre für jeden der drei Zeitpunkte, ob die Friedenspflicht einem Streik für \\(19\\) Euro je Stunde im Weg stand: am 25. Februar, beim Streik im April und im Juli 2027. Begründe das jeweils mit dem Tarifvertrag. Erkläre kurz, wie die Verhandlungen von der Forderung bis zur Unterschrift verliefen und welche Rolle die Schlichtung spielte.\n\n**B.** Ein Fahrgast sagt: „Im Gesetz steht, dass der Tarifvertrag zwingend gilt. Also hat der Staat die \\(18\\) Euro festgelegt.“ Beurteile diese Behauptung mit Artikel 9 Absatz 3 Grundgesetz und § 4 Absatz 1 TVG. Erkläre dabei, was jede der beiden Gesetzesstellen regelt und was beide Seiten selbst vereinbart haben. Gib außerdem an, welchen Stundenlohn Lene für ihre Arbeit im Juni 2027 verlangen kann, und nenne ein Wort aus § 4 Absatz 1 TVG, auf das du dich stützt.\n\n**C.** Berechne, um wie viel Euro sich das Ergebnis von Talbus an einem Streiktag gegenüber einem normalen Tag verändert. Gib an, ob es steigt oder sinkt. Am 7. Mai stimmte Talbus einem höheren Lohn zu, als es im Februar zahlen wollte. Erschließe aus dem Material, wie der Streik Talbus unter Druck setzen konnte. Erkläre dazu in einer Wirkungskette, was der Streik für Dritte bedeutete und wie das auf Talbus zurückwirken konnte. Erkläre auch, warum die Rechnung für einen einzelnen Streiktag diesen Druck nicht zeigt.\n\n**D.** Eine Zeitung schreibt: „Die Fahrerinnen und Fahrer haben nur gewonnen, und den höheren Lohn bezahlt allein Talbus.“ Beurteile diesen Satz. Erkläre dazu mit zwei Wirkungsketten, wie der höhere Tariflohn über die Pläne von Talbus auf Fahrgäste und auf Beschäftigte wirken kann. Berechne Lenes Lohnausfall zum bisherigen Lohn. Nach wie vielen Arbeitsstunden gleicht der Mehrbetrag je Stunde gegenüber dem Angebot von \\(17{,}20\\) Euro diesen Ausfall aus? Zeige deinen Rechenweg. Lass Streikgeld weg."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 113,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4962cebe-6001-519d-a147-4111f32c78e5"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4962cebe-6001-519d-a147-4111f32c78e5",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 114
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 114,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4962cebe-6001-519d-a147-4111f32c78e5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8dee6c0a-0f76-5717-87b6-04ec89229371"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4962cebe-6001-519d-a147-4111f32c78e5",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Friedenspflicht (Streik für 19 € je Stunde)**\n\n- **25. Februar:** Ja, sie stand im Weg. Der alte Tarifvertrag mit 17 € lief noch bis zum 31. März. Solange er gilt, darf nicht für eine Änderung des darin geregelten Lohns gestreikt werden. Deshalb lehnt die Gewerkschaft Emres Wunsch zu Recht ab.\n- **April:** Nein. Der alte Vertrag war ausgelaufen, einen neuen gab es noch nicht, und die Gespräche waren am 8. April ohne Ergebnis geendet.\n- **Juli 2027:** Ja. Der neue Vertrag mit 18 € gilt vom 1. Juni 2027 bis zum 31. Mai 2029, also darf in dieser Zeit nicht für 19 € gestreikt werden.\n\n**Verlauf:** Forderung 19 € (10. Februar) → Angebot 17,20 € (24. Februar) → Gespräche ohne Ergebnis (8. April) → Streik (19. bis 22. April) → Schlichtungsvorschlag 18 € (3. Mai) → Unterschrift (7. Mai).\nDie Schlichterin vermittelte als Person, der beide vertrauen, und schlug einen Kompromiss vor. Entschieden hat sie nicht. Verbindlich wurden die 18 € erst durch die Unterschrift beider Seiten.\n\n**B. Hat der Staat die 18 € festgelegt?**\n\nNein, die Behauptung ist falsch.\n- **Art. 9 Abs. 3 GG** garantiert das Recht, Vereinigungen wie Gewerkschaften und Arbeitgeberverbände zu bilden, um Löhne und Arbeitsbedingungen zu wahren und zu fördern. Daraus folgt die Tarifautonomie: Die Tarifparteien handeln den Lohn selbst aus.\n- **§ 4 Abs. 1 TVG** regelt, wie das Vereinbarte wirkt: Es gilt direkt und verbindlich für beide tarifgebundenen Seiten. Eine Lohnhöhe steht dort nicht.\n- **Selbst vereinbart** haben Talbus und die Gewerkschaft die 18 €, die Laufzeit und dass es keine Ausnahmen gibt. Der Staat gibt nur den Rahmen vor, zum Beispiel den Mindestlohn von 14,60 € als Untergrenze.\n\n**Lene** kann im Juni **18 € je Stunde** verlangen, obwohl in ihrem Arbeitsvertrag 17 € stehen. Sie ist in der Gewerkschaft, und Talbus hat den Vertrag unterschrieben. Ich stütze mich auf das Wort **„zwingend“**: Der Arbeitsvertrag darf nicht zu ihrem Nachteil davon abweichen.\n\n**C. Ein Streiktag**\n\n- Normaler Tag: 6.000 + 20.000 − 13.600 − 4.400 − 7.000 = **1.000 €**\n- Streiktag: 20.000 − 7.000 = **13.000 €**\n- Das Ergebnis **steigt um 12.000 €**.\n- Probe: 13.600 + 4.400 = 18.000 € gespart, 6.000 € Einnahmen fehlen, also +12.000 €.\n\n**Wirkungskette:** Streik → kein Bus fährt → Menschen kommen zu spät zur Arbeit oder Schule → sie verlieren das Vertrauen in Talbus → 500 Fahrgäste kündigen ihre Monatskarte, und das Krankenhaus droht zu kündigen → Talbus verliert künftige Einnahmen → Druck, sich zu einigen und einen weiteren Streik zu vermeiden.\n\nAllein die 500 Kündigungen sind 500 · 40 € = 20.000 € weniger pro Monat, solange diese Leute nicht zurückkommen.\n\nDie Rechnung für einen Streiktag zeigt das nicht, weil die Monatskarten schon bezahlt sind und nicht erstattet werden. Die Kündigungen wirken erst später, dafür vielleicht über viele Monate.\n\n**D. „Nur gewonnen, und allein Talbus bezahlt“**\n\nDer Satz ist so nicht richtig.\n\n- **Kette 1 (Fahrgäste):** höherer Lohn → höhere Kosten → Einzelticket soll von 2,50 € auf 2,80 € steigen → Fahrgäste zahlen mehr oder steigen um, dann kann Talbus auch Einnahmen verlieren.\n- **Kette 2 (Beschäftigte):** höherer Lohn → höhere Kosten → letzter Bus soll gestrichen werden → zusätzlich bezahlte Stunden fallen weg → manche Fahrer verdienen weniger als erhofft. Auch Fahrgäste am späten Abend haben dann keinen Bus.\n\nTalbus trägt wohl trotzdem einen Teil: Es sind 13.600 : 17 = 800 Stunden am Tag, also 800 € Mehrkosten. Ohne Änderungen bliebe von 1.000 € nur 200 € Ergebnis. Ob die Pläne das ausgleichen, weiß man noch nicht.\n\n**Lene:**\n- Lohnausfall: 4 Tage · 8 Std. · 17 € = **544 €**\n- Mehrbetrag gegenüber dem Angebot: 18 € − 17,20 € = 0,80 €\n- 544 € : 0,80 € = **680 Arbeitsstunden** (Probe: 680 · 0,80 = 544)\n\nDas sind 85 Arbeitstage zu 8 Stunden. Erst danach ist sie im Plus, vorausgesetzt, sie arbeitet lange genug dort und hätte ohne Streik wirklich 17,20 € bekommen. Die Fahrer haben also beim Stundenlohn gewonnen, hatten aber zuerst einen Verlust und können durch gestrichene Stunden auch Nachteile haben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist nach meiner Bewertung beherrscht und gespeichert.\n\n| Teil | Punkte | Das hast du gezeigt |\n|---|---|---|\n| **A** Friedenspflicht und Verlauf | 3 / 3 | Alle drei Zeitpunkte sind richtig und mit dem jeweiligen Vertragsstand begründet. Du erklärst auch, dass die Schlichterin nur vorschlägt und erst die Unterschrift bindet. |\n| **B** Staat oder Tarifparteien | 3 / 3 | Du trennst sauber zwischen Koalitionsfreiheit, Wirkung des Vertrags und vereinbartem Inhalt. Die 18 € für Lene sind mit „zwingend“ belegt. |\n| **C** Streiktag und Druck | 3 / 3 | Die Rechnung stimmt (+12.000 €). Deine Wirkungskette erklärt, warum die Tagesrechnung den Druck nicht zeigt. |\n| **D** Zeitungssatz | 3 / 3 | Du hast beide Wirkungsketten und den richtigen Lohnvergleich: 544 € Ausfall und 680 Stunden. |\n\n**Im Vergleich mit der Musterlösung**\n- **B:** Sie stützt Lenes Anspruch vor allem auf „unmittelbar“: Die 18 € gelten direkt, obwohl im Arbeitsvertrag noch 17 € stehen. Dein „zwingend“ ist genauso richtig.\n- **C:** Sie formuliert vorsichtiger: Manche *könnten* wegen des Ausfalls gekündigt haben. Du schreibst, die Menschen verlieren das Vertrauen. Das Material belegt diese Ursache nicht sicher, deshalb wäre „vermutlich“ besser.\n- **D:** Sie beziffert zusätzlich den Aufschlag von 0,30 € je Einzelfahrt und betont, dass Fahrer mit gleich vielen Stunden trotzdem gewinnen. Deine Rechnung zu den 800 € Mehrkosten am Tag ist eine gute Ergänzung.\n\nAls Nächstes ist **„Berufswahlprofil und Anforderungsprofile abgleichen“** vorgesehen.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4962cebe-6001-519d-a147-4111f32c78e5",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4962cebe-6001-519d-a147-4111f32c78e5",
+      "expectedStateVersion": 114,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4962cebe-6001-519d-a147-4111f32c78e5",
+      "savedMastery": 1,
+      "stateVersion": 115,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8dee6c0a-0f76-5717-87b6-04ec89229371"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 21.1
+   }
+  },
+  {
+   "index": 199,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Berufswahlprofil und Anforderungsprofile abgleichen\n\nEs geht darum, **was du selbst mitbringst und willst**, mit dem zu vergleichen, **was ein Beruf verlangt und bietet**. Dein Profil hat vier Bereiche:\n\n- **Interessen:** was du gern machst\n- **Fähigkeiten:** was du kannst\n- **Werte:** was dir bei der Arbeit wichtig ist\n- **Zukunftsvorstellungen:** wie du später leben willst\n\n**Unser Beispiel:** Nele (15) schwankt zwischen zwei Ausbildungen, Hörakustik und Vermessungstechnik (vereinfacht dargestellt).\n\n| Bereich | Nele | Hörakustik | Vermessung |\n|---|---|---|---|\n| Interesse | mag Technik | Hörgeräte einstellen | Gelände vermessen |\n| Interesse | ist gern draußen | Arbeit drinnen | oft draußen |\n| Fähigkeit | erklärt geduldig, belegt durch Nachhilfe | täglich nötig | seltener nötig |\n| Fähigkeit | rechnet unsicher mit Winkeln | selten nötig | täglich nötig |\n| Wert | will Menschen direkt helfen | ja, im Gespräch | eher indirekt |\n| Zukunft | will abends zu Hause sein | Geschäft am Ort | manchmal weite Fahrten |\n\n**Was meinst du: Welcher Beruf passt im Moment besser zu Nele, und wovon hängt dein Urteil ab?**\n\nSchreib einfach deine erste Idee. Wenn du lieber zuerst eine Erklärung möchtest oder direkt dein eigenes Profil vergleichen willst, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+      "expectedStateVersion": 115,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 116
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 116,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71631d2d-d158-5b06-a316-e80b312503e3"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.8
+   }
+  }
+ ]
+}

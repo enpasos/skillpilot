@@ -1,0 +1,839 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "378830b4-1fa4-518b-8bea-d5bd3d48ed50",
+ "label": "wages-as-costs-and-income",
+ "title": "Löhne zwischen Kosten und Kaufkraft",
+ "taskId": "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46",
+ "contentSha256": "sha256:35e353a769076a28a76d60f024ab7f8ec95b311ea6ef36ad5ad06ae3abb07344",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 193,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/autopilot/walk-autopilot-transcript-193.json",
+   "finalSha256": "sha256:f669563ac1913f9a163394bb11649842731e86d1fb2a89e547db7f09a7ffff06",
+   "sha256": "sha256:1528d4846120e82b0f8120fa63637c297beab68a10a1689421bb35831278ad20",
+   "bytes": 717857,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 161,
+   "firstGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+   "chosenBy": "backend",
+   "startedInTurn": 160
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "94264f00-d0b2-564c-8338-747228390c20",
+     "completed": true,
+     "turn": 166,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 163,
+   "conversation": 33,
+   "stoppedAtGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 34,
+   "turn": 164,
+   "newLearningSession": true,
+   "resumedAtGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b0d6ba608eb984b6ee527525228eae6c3bd573f345ffa82fe7d99a85af1375d3",
+    "rubricRevision": "sha256:1cfb5becbc68412cff891f8133f415f45e1ed657871834092d54a71de2fd2b09",
+    "fingerprint": "sha256:b490604791ceb3c89d051450c1da2da7c18b89b6d53c76948e0e74ad5342a4eb",
+    "passedAt": "2026-12-28T22:35:26.969475Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 168,
+   "taskCoverage": 1,
+   "handedInTurn": 169,
+   "evaluatedInTurn": 169,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 169,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 169,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b0d6ba608eb984b6ee527525228eae6c3bd573f345ffa82fe7d99a85af1375d3",
+    "rubricRevision": "sha256:1cfb5becbc68412cff891f8133f415f45e1ed657871834092d54a71de2fd2b09",
+    "fingerprint": "sha256:b490604791ceb3c89d051450c1da2da7c18b89b6d53c76948e0e74ad5342a4eb",
+    "passedAt": "2026-12-28T22:35:26.969475Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+   "toTitle": "Folgen des demografischen Wandels für den Arbeitsmarkt erklären",
+   "to": {
+    "block": "skilled-workers-and-demographic-change",
+    "unitId": "7cfa577f-cc3f-58fe-ad81-83586f6cb9c7"
+   },
+   "turn": 169,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 160,
+   "goalId": "94264f00-d0b2-564c-8338-747228390c20",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 168,
+   "goalId": "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 4
+  },
+  {
+   "turn": 169,
+   "goalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 33,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:33:03.837Z",
+   "endedAt": "2026-12-28T22:33:28.445Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 34,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:33:29.095Z",
+   "endedAt": "2026-12-28T22:35:32.925Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "94264f00-d0b2-564c-8338-747228390c20": "Lohnforderung und Angebot in einer Tarifverhandlung beurteilen",
+  "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46": "Tarifrunde im Einzelhandel von Modellland",
+  "b727bdda-ea96-5acd-b23f-ed94777ba7a0": "Folgen des demografischen Wandels für den Arbeitsmarkt erklären",
+  "35f16cc1-edfb-5cf5-8711-44fa209b4db7": "Eine Baufirma und drei Regionen",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik"
+ },
+ "cost": {
+  "coachUsd": 0.5314,
+  "learnerUsd": 0.1203,
+  "totalUsd": 0.6517
+ },
+ "startedAt": "2026-12-28T22:33:03.837Z",
+ "finishedAt": "2026-12-28T22:35:32.925Z",
+ "transcript": [
+  {
+   "index": 160,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n- **Mariam: saisonal.** Bei Frost darf niemand aufs Dach, und das passiert jeden Winter. Wenn der Frost vorbei ist, kann die Baustelle weitergehen (Aufträge liegen schon vor). Dann arbeitet sie wieder, bekommt Lohn und zahlt davon Lohnsteuer.\n- **Samira: konjunkturell.** Der Bauherr baut nicht weiter, weil er und viele andere sich um ihr Einkommen sorgen. Die Nachfrage fehlt also. Dazu passt, dass auch **Möbelhäuser** Personal entlassen (ebenso Werkstätten und Hotels).\n- **Joris: strukturell.** Ein Programm erledigt seine Arbeit dauerhaft, und für die gesuchte Softwareentwicklung fehlt ihm die Ausbildung.\n- **Levent: friktionell.** Passende Stellen in der Nähe gibt es, er sucht und vergleicht noch. Er muss sich bewerben, eine Zusage bekommen und die Stelle antreten. Dann fließt wieder Lohn und damit auch Lohnsteuer.\n\n**B.**\n- **Nord: konjunkturell.** In allen Gruppen gibt es mehr Arbeitslose (Metall +150, Handel +160, IT +90, zusammen +400) und weniger offene Stellen (−160, −190, −140, zusammen −490). Der Rückgang geht also quer durch die Berufe.\n- **Süd: strukturell.** Im Metall steigt die Zahl der Arbeitslosen um 520, die offenen Stellen sinken um 240. Im Handel ändert sich fast nichts (−10 und +10). In der IT gibt es 110 Arbeitslose weniger und 430 Stellen mehr. Insgesamt sind es 400 Arbeitslose mehr, obwohl es auch 200 offene Stellen mehr gibt. Die Arbeit verschiebt sich also, und die Berufe passen nicht mehr.\n- **Saisonal** scheidet weitgehend aus, weil beide Werte aus dem Januar stammen und der übliche Winter deshalb in beiden steckt.\n\n**C.** Die gleiche Gesamtzahl heißt nicht, dass das Problem dasselbe ist.\n- **Nord:** Der Kurs passt nicht. In der IT gibt es schon 390 Arbeitslose und nur 130 offene Stellen. Mit 300 zusätzlichen IT-Leuten wäre die Konkurrenz noch größer. Besser wäre, die Nachfrage zu stärken, zum Beispiel durch zusätzliche staatliche Bauaufträge oder Steuersenkungen. Kurzarbeit könnte außerdem weitere Entlassungen verhindern.\n- **Süd:** Der Kurs passt. In der IT stehen 700 offene Stellen nur 190 Arbeitslosen gegenüber, also 510 Stellen mehr als Bewerber. Die 300 Umgeschulten könnten dort gebraucht werden. Allerdings dauert der Kurs, und nicht jeder ist dafür geeignet oder schafft ihn.\n\n**D.**\n- Alle Arbeitslosen: 1 300 − 1 000 = **+300** (+30 %).\n- Länger als zwei Jahre: 350 − 50 = **+300** (das Siebenfache). Ihr Anteil steigt von 5 % auf etwa 27 % (350 : 1 300).\n\n**Satz 1 („trifft nur die Arbeitslosen“) stimmt nicht.** Im Abschwung wird weniger verkauft und produziert, Betriebe entlassen Leute oder kürzen Stunden. Die Einkommen sinken, also kommt weniger Lohnsteuer herein. Weil weniger ausgegeben wird, nehmen auch Läden weniger ein, und der Staat bekommt weniger Umsatzsteuer. Gleichzeitig muss er mehr für Arbeitslosengeld und Unterstützung zahlen.\n\n**Satz 2 („alles wie vorher“) stimmt auch nicht.** Die Nachfrage ist wieder so hoch wie vorher, aber es gibt 300 Arbeitslose mehr, und das trotz 1 200 statt 900 offener Stellen. Die Anzeigen nennen neue Geräte und Programme. Wer lange arbeitslos war, hat damit wahrscheinlich nie gearbeitet und auch Übung verloren. Diese Leute bekommen trotz Erholung keine Stelle und keinen Lohn. Dem Staat fehlen dann weiter Steuern, und er zahlt weiter Unterstützung. Aus der konjunkturellen ist also zum Teil strukturelle Arbeitslosigkeit geworden. Helfen könnte eine Weiterbildung an den neuen Geräten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Eine Baufirma und drei Regionen“ ist damit gemeistert und gespeichert. 🎉\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Vier Fälle | 3 / 3 | Alle vier Formen sind aus der Ursache begründet. Für Mariam und Levent hast du den Weg zurück zu Lohn und Lohnsteuer erklärt und für Samira passende Branchen genannt. |\n| **B** Nord und Süd | 3 / 3 | Du hast mit den Berufsgruppen argumentiert, nicht nur mit den Summen: Nord konjunkturell, Süd strukturell. Auch der Ausschluss von „saisonal“ stimmt. |\n| **C** Kursvorschlag | 3 / 3 | Du hast beide Regionen getrennt anhand der IT-Zahlen beurteilt und je eine passende Maßnahme genannt. |\n| **D** Kommentar | 3 / 3 | Beide Anstiege um je 300 stimmen. Du hast beide Sätze widerlegt und erklärt, warum die Folgen trotz Erholung anhalten können. |\n\n**Vergleich mit der Musterlösung**\n\nDeine Antworten stimmen in allen Kernpunkten mit ihr überein. Zwei Gedanken daraus sind noch nützlich:\n\n- **Zu C:** Auch andere Urteile lassen sich begründen. In Nord könnte man den Kurs als Vorbereitung auf den nächsten Aufschwung verteidigen. In Süd könnte man ihn vorerst ablehnen, weil offen ist, welche Kenntnisse nach Kursende gefragt sind. Entscheidend ist also nicht nur, ob heute Stellen frei sind, sondern auch, ob sie es nach dem Kurs noch sind.\n- **Zu D:** Die Musterlösung formuliert vorsichtiger: Wer lange ohne Arbeit war, konnte den Umgang mit neuen Geräten *womöglich* nicht lernen. Die Anzeigen allein beweisen nicht, dass das auf jeden Langzeitarbeitslosen zutrifft. Dein „wahrscheinlich“ war passend, nur „Diese Leute bekommen … keine Stelle“ klingt etwas zu sicher.\n\nAls Nächstes käme **„Lohnforderung und Angebot in einer Tarifverhandlung beurteilen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "35f16cc1-edfb-5cf5-8711-44fa209b4db7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "35f16cc1-edfb-5cf5-8711-44fa209b4db7",
+      "expectedStateVersion": 64,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "35f16cc1-edfb-5cf5-8711-44fa209b4db7",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 15.2
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 33,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lohnforderung und Angebot in einer Tarifverhandlung beurteilen\n\n**Die Situation (erfundene Modelldaten):** In den Brotfabriken von Modellland liegt der Lohn seit einem Jahr bei **20 € je Stunde**. Nun wird verhandelt:\n\n- Die **Gewerkschaft** fordert **7 %** mehr.\n- Die **Arbeitgeber** bieten **2 %**.\n\nSeit dem letzten Jahr ist Folgendes passiert:\n\n- Je Arbeitsstunde werden **2 % mehr Brote** gebacken und verkauft, bei gleichem Verbrauch von Mehl und Energie je Brot.\n- Die Verkaufs-, Einkaufs- und Verbraucherpreise sind um **3 %** gestiegen.\n\n**Was meinst du: Wer hat die besseren Gründe, und warum?** Eine erste Vermutung reicht. Überlege zum Beispiel, was mit der Kaufkraft der Beschäftigten und mit den Kosten der Betriebe passiert.\n\nWenn dir das Thema noch neu ist, sag einfach „erklär mir das“, dann gehen wir den Fall gemeinsam Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b727bdda-ea96-5acd-b23f-ed94777ba7a0"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Beide übertreiben etwas, und angemessen wären ungefähr 5 %. 3 % braucht es, damit die Kaufkraft bei gestiegenen Preisen gleich bleibt, und weil pro Stunde 2 % mehr Brote gebacken werden, können die Betriebe noch etwa 2 % drauflegen, ohne dass ihre Lohnkosten je Brot stärker steigen als die Verkaufspreise.",
+   "coach": [
+    "**Gut begründet, dein Kern stimmt.** Die 3 % sichern die Kaufkraft, und die 2 % Produktivität schaffen zusätzlichen Spielraum. Zusammen sind das rund 5 % (genau 1,02 · 1,03 − 1 = 5,06 %). Bei 5 % steigen die Lohnkosten je Brot um etwa 2,9 %, also knapp weniger als die Preise.\n\n„Angemessen“ ist damit aber noch nicht entschieden: Die 5 % halten die bisherige Aufteilung ungefähr gleich. Ob diese Aufteilung gerecht ist, ist eine Wertfrage. Außerdem haben beide Seiten Interessen, die über die Rechnung hinausgehen.\n\nProbier das jetzt selbst an einem neuen Fall:\n\n### Tarifrunde in den Wäschereien\n*Alle Angaben sind erfundene Modelldaten.*\n\nDie Wäschereien in Modellland waschen vor allem für Hotels. Der Lohn liegt seit einem Jahr bei **16 € je Stunde**. Vor einem Jahr wurden je Arbeitsstunde **20 kg Wäsche** gewaschen und abgerechnet. Heute sind es **1 % mehr**. Die Verbraucherpreise und die Waschpreise stiegen um **4 %**. Auch der Betrag, der je abgerechnetem Kilogramm nach Material und Energie bleibt, stieg um **4 %**.\n\nDie Gewerkschaft fordert **7 %** mehr Lohn. Die Arbeitgeber bieten **3 %**.\n\nDie Beschäftigten geben fast ihren ganzen Lohn für Miete, Lebensmittel und Energie aus. Einige Hotels überlegen, ihre Wäsche in Zukunft im Nachbarland waschen zu lassen.\n\n**a)** Berechne den Verteilungsspielraum. Berechne dann für Angebot und Forderung den neuen Stundenlohn, die Lohnkosten je Kilogramm und den Reallohn in Preisen des Vorjahres.\n\n**b)** Ein Vertreter der Arbeitgeber sagt: „Steigt der Lohn um mehr als die Produktivität, also um mehr als 1 %, bekommen die Beschäftigten einen größeren Anteil als bisher.“ Er meint den Lohnanteil an dem Betrag, der je Arbeitsstunde nach Material und Energie bleibt. Finde den Denkfehler.\n\n**c)** Jetzt rückwärts: Nach der Einigung hat der Stundenlohn genau dieselbe Kaufkraft wie vor einem Jahr. Erschließe, um wie viel Prozent der Lohn gestiegen ist. Erkläre, wer im Modell den Zuwachs an Produktivität bekommt.\n\n**d)** Nenne für jede Seite den stärksten Grund und das Interesse dahinter. Welchen Abschluss hältst du für vertretbar? Nenne ihn in Prozent und begründe, welcher Grund schwerer wiegt. Sag auch, ob dein Urteil vor allem an einer Tatsache, einer Annahme oder einem Wert hängt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 33,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch offen, ich habe es nicht als gemeistert gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. In einem neuen Chat sehe ich dieses Gespräch nicht. Wenn du an der Wäscherei-Aufgabe anknüpfen willst, kopiere sie dir am besten mit deinen Notizen.\n\nDeine erste Einschätzung zu den Brotfabriken war schon gut begründet. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.9
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 34,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Lohnforderung und Angebot in einer Tarifverhandlung beurteilen\n\nStell dir eine Tarifrunde in den Brotfabriken von Modellland vor (erfundene Modelldaten):\n\n- **Lohn:** seit einem Jahr 20 € je Stunde\n- **Gewerkschaft:** fordert 7 % mehr\n- **Arbeitgeber:** bieten 2 %\n- **Produktivität:** früher 50, heute 51 Brote je Arbeitsstunde (+2 %)\n- **Preise:** Verkaufs-, Einkaufs- und Verbraucherpreise sind um 3 % gestiegen.\n\nWer hat die besseren Gründe? Dafür helfen drei Fragen:\n\n1. **Was gibt es zu verteilen?** Wie viel mehr erwirtschaftet eine Arbeitsstunde in Euro?\n2. **Kaufkraft:** Was können sich die Beschäftigten von ihrem neuen Lohn leisten?\n3. **Kosten:** Was kostet die Betriebe der Lohn je Brot?\n\n**Was ist dein erster Eindruck: Welche Seite hat die besseren Gründe, und warum?** Eine grobe Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Falls du hier schon etwas gelöst hattest, schreib kurz dazu, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b727bdda-ea96-5acd-b23f-ed94777ba7a0"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein erster Eindruck: Die 7 % sind zu hoch und die 2 % zu niedrig, weil die Preise schon um 3 % gestiegen sind und man mit nur 2 % weniger kaufen könnte. Ich würde vermuten, dass etwas um 5 % passt (3 % Preise + 2 % Produktivität), bin mir aber nicht sicher, wie man das mit den Kosten je Brot begründet.",
+   "coach": [
+    "Dein Ansatz stimmt: Bei 2 % Lohnplus und 3 % höheren Preisen sinkt die Kaufkraft, und „Preise plus Produktivität“ ist die richtige Faustregel für den **Verteilungsspielraum**.\n\n**Die Begründung über die Kosten je Brot**\n\nLohnkosten je Brot = Stundenlohn ÷ Brote je Stunde\n\n| | Lohn je Stunde | Brote je Stunde | Lohnkosten je Brot |\n|---|---|---|---|\n| vor einem Jahr | 20,00 € | 50 | 0,40 € |\n| bei 2 % | 20,40 € | 51 | 0,40 € |\n| bei 5 % | 21,00 € | 51 | ca. 0,412 € |\n| bei 7 % | 21,40 € | 51 | ca. 0,42 € |\n\nBei 5 % steigen die Lohnkosten je Brot um rund 3 %, also genauso stark wie der Preis. Der Lohn nimmt von jedem Brot denselben Anteil wie vorher, und für die Betriebe wächst ihr Teil im gleichen Maß.\n\n- **Über dem Spielraum** (7 %) steigen die Lohnkosten je Brot stärker als der Preis, und der Anteil der Betriebe schrumpft.\n- **Darunter** (2 %) wächst der Anteil der Betriebe.\n\nDie 5 % halten also die bisherige Aufteilung. Ob diese Aufteilung *gerecht* ist, ist damit noch nicht entschieden.\n\n**Jetzt du, an einem neuen Fall (erfundene Modelldaten)**\n\nDie Wäschereien in Modellland waschen vor allem für Hotels. Der Lohn liegt seit einem Jahr bei 16 € je Stunde. Vor einem Jahr wurden je Arbeitsstunde 20 Kilogramm Wäsche gewaschen und abgerechnet. Heute sind es 1 % mehr. Die Verbraucherpreise und die Waschpreise stiegen um 4 %. Auch der Betrag, der je abgerechnetem Kilogramm nach Material und Energie bleibt, stieg um 4 %.\n\nDie Gewerkschaft fordert 7 % mehr Lohn. Die Arbeitgeber bieten 3 %.\n\nDie Beschäftigten geben fast ihren ganzen Lohn für Miete, Lebensmittel und Energie aus. Einige Hotels überlegen, ihre Wäsche in Zukunft im Nachbarland waschen zu lassen.\n\n**a)** Berechne den Verteilungsspielraum. Berechne dann für Angebot und Forderung den neuen Stundenlohn, die Lohnkosten je Kilogramm und den Reallohn in Preisen des Vorjahres.\n\n**b)** Ein Vertreter der Arbeitgeber sagt: „Steigt der Lohn um mehr als die Produktivität, also um mehr als 1 %, bekommen die Beschäftigten einen größeren Anteil als bisher.“ Er meint den Lohnanteil an dem Betrag, der je Arbeitsstunde nach Material und Energie bleibt. Finde den Denkfehler.\n\n**c)** Jetzt rückwärts: Nach der Einigung hat der Stundenlohn genau dieselbe Kaufkraft wie vor einem Jahr. Erschließe, um wie viel Prozent der Lohn gestiegen ist. Erkläre, wer im Modell den Zuwachs an Produktivität bekommt.\n\n**d)** Nenne für jede Seite den stärksten Grund und das Interesse dahinter. Welchen Abschluss hältst du für vertretbar? Nenne ihn in Prozent und begründe, welcher Grund schwerer wiegt. Sag auch, ob dein Urteil vor allem an einer Tatsache, einer Annahme oder einem Wert hängt.\n\nDu kannst alles auf einmal oder Schritt für Schritt schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 166,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Spielraum, Angebot und Forderung**\n\nProduktivität: 20 kg · 1,01 = 20,2 kg je Stunde.\nSpielraum: 1,04 · 1,01 = 1,0504, also rund 5 % (16 € → ca. 16,81 €, etwa 0,81 € mehr je Stunde).\nVorher: Lohnkosten 16 € ÷ 20 kg = 0,80 € je kg.\n\n| | neuer Lohn | Lohnkosten je kg | Reallohn (÷ 1,04) |\n|---|---|---|---|\n| Angebot 3 % | 16,48 € | ca. 0,816 € (+2 %) | ca. 15,85 € (rund −1 %) |\n| Forderung 7 % | 17,12 € | ca. 0,848 € (+6 %) | ca. 16,46 € (rund +3 %) |\n\nKontrolle: Beim Angebot liegt der Lohn unter der Preissteigerung, also sinkt die Kaufkraft. Bei der Forderung steigen die Lohnkosten je kg stärker als 4 %.\n\n**b) Denkfehler**\n\nDer Vertreter vergleicht den Lohn in Euro nur mit der Mengensteigerung von 1 % und vergisst die Preise. Was je Stunde nach Material und Energie bleibt, wächst um die Menge (1 %) *und* den Betrag je kg (4 %), also um rund 5 %. Der Lohnanteil steigt erst, wenn der Lohn um mehr als etwa 5 % steigt.\n\n**c) Rückwärts**\n\nGleiche Kaufkraft heißt, der Lohn steigt genau wie die Verbraucherpreise, also um **4 %** (16,64 €; 16,64 ÷ 1,04 = 16 €).\nDie Lohnkosten je kg sind dann 16,64 ÷ 20,2 ≈ 0,824 €, also nur rund 3 % höher, während der Betrag je kg um 4 % steigt. Den Zuwachs an Produktivität bekommen damit die Betriebe. Ihr Anteil wächst, der Lohnanteil sinkt.\n\n**d) Urteil**\n\n- **Gewerkschaft:** Der stärkste Grund ist, dass bis 5 % Preise und Produktivität gedeckt sind. Die Beschäftigten geben fast alles für Miete, Lebensmittel und Energie aus. Ihr Interesse ist, den Lebensstandard zu halten und zu verbessern.\n- **Arbeitgeber:** Der stärkste Grund ist, dass Hotels ins Nachbarland wechseln könnten, wenn das Waschen hier zu teuer wird. Ihr Interesse ist, Aufträge und Gewinn zu sichern, und damit hängen auch Arbeitsplätze zusammen.\n\nIch halte **4,5 %** für vertretbar (16,72 €). Die Kaufkraft steigt dann leicht (16,72 ÷ 1,04 ≈ 16,08 €), und die Lohnkosten je kg steigen um rund 3,5 % (0,828 €), also etwas weniger als die 4 %. Die Kaufkraft wiegt für mich schwerer, deshalb gehe ich mindestens über 4 %. Wegen der Abwanderungsgefahr bleibe ich aber etwas unter den 5 %.\n\nMein Urteil hängt vor allem an einer **Annahme**, nämlich dass wirklich Hotels abwandern, wenn die Waschpreise steigen. Wir wissen nicht, wie teuer das Nachbarland ist und wie viel der Transport kostet. Wäre die Gefahr klein, würde ich 5 % nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel ist nach meiner Einschätzung erreicht und als gemeistert gespeichert.**\n\n- **a)** Spielraum und alle Werte für Angebot und Forderung stimmen.\n- **b)** Du hast den Denkfehler genau getroffen: Der zu verteilende Betrag wächst durch Menge *und* Preis, nicht nur durch die 1 % mehr Menge.\n- **c)** 4 % ist richtig, ebenso die Folgerung, dass der Produktivitätszuwachs dann bei den Betrieben landet.\n- **d)** Du hast beide Interessen benannt und abgewogen. Besonders stark ist, dass du die Abwanderung als Annahme erkennst und sagst, wie sich dein Urteil ohne sie ändern würde.\n\nEine kleine Ergänzung zu d): Ob Hotels wechseln, hängt nicht nur davon ab, dass die Waschpreise hier steigen. Entscheidend ist, wie sie sich **im Vergleich zum Nachbarland** entwickeln, einschließlich Transport. Du hattest das mit den fehlenden Angaben schon angedeutet.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach kannst du mit der Prüfungsaufgabe „Tarifrunde im Einzelhandel von Modellland“ oder mit einem neuen Thema weitermachen, zum Beispiel den Folgen des demografischen Wandels für den Arbeitsmarkt.\n\n**Wollen wir mit der Karte weitermachen, oder hast du noch Fragen zur Tarifaufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "94264f00-d0b2-564c-8338-747228390c20",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "94264f00-d0b2-564c-8338-747228390c20",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 167,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "1 Lernkarte dieser Einheit ist fällig. Übe sie im Kartenfenster und schreib danach kurz „fertig“, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-q2",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 66,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 168,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Ich lege dir jetzt die Prüfungsaufgabe vor, die als Nächstes dran ist.\n\nDein aktives Lernziel: Tarifrunde im Einzelhandel von Modellland\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite sie allein und gib alles **in einem Mal** ab. Rückmeldung bekommst du erst nach der vollständigen Abgabe.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Material: Die Tarifrunde\nIm Einzelhandel von Modellland verhandeln Gewerkschaft und Arbeitgeber. Der Stundenlohn beträgt seit einem Jahr 15 Euro. Die Gewerkschaft fordert 1,20 Euro mehr je Stunde. Die Arbeitgeber bieten 0,45 Euro mehr je Stunde. Der neue Lohn soll für die nächsten zwölf Monate gelten.\n\n| | vor einem Jahr | heute |\n|---|---|---|\n| verkaufte Artikel je Arbeitsstunde | 150 | 153 |\n| Preis des Warenkorbs der Haushalte | 2 500 Euro | 2 600 Euro |\n\nDie Händler verkaufen die gleiche Mischung von Artikeln wie vor einem Jahr. Ihre Verkaufspreise und ihre Preise beim Einkauf der Ware sind im selben Maß gestiegen wie der Preis des Warenkorbs.\n\n### Material: Die Lage der Händler heute\n- Von 100 Euro Umsatz zahlen die Händler 70 Euro für den Einkauf der Ware, 12 Euro für Löhne und 16 Euro für Miete, Energie und Sonstiges. Der Rest von 2 Euro ist Gewinn.\n- Viele Kunden vergleichen die Preise mit dem Onlinehandel.\n- Jede zehnte Stelle in den Läden ist unbesetzt.\n\n### Material: Wohin zusätzlicher Lohn fließt\nVon 100 Euro zusätzlichem Lohn gehen im Modell 40 Euro in Steuern, Abgaben und Ersparnisse. Weitere 35 Euro geben die Beschäftigten für Handwerker, Reisen und andere Dienstleistungen aus. Die übrigen 25 Euro geben sie im Einzelhandel aus.\n\n### Material: Eine frühere Tarifrunde\nVor einigen Jahren stieg der Stundenlohn im Einzelhandel durch einen Abschluss von 12 Euro auf 12,60 Euro. Er galt für die beiden Ketten Lindentor und Moorau gleichermaßen.\n\n| Lohnkosten je verkauftem Artikel | vor dem Abschluss | ein Jahr danach |\n|---|---|---|\n| Lindentor | 10 Cent | 10 Cent |\n| Moorau | 12 Cent | 12,6 Cent |\n\n---\n\n### Aufgaben\n\n**A.** Berechne aus der ersten Tabelle, um wie viel Prozent Produktivität und Preise gestiegen sind, und bestimme daraus den Verteilungsspielraum. Berechne, wie viel Prozent Forderung und Angebot ausmachen. Ein Händler sagt: „Bei jeder Lohnerhöhung bekommen die Beschäftigten einen größeren Anteil als vor einem Jahr.“ Gemeint ist ihr Anteil an dem Geld, das je Arbeitsstunde nach dem Einkauf der Ware übrig bleibt. Prüfe die Aussage für die Forderung und für das Angebot und begründe beide Ergebnisse. Nimm dafür an, dass der neue Lohn bei heutigen Preisen und heutiger Produktivität gilt. Berechne außerdem, bei welchem Stundenlohn die Lohnkosten je Artikel heute genauso hoch wären wie vor einem Jahr.\n\n**B.** Eine Sprecherin der Gewerkschaft sagt: „Höhere Löhne kosten die Händler unter dem Strich nichts. Die Beschäftigten kaufen ja im Einzelhandel ein, also kommt das Geld zurück.“ Berechne, wie viel von 100 Euro zusätzlichem Lohn den Händlern durch diese Einkäufe direkt zurückfließt und nach Wareneinkauf bleibt. Nimm an, dass die Ware auch beim zusätzlichen Umsatz 70 % des Verkaufserlöses kostet. Beurteile die Behauptung anhand dieses direkten Rückflusses. Erkläre außerdem in einer Wirkungskette, wie der zusätzliche Lohn trotzdem Arbeitsplätze in anderen Betrieben schaffen kann.\n\n**C.** Erschließe für beide Ketten, wie viele Artikel sie vor dem früheren Abschluss und ein Jahr danach je Arbeitsstunde verkauften. Erkläre damit, warum sich die Lohnkosten je Artikel trotz desselben Abschlusses verschieden entwickelten. Nimm dann an, dass der Stundenlohn in der heutigen Runde bei beiden Ketten um denselben Prozentsatz steigt und sich die Produktivität prozentual wieder so entwickelt wie damals. Vergleiche, wie sich die Lohnkosten je Artikel bei beiden Ketten prozentual verändern. Nenne zum Schluss die Angabe, die im Material zur früheren Tarifrunde fehlt, um zu entscheiden, ob die Kaufkraft des Stundenlohns gestiegen ist.\n\n**D.** Beurteile Forderung und Angebot der heutigen Runde. Erkläre zuerst, warum der geringe Gewinn und die unbesetzten Stellen für denselben Händler in verschiedene Richtungen sprechen können. Nenne dann ein Interesse der Gewerkschaft und stütze es auf eine Angabe aus dem Material. Schlage einen Abschluss in Euro oder Prozent vor. Er darf auch der Forderung oder dem Angebot entsprechen. Begründe, welcher Grund für dich schwerer wiegt. Nenne zum Schluss eine unsichere Annahme, von der dein Urteil abhängt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b727bdda-ea96-5acd-b23f-ed94777ba7a0"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Spielraum, Forderung und Angebot**\n\n- Produktivität: 153 ÷ 150 = 1,02, also **+2 %**\n- Preise: 2 600 ÷ 2 500 = 1,04, also **+4 %**\n- Verteilungsspielraum: 1,02 · 1,04 = 1,0608, also **rund 6,1 %** (15 € → ca. 15,91 €)\n- Forderung: 1,20 ÷ 15 = **8 %** (16,20 €)\n- Angebot: 0,45 ÷ 15 = **3 %** (15,45 €)\n\n**Aussage des Händlers:** Heute bleiben von 100 € Umsatz 30 € nach dem Wareneinkauf, davon sind 12 € Lohn, also 40 % (beim alten Lohn von 15 €). Vor einem Jahr war der Betrag je Arbeitsstunde um 6,08 % kleiner (Menge und Preise), der Lohn aber auch 15 €. Der Anteil war damals also 40 % · 1,0608 ≈ 42,4 %.\n\n- Forderung: 40 % · 1,08 = **43,2 %**. Der Anteil ist höher als vor einem Jahr, weil 8 % über dem Spielraum liegen.\n- Angebot: 40 % · 1,03 = **41,2 %**. Der Anteil ist niedriger als vor einem Jahr, weil 3 % unter dem Spielraum liegen.\n\nDie Aussage „bei jeder Lohnerhöhung“ ist also falsch.\n\n**Gleiche Lohnkosten je Artikel:** Vor einem Jahr waren es 15 € ÷ 150 = 0,10 €. Heute also 0,10 € · 153 = **15,30 €**.\n\n**B. „Höhere Löhne kosten die Händler nichts“**\n\nVon 100 € zusätzlichem Lohn kommen 25 € in den Einzelhandel. Davon gehen 70 % in den Wareneinkauf, es bleiben **7,50 €**. Dem stehen 100 € Kosten gegenüber, netto also 92,50 € Belastung. Die Behauptung ist nach dem direkten Rückfluss falsch. Die 7,50 € verteilen sich außerdem auf alle Händler, nicht nur auf den, der den Lohn zahlt.\n\n**Wirkungskette:** höherer Lohn → mehr verfügbares Einkommen → 35 € von 100 € gehen an Handwerk, Reisen und andere Dienstleistungen → dort steigt die Nachfrage → mehr Aufträge → wenn die Betriebe ausgelastet sind, stellen sie zusätzliche Leute ein. Das ist möglich, aber nicht sicher. Im Einzelhandel selbst können wegen der höheren Kosten auch Stellen wegfallen.\n\n**C. Die frühere Tarifrunde**\n\nArtikel je Stunde = Stundenlohn ÷ Lohnkosten je Artikel\n\n| | vorher | ein Jahr danach | Veränderung |\n|---|---|---|---|\n| Lindentor | 12 € ÷ 0,10 € = 120 | 12,60 € ÷ 0,10 € = 126 | +5 % |\n| Moorau | 12 € ÷ 0,12 € = 100 | 12,60 € ÷ 0,126 € = 100 | 0 % |\n\nDer Lohn stieg bei beiden um 5 %. Lindentor hat das durch 5 % mehr Produktivität ausgeglichen, Moorau nicht. Deshalb blieben die Lohnkosten je Artikel bei Lindentor gleich und stiegen bei Moorau um 5 %.\n\n**Heute**, mit Lohnplus w bei beiden:\n- Lindentor: (1 + w) ÷ 1,05 − 1\n- Moorau: w\n\nBeispiel mit w = 8 %: Lindentor ca. +2,9 %, Moorau +8 %. Beispiel mit w = 3 %: Lindentor ca. −1,9 %, Moorau +3 %. Moorau liegt also immer deutlich höher.\n\n**Fehlende Angabe:** wie sich die Verbraucherpreise (der Warenkorb) in diesem Jahr entwickelt haben.\n\n**D. Urteil**\n\n**Gewinn und offene Stellen:** Der Gewinn ist nur 2 € je 100 € Umsatz. Bei sonst gleichen Zahlen kostet die Forderung 12 € · 8 % = 0,96 € und halbiert den Gewinn fast (1,04 €). Das Angebot kostet 0,36 € (Gewinn 1,64 €). Das spricht für wenig Lohnplus. Die unbesetzten Stellen sprechen dagegen für mehr, weil ein höherer Lohn helfen kann, Personal zu finden und zu halten. Ohne Personal verliert derselbe Händler Umsatz oder Service.\n\n**Interesse der Gewerkschaft:** die Kaufkraft sichern. Der Warenkorb ist um 4 % teurer, beim Angebot sinkt der Reallohn auf 15,45 ÷ 1,04 ≈ 14,86 €.\n\n**Mein Vorschlag: 5 %, also 0,75 € mehr (15,75 €).**\n- Reallohn: 15,75 ÷ 1,04 ≈ 15,14 €, also knapp 1 % mehr\n- Lohnkosten je Artikel: 15,75 ÷ 153 ≈ 0,103 €, rund +2,9 % und damit unter den 4 % Preissteigerung\n- Gewinn bei sonst gleichen Zahlen: 2 − 0,60 = 1,40 € je 100 €\n\nSchwerer wiegen für mich die Kaufkraft und die offenen Stellen. Wegen des kleinen Gewinns und des Vergleichs mit dem Onlinehandel bleibe ich aber unter den 6,1 %.\n\n**Unsichere Annahme:** dass 5 % wirklich helfen, offene Stellen zu besetzen. Wenn nicht und der Gewinn so knapp ist, wäre eher ein Abschluss nahe 4 % vertretbar. Unsicher ist auch, wie stark die Preise in den nächsten zwölf Monaten steigen, denn die 4 % stammen aus dem vergangenen Jahr.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Spielraum, Forderung und Angebot stimmen. Du hast für beide Vorschläge richtig begründet, ob der Lohnanteil steigt oder sinkt, und die 15,30 € bestimmt. |\n| **B** | 3 / 3 | Du hast die 7,50 € berechnet und die Behauptung am direkten Rückfluss widerlegt. Die Wirkungskette zu anderen Betrieben ist vollständig und vorsichtig formuliert. |\n| **C** | 3 / 3 | Die Produktivität beider Ketten ist richtig erschlossen und erklärt den Unterschied. Der Vergleich für heute und die fehlende Angabe zu den Verbraucherpreisen passen. |\n| **D** | 3 / 3 | Du hast Gewinn, offene Stellen und Kaufkraft gegeneinander abgewogen, einen eigenen Abschluss begründet und die unsichere Annahme benannt. |\n\n**Vergleich mit der Musterlösung**\n\n- **Abschluss:** Sie schlägt als eine Möglichkeit 6 % vor (15,90 €). Dann steigt die Kaufkraft stärker, und die Aufteilung bleibt ungefähr wie bisher. Deine 5 % gewichten den knappen Gewinn stärker. Beides ist gut begründbar.\n- **Annahme:** Die Musterlösung nennt, dass Preise und Produktivität während der Laufzeit etwa auf dem heutigen Stand bleiben. Den Punkt mit der Preisentwicklung hattest du auch.\n- **Stark bei dir:** Du hast darauf hingewiesen, dass die zurückfließenden 7,50 € sich auf alle Händler verteilen. Wer den Lohn zahlt, bekommt also noch weniger davon zurück.\n\nAls Nächstes käme das Thema **„Folgen des demografischen Wandels für den Arbeitsmarkt erklären“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46",
+      "expectedStateVersion": 68,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e54cb6ee-f89c-5c7c-832d-d7ebd6449b46",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b727bdda-ea96-5acd-b23f-ed94777ba7a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 23.8
+   }
+  }
+ ]
+}

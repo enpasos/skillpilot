@@ -1,0 +1,696 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "fbc6bd4a-bf89-5bb1-a8b2-aa120dc95585",
+ "label": "when-work-becomes-insecure",
+ "title": "Wenn Arbeit unsicher wird",
+ "taskId": "4bd1f05f-dd78-54c7-9bcf-816ca2a27774",
+ "contentSha256": "sha256:4c6435a914e2b6f4a68986b341d768c69ce79ca293a5adbb2a8f01a5cfd45fbc",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 205,
+  "conversations": 36,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/autopilot/walk-autopilot-transcript-205.json",
+   "finalSha256": "sha256:5d170597e5eb3f148351a9b0d1d712b6d73464e38a9ca74b427333f94e7f6a76",
+   "sha256": "sha256:1e1533f23d843219b3c5c4cd4c1e22b74f517dae6ce2ee5a7f959c4a1fea6080",
+   "bytes": 716528,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 135,
+   "firstGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+   "chosenBy": "backend",
+   "startedInTurn": 134
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+     "completed": true,
+     "turn": 141,
+     "conversation": 30,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 137,
+   "conversation": 29,
+   "stoppedAtGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 30,
+   "turn": 138,
+   "newLearningSession": true,
+   "resumedAtGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4bd1f05f-dd78-54c7-9bcf-816ca2a27774",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:824471375d77aeba0127ea317a462b3295cb0af8d63b0e82f3e45ddf1a135d3a",
+    "rubricRevision": "sha256:8de65dd82f8597e52cd69c83c6f776f3dce5ad1b6af823081b5e41423feb3382",
+    "fingerprint": "sha256:3ec72e4de720f9edbd620e4fd33fc7cd00d595080097d08a05bea0c93a1f04f6",
+    "passedAt": "2026-12-28T21:49:28.833435Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 142,
+   "taskCoverage": 1,
+   "handedInTurn": 143,
+   "evaluatedInTurn": 143,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 143,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 143,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:824471375d77aeba0127ea317a462b3295cb0af8d63b0e82f3e45ddf1a135d3a",
+    "rubricRevision": "sha256:8de65dd82f8597e52cd69c83c6f776f3dce5ad1b6af823081b5e41423feb3382",
+    "fingerprint": "sha256:3ec72e4de720f9edbd620e4fd33fc7cd00d595080097d08a05bea0c93a1f04f6",
+    "passedAt": "2026-12-28T21:49:28.833435Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+   "toTitle": "Interessen, Arbeitsorganisation und Arbeitsrecht im Betrieb untersuchen",
+   "to": {
+    "block": "rights-and-responsibilities-at-work",
+    "unitId": "b0680b5d-f719-5fd5-a263-54c7435227e8"
+   },
+   "turn": 143,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 134,
+   "goalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 141,
+   "goalId": "4bd1f05f-dd78-54c7-9bcf-816ca2a27774",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 143,
+   "goalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 29,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:47:35.744Z",
+   "endedAt": "2026-12-28T21:47:59.067Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 30,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:47:59.571Z",
+   "endedAt": "2026-12-28T21:49:35.010Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "60ec0ead-a218-563b-8627-58f5cf661fcc": "Arbeit, prekäre Beschäftigung und Arbeitslosigkeit beurteilen",
+  "4bd1f05f-dd78-54c7-9bcf-816ca2a27774": "Erlenau: Eishalle, Fahrradwerk und eine leere Halle",
+  "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0": "Interessen, Arbeitsorganisation und Arbeitsrecht im Betrieb untersuchen",
+  "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086": "Roboter im Versandlager"
+ },
+ "cost": {
+  "coachUsd": 0.418,
+  "learnerUsd": 0.1195,
+  "totalUsd": 0.5375
+ },
+ "startedAt": "2026-12-28T21:47:35.744Z",
+ "finishedAt": "2026-12-28T21:49:35.010Z",
+ "transcript": [
+  {
+   "index": 134,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Der Weg eines Hefts**\n\n1. **Vom Regal zum Packplatz:** Früher lief ein Mensch zum Regal und trug das Heft zum Packplatz. Heute bringt ein Roboter das Regal dorthin. Das Laufen und Tragen ist also zum großen Teil **ersetzt**.\n2. **Prüfen und Packen:** Das machen weiterhin Menschen, der Besucher liegt hier falsch. Die Tätigkeit ist nur **verändert**, weil jetzt ein Bildschirm die Reihenfolge vorgibt und die Zeit misst.\n3. **Neu** ist das Betreuen der Roboter (Wege frei räumen, kleine Störungen beheben). Vorher gab es das nicht, weil es keine Roboter gab.\n\nBeim Produktionsfaktor ersetzt **Kapital** (die Roboter) einen Teil der **Arbeit**.\n\n**B. Die Behauptung der Leitung**\n\nGesamte Arbeitszeit, vorher und nachher gleich: 40 · 8 h · 60 = 19 200 Minuten pro Tag.\n\n- Vorher: 19 200 : 4 000 = **4,8 Minuten je Paket**\n- Nachher: 19 200 : 6 400 = **3 Minuten je Paket**\n- Probe: 4 000 · 4,8 = 19 200 und 6 400 · 3 = 19 200\n\nJedes Paket braucht weniger Arbeit, aber es werden mehr Pakete verschickt. Deshalb bleibt die Gesamtzeit gleich.\n\n- **„Keine Arbeit ersetzt“ ist falsch:** Beim Heft ist das Laufen zum Regal und das Tragen weggefallen. Für die alten 4 000 Pakete würde man jetzt nur noch 4 000 · 3 = 12 000 Minuten brauchen, also 25 statt 40 Beschäftigte.\n- **„Niemand hatte einen Nachteil“ ist falsch:** 12 Hilfskräfte wurden nicht verlängert. Die neuen Leute kamen alle von außen. Die 40 sind also nicht dieselben 40 wie vorher.\n\n**C. Soll Halle Süd Roboter bekommen?**\n\n- **Dafür (Gesellschaft):** Pakete kommen 1 Tag früher an, auch in Dörfern ohne Laden.\n- **Dagegen (Beschäftigte):** Hilfskräfte könnten ihre Stelle verlieren. In Halle Nord sank ihre Zahl von 24 auf 12.\n\nFür mich wiegt **der Grund dagegen schwerer**. Der Vorteil erreicht zwar viele Menschen, aber 1 Tag bei Schulsachen ist meistens nicht so wichtig. Der Nachteil trifft weniger Menschen, dafür sehr hart: Sie verlieren ihr Einkommen, und ohne Ausbildung finden sie schwer etwas Neues, weil die Betriebe meist eine Ausbildung verlangen. Ich entscheide deshalb: **Halle Süd soll so noch keine Roboter bekommen**, sondern erst, wenn die Hilfskräfte abgesichert sind.\n\n**Maßnahme:** Der Betrieb bietet den Hilfskräften vor der Umstellung eine bezahlte Ausbildung zur Fachkraft oder für die Technik an und hält ihnen danach Stellen frei. Das hilft vielleicht nicht allen, verkleinert aber den Nachteil.\n\n**D. Alina und Jannis**\n\n**Alina:** Den Ausschlag kann die neue Aufgabe gegeben haben, die Roboter zu betreuen und kleine Störungen zu beheben. Das passt dazu, dass sie in der Technik-AG gelernt hat, bei einem Drucker Fehler zu beheben. Die Zeitmessung stört sie außerdem nicht.\n\n**Jannis:**\n- **Chance:** Er muss weniger laufen und tragen, und Rückenschmerzen sind im Team seltener geworden. Mit seinem Technikverständnis könnte er auch Roboter betreuen.\n- **Risiko:** Der Bildschirm gibt die Reihenfolge vor und misst die Zeit, das bedeutet Druck und wenig eigene Entscheidung.\n- Für ihn wiegt das schwerer, weil er unter Zeitdruck viele Fehler macht und sich seine Arbeit gern selbst einteilt.\n\n**Regel:** Bei der Berufswahl sollte man nicht nur auf den Berufsnamen oder das Interesse an Technik schauen, sondern darauf, wie sich die einzelnen Tätigkeiten verändern und ob diese Arbeitsweise zu einem passt. Begründung: Beide kommen mit Technik gut zurecht und entscheiden sich trotzdem verschieden, weil ihnen Zeitdruck und Selbsteinteilung unterschiedlich viel ausmachen. Außerdem können sich Berufe weiter verändern, deshalb sollte man auch bereit sein dazuzulernen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Roboter im Versandlager“ ist damit aus meiner Sicht gemeistert und gespeichert. Starke Arbeit!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Weg eines Hefts | 3 / 3 | Du hast Transport (ersetzt), Packen (verändert) und Betreuen (neu) sauber getrennt und begründet. Auch „Kapital ersetzt Arbeit“ stimmt. |\n| **B** Behauptung der Leitung | 3 / 3 | 4,8 und 3 Minuten sind richtig. Du zeigst, dass die höhere Paketmenge die Zeitersparnis ausgleicht, und widerlegst beide Teile mit Belegen. |\n| **C** Halle Süd | 3 / 3 | Je ein Grund für Gesellschaft und Beschäftigte, ein gewichtetes Urteil und eine passende Maßnahme. |\n| **D** Alina und Jannis | 3 / 3 | Chance und Risiko sind auf die Personen bezogen, und deine Regel berücksichtigt, dass sich Tätigkeiten ändern. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **Zu B:** Als Nachteil nennt sie zusätzlich, dass man beim Packen die Reihenfolge nicht mehr selbst wählen kann. Den Nachteil trifft also auch, wer bleiben durfte.\n- **Zu C:** Sie zeigt, dass auch ein Ja gut begründbar ist, etwa weil weniger Tragen die Gesundheit des ganzen Teams schützt. Dein Nein mit Bedingung zählt genauso.\n\nAls Nächstes folgt **„Arbeit, prekäre Beschäftigung und Arbeitslosigkeit beurteilen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086",
+      "expectedStateVersion": 56,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1c7ce4e8-45bf-50df-a6f3-ce8f810bc086",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 29,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Arbeit, prekäre Beschäftigung und Arbeitslosigkeit beurteilen**\n\nEs geht darum, was Arbeit außer Geld noch bedeutet und was passiert, wenn sie unsicher wird oder wegfällt. Am Ende kannst du dazu ein begründetes Urteil fällen.\n\nEin Beispiel zum Einstieg:\n\n> Jule (22) arbeitet in einem Kino und bekommt 15 Euro je Stunde ausgezahlt. Bisher waren es immer 100 Stunden im Monat. Jetzt erfährt sie erst fünf Tage vorher, wann sie arbeitet. Im März sind es 120 Stunden, im April nur 80. Für Miete, Essen und Fahrkarte braucht sie 1.250 Euro im Monat.\n\n**Was ändert sich für Jule, beim Geld und im Alltag?** Und hast du eine Idee, ob das auch für das Kino oder für die Gesellschaft Folgen haben könnte?\n\nSchreib einfach deine ersten Gedanken auf, auch wenn sie noch unfertig sind. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 29,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Jule hat im März 1.800 € (120 · 15), im April aber nur 1.200 € und damit 50 € weniger, als sie braucht, und sie kann ihren Alltag kaum planen, weil sie erst fünf Tage vorher Bescheid bekommt. Das Kino ist dadurch flexibler und spart Kosten, verliert aber vielleicht Leute, und für die Gesellschaft könnte es teuer werden, wenn der Staat bei zu wenig Einkommen aushelfen muss.",
+   "coach": [
+    "Das ist gut gelöst. Deine Rechnung stimmt, und du hast alle drei Ebenen getroffen: Jule, das Kino und die Gesellschaft. Auch dass das Kino zwar flexibler wird, aber vielleicht Leute verliert, hast du gut gegeneinandergestellt.\n\nEine Ergänzung: Die 550 €, die im März übrig bleiben, könnten die 50 € im April leicht decken. Das Problem ist, dass Jule nicht vorher weiß, wie viel sie zurücklegen muss. Solche Arbeit, bei der Lohn, Stunden oder Dauer so unsicher sind, dass man schlecht planen oder davon leben kann, nennt man **prekär**.\n\nJetzt kommen noch Arbeitslosigkeit und ein eigenes Urteil. Dafür ein neuer Fall:\n\n> Jannis (28) näht Kostüme an einem Theater. Er bekommt jeden Monat 2.100 € ausgezahlt und braucht 1.600 € für seine nötigen Ausgaben. Seine Verträge gelten immer nur für drei Monate. Ob es weitergeht, erfährt er meist erst zwei Wochen vor dem Ende.\n\n**1.** Jannis' Vertrag wird nicht verlängert. Er sucht eine neue Stelle und bekommt 1.300 € Unterstützung im Monat. Ein Freund sagt: „Du hast frei und bekommst Geld. Das ist wie Ferien.“\n- Finde den Denkfehler. Gehe auf das Geld ein und auf zwei andere Dinge, die Arbeit gibt.\n- Erkläre dann eine Folge für die Gesellschaft, wenn sehr viele Menschen arbeitslos sind.\n\n**2.** Strittig ist: Soll das Theater nur noch Verträge ohne Enddatum anbieten? Es weiß nie sicher, wie viele Stücke es im nächsten Jahr spielt.\n- Nenne einen Grund dafür und einen dagegen.\n- Wäge beide ab und sag, unter welcher Bedingung du anders urteilen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 29,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Das Lernziel ist noch nicht abgeschlossen. Es fehlen nur noch die Arbeitslosigkeit und dein abgewogenes Urteil.\n\nWenn du weitermachst, starte am besten auf skillpilot.com wieder mit „Lernen starten“. Schreib mir dann kurz, dass du Jules unsichere Arbeitsstunden schon bearbeitet hast, damit wir dort anknüpfen können."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 30,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Arbeit, prekäre Beschäftigung und Arbeitslosigkeit beurteilen\n\nDie Leitfrage dazu: **Ist eine unsichere Stelle besser als keine?**\n\nJule (22) arbeitet in einem Kino und bekommt 15 € je Stunde ausgezahlt. Bisher waren es immer 100 Stunden im Monat. Jetzt erfährt sie erst fünf Tage vorher, wann sie arbeitet. Im März sind es 120 Stunden, im April 80. Für Miete, Essen und Fahrkarte braucht sie 1.250 € im Monat.\n\n**Was ändert sich dadurch für Jule?** Rechne kurz nach und nenne auch etwas, das nichts mit Geld zu tun hat. Eine erste Idee reicht.\n\nWenn dir „prekäre Beschäftigung“ noch nichts sagt, erkläre ich es dir zuerst. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "März: 120 · 15 € = 1.800 €, also 550 € mehr als die 1.250 €. April: 80 · 15 € = 1.200 €, da fehlen 50 €. Im Schnitt sind es zwar wieder 100 Stunden, aber sie muss im März etwas zurücklegen, weil sie vorher nicht weiß, wie viel kommt.\n\nOhne Geld gedacht: Wenn sie erst fünf Tage vorher ihre Zeiten erfährt, kann sie Treffen, Sport oder Arzttermine schlecht planen, und ein zweiter Job ist auch schwierig.",
+   "coach": [
+    "Richtig gerechnet, und der entscheidende Punkt stimmt: Jule muss zurücklegen, **ohne zu wissen, wie viel sie später brauchen wird**. Dass es im Schnitt wieder 100 Stunden sind, gilt nur für März und April. Zugesagt ist ihr nichts.\n\nSo eine Arbeit nennt man **prekär**: Lohn, Stunden oder Dauer sind so niedrig oder unsicher, dass man davon schlecht leben oder planen kann. Die Folgen treffen oft nicht nur die Person, sondern auch die **Wirtschaft** (den Betrieb und andere Betriebe) und die **Gesellschaft**, also alle zusammen.\n\nProbier das an einem neuen Fall aus:\n\n**Immer nur drei Monate**\n\nJannis (28) näht Kostüme an einem erfundenen Theater. Er bekommt jeden Monat 2.100 € ausgezahlt. Für seine nötigen Ausgaben braucht er 1.600 €. Seine Verträge gelten immer nur für drei Monate. Ob es weitergeht, erfährt er meist erst zwei Wochen vor dem Ende.\n\n**a)** Prüfe, ob Jannis' Lohn für die nötigen Ausgaben reicht. Erkläre dann, warum seine Arbeit trotzdem prekär sein kann, und nenne zwei Folgen für seinen Alltag.\n\n**b)** Jetzt rückwärts: In zwei Jahren haben fünf von acht Näherinnen und Nähern das Theater verlassen. Andere Betriebe zahlen denselben Lohn. Das Theater muss ständig neue Leute einarbeiten. Erschließe eine mögliche Ursache und erkläre den Nachteil für das Theater.\n\n**c)** Jannis' Vertrag wird nicht verlängert. Er sucht eine neue Stelle und bekommt 1.300 € Unterstützung im Monat. Ein Freund sagt: „Du hast frei und bekommst Geld. Das ist wie Ferien.“ Finde den Denkfehler. Gehe auf das Geld und auf zwei andere Dinge ein, die Arbeit gibt. Erkläre danach eine Folge für die Gesellschaft, wenn sehr viele Menschen arbeitslos sind.\n\n**d)** Strittig ist: Soll das Theater nur noch Verträge ohne Enddatum anbieten? Es weiß nie sicher, wie viele Stücke es im nächsten Jahr spielt. Nenne einen Grund dafür und einen dagegen. Wäge ab und sag, unter welcher Bedingung du anders urteilen würdest.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** 2.100 € − 1.600 € = 500 €. Der Lohn reicht also, es bleiben 500 € übrig. Prekär kann die Arbeit trotzdem sein, weil die Dauer unsicher ist: Er weiß nur für höchstens drei Monate, dass er Geld bekommt, und erfährt erst zwei Wochen vor Schluss, ob es weitergeht. Folgen: Er kann schlecht eine neue Wohnung mieten oder einen Kredit bekommen, weil Vermieter und Bank ein sicheres Einkommen wollen. Außerdem kann er Urlaub oder Familienplanung kaum länger im Voraus festlegen und macht sich vermutlich öfter Sorgen.\n\n**b)** Mögliche Ursache: Die Verträge sind so kurz und unsicher. Wenn andere Betriebe gleich viel zahlen, aber vielleicht längere Verträge bieten, wechseln die Leute dorthin. Am Lohn liegt es also eher nicht. Sicher ist das aber nicht, es könnte z. B. auch am Arbeitsklima liegen. Nachteil fürs Theater: Die Einarbeitung kostet Zeit und Geld, erfahrene Leute fehlen dabei für ihre eigene Arbeit, es passieren mehr Fehler und Kostüme werden vielleicht nicht rechtzeitig fertig.\n\n**c)** Denkfehler: Arbeitslos sein ist nicht freiwillig wie Ferien, und man hat danach keine sichere Stelle. Geld: 1.300 € − 1.600 € = −300 €, ihm fehlen also jeden Monat 300 € für das Nötige (gegenüber vorher 800 € weniger). Außerdem gibt Arbeit Kontakt zu Kollegen und einen festen Tagesablauf, auch Anerkennung. Das fällt weg, und er muss sich nebenbei bewerben.\nFolge für die Gesellschaft: Bei sehr vielen Arbeitslosen kommen weniger Steuern und Beiträge rein, gleichzeitig muss mehr Unterstützung gezahlt werden. Dann fehlt Geld für anderes, z. B. Schulen, oder die Beiträge steigen.\n\n**d)** Dafür: Die Beschäftigten können planen und bleiben eher, dann muss das Theater weniger neu einarbeiten. Dagegen: Wenn es weniger Stücke gibt, muss das Theater trotzdem alle bezahlen und kommt vielleicht in Geldnot.\nMein Urteil: Nicht nur, aber für die Stellen, die man auch in einem schwachen Jahr braucht, sollte es unbefristete Verträge geben. Befristet nur für zusätzliche Stücke. Das Planen ist für die Leute sehr wichtig, und das Theater hat auch etwas davon. Anders würde ich urteilen, wenn die Zahl der Stücke so stark schwankt oder die Zuschüsse so unsicher sind, dass es nicht einmal eine Grundmenge an Arbeit gibt. Dann wären längere befristete Verträge, z. B. für ein Jahr, besser.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist eine starke Abgabe, alle vier Teile tragen:\n\n- **a)** Du trennst sauber zwischen „der Lohn reicht“ (500 € Rest) und „die Arbeit ist sicher“.\n- **b)** Die Ursache ist plausibel, und gut, dass du sie nicht als sicher ausgibst.\n- **c)** Beide Vergleiche stimmen: 300 € fehlen zum Nötigen, 800 € sind es weniger als vorher.\n- **d)** Du wägst ab, kommst zu einer Zwischenlösung und sagst, wann du anders urteilen würdest.\n\nFür das ganze Lernziel fehlt noch ein Stück: Der Blick auf Wirtschaft und Gesellschaft kam erst an einzelnen Stellen vor. Dazu ein kurzer neuer Fall:\n\n**Das Lager in Moorfeld**\n\nIn der erfundenen Kleinstadt Moorfeld arbeiten sehr viele Menschen in einem Versandlager, alle mit festen Stunden.\n\n1. Was hat die **Wirtschaft** davon, dass diese Menschen dort arbeiten? Nenne zwei verschiedene Dinge.\n2. Nun stellt das Lager auf Arbeit auf Abruf um: Die Schichten werden erst wenige Tage vorher bekannt. Welche Folge kann das für das **Zusammenleben in der Stadt** haben, und warum?\n3. Später schließt das Lager. Wie kann das **andere Betriebe** treffen, die selbst niemanden aus Kostengründen entlassen wollten? Erkläre die Schritte dazwischen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 30,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "1. **Wirtschaft:**\n   - Die Beschäftigten stellen etwas her bzw. erbringen eine Leistung: Sie verpacken und verschicken Waren, die Firmen und Kunden brauchen.\n   - Sie haben ein sicheres Einkommen und geben einen Teil davon in Moorfeld aus, z. B. beim Bäcker, Friseur oder im Supermarkt.\n\n2. **Zusammenleben:** Wenn die Schichten erst wenige Tage vorher feststehen, können viele nicht mehr fest beim Training, im Verein, beim Elternabend oder bei der freiwilligen Feuerwehr mitmachen. Sie wissen ja nicht, ob sie dann Zeit haben. Vereine finden weniger Leute für regelmäßige Aufgaben, und man sieht sich seltener.\n\n3. **Andere Betriebe:** Das Lager schließt → die Beschäftigten verlieren ihre Stelle → sie haben weniger Einkommen, weil die Unterstützung niedriger ist als der Lohn → sie sparen, z. B. beim Friseur, im Café oder bei neuen Möbeln → diese Betriebe nehmen weniger ein. Ihre Kosten wie die Miete bleiben aber gleich. Deshalb müssen sie vielleicht Stunden kürzen oder doch Leute entlassen, weil ihnen die Kunden fehlen und nicht, weil sie von sich aus Kosten sparen wollten. Dann sinkt das Einkommen in der Stadt noch weiter.\n\nKurz geprüft: Das gilt vor allem, wenn die Leute nicht schnell eine neue Stelle finden, etwa in einer Nachbarstadt.",
+   "coach": [
+    "Alle drei Antworten sitzen. Damit ist das Lernziel **„Arbeit, prekäre Beschäftigung und Arbeitslosigkeit beurteilen“** aus meiner Sicht erreicht und gespeichert.\n\n- **Wirtschaft:** Du nennst die Leistung des Lagers und die Ausgaben vor Ort, also zwei wirklich verschiedene Dinge.\n- **Zusammenleben:** Du begründest, warum unsichere Schichten auch Vereine und Feuerwehr treffen.\n- **Andere Betriebe:** Deine Kette ist vollständig, bis hin zum zweiten Rückgang der Einkommen. Gut ist auch deine Einschränkung, dass es darauf ankommt, ob die Leute schnell neue Stellen finden.\n\nAls Nächstes kommt die Abschlussaufgabe **„Erlenau: Eishalle, Fahrradwerk und eine leere Halle“**. Sie läuft wie eine Klassenarbeit: Du bearbeitest alle Teile allein und gibst einmal ab, die Rückmeldung kommt danach. Es gibt höchstens 12 Punkte.\n\nSollen wir damit weitermachen, oder hast du vorher noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "60ec0ead-a218-563b-8627-58f5cf661fcc",
+      "savedMastery": 1,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4bd1f05f-dd78-54c7-9bcf-816ca2a27774",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "4bd1f05f-dd78-54c7-9bcf-816ca2a27774",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 5
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erlenau: Eishalle, Fahrradwerk und eine leere Halle\n\nHöchstens **12 Punkte**. Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\nErlenau ist eine erfundene Stadt. Alle Angaben sind Modelldaten.\n\n**Die Eishalle.** Nuria (21) und Frau Voss (67) arbeiten in der Eishalle auf Abruf. Das heißt: Jeden Dienstag teilt die Halle mit, wer in der nächsten Woche wann arbeitet. Beide dürfen eine Schicht ablehnen. Dann bekommen sie dafür keinen Lohn. Je Stunde bekommen beide 15 Euro ausgezahlt. Sie haben gleich viel gearbeitet: im Januar 80 Stunden, im Februar 30 und im März 70.\n\n- Nuria lebt nur von diesem Lohn. Rücklagen hat sie kaum. Ihre nötigen Ausgaben betragen 850 Euro im Monat.\n- Frau Voss bekommt außerdem jeden Monat 1.500 Euro Rente. Ihre nötigen Ausgaben betragen 1.200 Euro im Monat.\n\n**Das Fahrradwerk.** Das Werk hat geschlossen. Alle 200 Beschäftigten sind jetzt arbeitslos. Jede Person bekam im Monat 2.400 Euro Lohn ausgezahlt. Jetzt bekommt jede 1.500 Euro Unterstützung. Laut einer Umfrage geben die ehemaligen Beschäftigten in Erlenaus Läden im Durchschnitt pro Person und Monat 300 Euro weniger aus als vorher.\n\nZwei von ihnen sind Frau Reimann und Herr Albers. Beide sind 48 Jahre alt, leben allein und haben nötige Ausgaben von 1.400 Euro im Monat. Frau Reimann geht an vier Vormittagen pro Woche in die Werkstatt eines Vereins. Dort zeigt sie Jugendlichen ohne Lohn, wie man Räder repariert. Herr Albers ist meist allein zu Hause. Beide haben ihre Zufriedenheit auf einer Skala von 0 (sehr niedrig) bis 10 (sehr hoch) angegeben.\n\n| Zufriedenheit | mit der Stelle im Werk | jetzt |\n|---|---|---|\n| Frau Reimann | 8 | 7 |\n| Herr Albers | 8 | 3 |\n\n**Die leere Halle.** Die Halle des Werks gehört der Stadt. Zwei Betriebe wollen sie mieten. Beide würden nur Menschen einstellen, die ihre Stelle im Werk verloren haben.\n\n| | Paketlager | Möbelwerkstatt |\n|---|---|---|\n| Stellen | 120 | 50 |\n| Stunden je Stelle im Monat | wechselnd, 60 bis 140 | immer 140 |\n| Dauer der Verträge | ein Jahr | ohne Enddatum |\n| ausgezahlter Lohn je Stunde | 15 Euro | 15 Euro |\n\n### Aufgaben\n\n**A.** Berechne, um wie viel Euro Nurias Lohn im Februar unter ihren nötigen Ausgaben liegt. Erkläre dann, warum Nurias Arbeit prekär ist und warum dieselben wechselnden Stunden Frau Voss weniger hart treffen. Gehe dabei auf das Geld und auf die Planung des Alltags ein.\n\n**B.** Die Zufriedenheit von Herrn Albers ist viel stärker gesunken als die von Frau Reimann. Prüfe zuerst, ob Herr Albers jetzt nach den nötigen Ausgaben weniger Geld übrig hat als Frau Reimann. Erschließe dann aus dem Material eine mögliche Ursache für den Unterschied bei der Zufriedenheit. Nutze dafür zwei Dinge, die Arbeit neben dem Einkommen gibt. Nenne außerdem einen möglichen Grund, warum auch Frau Reimann etwas unzufriedener ist als früher.\n\n**C.** Ein Mitglied des Stadtrats sagt: „Die Beschäftigten bekommen Unterstützung. Also ist der Schaden ausgeglichen. Für die Läden und für die Gesellschaft ändert sich nichts.“ Beurteile diese Aussage. Erkläre dazu eine Wirkungskette für die Wirtschaft und eine für die Gesellschaft. Jede Kette beginnt mit der Schließung und enthält mindestens einen Zwischenschritt mit Grund. Nutze die Umfrage für die Wirtschaftskette und berechne, wie viel weniger die 200 Personen zusammen im Monat in Erlenaus Läden ausgeben.\n\n**D.** Die Stadt kann die Halle nur an einen der beiden Betriebe vermieten. Entscheide, an welchen. Stelle dazu zwei Gründe gegenüber, die für verschiedene Betriebe sprechen. Ein Grund geht von den Folgen für einzelne Menschen aus, der andere von den Folgen für die Wirtschaft oder die Gesellschaft. Stütze jeden Grund auf eine Angabe aus der Tabelle zur Halle. Begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4bd1f05f-dd78-54c7-9bcf-816ca2a27774",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Februar: 30 · 15 € = 450 €. 850 € − 450 € = **400 € fehlen** Nuria.\n\nPrekär ist ihre Arbeit, weil Stunden und damit Lohn stark schwanken und nicht zugesagt sind: Januar 1.200 €, Februar 450 €, März 1.050 €. Rücklagen hat sie kaum, um das Loch zu stopfen. Ihre Zeiten erfährt sie immer erst für die nächste Woche, also kann sie schlecht planen. Ablehnen darf sie zwar, aber dann fehlt ihr Geld, das sie dringend braucht.\n\nFrau Voss hat im Februar 1.500 € + 450 € = 1.950 €. Nach 1.200 € bleiben 750 €. Sogar ohne Schichten würde ihre Rente reichen. Die späte Bekanntgabe stört sie auch, aber sie kann eher eine Schicht ablehnen, wenn sie etwas anderes vorhat.\n\n**B.** Herr Albers: 1.500 € − 1.400 € = 100 €. Frau Reimann: 1.500 € − 1.400 € = 100 €. Er hat also **nicht weniger** übrig, am Geld nach den nötigen Ausgaben liegt der Unterschied demnach nicht.\n\nMögliche Ursache: Frau Reimann hat durch die Werkstatt weiter einen **festen Tagesablauf** (vier Vormittage) und **Kontakt und Anerkennung**, weil sie Jugendlichen etwas beibringt und gebraucht wird. Herr Albers ist meist allein, ihm fehlt beides vermutlich. Sicher ist das nicht, weil es nur zwei Personen sind und auch anderes dahinterstecken kann.\n\nFrau Reimann ist vielleicht etwas unzufriedener, weil sie 900 € im Monat weniger hat als früher (2.400 € − 1.500 €) und sich Sorgen um die Zukunft macht.\n\n**C.** Die Aussage stimmt nicht. Die Unterstützung gleicht nur einen Teil aus: Jeder Person fehlen 900 €.\n\nWirtschaft: Werk schließt → Einkommen sinkt, weil die Unterstützung niedriger ist als der Lohn → die Leute geben in den Läden weniger aus: 200 · 300 € = **60.000 € im Monat** weniger → die Läden nehmen weniger ein, während z. B. die Miete gleich bleibt → sie kürzen Stunden oder entlassen Leute.\n\nGesellschaft: Werk schließt → die 200 verdienen keinen Lohn und das Werk macht nichts mehr → es kommen weniger Steuern und Beiträge rein, gleichzeitig kostet die Unterstützung Geld → es fehlt Geld für anderes, oder die Beiträge steigen.\n\nDie Umfrage zeigt nur den Durchschnitt der Befragten, nicht, was jede einzelne Person macht.\n\n**D.** Ich vermiete an die **Möbelwerkstatt**.\n\nGrund für das Paketlager (Wirtschaft/Gesellschaft): 120 statt 50 Stellen. 70 Menschen mehr hätten Arbeit, es müsste wohl weniger Unterstützung gezahlt werden und mehr Leute wären wieder im Betrieb unter Kollegen.\n\nGrund für die Möbelwerkstatt (einzelne Menschen): immer 140 Stunden ohne Enddatum, also 140 · 15 € = 2.100 € sicher. Das sind 700 € über 1.400 € (Ausgaben wie bei Reimann und Albers). Im Lager wären es 60 · 15 € = 900 € bis 140 · 15 € = 2.100 €. Im schlechten Monat fehlen 500 €, und 900 € sind sogar weniger als die 1.500 € Unterstützung.\n\nAbwägung: Für mich wiegt die Sicherheit schwerer. Die Lagerstellen sind zwar mehr, aber die Leute könnten davon nicht verlässlich leben, und nach einem Jahr ist unklar, ob es weitergeht. Dann geben sie wahrscheinlich auch in den Läden vorsichtiger Geld aus. Der Nachteil ist, dass 70 Menschen weniger eine Stelle bekommen.\n\nAnders würde ich entscheiden, wenn das Paketlager mindestens 100 Stunden im Monat garantiert (1.500 €, also über den nötigen Ausgaben von 1.400 €) und längere Verträge anbietet. Dann würde ich wegen der 120 Stellen das Lager nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast bestanden, mit **12 von 12 Punkten**. Die Abschlussaufgabe ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3/3 | Die 400 € Lücke stimmen. Du erklärst den Unterschied über Lohn, Rente und die Möglichkeit, eine Schicht abzulehnen. |\n| **B** | 3/3 | Du zeigst zuerst, dass beiden 100 € bleiben. Dann erklärst du den Unterschied mit Tagesablauf, Kontakt und Anerkennung und nennst auch einen Grund für Frau Reimann. |\n| **C** | 3/3 | Beide Wirkungsketten sind vollständig, und die 60.000 € stimmen. |\n| **D** | 3/3 | Du stellst zwei Gründe aus der Tabelle gegenüber, gewichtest sie, nennst den Nachteil deiner Wahl und eine Bedingung für ein anderes Urteil. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **C:** Für die Gesellschaft wäre auch eine Kette ohne Geld möglich: Die Kontakte im Werk fallen weg, manche ziehen sich zurück, und im Verein fehlen Gespräche und gegenseitige Hilfe.\n- **D:** Die Musterlösung kommt ebenfalls auf die Möbelwerkstatt, lässt aber das Paketlager genauso gelten, wenn man die 120 Stellen begründet höher gewichtet.\n\nAls Nächstes käme das Lernziel **„Interessen, Arbeitsorganisation und Arbeitsrecht im Betrieb untersuchen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4bd1f05f-dd78-54c7-9bcf-816ca2a27774",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4bd1f05f-dd78-54c7-9bcf-816ca2a27774",
+      "expectedStateVersion": 58,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4bd1f05f-dd78-54c7-9bcf-816ca2a27774",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 15.3
+   }
+  }
+ ]
+}

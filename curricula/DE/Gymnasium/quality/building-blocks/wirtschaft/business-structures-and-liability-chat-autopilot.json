@@ -1,0 +1,843 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "fc5d5b2c-a462-5b56-9c4c-999723a48c2a",
+ "label": "business-structures-and-liability",
+ "title": "Rechtsform und Haftung",
+ "taskId": "62b59047-aa0d-57dd-9ca0-8b63be14032d",
+ "contentSha256": "sha256:8349beee5a3b675a9c10d0b06cbe09f399b3298d34cb77b3af2e7663a840aa22",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "how-much-power-sellers-have",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 191,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/autopilot/walk-autopilot-transcript-191.json",
+   "finalSha256": "sha256:0233e66bd5d6a60c6b80f3ff0550e22c6b3516a6ed5b20e9c8426af038566aa4",
+   "sha256": "sha256:6ab692b50bb2d96ed5bdf13e1dfad3bb682139888423da75b7e5928daeb08ffd",
+   "bytes": 704348,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 136,
+   "firstGoalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+   "chosenBy": "backend",
+   "startedInTurn": 135
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+     "completed": true,
+     "turn": 139,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+     "completed": true,
+     "turn": 144,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 140,
+   "conversation": 22,
+   "stoppedAtGoalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 23,
+   "turn": 141,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "62b59047-aa0d-57dd-9ca0-8b63be14032d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2338f9670c41a5165422dfe463bc73b2713c01a6f0d7540440959979f9ef6783",
+    "rubricRevision": "sha256:6e1e36e02672be655b449edbb77e97634764866ea5d4cb804df0d5515823e910",
+    "fingerprint": "sha256:3ce8d81844485966e48318e700d16a0a75fce6c11e3ac49d274abe74581ff328",
+    "passedAt": "2026-12-28T22:09:31.007100Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 145,
+   "taskCoverage": 1,
+   "handedInTurn": 146,
+   "evaluatedInTurn": 146,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 146,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 146,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2338f9670c41a5165422dfe463bc73b2713c01a6f0d7540440959979f9ef6783",
+    "rubricRevision": "sha256:6e1e36e02672be655b449edbb77e97634764866ea5d4cb804df0d5515823e910",
+    "fingerprint": "sha256:3ce8d81844485966e48318e700d16a0a75fce6c11e3ac49d274abe74581ff328",
+    "passedAt": "2026-12-28T22:09:31.007100Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+   "toTitle": "Eigen- und Fremdkapital unterscheiden",
+   "to": {
+    "block": "financing-a-business",
+    "unitId": "933595e3-426a-5a81-a8fd-fe540b194c93"
+   },
+   "turn": 146,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 135,
+   "goalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 139,
+   "goalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 144,
+   "goalId": "62b59047-aa0d-57dd-9ca0-8b63be14032d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 146,
+   "goalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 22,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:06:30.954Z",
+   "endedAt": "2026-12-28T22:07:47.971Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 23,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:07:48.593Z",
+   "endedAt": "2026-12-28T22:09:38.397Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "cae7e3b6-7498-569b-bea5-e078888e1c23": "Rechtsformen von Unternehmen vergleichen",
+  "c4f27b51-958c-5416-a2de-d96a6e59e8b5": "Rechte und Pflichten von Kapitalgebern erklären",
+  "62b59047-aa0d-57dd-9ca0-8b63be14032d": "Zwei Freunde und eine Fahrradwerkstatt",
+  "e7fbbb64-9f10-5d5d-8946-710aedc6794a": "Eigen- und Fremdkapital unterscheiden",
+  "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e": "Seifenmanufaktur Blasenreich: zwei Maschinen, ein Großauftrag",
+  "f41db3fe-e59f-58d4-bd7e-82ebb9241f79": "Die Inselfähre und die neue Brücke",
+  "be56c504-992d-5d63-b36b-ae94e24ca50e": "Lernkarten - Handelsrecht und Haftung"
+ },
+ "cost": {
+  "coachUsd": 0.5807,
+  "learnerUsd": 0.153,
+  "totalUsd": 0.7337
+ },
+ "startedAt": "2026-12-28T22:06:30.954Z",
+ "finishedAt": "2026-12-28T22:09:38.397Z",
+ "transcript": [
+  {
+   "index": 135,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gesamtkosten und Stückkosten**\n\nHandpresse: Fixkosten 1 800 + 600 = 2 400 €, variable Kosten 1,00 + 0,20 + 1,30 = 2,50 € je Seife.\nAutomat: Fixkosten 1 800 + 4 200 = 6 000 €, variable Kosten 1,00 + 0,20 + 0,30 = 1,50 € je Seife.\n\n| Maschine | Menge | Gesamtkosten | Stückkosten |\n|---|---|---|---|\n| Handpresse | 3 000 | 2 400 + 3 000 · 2,50 = 9 900 € | 3,30 € |\n| Handpresse | 6 000 | 2 400 + 6 000 · 2,50 = 17 400 € | 2,90 € |\n| Automat | 3 000 | 6 000 + 3 000 · 1,50 = 10 500 € | 3,50 € |\n| Automat | 6 000 | 6 000 + 6 000 · 1,50 = 15 000 € | 2,50 € |\n\nDie Stückkosten sinken bei der Handpresse um 0,40 € und beim Automaten um 1,00 €.\n\nSie sinken, weil sich die Fixkosten auf mehr Seifen verteilen, während die variablen Kosten je Seife gleich bleiben. Beim Automaten sinken sie stärker, weil er höhere Fixkosten hat: Der Fixkostenanteil fällt von 2,00 € auf 1,00 €, bei der Handpresse nur von 0,80 € auf 0,40 €.\n\n**B. Gewinnschwellen und Millas Satz**\n\n- Handpresse: Deckungsbeitrag 4,50 − 2,50 = 2,00 €, Gewinnschwelle 2 400 : 2 = 1 200 Seifen\n- Automat: Deckungsbeitrag 4,50 − 1,50 = 3,00 €, Gewinnschwelle 6 000 : 3 = 2 000 Seifen\n\nDie Handpresse hat die niedrigere Schwelle. Test bei 6 000 Seifen:\n- Handpresse: 6 000 · 2 − 2 400 = 9 600 €\n- Automat: 6 000 · 3 − 6 000 = 12 000 €\n\nMillas zweiter Satz ist also falsch. Der Automat bringt je Seife 1 € mehr Deckungsbeitrag und holt damit seine 3 600 € höheren Fixkosten ab 3 600 Seifen auf. Darunter ist die Handpresse besser, darüber der Automat.\n\n**C. Ein Jahr später**\n\nVorher (Automat, 5 000 Seifen): 5 000 · 3 − 6 000 = 9 000 € Gewinn.\n\nTjarks Vermutung: Bei 1 200 € höherer Leasingrate wären die Fixkosten 7 200 €. Die Schwelle wäre 7 200 : 3 = 2 400, das passt. Der Gewinn wäre aber 15 000 − 7 200 = 7 800 € und nicht 6 500 €. Eine Änderung der Leasingrate kann also nicht beide Werte erklären.\n\nAlso haben sich die Rohstoffkosten geändert. Die Fixkosten bleiben 6 000 €, der neue Deckungsbeitrag ist 6 000 : 2 400 = 2,50 €. Probe: 5 000 · 2,50 − 6 000 = 6 500 €, das passt. Die Rohstoffe sind um 0,50 € gestiegen, von 1,00 € auf 1,50 € je Seife.\n\nNeuer Preis: Für 9 000 € Gewinn braucht man (9 000 + 6 000) : 5 000 = 3,00 € Deckungsbeitrag. Die variablen Kosten sind jetzt 2,00 €, der Preis muss also 5,00 € sein.\nDer Deckungsbeitrag ist dann wieder so hoch wie ursprünglich, bei gleichen Fixkosten und gleicher Menge. Deshalb ist der Gewinn wieder 9 000 € und die Gewinnschwelle wieder 6 000 : 3 = 2 000 Seifen.\n\n**D. Großauftrag**\n\nVariable Kosten der Zusatzseifen: 1,00 + 0,20 + 2,30 = 3,50 €.\nGesamtkosten bei 8 000: 15 000 + 2 000 · 3,50 = 22 000 €. Stückkosten: 22 000 : 8 000 = **2,75 €**.\n\nTjarks 2,25 € stimmen nicht, denn er hat offenbar den Nachtlohn vergessen: (6 000 + 8 000 · 1,50) : 8 000 = 2,25. Gegenüber 6 000 Seifen steigen die Stückkosten von 2,50 € auf 2,75 €. Der Fixkostenanteil sinkt zwar von 1,00 € auf 0,75 €, die durchschnittlichen variablen Kosten steigen aber von 1,50 € auf 2,00 €.\n\nGewinnänderung: 2 000 · (4,50 − 3,50) = **+2 000 €**.\nProbe: vorher 12 000 €, nachher 8 000 · 4,50 − 22 000 = 14 000 €.\n\nDer Auftrag lohnt sich in diesem Monat also, obwohl die Stückkosten steigen. Entscheidend ist, dass jede Zusatzseife noch 1 € Deckungsbeitrag bringt, nicht die Höhe der Stückkosten.\n\nWeggelassen hat meine Rechnung zum Beispiel die Belastung der Beschäftigten durch die Nachtschicht und ob sich überhaupt genug Leute dafür finden. Dadurch könnten auch Fehler oder Ausfälle entstehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung beherrschst du diese Aufgabe, und sie ist so gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kosten und Stückkosten | 3 / 3 | Alle vier Werte stimmen. Du hast das Sinken mit der Verteilung der Fixkosten erklärt und den Rückgang mit 0,40 € und 1,00 € angegeben. |\n| **B** Gewinnschwellen | 3 / 3 | Die Schwellen 1 200 und 2 000 stimmen, und Millas Satz hast du mit 9 600 € gegen 12 000 € widerlegt. |\n| **C** Ein Jahr später | 3 / 3 | Du hast die Leasingrate über den Gewinn ausgeschlossen (7 800 € statt 6 500 €), die Rohstoffe mit +0,50 € bestimmt und den Preis von 5,00 € samt Gewinn und Schwelle begründet. |\n| **D** Großauftrag | 3 / 3 | Die Stückkosten von 2,75 €, das Gewinnplus von 2 000 € und ein Gesichtspunkt außerhalb der Rechnung sind da. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege decken sich im Kern mit ihr. In B hast du zusätzlich gesagt, dass die Handpresse unter 3 600 Seifen besser ist und der Automat darüber. Damit ist klar, wann welche Maschine vorn liegt.\n\nIn D liegt der wichtigste Gedanke: **Steigende Stückkosten und steigender Gewinn passen zusammen**, solange jede zusätzliche Seife mehr einbringt, als sie kostet. Als weitere Gesichtspunkte nennt die Musterlösung den Verschleiß der Maschine und mögliche Folgeaufträge des Hotels.\n\nAls Nächstes steht **„Rechtsformen von Unternehmen vergleichen“** an. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+      "expectedStateVersion": 68,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 22,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rechtsformen von Unternehmen vergleichen\n\nAm Ende kannst du begründen, welche Rechtsform zu einer Gründung passt. Dafür vergleichst du vier Dinge: **Haftung, Leitung, Kapitalbeschaffung und Gewinnverteilung**.\n\n**Der Fall:** Leyla will eine Kaffeerösterei gründen, vielleicht zusammen mit Jan. Privat gehört ihr ein Auto. Später schuldet die Rösterei ihren Lieferanten 40 000 Euro, hat aber nur noch 28 000 Euro.\n\n**Ist Leylas Auto in Gefahr?** Was vermutest du, und wovon hängt das ab?\n\nEine erste Idee reicht. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst. Falls du an diesem Ziel schon gearbeitet hast: Frühere Gespräche sehe ich nicht, also schreib mir kurz, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, das hängt von der Rechtsform ab: Gründet Leyla als Einzelunternehmerin (oder mit Jan als GbR), haftet sie auch mit ihrem Privatvermögen, also wäre das Auto wegen der fehlenden 12 000 Euro in Gefahr. Bei einer GmbH oder UG haftet normalerweise nur das Vermögen der Gesellschaft, dann wäre das Auto sicher, solange sie nicht privat für die Schulden gebürgt hat.",
+   "coach": [
+    "**Ja, das stimmt.** Du hast richtig unterschieden, wann das Privatvermögen betroffen ist, und auch an die Bürgschaft gedacht. Der Schutz von GmbH und UG beginnt allerdings erst mit der Eintragung ins Handelsregister.\n\nNeben der Haftung unterscheiden sich die Formen auch hier:\n\n| | Einzelunternehmen | GbR | GmbH |\n|---|---|---|---|\n| Leitung | Inhaberin allein | alle Gesellschafter gemeinsam | Geschäftsführung |\n| Kapital von den Eigentümern | von einer Person | Einlagen mehrerer möglich | Einlagen für Geschäftsanteile, mindestens 25 000 € Stammkapital |\n| Gewinn | Inhaberin allein | nach vereinbarten Anteilen | nach Geschäftsanteilen |\n\nKredite können alle aufnehmen. Verträge können Leitung und Gewinn oft anders regeln.\n\n**Wer setzt sich durch?** In der GbR braucht es die Zustimmung aller. In der GmbH können die Eigentümer der Geschäftsführung per Mehrheitsbeschluss eine bindende Weisung geben. In der AG (Aktiengesellschaft) leitet der Vorstand ohne solche Weisungen, und ein Aufsichtsrat bestellt und überwacht ihn.\n\n---\n\n## Übung: Wer haftet, wer bestimmt?\n\nIm erfundenen Gründerhaus Nordlicht sitzen mehrere Betriebe.\n\n**Gesetzesauszug**\n\n- § 721 BGB: „Die Gesellschafter haften für die Verbindlichkeiten der Gesellschaft den Gläubigern als Gesamtschuldner persönlich. Eine entgegenstehende Vereinbarung ist Dritten gegenüber unwirksam.“\n- § 5a GmbHG (vereinfacht): Eine UG (Unternehmergesellschaft, haftungsbeschränkt) kann mit weniger als 25 000 Euro Stammkapital gegründet werden. Das gewählte Stammkapital muss vor der Anmeldung vollständig in Geld eingezahlt sein. Im ersten Geschäftsjahr muss Junas UG ein Viertel ihres Jahresüberschusses als Rücklage behalten.\n\nDer Jahresüberschuss ist der Gewinn des Geschäftsjahres. Eine Rücklage ist Gewinn, der im Unternehmen bleibt. Bei der Haftung gilt für die eingetragene UG dasselbe wie für die GmbH.\n\n**a)** Samira und Mika führen ein Filmstudio als GbR. In ihrem Vertrag steht: „Jeder haftet nur für die Hälfte der Schulden.“ Das Studio kann einem Kameraverleih 12 000 Euro nicht zahlen. Der Verleih verlangt alles von Samira. Prüfe mit § 721 BGB, ob er das darf. Nimm dann an, dass Samira den ganzen Betrag zahlt. Gib an, wie viel Mika ihr nach der Abmachung erstatten muss.\n\n**b)** Es gelten die Entscheidungsregeln von oben. Bestimme die Rechtsform aus dem Entscheidungsweg und begründe. Einer der drei Betriebe ist eine GbR, einer eine GmbH und einer eine AG.\n\n- Betrieb Rot: Die Leiterin will ein Lager mieten. Die Eigentümer beschließen mit 70 % der Stimmen, dass sie es lassen soll. Sie muss sich daran halten.\n- Betrieb Blau: Eine Eigentümerin mit 60 % der Anteile verlangt vom Leitungsteam, ein Lager zu mieten. Das Team darf ablehnen. Ein eigenes Gremium überwacht das Team.\n- Betrieb Grün: Einer von zwei Eigentümern will ein Lager mieten. Der andere sagt Nein. Damit ist der Plan gescheitert.\n\n**c)** Mika sagt: „Eine GmbH mit 25 000 Euro Stammkapital zahlt höchstens 25 000 Euro Schulden. Mehr bekommen die Gläubiger nie.“ Finde den Denkfehler an einer GmbH, die 60 000 Euro Vermögen und 45 000 Euro Schulden hat.\n\n**d)** Juna will allein ein kleines Kino eröffnen. Für die Gründung hat sie 10 000 Euro. Privat gehört ihr ein Haus. Sie muss einen Mietvertrag über fünf Jahre schließen und teure Technik auf Rechnung kaufen. Im ersten Jahr erwartet sie 8 000 Euro Gewinn. Sie schwankt zwischen Einzelunternehmen und UG. Berechne die Rücklage, falls die UG im ersten Geschäftsjahr den erwarteten Gewinn erzielt. Empfiehl dann eine Rechtsform mit zwei Gründen und nenne einen Nachteil deiner Wahl.\n\nLöse die Aufgabe möglichst selbstständig. Du kannst alles auf einmal oder Teil für Teil schicken."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ja, der Verleih darf die ganzen 12 000 € von Samira verlangen. Nach § 721 BGB haften beide persönlich als Gesamtschuldner, und ihre Vertragsklausel „jeder nur die Hälfte“ ist gegenüber Dritten unwirksam.\nZwischen den beiden gilt die Abmachung aber. Mika muss Samira also die Hälfte erstatten: 12 000 € : 2 = **6 000 €**.\n\n**b)**\n- **Rot = GmbH:** Die Eigentümer geben der Leiterin per Mehrheitsbeschluss (70 %) eine bindende Weisung.\n- **Blau = AG:** Das Leitungsteam (Vorstand) darf trotz 60 % Anteilen ablehnen, und es gibt ein Überwachungsgremium (Aufsichtsrat).\n- **Grün = GbR:** Alle müssen zustimmen, deshalb reicht ein Nein.\n\n**c)** Mika verwechselt das Stammkapital mit einer Obergrenze für die Haftung. Die GmbH haftet mit ihrem ganzen Gesellschaftsvermögen. Hier sind das 60 000 €, also bekommen die Gläubiger die vollen 45 000 € (60 000 − 45 000 = 15 000 € bleiben übrig). Das ist mehr als 25 000 €. Beschränkt ist nur, dass die Gesellschafter normalerweise nicht mit ihrem Privatvermögen einstehen.\n\n**d)** Rücklage: 8 000 € : 4 = **2 000 €** (Probe: 2 000 · 4 = 8 000). Es bleiben 6 000 €, die nicht in diese Rücklage müssen.\n\nIch empfehle Juna die **UG**:\n1. Ihr Haus ist geschützt, obwohl der Mietvertrag über fünf Jahre und die Technik auf Rechnung ein hohes Risiko sind.\n2. Die UG geht mit ihren 10 000 €, weil man keine 25 000 € Stammkapital braucht. Was sie als Stammkapital festlegt, muss sie vor der Anmeldung voll in Geld einzahlen. Allein gründen kann sie auch.\n\nNachteil: Von den 8 000 € muss sie 2 000 € im Unternehmen lassen und kann sie nicht für sich entnehmen.\n\nDer Schutz gilt erst ab der Eintragung ins Handelsregister. Und wenn der Vermieter eine private Bürgschaft verlangt und sie unterschreibt, wäre ihr Haus dafür doch wieder in Gefahr.",
+   "coach": [
+    "**Alle vier Teile sind richtig und gut begründet.**\n\n- **a)** Du trennst sauber zwischen dem Verhältnis zum Verleih und der Abmachung zwischen Samira und Mika.\n- **b)** Alle drei Formen hast du aus dem Entscheidungsweg abgeleitet.\n- **c)** Du hast Stammkapital und Gesellschaftsvermögen richtig unterschieden.\n- **d)** Rechnung, Empfehlung und Nachteil passen, und mit der Bürgschaft nennst du eine wichtige Grenze des Schutzes.\n\nFür dein Lernziel fehlen noch **Gewinnverteilung** und **Kapitalbeschaffung** im Vergleich. Dazu eine letzte Aufgabe:\n\n## Tom und Ali bauen Möbel\n\n**Gesetzesauszüge**\n- § 709 Abs. 3 BGB (GbR): „Die Stimmkraft und der Anteil an Gewinn und Verlust richten sich vorrangig nach den vereinbarten Beteiligungsverhältnissen. Sind keine Beteiligungsverhältnisse vereinbart worden, richten sie sich nach dem Verhältnis der vereinbarten Werte der Beiträge. Sind auch Werte der Beiträge nicht vereinbart worden, hat jeder Gesellschafter ohne Rücksicht auf den Wert seines Beitrags die gleiche Stimmkraft und einen gleichen Anteil am Gewinn und Verlust.“\n- § 29 Abs. 3 GmbHG: „Die Verteilung erfolgt nach Verhältnis der Geschäftsanteile. Im Gesellschaftsvertrag kann ein anderer Maßstab der Verteilung festgesetzt werden.“\n\nTom bringt 30 000 € ein, Ali 10 000 €. Es sollen 20 000 € Gewinn verteilt werden. Abweichende Regeln zum Gewinn gibt es nicht.\n\n**a)** Wie viel bekommt jeder in diesen drei Fällen?\n1. GbR: Die Werte der Beiträge sind vereinbart, Beteiligungsverhältnisse aber nicht.\n2. GbR: Weder Beteiligungsverhältnisse noch Werte sind vereinbart.\n3. GmbH: Die Geschäftsanteile betragen 30 000 € und 10 000 €.\n\n**b)** Später brauchen sie 200 000 € zusätzlich für Maschinen. Viele Geldgeber wären bereit, sich zu beteiligen, wollen aber weder privat haften noch mitarbeiten. Vergleiche, wie gut GbR, GmbH und AG dafür geeignet sind, und begründe, welche Form du wählen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.2,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Gewinnverteilung (20 000 €)**\n\n1. GbR mit vereinbarten Werten der Beiträge: Es zählt das Verhältnis 30 000 : 10 000 = 3 : 1, also 4 Teile zu je 5 000 €. **Tom 15 000 €, Ali 5 000 €.**\n2. GbR ohne jede Vereinbarung dazu: Beide bekommen gleich viel, also **je 10 000 €**, obwohl Tom dreimal so viel eingebracht hat.\n3. GmbH: Verteilt wird nach Geschäftsanteilen, wieder 3 : 1. **Tom 15 000 €, Ali 5 000 €.**\n\nProbe: 15 000 + 5 000 = 20 000 und 10 000 + 10 000 = 20 000.\n\n**b) 200 000 € von vielen Geldgebern**\n\n- **GbR:** schlecht geeignet. Jeder neue Gesellschafter würde persönlich mit seinem Privatvermögen haften, und grundsätzlich müssten alle gemeinsam entscheiden. Beides wollen die Geldgeber nicht.\n- **GmbH:** möglich. Die Geldgeber haften nicht privat und müssen nicht in der Geschäftsführung mitarbeiten. Bei vielen Personen wird es aber umständlich, weil Anteile nur mit Notar übertragen werden können und die Gesellschafter über Weisungen mitreden.\n- **AG:** am besten geeignet. Das Kapital wird in viele Aktien aufgeteilt, die man auch mit kleinen Beträgen kaufen und leicht weiterverkaufen kann. Aktionäre haften nicht privat, und die Leitung liegt beim Vorstand.\n\n**Ich würde die AG wählen**, weil sie zu vielen Geldgebern passt, die nur Geld geben wollen. Nachteil für Tom und Ali: Die Gründung ist aufwendiger und teurer (mindestens 50 000 € Grundkapital, Aufsichtsrat). Selbst wenn sie Vorstand werden, kann der Aufsichtsrat sie überwachen und unter Umständen abberufen, und wer viele Aktien hat, bekommt entsprechend Einfluss. Wären es nur wenige Geldgeber, würde ich eher die GmbH nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Beide Teile sind richtig. Das Lernziel „Rechtsformen von Unternehmen vergleichen“ ist damit gemeistert und gespeichert.**\n\n- **Gewinnverteilung:** Alle drei Fälle stimmen. Entscheidend ist, dass bei der GbR ohne jede Vereinbarung nach Köpfen geteilt wird, obwohl Tom mehr eingebracht hat.\n- **Kapitalbeschaffung:** Du hast die AG mit Haftung, Mitarbeit und Übertragbarkeit der Anteile begründet. Du hast auch ihre Nachteile gesehen und gesagt, wann die GmbH besser wäre.\n\nAls Nächstes ist **1 Lernkarte** dieser Einheit fällig. Danach folgt „Rechte und Pflichten von Kapitalgebern erklären“.\n\nSollen wir so weitermachen, oder hast du noch Fragen zu den Rechtsformen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 8.8
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 22,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Rechtsformen sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 23,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach, dann machen wir weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "be56c504-992d-5d63-b36b-ae94e24ca50e",
+      "practiceScopeId": "economics-e1",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 70,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Rechte und Pflichten von Kapitalgebern erklären\n\n**Der Fall:** Die Rösterei ist jetzt eine GmbH. Leyla hat 15.000 € eingezahlt, Jan 10.000 €. Nun beantragt die GmbH bei der Bank einen Kredit über 50.000 € für eine Röstmaschine, zu 6 % Zinsen im Jahr.\n\nAlle drei geben Geld. Aber Leyla und Jan sind **Eigentümer** (ihr Geld ist Eigenkapital), die Bank ist **Kreditgeberin** (ihr Geld ist Fremdkapital).\n\nDazu zwei Gesetzesstellen:\n\n- **§ 488 BGB** (vereinfacht): Die Bank muss das Geld wie vereinbart zur Verfügung stellen. Der Kreditnehmer muss den vereinbarten Zins zahlen und das Geld zurückzahlen.\n- **§ 13 GmbHG:** „Für die Verbindlichkeiten der Gesellschaft haftet den Gläubigern derselben nur das Gesellschaftsvermögen.“\n\n**Was meinst du:** Die Bank gibt doppelt so viel Geld wie Leyla und Jan zusammen. Hat sie deshalb auch mehr zu sagen? Und was bekommt sie in einem sehr guten oder sehr schlechten Jahr, verglichen mit den beiden?\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Bank hat trotz der 50.000 € nicht mehr zu sagen, weil sie nur Kreditgeberin ist, während Leyla und Jan als Eigentümer entscheiden. Sie bekommt in guten wie in schlechten Jahren die 6 % (3.000 € im Jahr) und ihr Geld zurück, Leyla und Jan bekommen dagegen in guten Jahren mehr Gewinn und in schlechten wenig oder nichts und können ihre Einlage verlieren.",
+   "coach": [
+    "**Deine Vermutung stimmt.** Die Höhe des Betrags gibt der Bank kein Stimmrecht. Sie hat einen festen Anspruch auf Zins und Rückzahlung. Leyla und Jan bekommen, was danach übrig bleibt, und tragen dafür auch das Risiko. Fest heißt allerdings nicht sicher: Kann die GmbH nicht mehr zahlen, kann auch die Bank Geld verlieren.\n\nGenau darum geht es jetzt, an einem neuen Fall.\n\n**Ein Lieferwagen auf Kredit**\n\nDie erfundene Löffelei GmbH kocht für Kitas. Ines hält 70 % der Anteile, Pavel 30 %. Beide haben ihre Einlagen voll eingezahlt. Die GmbH erhält einen Kredit über 40.000 € für einen Lieferwagen, zu 5 % Zinsen im Jahr. Im ersten Jahr zahlt sie vom Kredit noch nichts zurück.\n\n- **§ 13 GmbHG:** „Für die Verbindlichkeiten der Gesellschaft haftet den Gläubigern derselben nur das Gesellschaftsvermögen.“\n- **§ 721 BGB** (zur GbR, Auszug): „Die Gesellschafter haften für die Verbindlichkeiten der Gesellschaft den Gläubigern als Gesamtschuldner persönlich.“\n- **§ 488 BGB** (vereinfacht): Die Bank muss das Geld wie vereinbart zur Verfügung stellen. Der Kreditnehmer muss den vereinbarten Zins zahlen und das Geld zurückzahlen.\n- **§ 765 BGB:** „Durch den Bürgschaftsvertrag verpflichtet sich der Bürge gegenüber dem Gläubiger eines Dritten, für die Erfüllung der Verbindlichkeit des Dritten einzustehen.“\n\n**a)** Nenne für die Bank und für die Eigentümer je ein Recht und je eine Pflicht. Berechne die Zinsen für das erste Jahr.\n\n**b)** Die GmbH kann nicht mehr zahlen. Sie schuldet der Bank noch 25.000 € und hat nur noch den Lieferwagen. Er dient der Bank als Sicherheit und bringt beim Verkauf 16.000 €.\n- Wie hoch ist der Verlust der Bank, wenn niemand gebürgt hat?\n- Was ändert sich, wenn Ines gebürgt hat und genug Geld besitzt?\n- Was wäre ohne Bürgschaft anders, wenn die Löffelei eine GbR wäre?\n\n**c)** Wie kann sich die Rechtsform (GmbH oder GbR) auf die Kreditbedingungen auswirken, und warum?\n\n**d)** Eine Bank leiht einer anderen GmbH Geld für 5 % und verlangt keine Bürgschaft. Eine GbR bekommt denselben Betrag nur für 8 %, obwohl ihre Gesellschafter privat haften. Nenne zwei Umstände, die das erklären können."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Rechte, Pflichten und Zinsen**\n- **Bank:** Sie hat das Recht auf Zinsen und Rückzahlung (§ 488) und die Pflicht, die 40.000 € wie vereinbart bereitzustellen.\n- **Eigentümer (Ines, Pavel):** Sie haben das Recht mitzubestimmen und am Gewinn beteiligt zu werden. Ihre Pflicht ist, die Einlage zu leisten, was sie schon getan haben.\n- **Zinsen im ersten Jahr:** 40.000 € · 0,05 = **2.000 €**. Probe: 1 % sind 400 €, mal 5 sind 2.000 €.\n\n**b) Die GmbH kann nicht mehr zahlen**\n- **Ohne Bürgschaft:** 25.000 € − 16.000 € = **9.000 € Verlust** für die Bank. Nach § 13 GmbHG haftet nur die GmbH mit ihrem Vermögen, Ines und Pavel müssen privat nichts zahlen. Ihre Einlagen können aber weg sein.\n- **Ines hat gebürgt:** Nach § 765 muss sie für die restlichen 9.000 € einstehen. Die Bank verliert dann nichts, Ines trägt den Schaden. Pavel zahlt privat nichts.\n- **GbR ohne Bürgschaft:** Beide haften persönlich als Gesamtschuldner (§ 721). Die Bank kann die 9.000 € von Ines oder von Pavel verlangen, auch ganz von einer Person, aber insgesamt nur einmal. Die 70/30 begrenzen das gegenüber der Bank nicht. Wenn genug Privatvermögen da ist, verliert die Bank nichts.\n\n**c) Rechtsform und Kreditbedingungen**\nBei der GmbH haftet nur das Gesellschaftsvermögen, das Risiko für die Bank ist also eher höher. Deshalb kann sie höhere Zinsen, Sicherheiten oder eine Bürgschaft verlangen oder weniger Geld leihen. Bei der GbR kommt das Privatvermögen der Gesellschafter dazu, was bessere Bedingungen ermöglichen kann.\n\n**d) Warum die GmbH trotzdem günstiger sein kann**\n1. Die GmbH hat viel Eigenkapital und regelmäßige Gewinne, kann den Kredit also sehr wahrscheinlich zurückzahlen. Die GbR hat dagegen unsichere oder schwankende Einnahmen.\n2. Die GbR-Gesellschafter haben privat kaum Vermögen oder schon eigene Schulden. Dann nützt ihre persönliche Haftung der Bank wenig.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, das Lernziel „Rechte und Pflichten von Kapitalgebern erklären“ ist gemeistert und gespeichert.**\n\n- **Rechte, Pflichten, Zinsen:** Du hast Bank und Eigentümer sauber getrennt, und die 2.000 € stimmen.\n- **Haftung:** Die 9.000 € und ihre Verschiebung durch die Bürgschaft auf Ines sind richtig. Stark ist, dass die 70/30-Aufteilung die Haftung in der GbR gegenüber der Bank nicht begrenzt.\n- **Kreditbedingungen:** Du hast die Rechtsform mit dem Risiko der Bank verknüpft und mit d) gezeigt, dass Gewinne, Eigenkapital und Privatvermögen mindestens ebenso zählen können.\n\nEine kleine Präzisierung zu c): Die private Haftung in der GbR hilft der Bank nur so weit, wie bei den Gesellschaftern auch etwas zu holen ist. Das hast du in d) selbst schon erkannt.\n\nAls Nächstes käme die Prüfungsaufgabe **„Zwei Freunde und eine Fahrradwerkstatt“** (12 Punkte). Du bearbeitest sie allein und gibst einmal vollständig ab. **Wollen wir damit weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c4f27b51-958c-5416-a2de-d96a6e59e8b5",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "62b59047-aa0d-57dd-9ca0-8b63be14032d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62b59047-aa0d-57dd-9ca0-8b63be14032d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Freunde und eine Fahrradwerkstatt\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\n**Alle Angaben sind erfunden.**\n\n**Die Gründung.** Hanna und Emre sind befreundet und wollen die Fahrradwerkstatt Speiche gründen. Hanna zahlt 18.000 Euro ein. Sie behält ihren Beruf und hilft nur am Samstag. Privat hat sie noch 50.000 Euro gespart. Emre zahlt 12.000 Euro ein. Er will jeden Tag in der Werkstatt arbeiten und im Alltag schnell entscheiden. Privat besitzt er fast nichts. Drei Entwürfe liegen vor:\n\n| Entwurf | Inhalt |\n|---|---|\n| GbR | Hanna und Emre sind Gesellschafter. Beide leiten gemeinsam. |\n| KG | Emre ist Komplementär. Hanna ist Kommanditistin mit einer Haftsumme von 18.000 Euro. |\n| GmbH | Das Stammkapital beträgt 30.000 Euro. Emre ist Geschäftsführer. |\n\nIn jedem Entwurf zahlen beide ihre Einlagen bei der Gründung vollständig ein und erhalten sie später nicht zurück. Der Gewinn wird immer im Verhältnis dieser Beträge verteilt. In der GmbH richten sich danach auch die Stimmen. KG und GmbH werden ins Handelsregister eingetragen.\n\n**Der Kreditantrag.** Die Werkstatt will 40.000 Euro zu 6 % Zinsen im Jahr leihen. In den ersten beiden Jahren zahlt sie nur Zinsen, danach auch den Kredit zurück. Beim Entwurf GbR verlangt die Bank keine weitere Sicherheit. Beim Entwurf GmbH verlangt sie, dass Hanna für den Kredit bürgt.\n\n**Der Krisenfall.** Stell dir vor, die Werkstatt muss nach einigen Jahren schließen. Ihr ganzes Vermögen wird an die beiden Gläubiger verteilt:\n\n| Gläubiger | Schuld der Werkstatt | Zahlung aus dem Vermögen der Werkstatt |\n|---|---|---|\n| Bank | 35.000 Euro | 21.000 Euro |\n| Teilehändler | 10.000 Euro | 6.000 Euro |\n\n**Gesetzesauszug**\n\n- **§ 721 BGB, für die GbR:** „Die Gesellschafter haften für die Verbindlichkeiten der Gesellschaft den Gläubigern als Gesamtschuldner persönlich.“\n- **§§ 161 und 171 HGB, für die KG (vereinfacht):** Der Komplementär haftet den Gläubigern unbeschränkt. Der Kommanditist haftet ihnen persönlich für den Teil der eingetragenen Haftsumme, den seine eingezahlte Einlage nicht deckt.\n- **§ 13 GmbHG:** „Für die Verbindlichkeiten der Gesellschaft haftet den Gläubigern derselben nur das Gesellschaftsvermögen.“\n- **§ 488 BGB (vereinfacht):** Ist der Kreditvertrag geschlossen, muss die Bank das Geld wie vereinbart zur Verfügung stellen. Der Kreditnehmer muss den vereinbarten Zins zahlen und den Kredit bei Fälligkeit zurückzahlen.\n- **§§ 14 und 29 GmbHG (vereinfacht):** Jeder Gesellschafter muss die Einlage für seinen Geschäftsanteil leisten. Wird Gewinn ausgeschüttet, erhält jeder seinen Anteil daran.\n- **§ 765 BGB:** „Durch den Bürgschaftsvertrag verpflichtet sich der Bürge gegenüber dem Gläubiger eines Dritten, für die Erfüllung der Verbindlichkeit des Dritten einzustehen.“\n\n---\n\n**Aufgaben**\n\n**A.** Nimm an, dass niemand gebürgt hat. Berechne, wie viel Geld den beiden Gläubigern im Krisenfall zusammen noch fehlt. Erkläre dann für jeden der drei Entwürfe mit dem Gesetzesauszug, wer von Hanna und Emre für diesen Betrag privat haftet. Sag für jeden Entwurf, ob jeder Gläubiger seine eigene Restforderung vollständig von Hanna allein verlangen darf.\n\n**B.** Empfiehl Hanna und Emre einen der drei Entwürfe. Begründe mit der Leitung und mit Angaben aus dem Material, warum er besser passt als ein anderer Entwurf. Vergleiche deinen Entwurf dann mit einem vierten Weg: Emre gründet allein ein Einzelunternehmen, und Hanna leiht ihm ihre 18.000 Euro gegen Zinsen. Erkläre, was sich dadurch bei der Beschaffung des Kapitals und bei Hannas Anspruch auf Gewinn ändert. Nenne zum Schluss einen Einwand, den Hanna oder Emre gegen deine Empfehlung haben könnte.\n\n**C.** Die Werkstatt ist nun eine GmbH und hat den Kredit bekommen. Zwei ihrer drei Kapitalgeber heißen hier X und Y. Einer davon ist die Bank, der andere ist Hanna. Aus dem Gewinn vor Zinsen werden zuerst die Zinsen bezahlt. Der ganze Rest geht an die Eigentümer. Steuern bleiben außer Betracht.\n\n| | erstes Jahr | zweites Jahr |\n|---|---|---|\n| Gewinn vor Zinsen | 17.400 Euro | 2.400 Euro |\n| Zahlung an X | 2.400 Euro | 2.400 Euro |\n| Zahlung an Y | 9.000 Euro | 0 Euro |\n\nErschließe aus den Zahlungen beider Jahre, wer X und wer Y ist. Begründe die Zuordnung mit § 488 BGB und §§ 14 und 29 GmbHG. Nenne dabei für beide je ein Recht und eine Pflicht. Zeige mit einer Rechnung, dass eine Zahlung aus der Tabelle zu deiner Zuordnung passt. Beurteile dann Hannas Aussage: „Die Bank hat mehr Geld gegeben als ich. Also muss sie in einem schlechten Jahr auch auf Geld verzichten.“\n\n**D.** Emre sagt zu Hanna: „Unterschreib die Bürgschaft ruhig. Wir gründen ja eine GmbH. Dein Erspartes ist also sicher.“ Erkläre in zwei Schritten, warum die Bank die Bürgschaft beim Entwurf GmbH verlangt, beim Entwurf GbR aber nicht. Beurteile dann Emres Aussage mit § 765 BGB. Nimm nun an, dass Hanna in der GmbH für den Kredit gebürgt hat. Erkläre für die Bank und für den Teilehändler, ob sie im Krisenfall noch Geld von Hanna privat verlangen können. Gib auch an, um wie viel Geld es dabei geht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "62b59047-aa0d-57dd-9ca0-8b63be14032d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Fehlender Betrag und Haftung (ohne Bürgschaft)**\n\n- Bank: 35.000 € − 21.000 € = 14.000 €\n- Teilehändler: 10.000 € − 6.000 € = 4.000 €\n- Zusammen fehlen **18.000 €**. Probe: 45.000 € Schulden − 27.000 € Zahlungen = 18.000 €.\n\n- **GbR:** Hanna und Emre haften beide persönlich als Gesamtschuldner (§ 721 BGB). Jeder Gläubiger darf seine ganze Restforderung von Hanna allein verlangen (Bank 14.000 €, Händler 4.000 €), aber insgesamt nur einmal.\n- **KG:** Emre haftet als Komplementär unbeschränkt für die 18.000 € (§ 161 HGB), er hat aber privat fast nichts. Hanna haftet nicht persönlich: Haftsumme 18.000 € − eingezahlte Einlage 18.000 € = 0 € (§ 171 HGB). Sie hat die Einlage auch nicht zurückbekommen. Keiner der Gläubiger darf von ihr etwas verlangen.\n- **GmbH:** Weder Hanna noch Emre haften privat, auch Emre nicht als Geschäftsführer (nur als solcher), denn es haftet nur das Gesellschaftsvermögen (§ 13 GmbHG). Kein Gläubiger darf von Hanna etwas verlangen.\n\n**B. Empfehlung: KG**\n\n- **Leitung:** Emre arbeitet jeden Tag in der Werkstatt und kann als Komplementär allein und schnell entscheiden. Hanna hilft nur samstags, da passt die Rolle als Kommanditistin ohne laufende Leitung.\n- **Vergleich mit der GbR:** Dort leiten beide gemeinsam, was Emres Entscheidungen bremst. Außerdem wären Hannas 50.000 € Erspartes in Gefahr, in der KG nach voller Einzahlung nicht.\n- **Gewinn:** Er wird weiter nach Einlagen verteilt, also 60 % Hanna und 40 % Emre.\n\n**Vierter Weg (Einzelunternehmen mit Darlehen von Hanna):**\n- Eigenkapital sind dann nur Emres 12.000 €. Hannas 18.000 € sind Fremdkapital, das verzinst und zurückgezahlt werden muss. Mit weniger Eigenkapital gibt die Bank vielleicht schwerer Kredit.\n- Hanna hat keinen Anspruch auf Gewinn mehr, sondern nur auf Zinsen und Rückzahlung, auch in schlechten Jahren. In guten Jahren bekommt sie nicht mehr. Sie ist keine Eigentümerin und entscheidet nicht mit. Kann Emre nicht zahlen, kann sie ihr Geld trotzdem verlieren.\n\n**Einwand:** Emre könnte sagen, dass er in der KG als Einziger unbeschränkt haftet, auch mit allem, was er später verdient oder erspart. Bei der GmbH wäre das nicht so.\n\n**C. Wer ist X, wer ist Y?**\n\n- **X ist die Bank:** Sie bekommt in beiden Jahren gleich viel, unabhängig vom Gewinn. 40.000 € · 0,06 = 2.400 €.\n- **Y ist Hanna:** Ihre Zahlung hängt vom Gewinn ab. Jahr 1: 17.400 € − 2.400 € = 15.000 €, davon 60 % (18.000 von 30.000) = 9.000 €. Jahr 2: 2.400 € − 2.400 € = 0 €, also bekommt sie 0 €.\n- **Bank (§ 488 BGB):** Recht auf Zinsen und Rückzahlung bei Fälligkeit, Pflicht, das Geld wie vereinbart bereitzustellen.\n- **Hanna (§§ 14, 29 GmbHG):** Recht auf ihren Anteil am ausgeschütteten Gewinn, Pflicht, ihre Einlage zu leisten.\n\n**Hannas Aussage ist falsch.** Die Bank hat einen vertraglich festen Anspruch, egal wie viel sie gegeben hat und wie das Jahr läuft. Im zweiten Jahr bekommt sie ihre 2.400 € voll, und für Hanna bleibt nichts. Geld verlieren kann die Bank aber, wenn die GmbH gar nicht mehr zahlen kann.\n\n**D. Bürgschaft**\n\n**Warum nur bei der GmbH?**\n1. In der GbR haften Hanna und Emre schon per Gesetz privat (§ 721 BGB). Die Bank kommt also ohne weiteren Vertrag an Hannas Erspartes.\n2. In der GmbH haftet nur das Gesellschaftsvermögen (§ 13 GmbHG), und das reicht im Krisenfall vielleicht nicht. Mit der Bürgschaft bekommt die Bank zusätzlich Zugriff auf Hannas Privatvermögen. Bei Emre wäre kaum etwas zu holen.\n\n**Emres Aussage ist falsch.** § 13 GmbHG schützt Hanna nur davor, als Gesellschafterin zu haften. Die Bürgschaft ist aber ein eigener Vertrag zwischen ihr und der Bank, mit dem sie für die Schuld der GmbH einsteht (§ 765 BGB).\n\n**Krisenfall mit Bürgschaft:**\n- **Bank:** Sie kann die restlichen **14.000 €** von Hanna privat verlangen. Von den 50.000 € blieben dann 36.000 €, wenn das Ersparte noch da ist. Ihre Einlage kann außerdem verloren sein.\n- **Teilehändler:** Er kann von Hanna **nichts** verlangen, weil sie nur für den Bankkredit gebürgt hat. Er bleibt auf seinen **4.000 €** sitzen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Die Prüfung „Zwei Freunde und eine Fahrradwerkstatt“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Haftung | 3 / 3 | Die 18.000 € stimmen. Du hast alle drei Entwürfe richtig beurteilt, auch dass Hanna in der KG nicht noch einmal zahlen muss. |\n| **B** Empfehlung | 3 / 3 | Die KG ist mit Leitung und Fallangaben begründet und mit der GbR verglichen. Beim vierten Weg hast du den Wechsel von Gewinnanteil zu Zins und Rückzahlung klar erklärt und einen treffenden Einwand genannt. |\n| **C** X und Y | 3 / 3 | Die Zuordnung stützt sich auf beide Jahre und die Paragrafen, mit Rechten, Pflichten und Rechnung. |\n| **D** Bürgschaft | 3 / 3 | Du hast den Schutz der GmbH sauber von Hannas eigenem Versprechen getrennt: 14.000 € für die Bank, nichts für den Teilehändler. |\n\n**Zum Vergleich mit der Musterlösung**\n- **B:** Sie empfiehlt beispielhaft die GmbH: Emre führt als Geschäftsführer den Alltag, Hanna behält mit 60 % der Stimmen Einfluss. Deine KG ist genauso gut vertretbar. Der Unterschied liegt darin, wie viel Mitsprache Hanna haben soll und wer das Haftungsrisiko trägt.\n- **A, als Ergänzung:** Zahlt Hanna in der GbR alles, kann sie von Emre seinen Anteil zurückverlangen. Weil er privat fast nichts hat, hilft ihr das womöglich wenig.\n\nAls Nächstes käme das Lernziel **„Eigen- und Fremdkapital unterscheiden“**. **Machen wir damit weiter, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "62b59047-aa0d-57dd-9ca0-8b63be14032d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "62b59047-aa0d-57dd-9ca0-8b63be14032d",
+      "expectedStateVersion": 72,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "62b59047-aa0d-57dd-9ca0-8b63be14032d",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7fbbb64-9f10-5d5d-8946-710aedc6794a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 21.8
+   }
+  }
+ ]
+}

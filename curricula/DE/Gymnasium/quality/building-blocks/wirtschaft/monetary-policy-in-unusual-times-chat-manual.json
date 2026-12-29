@@ -1,0 +1,966 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "ec25c569-d195-5e0f-814e-8665228ecec2",
+ "label": "monetary-policy-in-unusual-times",
+ "title": "Geldpolitik in ungewöhnlichen Zeiten",
+ "taskId": "110b166a-55be-5af5-ba1c-070bab3d8b04",
+ "contentSha256": "sha256:35019b7961987818ada8774d207f4950a7ac28484b872df89d5c46fec41bc05b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0490315192d8b223ce44c228556a1534a4f4f8a6f7b6b9cb81f787b4abf3b159"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "explaining-the-business-cycle",
+   "modelling-the-labour-market",
+   "using-models-to-guide-policy",
+   "how-banks-create-money",
+   "explanations-of-inflation",
+   "how-monetary-policy-reaches-the-economy",
+   "monetary-policy-in-booms-and-slumps",
+   "monetary-policy-in-unusual-times",
+   "sharing-costs-across-generations",
+   "limits-to-growth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 107,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-lk/manual/walk-manual-transcript-107.json",
+   "finalSha256": "sha256:fc48d96ed869052608dea745b168a25d23ca18f08eaccbe6fd2748e5a98208de",
+   "sha256": "sha256:28c45e62e7394514b139950c6d5debb2eb0546b043b2a839e6a1075cb1017949",
+   "bytes": 419414,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 70,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 74,
+   "firstGoalId": "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 73
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c",
+     "completed": true,
+     "turn": 76,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+     "completed": true,
+     "turn": 81,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 78,
+   "conversation": 15,
+   "stoppedAtGoalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 79,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "110b166a-55be-5af5-ba1c-070bab3d8b04",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cd89baac9e83b715bfce5b50b84f53990c441a88ae065984f39af3e27e83e2df",
+    "rubricRevision": "sha256:755ea069a917d758e2b5de37a0165d7f598e0461c264b5e38ad227e68b525b67",
+    "fingerprint": "sha256:54e92be67d53268533a7ca15ab989481f03940084ac69d1ed41613d6506c0a5d",
+    "passedAt": "2026-12-28T22:38:59.188920Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 82,
+   "taskCoverage": 1,
+   "handedInTurn": 83,
+   "evaluatedInTurn": 83,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 83,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 83,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cd89baac9e83b715bfce5b50b84f53990c441a88ae065984f39af3e27e83e2df",
+    "rubricRevision": "sha256:755ea069a917d758e2b5de37a0165d7f598e0461c264b5e38ad227e68b525b67",
+    "fingerprint": "sha256:54e92be67d53268533a7ca15ab989481f03940084ac69d1ed41613d6506c0a5d",
+    "passedAt": "2026-12-28T22:38:59.188920Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+   "toTitle": "Gerechtigkeit zwischen und innerhalb von Generationen beurteilen",
+   "to": {
+    "block": "sharing-costs-across-generations",
+    "unitId": "c36a4141-6392-5c2f-ab1b-18c72495fa37"
+   },
+   "turn": 84,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 73,
+   "goalId": "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 77,
+   "goalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 82,
+   "goalId": "110b166a-55be-5af5-ba1c-070bab3d8b04",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 84,
+   "goalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 2,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:36:15.503Z",
+   "endedAt": "2026-12-28T22:37:15.845Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:37:16.687Z",
+   "endedAt": "2026-12-28T22:39:16.895Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c": "Anleihekäufe und Bilanzabbau vergleichen",
+  "c87e528a-cca8-5060-87cd-60adb4e54bd6": "Eine geldpolitische Streitfrage erörtern",
+  "110b166a-55be-5af5-ba1c-070bab3d8b04": "Zwei Länder, ein Nullzins: Lumeria und Tavon",
+  "a4a2dc28-06f2-532b-98eb-e0668c12138f": "Gerechtigkeit zwischen und innerhalb von Generationen beurteilen",
+  "fd4c093f-93f2-5149-a1a5-96f77b898d4c": "Grenzen des Wirtschaftswachstums beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.673,
+  "learnerUsd": 0.1181,
+  "totalUsd": 0.7911
+ },
+ "startedAt": "2026-12-28T22:36:15.503Z",
+ "finishedAt": "2026-12-28T22:39:16.895Z",
+ "transcript": [
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Anleihekäufe und Bilanzabbau vergleichen\n\nDie Leitfrage: **Was kann eine Zentralbank noch tun, wenn die Inflation zu niedrig ist und der Leitzins schon bei 0 % liegt?** Du hast in Teil a) zum Solardach schon Anleihekäufe vorgeschlagen. Jetzt schauen wir, was dabei in den Bilanzen passiert.\n\nIn Modellland kauft die Zentralbank **den Banken** Staatsanleihen für 30 Milliarden Kronen ab und schreibt ihnen dafür Zentralbankguthaben (Reserven) gut.\n\n| Milliarden Kronen | vor dem Kauf |\n|---|---|\n| **Zentralbank**, Aktiva: Anleihen | 60 |\n| **Zentralbank**, Passiva: Guthaben der Banken | 20 |\n| **Zentralbank**, Passiva: Bargeld | 40 |\n| **Banken**, Aktiva: Zentralbankguthaben | 20 |\n| **Banken**, Aktiva: Anleihen | 70 |\n| **Banken**, Aktiva: Kredite | 210 |\n| **Banken**, Passiva: Einlagen | 275 |\n| **Banken**, Passiva: Eigenkapital | 25 |\n\n**Was meinst du: Welche Posten ändern sich durch den Kauf und auf welchen Wert? Und steigen dadurch auch die Einlagen der Bankkunden oder die Kredite?**\n\nEin erster Versuch reicht. Wenn du möchtest, erkläre ich dir vorher, wie ein Anleihekauf gebucht wird und warum er lange Zinsen drücken kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c87e528a-cca8-5060-87cd-60adb4e54bd6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Anleihekäufe und Bilanzabbau vergleichen**\n\nDamit sind wir bei der Geldpolitik in ungewöhnlichen Zeiten. In Modellland liegt die Inflation nur bei 0,5 %, das Ziel sind aber 2 %. Der Leitzins steht schon bei 0 %, viel tiefer geht es kaum. Was kann die Zentralbank noch tun?\n\nEine Möglichkeit: Sie kauft den Banken Staatsanleihen für 30 Milliarden Kronen ab und schreibt ihnen dafür Zentralbankguthaben gut.\n\n| Milliarden Kronen (Auszug) | vor dem Kauf |\n|---|---|\n| Zentralbank, Aktiva: Anleihen | 60 |\n| Zentralbank, Passiva: Guthaben der Banken | 20 |\n| Banken, Aktiva: Zentralbankguthaben | 20 |\n| Banken, Aktiva: Anleihen | 70 |\n| Banken, Aktiva: Kredite | 210 |\n| Banken, Passiva: Einlagen der Kunden | 275 |\n\n**Deine erste Idee:** Welche dieser Posten ändern sich durch den Kauf, und auf welchen Wert? Und was könnte das mit den langfristigen Zinsen machen?\n\nDu darfst ruhig raten. Wenn dir das Thema neu ist, sag einfach „erklär's mir“, dann gehe ich es mit dir am Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c87e528a-cca8-5060-87cd-60adb4e54bd6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute: Bei der Zentralbank steigen die Anleihen von 60 auf 90 und die Guthaben der Banken von 20 auf 50, bei den Banken steigt das Zentralbankguthaben ebenfalls auf 50 und die Anleihen sinken auf 40, während Kredite (210) und Einlagen (275) erst mal gleich bleiben. Die langfristigen Zinsen dürften sinken, weil die zusätzliche Nachfrage die Anleihekurse hochtreibt und damit die Rendite fällt.",
+   "coach": [
+    "**Das stimmt alles**, sowohl die Buchungen als auch deine Begründung zu den Zinsen. Zwei Ergänzungen:\n\n- Die Einlagen bleiben hier gleich, weil die **Banken selbst** verkaufen. Sie tauschen nur Anleihen gegen Guthaben.\n- Die Rendite fällt, weil die Auszahlung der Anleihe gleich bleibt, du beim Einstieg aber mehr dafür bezahlst.\n\nSolche großen Käufe heißen **QE**, der spätere Abbau heißt **QT**. Jetzt probierst du beides an einem neuen Fall.\n\n---\n\n**Arvia und Belmar bauen ab**\n\nZwei erfundene Länder haben je eine eigene Zentralbank. Alle Beträge sind Modelldaten in Milliarden Kronen.\n\n| Bilanz der Zentralbank am Start | Arvia | Belmar |\n|---|---|---|\n| Aktiva: Anleihen | 200 | 300 |\n| Passiva: Guthaben der Banken | 80 | 100 |\n| Passiva: Bargeld | 120 | 200 |\n\n- **Arvia:** Die Zentralbank kauft den Banken Anleihen für 60 ab. Später werden Anleihen für 25 fällig. Von diesem Geld legt sie 10 wieder in Anleihen an.\n- **Belmar:** Die Zentralbank kauft Versicherungen Anleihen für 90 ab. Die Versicherungen haben ihre Konten bei den Banken. Später verkauft die Zentralbank den Banken Anleihen zum Bilanzwert von 40.\n\nDas Bargeld ändert sich nicht. Für die Rückzahlung leiht sich der Staat Geld bei den Banken.\n\n**a)** Stelle für beide Zentralbanken die Bilanz nach dem Kauf und nach dem Abbau auf. Gib an, in welchem Land beim Kauf sofort auch die Einlagen der Bankkunden steigen, und begründe es.\n\n**b)** Vergleiche den Abbau in beiden Ländern: Wie wird er umgesetzt, und welche Wirkung ist beabsichtigt?\n\nVersuch es erst einmal selbst. Die Bilanzen kannst du einfach zeilenweise schreiben, zum Beispiel „Arvia nach Kauf: Anleihen …, Guthaben …, Bargeld …“."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Bilanzen (Mrd. Kronen)**\n\n**Arvia**\n- Nach dem Kauf: Anleihen 200 + 60 = **260**, Guthaben 80 + 60 = **140**, Bargeld **120**. Probe: 140 + 120 = 260 ✔\n- Nach dem Abbau: Anleihen 260 − 25 + 10 = **245**, Guthaben 140 − 25 + 10 = **125**, Bargeld **120**. Probe: 125 + 120 = 245 ✔\n\nDie Guthaben sinken bei der Fälligkeit, weil sich der Staat das Geld bei den Banken leiht und damit die Zentralbank bezahlt. Ich nehme an, dass die 10 wieder über die Banken angelegt werden.\n\n**Belmar**\n- Nach dem Kauf: Anleihen 300 + 90 = **390**, Guthaben 100 + 90 = **190**, Bargeld **200**. Probe: 190 + 200 = 390 ✔\n- Nach dem Verkauf: Anleihen 390 − 40 = **350**, Guthaben 190 − 40 = **150**, Bargeld **200**. Probe: 150 + 200 = 350 ✔\n\n**Einlagen:** Sie steigen beim Kauf sofort nur in **Belmar**, und zwar um 90. Die Versicherungen sind keine Banken und haben kein Konto bei der Zentralbank. Ihre Bank schreibt ihnen die 90 als Einlage gut und bekommt dafür selbst 90 Zentralbankguthaben. In Arvia verkaufen die Banken selbst und tauschen nur Anleihen gegen Guthaben.\n\n**b) Vergleich des Abbaus**\n- **Umsetzung:** Arvia baut passiv ab. Die Anleihen laufen aus und werden nur teilweise ersetzt (netto −15). Belmar baut aktiv ab und verkauft Anleihen vor der Fälligkeit (−40).\n- **Beabsichtigte Wirkung:** In beiden Ländern sollen die Bilanz und die Bankguthaben schrumpfen und die langfristigen Zinsen steigen (oder weniger stark gedrückt werden). Das soll Kredite und Nachfrage dämpfen und so die Inflation bremsen.\n- **Unterschied:** Der passive Weg ist vermutlich sanfter und besser vorhersehbar. Aktive Verkäufe bringen zusätzliches Angebot an den Markt, drücken die Kurse also wahrscheinlich stärker und treiben die Renditen schneller hoch.",
+   "coach": [
+    "**Sehr gut gelöst.** Das Lernziel „Anleihekäufe und Bilanzabbau vergleichen“ ist aus meiner Sicht erreicht und als gemeistert gespeichert.\n\n- **Bilanzen:** Alle Werte stimmen, und deine Proben zeigen, dass beide Seiten aufgehen.\n- **Einlagen:** Du hast richtig erkannt, dass es darauf ankommt, wer verkauft: Banken oder Nichtbanken wie die Versicherungen.\n- **Abbau:** Auslaufenlassen und aktives Verkaufen hast du sauber unterschieden, ebenso die beabsichtigte Wirkung.\n\n**Eine Feinheit:** Dass Belmar die Kurse stärker drückt, liegt nicht unbedingt nur am aktiven Verkauf. Belmar baut hier auch mehr ab (40 statt netto 15). Für einen fairen Vergleich der beiden Wege müssten die Beträge gleich sein.\n\n**Zur Wirklichkeit:** Das Eurosystem baut seit 2023 ab, indem es fällige Anleihen erst teilweise und dann gar nicht mehr ersetzt, also passiv wie Arvia.\n\nAls Nächstes würde ich **„Eine geldpolitische Streitfrage erörtern“** vorschlagen. Damit schließt du diese Einheit ab. Passt es, wenn wir weitermachen, oder hast du noch Fragen zu QE und QT?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "66ca6838-c9b3-5ab3-b47a-6a669bc4c21c",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c87e528a-cca8-5060-87cd-60adb4e54bd6"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eine geldpolitische Streitfrage erörtern**\n\nHier geht es um eine echte Streitfrage zum Abbau, den du gerade verglichen hast: **Soll das Eurosystem zusätzlich Anleihen verkaufen, damit sein Bestand schneller sinkt?** Frau Kaya ist dafür, Herr Petersen dagegen (beide sind erfunden).\n\n**Die Ausgangslage**\n\n| | Stand |\n|---|---|\n| Wertpapierbestand für die Geldpolitik | Ende 2022: 4,94 Billionen €, am 18.12.2026: 3,23 Billionen € |\n| Inflationsrate | Oktober 2026: 4,0 %, November: 3,7 % (Ziel: 2 %) |\n| Einlagesatz | 2026 in drei Schritten von 2,00 % auf 2,75 % gestiegen |\n| Wachstum der Produktion | 3. Quartal: 0,4 %, davor 0,7 % |\n\n**Mandat:** Preisstabilität hat Vorrang. Die allgemeine Wirtschaftspolitik der EU unterstützt das System nur, soweit die Preisstabilität gewahrt bleibt.\n\n**Dein erster Eindruck:** Würdest du eher verkaufen oder eher nicht? Nenne einen Grund und auch etwas, das du noch wissen müsstest, um sicherer zu sein.\n\nEs geht noch nicht um eine perfekte Antwort. Wenn du lieber erst sehen willst, wie man so eine Streitfrage aufbaut, erkläre ich es dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a4a2dc28-06f2-532b-98eb-e0668c12138f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. „Anleihekäufe und Bilanzabbau vergleichen“ hast du heute gemeistert, und das ist gespeichert. Die neue Streitfrage ist noch offen.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls die jetzige Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Eine geldpolitische Streitfrage erörtern**\n\nDie Streitfrage: Das Eurosystem hielt für seine Geldpolitik Ende 2022 Wertpapiere für 4,94 Billionen Euro, am 18. Dezember 2026 noch 3,23 Billionen. Fällige Anleihen laufen bereits aus. **Soll es zusätzlich Anleihen verkaufen, damit der Bestand schneller sinkt?**\n\n| Daten | Stand |\n|---|---|\n| Inflationsrate | 4,0 % (Oktober 2026) → 3,7 % (November 2026), Ziel 2 % |\n| Einlagesatz | 2026 in drei Schritten von 2,00 % auf 2,75 % |\n| Wachstum der Produktion | 0,7 % → 0,4 % (drittes Quartal) |\n\nDas Mandat der EZB stellt Preisstabilität an die erste Stelle. Die allgemeine Wirtschaftspolitik der EU unterstützt sie nur, soweit die Preisstabilität gewahrt bleibt.\n\nAm Ende sollst du eine solche Frage selbst erörtern können: Aussagen nach Tatsache, Modellannahme und Wert trennen, beide Seiten mit Daten und Modell begründen, abwägen und sagen, wo dein Urteil endet.\n\n**Wie würdest du spontan entscheiden, verkaufen oder nicht, und warum?** Ein erster Gedanke reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag es einfach. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a4a2dc28-06f2-532b-98eb-e0668c12138f"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a4a2dc28-06f2-532b-98eb-e0668c12138f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.2
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Spontan würde ich nicht zusätzlich verkaufen. Die Inflation liegt mit 3,7 % zwar klar über den 2 %, aber die Wirtschaft wächst kaum noch (0,4 %), und der Bestand sinkt durch die auslaufenden Anleihen ja schon. Verkäufe könnten die langfristigen Zinsen weiter nach oben treiben.",
+   "coach": [
+    "Guter Start. Du entscheidest klar und stützt dich auf Daten. Stark ist der Hinweis, dass der Bestand auch ohne Verkäufe sinkt.\n\nDrei Dinge machen dein Argument noch besser:\n\n- **Die 0,4 % genau lesen:** Das ist das Wachstum in einem Quartal, nach 0,7 % davor. Es zeigt eine Abschwächung, aber noch keinen Stillstand.\n- **Die Kette zu Ende führen:** Höhere lange Zinsen → weniger Käufe auf Kredit → weniger Nachfrage → Betriebe können höhere Preise schwerer durchsetzen.\n- **Ans Mandat anbinden:** Schwaches Wachstum allein zählt für die EZB nicht, weil Preisstabilität Vorrang hat. Dein Argument trägt, wenn die Inflation auch ohne Verkäufe zum Ziel zurückfindet. Genau diese Prognose fehlt uns, das ist eine Grenze deines Urteils.\n\nJetzt probierst du es selbst an einem neuen Fall. Du kannst die Teile nacheinander beantworten.\n\n### Teure Energie in Velden\n\nIm erfundenen Land Velden streitet der Rat der Zentralbank: Soll er den Leitzins von 2,5 % auf 3,5 % erhöhen? Alle Zahlen sind Modelldaten.\n\n| | vor einem Jahr | heute |\n|---|---|---|\n| Inflationsrate (Ziel 2 %) | 2,0 % | 4,6 % |\n| Inflationsrate ohne Energie | 2,0 % | 2,3 % |\n| Arbeitslosenquote | 5,0 % | 6,2 % |\n\nDie Arbeitslosenquote gibt an, welcher Anteil von allen, die arbeiten oder Arbeit suchen, keine Arbeit hat. Energie ist teurer, weil eine Pipeline aus dem Ausland ausgefallen ist.\n\n**Mandat (vereinfacht):** „Die Zentralbank verfolgt zwei gleichrangige Ziele: stabile Preise und hohe Beschäftigung.“\n\n**a)** Ordne jede Aussage als Tatsache, als Annahme eines Modells oder als Wert ein und begründe kurz.\n- Aussage Eins: „Ohne Energie sind die Preise um 2,3 % gestiegen.“\n- Aussage Zwei: „Ein höherer Leitzins senkt die Nachfrage deutlich.“\n- Aussage Drei: „Arbeitsplätze zu schützen ist wichtiger, als die Inflation schnell zu senken.“\n\n**b)** Nenne den stärksten Grund für die Erhöhung und den stärksten Grund dagegen. Stütze beide auf eine Angabe und erkläre den Zusammenhang dahinter.\n\n**c)** Jetzt rückwärts: Im Nachbarland sind alle Daten gleich. Der Rat dort entscheidet aber anders als der Rat in Velden. Beide haben richtig gerechnet. Nenne zwei Unterschiede, die das erklären können.\n\n**d)** Entscheide selbst, wie der Rat in Velden handeln soll. Begründe, welcher Grund schwerer wiegt. Nenne dann eine Grenze deines Urteils."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Aussage Eins: Tatsache.** Das ist ein gemessener Wert aus der Tabelle, den man nachprüfen kann (hier eben Modelldaten).\n- **Aussage Zwei: Annahme eines Modells.** Sie beschreibt eine Wirkung (höherer Zins → teurere Kredite → weniger Nachfrage). Wie stark sie ausfällt („deutlich“), steht in keiner der Daten.\n- **Aussage Drei: Wert.** „Wichtiger“ ist eine Rangfolge der Ziele, die man mit Zahlen allein nicht beweisen kann.\n\n**b)**\n- **Stärkster Grund für die Erhöhung:** Die Inflation liegt bei 4,6 % und damit 2,6 Prozentpunkte über dem Ziel. Bleibt das länger so, rechnen die Leute mit weiter hohen Preisen. Dann fordern die Gewerkschaften höhere Löhne, die Betriebe schlagen das auf die Preise auf, und aus dem Energieproblem wird eine allgemeine Inflation.\n- **Stärkster Grund dagegen:** Ohne Energie liegt die Inflation nur bei 2,3 %. Der Preisschub kommt also vor allem vom Angebot (Pipeline ausgefallen), und ein höherer Zins repariert keine Pipeline. Er senkt die Nachfrage, die Betriebe produzieren weniger, und die Arbeitslosigkeit, die schon von 5,0 % auf 6,2 % gestiegen ist (+1,2 Punkte), steigt vermutlich weiter.\n\n**c)**\n1. **Andere Werte bzw. Gewichtung:** Beide Ziele sind gleichrangig, aber das Mandat sagt nicht, was bei einem Konflikt vorgeht. Ein Rat kann die Jobs höher gewichten, der andere die stabilen Preise.\n2. **Andere Annahmen oder Prognosen:** Ein Rat glaubt, dass die Pipeline bald repariert ist und die Inflation von selbst sinkt. Der andere rechnet mit einem langen Ausfall und steigenden Löhnen.\n\n**d)** Ich würde den Leitzins jetzt **nicht auf 3,5 % erhöhen**, sondern bei 2,5 % lassen und angekündigt erhöhen, falls die Inflation ohne Energie oder die Löhne deutlich anziehen. Der Grund dagegen wiegt für mich schwerer: Die 2,3 % zeigen, dass sich der Preisschub noch kaum ausgebreitet hat, während der Schaden am Arbeitsmarkt schon sichtbar ist. Beim Mandat sind beide Ziele gleichrangig, deshalb darf ich das so abwägen.\n\n**Grenze meines Urteils:** Ich weiß nicht, wie lange die Pipeline ausfällt, und habe keine Daten zu Löhnen oder Inflationserwartungen. Wenn die schon steigen, müsste ich anders entscheiden.\n\nDas ist meine vollständige Antwort.",
+   "coach": [
+    "**Das ist eine starke, eigenständige Erörterung. Ich bewerte das Lernziel „Eine geldpolitische Streitfrage erörtern“ als gemeistert, und es ist gespeichert.**\n\n- **a)** Alle drei Einordnungen stimmen und sind begründet. Gut erkannt ist, dass schon „deutlich“ eine Behauptung ist, die die Daten nicht belegen.\n- **b)** Beide Gründe haben eine Angabe und eine vollständige Wirkungskette: Lohn-Preis-Dynamik gegen Angebotsschock.\n- **c)** Gewichtung der Ziele und Prognose zur Pipeline sind zwei echte Unterschiede, die trotz gleicher Daten zu anderen Entscheidungen führen können.\n- **d)** Du wägst beide Ziele ab, legst eine Bedingung für eine spätere Erhöhung fest und nennst eine Grenze, die dein Urteil wirklich ändern würde.\n\n**Ein Tipp zum Verfeinern:** Die 2,3 % liegen selbst schon etwas über dem Ziel und über dem Vorjahreswert von 2,0 %. Ein Gegner deiner Position könnte darin den Beginn der Ausbreitung sehen. Wenn du diesen Einwand selbst nennst und entkräftest, wird dein Urteil noch überzeugender.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Zwei Länder, ein Nullzins: Lumeria und Tavon“** vor. Sie schließt diese Einheit ab, und du bearbeitest sie ohne Hilfe wie eine Klausur. **Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Thema bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c87e528a-cca8-5060-87cd-60adb4e54bd6",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "110b166a-55be-5af5-ba1c-070bab3d8b04"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 10.1
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zwei Länder, ein Nullzins: Lumeria und Tavon**\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Vorher prüfe oder bespreche ich nichts.\n\n---\n\nAlle Angaben zu Lumeria und Tavon sind erfundene Modelldaten. Lumeria und Tavon haben je eine eigene Zentralbank. Beide streben eine Inflationsrate von 2 % an. Das Ziel ist symmetrisch. Der Leitzins liegt in beiden Ländern bei 0 %. Alle Geldbeträge zu den beiden Ländern sind in Milliarden Kronen angegeben.\n\n### Material Eins: der Kauf\n\nBeide Zentralbanken hatten vor dem Kauf dieselbe Bilanz: Anleihen 90, Guthaben der Banken 40, Bargeld 50. Dann kaufte jede Anleihen für 40. Verkauft haben entweder die Banken selbst oder Versicherungen, die ihr Konto bei einer Bank haben. Das Bargeld blieb gleich. Die Tabelle zeigt die gemeinsame Bilanz aller Geschäftsbanken direkt vor und direkt nach dem Kauf.\n\n| | Lumeria vorher | Lumeria nachher | Tavon vorher | Tavon nachher |\n|---|---|---|---|---|\n| Aktiva: Zentralbankguthaben | 40 | 80 | 40 | 80 |\n| Aktiva: Anleihen | 110 | 70 | 110 | 110 |\n| Aktiva: Kredite | 350 | 350 | 350 | 350 |\n| Passiva: Einlagen | 460 | 460 | 460 | 500 |\n| Passiva: Eigenkapital | 40 | 40 | 40 | 40 |\n\n### Material Zwei: zwei Jahre später\n\n| | Lumeria vor dem Kauf | Lumeria zwei Jahre später | Tavon vor dem Kauf | Tavon zwei Jahre später |\n|---|---|---|---|---|\n| Rendite langer Anleihen pro Jahr | 2,4 % | 1,5 % | 2,4 % | 1,5 % |\n| Zins für neue lange Kredite | 3,9 % | 3,1 % | 3,9 % | 3,1 % |\n| Bestand an Krediten | 350 | 371 | 350 | 350 |\n| Anteil der Betriebe, die über zu wenig Aufträge klagen | 15 % | 10 % | 46 % | 45 % |\n| Inflationsrate | 0,7 % | 1,6 % | 0,6 % | 0,7 % |\n\nIn beiden Ländern haben die Banken genug Eigenkapital. Sie lehnen kaum einen Kreditantrag ab.\n\n### Material Drei: Pläne für den Abbau\n\nFalls die Inflation einmal zu hoch wird, will jede Zentralbank ihren Anleihebestand in einem Jahr um genau 20 senken. In diesem Jahr würden in Lumeria Anleihen für 12 fällig, in Tavon für 26. Jede Zentralbank will dabei so wenig Anleihen wie möglich verkaufen. Die Banken kaufen und verkaufen zum Bilanzwert. Der Staat leiht sich das Geld für die Rückzahlung bei den Banken. Das Bargeld bleibt gleich.\n\n### Material Vier: Entscheidung im Euroraum, Stand Ende 2026\n\nDas Eurosystem legt die Rückzahlungen aus seinen beiden bisherigen Kaufprogrammen nicht mehr an. Zur Diskussion steht ein Vorschlag: Es könnte einen Teil der Rückzahlungen wieder in Anleihen anlegen. Der Bestand würde dann langsamer schrumpfen.\n\nDie jährliche Inflationsrate im Euroraum sank von 4,0 % im Oktober 2026 auf 3,7 % im November. Das symmetrische Ziel der EZB beträgt mittelfristig 2 %. Im Dezember erhöhte sie zum dritten Mal im Jahr 2026 ihre Leitzinsen (Quellen: Eurostat und EZB, Dezember 2026). Artikel 127 Absatz 1 AEUV bestimmt: „Das vorrangige Ziel des Europäischen Systems der Zentralbanken […] ist es, die Preisstabilität zu gewährleisten.“\n\n---\n\n## Aufgaben\n\n**A.** Erschließe aus Material Eins für beide Länder, wer die Anleihen verkauft hat: die Banken selbst oder Versicherungen. Begründe es mit den Bilanzen. Erkläre dann, in welchem Land durch den Kauf neues Buchgeld entstanden ist und in welchem nicht. Gib außerdem die drei Posten in der Bilanz der Zentralbank nach dem Kauf an.\n\n**B.** Jemand behauptet: „Durch den Kauf sind die Reserven in Tavon um 40 Milliarden Kronen gestiegen. Deshalb muss der Kreditbestand zwei Jahre später ebenfalls um 40 Milliarden Kronen höher sein.“ Prüfe die Behauptung mit Material Zwei. Erkläre den beabsichtigten Weg vom Anleihekauf bis zum Preisdruck. Zeige, an welchem beobachtbaren Glied der erwartete Verlauf zuerst ausbleibt. Erkläre mit dem Material, woran das liegen könnte und was der Kreditbestand über neue Kredite offenlässt. Berechne außerdem den prozentualen Anstieg des Kreditbestands in Lumeria.\n\n**C.** Erschließe aus Material Drei, was jede Zentralbank im Jahr des Abbaus tun muss, damit ihr Anleihebestand um genau 20 sinkt. Nenne für beide Länder die Beträge. Erkläre dann, welche Wirkung beide mit dem Abbau erreichen wollen, vom Anleihemarkt bis zur Nachfrage. Gib außerdem an, wie sich die Guthaben der Banken bei der Zentralbank in jedem der beiden Länder ändern.\n\n**D.** Soll das Eurosystem einen Teil der Rückzahlungen wieder anlegen oder den Abbau im bisherigen Tempo fortsetzen? Begründe mit Material Vier für jede Seite einen Grund. Erkläre jeweils den wirtschaftlichen Zusammenhang. Entscheide, welcher Grund angesichts des Mandats schwerer wiegt. Nenne eine Unsicherheit und erkläre, wann du anders urteilen würdest. Vergleiche zum Schluss in einem Satz die Lage im Euroraum mit Tavons Lage zwei Jahre nach dem Kauf: Welches Risiko für das Inflationsziel steht jeweils im Vordergrund?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "110b166a-55be-5af5-ba1c-070bab3d8b04",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "110b166a-55be-5af5-ba1c-070bab3d8b04",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a4a2dc28-06f2-532b-98eb-e0668c12138f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "110b166a-55be-5af5-ba1c-070bab3d8b04",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wer hat verkauft?**\n\n- **Lumeria: die Banken selbst.** Ihre Anleihen sinken um 40 (110 → 70), ihre Guthaben steigen um 40 (40 → 80), die Einlagen bleiben bei 460. Die Banken tauschen nur Anleihen gegen Guthaben, es entsteht **kein neues Buchgeld**.\n- **Tavon: die Versicherungen.** Der Anleihebestand der Banken bleibt bei 110, die Guthaben steigen um 40 und die Einlagen auch (460 → 500). Die Zentralbank zahlt über die Bank der Versicherung, und diese schreibt ihr 40 gut. Es sind **40 neues Buchgeld** entstanden.\n- **Zentralbankbilanz nachher (beide Länder):** Anleihen 130 (90 + 40) | Guthaben der Banken 80, Bargeld 50. Probe: 80 + 50 = 130.\n\n**B. Die Behauptung ist falsch.**\n\nDer Kreditbestand in Tavon liegt vorher und zwei Jahre später bei 350, trotz 40 mehr Guthaben. Banken verleihen Reserven nicht einfach weiter. Ein Kredit entsteht, wenn jemand ihn nachfragt und die Bank ihn gewähren will.\n\n- **Beabsichtigter Weg:** Anleihekauf → Kurse steigen, Renditen sinken → Kreditzinsen sinken → mehr Kredite für Investitionen und Konsum → mehr Nachfrage → Betriebe sind besser ausgelastet → Preisdruck.\n- **Wo er in Tavon ausbleibt:** Die Rendite (2,4 → 1,5 %) und der Kreditzins (3,9 → 3,1 %) sinken noch wie geplant. Das erste Glied, das ausbleibt, sind die **zusätzlichen Kredite**.\n- **Woran es liegen könnte:** 46 % bzw. 45 % der Betriebe klagen über zu wenig Aufträge. Wer seine Maschinen nicht auslastet, investiert auch bei billigem Kredit kaum. Die Banken haben genug Eigenkapital und lehnen kaum ab, also liegt es eher an der Nachfrage nach Krediten. Deshalb bleibt auch die Inflation niedrig (0,6 → 0,7 %).\n- **Was der Bestand offenlässt:** Er zeigt nicht, dass es keine neuen Kredite gab. Es können neue vergeben und in gleicher Höhe alte getilgt worden sein.\n- **Lumeria:** (371 − 350) / 350 = 21 / 350 = **6 %** Anstieg.\n\n**C. Abbau um genau 20**\n\n- **Lumeria:** 12 werden fällig, also muss die Zentralbank **8 verkaufen** (12 + 8 = 20).\n- **Tavon:** 26 werden fällig, das sind 6 zu viel. Sie verkauft nichts und **legt 6 wieder an**, kauft also für 6 (26 − 6 = 20).\n- **Gewollte Wirkung:** Die Zentralbank hält weniger Anleihen, andere müssen mehr davon übernehmen → Kurse sinken bzw. Renditen steigen → lange Kreditzinsen steigen → weniger Kredite, Investitionen und Konsum → weniger Nachfrage → weniger Preisdruck.\n- **Guthaben der Banken:** Sie sinken in beiden Ländern um 20, von 80 auf 60.\n  - Lumeria: −12 (Der Staat leiht sich das Geld bei den Banken und zahlt an die Zentralbank zurück.) und −8 (Banken bezahlen die gekauften Anleihen).\n  - Tavon: −26 (Rückzahlung) + 6 (Banken verkaufen Anleihen an die Zentralbank) = −20.\n\n**D. Euroraum**\n\n- **Für das Wiederanlegen:** Die Inflation ist schon von 4,0 auf 3,7 % gesunken, und die EZB hat 2026 dreimal die Zinsen erhöht. Das wirkt erst verzögert. Schrumpft der Bestand gleichzeitig schnell, steigen die langen Zinsen zusätzlich. Die Nachfrage könnte zu stark gebremst werden und die Inflation später unter 2 % fallen, was beim symmetrischen Ziel auch eine Verfehlung ist.\n- **Für das bisherige Tempo:** 3,7 % liegen 1,7 Prozentpunkte über dem Ziel. Wiederanlegen hieße zusätzliche Nachfrage nach Anleihen, also niedrigere lange Zinsen als sonst, mehr Kredit und Nachfrage. Das würde gegen die eigenen Zinserhöhungen arbeiten.\n- **Entscheidung:** Das bisherige Tempo fortsetzen. Der zweite Grund wiegt schwerer, weil Art. 127 der Preisstabilität Vorrang gibt und die Inflation noch klar zu hoch ist. Der Rückgang um 0,3 Punkte in einem Monat ist noch kein sicherer Trend.\n- **Unsicherheit:** Ich weiß nicht, wie stark und wann die drei Zinserhöhungen noch wirken. Ich würde anders urteilen, wenn die Prognosen mittelfristig eine Inflation unter 2 % zeigen oder die langen Renditen sprunghaft steigen und die Kreditvergabe einbricht.\n- **Vergleich:** Im Euroraum steht das Risiko im Vordergrund, dass die Inflation dauerhaft **über** dem Ziel bleibt, in Tavon dagegen, dass sie mit 0,7 % trotz Anleihekauf dauerhaft **unter** dem Ziel bleibt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\n**Die Prüfung „Zwei Länder, ein Nullzins: Lumeria und Tavon“ werte ich als bestanden, und sie ist als gemeistert gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du hast beide Verkäufer richtig aus den Bilanzen erschlossen. Neues Buchgeld entsteht nur in Tavon. Die Zentralbankbilanz (130, 80, 50) stimmt samt Probe. |\n| **B** | 3 / 3 | Du hast die Behauptung am Kreditbestand widerlegt, den Wirkungsweg vollständig erklärt, die schwache Nachfrage mit den Daten begründet, die Tilgungen bedacht und 6 % richtig berechnet. |\n| **C** | 3 / 3 | Lumeria verkauft 8, Tavon legt 6 wieder an. Die Wirkung auf Renditen, Zinsen und Nachfrage stimmt, ebenso der Rückgang der Guthaben um je 20. |\n| **D** | 3 / 3 | Du hast beide Gründe mit Daten belegt, mit dem Mandat gewichtet, eine Bedingung für ein anderes Urteil genannt und die beiden Risiken klar gegenübergestellt. |\n\n**Zum Vergleich mit der Musterlösung**\n- Inhaltlich deckt sich deine Abgabe mit ihr.\n- Bei **C** könntest du noch ausdrücklich schreiben, dass Lumeria von den fälligen 12 nichts wieder anlegt. Aus deiner Rechnung geht das bereits hervor.\n- Bei **D** ist auch das Gegenurteil vertretbar: Wer die verzögerte Bremswirkung der Zinserhöhungen stärker gewichtet, kann für eine teilweise Wiederanlage stimmen.\n\nAls Nächstes schlage ich **„Gerechtigkeit zwischen und innerhalb von Generationen beurteilen“** vor. Dabei geht es darum, wer bei Renten, Staatsschulden und Umweltentscheidungen Lasten trägt und wer Vorteile hat. **Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "110b166a-55be-5af5-ba1c-070bab3d8b04",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "110b166a-55be-5af5-ba1c-070bab3d8b04",
+      "expectedStateVersion": 53,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "110b166a-55be-5af5-ba1c-070bab3d8b04",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a4a2dc28-06f2-532b-98eb-e0668c12138f"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 20.1
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Gerechtigkeit zwischen und innerhalb von Generationen beurteilen**\n\nEin konkreter Fall zum Einstieg, mit erfundenen Zahlen: Modellland verbilligt Benzin ein Jahr lang um 0,20 € je Liter und leiht sich das Geld dafür. **Carla ist heute 5 Jahre alt. Wer bezahlt den Rabatt, und wem nützt er?**\n\n| Haushalte heute | Anzahl | Liter je Haushalt mit Rabatt | Vorteil je Haushalt |\n|---|---|---|---|\n| hohes Einkommen | 5 Millionen | 1.500 | 300 € |\n| niedriges Einkommen | 5 Millionen | 500 | 100 € |\n\n- Der Rabatt kostet den Staat 2 Milliarden Euro.\n- Der Kredit läuft 20 Jahre zu 3 %. Jedes Jahr fallen 60 Millionen Euro Zinsen aus Steuern an, danach wird getilgt. Dann ist Carla 25 und zahlt im Modell mit.\n- Im Modell verbrennen die Haushalte wegen des Rabatts mehr Benzin.\n\nEs geht um zwei Blickrichtungen: **zwischen** den Generationen (heute und später) und **innerhalb** einer Generation (zum Beispiel arm und reich).\n\n**Was meinst du: Ist der Rabatt gerecht? Nenne den Maßstab, nach dem du urteilst.** Ein erster Gedanke reicht. Wenn du lieber erst eine Erklärung möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 55
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fd4c093f-93f2-5149-a1a5-96f77b898d4c"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a4a2dc28-06f2-532b-98eb-e0668c12138f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 1.6
+   }
+  }
+ ]
+}

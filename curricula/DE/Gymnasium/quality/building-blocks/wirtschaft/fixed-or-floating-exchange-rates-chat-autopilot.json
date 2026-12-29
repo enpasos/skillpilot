@@ -1,0 +1,793 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "069a3471-98fe-550f-ae08-6f6288220d4a",
+ "label": "fixed-or-floating-exchange-rates",
+ "title": "Feste oder freie Kurse",
+ "taskId": "5b7602f0-b2d8-5b93-ad85-f103b5ed770d",
+ "contentSha256": "sha256:0b340378a4fc16b946d6ad546b740b5c3cd3095a88bee89aa98af2e3416000ee",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 233,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-233.json",
+   "finalSha256": "sha256:fc54e97b1c65a4f7d8ad7ef3edbafbc61f27ec3b3625c4d70881a98d1526c01c",
+   "sha256": "sha256:64b0ef92de05777f6052ae213e68f9f18bda705f2fd3dcff74f395f85a8dfa5e",
+   "bytes": 919822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 92,
+   "firstGoalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+   "chosenBy": "backend",
+   "startedInTurn": 91
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+     "completed": true,
+     "turn": 95,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "13b20cee-8977-5b3f-938b-2064e96f2a5b",
+     "completed": true,
+     "turn": 100,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 96,
+   "conversation": 19,
+   "stoppedAtGoalId": "13b20cee-8977-5b3f-938b-2064e96f2a5b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 97,
+   "newLearningSession": true,
+   "resumedAtGoalId": "13b20cee-8977-5b3f-938b-2064e96f2a5b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5b7602f0-b2d8-5b93-ad85-f103b5ed770d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e7c1be6241ea0a60cc26e50c6f729f490ff7c75dbac62c905d5ca70b0bab66c9",
+    "rubricRevision": "sha256:4bd3995b2f500f4d977fe1fcf6bc5887cc6da91fe5e2baf4c0dab5504ff0b10c",
+    "fingerprint": "sha256:1fff0a11bf985ee228d7046126720c299a78511f66ce5e230fb5d166a78cdee2",
+    "passedAt": "2026-12-28T22:43:20.671926Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 101,
+   "taskCoverage": 0.981,
+   "handedInTurn": 102,
+   "evaluatedInTurn": 102,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 102,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 102,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:e7c1be6241ea0a60cc26e50c6f729f490ff7c75dbac62c905d5ca70b0bab66c9",
+    "rubricRevision": "sha256:4bd3995b2f500f4d977fe1fcf6bc5887cc6da91fe5e2baf4c0dab5504ff0b10c",
+    "fingerprint": "sha256:1fff0a11bf985ee228d7046126720c299a78511f66ce5e230fb5d166a78cdee2",
+    "passedAt": "2026-12-28T22:43:20.671926Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+   "toTitle": "Akteure des Geld- und Kapitalmarkts analysieren",
+   "to": {
+    "block": "who-takes-part-in-financial-markets",
+    "unitId": "a2cb008d-e887-5977-a1a9-e57dc0297e48"
+   },
+   "turn": 102,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 91,
+   "goalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 95,
+   "goalId": "13b20cee-8977-5b3f-938b-2064e96f2a5b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 100,
+   "goalId": "5b7602f0-b2d8-5b93-ad85-f103b5ed770d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 102,
+   "goalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:40:43.159Z",
+   "endedAt": "2026-12-28T22:41:39.672Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:41:40.379Z",
+   "endedAt": "2026-12-28T22:43:27.521Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9ebddb42-c799-5cf3-bfbc-f611ac66207b": "Eingriffe am Devisenmarkt bewerten",
+  "13b20cee-8977-5b3f-938b-2064e96f2a5b": "Wechselkursregime vergleichen",
+  "5b7602f0-b2d8-5b93-ad85-f103b5ed770d": "Kolvin sucht den passenden Kurs",
+  "6f75cdff-7d32-533b-8fe9-3d003b7af241": "Akteure des Geld- und Kapitalmarkts analysieren",
+  "fd46096e-021f-538a-b0ea-debf9e9d43c9": "Velora erhöht die Zinsen"
+ },
+ "cost": {
+  "coachUsd": 0.528,
+  "learnerUsd": 0.1535,
+  "totalUsd": 0.6815
+ },
+ "startedAt": "2026-12-28T22:40:43.159Z",
+ "finishedAt": "2026-12-28T22:43:27.521Z",
+ "transcript": [
+  {
+   "index": 91,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Markt für Euro gegen Taler**\n\n**Zeichnung** (auf Papier; ich beschreibe sie hier):\n- x-Achse: Menge in Mrd. Euro pro Jahr. y-Achse: Kurs in Taler je Euro.\n- Nachfrage N (fallend): Punkte (44 | 2,00) und (32 | 2,75)\n- Angebot alt A1 (steigend): Punkte (24 | 2,00) und (42 | 2,75)\n- Angebot neu A2 (parallel, 20 weiter rechts): Punkte (44 | 2,00) und (62 | 2,75)\n- Alter Schnittpunkt: (36 | 2,50). Neuer Schnittpunkt: (44 | 2,00).\n\n**Begründung:** Anleger aus dem Euroraum brauchen Taler und bieten dafür Euro an. Deshalb verschiebt sich das Euro-Angebot bei jedem Kurs um 20 Mrd. nach rechts. Die Nachfrage bleibt gleich.\n\n**Anpassung:**\n1. Beim alten Kurs 2,50 werden 56 Mrd. angeboten, aber nur 36 Mrd. nachgefragt. Es gibt also einen Angebotsüberschuss von 20 Mrd.\n2. Deshalb sinkt der Kurs. Dabei steigt die nachgefragte Menge und die angebotene sinkt, bis bei 2,00 beide 44 Mrd. betragen. Der Euro hat abgewertet.\n\n**B. Die zwei Betriebe** (Euro = Taler : Kurs; Gewinn = alle Einnahmen minus alle Ausgaben)\n\n| je Monat | Lindgrün bei 2,50 | Lindgrün bei 2,00 | Sandfuchs bei 2,50 | Sandfuchs bei 2,00 |\n|---|---|---|---|---|\n| Einnahmen Velora | 40.000 € | 50.000 € | 8.000 € | 10.000 € |\n| Einnahmen Euroraum | 0 € | 0 € | 60.000 € | 60.000 € |\n| Teile aus Velora | 12.000 € | 15.000 € | 32.000 € | 40.000 € |\n| Kosten Euroraum | 25.000 € | 25.000 € | 30.000 € | 30.000 € |\n| **Gewinn** | **3.000 €** | **10.000 €** | **6.000 €** | **0 €** |\n\nEntscheidend ist der Saldo in Talern. Lindgrün nimmt 70.000 Taler mehr ein, als es ausgibt, und profitiert deshalb von den teureren Talern. Sandfuchs gibt 60.000 Taler mehr aus, als es einnimmt, und verliert, obwohl es auch nach Velora verkauft.\n\n**Reaktion von Sandfuchs:** Teile bei Lieferanten im Euroraum kaufen. Nachteil: Die Suche und Umstellung dauern, und die Teile könnten teurer sein oder schlechter passen.\n\n**C. Euro gegen Kronen**\n\nDer Kurs steigt (8 → 9) und die Menge sinkt (20 → 16). Also hat sich das **Euro-Angebot nach links** verschoben.\n\n- **Meldung 2 passt:** Die Anleger wollten Euro in Kronen tauschen. Weil sie erwarten, bald mehr Kronen je Euro zu bekommen, warten sie ab. Dadurch werden jetzt weniger Euro angeboten.\n- **Meldung 1 passt nicht:** Die Kunden in Nordia brauchen mehr Euro. Die Nachfrage steigt, also stiegen Kurs und Menge.\n- **Meldung 3 passt nicht:** Die Haushalte bieten mehr Euro an. Dann sänke der Kurs und die Menge stiege.\n\nDie Krone hat gegenüber dem Euro **abgewertet**, weil man für 1 Euro jetzt 9 statt 8 Kronen zahlen muss.\n\n**D. Die Behauptung des Kommentators**\n\n**Energie:** vorher 40 : 2,50 = 16 Mrd. €, nachher 40 : 2,00 = 20 Mrd. €, also **4 Mrd. € mehr im Jahr**.\n\n**Kette Exporte:** Euro wertet ab → Waren aus dem Euroraum werden in Talern billiger → Kunden in Velora bestellen nach und nach mehr → Einnahmen steigen nach etwa einem Jahr um 6 Mrd. € → mehr bezahlte Arbeitsstunden bei gleichem Stundenlohn → die betroffenen Haushalte haben mehr Einkommen.\n\n**Kette Energie:** Euro wertet ab → dieselbe Menge Energie kostet mehr Euro → die Betriebe geben das über höhere Preise weiter → die Haushalte zahlen mehr → bei gleichem Einkommen sinkt ihre Kaufkraft. Bedingung ist, dass die höheren Kosten wirklich bei den Haushalten ankommen (direkt oder über Preise) und sie die Energie kaum ersetzen können. Das trifft Haushalte mit wenig Einkommen besonders.\n\n**Urteil:** Die Behauptung ist falsch. Den Exporteuren kann es besser gehen, während Haushalte verlieren, die nichts von den zusätzlichen Arbeitsstunden haben, aber mehr für Energie zahlen.\n\nDie 6 Mrd. € Mehreinnahmen sind zwar größer als die 4 Mrd. € Mehrausgaben. Für ein Gesamturteil reicht das aber meiner Meinung nach nicht:\n- Die Energie wird sofort teurer, die Exporte wachsen erst nach etwa einem Jahr.\n- Gewinner und Verlierer sind nicht dieselben Haushalte.\n- Es fehlen Angaben zu den übrigen Importen und zu Betrieben mit Teilen aus Velora wie Sandfuchs, außerdem dazu, wie viele Haushalte jeweils betroffen sind.\n\nBetrachtet man nur diese beiden Posten, stehen nach einem Jahr 2 Mrd. € im Jahr mehr auf der Einnahmenseite. Ob insgesamt der Nutzen überwiegt, bleibt offen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 11,5 von 12 Punkten, bestanden\n\nDie Grenze lag bei 10 Punkten. **„Velora erhöht die Zinsen“ ist damit als erreicht gespeichert.**\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** Zinserhöhung und neuer Kurs | 2,5 / 3 | Verschiebung, Begründung, Anpassung in zwei Schritten, Punkte und Achsen stimmen. Die Zeichnung selbst fehlt. |\n| **B** Zwei Betriebe | 3 / 3 | Alle vier Gewinne stimmen (3.000 → 10.000 € und 6.000 → 0 €). Du hast sie mit dem Saldo in Talern erklärt und eine Reaktion samt Nachteil genannt. |\n| **C** Euro und Kronen | 3 / 3 | Kurve, Richtung und Meldung 2 sind richtig. Beide anderen Meldungen hast du sauber ausgeschlossen und die Abwertung der Krone erkannt. |\n| **D** Behauptung des Kommentators | 3 / 3 | 4 Mrd. € mehr für Energie, beide Wirkungsketten und ein gut begründetes offenes Urteil. |\n\n**Zum halben Punkt in A:** Verlangt war eine Zeichnung auf Papier, bei mir ist aber nur die Beschreibung angekommen. Inhaltlich war sie vollständig. Schick in künftigen Aufgaben immer auch ein Foto. Meine Formulierung „am besten“ klang so, als wäre es freiwillig.\n\n**Vergleich mit der Musterlösung:** Deine Ergebnisse stimmen überein. In D sind laut Musterlösung ein positives, ein negatives und ein offenes Urteil möglich, wenn sie begründet sind. Du hast das offene gewählt und gut auf den Zeitverzug und die unterschiedlich betroffenen Haushalte gestützt. Ein weiteres Argument wäre: Die 6 Mrd. € sind Erlöse der Betriebe. Wie viel davon als Lohn bei den Haushalten ankommt, bleibt offen.\n\nAls Nächstes käme **„Eingriffe am Devisenmarkt bewerten“**: wie eine Zentralbank gegen Auf- und Abwertungen vorgehen kann. Ist es in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "fd46096e-021f-538a-b0ea-debf9e9d43c9",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fd46096e-021f-538a-b0ea-debf9e9d43c9",
+      "expectedStateVersion": 39,
+      "language": "de",
+      "earnedPoints": 11.5
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fd46096e-021f-538a-b0ea-debf9e9d43c9",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.2,
+    "learner": 22
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eingriffe am Devisenmarkt bewerten\n\nEs geht um die Frage, ob eine Zentralbank den Kurs ihrer Währung halten kann, wenn der Markt in eine andere Richtung drängt, und wo dabei Schluss ist.\n\n**Ein Fall zum Einstieg** (alle Zahlen erfunden):\nIm Modellland Talland zahlt man mit Talern. Lange kostete ein Taler 0,50 Euro, und bei diesem Kurs wurden im Monat 40 Milliarden Taler angeboten und 40 Milliarden nachgefragt. Dann kaufen Kunden im Euroraum weniger Waren aus Talland. Beim alten Kurs werden jetzt nur noch 20 Milliarden Taler nachgefragt, das Angebot bleibt bei 40 Milliarden.\n\n**Deine erste Idee:** Was passiert ohne Eingriff mit dem Kurs, und was könnte die Zentralbank tun, um ihn bei 0,50 Euro zu halten? Begründe kurz, auch eine Vermutung reicht.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du an diesem Ziel schon gearbeitet hast, schreib mir, was du bereits gelöst hast, denn das sehe ich hier nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6f75cdff-7d32-533b-8fe9-3d003b7af241"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Ohne Eingriff sinkt der Kurs unter 0,50 Euro, weil beim alten Kurs 40 Milliarden Taler angeboten, aber nur 20 Milliarden nachgefragt werden. Um ihn zu halten, könnte die Zentralbank die überschüssigen 20 Milliarden Taler im Monat selbst kaufen und mit ihren Euro-Reserven bezahlen (also für 10 Milliarden Euro), was aber nur so lange geht, wie die Reserven reichen.",
+   "coach": [
+    "Das stimmt, und du hast den ganzen Weg begründet: Überangebot, Kursdruck nach unten, Ankauf der 20 Milliarden Taler für 10 Milliarden Euro, begrenzt durch die Reserven. In diesem Modell würde der Kurs ohne Eingriff auf 0,40 Euro fallen, denn dort sind Angebot und Nachfrage mit je 30 Milliarden wieder gleich.\n\nJetzt drehen wir den Fall um und nehmen Zinsen und Grenzen dazu.\n\n**Alle wollen den Velt**\n\nDas Modellland Veltia zahlt mit dem Velt. Ein Velt kostet 0,20 Euro. Plötzlich legen viele Anleger aus dem Euroraum ihr Geld in Veltia an. Bei diesem Kurs werden nun im Monat 60 Milliarden Velt angeboten und 85 Milliarden Velt nachgefragt. Die Zentralbank will den Kurs bei 0,20 Euro halten. Alle Zahlen sind erfunden.\n\n**a)** Gib an, wie sich der Kurs ohne Eingriff ändert. Bestimme dann, was die Zentralbank kaufen und was sie verkaufen muss. Berechne beide Beträge für einen Monat, einen in Velt und einen in Euro.\n\n**b)** Die Zentralbank kann auch den Leitzins ändern. Sag, in welche Richtung, und erkläre die Wirkung auf den Kurs. Erkläre auch eine mögliche Nebenfolge für die Preise in Veltia.\n\n**c)** Ein Berater sagt: „Nach ein paar Monaten sind die Devisenreserven leer. Dann muss die Zentralbank aufhören.“ Finde den Denkfehler. Nenne die Grenze, die hier wirklich droht.\n\n**d)** Jetzt rückwärts: Frau Adler urteilt „Die Zentralbank soll weiter eingreifen“. Herr Quint urteilt „Sie soll aufhören“. Beide kennen dieselben Zahlen. Erschließe für jedes Urteil eine Annahme über die Ursache, die dazu passt. Nenne außerdem eine Wertfrage, über die beide streiten können.\n\nDu kannst alles auf einmal beantworten oder mit a) und b) anfangen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ohne Eingriff **steigt** der Kurs über 0,20 Euro (der Velt wertet auf), weil mehr Velt nachgefragt als angeboten werden.\n\nUm 0,20 Euro zu halten, muss die Zentralbank die fehlenden Velt selbst anbieten: Sie **verkauft Velt und kauft Euro**.\n- Velt: 85 − 60 = 25 Milliarden Velt im Monat\n- Euro: 25 Mrd. · 0,20 Euro = 5 Milliarden Euro im Monat\n- Probe: 60 + 25 = 85, Angebot und Nachfrage passen wieder.\n\n**b)** Sie kann den Leitzins **senken**. Dann lohnt sich die Geldanlage in Veltia weniger, es wird weniger Velt nachgefragt (und vielleicht mehr angeboten, weil Geld ins Ausland geht). Der Druck nach oben nimmt ab.\nNebenfolge: Kredite werden billiger, Haushalte und Unternehmen geben mehr aus, und die Preise in Veltia können stärker steigen.\n\n**c)** Der Denkfehler: Die Reserven werden hier gar nicht leer, sondern **wachsen**, weil die Zentralbank Euro kauft (5 Milliarden im Monat). Sie bezahlt mit Velt, und die kann sie selbst schaffen.\nDie wirkliche Grenze: Die Geldmenge in Veltia wächst immer weiter, und es droht **Inflation**. Wenn die Zentralbank die Preise stabil halten will, muss sie irgendwann aufhören.\n\n**d)**\n- **Frau Adler (weiter eingreifen):** Sie nimmt an, dass die Ursache nur vorübergehend ist, z. B. eine kurze Anlagewelle von Spekulanten. Dann lohnt es sich, den Kurs so lange zu halten, damit die Exportfirmen nicht wegen einer kurzen Aufwertung Aufträge verlieren.\n- **Herr Quint (aufhören):** Er nimmt an, dass die Ursache dauerhaft ist, z. B. dass Veltia auf lange Sicht für Anleger attraktiver geworden ist. Dann müsste die Zentralbank endlos Velt verkaufen und das Inflationsrisiko würde immer größer.\n- **Wertfrage:** Was ist wichtiger, die Arbeitsplätze in der Exportwirtschaft oder stabile Preise für die Menschen in Veltia, vor allem für die mit kleinem Einkommen?",
+   "coach": [
+    "Alles richtig, a) bis d). Besonders gut ist c): Du hast erkannt, dass bei einer Aufwertung nicht die Reserven knapp werden, sondern die wachsende Geldmenge zum Problem wird. In d) passen beide Annahmen zum jeweiligen Urteil, und deine Wertfrage trennt sauber zwischen Vermutung über die Ursache und Abwägung der Ziele.\n\nEin Fall fehlt noch: **Zinsen gegen eine Abwertung** und was dabei schiefgehen kann.\n\n**Talland unter Druck** (alle Zahlen erfunden)\nEin Taler kostet 0,50 Euro. Viele Anleger ziehen ihr Geld aus Talland ab. Die Zentralbank will den Kurs stützen und hebt den Leitzins an, sodass eine Anlage in Talern nun 6 % im Jahr bringt. Geld in Euro bringt in diesem Modell keine Zinsen. Eine Anlegerin hat 100 Euro und erwartet, dass der Taler in einem Jahr nur noch 0,45 Euro kostet.\n\n1. Wie soll die Zinserhöhung eigentlich den Kurs stützen?\n2. Lohnt sich die Taleranlage für diese Anlegerin? Rechne nach und sag, was daraus für die Wirkung der Zinserhöhung folgt.\n3. Welchen Preis zahlt Talland im Inland für die höheren Zinsen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. So soll die Zinserhöhung wirken:** Höhere Zinsen machen Anlagen in Talern attraktiver. Dann ziehen weniger Anleger ihr Geld ab und vielleicht kommen neue dazu. Es werden also mehr Taler nachgefragt und weniger angeboten, und das stützt den Kurs.\n\n**2. Lohnt es sich für die Anlegerin?**\n- Tausch heute: 100 € : 0,50 €/Taler = 200 Taler\n- Nach einem Jahr mit 6 %: 200 · 1,06 = 212 Taler\n- Rücktausch: 212 · 0,45 € = 95,40 €\n\nSie **verliert 4,60 €**, während sie in Euro ihre 100 € behalten würde. Es lohnt sich also nicht. Der Zinsvorteil von 6 % ist kleiner als der erwartete Kursverlust von 10 %.\n\nProbe: Sie käme erst bei null raus, wenn der Taler in einem Jahr noch 100 : 212 ≈ 0,472 € kostet.\n\nFür die Zinserhöhung heißt das: Solange die Anleger so eine starke Abwertung erwarten, hält sie das Geld nicht im Land und stützt den Kurs kaum. Die Zinsen müssten viel höher sein (mehr als 11,1 %, weil 0,50 : 0,45 ≈ 1,111), oder die Zentralbank müsste die Erwartung ändern.\n\n**3. Preis im Inland:** Kredite werden teurer. Unternehmen investieren weniger und Haushalte kaufen weniger auf Kredit. Dadurch sinkt die Nachfrage, die Wirtschaft wächst langsamer oder schrumpft, und Arbeitsplätze können verloren gehen. Auch wer schon Schulden mit variablem Zins hat, oder der Staat bei neuen Krediten, muss mehr zahlen.",
+   "coach": [
+    "Stark gelöst, alles stimmt. Du hast die Wirkung der Zinserhöhung erklärt, den Verlust von 4,60 Euro berechnet und daraus richtig geschlossen, dass 6 % gegen eine erwartete Abwertung von 10 % nicht reichen. Auch deine Schwelle von gut 11,1 % passt. Bei den Folgen im Inland hast du die Kette von teureren Krediten bis zu den Arbeitsplätzen sauber gezogen.\n\n**„Eingriffe am Devisenmarkt bewerten“ ist damit gemeistert und gespeichert.** Du hast Käufe, Verkäufe und Zinsänderungen in beide Richtungen erklärt und die Grenzen beurteilt.\n\nAls Nächstes käme **„Wechselkursregime vergleichen“**: feste, flexible und gemischte Kurssysteme. Das baut direkt auf dem auf, was du gerade gezeigt hast. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Eingriffen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9ebddb42-c799-5cf3-bfbc-f611ac66207b",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13b20cee-8977-5b3f-938b-2064e96f2a5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b20cee-8977-5b3f-938b-2064e96f2a5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Dein Erfolg bei den Eingriffen am Devisenmarkt ist gespeichert.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) erneut „Lernen starten“, falls mehr als 24 Stunden vergangen sind. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b20cee-8977-5b3f-938b-2064e96f2a5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wechselkursregime vergleichen\n\nAm Ende kannst du feste, flexible und gemischte Wechselkurssysteme vergleichen und beurteilen, was zu einem Land passt. Dabei zählen drei Kriterien: **Planungssicherheit**, **Anpassung an Krisen** und **Spielraum der Geldpolitik**.\n\n**Ein Fall zum Einstieg** (alles erfunden):\nDie Werft Birkholt im Land Talland verkauft ein Boot für 120 000 Euro. Bezahlt wird erst in einem Jahr. Der Bau kostet 220 000 Taler, die Landeswährung.\n\n| Kurs in einem Jahr | Erlös der Werft | Ergebnis |\n|---|---|---|\n| 1 Taler = 0,50 € | 240 000 Taler | 20 000 Taler Gewinn |\n| 1 Taler = 0,60 € | 200 000 Taler | 20 000 Taler Verlust |\n\nDie Werft kann also allein durch den Wechselkurs in die Verlustzone rutschen.\n\n**Die drei Möglichkeiten für Talland:**\n- **Fester Kurs:** Der Kurs ist an den Euro gebunden, und die Zentralbank verteidigt ihn.\n- **Flexibler Kurs:** Der Markt bestimmt den Kurs.\n- **Gemischtes System:** zum Beispiel ein Band von 0,45 bis 0,55 €, an dessen Rändern die Zentralbank eingreift.\n\n**Deine erste Einschätzung:** Sollte Talland den Kurs festlegen? Nenne einen Vorteil und auch einen Preis, den das Land dafür vielleicht zahlt. Es muss noch nicht perfekt sein.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13b20cee-8977-5b3f-938b-2064e96f2a5b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6f75cdff-7d32-533b-8fe9-3d003b7af241"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b20cee-8977-5b3f-938b-2064e96f2a5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, ich würde sagen, Talland sollte den Kurs eher festlegen, weil die Werft dann sicher planen kann und nicht allein durch den Wechselkurs Verlust macht. Der Preis dafür ist vermutlich, dass die Zentralbank den Kurs verteidigen muss und deshalb ihre Zinsen nicht mehr frei an die eigene Wirtschaftslage anpassen kann.",
+   "coach": [
+    "Das ist gut begründet. Du hast den Vorteil und den Preis richtig benannt und beides miteinander verbunden.\n\nZwei Dinge würde ich ergänzen:\n- Sicher planen kann die Werft nur, **solange der Kurs hält**. Reichen der Zentralbank die Reserven zur Verteidigung nicht, kann er plötzlich stark fallen.\n- Der Zinsspielraum ist vor allem dann eng, wenn **Geld frei über die Grenze fließen darf**. Senkt Talland die Zinsen deutlich, legen Anleger ihr Geld lieber anderswo an und verkaufen Taler. Das drückt auf den Kurs.\n\nJetzt kommt die **Anpassung an Krisen** dazu.\n\n**Neue Lage:** Im Euroraum herrscht eine Flaute, und die Kunden bestellen viel weniger Boote aus Talland. Die Preise sind dort in Euro angegeben.\n\n1. Was passiert bei einem **flexiblen Kurs** vermutlich mit dem Taler, und wie kann das der Werft bei neuen Angeboten helfen? Wer hat dadurch Nachteile?\n2. Wie muss sich Talland bei einem **festen Kurs** stattdessen anpassen? Wen kann das treffen?\n\nAntworte in deinen Worten. Eine kurze Wirkungskette mit Pfeilen reicht auch."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b20cee-8977-5b3f-938b-2064e96f2a5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Flexibler Kurs:**\nWeniger Bootsbestellungen → weniger Nachfrage nach Talern → der Taler wird billiger → die Werft kann neue Boote in Euro günstiger anbieten und bekommt trotzdem genug Taler.\n\nKurz nachgerechnet: Um die Kosten von 220 000 Talern zu decken, braucht sie bei 0,50 € einen Preis von 110 000 €, bei 0,45 € nur noch 99 000 € (220 000 · 0,45).\n\nNachteile haben alle, die aus dem Ausland einkaufen, weil Importe teurer werden. Das trifft Verbraucher und auch Firmen, die Material importieren. Wenn die Werft selbst Teile aus dem Euroraum braucht, schrumpft ihr Vorteil also etwas.\n\n**2. Fester Kurs:**\nWeniger Bestellungen → der Taler darf nicht billiger werden → die Werft muss die Kosten senken (z. B. Löhne) oder sie verkauft weniger → Kurzarbeit oder Entlassungen.\n\nTreffen kann das vor allem die Beschäftigten der Werft, aber auch Zulieferer und Läden im Ort, weil dann weniger ausgegeben wird. Die Zentralbank kann auch nicht einfach die Zinsen stark senken, um zu helfen, weil sonst Geld abfließt und der feste Kurs unter Druck gerät.",
+   "coach": [
+    "Das sitzt: Beide Wirkungsketten stimmen und deine Rechnung auch. Stark ist, dass du an die importierten Teile gedacht hast. Bei festem Kurs hätte die Werft noch eine Möglichkeit: Sie kann ihren Preis sofort senken, wenn sie **weniger Gewinn je Boot** hinnimmt.\n\nJetzt fehlen noch das gemischte System und dein Urteil für ein Land. Dafür bekommst du einen neuen Fall.\n\n**Der Pelo und der Dollar** (alle Zahlen erfunden)\nDas Modellland Pelora zahlt mit dem Pelo. Es handelt vor allem mit Ländern, die mit Dollar zahlen. Zur Wahl stehen drei Systeme: ein fester Kurs von 0,25 Dollar je Pelo, ein Band von 0,24 bis 0,26 Dollar je Pelo und ein freier Kurs.\n\n**a)** Eine Töpferei bestellt eine Presse für 31 200 Dollar. Sie zahlt in einem halben Jahr. Berechne den Preis in Pelo beim festen Kurs und an beiden Rändern des Bandes. Sag dann für alle drei Systeme, was die Töpferei heute schon über den Preis weiß.\n\n**b)** Pelora hat das Band. Die Wirtschaft schwächelt, und der Kurs steht schon bei 0,24 Dollar. Wie weit kann sich das Land noch über den Kurs anpassen? Und kann die Zentralbank jetzt die Zinsen kräftig senken?\n\n**c)** Ein Gutachten endet mit dem Satz: „Pelora soll den Kurs frei lassen.“ Die Seiten mit den Gründen fehlen. Schlage zwei plausible Angaben über Pelora vor, die dieses Urteil stützen würden, und begründe beide. Nenne dann eine Angabe, die eher für einen festen Kurs spräche."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13b20cee-8977-5b3f-938b-2064e96f2a5b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Preis der Presse (31 200 Dollar)**\nIch rechne Dollarpreis : Dollar je Pelo.\n\n- Fester Kurs: 31 200 : 0,25 = **124 800 Pelo**\n- Unterer Rand: 31 200 : 0,24 = **130 000 Pelo**\n- Oberer Rand: 31 200 : 0,26 = **120 000 Pelo**\n\nProbe: 130 000 · 0,24 = 31 200 und 120 000 · 0,26 = 31 200.\n\nWas die Töpferei heute weiß:\n- **Fest:** Sie zahlt 124 800 Pelo, solange die Zentralbank den Kurs halten kann.\n- **Band:** Sie zahlt zwischen 120 000 und 130 000 Pelo, solange das Band hält.\n- **Frei:** Sie kennt den Preis in Pelo nicht. Er kann auch weit außerhalb dieser Spanne liegen.\n\n**b) Band, Kurs schon bei 0,24**\nÜber den Kurs kann sich Pelora nach unten **nicht mehr anpassen**, weil der Pelo am unteren Rand steht. Er könnte nur steigen, aber das würde die Exporte teurer machen und hilft bei einer Schwäche nicht.\n\nDie Zinsen kann die Zentralbank auch nicht kräftig senken, wenn Geld frei über die Grenze fließen darf:\nZinsen runter → Anleger ziehen Geld ab → sie verkaufen Pelo → Druck unter 0,24 → die Zentralbank muss mit Dollarreserven Pelo kaufen.\n\nAm Rand wirkt das Band also praktisch wie ein fester Kurs.\n\n**c) Angaben, die für einen freien Kurs sprechen**\n1. **Pelora hat oft andere Krisen als die Dollarländer**, z. B. weil es vor allem ein Produkt exportiert, dessen Preis stark schwankt. Dann braucht es eigene Zinsen und einen Kurs, der nachgeben kann, um Jobs abzufedern.\n2. **Pelora hat nur wenige Dollarreserven.** Dann könnte es einen festen Kurs kaum verteidigen und es droht ein plötzlicher Absturz.\n\n**Eher für einen festen Kurs** spräche: Pelora hatte lange hohe Inflation und die Leute trauen der eigenen Zentralbank nicht. Die Bindung an den Dollar kann dann die Preise stabilisieren, wenn die Reserven reichen. Außerdem hätten Firmen wie die Töpferei Planungssicherheit.",
+   "coach": [
+    "Alles richtig, und damit hast du **„Wechselkursregime vergleichen“ gemeistert. Das ist gespeichert.**\n\n- **a)** Alle drei Preise stimmen. Du hast auch sauber unterschieden, was die Töpferei je nach System schon weiß, samt der Einschränkung „solange der Kurs hält“.\n- **b)** Du hast den entscheidenden Punkt erkannt: Am unteren Rand wirkt das Band praktisch wie ein fester Kurs, auch für die Zinsen.\n- **c)** Deine Gründe passen zum Urteil, und du hast ein echtes Gegenargument genannt. In einem vollen Urteil würdest du noch sagen, **welche Seite für dich schwerer wiegt und warum**. Das hängt oft davon ab, ob man sichere Einnahmen oder den Schutz von Arbeitsplätzen höher gewichtet.\n\nAls Nächstes steht die Prüfungsaufgabe **„Kolvin sucht den passenden Kurs“** an (maximal 12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab, ohne Hilfen zwischendurch.\n\nWollen wir damit weitermachen, oder möchtest du vorher noch Fragen zum Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13b20cee-8977-5b3f-938b-2064e96f2a5b",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13b20cee-8977-5b3f-938b-2064e96f2a5b",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b7602f0-b2d8-5b93-ad85-f103b5ed770d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b7602f0-b2d8-5b93-ad85-f103b5ed770d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kolvin sucht den passenden Kurs\n\nMaximal **12 Punkte**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Zwei Länder**\n\nKolvin und Brennau sind kleine Modellländer. Beide verkaufen vor allem Getriebe in den Euroraum. Geld darf frei über ihre Grenzen. Kolvin zahlt mit dem Kolvar. Sein Kurs ist seit zehn Jahren fest: 0,25 Euro je Kolvar. Brennau zahlt mit dem Brenn und hat einen freien Kurs. Brennaus Betriebe legen ihre Preise in Brenn fest und ändern sie in diesem Jahr nicht. Im zweiten Quartal, also von April bis Juni, verlieren beide Länder den gleichen Anteil ihrer Aufträge aus dem Euroraum.\n\n**Protokoll der Zentralbank von Kolvin**\n\nDer Kurs bleibt die ganze Zeit bei 0,25 Euro je Kolvar. Die Devisenreserven ändern sich nur, weil die Zentralbank zu diesem Kurs am Devisenmarkt eingreift. Der Leitzins im Euroraum beträgt durchgehend 2 %.\n\n| Zeitpunkt | Devisenreserven in Milliarden Euro | Leitzins in Kolvin |\n|---|---|---|\n| Jahresbeginn | 18 | 2 % |\n| Ende des ersten Quartals | 21 | 2 % |\n| Ende des zweiten Quartals | 15 | 2 % |\n| Ende des dritten Quartals | 9 | 8 %, seit Beginn dieses Quartals |\n\n**Beide Länder im Vergleich**\n\nDie Arbeitslosenquote sagt, wie viel Prozent der Menschen, die arbeiten oder Arbeit suchen, keine Arbeit haben.\n\n| | Kolvin, Jahresbeginn | Kolvin, Ende 3. Quartal | Brennau, Jahresbeginn | Brennau, Ende 3. Quartal |\n|---|---|---|---|---|\n| Euro je Kolvar oder je Brenn | 0,25 | 0,25 | 0,50 | 0,45 |\n| Leitzins | 2 % | 8 % | 2 % | 1 % |\n| Arbeitslosenquote | 5 % | 9 % | 5 % | 6 % |\n\nImportierte Waren kosten am Ende des dritten Quartals in Kolvin so viel wie am Jahresbeginn. In Brennau kosten sie 10 % mehr.\n\n**Kolvin vor der Entscheidung**\n- 80 % der Exporte gehen in den Euroraum. Die Preise sind in Euro vereinbart. Bezahlt wird meist erst nach einem Jahr.\n- Energie und Medikamente kommen fast ganz aus dem Euroraum.\n- Löhne werden immer für zwei Jahre vereinbart.\n- Drei der letzten fünf Krisen trafen nur Kolvin, zwei trafen zugleich den Euroraum.\n\nDie Regierung kann den festen Kurs von 0,25 Euro behalten, den Kurs frei lassen oder ihn lenken. Beim gelenkten Kurs nennt die Zentralbank keine Grenzen und greift nur bei starken Schwankungen ein.\n\n---\n\n**Aufgaben**\n\n**A.** Erschließe aus den Devisenreserven, was die Zentralbank von Kolvin im ersten und was sie im zweiten Quartal unter dem Strich am Devisenmarkt gekauft und verkauft hat. Erkläre für beide Quartale mit Angebot und Nachfrage, welcher Kursänderung sie damit entgegenwirkte. Berechne außerdem für beide Quartale, um wie viele Kolvar es dabei unter dem Strich ging.\n\n**B.** Am Ende des dritten Quartals sagt ein Regierungssprecher: „Zwei Gründe machen unseren Kurs sicher. Erstens kann unsere Zentralbank so viele Kolvar schaffen, wie sie will. Zweitens bringt der Kolvar 8 % Zinsen, der Euro nur 2 %. Deshalb will jeder Anleger Kolvar haben.“ Erkläre, wie höhere Zinsen den Kolvar stützen können. Prüfe dann beide Behauptungen anhand des Protokolls. Berechne außerdem: Eine Anlegerin tauscht 100 Euro beim Kurs von 0,25 in Kolvar und legt sie ein Jahr zu 8 % an. Bei welchem Kurs in einem Jahr hat sie genauso viele Euro, als hätte sie die 100 Euro zu 2 % im Euroraum angelegt? Runde auf drei Stellen nach dem Komma.\n\n**C.** Die Arbeitslosenquote ist in Kolvin stärker gestiegen als in Brennau. Erkläre, wie die beiden Wechselkurssysteme zu diesem Unterschied beigetragen haben können. Gehe dabei zwei Wege: einen über den Wechselkurs und einen über den Leitzins. Verfolge jeden Weg bis zu den Arbeitsplätzen. Nenne außerdem einen Nachteil, den Brennau in dieser Zeit hat und Kolvin nicht, und belege ihn mit einer Zahl.\n\n**D.** Ordne zuerst die drei Systeme, die zur Wahl stehen, nach der Planungssicherheit für die Exportbetriebe. Beginne mit der höchsten. Nimm an, dass der feste Kurs hält. Beim gelenkten Kurs sind am Zahlungstag mehrere Kurse möglich. Ihre Spanne liegt ganz innerhalb der größeren Spanne beim freien Kurs. Beurteile dann, welches System Kolvin wählen soll. Nenne einen Grund für dein System und den stärksten Grund für ein anderes System. Die beiden Gründe sollen zu zwei verschiedenen Kriterien gehören: Planungssicherheit, Anpassung an Krisen oder Spielraum der Geldpolitik. Stütze jeden Grund auf eine Angabe aus dem Material. Begründe, welcher Grund für Kolvin schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5b7602f0-b2d8-5b93-ad85-f103b5ed770d",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Devisenreserven**\n\n*1. Quartal:* Die Reserven steigen von 18 auf 21 Mrd. €, also um **+3 Mrd. €**. Die Zentralbank hat unter dem Strich **Euro gekauft und Kolvar verkauft**.\n3 Mrd. € : 0,25 = **12 Mrd. Kolvar**\n\nBei 0,25 war die Nachfrage nach Kolvar größer als das Angebot. Ohne Eingriff wäre der Kolvar **gestiegen** (Aufwertung). Die Zentralbank hat das zusätzliche Angebot geliefert.\n\n*2. Quartal:* Die Reserven sinken von 21 auf 15 Mrd. €, also um **−6 Mrd. €**. Sie hat **Euro verkauft und Kolvar gekauft**.\n6 Mrd. € : 0,25 = **24 Mrd. Kolvar**\n\nJetzt war das Angebot an Kolvar größer als die Nachfrage, z. B. weil mit den wegbrechenden Aufträgen weniger Kolvar nachgefragt werden. Ohne Eingriff wäre der Kolvar **gefallen** (Abwertung). Die Zentralbank hat die fehlende Nachfrage ersetzt.\n\n**B. Regierungssprecher**\n\nHöhere Zinsen: Anlagen in Kolvar bringen mehr → Anleger tauschen Euro in Kolvar (oder ziehen weniger ab) → Nachfrage nach Kolvar steigt bzw. Angebot sinkt → der Kurs wird gestützt.\n\n*Behauptung 1:* Kolvar kann die Zentralbank zwar selbst schaffen, das hilft aber nur gegen eine **Aufwertung**. Gegen eine Abwertung muss sie Kolvar **kaufen**, und dafür braucht sie Euro, die sie nicht selbst schaffen kann. Die Reserven sind von 21 auf 9 Mrd. € gefallen. Die Behauptung sichert den Kurs also nicht.\n\n*Behauptung 2:* Trotz 8 % sind die Reserven im 3. Quartal nochmals um 6 Mrd. € gesunken (15 → 9). Unter dem Strich wurden also weiter Kolvar abgegeben. Es will eben nicht jeder Kolvar haben, weil die Zinsen nichts nützen, wenn der Kurs stark fällt. Geht es so weiter (6 Mrd. pro Quartal), reichen die Reserven nur noch etwa anderthalb Quartale.\n\n*Rechnung:*\n- 100 € : 0,25 = 400 Kolvar\n- 400 · 1,08 = 432 Kolvar\n- Im Euroraum: 100 € · 1,02 = 102 €\n- Gleichstand: 102 : 432 = **0,236 € je Kolvar**\n\nProbe: 432 · 0,236 ≈ 101,95 €, passt (gerundet). Schon bei einer Abwertung um gut 5,5 % ist der Zinsvorteil weg.\n\n**C. Arbeitslosigkeit** (Kolvin +4 Prozentpunkte, Brennau +1)\n\n*Weg über den Wechselkurs:*\n- Brennau: Der Brenn fällt von 0,50 auf 0,45 € (−10 %) → bei festen Brenn-Preisen werden Getriebe in Euro 10 % billiger → es wird mehr bestellt, der Auftragsverlust wird teilweise ausgeglichen → weniger Stellen fallen weg.\n- Kolvin: Der Kurs bleibt bei 0,25 → keine Verbilligung über den Kurs, und die Löhne sind für zwei Jahre vereinbart → weniger Aufträge → weniger Produktion → Entlassungen.\n\n*Weg über den Leitzins:*\n- Kolvin: 2 → 8 %, um den Kurs zu verteidigen → Kredite werden teuer → Firmen investieren weniger, Haushalte kaufen weniger auf Kredit → Nachfrage sinkt → noch mehr Arbeitsplätze fallen weg.\n- Brennau: 2 → 1 % → Kredite werden billiger → mehr Investitionen und Konsum → Jobs werden gestützt.\n\n*Nachteil für Brennau:* Importe kosten **10 % mehr**, in Kolvin gleich viel wie vorher. Das senkt die Kaufkraft und verteuert Vorprodukte.\n\n**D. Urteil**\n\nPlanungssicherheit: **fest > gelenkt > frei**\n\n**Ich wähle den gelenkten Kurs.**\n\n*Grund dafür (Anpassung an Krisen):* Drei der letzten fünf Krisen trafen nur Kolvin. Dann passt der Zins im Euroraum oft nicht zu Kolvin. Beim gelenkten Kurs kann der Kolvar nachgeben und Aufträge und Jobs stützen. Das ist auch wichtig, weil die Löhne zwei Jahre lang feststehen und sich die Kosten kaum schnell anpassen lassen.\n\n*Stärkster Grund für ein anderes System, den festen Kurs (Planungssicherheit):* 80 % der Exporte gehen in den Euroraum, die Preise sind in Euro vereinbart und werden meist erst nach einem Jahr bezahlt. Bei festem Kurs wissen die Betriebe genau, wie viele Kolvar sie bekommen.\n\n*Abwägung:* Für mich wiegt die Anpassung an Krisen schwerer. Die Planungssicherheit gilt nur, **solange der Kurs hält**, und bei Reserven, die von 21 auf 9 Mrd. € gefallen sind, ist das zweifelhaft. Außerdem kostet die Verteidigung gerade viel: 8 % Zinsen und 9 % Arbeitslosigkeit. Der gelenkte Kurs ist besser als der ganz freie, weil die Zentralbank starke Schwankungen noch bremsen kann, was den Exportbetrieben und bei den Importen von Energie und Medikamenten hilft.\n\nDer Preis dafür: Die Betriebe tragen ein Kursrisiko, und Importe können teurer werden. Beim Umstieg könnte der Kolvar erst einmal deutlich fallen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** In meiner Bewertung ist „Kolvin sucht den passenden Kurs“ damit gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Reserven | 3 / 3 | Kauf und Verkauf, Richtung des Kursdrucks und beide Mengen (12 und 24 Mrd. Kolvar) stimmen. |\n| **B** Sprecher | 3 / 3 | Du hast erkannt, dass die Zentralbank zur Verteidigung Euro braucht, die sie nicht schaffen kann, und dass 8 % den Verkaufsdruck nicht beseitigt haben. Vergleichskurs 0,236 € stimmt. |\n| **C** Arbeitslosigkeit | 3 / 3 | Beide Wege führen vollständig bis zu den Jobs, und der Nachteil ist mit 10 % belegt. |\n| **D** Urteil | 3 / 3 | Die Reihenfolge stimmt. Du wägst zwei Kriterien mit Angaben aus dem Material ab und benennst auch den Preis deiner Wahl. |\n\n**Im Vergleich mit der Musterlösung**, ohne Punktabzug:\n- **B:** Das Protokoll zeigt nicht, wer die Kolvar verkauft hat und warum. Deine Erklärung mit der Angst vor einem Kurssturz ist plausibel, aber nicht belegt. Auch die „anderthalb Quartale“ gelten nur, wenn der Abfluss gleich bleibt.\n- **C:** Die Arbeitslosenquoten passen zu deinen beiden Wegen, beweisen sie aber allein nicht.\n- **D:** Ein Argument hätte deine Wahl noch gestärkt: Wertet der Kolvar ab, bekommen die Betriebe für schon vereinbarte Eurozahlungen **mehr** Kolvar. Auch „fest“ oder „frei“ wären mit passender Begründung möglich gewesen.\n\nAls Nächstes käme **„Akteure des Geld- und Kapitalmarkts analysieren“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5b7602f0-b2d8-5b93-ad85-f103b5ed770d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5b7602f0-b2d8-5b93-ad85-f103b5ed770d",
+      "expectedStateVersion": 42,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5b7602f0-b2d8-5b93-ad85-f103b5ed770d",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6f75cdff-7d32-533b-8fe9-3d003b7af241",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 19.8
+   }
+  }
+ ]
+}
