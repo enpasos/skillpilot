@@ -6,9 +6,9 @@ Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleib
 
 ## 1. Wo wir stehen
 
-**Der Kurs ist gebaut.** Er hat 281 Bausteine mit 538 Lernzielen. 145 Bausteine teilt er mit Wirtschaftswissenschaften, und sie haben M9. Die 136 eigenen Bausteine zu Politik und Gesellschaft haben jetzt Lektion, Übung und Abschlussaufgabe auf Deutsch und Englisch, jedes ihrer 273 Lernziele hat ein Bild in beiden Sprachen. Dazu kommen eine Arbeit nach Klasse 10, je eine Abiturarbeit für Grundkurs und Leistungskurs und fünf Kartenstapel mit 86 Karten.
+**Der Kurs ist gebaut.** Er hat 281 Bausteine mit 538 Lernzielen. 145 Bausteine teilt er mit Wirtschaftswissenschaften, und sie haben M9. Die 136 eigenen Bausteine zu Politik und Gesellschaft haben jetzt Lektion, Übung und Abschlussaufgabe auf Deutsch und Englisch, jedes ihrer 273 Lernziele hat ein Bild in beiden Sprachen. Dazu kommen eine Arbeit nach Klasse 10, je eine Abiturarbeit für Grundkurs und Leistungskurs und fünf Kartenstapel mit 89 Karten. Damit erreicht das Fach M7.
 
-**Was zu M9 noch fehlt.** Jeden eigenen Baustein hat ein unabhängiges Modell ganz gelesen und gelöst, und danach ist er berichtigt. Die zweite Lesung und der Durchlauf im Chat folgen (Abschnitt 4). Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-politik-und-wirtschaft.json`.
+**Was zu M9 noch fehlt.** Zwei getrennte Läufe eines Modells, das nichts davon geschrieben hat, haben jeden eigenen Baustein ganz gelesen und seine Aufgabe gelöst. Danach ist er berichtigt. Bei 92 der 136 Bausteine ist die jetzige Fassung bestätigt. 44 warten noch auf ihre letzte Lesung, 13 davon mit einer schwereren Abschlussaufgabe als vorher. Dann folgen der Durchlauf im Chat und die Bestätigung der ganzen Kurse (Abschnitt 4). Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-politik-und-wirtschaft.json`.
 
 | Kursteil | Bausteine | davon gemeinsam mit Wirtschaft | Lernziele | davon neu |
 | --- | ---: | ---: | ---: | ---: |
@@ -122,7 +122,7 @@ Einzelne Bausteine: Q2: „Rechtsform und Haftung“, „Geld für das Unternehm
 | Leistungskurs-Kern | das erhöhte Niveau von EPA und Kerncurriculum und alles, was mindestens vier Länder ausdrücklich verlangen |
 | Erweiterungen | was in der Oberstufe nur einzelne Länder verlangen |
 
-**Bei vier Themen hat die Zählung entschieden.** Theorien der Demokratie und Theorien der internationalen Politik verlangen je zehn Länder auch auf grundlegendem Niveau. Beide stehen deshalb im Grundkurs. Den Vergleich politischer Systeme verlangen acht Länder, den Internationalen Strafgerichtshof drei. Beide stehen im Leistungskurs. Demokratie und Diktatur unterscheiden alle schon in Klasse 9.
+**Bei vier Themen hat die Zählung entschieden.** Theorien der Demokratie und Theorien der internationalen Politik verlangen je zehn Länder auch auf grundlegendem Niveau. Beide stehen deshalb im Grundkurs. Den Vergleich politischer Systeme und den Internationalen Strafgerichtshof verlangen dort weniger als neun Länder. Beide stehen im Leistungskurs. Demokratie und Diktatur unterscheiden alle schon in Klasse 9.
 
 **Der Grundkurs ist der größte aller Fächer.** Mit der Einführungsphase hat er 115 Bausteine, in Mathematik sind es 92 und in Wirtschaftswissenschaften 89. Das Kerncurriculum nennt für jedes Halbjahr von Q1 bis Q3 fünf Themenfelder. Im Unterricht sind davon zwei verbindlich, und in zwei der drei Halbjahre legt ein Erlass ein drittes fest. Der Kurs ohne Land enthält alle fünf, so wie der von Wirtschaftswissenschaften. Ein Land wählt daraus aus.
 
@@ -148,9 +148,9 @@ Einzelne Bausteine: Q2: „Rechtsform und Haftung“, „Geld für das Unternehm
 
 ### Abgleich mit den Vorgaben
 
-Jede einzelne Anforderung mit ihren Lernzielen steht in der [Anforderungsliste](https://github.com/enpasos/skillpilot/blob/main/scripts/config/canonical-course-politik-und-wirtschaft.requirements.json): 126 für die Klassen 8 bis 10, 206 auf grundlegendem und 72 auf erhöhtem Niveau. Drei davon lehrt der Kurs nicht: eine gesunde Lebensführung, die Auswahl der eigenen Medien und die Berufswahl in der Oberstufe. Bei 90 weiteren sagt die Liste, was in die Lektion gehört, was in einem anderen Kursteil steht oder was sich im Chat nicht prüfen lässt, zum Beispiel eine Umfrage mit echten Befragten.
+Jede einzelne Anforderung mit ihren Lernzielen steht in der [Anforderungsliste](https://github.com/enpasos/skillpilot/blob/main/scripts/config/canonical-course-politik-und-wirtschaft.requirements.json): 126 für die Klassen 8 bis 10, 212 auf grundlegendem und 70 auf erhöhtem Niveau. Vier davon lehrt der Kurs nicht: die Nutzung digitaler Dienste, eine gesunde Lebensführung, die Auswahl der eigenen Medien und die Berufswahl in der Oberstufe. Bei 121 weiteren sagt die Liste, was in die Lektion gehört, was in einem anderen Kursteil steht oder was sich im Chat nicht prüfen lässt, zum Beispiel eine Umfrage mit echten Befragten.
 
-Ein unbeteiligtes Modell hat die ganze Liste mit den Dokumenten verglichen. Danach hat es die 160 neuen und geänderten Zeilen noch einmal verglichen. Über jeden seiner Hinweise ist entschieden. Für M8 wird die Liste noch einmal mit den fertigen Lektionen verglichen.
+Zwei Modelle, die nichts an der Liste geschrieben haben, haben sie mit den Dokumenten verglichen: das eine vor dem Schreiben der Lektionen, das andere danach und dann auch mit den fertigen Lektionen, Übungen und Aufgaben. Jedes hat zuerst alle Zeilen gelesen und später die geänderten noch einmal. Über jeden Hinweis ist entschieden. 33 Zeilen haben sich nach dem letzten Vergleich noch geändert. Sie werden für M8 noch einmal verglichen.
 
 ### Was die Länder gemeinsam verlangen
 
@@ -229,50 +229,48 @@ Ein Modell hat 4.136 amtliche Zeilen aus 16 Ländern gelesen, auch die der eigen
 | 62 | Digitalisierung, künstliche Intelligenz, Arbeit der Zukunft | 12: BB BE BW BY MV NI NW RP SL SN ST TH |
 | 63 | Unternehmen, Betriebswirtschaft | 14: BB BE BW HB HE HH MV NI NW SH SL SN ST TH |
 
-**Zusätzlich im Leistungskurs.** Diese Punkte verlangen mindestens vier Länder ausdrücklich.
+**Zusätzlich im Leistungskurs.** Diese Punkte verlangen mindestens vier Länder ausdrücklich. Hier haben zwei Modelle unabhängig voneinander gezählt, und über strittige Zeilen ist einzeln entschieden.
 
 | Nr. | Was sie verlangen | Länder |
 | ---: | --- | --- |
-| 64 | Klassische Theorien des Staates am Text untersuchen und vergleichen. | 6: BW BY HB MV SN TH |
-| 65 | Regierungssysteme vergleichen und begründen, welches zu einem Land passt. | 9: BB BE BW BY HB HH SH SN TH |
-| 66 | Politische Systeme nach Merkmalen der Herrschaft ordnen und erklären, wie Mischformen und Übergänge entstehen. | 4: BW BY MV SN |
-| 67 | Erkennen, wodurch eine Demokratie gefährdet ist, und beurteilen, was sie schützt. | 6: BB BE BY MV RP TH |
-| 68 | Untersuchen, wie Deutungen und Sprache eine politische Auseinandersetzung prägen. | 5: BB BE HE SH ST |
-| 69 | Mit Daten untersuchen, wie Menschen wählen und warum manche nicht wählen. | 5: BW MV RP SN ST |
-| 70 | Verschiedene Modelle des Sozialstaats vergleichen. | 9: BW BY HH MV RP SH SL SN TH |
-| 71 | Rechtsformen von Unternehmen unterscheiden und eine Wahl begründen. | 6: BW HH SH SL ST TH |
-| 72 | Untersuchen, woher das Kapital eines Unternehmens stammt und was es für seinen Erfolg bedeutet. | 5: BB BE BW HH TH |
-| 73 | Begründen, wie Kartellrecht und Fusionskontrolle den Wettbewerb schützen, und die Wettbewerbspolitik beurteilen. | 7: BB BE HB HE RP SL SN |
-| 74 | Internationalen Handel mit älteren und neueren Theorien erklären. | 4: BW MV NW ST |
-| 75 | Mit Kriterien beurteilen, was Entwicklungszusammenarbeit bewirkt. | 4: MV NI SL TH |
-| 76 | Die Rolle und den Einfluss nichtstaatlicher Akteure in der internationalen Politik beurteilen. | 12: BB BE BW BY HE HH MV NW RP SH SN ST |
-| 77 | Untersuchen, wer auf Finanzmärkten handelt, was Finanzmärkte leisten und wie Krisen entstehen. | 9: BW HB HE HH MV RP SH SL SN |
-| 78 | Grenzen und Schwierigkeiten des europäischen Binnenmarkts untersuchen und Lösungen beurteilen. | 4: BW NW RP SL |
-| 79 | Die Idee der internationalen Schutzverantwortung erklären und ihre Anwendung beurteilen. | 4: BW RP SH SN |
-| 80 | Den Text einer Verfassung mit der politischen Wirklichkeit vergleichen. | 6: BB BE BY MV RP TH |
-| 81 | Beschreiben, wie sich die Weltordnung verändert, und Vorstellungen von ihr beurteilen. | 5: BW HB RP SH SN |
-| 82 | Die Europäische Union als Gemeinschaft des Rechts und der Werte beurteilen. | 4: BY HB RP SH |
-| 83 | Untersuchen, wie wirtschaftliche Macht in den internationalen Beziehungen wirkt. | 4: NI NW SH ST |
-| 84 | Regeln für Finanzmärkte untersuchen und beurteilen. | 5: BW HE MV SH SL |
-| 85 | Untersuchen, wie Entwicklungen auf Finanzmärkten auf die übrige Wirtschaft wirken. | 4: BW HB HH SH |
+| 64 | Klassische Theorien des Staates untersuchen und vergleichen. | 7: BW BY HH MV SH SN TH |
+| 65 | Parlamentarische und präsidentielle Regierungssysteme vergleichen. | 5: BW BY SH SN TH |
+| 66 | Politische Systeme nach Merkmalen der Herrschaft vergleichen und einordnen. | 6: BW BY HB MV SN TH |
+| 67 | Untersuchen, wie eine Demokratie in eine Krise gerät, und Maßnahmen beurteilen, die sie schützen oder weiterentwickeln. | 11: BB BE BY HH MV NW RP SH SN ST TH |
+| 68 | Untersuchen, wie Deutungen und Sprache eine politische Auseinandersetzung prägen. | 8: BB BE BY HE HH RP SH SN |
+| 69 | Wahlbeteiligung und Nichtwählen als Herausforderung für die Demokratie untersuchen. | 4: BW MV RP ST |
+| 70 | Verschiedene Modelle des Sozialstaats vergleichen. | 6: BW BY HH RP SH SN |
+| 73 | Erklären, wie der Staat den Wettbewerb schützt, und die Wettbewerbspolitik beurteilen. | 6: HE NW RP SH SL SN |
+| 74 | Internationalen Handel mit Theorien des Außenhandels erklären. | 8: BB BE HE HH NI NW SH ST |
+| 75 | Akteure und Maßnahmen der Entwicklungszusammenarbeit untersuchen und beurteilen. | 7: BW BY HE MV NI SL TH |
+| 76 | Untersuchen, welche Rolle Nichtregierungsorganisationen und Unternehmen in der internationalen Politik und Wirtschaft spielen, und ihren Einfluss beurteilen. | 6: BB BE BY HH RP ST |
+| 77 | Untersuchen, wer auf Finanzmärkten handelt und welche Bedeutung Finanzmärkte für die Wirtschaft haben. | 4: HH NW RP SH |
+| 78 | Untersuchen und beurteilen, wie nationale Interessen und gemeinsame Politik in der Europäischen Union aufeinandertreffen. | 5: HB HE NW SH SN |
+| 79 | Den Konflikt zwischen der Souveränität eines Staates und dem Schutz seiner Bevölkerung untersuchen und beurteilen. | 4: BW RP SH SN |
+| 80 | Was Verfassung und Gesetze vorsehen, mit der politischen Wirklichkeit vergleichen. | 4: BY HE MV SH |
+| 81 | Beschreiben, wie sich die Weltordnung verändert, und Vorstellungen von ihr beurteilen. | 6: BW HB HH RP SH SN |
+| 82 | Die Europäische Union als Gemeinschaft des Rechts und der Werte beurteilen. | 4: BY RP SH SL |
+| 83 | Untersuchen, wie wirtschaftliche Macht in den internationalen Beziehungen wirkt. | 4: HH NI NW ST |
 | 86 | Untersuchen, wie digitale Verfahren die Beteiligung an politischen Entscheidungen verändern. | 7: BW BY HH NI NW SH ST |
 | 87 | Hybride Maßnahmen und Bedrohungen aus dem Cyberraum einordnen. | 8: BB BE BW BY MV RP SH ST |
-| 88 | Zivile Konfliktbearbeitung erklären und beurteilen, was Entwicklungszusammenarbeit zum Frieden beiträgt. | 9: BB BE BW BY HE NI SL SN ST |
-| 89 | Politische Antworten auf den Wandel der Arbeit durch Digitalisierung und künstliche Intelligenz beurteilen. | 4: BY HH NI SN |
-| 90 | Utopien und eigene Entwürfe einer künftigen Gesellschaft untersuchen und an demokratischen Werten messen. | 4: BB BE BY SN |
-| 91 | Politische Weltanschauungen unterscheiden und hinter politischen Positionen erkennen. | 4: HB HH SL TH |
+| 88 | Untersuchen und beurteilen, wie sich Konflikten vorbeugen und Frieden nach einem Konflikt aufbauen lässt. | 9: BB BE BW BY HE NI SL SN ST |
+| 89 | Den Wandel der Arbeitswelt durch Digitalisierung untersuchen und seine Folgen beurteilen. | 4: BY HH NI SN |
+| 90 | Eigene Entwürfe einer künftigen Gesellschaft entwickeln und an demokratischen Werten prüfen. | 6: BB BE BY RP SH SN |
+| 91 | Politische Weltanschauungen unterscheiden und hinter politischen Positionen erkennen. | 5: HB HH SL SN TH |
 | 92 | Die Konkurrenztheorie der Demokratie erklären und mit anderen Demokratietheorien vergleichen. | 4: BW RP SN TH |
 | 93 | Ursachen und Folgen von Politikverdrossenheit untersuchen. | 4: MV NW ST TH |
 | 94 | Die Ziele der Vereinten Nationen für nachhaltige Entwicklung erklären und Abkommen daran messen. | 6: BB BE BW BY NI SL |
+| 95 | Menschenfeindliche Einstellungen wie Rassismus und Antisemitismus untersuchen und beurteilen, was Staat und Gesellschaft dagegen tun können. | 7: BB BE BY HE HH MV RP |
 
 ### Was die Länder darüber hinaus verlangen
 
 Zwei Leser haben unabhängig voneinander jede der 3.140 Zeilen der politischen Fächer den Lernzielen zugeordnet, und wo sie sich unterschieden, hat ein dritter entschieden. 1.612 Zeilen deckt der Kurs ganz, bei 1.528 bleibt ein Teil offen.
-Offen bleibt meist ein einzelnes Beispiel oder ein Fachbegriff, den nur ein Land nennt. Damit dabei kein ganzes Thema untergeht, haben zwei weitere Leser alle 1.818 Zeilen der Oberstufe nach 40 Themen durchgesehen und gezählt, welche Länder ein Thema ausdrücklich verlangen. Das hat den Zuschnitt noch einmal verändert:
+Offen bleibt meist ein einzelnes Beispiel oder ein Fachbegriff, den nur ein Land nennt. Damit dabei kein ganzes Thema untergeht, haben zwei weitere Leser alle 1.818 Zeilen der Oberstufe nach 82 Themen durchgesehen und gezählt, welche Länder ein Thema ausdrücklich verlangen. Das hat den Zuschnitt noch einmal verändert:
 
 - **Zwei Bausteine kamen dazu.** „Ideen hinter den Programmen“ vergleicht Liberalismus, Konservatismus, demokratischen Sozialismus und ökologisches Denken. „Wettbewerb um Stimmen“ behandelt die Konkurrenztheorie der Demokratie und die Politikverdrossenheit.
 - **Fünf Bausteine sind von der Erweiterung in den Leistungskurs gerückt**, weil mindestens vier Länder sie ausdrücklich verlangen: „Utopien und Prognosen“, „Digital mitbestimmen“, „Politik für die Arbeit von morgen“, „Krieg ohne Kriegserklärung“ und „Frieden von unten aufbauen“.
 - **Drei Lektionen erklären jetzt auch die Begriffe „neue Kriege“, „Ressourcenkonflikt“ und „Sozialstaatsgebot“.**
+- **Zwei Anforderungen sind genauer.** Freihandel und Schutz der eigenen Wirtschaft abzuwägen gehört jetzt zum Grundkurs. Im Leistungskurs steht der Umgang mit menschenfeindlichen Einstellungen als eigene Anforderung in der Liste. Beides lehrt der Kurs schon.
 
 Vier Themen bekommen keinen eigenen Baustein. Energiepolitik verlangen ausdrücklich nur Hamburg und Schleswig-Holstein, zivilen Ungehorsam nur Berlin, Brandenburg und Mecklenburg-Vorpommern. Gesundheitspolitik steht in den meisten Lehrplänen nur als Beispiel. Versicherungs-, Versorgungs- und Fürsorgeprinzip nennt allein Baden-Württemberg alle drei.
 
@@ -296,9 +294,9 @@ Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte 
 
 1. **Der Zuschnitt.** Fertig seit dem 29. Dezember 2026: Bausteine, Ordner, Anforderungsliste und Bericht.
 2. **Das Programm für gemeinsame Bausteine.** Fertig: Ein gemeinsames Lernziel zählt in jedem gewählten Fach, dessen Lernkarte es nennt, und sein Ergebnis wird einmal gespeichert.
-3. **Das Fundament.** Dieses Paket: Lernziele, Lektionen, Übungen und Abschlussaufgaben für alle eigenen Bausteine, die drei Arbeiten, Karten, Bilder und die Ansichten mit und ohne Land.
-4. **Die zweite Lesung und der Durchlauf im Chat** für jeden eigenen Baustein.
-5. **Die drei Kurse als Ganzes.** Was dafür nötig ist, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
+3. **Das Fundament.** Dieses Paket: Lernziele, Lektionen, Übungen und Abschlussaufgaben für alle eigenen Bausteine, die drei Arbeiten, Karten, Bilder und die Ansichten mit und ohne Land. Dazu kommen die Nachweise der 92 fertig gelesenen Bausteine.
+4. **Die letzte Lesung der übrigen 44 Bausteine und der Durchlauf im Chat** für jeden eigenen Baustein, mit und ohne AutoPilot. Dieses Paket berichtigt auch 30 gemeinsame Bausteine aus Wirtschaftswissenschaften, in denen die Lesung der ganzen Kurse Fehler gefunden hat. Sie brauchen danach eine neue Lesung und einen neuen Durchlauf. Bis dahin bleiben sie, wie sie sind, damit Wirtschaftswissenschaften M9 behält.
+5. **Die drei Kurse als Ganzes.** Ein Modell hat sie in Teilen gelesen und 136 Hinweise gegeben. Über jeden ist entschieden. Was noch nötig ist, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
 6. **Die 29 Lernziele in Wirtschaftswissenschaften ruhen,** und die Wege der Länder dort übernehmen die Bausteine dieses Kurses.
 7. **Die Lehrpläne der Länder.** Die amtlichen Auszüge werden mit den Dokumenten verglichen, und offene Themen bekommen ein Lernziel oder einen Grund.
 
@@ -358,4 +356,6 @@ Kriterium 3 verlangt den Vergleich mit echten Abituraufgaben. Wir verweisen auf 
 
 **Die drei Arbeiten.** Im Abitur stehen je drei Aufgaben mit je 50 Punkten zur Wahl, zwei davon werden bearbeitet: im Grundkurs in 255 Minuten, im Leistungskurs in 300. Bestanden ist mit 45 Prozent. Die Arbeit nach Klasse 10 hat vier Pflichtaufgaben mit je 15 Punkten und dauert 180 Minuten. Sie ist mit der Hälfte der Punkte bestanden. In den Ansichten der Länder fehlen die drei Arbeiten wie in allen anderen Fächern.
 
-**Wer geschrieben und wer gelesen hat.** Den Zuschnitt und die deutschen Zieltexte schrieb Claude Opus 5.6, die englischen GPT-6.2 Astra. Auch die erste Fassung der Voraussetzungen und der Anforderungsliste stammt von GPT-6.2 Astra. Die Lektionen, Übungen und Aufgaben schrieb GPT-6.3 Astra, drei erste Bausteine Claude Opus 5.6. Schon beim Schreiben prüften andere Läufe jeden Baustein. Danach las GPT-6.2 Sol jeden fertigen Baustein ganz, löste seine Aufgabe und verglich die der Oberstufe mit den Aufgaben der EPA. Die gemeinsamen Bausteine sind schon in Wirtschaftswissenschaften gelesen.
+**Wer geschrieben und wer gelesen hat.** Den Zuschnitt und die deutschen Zieltexte schrieb Claude Opus 5.6, die englischen GPT-6.2 Astra. Auch die erste Fassung der Voraussetzungen und der Anforderungsliste stammt von GPT-6.2 Astra. Die Lektionen, Übungen und Aufgaben schrieb GPT-6.3 Astra, drei erste Bausteine Claude Opus 5.6. Schon beim Schreiben prüften andere Läufe jeden Baustein.
+
+Danach las GPT-6.2 Sol jeden fertigen Baustein in zwei getrennten Läufen ganz, beim zweiten Mal mit den Bildern. Dabei löste das Modell auch die Abschlussaufgabe und verglich die der Oberstufe mit den Aufgaben der EPA. Die Berichtigungen schrieb GPT-6.3 Astra, einzelne Sätze Claude Opus 5.6. Was sich danach geändert hatte, las ein dritter Lauf von GPT-6.2 Sol noch einmal. Einwände, die an einem Gesetz oder einer Tatsache hängen, sind vor der Berichtigung an der amtlichen Quelle geprüft. Die gemeinsamen Bausteine sind schon in Wirtschaftswissenschaften gelesen.
