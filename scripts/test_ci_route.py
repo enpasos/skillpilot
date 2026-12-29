@@ -43,6 +43,8 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(ci_route.select([ci_route.AWARD_STATUS]), {"legacy-ci", ci_route.AWARD_PROOF, ci_route.AWARD_MARKER})
         self.assertEqual(ci_route.select([ci_route.BLOCK_STATUS]), {"legacy-ci", ci_route.AWARD_PROOF, ci_route.AWARD_MARKER})
         self.assertIn("openai-mcp-app-ci", ci_route.select([award, "ai/openai app/package.json"], {award}))
+        # No course report names the list of all comics, but a new comic of a course has to renew its report.
+        self.assertLessEqual({ci_route.AWARD_PROOF, ci_route.AWARD_MARKER}, ci_route.select([ci_route.COMIC_SETS]))
 
     def test_school_block_evidence_and_catalogs_check_the_report(self):
         # The curriculum status names the M9 of the blocks below the course without a Land.
