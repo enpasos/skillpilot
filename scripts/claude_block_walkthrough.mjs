@@ -320,6 +320,9 @@ export function seededGoalIds(course, block) {
   return unique([...openings, ...openings.flatMap(opening => priorGoalIds(course.goals, { goalIds: [opening], taskId: null })), ...priorGoalIds(course.goals, block)])
 }
 
+/** Older goals of Politics and Economics have five characters in the third group of their ID. */
+const GOAL_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4,5}-[0-9a-f]{4}-[0-9a-f]{12}$/u
+
 /**
  * A learner backup that holds only learning results, signed as the backend signs a backup it exports: HMAC-SHA256 of
  * its own serialization of the data (Jackson writes the record in component order and keeps a null field without an
@@ -327,7 +330,7 @@ export function seededGoalIds(course, block) {
  */
 export function signedResultsArchive(goalIds, secret) {
   assert.ok(typeof secret === 'string' && secret.length >= 32, 'The test backend has no archive signing secret; restart it with this checkout')
-  assert.ok(goalIds.length && goalIds.every(id => /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u.test(id)), 'Only goal IDs can be restored')
+  assert.ok(goalIds.length && goalIds.every(id => GOAL_ID.test(id)), 'Only goal IDs can be restored')
   const mastery = unique(goalIds).map(id => `${JSON.stringify(id)}:{"value":1.0,"updatedAt":null}`).join(',')
   const data = `{"learner":null,"mastery":{${mastery}},"plannedGoals":null,"copySources":null}`
   return `{"data":${data},"signature":"${createHmac('sha256', secret).update(data, 'utf8').digest('hex')}"}`
