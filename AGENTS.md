@@ -160,12 +160,14 @@ curriculum asks for them. 29 goals on politics and society have their place in t
 `courseFloors` holds the M8. After a change of a title, question, order or prerequisite the readings of the whole course and the free
 run are renewed before the merge.
 
-**Politics and Economics has its cut.** The [working plan](docs/dev/m9-politik-und-wirtschaft.md) leads the work. The
-course in `scripts/config/canonical-course-politik-und-wirtschaft.json` has 271 blocks with 519 goals. 137 of them are
-whole blocks of Economics, the other 134 teach politics and society and still need their lessons, exercises, closing
-tasks and pictures. [The list of goals](docs/dev/m9-politik-und-wirtschaft-lernziele-2026-12-29.md) names the 198 goals
-that rest, the 52 new ones and the block that teaches each of the 29 goals from Economics. The catalog and the views
-follow with the lessons.
+**The course of Politics and Economics is built.** The [working plan](docs/dev/m9-politik-und-wirtschaft.md) leads the
+work. The course in `scripts/config/canonical-course-politik-und-wirtschaft.json` has 281 blocks with 538 goals. 145 of
+them are whole blocks of Economics, the other 136 teach politics and society. They have lessons, exercises, closing tasks
+and pictures and still need the second reading and the walk in the chat.
+[The list of goals](docs/dev/m9-politik-und-wirtschaft-lernziele-2026-12-29.md) names the 198 goals that rest, the new
+ones and the block that teaches each of the 29 goals from Economics. Those 29 rest as soon as the views of Economics take
+over these blocks. The way of a Land follows only its political subject. The curriculum of a subject of its own for
+economics decides the way in Economics.
 
 **A block can belong to two courses.** The second course names it only by `id`, `from`, `term` and `level`. Idea,
 question, goals and closing task always come from the course that owns it and are never copied. It is reviewed once, where
@@ -173,7 +175,7 @@ it was built, and its result counts in both courses. Only whole blocks are share
 goals of another subject that this block teaches by goals of its own, so they need no second place. Backend and Cockpit
 know shared blocks since 29 December 2026: a goal belongs to every subject whose course names it as a target, so the
 block stands in both trees and both plans and counts once. Where the view of a Land leaves the block out of its own
-subject, its goals count only in the second course. The views of Politics and Economics follow with the lessons.
+subject, its goals count only in the second course.
 A view names a goal of another subject as a target only as part of a whole shared block; every other one is a
 preparation (`prerequisiteOnly`, rule `CPV-219`).
 
@@ -4053,8 +4055,8 @@ Interpretation rules:
 - within one resolved learner-facing scope, the default tree should show each goal at most once and under at most one visible parent
 - Bundesland-specific canonical supplement branches under a broad shared root may use `extendedData.applicabilityMappingInheritance = "boundary"` on the supplement cluster. This prevents old broad ancestor-cluster source mappings from being treated as source evidence for the supplement's atomic descendants, while direct mappings/provenance inside the branch and child-union visibility upward still count.
 - Practice or assessment terminal goals may use `extendedData.applicabilityFromRequires = true` when their visibility should be derived exactly from their prerequisite goals. This is for local autonomy/exam endpoints, not for ordinary content atoms, and the resulting `assessment-requires` evidence is applicability evidence only, not source-coverage evidence.
-- A Land takes whole building blocks (decision for Economics, 28 December 2026). With `landsTakeWholeBlocks: true` in
-  `scripts/config/canonical-course-<subject>.json`, a block is valid in a Land as soon as a mapping that holds today
+- A Land takes whole building blocks (decision for Economics, 28 December 2026, and for Politics and Economics). With
+  `landsTakeWholeBlocks: true` in `scripts/config/canonical-course-<subject>.json`, a block is valid in a Land as soon as a mapping that holds today
   names one of its goals. The demanded goals are targets, the others are prepared, and the closing task of the block is
   a target. The evidence `course-block` is applicability evidence only, never source coverage. Reason: every target
   needs a task that closes it, and a block that a Land knows only in part would have none.

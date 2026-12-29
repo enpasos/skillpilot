@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:bc9419b65b97b168e0e3c6c022ee4a0b1211548243722efbbe900bb85e3dddf3",
+  "reviewInputFingerprint": "sha256:284e533295955bc63c21f8142c99cc0114d9d24c03a78dcf9c3371118536c43c",
+  "goalCount": 2,
+  "rounds": {
+    "first": {
+      "campaignId": "politik-kurs-20261229-v37-a",
+      "roundId": "politik-kurs-20261229-v37-first-pass-a",
+      "independenceGroupId": "politik-kurs-20261229-v37-independent-a",
+      "runIds": [
+        "politik-kurs-20261229-v37-first-pass-a.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::gpt-6.2-sol::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "politik-kurs-20261229-v37-b",
+      "roundId": "politik-kurs-20261229-v37-first-pass-b",
+      "independenceGroupId": "politik-kurs-20261229-v37-independent-b",
+      "runIds": [
+        "politik-kurs-20261229-v37-first-pass-b.batch-001-codex"
+      ],
+      "providers": [
+        "OpenAI Codex"
+      ],
+      "modelIdentities": [
+        "OpenAI Codex::gpt-6.2-astra::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI Codex"
+    ],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 2,
+    "unavailable": 0,
+    "requiresSynthesis": 2
+  },
+  "goals": [
+    {
+      "goalId": "b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+      "firstRecordId": "politik-kurs-20261229-v37-first-pass-a.batch-001-codex-b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+      "secondRecordId": "politik-kurs-20261229-v37-first-pass-b.batch-001-codex-b1379112-8d5f-5ccd2-ee49-df646cc1745d",
+      "firstRunId": "politik-kurs-20261229-v37-first-pass-a.batch-001-codex",
+      "secondRunId": "politik-kurs-20261229-v37-first-pass-b.batch-001-codex",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+      "firstRecordId": "politik-kurs-20261229-v37-first-pass-a.batch-001-codex-10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+      "secondRecordId": "politik-kurs-20261229-v37-first-pass-b.batch-001-codex-10b11b2b-b0d2-5186-8fb2-6d260f04cb52",
+      "firstRunId": "politik-kurs-20261229-v37-first-pass-a.batch-001-codex",
+      "secondRunId": "politik-kurs-20261229-v37-first-pass-b.batch-001-codex",
+      "firstDecision": "revise",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "decision",
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

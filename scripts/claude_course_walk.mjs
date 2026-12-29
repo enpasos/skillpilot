@@ -42,9 +42,9 @@ import { checkedSources, childEnvironment, compareVersions, readBackendState, re
 import { CONTEXT, LEARNING_STATE_WRITE_TOOLS, MASTERY, READ_TOOL, SKILL_TOOL } from './claude_plugin_e2e_assertions.mjs'
 import {
   CARD_RATING, ChatDriver, DEFAULT_MAX_LOAD, DEFAULT_USAGE_LIMIT, EXAM_EVALUATION, HARNESS, LAYER, MODES, PHASES, WALKTHROUGH_CONFIG, WalkthroughBackend,
-  backendLogErrors, backendLogOffset, backendLogSince, cardPracticeProblems, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
+  assertOwnBlock, backendLogErrors, backendLogOffset, backendLogSince, cardPracticeProblems, choiceFinding, choiceHolds, choiceProblem, chooserLabel, coachTextFindings, describeTextFinding,
   evidenceDirectoryOf, evidenceFileName, examPass, examProblems, examReview, examSnippets, findUnitCourse, forCourse, freshDirectory, goalActivations, harnessDigests, isCall, isOrientation,
-  learnerContinues, mastered, namedGoalIds, priorGoalIds, programEnvironment, readCourse, readJson, recordedScoreStated, recoveredCall, registeredFiles, researchNote, root, runBindings, schoolLabel, seededGoalIds,
+  learnerContinues, mastered, namedGoalIds, priorGoalIds, programEnvironment, readCourse, readJson, readSchoolCourse, recordedScoreStated, recoveredCall, registeredFiles, researchNote, root, runBindings, schoolLabel, seededGoalIds,
   sha, turnContext, unique, usageMonitor, validateWalkthroughConfig, waitForLoad, writeState,
 } from './claude_block_walkthrough.mjs'
 
@@ -164,6 +164,7 @@ export function chooseBlocks(file, { term, level, blocks: labels }) {
     const unknown = wanted.filter(label => !all.some(block => block.label === label))
     assert.ok(!unknown.length, `Unknown building block(s): ${unknown.join(', ')}`)
     chosen = all.filter(block => wanted.includes(block.label))
+    chosen.forEach(assertOwnBlock)
   } else {
     const ofTerm = all.filter(block => block.term === term)
     assert.ok(ofTerm.length, `Unknown term ${term}; known: ${unique(all.map(block => block.term)).join(', ')}`)
@@ -176,7 +177,8 @@ export function chooseBlocks(file, { term, level, blocks: labels }) {
   return {
     name: labels ? `blocks-${sha(chosen.map(block => block.id).join()).slice(0, 8)}` : [term, level].filter(Boolean).join('-').toLowerCase(),
     variant: lower ? 'SekI' : chosen.some(block => ['L', 'X'].includes(block.level)) ? 'LK' : null,
-    openingIds: [file.openingIds[lower ? 'SekI' : 'SekII']], unitIds: all.map(block => block.id), blocks: chosen,
+    // Keep shared sections in the focus comparison so a mixed term cannot become the focus of its own blocks.
+    openingIds: [file.openingIds[lower ? 'SekI' : 'SekII']], unitIds: all.map(block => block.id), blocks: chosen.filter(block => !block.from),
   }
 }
 
@@ -1088,6 +1090,7 @@ const conversationSeconds = conversations => conversations.reduce((sum, entry) =
  */
 export function writeSelection({ directory, run, header, course, bindings, transcript, reader, names, log = () => {} }) {
   const { mode, plan, turns, conversations } = run
+  plan.blocks.forEach(assertOwnBlock)
   const verdicts = evaluateBlocks(run)
   const passedIn = verdict => verdict.phases.feedback?.savedInTurn ?? null
   const sequence = verdicts.filter(verdict => passedIn(verdict) !== null).sort((left, right) => passedIn(left) - passedIn(right)).map(verdict => verdict.block.label)
@@ -1209,12 +1212,14 @@ function walkTarget(options) {
     return { walkthrough, read: () => { const course = readCourse(walkthrough); return { course, plan: walkPlan(course) } } }
   }
   assert.ok(config.schoolCourses?.[options.course], `Unknown course ${options.course}; known: ${Object.keys(config.schoolCourses ?? {}).join(', ')}`)
-  const file = readJson(resolve(root, `scripts/config/canonical-course-${options.course}.json`))
+  const file = readSchoolCourse(options.course)
   const chosen = options.part ? choosePart(file, options) : chooseBlocks(file, options)
   const walkthrough = forCourse(config, options.course, chosen.variant)
   options.walk = `${options.course}-${chosen.name}`
-  return { walkthrough, read: () => {
-    const whole = readCourse(walkthrough)
+  // A term can consist entirely of shared blocks (Q2 GK in Politics and Economics).
+  const empty = chosen.blocks?.length === 0
+  return { walkthrough, empty, read: () => {
+    const whole = readCourse(walkthrough, root, file)
     for (const [list, { goalIds }] of [['researchGoalIds', walkthrough.research ?? {}], ['experimentGoalIds', walkthrough.experiment ?? {}]]) {
       const unknown = (goalIds ?? []).filter(goalId => !whole.goals.has(goalId))
       assert.ok(!unknown.length, `The course has no goal ${unknown.join(', ')}, which schoolCourses.${options.course}.${list} names`)
@@ -1408,6 +1413,7 @@ async function runWalks(rest) {
   const options = walkArguments(rest)
   assert.ok(options.modes.length, USAGE)
   const target = walkTarget(options)
+  assert.ok(!target.empty, `${options.walk}: all blocks are walked in their home subjects`)
   const { walkthrough } = target
   const walks = preflight(options, walkthrough)
   if (options.detach) {
@@ -1483,7 +1489,7 @@ async function runWalks(rest) {
 export function walkedRecords(directory, blocks) {
   const files = readJson(join(directory, 'records.json')).map(entry => ({ entry, bytes: readFileSync(join(directory, 'evidence', entry.file)) }))
   for (const { entry, bytes } of files) assert.equal(`sha256:${sha(bytes)}`, entry.sha256, `${entry.file} changed after its walk`)
-  const holds = ({ entry }) => blocks.some(block => block.unitId === entry.unitId && block.contentSha256 === entry.contentSha256)
+  const holds = ({ entry }) => blocks.some(block => !block.from && block.unitId === entry.unitId && block.contentSha256 === entry.contentSha256)
   return { valid: files.filter(holds), changed: files.filter(file => !holds(file)) }
 }
 
@@ -1569,6 +1575,7 @@ function checkSelection(options, { walkthrough, read }) {
 function check(rest) {
   const options = walkArguments(rest)
   const target = walkTarget(options)
+  if (target.empty) return console.log(`${options.walk}: 0 own building blocks, all blocks are walked in their home subjects. NO MODEL TESTS EXECUTED.`)
   if (target.walkthrough.course.viewId) return checkSelection(options, target)
   const { walkthrough } = target
   const { course, plan } = target.read()
