@@ -1016,6 +1016,24 @@ for (const [folder, subject] of [['mathematik', 'math'], ['physik', 'physics'], 
   assert(checked >= 2, `${folder}: a national course with Abitur problems in Q4`)
 }
 
+// 4f. The final paper after grade 10 stays together too, also where one of its tasks examines a single earlier grade.
+// Mathematics writes it as one task that names no single goal.
+for (const [folder, subject] of [['mathematik', 'math'], ['physik', 'physics'], ['chemie', 'chemistry'], ['biologie', 'biology'], ['wirtschaft', 'economics']] as const) {
+  const directory = resolve(root, 'curricula/DE/Gymnasium/composition-views', folder)
+  let checked = 0
+  for (const file of readdirSync(directory).filter(name => /^de-de-(?:gym-)?(?:seki(?:-(?:physics|chemistry|biology|economics))?|(?:(?:physics|chemistry|biology|economics)-)?(?:gk|lk))\.view\.json$/.test(name)).sort()) {
+    const view = JSON.parse(readFileSync(resolve(directory, file), 'utf8')) as View
+    const landscape = landscapes.find(item => item.landscapeId === view.landscapeId)!
+    const { authored, learner } = projectSourceViewUnitsBoth(landscape, view, { graph: catalog, materials })
+    const group = authored.units.find(unit => unit.id.endsWith('j10-paper'))
+    if (!group) continue
+    checked++
+    assert.equal(group.ownGoalIds.length, subject === 'math' ? 1 : 4, `${view.viewId}: the final paper has all its tasks`)
+    assert.deepEqual(learner.units.find(unit => unit.id === group.id)?.ownGoalIds, group.ownGoalIds, `${view.viewId}: the final paper stays together`)
+  }
+  assert.equal(checked, 3, `${folder}: grades 5 to 10 and both courses hold the final paper`)
+}
+
 // 5. The projection applier equals the tree applier on the real views (Hessian Mathematics and Physics).
 const viewDir = (subjectFolder: string) => resolve(root, 'curricula/DE/Gymnasium/composition-views', subjectFolder)
 // The Hessian sections did not change. Check the bus task against both sets of prerequisites.
