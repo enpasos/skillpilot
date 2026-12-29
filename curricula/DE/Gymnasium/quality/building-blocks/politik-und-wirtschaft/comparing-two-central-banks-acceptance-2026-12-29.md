@@ -1,0 +1,10 @@
+Verdict: confirmed
+Edition: sha256:137b7ae35bb0d70f87ecb00411a18a46bba0ca9e6ac997c252751b86f7e089a7
+Closing task: Two economies face their next interest rate decision (c60acf3e-5a26-56ee-92cb-59f40a43c53a)
+Readings by runs that had no part in writing or correcting the block: OpenAI GPT-6.2 Sol (gpt-6.2-sol) read the complete former edition sha256:29bcb8aa6046d963b4441a7b080633b6907a9f991aeafaed8e6fe5abbd09c298, OpenAI GPT-6.2 Sol (gpt-6.2-sol) the corrections made after it and the complete present edition.
+Corrections: The change list adds the goal image description in both languages. The German description matches the supplied picture, and the English description conveys the same information using the corresponding English labels. The shared $2.8\%$ current inflation rate, Auen’s down arrow, Fels’s up arrow and the two planned factory units agree with the lesson. The picture illustrates Auen and Fels, so it supplies no finished answer to the Linde–Moor exercise or the closing task.
+The ceiling is $9/12$ when any one of A’s transmission analysis, B’s money-supply reconstruction, C’s paired comparison or D’s weighing is omitted entirely and all other steps earn full marks. Showing all four cores without any details earns $4\times 2.5=10$ points, exactly the pass mark. Treating equal final rates as proof of equal demand effects, or using the total change in deposits or bond holdings as the direct money-supply effect, zeros the affected step and caps the score at $9/12$. The core and detail criteria cover the work requested in A through D, and both language versions allow full credit for equivalent methods and evidence given elsewhere. The autumn model gives forecast-based reasons for either decision, and the rubric scores the weighing of those reasons independently of the position taken. The prompts are readable at Q2 level and ask for no personal disclosures.
+Must fix: none.
+
+Remarks that change nothing in the result:
+- Exercise c, German solution: “Eigene Anleihen” can also mean bonds issued by the commercial banks. The exercise concerns bonds the banks hold.
