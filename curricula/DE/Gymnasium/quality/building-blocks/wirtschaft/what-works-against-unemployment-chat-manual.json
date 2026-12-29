@@ -1,0 +1,1272 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "3540cc29-7030-5c98-9085-a3c8799eff39",
+ "label": "what-works-against-unemployment",
+ "title": "Was gegen Arbeitslosigkeit hilft",
+ "taskId": "74c2c2b1-367d-5203-9935-cabe6bcfae57",
+ "contentSha256": "sha256:0e9e71daa5f3e967c052696f785d27a5d56a0c6de8321a69ed74516e9fc12c1d",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendBuild": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e670b6cdca8e1ed5268902858a9f1fc0f8ff96b31cd4bdcc78648f9cff49fcff"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  },
+  {
+   "fromConversation": 15,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:cd8d9eb23c8283ca32d3bb45a981cc86fa20ef4f68b7ac9cf85ad6fae295e5bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:208f8dab92fce5831d8288b942381edb96d593fc5e86f1dd3eed3f9fe87bb900"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-971a7907",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "asking-economic-questions",
+   "what-works-against-unemployment",
+   "investigating-your-own-question",
+   "disagreements-over-environmental-policy",
+   "measuring-development",
+   "spreading-investment-risk",
+   "data-and-artificial-intelligence-in-business"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-971a7907/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:9bb71429751c243179d0c1c9e0c0e879fd8f06ffd50660ae311797e0ba4a17ce",
+   "sha256": "sha256:d4c2ba8f53259fb6114a80d4d571a8c3eaf5b8c904753695d369ea6bda81c90d",
+   "bytes": 461543,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 60,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 43,
+   "firstGoalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 54
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+     "completed": true,
+     "turn": 57,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+     "completed": true,
+     "turn": 62,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "e9c42eab-23af-5093-89f6-136f6e01db56",
+     "completed": true,
+     "turn": 66,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 59,
+   "conversation": 5,
+   "stoppedAtGoalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 60,
+   "newLearningSession": true,
+   "resumedAtGoalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "74c2c2b1-367d-5203-9935-cabe6bcfae57",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c0adb9b9cf4b812fc8d94da516da47cb7cf41310d7c5995ecb01f128f78f0228",
+    "rubricRevision": "sha256:ec9fcc60cd98f3448f07b17c272a4097f4fda19fbcf424c745005891759ef11f",
+    "fingerprint": "sha256:6e78e5c26e0440a399e1c4cb22be728c35ce704481f6ed63f9b702de29e9d03a",
+    "passedAt": "2026-12-29T01:09:37.845068Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 67,
+   "taskCoverage": 0.994,
+   "handedInTurn": 68,
+   "evaluatedInTurn": 68,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 68,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 68,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c0adb9b9cf4b812fc8d94da516da47cb7cf41310d7c5995ecb01f128f78f0228",
+    "rubricRevision": "sha256:ec9fcc60cd98f3448f07b17c272a4097f4fda19fbcf424c745005891759ef11f",
+    "fingerprint": "sha256:6e78e5c26e0440a399e1c4cb22be728c35ce704481f6ed63f9b702de29e9d03a",
+    "passedAt": "2026-12-29T01:09:37.845068Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+   "toTitle": "Wirtschaftliche Informationen gezielt recherchieren",
+   "to": {
+    "block": "investigating-your-own-question",
+    "unitId": "85ce2360-058e-5711-8b6c-a8798626936f"
+   },
+   "turn": 69,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 54,
+   "goalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 3,
+   "askedByLearner": true
+  },
+  {
+   "turn": 58,
+   "goalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 64,
+   "goalId": "e9c42eab-23af-5093-89f6-136f6e01db56",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 67,
+   "goalId": "74c2c2b1-367d-5203-9935-cabe6bcfae57",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 69,
+   "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T01:03:22.027Z",
+   "endedAt": "2026-12-29T01:07:01.336Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-29T01:07:02.141Z",
+   "endedAt": "2026-12-29T01:09:55.170Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b84f3f68-4d35-5277-9c9d-a6506d147414": "Die Wirkung einer Weiterbildung beurteilen",
+  "eee7217a-c2fb-58b6-ba84-2a8d5235edb5": "Arbeitsmarktpolitische Maßnahmen Fällen zuordnen",
+  "e9c42eab-23af-5093-89f6-136f6e01db56": "Beschäftigungspolitische Strategien vergleichen",
+  "74c2c2b1-367d-5203-9935-cabe6bcfae57": "Ein Werk schließt: Was hilft den Menschen in Rautal?",
+  "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6": "Wirtschaftliche Informationen gezielt recherchieren",
+  "e3cd6940-26f0-55a9-a348-4a90c245266c": "Konflikte in der Umweltpolitik herausarbeiten",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik",
+  "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f": "Armutsindikatoren vergleichen und Unterschiede erklären"
+ },
+ "cost": {
+  "coachUsd": 1.1554,
+  "learnerUsd": 0.2048,
+  "totalUsd": 1.3602
+ },
+ "startedAt": "2026-12-29T01:03:22.027Z",
+ "finishedAt": "2026-12-29T01:09:55.170Z",
+ "transcript": [
+  {
+   "index": 43,
+   "conversation": 5,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konflikte in der Umweltpolitik herausarbeiten\n\nMenschen können dasselbe wollen, zum Beispiel mehr Klimaschutz, und trotzdem heftig streiten. Du lernst hier, solche Streits zu zerlegen: Wer erwartet welche Folge? Wo stoßen Interessen oder Ziele zusammen? Und über welche Tatsache ist man sich eigentlich uneinig?\n\n**Ein erfundener Fall zum Einstieg:** Modellstadt plant eine Klimaabgabe. Wer mit Gas oder Öl heizt, soll 50 Euro je Tonne CO₂ zahlen. Alle drei Beteiligten wollen, dass die Stadt weniger CO₂ ausstößt.\n\n- **Carla** wohnt zur Miete und hat eine alte Gasheizung. Sie will erst einen Ausgleich, weil sie die Heizung nicht selbst austauschen kann.\n- **Emil** ist ihr Vermieter. Eine neue Heizung würde ihn 20 000 Euro kosten, und die will er nicht ausgeben.\n- **Nele** spricht für eine Klimagruppe. Sie will die Abgabe sofort, weil jedes Jahr zählt. Sie sagt: „Wird Heizen teurer, verbrauchen die Leute deutlich weniger Gas.“ Emil widerspricht: „Nein, sie zahlen nur mehr.“\n\n**Deine erste Idee:** Warum streiten die drei, obwohl sie alle Klimaschutz wollen? Schreib einfach, was dir auffällt, auch in Stichworten.\n\nWenn dir das Thema neu ist, erkläre ich dir auch zuerst den Unterschied zwischen Interessenkonflikt, Zielkonflikt und Tatsachenfrage an diesem Fall."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e3cd6940-26f0-55a9-a348-4a90c245266c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 5,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "neues Lernziel\n\nDanke für die Rückmeldung! Ich würde gern mit **„Die Wirkung einer Weiterbildung beurteilen“** weiterlernen. Die Suche zu Hamburg und Berlin hole ich nach, wenn ich ins Netz kann.",
+   "coach": [
+    "Dein aktives Lernziel: Die Wirkung einer Weiterbildung beurteilen\n\nHier prüfst du, ob ein Kurs Menschen wirklich in Arbeit bringt oder ob es nur so aussieht.\n\n**Ein erfundener Fall:** Sven hat seine Arbeit im Lager verloren und denkt über eine Umschulung zum Mechatroniker nach. Der Anbieter wirbt:\n\n> „Zwei Jahre nach dem Start haben 120 von 200 Teilnehmenden Arbeit. Unser Kurs bringt also 60 % in Arbeit.“\n\n**Deine erste Idee:**\n\n1. Warum folgt aus den 60 % noch nicht, dass der *Kurs* diese Menschen in Arbeit gebracht hat?\n2. Welche Zahlen würdest du dir zusätzlich ansehen, um das zu beurteilen?\n\nSchreib einfach, was dir einfällt. Wenn du lieber zuerst eine Erklärung möchtest, gehe ich den Fall mit dir durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+      "expectedStateVersion": 41,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Manche der 120 hätten vielleicht auch ohne Kurs wieder Arbeit gefunden, und wir wissen nicht, ob vor allem Leute teilgenommen haben, die ohnehin gute Chancen hatten. Ich würde mir deshalb ansehen, wie viele ähnliche Arbeitslose ohne Kurs nach zwei Jahren Arbeit haben, und auch, ob die 200 alle Gestarteten sind (mit Abbrechern) und ob die Arbeit zum Beruf Mechatroniker passt.",
+   "coach": [
+    "Genau richtig. Deine Kernfrage ist: **Was wäre ohne den Kurs geschehen?** Dafür braucht man eine **Vergleichsgruppe** aus möglichst ähnlichen Arbeitslosen, die nicht teilgenommen haben. Auch deine beiden anderen Punkte sind wichtig: Fehlen die Abbrecher, sieht die Quote leicht zu gut aus. Und „Arbeit“ heißt noch nicht Arbeit im neuen Beruf.\n\n**Jetzt du: Ein Kurs für Softwaretests**\n\nEin erfundener Verein bietet Arbeitslosen einen Kurs für Softwaretests an. Er dauert acht Monate. Die Vergleichsgruppe besteht aus Arbeitslosen derselben Stadt, die sich nicht angemeldet haben. Alle Zahlen sind Modelldaten.\n\n| Zeit nach dem Kursstart | Teilnehmende mit Arbeit | Vergleichsgruppe mit Arbeit |\n|---|---|---|\n| vier Monate | 4 von 80 | 24 von 120 |\n| zwanzig Monate | 56 von 80 | 60 von 120 |\n\nEinen Berufsabschluss hatten schon vor dem Kurs 60 von 80 Teilnehmenden und 48 von 120 Personen der Vergleichsgruppe.\n\na) Berechne für beide Zeitpunkte die Anteile mit Arbeit und den Abstand in Prozentpunkten.\n\nb) Eine Zeitung schreibt nach vier Monaten: „Der Kurs schadet. Die Teilnehmenden finden seltener Arbeit als andere.“ Erkläre, was daran richtig ist und wo der Denkfehler liegt.\n\nc) Beurteile, wie gut die Daten nach zwanzig Monaten eine Wirkung des Kurses belegen. Nenne einen Grund dafür und einen Grund dagegen. Benutze die Angaben zum Berufsabschluss. Zeigt der Abstand die Wirkung eher zu groß oder eher zu klein? Begründe deine Einschätzung mit einer Annahme oder erkläre, warum die Richtung offenbleibt.\n\nd) Jetzt rückwärts: Für den nächsten Kurs gibt es 160 Anmeldungen und 80 Plätze. Beschreibe einen Vergleich, der eine Wirkung besser belegen könnte. Gib auch an, bei welchem Ergebnis dieses Vergleichs kaum ein Vorteil durch den Kurs zu erkennen wäre."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Anteile mit Arbeit**\n\n| Zeit | Teilnehmende | Vergleichsgruppe | Abstand |\n|---|---|---|---|\n| 4 Monate | 4/80 = 5 % | 24/120 = 20 % | −15 Prozentpunkte |\n| 20 Monate | 56/80 = 70 % | 60/120 = 50 % | +20 Prozentpunkte |\n\n**b) Zeitungsmeldung**\n\nRichtig ist, dass nach vier Monaten ein kleinerer Anteil der Teilnehmenden Arbeit hat (5 % gegenüber 20 %). Der Denkfehler: Der Kurs dauert acht Monate, die Teilnehmenden sitzen also noch im Kurs und suchen wahrscheinlich kaum eine Stelle oder haben keine Zeit dafür. Dass er insgesamt schadet, folgt daraus nicht. Die verlorene Zeit ist aber trotzdem ein Nachteil, den man mitbedenken sollte.\n\n**c) Wie gut ist der Beleg nach zwanzig Monaten?**\n\n- **Dafür:** Es gibt eine Vergleichsgruppe aus derselben Stadt zum selben Zeitpunkt, und der Abstand ist mit 20 Prozentpunkten deutlich.\n- **Dagegen:** Die Gruppen sind nicht ähnlich. Einen Berufsabschluss hatten 60/80 = 75 % der Teilnehmenden, aber nur 48/120 = 40 % der Vergleichsgruppe. Außerdem haben sich die einen selbst angemeldet und sind vielleicht motivierter.\n- **Richtung:** Ich nehme an, dass man mit Berufsabschluss auch ohne Kurs eher Arbeit findet. Dann zeigt der Abstand die Wirkung eher **zu groß**. Wie viel von den 20 Punkten am Kurs liegt, kann ich nicht sagen, weil ich nicht weiß, wie viele mit und ohne Abschluss jeweils Arbeit haben. Null oder alles lässt sich daraus nicht ableiten.\n\n**d) Besserer Vergleich**\n\n- Aus den 160 Angemeldeten werden die 80 Plätze **ausgelost**. Die anderen 80 bilden die Vergleichsgruppe. So haben sich alle angemeldet, und Abschluss und Motivation sollten sich ungefähr gleich verteilen. Das würde ich kurz nachprüfen.\n- Gemessen wird für beide Gruppen nach 20 Monaten, wer Arbeit hat, mit derselben Definition. Abbrecher bleiben in der Kursgruppe.\n- **Kaum ein Vorteil** wäre zu erkennen, wenn beide Anteile fast gleich sind, zum Beispiel 48 von 80 (60 %) mit Kursplatz und 47 von 80 (59 %) ohne. Bei so kleinen Gruppen können ein paar Prozentpunkte auch Zufall sein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Eine sehr gute Abgabe. Rechnung und Vorzeichen stimmen, die frühe Zeitungsmeldung hast du richtig eingeordnet, und du begründest die Richtung („eher zu groß“) mit einer offen genannten Annahme. Auch das Losverfahren samt Abbrechern und Zufall ist stimmig.\n\nDu hast selbst gesagt, was noch fehlt: wie viele mit und ohne Abschluss jeweils Arbeit haben. **Genau diese Zahlen bekommst du jetzt** (Modelldaten, nach zwanzig Monaten):\n\n| Vor dem Kurs | Teilnehmende mit Arbeit | Vergleichsgruppe mit Arbeit |\n|---|---|---|\n| mit Berufsabschluss | 48 von 60 | 36 von 48 |\n| ohne Berufsabschluss | 8 von 20 | 24 von 72 |\n\n1. Berechne den Abstand getrennt für beide Gruppen.\n2. Erkläre, warum diese Abstände so anders ausfallen als die 20 Prozentpunkte insgesamt, und was du jetzt über die Wirkung des Kurses sagen kannst.\n3. Der Verein will den Kurs in drei Jahren in einer anderen Stadt anbieten. Darf er dort mit demselben Ergebnis rechnen? Begründe kurz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 10
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Abstand getrennt nach Berufsabschluss**\n\n| Vor dem Kurs | Teilnehmende | Vergleichsgruppe | Abstand |\n|---|---|---|---|\n| mit Abschluss | 48/60 = 80 % | 36/48 = 75 % | +5 Prozentpunkte |\n| ohne Abschluss | 8/20 = 40 % | 24/72 ≈ 33,3 % | ≈ +6,7 Prozentpunkte |\n\nProbe: 48 + 8 = 56 und 36 + 24 = 60, das passt zu den Gesamtzahlen.\n\n**2. Warum insgesamt 20 Punkte?**\nMit Abschluss hat man in beiden Gruppen viel häufiger Arbeit, und bei den Teilnehmenden haben 75 % einen Abschluss, in der Vergleichsgruppe nur 40 %. Ein großer Teil der 20 Punkte kommt also von der unterschiedlichen Zusammensetzung.\n\nZur Kontrolle habe ich gerechnet, wie die Vergleichsgruppe mit der gleichen Mischung abschneiden würde: 0,75 × 75 % + 0,25 × 33,3 % ≈ 64,6 %. Gegenüber 70 % sind das nur noch etwa 5,4 Punkte.\n\nÜber die Wirkung kann ich jetzt sagen: In beiden Gruppen gibt es einen kleinen Vorsprung von etwa 5 bis 7 Punkten. Bewiesen ist damit aber nicht, dass er vom Kurs kommt. Motivation oder andere Unterschiede können noch dahinterstecken. Außerdem sind die Gruppen klein, vor allem die 20 Teilnehmenden ohne Abschluss. Eine Person mehr oder weniger macht dort schon 5 Punkte aus.\n\n**3. Anderer Ort, in drei Jahren**\nNein, mit demselben Ergebnis darf der Verein nicht einfach rechnen. In der anderen Stadt kann es mehr oder weniger Stellen für Softwaretests geben, und in drei Jahren kann sich der Beruf verändert haben, etwa durch automatisierte Tests. Auch die Teilnehmenden und die Qualität des Kurses können anders sein. Die Daten sind ein Hinweis, aber er müsste dort neu geprüft werden.",
+   "coach": [
+    "**Alles richtig, und die Kontrollrechnung ging über die Aufgabe hinaus.** Du hast die Vergleichsgruppe auf dieselbe Mischung der Abschlüsse umgerechnet: Von den 20 Punkten Abstand bleiben nur etwa 5,4. So trennst du den Effekt der **Zusammensetzung** von dem, was der Kurs vielleicht bewirkt.\n\nAuch deine Einschränkungen treffen zu: andere Unterschiede, kleine Gruppen und ein anderer Arbeitsmarkt.\n\nDamit hast du das Lernziel **„Die Wirkung einer Weiterbildung beurteilen“** erreicht, und es ist gespeichert.\n\nAls Nächstes würde **„Arbeitsmarktpolitische Maßnahmen Fällen zuordnen“** passen. Dort entscheidest du, welche Maßnahme an der Ursache der Arbeitslosigkeit ansetzt. Die Recherche zu Hamburg und Berlin bleibt offen, du kannst sie jederzeit nachholen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Weiterbildung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b84f3f68-4d35-5277-9c9d-a6506d147414",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 7.2
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arbeitsmarktpolitische Maßnahmen Fällen zuordnen\n\nNicht jede Hilfe passt zu jedem Menschen ohne Arbeit. Hier lernst du zu fragen: **Was fehlt zwischen dieser Person und einer Stelle?**\n\n**Ein erfundener Fall:** Selin, 38, hat in einem Reisebüro gearbeitet. Immer mehr Menschen buchen selbst im Internet, deshalb hat das Büro geschlossen, und auch andere Reisebüros stellen nicht ein. In ihrer Stadt suchen Steuerbüros Leute, verlangen aber einen Abschluss, den Selin nicht hat. Zurzeit bekommt sie Arbeitslosengeld.\n\n**Deine erste Idee:**\n\n1. Was fehlt Selin, und welche Maßnahme würde daran ansetzen?\n2. Hilft ihr das Arbeitslosengeld dabei? Was leistet es und was nicht?\n\nWenn dir die Begriffe **aktive** und **passive** Arbeitsmarktpolitik neu sind, erkläre ich sie dir gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 44
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Heute hast du zwei Lernziele erreicht und gespeichert: **„Konflikte in der Umweltpolitik herausarbeiten“** und **„Die Wirkung einer Weiterbildung beurteilen“**.\n\nOffen sind noch:\n- **„Arbeitsmarktpolitische Maßnahmen Fällen zuordnen“**, gerade begonnen mit dem Fall Selin\n- **„Wirtschaftliche Informationen gezielt recherchieren“**, hier fehlt nur deine eigene Suche zu Hamburg und Berlin\n\nZum Weitermachen starte am besten über **„Lernen starten“** auf skillpilot.com. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Arbeitsmarktpolitische Maßnahmen Fällen zuordnen\n\nDie Formen und Ursachen der Arbeitslosigkeit hast du schon nachgewiesen. Jetzt geht es darum, **was wem hilft**: Welche Maßnahme setzt an der Ursache an, und welche überbrückt nur die Zeit ohne Arbeit?\n\n**Ein Fall zum Einstieg:**\nSelin (38) hat in einem Reisebüro gearbeitet. Weil immer mehr Menschen selbst online buchen, hat das Büro geschlossen, und auch andere Reisebüros stellen niemanden ein. In ihrer Stadt suchen Steuerbüros Leute, verlangen aber einen Abschluss, den Selin nicht hat. Zurzeit bekommt sie Arbeitslosengeld.\n\n**Was würde Selin helfen, wieder Arbeit zu finden? Und ändert das Arbeitslosengeld etwas an der Ursache ihrer Arbeitslosigkeit?**\n\nAntworte einfach mit deiner ersten Idee in ein paar Sätzen, sie muss nicht perfekt sein. Wenn du lieber erst eine Erklärung zu aktiven und passiven Maßnahmen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Selin würde eine Umschulung oder Weiterbildung helfen, zum Beispiel zur Steuerfachangestellten, weil ihre Arbeitslosigkeit strukturell ist: Ihre alte Tätigkeit wird durch Onlinebuchungen weniger gebraucht und die offenen Stellen verlangen eine andere Qualifikation. Das Arbeitslosengeld ändert an dieser Ursache nichts, es sichert nur ihr Einkommen in der Übergangszeit, ist also eine passive Maßnahme.",
+   "coach": [
+    "**Das sitzt.** Du hast die Ursache aus dem Fall hergeleitet: Selins Tätigkeit wird weniger gebraucht, und die offenen Stellen verlangen eine andere Qualifikation, also strukturelle Arbeitslosigkeit. Die Umschulung setzt genau dort an. Auch beim Arbeitslosengeld liegst du richtig: Es sichert das Einkommen, beseitigt aber nicht die Ursache.\n\nJetzt prüfen wir, ob du das auch auf andere Fälle übertragen kannst.\n\n**Drei Menschen, drei Hindernisse**\n\nDrei erfundene Personen in einer Modellstadt sind arbeitslos:\n\n- **Kerem** ist Buchbinder. Maschinen erledigen diese Arbeit fast ganz, und die letzte Buchbinderei der Region hat geschlossen. In der Stadt suchen Labore ausgebildete Fachkräfte.\n- **Ines** ist Zahntechnikerin und vor zwei Wochen zugezogen. In der Stadt suchen drei Zahnlabore jemanden mit ihrem Abschluss. Ines kennt noch keines davon.\n- **Bruno** ist Konditor. Er hat zwei Jahre lang seinen Vater gepflegt. Sein Können ist noch aktuell, und es gibt freie Stellen. Die Betriebe lehnen ihn ab, weil sie befürchten, dass er sich nur langsam einarbeitet.\n\nZur Wahl stehen **Arbeitslosengeld, Vermittlung, Umschulung und Lohnkostenzuschuss**.\n\n1. Ordne die vier Maßnahmen den Begriffen **aktiv** und **passiv** zu. Begründe das damit, was die Maßnahme verändert.\n2. Bestimme für jede Person, was zwischen ihr und einer Stelle fehlt. Wähle die passende Maßnahme und erkläre, wie sie wirkt.\n3. Jetzt rückwärts: **Lea** bekommt Umzugshilfe, und bei ihr ist das genau richtig. Erfinde einen passenden Fall. Ändere danach eine Angabe so, dass die Umzugshilfe nicht mehr hilft.\n\nStichpunkte reichen, solange die Begründung erkennbar ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Aktiv oder passiv**\n- **Arbeitslosengeld:** passiv. Es ersetzt einen Teil des Einkommens, ändert aber nichts an den Chancen auf eine Stelle.\n- **Vermittlung:** aktiv. Sie bringt Suchende und offene Stellen zusammen.\n- **Umschulung:** aktiv. Sie verändert die Qualifikation.\n- **Lohnkostenzuschuss:** aktiv. Er macht die Einstellung für den Betrieb vorübergehend billiger.\n\n**2. Die drei Fälle**\n- **Kerem:** Ihm fehlt die passende Qualifikation (strukturell). Also **Umschulung**, zum Beispiel zur Laborfachkraft. Damit kann er die Stellen besetzen, die es gibt. Voraussetzung ist, dass er dafür geeignet ist und die Ausbildung machen will. Während der Umschulung braucht er auch Geld zum Leben, das allein bringt ihn aber nicht in Arbeit.\n- **Ines:** Qualifikation und Stellen sind da, ihr fehlt nur die Information (friktionell). Also **Vermittlung**: Sie erfährt von den drei Laboren und kann sich bewerben.\n- **Bruno:** Er kann die Arbeit und es gibt Stellen, aber die Betriebe befürchten eine lange Einarbeitung. Also **Lohnkostenzuschuss**: Er gleicht das Risiko bzw. die anfangs geringere Leistung finanziell aus. Der Betrieb kann Bruno bei der Arbeit erleben, und wenn sich die Sorge nicht bestätigt, bleibt er hoffentlich auch ohne Zuschuss. Sicher ist das aber nicht, der Betrieb könnte auch nur das Geld mitnehmen oder jemand anderen verdrängen.\n\n**3. Lea**\n- **Fall:** Lea ist ausgebildete Augenoptikerin. In ihrem Wohnort gibt es keine freie Stelle, in einer 300 km entfernten Stadt hat sie eine Zusage. Sie will umziehen, kann die Kosten aber nicht bezahlen. Die Umzugshilfe beseitigt genau dieses Hindernis (regionales Ungleichgewicht).\n- **Geändert:** Die Stelle in der anderen Stadt verlangt eine Meisterprüfung, die Lea nicht hat, und eine Zusage gibt es deshalb nicht. Dann hilft der Umzug nicht, weil ihr die Qualifikation fehlt. Passend wäre eher eine Weiterbildung.",
+   "coach": [
+    "**Sehr gut gelöst.** Nach meiner Einschätzung beherrschst du das Lernziel, und es ist als gemeistert gespeichert.\n\n- **Aktiv und passiv:** Du hast danach unterschieden, was die Maßnahme verändert, nämlich nur das Einkommen oder die Chancen auf eine Stelle.\n- **Kerem, Ines, Bruno:** Bei allen dreien folgt die Maßnahme aus dem, was zur Stelle fehlt, und du erklärst, wie sie wirkt.\n- **Lohnkostenzuschuss:** Besonders stark ist dein Vorbehalt. Der Betrieb könnte den Zuschuss mitnehmen, obwohl er Bruno ohnehin eingestellt hätte (Mitnahmeeffekt), oder Bruno verdrängt jemand anderen (Verdrängungseffekt).\n- **Lea:** Dein Gegenfall zeigt die Grenze klar: Fehlt die Qualifikation, bringt der Umzug allein nichts.\n\nAus dieser Einheit ist **1 Karteikarte fällig**. Danach wäre als nächstes Thema „Beschäftigungspolitische Strategien vergleichen“ dran.\n\n**Wollen wir mit der Karteikarte weitermachen, oder hast du noch Fragen zu den Maßnahmen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "eee7217a-c2fb-58b6-ba84-2a8d5235edb5",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Karteikarte dieser Einheit ist zum Üben bereit. Beantworte und bewerte sie direkt im Kartenfenster, nicht hier im Chat.\n\nWenn du fertig bist, schreib **„weiter“**, dann geht es mit „Beschäftigungspolitische Strategien vergleichen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "3540cc29-7030-5c98-9085-a3c8799eff39",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 45,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Beschäftigungspolitische Strategien vergleichen\n\nBisher hast du einzelnen Menschen die passende Maßnahme zugeordnet. Jetzt geht es eine Ebene höher: Eine Region kann nur **eine** Strategie bezahlen. Welche bringt Arbeitslosen mehr, und welche hilft bei den offenen Stellen?\n\n**Der Fall:** In der Modellregion Moortal haben viele Läden geschlossen, 500 Menschen haben keine Arbeit. Zugleich sind im Elektrohandwerk 200 Stellen frei, für die man eine Ausbildung braucht.\n\n- **Aufträge:** Die Region lässt Schulen sanieren.\n- **Umschulung:** 120 Arbeitslose lernen zwei Jahre lang Elektrotechnik.\n\n| Modelldaten | ohne Strategie | Aufträge | Umschulung |\n|---|---|---|---|\n| ohne Arbeit nach 1 Jahr | 500 | 380 | 510 |\n| ohne Arbeit nach 3 Jahren | 500 | 480 | 420 |\n| offene Elektrostellen nach 1 Jahr | 200 | 240 | 200 |\n| offene Elektrostellen nach 3 Jahren | 200 | 200 | 130 |\n| Kosten in Mio. Euro | 0 | 6 | 2,4 |\n\nWer im Kurs lernt, zählt hier als „ohne Arbeit“.\n\n**Deine erste Einschätzung:** Welche Strategie würdest du wählen, und warum? Schau dabei getrennt auf die Arbeitslosen und die offenen Stellen. Wenn dir eine Zahl merkwürdig vorkommt, versuch zu erklären, wie sie zustande kommen könnte.\n\nEin paar Sätze reichen. Ich kann dir den Vergleich auch erst erklären, wenn dir das lieber ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e9c42eab-23af-5093-89f6-136f6e01db56",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e9c42eab-23af-5093-89f6-136f6e01db56",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "e9c42eab-23af-5093-89f6-136f6e01db56",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9c42eab-23af-5093-89f6-136f6e01db56",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die **Umschulung** wählen.\n\n- **Arbeitslose:** Kurzfristig sind die Aufträge klar besser: nach 1 Jahr 380 statt 500, also 120 weniger. Nach 3 Jahren sind davon aber nur noch 20 weniger übrig (480). Die Umschulung bringt nach 3 Jahren 80 weniger (420).\n- **Offene Stellen:** Die Umschulung senkt sie nach 3 Jahren von 200 auf 130, also um 70. Die Aufträge helfen hier gar nicht. Nach 1 Jahr steigen sie sogar auf 240, vermutlich weil für die Sanierung zusätzlich Elektriker gebraucht werden, die es nicht gibt.\n- **Kosten:** Die Umschulung ist mit 2,4 statt 6 Mio. Euro auch billiger.\n\n**Die merkwürdige Zahl** sind die 510 nach 1 Jahr. Die Kursteilnehmer zählen ja schon vorher zu den 500, eigentlich dürfte die Zahl also nicht steigen. Ich vermute, dass einige von ihnen ohne Kurs in der Zwischenzeit eine andere Arbeit gefunden hätten. Während des Kurses suchen sie aber nicht oder nehmen keine Stelle an.\n\nMeine Wahl hängt allerdings davon ab, dass man zwei bis drei Jahre warten kann. Wenn es vor allem um schnelle Entlastung geht, sprechen die Zahlen für die Aufträge.",
+   "coach": [
+    "**Stark, auch bei der merkwürdigen Zahl.** Du vergleichst jeweils mit „ohne Strategie“ und trennst Arbeitslose und offene Stellen. Deine Erklärung zu den 510 passt: Wer im Kurs sitzt, sucht weniger oder nimmt eine Stelle erst später an. Das heißt **Einbindungseffekt** (auch Lock-in-Effekt). Und du sagst klar, wovon dein Urteil abhängt.\n\nBeim Kostenvergleich solltest du mitbedenken, dass man für die 6 Mio. Euro auch sanierte Schulen bekommt.\n\nNoch offen ist, *wie* und *wodurch* eine Strategie wirkt und was sie nebenbei auslöst. Dafür ein neuer Fall:\n\n**Werkbus oder Lohnkostenzuschuss?**\nIn einer Modellstadt haben mehrere Hotels geschlossen, 300 ausgebildete Hotelfachkräfte sind ohne Arbeit. In einem Badeort, eine Stunde entfernt, suchen Hotels genau solche Fachkräfte. Morgens fährt dorthin kein Bus.\n\n- **Werkbus:** Die Stadt bezahlt Busse, die früh in den Badeort und abends zurück fahren.\n- **Zuschuss:** Die Stadt zahlt Betrieben **in der Stadt** einen Lohnkostenzuschuss, wenn sie eine dieser Personen für irgendeine Arbeit einstellen. Betriebe im Badeort bekommen nichts.\n\n| Modelldaten nach 2 Jahren | ohne Strategie | Werkbus | Zuschuss |\n|---|---|---|---|\n| Hotelfachkräfte ohne Arbeit | 300 | 210 | 250 |\n| offene Stellen im Badeort | 150 | 60 | 150 |\n| Kosten in Mio. Euro | 0 | 0,9 | 1,1 |\n\n1. Berechne für beide Strategien, wie viele Menschen weniger ohne Arbeit sind als ohne Strategie, und dann die Kosten je zusätzliche Person mit Arbeit.\n2. Vergleiche **Ziel und Wirkungsweise** beider Strategien. Erkläre getrennt, was sich für die Arbeitslosen und für die offenen Stellen im Badeort ändert. Nenne zu jeder Strategie **eine Nebenfolge**.\n3. Die Stadt meldet: „Wir haben für 110 Einstellungen einen Zuschuss gezahlt. Also haben 110 Menschen durch die Strategie Arbeit gefunden.“ Wo liegt der Denkfehler? Wie viele sind laut deiner Rechnung zusätzlich in Arbeit, und was bleibt über die 110 Einstellungen offen?\n4. Ändere eine Angabe über die Arbeitslosen oder den Badeort so, dass der Werkbus kaum noch hilft. Begründe das mit seiner Wirkungsweise."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e9c42eab-23af-5093-89f6-136f6e01db56",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Rechnung**\n- **Werkbus:** 300 − 210 = **90 Personen** weniger ohne Arbeit. 900.000 € : 90 = **10.000 € je zusätzliche Person**.\n- **Zuschuss:** 300 − 250 = **50 Personen** weniger. 1.100.000 € : 50 = **22.000 € je zusätzliche Person**.\n\n**2. Ziel und Wirkungsweise**\n- **Werkbus:** Er soll Arbeitslose zu Stellen bringen, die es schon gibt und zu denen ihre Ausbildung passt. Er beseitigt ein räumliches Hindernis (regionales Ungleichgewicht). Es sind 90 weniger ohne Arbeit, und im Badeort sinken die offenen Stellen auch um 90 (150 → 60).\n  Nebenfolge: Die Pendler sind täglich etwa zwei Stunden unterwegs. Außerdem könnten den Hotels in der Stadt die Fachkräfte fehlen, falls sie wieder öffnen.\n- **Zuschuss:** Er soll in der Stadt zusätzliche Einstellungen auslösen, indem Arbeit für die Betriebe billiger wird. Es sind 50 weniger ohne Arbeit, aber im Badeort bleiben alle 150 Stellen offen.\n  Nebenfolge: Verdrängung, also dass andere Bewerber ohne Zuschuss leer ausgehen. Weil es „irgendeine Arbeit“ sein darf, könnten die Fachkräfte auch ihre Qualifikation nach und nach verlieren.\n\n**3. Denkfehler**\nDie Stadt setzt geförderte Einstellungen mit zusätzlichen gleich. Verglichen mit „ohne Strategie“ sind nur **50** Personen zusätzlich in Arbeit. Zwischen 110 und 50 liegen 60. Ein Teil davon wäre vielleicht sowieso eingestellt worden (Mitnahme), und auch eine Verdrängung kann die Bilanz drücken. Vielleicht sind auch manche schon wieder arbeitslos. Wie sich die 60 aufteilen, kann man aus den Zahlen nicht erkennen. Offen ist auch, ob die Stellen ohne Zuschuss bestehen bleiben.\n\nJe geförderte Einstellung wären es nur 10.000 € (1,1 Mio. : 110), je zusätzliche Person aber 22.000 €.\n\n**4. Geänderte Angabe**\nDie Hotels im Badeort suchen die Leute nur für den **Spätdienst bis 23 Uhr**, der Bus fährt aber schon am frühen Abend zurück. Der Werkbus wirkt nur dadurch, dass er den Weg zur Arbeit möglich macht. Passt er nicht zu den Arbeitszeiten, bleibt das Hindernis bestehen, und es würden kaum Stellen besetzt.",
+   "coach": [
+    "**Sehr gut.** Nach meiner Einschätzung beherrschst du auch dieses Lernziel, und es ist als gemeistert gespeichert.\n\n- **Rechnung:** Beides stimmt, 10.000 € beim Werkbus und 22.000 € beim Zuschuss, jeweils je zusätzliche Person.\n- **Wirkungsweise:** Du hast erklärt, warum nur der Werkbus auch die Stellen im Badeort besetzt.\n- **Denkfehler:** Du trennst geförderte von zusätzlichen Einstellungen und sagst, dass sich die Differenz von 60 nicht aufschlüsseln lässt.\n- **Gegenfall:** Dein Spätdienst zeigt, dass der Bus nur hilft, wenn er zu den Arbeitszeiten passt.\n\n**Eine Feinheit zur Verdrängung:** Die Tabelle zählt nur Hotelfachkräfte. Verdrängt eine geförderte Fachkraft jemanden außerhalb dieser Gruppe, taucht das in den 50 gar nicht auf. Die gesamte Wirkung auf die Arbeitslosigkeit in der Stadt könnte dann noch kleiner sein.\n\nAls Nächstes kommt die **Prüfungsaufgabe zu dieser Einheit**: „Ein Werk schließt: Was hilft den Menschen in Rautal?“. Du bearbeitest sie selbstständig, ohne Hilfen, und gibst sie einmal vollständig ab.\n\n**Wollen wir damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e9c42eab-23af-5093-89f6-136f6e01db56",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e9c42eab-23af-5093-89f6-136f6e01db56",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Werk schließt: Was hilft den Menschen in Rautal?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie einmal vollständig ab. Vorher gebe ich keine Hinweise und kommentiere keine Teilantworten.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. In der Modellregion Rautal schließt ein Werk für Faxgeräte für immer. Vier Gruppen suchen nun Arbeit. Drei davon stehen in Material 1, die vierte in Material 4.\n\n### Material 1: Drei Gruppen\n\n| Gruppe | Lage |\n|---|---|\n| Elektronik, 60 Personen | In Rautal gab es Stellen für ihren Beruf nur im Werk. In Hafenstadt, 200 Kilometer entfernt, sind seit Jahren 80 Stellen frei, die genau zu ihrem Abschluss passen. |\n| Buchhaltung, 20 Personen | Sie suchen seit zwei Wochen. In Rautal sind 30 Stellen frei, die zu ihrem Abschluss passen. Die Betriebe haben sie bisher nur der Arbeitsagentur gemeldet. |\n| Transport, 50 Personen | Sie haben alle Führerscheine, die Speditionen verlangen. Seit einem Jahr kaufen Haushalte und Betriebe im ganzen Land weniger. In fast allen Branchen gibt es weniger offene Stellen. Speditionen stellen kaum jemanden ein. |\n\nMögliche Maßnahmen: Arbeitslosengeld, Vermittlung, Umzugshilfe, Umschulung, zusätzliche Aufträge des Staates an Betriebe.\n\n### Material 2: Zwei Kurse\n\nBeide Kurse dauerten sechs Monate. Gezählt wurde 18 Monate nach dem Start.\n\n| Kurs | Teilnehmende mit Arbeit | Vergleichsgruppe mit Arbeit |\n|---|---|---|\n| Lager | 80 von 100 | 72 von 100 |\n| Pflegehilfe | 75 von 150 | 48 von 150 |\n\nBeim Kurs Lager wählte der Anbieter die Teilnehmenden nach Gesprächen aus. Die Vergleichsgruppe bestand aus Arbeitslosen, die sich nicht beworben hatten. Beim Kurs Pflegehilfe gab es 300 Bewerbungen für 150 Plätze. Das Los entschied. Wer keinen Platz bekam, gehörte zur Vergleichsgruppe.\n\nEin Mitglied des Regionalrats sagt: „Beim Kurs Lager haben 80 % Arbeit, beim Kurs Pflegehilfe nur 50 %. Also wirkt der Kurs Lager besser.“\n\n### Material 3: Zwei alte Programme\n\nVon zwei früheren Programmen sind nur Zahlen erhalten. Eines war eine Vermittlung, das andere eine Umschulung, die zwei Jahre dauerte. In beiden Programmen entschied das Los, wer teilnahm und wer zur Vergleichsgruppe gehörte. Die Tabelle zeigt den Anteil der Personen mit Arbeit in Prozent.\n\n| Monate nach dem Start | X: Teilnehmende | X: Vergleichsgruppe | Y: Teilnehmende | Y: Vergleichsgruppe |\n|---|---|---|---|---|\n| 3 | 60 | 30 | 2 | 10 |\n| 12 | 85 | 75 | 5 | 25 |\n| 36 | 90 | 90 | 70 | 40 |\n\nAm Rand steht eine Notiz: „Bei X haben am Ende beide Gruppen gleich oft Arbeit. X war also nutzlos.“\n\n### Material 4: Montagekräfte und Bahntechnik\n\nDie vierte Gruppe sind 100 Montagekräfte. Was sie im Werk gelernt haben, braucht kein anderer Betrieb. Zugleich sind in der Bahntechnik in Rautal 100 Stellen frei. Sie verlangen einen Abschluss, den die Montagekräfte nicht haben. Das Geld reicht nur für eine Strategie.\n\n- **Umschulen:** 80 Montagekräfte lernen zwei Jahre lang Bahntechnik. Nicht alle halten bis zum Abschluss durch.\n- **Anwerben:** Rautal wirbt in anderen Ländern um fertig ausgebildete Fachkräfte. Die Region bezahlt Sprachkurse und die Anerkennung der Abschlüsse. Die ersten fangen nach einem halben Jahr an. Einige ziehen später weiter.\n\nIn allen drei Szenarien gibt es gleich viele Stellen in der Bahntechnik, offene und besetzte zusammen.\n\n| 3 Jahre nach dem Start | ohne Strategie | Umschulen | Anwerben |\n|---|---|---|---|\n| Montagekräfte ohne Arbeit | 70 | 25 | 70 |\n| offene Stellen in der Bahntechnik | 100 | 55 | 30 |\n| Kosten in Millionen Euro | 0 | 2,7 | 1,4 |\n\n---\n\n### Aufgaben\n\n**A.** Welche Form der Arbeitslosigkeit erklärt am besten, warum jede Gruppe aus Material 1 derzeit schwer eine neue Stelle findet? Begründe jede Zuordnung mit einer Angabe aus dem Material. Wähle für Elektronik und Transport aus der Liste je eine Maßnahme, die an der Ursache ansetzt, und erkläre, wie sie wirkt. Für die Gruppe Buchhaltung liegen zwei Vorschläge vor: Arbeitslosengeld während der Suche oder Vermittlung. Vergleiche beide: Welcher Vorschlag ist passiv und welcher aktiv, was leistet jeder, und welcher setzt an der Ursache an?\n\n**B.** Berechne für beide Kurse aus Material 2 den Abstand zwischen Teilnehmenden und Vergleichsgruppe in Prozentpunkten. Beurteile die Behauptung des Ratsmitglieds und erkläre dabei, was die Vergleichsgruppen zeigen. Beurteile dann, bei welchem Kurs die Daten eine Wirkung besser belegen. Begründe das mit der Art, wie die Gruppen entstanden sind.\n\n**C.** Welche Zuordnung von Vermittlung und Umschulung zu X und Y passt am besten zu den Zahlen in Material 3? Beschreibe für jedes Programm, wie sich der Abstand zur Vergleichsgruppe von einem Zeitpunkt zum nächsten verändert. Erkläre, wie die jeweilige Maßnahme diesen Verlauf erklären könnte. Beurteile außerdem kurz die Notiz und belege dein Urteil mit zwei Zahlen aus der Tabelle.\n\n**D.** Vergleiche die beiden Strategien aus Material 4 nach Ziel, Wirkungsweise, Kosten und Nebenfolgen. Berechne dafür für beide die Kosten je zusätzlich besetzter Stelle in der Bahntechnik und nenne zu jeder Strategie eine mögliche Nebenfolge. Erkläre getrennt, was jede Strategie gegenüber „ohne Strategie“ für die Montagekräfte und was sie für die offenen Stellen verändert. Entscheide dann, welche Strategie Rautal wählen soll. Wäge dafür zwei Gründe ab, die für verschiedene Strategien sprechen, und begründe, welcher schwerer wiegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "74c2c2b1-367d-5203-9935-cabe6bcfae57",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "74c2c2b1-367d-5203-9935-cabe6bcfae57",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "74c2c2b1-367d-5203-9935-cabe6bcfae57",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Formen und Maßnahmen**\n\n**Elektronik (60): regionale Arbeitslosigkeit** (eine Form der strukturellen)\n- Beleg: In Rautal gab es Stellen nur im Werk. In Hafenstadt, 200 km entfernt, sind 80 passende Stellen frei. Die Qualifikation passt also, nur der Ort nicht.\n- Maßnahme: **Umzugshilfe.** Sie senkt das Hindernis der Umzugskosten, sodass die Leute die freien Stellen annehmen können. Das wirkt nur, wenn sie auch umziehen wollen und können.\n\n**Buchhaltung (20): friktionelle Arbeitslosigkeit** (Sucharbeitslosigkeit)\n- Beleg: Sie suchen erst seit zwei Wochen, es gibt 30 passende Stellen in Rautal, die aber nur der Arbeitsagentur gemeldet sind.\n- **Arbeitslosengeld** ist passiv: Es sichert während der Suche das Einkommen, bringt aber niemanden an eine Stelle.\n- **Vermittlung** ist aktiv: Sie gibt die Information über die Stellen an die Suchenden weiter und bringt beide Seiten zusammen.\n- An der Ursache (fehlende Information) setzt nur die Vermittlung an.\n\n**Transport (50): konjunkturelle Arbeitslosigkeit**\n- Beleg: Im ganzen Land wird seit einem Jahr weniger gekauft, fast alle Branchen haben weniger offene Stellen. Die Führerscheine sind vorhanden.\n- Maßnahme: **zusätzliche Aufträge des Staates.** Sie erhöhen die Nachfrage. Die Betriebe produzieren mehr, es muss mehr transportiert werden, und die Speditionen stellen wieder ein. Das setzt voraus, dass die Aufträge auch Transporte auslösen.\n\n**B. Die zwei Kurse**\n\n- Lager: 80 % − 72 % = **8 Prozentpunkte**\n- Pflegehilfe: 75/150 = 50 %, 48/150 = 32 %, also **18 Prozentpunkte**\n\nDie Behauptung ist falsch. Sie vergleicht nur die Teilnehmenden und übersieht, wie viele auch ohne Kurs Arbeit gehabt hätten. Beim Lagerkurs haben auch ohne Kurs schon 72 % Arbeit, beim Pflegekurs nur 32 %. Die Gruppen haben offenbar sehr unterschiedliche Ausgangschancen.\n\nDie Wirkung ist beim **Pflegekurs** besser belegt. Das Los entschied, und alle hatten sich beworben. Die beiden Gruppen unterscheiden sich daher im Schnitt nur zufällig, und der Abstand lässt sich dem Kurs zurechnen. Beim Lagerkurs hat der Anbieter ausgewählt, und die Vergleichsgruppe hatte sich gar nicht beworben. Die Teilnehmenden waren vielleicht motivierter oder geeigneter. Ein Teil der 8 Punkte oder sogar alle können daher kommen (Selektionsverzerrung).\n\n**C. Die alten Programme**\n\n**X ist die Vermittlung, Y die Umschulung.**\n\nAbstände (Teilnehmende minus Vergleichsgruppe):\n\n| Monate | X | Y |\n|---|---|---|\n| 3 | +30 | −8 |\n| 12 | +10 | −20 |\n| 36 | 0 | +30 |\n\n- **X:** Der Vorsprung ist früh groß, schrumpft von 30 auf 10 und dann auf 0. Vermittlung wirkt schnell, weil Leute früher eine Stelle finden. Die Vergleichsgruppe findet ihre Stellen später selbst und holt auf.\n- **Y:** Der Rückstand wächst erst von 8 auf 20 Punkte, dann wird daraus ein Vorsprung von 30. Während der zwei Jahre Umschulung suchen die Teilnehmenden kaum oder nehmen keine Stelle an (Einbindungseffekt). Nach dem Abschluss haben sie eine neue Qualifikation, die bessere Chancen bringt.\n- **Notiz:** Sie ist falsch, weil sie nur das Ende betrachtet. Nach 3 Monaten hatten 60 % statt 30 % Arbeit. X hat also den Menschen früher Arbeit verschafft und damit Zeit ohne Einkommen verkürzt.\n\n**D. Umschulen oder Anwerben**\n\n**Ziel und Wirkungsweise**\n- Umschulen soll die vorhandenen Montagekräfte für die freien Stellen qualifizieren. Es verändert also die Qualifikation der Arbeitslosen.\n- Anwerben soll die Stellen schnell besetzen. Es holt zusätzliche, fertig ausgebildete Fachkräfte in die Region.\n\n**Wirkung gegenüber ohne Strategie (nach 3 Jahren)**\n\n| | Umschulen | Anwerben |\n|---|---|---|\n| Montagekräfte ohne Arbeit | 70 → 25, also 45 weniger | 70 → 70, keine Änderung |\n| offene Stellen | 100 → 55, also 45 zusätzlich besetzt | 100 → 30, also 70 zusätzlich besetzt |\n| Kosten je zusätzlich besetzter Stelle | 2,7 Mio. € : 45 = **60.000 €** | 1,4 Mio. € : 70 = **20.000 €** |\n\nProbe: 45 · 60.000 = 2,7 Mio. und 70 · 20.000 = 1,4 Mio.\n\n**Nebenfolgen**\n- Umschulen: Die Teilnehmenden fallen zwei Jahre für andere Jobs aus, und die Stellen bleiben so lange offen. Wer abbricht, hat Zeit verloren.\n- Anwerben: In den Herkunftsländern können die Fachkräfte fehlen. In Rautal kann auch der Wohnraum knapper werden.\n\n**Entscheidung: Umschulen**\n- Für das Anwerben spricht, dass es schneller und billiger ist und 25 Stellen mehr besetzt. Das hilft den Bahntechnikbetrieben.\n- Für das Umschulen spricht, dass 45 Montagekräfte weniger ohne Arbeit sind.\n\nDen zweiten Grund gewichte ich höher. Die Fähigkeiten aus dem Werk braucht sonst niemand, ohne neue Qualifikation bleiben diese Menschen also wahrscheinlich lange arbeitslos. Das Anwerben ändert für sie nichts. Dafür nehme ich die Mehrkosten von 1,3 Mio. € und die 25 weniger besetzten Stellen in Kauf.\n\nMein Urteil hängt davon ab, dass genug Montagekräfte geeignet sind und durchhalten. Wenn die Betriebe ohne schnelle Besetzung Aufträge verlieren oder abwandern würden, spräche mehr für das Anwerben. Darüber sagt das Material nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Nach meiner Einschätzung beherrschst du auch dieses Ziel, und es ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Drei Gruppen | 3/3 | Alle Formen sind richtig und aus dem Material belegt, die Maßnahmen setzen an der Ursache an. Gut ist die Bedingung, dass die staatlichen Aufträge auch Transporte auslösen müssen. |\n| **B** Zwei Kurse | 3/3 | 8 und 18 Prozentpunkte stimmen. Du begründest mit der Auswahl gegen dem Los, warum die höhere Quote nicht die stärkere Wirkung belegt. |\n| **C** Alte Programme | 3/3 | Du erklärst beide Verläufe und widerlegst die Notiz mit 60 % gegenüber 30 %. |\n| **D** Zwei Strategien | 3/3 | 60.000 € und 20.000 € stimmen. Du wägst zwei gegenläufige Gründe ab und sagst, wovon dein Urteil abhängt. |\n\n**Kleine Feinheiten ohne Punktabzug:**\n- **Zu B:** Auch beim Losverfahren können sich die Gruppen zufällig unterscheiden. Du hast das mit „im Schnitt nur zufällig“ richtig angedeutet. Der Abstand spricht für eine Kurswirkung, misst sie aber nicht exakt.\n- **Zu C:** Sicher zeigt die Tabelle, dass mit X früher mehr Menschen Arbeit hatten. Dass dadurch die Zeit ohne Einkommen kürzer war, geht etwas weiter, denn Arbeitslose können zum Beispiel Arbeitslosengeld bekommen.\n\n**Zur Musterlösung:** Sie kommt bei C und D zum selben Ergebnis wie du. Bei D lässt sie auch „Anwerben“ gelten, wenn man die dringenden Arbeiten an der Bahn höher gewichtet. Es kommt also auf die begründete Abwägung an.\n\nDamit hast du die Prüfungsaufgabe dieser Einheit geschafft. Als Nächstes ist „Wirtschaftliche Informationen gezielt recherchieren“ vorgeschlagen.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "74c2c2b1-367d-5203-9935-cabe6bcfae57",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "74c2c2b1-367d-5203-9935-cabe6bcfae57",
+      "expectedStateVersion": 49,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "74c2c2b1-367d-5203-9935-cabe6bcfae57",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 19.4
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Bevor wir ins nächste Thema einsteigen: Aus dieser Einheit sind **3 Karteikarten fällig**.\n\n**Möchtest du zuerst die Karten üben, oder direkt mit „Wirtschaftliche Informationen gezielt recherchieren“ anfangen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 51
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 3,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.7
+   }
+  }
+ ]
+}

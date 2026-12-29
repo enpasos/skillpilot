@@ -1,0 +1,1053 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "8a6a2703-aec6-581f-ac73-7d4e635e1846",
+ "label": "markets-planning-and-social-protection",
+ "title": "Markt, Plan und sozialer Ausgleich",
+ "taskId": "0ce4353d-8dd7-54ac-94ac-168d131d4c88",
+ "contentSha256": "sha256:c972eb987fa33179b0afb5ec7fdeec5767a2df6ac856f0e40fbef4b08be961cf",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 178,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/manual/walk-manual-transcript-178.json",
+   "finalSha256": "sha256:4288e3423478aa176271333e0562c07c11bb74b5fd44c7e37edbcf8c306504fe",
+   "sha256": "sha256:e16f12bcdee84b899af3588e27735bf3cb9cdd220443fe97dc8fc6312172fb43",
+   "bytes": 708864,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 9,
+   "firstGoalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 8
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+     "completed": true,
+     "turn": 11,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "df0cde14-c2b0-5f41-b4f4-0f83eabb8572",
+     "completed": true,
+     "turn": 17,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 14,
+   "conversation": 3,
+   "stoppedAtGoalId": "df0cde14-c2b0-5f41-b4f4-0f83eabb8572",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 15,
+   "newLearningSession": true,
+   "resumedAtGoalId": "df0cde14-c2b0-5f41-b4f4-0f83eabb8572",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0ce4353d-8dd7-54ac-94ac-168d131d4c88",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5e0f5ab1e24a0225728f57d12bdfaa277ebf4f8b31e100e95d3b3adf5ccfdcf5",
+    "rubricRevision": "sha256:abd42bae26e51574ddcccb5b23aad488b8379c31ca2130ac0bdbf708598d5de1",
+    "fingerprint": "sha256:cb797cd97d1f5b178ad6e841fd4bfdeea2be7b1b98feda0abd330f3620730baa",
+    "passedAt": "2026-12-28T21:20:22.464650Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 18,
+   "taskCoverage": 1,
+   "handedInTurn": 19,
+   "evaluatedInTurn": 19,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 19,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 19,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5e0f5ab1e24a0225728f57d12bdfaa277ebf4f8b31e100e95d3b3adf5ccfdcf5",
+    "rubricRevision": "sha256:abd42bae26e51574ddcccb5b23aad488b8379c31ca2130ac0bdbf708598d5de1",
+    "fingerprint": "sha256:cb797cd97d1f5b178ad6e841fd4bfdeea2be7b1b98feda0abd330f3620730baa",
+    "passedAt": "2026-12-28T21:20:22.464650Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+   "toTitle": "Steuern und Ausgaben des Staates ordnen",
+   "to": {
+    "block": "how-the-government-raises-money",
+    "unitId": "5d2cff83-fb2e-5ea8-94a0-071d8f0bd1c1"
+   },
+   "turn": 20,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 8,
+   "goalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 13,
+   "goalId": "df0cde14-c2b0-5f41-b4f4-0f83eabb8572",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 18,
+   "goalId": "0ce4353d-8dd7-54ac-94ac-168d131d4c88",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 20,
+   "goalId": "151a8446-74f1-5386-8b25-979523e8d693",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:17:50.371Z",
+   "endedAt": "2026-12-28T21:18:52.194Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:18:52.809Z",
+   "endedAt": "2026-12-28T21:20:39.067Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "97da8bdd-2ee0-5339-a582-b3bffb4aa98f": "Markt- und Planwirtschaft vergleichen",
+  "df0cde14-c2b0-5f41-b4f4-0f83eabb8572": "Grundprinzipien der Sozialen Marktwirtschaft erklären",
+  "0ce4353d-8dd7-54ac-94ac-168d131d4c88": "Kleine Wohnungen gesucht: Drei Modellländer",
+  "151a8446-74f1-5386-8b25-979523e8d693": "Steuern und Ausgaben des Staates ordnen",
+  "d36f51d7-de24-5498-952d-4fa4f053340d": "Sozialversicherung und Solidarprinzip erklären",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik"
+ },
+ "cost": {
+  "coachUsd": 0.6526,
+  "learnerUsd": 0.104,
+  "totalUsd": 0.7566
+ },
+ "startedAt": "2026-12-28T21:17:50.371Z",
+ "finishedAt": "2026-12-28T21:20:39.067Z",
+ "transcript": [
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Markt- und Planwirtschaft vergleichen**\n\nHannas Bäckerei backt jeden Tag 400 Brötchen und verkauft sie für 0,50 €. Dann ziehen viele Menschen in die Stadt, und zum alten Preis wollen die Kunden nun 500 Brötchen. Es fehlen also 100 Stück.\n\n**Wer entscheidet jetzt, ob mehr gebacken wird?** Das hängt von der **Wirtschaftsordnung** ab, also von den Grundregeln, nach denen ein Land wirtschaftet. Heute vergleichst du zwei davon anhand von vier Fragen: Wem gehören die Betriebe? Wer plant? Wie entsteht der Preis? Was spornt an?\n\n**Deine erste Idee:** Was passiert mit den 100 fehlenden Brötchen,\n1. wenn die Bäckerei Hanna selbst gehört und sie frei entscheiden darf,\n2. wenn sie dem Staat gehört und eine Behörde Menge und Preis für ein Jahr festgelegt hat?\n\nEine Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 13
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d36f51d7-de24-5498-952d-4fa4f053340d"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Markt- und Planwirtschaft vergleichen\n\nEs geht um die Frage: **Wer entscheidet eigentlich, was hergestellt wird?** Du vergleichst beide Ordnungen nach **Eigentum, Planung, Preisbildung und Anreizen**.\n\nEin Beispiel zum Einstieg (Zahlen erfunden):\n\n> Hannas Bäckerei backt jeden Tag 400 Brötchen und verkauft sie für 0,50 € das Stück. Dann ziehen viele Menschen in die Stadt, und zu diesem Preis wollen die Kunden nun 500 Brötchen.\n\n**Was glaubst du: Wer entscheidet, ob mehr gebacken wird, wenn die Bäckerei Hanna selbst gehört? Und wer, wenn sie dem Staat gehört und eine Behörde den Plan macht? Warum würde in den beiden Fällen mehr gebacken, oder eben nicht?**\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Und falls du hier schon Aufgaben gelöst hast, sag mir kurz, welche."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d36f51d7-de24-5498-952d-4fa4f053340d"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d36f51d7-de24-5498-952d-4fa4f053340d"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Gehört die Bäckerei Hanna, entscheidet sie selbst und backt wahrscheinlich mehr, weil sie mit mehr verkauften Brötchen mehr Gewinn machen kann (oder sie erhöht den Preis). Gehört sie dem Staat, entscheidet die Behörde nach Plan, und es wird erst mehr gebacken, wenn der Plan geändert wird, weil die Bäckerei selbst nichts davon hat.",
+   "coach": [
+    "Das ist ein guter Start. Du hast richtig erkannt, **wer** jeweils entscheidet, und auch den Grund: Hanna hat selbst etwas vom Mehrbacken, nämlich Gewinn. Das lohnt sich aber nur, solange der Preis über ihren Kosten je Brötchen liegt.\n\nZwei Dinge gehören noch zusammen: Mehr backen und den Preis erhöhen ist kein Entweder-oder. Wenn Brötchen knapp sind, kann Hanna mehr verlangen, und der höhere Preis macht es noch lohnender, mehr zu backen. Schau in der nächsten Aufgabe außerdem genau auf alle vier Merkmale, also auch auf Eigentum und Preisbildung.\n\nJetzt probierst du es selbst an einem neuen Fall:\n\n### Weite Jeans in zwei Modellländern\n\nIn zwei Modellländern werden weite Jeans plötzlich beliebt. In Salda würden die Kunden bei 40 Euro je Jeans mehr als 10 000 weite Jeans kaufen. Enge Jeans will kaum noch jemand. Alle Angaben sind erfunden.\n\n**Rovia.** Die Jeansfabrik gehört der Familie Brandt. Sie verkauft in eigenen Läden. Bisher kostete jede Jeans dort 40 Euro. Nach dem Modewechsel steigt der Preis für weite Jeans auf 50 Euro. Der Preis für enge Jeans fällt auf 28 Euro. Die Herstellung kostet immer 30 Euro je Jeans.\n\n**Salda.** Die Jeansfabrik gehört dem Staat. Eine Behörde hat für dieses Jahr 50 000 enge und 10 000 weite Jeans vorgegeben. Jede Jeans kostet im Laden 40 Euro. Die Leitung bekommt eine Prämie, wenn sie den Plan erfüllt.\n\n**a)** Vergleiche beide Länder nach Eigentum, Planung, Preisbildung und Anreiz. Nenne für jedes Land die Wirtschaftsordnung und sag, wer entscheidet, welche Jeans genäht werden.\n\n**b)** Berechne für Rovia den Gewinn je Jeans vor und nach dem Modewechsel, für weite und für enge Jeans. Erkläre dann in zwei Schritten, warum die Fabrik mehr weite Jeans näht.\n\n**c)** Jetzt rückwärts: Im nächsten Jahr gibt die Behörde in Salda nur noch die Gesamtzahl von 60 000 Jeans vor. Die Fabrik erfüllt sie genau, näht aber fast nur kleine Größen. Für kleine Größen braucht sie weniger Stoff. Erschließe, welcher Anreiz dahintersteckt.\n\n**d)** Jemand sagt: „In Salda bleibt der Preis nach dem Modewechsel bei 40 Euro. Also hat dort niemand einen Nachteil.“ Finde den Denkfehler. Nenne auch, wer in Rovia einen Nachteil hat.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n\n| | Rovia | Salda |\n|---|---|---|\n| Eigentum | privat (Familie Brandt) | Staat |\n| Planung | die Fabrik plant selbst | eine Behörde plant zentral |\n| Preisbildung | Preise ändern sich mit Angebot und Nachfrage | Preis ist festgelegt (40 Euro), er ändert sich durch den Modewechsel nicht |\n| Anreiz | Gewinn | Prämie für die Planerfüllung |\n\nRovia ist eine Marktwirtschaft. Dort entscheidet die Familie Brandt, was genäht wird, sie richtet sich aber danach, was die Kunden kaufen wollen. Salda ist eine Planwirtschaft, dort entscheidet die Behörde.\n\n**b)** Gewinn je Jeans = Preis − Herstellungskosten\n\n- Vorher, weit und eng: 40 − 30 = 10 Euro\n- Nachher, weit: 50 − 30 = 20 Euro\n- Nachher, eng: 28 − 30 = −2 Euro, also 2 Euro Verlust\n\nWarum mehr weite Jeans:\n1. Weil mehr Leute weite Jeans wollen, steigt ihr Preis, und der für enge Jeans fällt.\n2. Dadurch bringt eine weite Jeans 20 Euro Gewinn, eine enge macht Verlust. Die Familie will Gewinn machen und näht deshalb mehr weite und weniger enge.\n\n**c)** Die Prämie gibt es für das Erfüllen der Zahl, egal welche Größen es sind. Kleine Größen brauchen weniger Stoff und wahrscheinlich auch weniger Zeit, so erreicht die Leitung die 60 000 leichter und bekommt ihre Prämie. Ob die Jeans den Leuten passen, spielt für die Prämie keine Rolle.\n\n**d)** Der Denkfehler: Ein gleicher Preis heißt nicht, dass man die Jeans auch bekommt. Es wollen mehr als 10 000 Leute weite Jeans, geplant sind aber nur 10 000. Manche gehen also leer aus oder müssen anstehen. Außerdem werden wahrscheinlich viele der 50 000 engen Jeans liegen bleiben, weil sie kaum noch jemand will. Das ist Verschwendung von Stoff und Arbeit.\n\nIn Rovia haben die Kunden einen Nachteil, die weite Jeans wollen, weil sie jetzt 50 statt 40 Euro zahlen. Wer sich das nicht leisten kann, bekommt keine. Die Fabrik macht außerdem bei engen Jeans Verlust.\n\nDas ist meine vollständige Antwort.",
+   "coach": [
+    "**Stark gelöst. Aus meiner Sicht beherrschst du „Markt- und Planwirtschaft vergleichen“, und das ist jetzt gespeichert.**\n\n- **a)** Alle vier Merkmale stimmen, ebenso die Zuordnung, wer entscheidet. Gut ist dein Zusatz, dass sich die Familie Brandt dabei nach den Kunden richtet.\n- **b)** Die Gewinne sind richtig berechnet (10 €, 20 € und −2 €), und die Kette von der Nachfrage über den Preis zum Gewinn ist schlüssig.\n- **c)** Du hast den Anreiz genau erschlossen: Belohnt wird die Stückzahl, nicht, ob die Jeans passen.\n- **d)** Du hast den Denkfehler erkannt: Ein fester Preis beseitigt den Mangel nicht. Auch die Nachteile in Rovia hast du richtig benannt.\n\nIn dieser Einheit ist noch **1 Lernkarte** fällig. Danach ginge es mit „Grundprinzipien der Sozialen Marktwirtschaft erklären“ weiter.\n\n**Möchtest du jetzt mit der Lernkarte weitermachen, oder hast du noch Fragen zu dieser Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "97da8bdd-2ee0-5339-a582-b3bffb4aa98f",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "df0cde14-c2b0-5f41-b4f4-0f83eabb8572"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 7.7
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die fällige Lernkarte ist bereit. Bearbeite und bewerte sie bitte direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**, dann geht es mit den **Grundprinzipien der Sozialen Marktwirtschaft** weiter. Falls bei dir keine Kartenansicht erscheint, sag mir kurz Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-j10",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Grundprinzipien der Sozialen Marktwirtschaft erklären\n\nDu kennst jetzt zwei reine Modelle. In Deutschland gilt die **Soziale Marktwirtschaft**. Sie verbindet freie Entscheidungen auf dem Markt mit Schutz für die Menschen. Die spannende Frage ist: **Was überlässt der Staat dem Markt, und wo greift er ein?**\n\nStell dir vor, Hannas Bäckerei steht in Deutschland (Fälle erfunden):\n\n1. Hanna will morgen 50 Brötchen mehr backen.\n2. Hanna und die zwei anderen Bäckereien der Stadt wollen gemeinsam 0,80 € je Brötchen verlangen.\n3. Eine Bäckerei schließt, und ihr Bäcker Ole verliert seine Arbeit.\n4. Kims Geld reicht nicht für Essen und Kleidung.\n\n**Was glaubst du: Wo hält sich der Staat heraus, und wo greift er ein? Und wozu?**\n\nEine erste Vermutung reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "df0cde14-c2b0-5f41-b4f4-0f83eabb8572"
+       ],
+       "offered": 11
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "df0cde14-c2b0-5f41-b4f4-0f83eabb8572",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df0cde14-c2b0-5f41-b4f4-0f83eabb8572",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d36f51d7-de24-5498-952d-4fa4f053340d"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df0cde14-c2b0-5f41-b4f4-0f83eabb8572",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. „Markt- und Planwirtschaft vergleichen“ ist gespeichert. Bei der Sozialen Marktwirtschaft steigst du beim nächsten Mal einfach wieder ein.\n\nFalls dein Zugang dann abgelaufen ist (er gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) erneut „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df0cde14-c2b0-5f41-b4f4-0f83eabb8572",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grundprinzipien der Sozialen Marktwirtschaft erklären\n\nDu hast schon Markt- und Planwirtschaft verglichen. Jetzt geht es darum, wie Deutschland freie Entscheidungen am Markt mit Schutz für die Menschen verbindet.\n\nStell dir vor, Hanna führt hier eine Bäckerei:\n\n- Jeden Morgen überlegt sie, wie viele Brötchen sie backt und was sie kosten sollen.\n- Zwei andere Bäckereien in der Stadt schlagen ihr vor: „Wir verlangen ab jetzt alle 0,80 Euro pro Brötchen.“\n- Ihr Bäcker Ole könnte krank oder arbeitslos werden.\n\n**Was meinst du: Wo darf Hanna selbst entscheiden, und wo mischt sich der Staat ein, und wozu?**\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir zuerst am Beispiel. Und falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df0cde14-c2b0-5f41-b4f4-0f83eabb8572",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d36f51d7-de24-5498-952d-4fa4f053340d"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df0cde14-c2b0-5f41-b4f4-0f83eabb8572",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Hanna darf selbst entscheiden, wie viele Brötchen sie backt und was sie kosten, aber die Preisabsprache mit den anderen Bäckereien verbietet der Staat, damit der Wettbewerb bleibt. Und falls Ole krank oder arbeitslos wird, sorgt der Staat über die Sozialversicherung dafür, dass er trotzdem abgesichert ist.",
+   "coach": [
+    "Das passt. Du hast drei Dinge richtig getrennt:\n\n- **Markt wirken lassen:** Hanna entscheidet selbst über Menge und Preis.\n- **Regeln geben:** Die Preisabsprache ist verboten. Dein Grund stimmt: Sonst könnten Kunden nicht mehr zu einer günstigeren Bäckerei wechseln.\n- **Sozial absichern:** Bei Krankheit oder Arbeitslosigkeit ist Ole geschützt. Genauer gesagt zahlt er dafür Beiträge in die Versicherung ein, und sie hilft, wenn die Voraussetzungen erfüllt sind.\n\nDazu kommt ein viertes Prinzip, der **soziale Ausgleich**: Der Staat unterstützt Menschen mit wenig Einkommen, und zwar vor allem aus Steuern statt aus einer Versicherung.\n\nProbier das jetzt an einem neuen Fall aus.\n\n### Essen auf zwei Rädern\n\nIn Modellstadt gilt die Soziale Marktwirtschaft. Mehrere Lieferdienste bringen Essen mit dem Fahrrad. Alle Betriebe und Fälle sind erfunden.\n\n- **Abendlieferung:** Der Dienst Flitzgabel liefert nun auch nach 22 Uhr, weil viele Kunden das wünschen. Er entscheidet das selbst.\n- **Arbeitszeit:** Ein Gesetz begrenzt, wie viele Stunden am Tag jemand für einen Betrieb arbeiten darf.\n- **Sturz:** Ein Fahrer bricht sich bei der Arbeit den Arm. Eine Versicherung, die es für alle Beschäftigten gibt, bezahlt die Behandlung.\n- **Klassenfahrt:** Eine Familie hat wenig Einkommen. Die Stadt bezahlt dem Kind aus Steuern die Klassenfahrt.\n\n**a)** Ordne jeden Vorgang einem der vier Grundprinzipien der Sozialen Marktwirtschaft zu. Begründe jeweils in einem Satz.\n\n**b)** Die beiden größten Dienste vereinbaren: Einer liefert nur noch im Norden der Stadt, der andere nur noch im Süden. Erkläre in zwei Schritten, wem das schadet. Sag, was der Staat hier tun soll und warum.\n\n**c)** Dem Dienst Tellerblitz laufen die Kunden weg. Sein Chef sagt: „Die Marktwirtschaft ist sozial. Also muss der Staat meinen Betrieb retten.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Erfinde eine Maßnahme für die Lieferdienste, die nicht mehr zur Sozialen Marktwirtschaft passt. Begründe, warum sie nicht passt.\n\nSchreib in deinen eigenen Worten. Du kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df0cde14-c2b0-5f41-b4f4-0f83eabb8572",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Abendlieferung: Markt wirken lassen.** Flitzgabel entscheidet selbst, wann geliefert wird, und reagiert damit auf die Nachfrage der Kunden.\n- **Arbeitszeit: Regeln geben.** Der Staat setzt per Gesetz eine Grenze, an die sich alle Betriebe halten müssen, damit Beschäftigte nicht überlastet werden.\n- **Sturz: sozial absichern.** Eine Versicherung für alle Beschäftigten zahlt, wenn jemandem bei der Arbeit etwas passiert (Unfallversicherung).\n- **Klassenfahrt: sozialer Ausgleich.** Die Familie hat wenig Einkommen und wird aus Steuern unterstützt, ohne dass es eine Versicherung dafür ist.\n\n**b)**\n1. Die Dienste teilen sich die Stadt auf und machen sich dadurch keine Konkurrenz mehr. Im Norden und im Süden kann man dann nicht mehr zwischen den beiden großen wechseln.\n2. Ohne diesen Druck können sie höhere Preise verlangen oder schlechter liefern. Das schadet vor allem den Kunden, vielleicht auch den Fahrern, weil sie weniger Auswahl beim Arbeitgeber haben.\n\nDer Staat sollte die Absprache verbieten und eventuell eine Strafe verhängen, damit der Wettbewerb wieder funktioniert. Das gilt auch, wenn es noch kleinere Dienste gibt, weil die beiden größten einen großen Teil des Marktes haben.\n\n**c)** Der Denkfehler ist, dass „sozial“ so verstanden wird, als ob der Staat jeden Betrieb retten muss. Gemeint ist aber, dass Menschen abgesichert werden. Wenn Tellerblitz Kunden verliert, weil andere besser oder billiger sind, gehört das zum Wettbewerb. Die Beschäftigten wären trotzdem geschützt, z. B. durch die Arbeitslosenversicherung, falls sie die Voraussetzungen erfüllen.\n\n**d)** Meine Maßnahme: Die Stadt legt fest, dass alle Lieferdienste genau 4 Euro pro Lieferung verlangen müssen und jeder nur 100 Bestellungen am Tag annehmen darf. Das passt nicht, weil dann der Staat Preis und Menge plant, wie in der Planwirtschaft. Die Betriebe könnten nicht mehr selbst entscheiden, und es gäbe keinen Anreiz mehr, günstiger oder besser zu sein.",
+   "coach": [
+    "Sehr gut gelöst. **Nach meiner Einschätzung beherrschst du „Grundprinzipien der Sozialen Marktwirtschaft erklären“, und das ist jetzt gespeichert.**\n\n- **a)** Alle vier Zuordnungen stimmen und sind am Fall begründet. Du hast auch die Versicherung vom Ausgleich aus Steuern unterschieden.\n- **b)** Die Kette stimmt: Die Aufteilung nimmt den Wettbewerb weg, und das ermöglicht höhere Preise oder schlechteren Service.\n- **c)** Genau der Kern: Geschützt werden Menschen, nicht Betriebe.\n- **d)** Dein Beispiel passt, weil die Stadt Preis **und** Menge vorschreibt und damit in diesem Bereich die Entscheidungen am Markt ersetzt.\n\nEine kleine Ergänzung zu a): In die gesetzliche Unfallversicherung zahlt in Deutschland der Arbeitgeber die Beiträge, nicht der Beschäftigte.\n\nAls Nächstes käme die Prüfungsaufgabe **„Kleine Wohnungen gesucht: Drei Modellländer“**, die diese Lerneinheit abschließt. Du bearbeitest sie allein und gibst sie einmal vollständig ab, ohne Hilfen zwischendurch.\n\n**Ist es okay, wenn wir damit weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "df0cde14-c2b0-5f41-b4f4-0f83eabb8572",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "df0cde14-c2b0-5f41-b4f4-0f83eabb8572",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0ce4353d-8dd7-54ac-94ac-168d131d4c88"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kleine Wohnungen gesucht: Drei Modellländer\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile (A bis D) allein und gib sie **einmal vollständig** ab. Vorher prüfe oder bespreche ich nichts davon.\n\n---\n\n*Alle Länder, Zahlen und Aussagen sind erfunden.*\n\n## Material: Ardia und Belmar\n\nIn je einer Stadt in Ardia und in Belmar eröffnet eine Hochschule. Viele junge Menschen ziehen zu. In beiden Städten würden danach bei \\(400\\) Euro Miete \\(1\\,400\\) Haushalte eine kleine Wohnung mieten.\n\n| Kleine Wohnungen | vor der Eröffnung | nach einem Jahr | nach drei Jahren |\n|---|---|---|---|\n| Ardia: Monatsmiete in Euro | \\(400\\) | \\(400\\) | \\(400\\) |\n| Ardia: gesucht | \\(1\\,000\\) | \\(1\\,400\\) | \\(1\\,400\\) |\n| Ardia: angeboten | \\(1\\,000\\) | \\(1\\,000\\) | \\(1\\,000\\) |\n| Belmar: Monatsmiete in Euro | \\(400\\) | \\(560\\) | \\(460\\) |\n| Belmar: gesucht | \\(1\\,000\\) | \\(1\\,000\\) | \\(1\\,250\\) |\n| Belmar: angeboten | \\(1\\,000\\) | \\(1\\,000\\) | \\(1\\,250\\) |\n\nAlle kleinen Wohnungen im Modell sind Mietwohnungen. Bei jeder betrachteten Miete zählt der ganze Bestand zum Angebot, auch die bereits vermieteten Wohnungen. „Gesucht“ zählt alle Haushalte, die zur jeweiligen Miete eine kleine Wohnung mieten wollen und bezahlen können. Haushalte, die schon in einer kleinen Wohnung leben, zählen mit.\n\n**Leiterin eines Baubetriebs in Ardia:** „Unser Betrieb gehört wie alle anderen dem Staat. Die Behörde setzt die Mieten fest und gibt uns seit Jahren nur Familienwohnungen vor. Die haben wir wieder alle gebaut, und dafür gab es die Prämie.“\n\n**Bauunternehmer in Belmar:** „Eigentlich wollte ich mit meiner Firma Büros bauen. Dann stieg die Miete für kleine Wohnungen, und ich habe neu gerechnet. Mit kleinen Wohnungen bleibt mir nach allen Kosten mehr übrig.“\n\n## Material: Cella\n\nIn Cella gilt die Soziale Marktwirtschaft. In der Hauptstadt geschieht Folgendes:\n\n- **Werben um Mieter:** Zwei Vermieter wollen dieselben Mieter gewinnen. Einer senkt die Miete, der andere baut neue Küchen ein. Der Staat macht ihnen dazu keine Vorgaben.\n- **Kauf verboten:** Das größte Wohnungsunternehmen will das zweitgrößte kaufen. Danach würden ihm fast alle Mietwohnungen der Stadt gehören. Eine Behörde verbietet den Kauf.\n- **Mietzuschuss:** Haushalte mit wenig Einkommen bekommen vom Staat Geld für ihre Miete. Es stammt aus Steuern.\n\nIm Stadtrat liegen außerdem zwei neue Vorschläge.\n\n- **Vorschlag Grundstücke:** Die Stadt verkauft Grundstücke billiger an Baufirmen, die darauf \\(\\tfrac{1}{3}\\) der Wohnungen günstig an Haushalte mit wenig Einkommen vermieten. Firmen können sich darum bewerben. Wer sich nicht bewirbt, baut wie bisher.\n- **Vorschlag Wohnungsamt:** Ein Amt legt jedes Jahr für alle Baufirmen fest, wie viele Wohnungen sie bauen, wie groß diese sind und wie hoch die Miete ist. Die Mieten sollen niedrig sein.\n\n## Aufgaben\n\n**A.** Schließe aus der Tabelle und den beiden Aussagen, welche Wirtschaftsordnung in Ardia und welche in Belmar gilt. Vergleiche dazu beide Länder nach Eigentum, Planung, Preisbildung und Anreiz. Sag für beide Länder, wer über den Bau kleiner Wohnungen entscheidet. Erkläre, ob sich das in Ardia ändern würde, wenn die Prämie wegfiele und die Bauvorgabe bliebe.\n\n**B.** Eine Zeitung schreibt: „In Belmar ist das Problem schon nach einem Jahr gelöst. Es werden genauso viele kleine Wohnungen gesucht, wie es gibt. Jeder Haushalt, der eine kleine Wohnung braucht, hat also eine.“ Beurteile diese Meldung. Stütze dich auf die Tabelle und auf eine Rechnung. Erschließe außerdem, warum die Miete in Belmar danach von \\(560\\) auf \\(460\\) Euro gesunken ist. Geh davon aus, dass sich die Nachfrage nach dem ersten Jahr nicht mehr ändert. Bei gleicher Miete wollen und können nach einem und nach drei Jahren gleich viele Haushalte eine kleine Wohnung mieten.\n\n**C.** Nenne für jeden der drei Vorgänge in Cella (Werben um Mieter, Kauf verboten, Mietzuschuss) das Grundprinzip der Sozialen Marktwirtschaft, das dahintersteckt. Begründe jeweils, was der Staat tut oder unterlässt und welchen Sinn das hat. Nimm dann an, dass viele Menschen in Cella ihre Miete nicht mehr zahlen können, sobald sie zu alt zum Arbeiten sind und ihr Lohn wegfällt. Welches Grundprinzip kann Menschen gegen dieses Risiko absichern? Schlage eine passende Maßnahme vor, für die Beschäftigte schon während ihres Arbeitslebens einzahlen.\n\n**D.** Eine Stadträtin sagt: „Beide Vorschläge helfen Haushalten mit wenig Einkommen. Also passen beide gleich gut zur Sozialen Marktwirtschaft.“ Beurteile diesen Schluss. Prüfe bei jedem Vorschlag, wer bei den Neubauten über Menge und Miete entscheidet. Begründe damit, welcher Vorschlag besser zum Prinzip der freien Entscheidungen am Markt passt. Nenne zum Schluss einen Grund, den Befürworter trotzdem für den Vorschlag Wohnungsamt anführen können."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0ce4353d-8dd7-54ac-94ac-168d131d4c88",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0ce4353d-8dd7-54ac-94ac-168d131d4c88",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "151a8446-74f1-5386-8b25-979523e8d693"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0ce4353d-8dd7-54ac-94ac-168d131d4c88",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ardia und Belmar**\n\n| | Ardia | Belmar |\n|---|---|---|\n| Eigentum | Die Baubetriebe gehören dem Staat. | Der Unternehmer hat eine eigene Firma, also Privateigentum. |\n| Planung | Die Behörde gibt vor, was gebaut wird. | Jede Firma plant selbst. |\n| Preisbildung | Die Behörde setzt die Miete fest, sie bleibt bei 400 Euro. | Die Miete bildet sich aus Angebot und Nachfrage (400, 560, 460 Euro). |\n| Anreiz | Prämie, wenn der Plan erfüllt wird | Gewinn |\n\nArdia hat also eine Planwirtschaft (Zentralverwaltungswirtschaft), Belmar eine Marktwirtschaft. In Ardia entscheidet die Behörde über den Bau kleiner Wohnungen, in Belmar entscheiden die Bauunternehmen selbst. Deshalb bleibt in Ardia die Lücke von 1400 − 1000 = 400 Wohnungen auch nach drei Jahren.\n\nOhne Prämie, aber mit Bauvorgabe, würde sich an der Entscheidung nichts ändern: Der Betrieb müsste weiter Familienwohnungen bauen. Er hätte höchstens weniger Lust, den Plan ganz zu erfüllen. Mehr kleine Wohnungen gäbe es nur, wenn die Behörde die Vorgabe ändert.\n\n**B. Die Zeitungsmeldung**\n\nRichtig ist, dass nach einem Jahr 1000 Wohnungen gesucht und 1000 angeboten werden. Der Schluss daraus ist aber falsch, denn „gesucht“ zählt nur, wer die Miete von 560 Euro zahlen will und kann.\n\nRechnung: Bei 400 Euro würden 1400 Haushalte mieten, es gibt aber nur 1000 Wohnungen. 1400 − 1000 = 400 Haushalte, die bei 400 Euro gemietet hätten, haben keine kleine Wohnung. Die Miete ist um 160 Euro gestiegen (40 %), und das können oder wollen sie nicht zahlen. Einige davon brauchen vielleicht trotzdem dringend eine. Das Problem ist also nicht für alle gelöst.\n\nSinken der Miete: Die hohe Miete macht kleine Wohnungen lohnender (wie beim Bauunternehmer, der statt Büros nun Wohnungen baut). Dadurch steigt das Angebot von 1000 auf 1250, also um 250. Bei 560 Euro wollen nur 1000 Haushalte mieten, 250 Wohnungen blieben also leer. Die Vermieter müssen mit der Miete runtergehen, bis bei 460 Euro 1250 Haushalte mieten. Probe: 1250 gesucht = 1250 angeboten. Verglichen mit den 1400 bei 400 Euro sind aber immer noch 150 Haushalte nicht dabei.\n\n**C. Cella**\n\n- **Werben um Mieter: Markt wirken lassen.** Der Staat macht keine Vorgaben, damit die Vermieter im Wettbewerb um Mieter günstigere Mieten oder bessere Wohnungen anbieten.\n- **Kauf verboten: Regeln geben (Wettbewerb schützen).** Der Staat verhindert den Kauf, weil sonst ein Unternehmen fast alle Wohnungen hätte. Die Mieter könnten kaum wechseln und das Unternehmen könnte hohe Mieten verlangen.\n- **Mietzuschuss: sozialer Ausgleich.** Der Staat gibt Haushalten mit wenig Einkommen Geld aus Steuern, damit sie sich eine Wohnung leisten können.\n\nGegen das Risiko im Alter hilft das Prinzip **sozial absichern**. Maßnahme: eine gesetzliche Rentenversicherung. Beschäftigte zahlen während der Arbeit Beiträge ein (in Deutschland zusammen mit dem Arbeitgeber) und bekommen im Alter eine Rente, mit der sie auch die Miete zahlen können.\n\n**D. Die beiden Vorschläge**\n\nDer Schluss der Stadträtin stimmt so nicht. Dass beide dasselbe Ziel haben, sagt noch nichts darüber, ob der Weg gleich gut passt.\n\n- **Grundstücke:** Die Firmen entscheiden selbst, ob sie sich bewerben. Wer mitmacht, bekommt das billigere Grundstück und muss dafür ein Drittel günstig an Haushalte mit wenig Einkommen vermieten. Über die Zahl der Wohnungen und die Miete der übrigen zwei Drittel entscheidet weiter die Firma. Wer sich nicht bewirbt, baut wie bisher.\n- **Wohnungsamt:** Das Amt legt für alle Firmen Anzahl, Größe und Miete fest. Niemand kann anders entscheiden.\n\nDer Vorschlag Grundstücke passt besser zum Prinzip der freien Entscheidungen am Markt, weil er nur einen Anreiz setzt und die Bedingung freiwillig ist. Beim Wohnungsamt ersetzt der Staat Menge und Preis durch einen Plan, ähnlich wie in Ardia.\n\nEin Grund für das Wohnungsamt: Die niedrigen Mieten würden für alle neuen Wohnungen gelten und nicht nur für ein Drittel bei den Firmen, die freiwillig mitmachen. Allerdings ist nicht sicher, dass dann auch genug gebaut wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Nach meiner Einschätzung beherrschst du „Kleine Wohnungen gesucht: Drei Modellländer“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Wirtschaftsordnungen | 3/3 | Beide Länder nach allen vier Merkmalen verglichen und erklärt, wer entscheidet. Richtig erkannt: Ohne Prämie gilt die Bauvorgabe trotzdem weiter. |\n| **B** Zeitungsmeldung | 3/3 | Gezeigt, dass Angebot und Nachfrage nur wegen der höheren Miete übereinstimmen, mit passender Rechnung. Auch das Sinken der Miete durch die 250 sonst leeren Wohnungen erklärt. |\n| **C** Cella | 3/3 | Alle drei Prinzipien richtig zugeordnet und mit ihrem Sinn begründet, dazu die Rentenversicherung. |\n| **D** Zwei Vorschläge | 3/3 | Gleiches Ziel und passender Weg sauber getrennt, die Entscheidungen bei beiden Vorschlägen geprüft und einen Grund für das Wohnungsamt genannt. |\n\n**Vergleich mit der Musterlösung:** Inhaltlich liegst du gleichauf. Zwei deiner Gedanken sind besonders stark:\n\n- In B hast du weitergerechnet: Auch bei 460 Euro fehlen gegenüber den 1400 noch 150 Haushalte.\n- In D hast du eingeschränkt, dass niedrige Mieten allein nicht sichern, dass genug gebaut wird.\n\nEin kleiner Feinschliff zu B: Die Tabelle zeigt nur, wer bei einer bestimmten Miete mieten will **und** kann. Wie dringend jemand eine Wohnung braucht, lässt sich daraus nicht ablesen. Dein „vielleicht“ war deshalb genau richtig.\n\nAls Nächstes schlage ich **„Steuern und Ausgaben des Staates ordnen“** vor.\n\n**Ist es okay, wenn wir damit weitermachen, oder hast du erst noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0ce4353d-8dd7-54ac-94ac-168d131d4c88",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0ce4353d-8dd7-54ac-94ac-168d131d4c88",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0ce4353d-8dd7-54ac-94ac-168d131d4c88",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "151a8446-74f1-5386-8b25-979523e8d693"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 15.8
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Steuern und Ausgaben des Staates ordnen\n\nDu kennst schon die Grundprinzipien der Sozialen Marktwirtschaft. Jetzt geht es darum, woher der Staat das Geld nimmt und wofür er es ausgibt.\n\nSamira (15) kauft eine Fahrradlampe für 11,90 Euro. Auf dem Bon steht: „darin 1,90 Euro Umsatzsteuer“. Sie zahlt also Steuern, obwohl sie noch keinen Lohn bekommt. Besteuert wird hier der **Verbrauch**.\n\nAuf dem Heimweg fährt Samira unter einer **Straßenlampe** durch.\n\n**Was meinst du: Warum bezahlt der Staat die Straßenlampe mit Steuern, während Samira ihre Fahrradlampe selbst im Laden kauft? Und was könnte außer dem Verbrauch noch besteuert werden?**\n\nEine erste Idee genügt. Wenn du lieber zuerst eine Erklärung möchtest, gebe ich dir den Überblick mit Beispielen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "151a8446-74f1-5386-8b25-979523e8d693",
+      "expectedStateVersion": 19,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 20
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 20,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d36f51d7-de24-5498-952d-4fa4f053340d"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.6
+   }
+  }
+ ]
+}

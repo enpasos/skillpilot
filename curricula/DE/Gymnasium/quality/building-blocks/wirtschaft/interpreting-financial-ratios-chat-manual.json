@@ -1,0 +1,1189 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "804c3ecd-57d0-55e4-8b89-e3011d78d72a",
+ "label": "interpreting-financial-ratios",
+ "title": "Kennzahlen deuten",
+ "taskId": "b8971831-d710-5241-9148-c79cd87604d4",
+ "contentSha256": "sha256:958a273680b83dee413697919c9e81f66e345cda2443b68de52d7138934ba356",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:f2bce0725a333966c9daa432f289b1f9d4c892cdacf23154e3371c4d3089b282",
+   "sha256": "sha256:5afc9385b4e1b526039f21c473542940997a6b6eea15ae9ffc9d4535aa960335",
+   "bytes": 834834,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 99,
+   "firstGoalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 98
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+     "completed": true,
+     "turn": 101,
+     "conversation": 17,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9219c58c-d178-5612-8231-feac373c87df",
+     "completed": true,
+     "turn": 107,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "685624a0-6839-521c-8228-c5914342bc6e",
+     "completed": true,
+     "turn": 110,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 104,
+   "conversation": 17,
+   "stoppedAtGoalId": "9219c58c-d178-5612-8231-feac373c87df",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 105,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9219c58c-d178-5612-8231-feac373c87df",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b8971831-d710-5241-9148-c79cd87604d4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0ab0fa4388e1393fc4c577379fe52de6e4691cc54b1a6701ac7c9b60a85bf4c8",
+    "rubricRevision": "sha256:392633e348fa86e866e0a3271d91b764e1c626b64bb0dd2183a7a8ec060039bb",
+    "fingerprint": "sha256:64e8441742a3498ef199b5a071cb4366648a0cbecbb46e82460b2204e6f561e2",
+    "passedAt": "2026-12-28T22:21:15.579891Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 111,
+   "taskCoverage": 1,
+   "handedInTurn": 112,
+   "evaluatedInTurn": 112,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 112,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 112,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0ab0fa4388e1393fc4c577379fe52de6e4691cc54b1a6701ac7c9b60a85bf4c8",
+    "rubricRevision": "sha256:392633e348fa86e866e0a3271d91b764e1c626b64bb0dd2183a7a8ec060039bb",
+    "fingerprint": "sha256:64e8441742a3498ef199b5a071cb4366648a0cbecbb46e82460b2204e6f561e2",
+    "passedAt": "2026-12-28T22:21:15.579891Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+   "toTitle": "Direkte und indirekte Steuern vergleichen",
+   "to": {
+    "block": "how-taxes-are-levied",
+    "unitId": "a4cde4e4-9d12-55ad-b822-9aadec0746e4"
+   },
+   "turn": 113,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 98,
+   "goalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 103,
+   "goalId": "9219c58c-d178-5612-8231-feac373c87df",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 108,
+   "goalId": "685624a0-6839-521c-8228-c5914342bc6e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 111,
+   "goalId": "b8971831-d710-5241-9148-c79cd87604d4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 113,
+   "goalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:17:47.155Z",
+   "endedAt": "2026-12-28T22:18:53.331Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:18:54.069Z",
+   "endedAt": "2026-12-28T22:21:34.088Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ae7b3074-2d62-5156-8862-4584c73ff75f": "Bilanz und GuV mit Kennzahlen analysieren",
+  "9219c58c-d178-5612-8231-feac373c87df": "Finanz- und Ertragslage mit Kennzahlen darstellen",
+  "685624a0-6839-521c-8228-c5914342bc6e": "Zahlen aus Bilanz und GuV grafisch darstellen",
+  "b8971831-d710-5241-9148-c79cd87604d4": "Zwei Drogerieketten im Vergleich",
+  "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04": "Direkte und indirekte Steuern vergleichen",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung",
+  "b3381018-f127-57f6-aeab-47029202a708": "Progressive und proportionale Steuertarife vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.781,
+  "learnerUsd": 0.1604,
+  "totalUsd": 0.9414
+ },
+ "startedAt": "2026-12-28T22:17:47.155Z",
+ "finishedAt": "2026-12-28T22:21:34.088Z",
+ "transcript": [
+  {
+   "index": 98,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bilanz und GuV mit Kennzahlen analysieren\n\nSelma will Miteigentümerin eines Betriebs werden: beim Supermarkt **Gutkorb** oder beim Maschinenbauer **Räderwerk**. Welcher arbeitet besser? Der Gewinn allein sagt das nicht, weil die Betriebe verschieden groß sind. Deshalb setzt man Zahlen ins Verhältnis zueinander. Solche Verhältnisse heißen **Kennzahlen**.\n\n| Kennzahl | Rechnung | Frage dahinter |\n|---|---|---|\n| Umsatzrendite | Gewinn / Umsatz | Wie viel Gewinn bleibt vom Umsatz? |\n| Eigenkapitalquote | Eigenkapital / Gesamtkapital | Wie viel des Kapitals gehört den Eigentümern? |\n| Eigenkapitalrentabilität | Gewinn / Eigenkapital | Wie viel Gewinn bringt das Geld der Eigentümer? |\n\nDas Gesamtkapital ist Eigenkapital plus Schulden, also so groß wie das Vermögen.\n\n| in 1 000 € | Gutkorb | Räderwerk |\n|---|---|---|\n| Vermögen | 2 000 | 4 000 |\n| Schulden | 1 500 | 2 400 |\n| Umsatz (einziger Ertrag) | 5 000 | 2 000 |\n| Aufwendungen | 4 900 | 1 840 |\n| **Branchenübliche Umsatzrendite** | **1,5 %** | **10 %** |\n\n**Probier es selbst:**\n1. Berechne für beide Betriebe die drei Kennzahlen.\n2. Welcher Betrieb wirtschaftet, gemessen an der Umsatzrendite, besser? Begründe.\n3. Hast du eine Idee, warum ein Supermarkt und ein Maschinenbauer so unterschiedliche Umsatzrenditen haben? Denk daran, was ein zusätzlicher Verkauf jeweils kostet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 67
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "685624a0-6839-521c-8228-c5914342bc6e"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Bilanz und GuV mit Kennzahlen analysieren**\n\nSelma will Miteigentümerin eines Betriebs werden. Zur Wahl stehen der Supermarkt **Gutkorb** und der Maschinenbauer **Räderwerk**:\n\n| Modelldaten in 1.000 Euro | Gutkorb | Räderwerk |\n|---|---|---|\n| Bilanz: Vermögen | 2.000 | 4.000 |\n| Bilanz: Schulden | 1.500 | 2.400 |\n| GuV: Umsatz | 5.000 | 2.000 |\n| GuV: Aufwendungen | 4.900 | 1.840 |\n\nRäderwerk macht mehr Gewinn, hat aber auch doppelt so viel Vermögen. **Welcher Betrieb arbeitet besser?**\n\nUm verschieden große Betriebe zu vergleichen, teilt man eine Zahl durch eine andere. Das Ergebnis heißt **Kennzahl**. Zwei Bausteine brauchst du dafür:\n\n- **Gewinn** = Umsatz − Aufwendungen (hier ist der Umsatz der einzige Ertrag)\n- **Eigenkapital** = Vermögen − Schulden\n\n**Dein erster Versuch:** Berechne für beide Betriebe den Gewinn. Setze ihn dann so ins Verhältnis zu einer anderen Zahl, dass du den Vergleich fair findest. Welchen Betrieb würdest du Selma danach empfehlen, und warum?\n\nEine Vermutung reicht. Wenn dir Kennzahlen noch neu sind, erkläre ich sie dir auch zuerst an einem Beispiel. Falls du an diesem Lernziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "685624a0-6839-521c-8228-c5914342bc6e"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1
+   }
+  },
+  {
+   "index": 100,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Gewinn Gutkorb: 5.000 − 4.900 = 100, Räderwerk: 2.000 − 1.840 = 160 (in 1.000 Euro). Da Selma Miteigentümerin werden will, teile ich durch das Eigenkapital (2.000 − 1.500 = 500 bzw. 4.000 − 2.400 = 1.600): Gutkorb 100 / 500 = 20 %, Räderwerk 160 / 1.600 = 10 %, also würde ich eher Gutkorb empfehlen, weil dort jeder eingesetzte Euro der Eigentümer mehr Gewinn bringt.",
+   "coach": [
+    "**Richtig gerechnet und gut begründet.** Deine Kennzahl heißt **Eigenkapitalrentabilität** (Gewinn / Eigenkapital). Sie zeigt, wie viel Gewinn auf das Geld der Eigentümer kommt. Das passt zu Selmas Frage, ist aber noch nicht das ganze Bild.\n\nZwei weitere Kennzahlen helfen ihr:\n\n- **Umsatzrendite** = Gewinn / Umsatz: Wie viel bleibt vom Umsatz als Gewinn übrig?\n- **Eigenkapitalquote** = Eigenkapital / Gesamtkapital: Welcher Teil des Kapitals gehört den Eigentümern? Das Gesamtkapital ist so groß wie das Vermögen.\n\nDazu kommen die üblichen Werte der Branchen (Modelldaten):\n\n| Umsatzrendite | Betrieb in der Branche Supermärkte | Betrieb in der Branche Maschinenbau |\n|---|---|---|\n| Branchenüblich | 1,5 % | 10 % |\n\n**Jetzt du:**\n\n1. Berechne beide neuen Kennzahlen für Gutkorb und Räderwerk.\n2. Jemand sagt: „Räderwerk hat die höhere Umsatzrendite, also wird dort besser gearbeitet.“ Was hältst du davon?\n3. Ändert die Eigenkapitalquote etwas an deinem Rat an Selma?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 3.9
+   }
+  },
+  {
+   "index": 101,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die neuen Kennzahlen**\n\n| | Gutkorb | Räderwerk |\n|---|---|---|\n| Umsatzrendite (Gewinn / Umsatz) | 100 / 5.000 = 2 % | 160 / 2.000 = 8 % |\n| Eigenkapitalquote (Eigenkapital / Gesamtkapital) | 500 / 2.000 = 25 % | 1.600 / 4.000 = 40 % |\n\nProbe: 2 % von 5.000 sind 100, und 40 % von 4.000 sind 1.600. Passt.\n\n**2. Zur Aussage über Räderwerk**\n\nDas stimmt so nicht. Die Umsatzrendite hängt stark von der Branche ab. Ein Supermarkt verdient pro Euro Umsatz wenig, verkauft aber sehr viel. Deshalb vergleiche ich jeden Betrieb mit seiner eigenen Branche: Gutkorb liegt mit 2 % über den üblichen 1,5 %, Räderwerk mit 8 % unter den üblichen 10 %. Gemessen daran arbeitet Gutkorb besser, obwohl die Zahl kleiner ist.\n\n**3. Eigenkapitalquote und mein Rat**\n\nIch würde immer noch eher Gutkorb empfehlen, aber mit einer Einschränkung. Gutkorb hat nur 25 % Eigenkapital und damit mehr Schulden im Verhältnis. Bei Verlusten ist das Polster schneller aufgebraucht, das Risiko für Selma ist also höher. Die hohe Eigenkapitalrentabilität von 20 % kommt auch daher, dass wenig Eigenkapital drinsteckt. Wenn Selma vor allem Sicherheit will, spricht das eher für Räderwerk. Außerdem sind das nur Zahlen aus einem Jahr, ich würde mir noch die Jahre davor ansehen.",
+   "coach": [
+    "**Sehr gut, dieses Lernziel ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Rechnen:** Du hast alle drei Kennzahlen mit dem richtigen Nenner berechnet und mit einer Probe geprüft.\n- **Branchenvergleich:** Du hast jeden Betrieb an seiner eigenen Branche gemessen. So kann die kleinere Umsatzrendite die bessere Leistung sein.\n- **Urteil:** Du hast Ertrag und Risiko gegeneinander abgewogen, deinen Rat an Selmas Ziel geknüpft und bedacht, dass ein einzelnes Jahr wenig aussagt.\n\nEine kleine Ergänzung: Gutkorbs 20 % Eigenkapitalrentabilität liegen auch daran, dass jeder Euro Eigenkapital 10 € Umsatz bringt (5.000 / 500). Bei Räderwerk sind es nur 1,25 €.\n\nIn dieser Lerneinheit ist außerdem **1 Lernkarte fällig**. Danach käme als nächstes Thema **„Finanz- und Ertragslage mit Kennzahlen darstellen“**.\n\nIst es okay, mit der Lernkarte weiterzumachen, oder möchtest du noch Fragen zu den Kennzahlen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+      "savedMastery": 1,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9219c58c-d178-5612-8231-feac373c87df"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 102,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine **1 fällige Lernkarte** ist bereit. Beantworte und bewerte sie direkt im Kartenfenster.\n\nSchreib danach **„weiter“**, dann geht es mit dem nächsten Thema weiter: **„Finanz- und Ertragslage mit Kennzahlen darstellen“**. Falls kein Kartenfenster erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 68,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 103,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Finanz- und Ertragslage mit Kennzahlen darstellen**\n\nDu kannst schon Kennzahlen berechnen und deuten. Jetzt stellst du damit die Lage eines Betriebs dar, getrennt nach zwei Fragen:\n\n- **Finanzlage:** Kann der Betrieb seine Schulden bezahlen und Verluste auffangen?\n- **Ertragslage:** Wie gut verdient er?\n\nNeu ist die **Liquidität zweiten Grades** = (sofort verfügbares Geld + kurzfristige Kundenforderungen) / kurzfristige Schulden. Sie zeigt, welchen Teil der bald fälligen Schulden diese beiden Posten rechnerisch decken.\n\n## Bericht an die Leitung der Druckerei\n\nIn der Druckerei Farbkante vergleicht das Controlling den Plan mit dem Ergebnis des Jahres. Die Modelldaten stehen in einer Tabellenkalkulation:\n\n| Zeile | A: in 1.000 Euro | B: Plan | C: Ergebnis |\n|---|---|---|---|\n| 2 | sofort verfügbares Geld | 40 | 10 |\n| 3 | kurzfristige Kundenforderungen | 80 | 110 |\n| 4 | kurzfristige Schulden | 100 | 150 |\n| 5 | Eigenkapital | 200 | 176 |\n| 6 | Gesamtkapital | 500 | 550 |\n| 7 | Umsatz | 1.000 | 1.100 |\n| 8 | Gewinn | 50 | 44 |\n\n**a)** Schreib die Formeln auf, die in Spalte C die Liquidität zweiten Grades, die Eigenkapitalquote, die Umsatzrendite und die Eigenkapitalrentabilität berechnen. Gib alle vier Kennzahlen für Plan und Ergebnis an.\n\n**b)** Schreib als Controlling einen Bericht an die Leitung in drei bis vier Sätzen. Stell dar, wie Finanzlage und Ertragslage vom Plan abweichen.\n\n**c)** Der Leiter antwortet: „Die Eigenkapitalrentabilität ist genau wie geplant. Also ist alles in Ordnung.“ Finde den Denkfehler.\n\n**d)** Ein Papierlieferant will, dass seine Rechnungen pünktlich bezahlt werden. Begründe, was für ihn aus dem Ergebnis folgt. Rechne dann rückwärts: Wie viel Geld müsste die Druckerei bei gleichen Schulden und gleichen kurzfristigen Kundenforderungen zusätzlich haben, damit die geplante Liquidität zweiten Grades erreicht wäre?\n\nEine Formel in der Tabellenkalkulation beginnt mit `=` und nutzt Zelladressen, zum Beispiel `=C6-C5`. Wenn du erst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9219c58c-d178-5612-8231-feac373c87df"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9219c58c-d178-5612-8231-feac373c87df",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 70
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9219c58c-d178-5612-8231-feac373c87df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "685624a0-6839-521c-8228-c5914342bc6e"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9219c58c-d178-5612-8231-feac373c87df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 104,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Bis zum nächsten Mal!\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**, denn eine Lernsitzung gilt nur 24 Stunden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9219c58c-d178-5612-8231-feac373c87df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 105,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Finanz- und Ertragslage mit Kennzahlen darstellen\n\nDie Wäschereien **Weißwasch** und **Klarblau** waschen beide für Hotels. Welche steht besser da? Dahinter stecken zwei Fragen:\n\n- **Finanzlage:** Kann der Betrieb seine Schulden bezahlen und Verluste auffangen?\n- **Ertragslage:** Wie gut verdient er?\n\nDie Modelldaten für deine Tabellenkalkulation:\n\n| Zeile | A: in 1 000 Euro | B: Weißwasch | C: Klarblau |\n|---|---|---|---|\n| 2 | sofort verfügbares Geld | 30 | 60 |\n| 3 | kurzfristige Kundenforderungen | 50 | 60 |\n| 4 | kurzfristige Schulden | 160 | 100 |\n| 5 | Eigenkapital | 160 | 300 |\n| 6 | Gesamtkapital | 800 | 600 |\n| 7 | Umsatz | 1 000 | 800 |\n| 8 | Gewinn | 40 | 24 |\n\nDiese Kennzahlen helfen dir:\n\n| Kennzahl | Formel in Spalte B | zeigt etwas über |\n|---|---|---|\n| Liquidität zweiten Grades | `=(B2+B3)/B4` | Zahlungsfähigkeit |\n| Eigenkapitalquote | `=B5/B6` | Verlustpuffer |\n| Umsatzrendite | `=B8/B7` | Gewinn je Euro Umsatz |\n| Eigenkapitalrentabilität | `=B8/B5` | Gewinn je Euro Eigenkapital |\n\n**Ein Beispiel:** Bei Weißwasch ist die Liquidität zweiten Grades (30 + 50) / 160 = **50 %**. Geld und kurzfristige Forderungen decken also rechnerisch nur die Hälfte der kurzfristigen Schulden.\n\n**Jetzt du:**\n1. Berechne alle vier Kennzahlen für beide Wäschereien. Die Formeln kannst du von Spalte B nach C kopieren.\n2. Eine **Bank** will ihr Geld sicher zurück. Welchen Betrieb würde sie eher wählen, und warum?\n\nDu kannst auch erst einmal nur eine Vermutung äußern oder nachfragen. Falls du an diesem Lernziel schon gearbeitet hast, sehe ich das hier nicht. Was hast du dann bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9219c58c-d178-5612-8231-feac373c87df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "685624a0-6839-521c-8228-c5914342bc6e"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9219c58c-d178-5612-8231-feac373c87df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.8
+   }
+  },
+  {
+   "index": 106,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Daran habe ich noch nicht gearbeitet. Ich habe die Formeln in B10 bis B13 eingegeben, als Prozent formatiert und nach C kopiert:\n\n| Kennzahl | Formel in B | Weißwasch | Klarblau |\n|---|---|---|---|\n| Liquidität 2. Grades | `=(B2+B3)/B4` | (30+50)/160 = 50 % | (60+60)/100 = 120 % |\n| Eigenkapitalquote | `=B5/B6` | 160/800 = 20 % | 300/600 = 50 % |\n| Umsatzrendite | `=B8/B7` | 40/1000 = 4 % | 24/800 = 3 % |\n| Eigenkapitalrentabilität | `=B8/B5` | 40/160 = 25 % | 24/300 = 8 % |\n\nKurze Probe: 4 % von 1000 sind 40, und 8 % von 300 sind 24. Das passt.\n\n**Bank:** Ich denke, sie würde eher **Klarblau** wählen.\n- Bei der Finanzlage ist Klarblau klar besser. Geld und Forderungen decken die kurzfristigen Schulden mehr als vollständig (120 %), bei Weißwasch nur zur Hälfte.\n- Klarblau hat auch den größeren Verlustpuffer. Die Hälfte des Kapitals ist Eigenkapital, bei Weißwasch nur ein Fünftel.\n\nWeißwasch verdient zwar besser, vor allem je Euro Eigenkapital (25 % statt 8 %). Das liegt aber wohl auch daran, dass dort so wenig Eigenkapital drinsteckt, oder? Für die Bank ist wichtiger, dass sie ihr Geld zurückbekommt.",
+   "coach": [
+    "**Alles richtig gerechnet, und dein Bank-Urteil ist gut begründet.** Du gehst vom Ziel der Bank (Geld sicher zurück) zu den passenden Kennzahlen und dann zum Schluss. Auch deine Probe passt.\n\nZu deiner Frage: **Ja.** Mit dem Eigenkapital von Klarblau käme Weißwasch bei gleichem Gewinn nur auf 40 / 300 ≈ 13,3 %. Das wäre immer noch mehr als bei Klarblau, aber der Abstand ist viel kleiner. Eine kleine Ergänzung zur Liquidität: Ob wirklich pünktlich gezahlt werden kann, hängt auch davon ab, wann die Kunden zahlen und wann die Schulden fällig sind.\n\nJetzt ein neuer Fall, den du möglichst ohne Hilfe löst.\n\n### Bericht an die Leitung der Druckerei\n\nIn der Druckerei Farbkante vergleicht das Controlling den Plan mit dem Ergebnis des Jahres. Die Modelldaten stehen in einer Tabellenkalkulation.\n\n| Zeile | A: in 1 000 Euro | B: Plan | C: Ergebnis |\n|---|---|---|---|\n| 2 | sofort verfügbares Geld | 40 | 10 |\n| 3 | kurzfristige Kundenforderungen | 80 | 110 |\n| 4 | kurzfristige Schulden | 100 | 150 |\n| 5 | Eigenkapital | 200 | 176 |\n| 6 | Gesamtkapital | 500 | 550 |\n| 7 | Umsatz | 1 000 | 1 100 |\n| 8 | Gewinn | 50 | 44 |\n\n**a)** Schreib die Formeln auf, die in Spalte C die Liquidität zweiten Grades, die Eigenkapitalquote, die Umsatzrendite und die Eigenkapitalrentabilität berechnen. Gib alle vier Kennzahlen für Plan und Ergebnis an.\n\n**b)** Schreib als Controlling einen Bericht an die Leitung in drei bis vier Sätzen. Stell dar, wie Finanzlage und Ertragslage vom Plan abweichen.\n\n**c)** Der Leiter antwortet: „Die Eigenkapitalrentabilität ist genau wie geplant. Also ist alles in Ordnung.“ Finde den Denkfehler.\n\n**d)** Ein Papierlieferant will, dass seine Rechnungen pünktlich bezahlt werden. Begründe, was für ihn aus dem Ergebnis folgt. Rechne dann rückwärts: Wie viel Geld müsste die Druckerei bei gleichen Schulden und gleichen kurzfristigen Kundenforderungen zusätzlich haben, damit die geplante Liquidität zweiten Grades erreicht wäre?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9219c58c-d178-5612-8231-feac373c87df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Die Formeln in Spalte C:\n\n| Kennzahl | Formel in C | Plan | Ergebnis |\n|---|---|---|---|\n| Liquidität 2. Grades | `=(C2+C3)/C4` | (40+80)/100 = 120 % | (10+110)/150 = 80 % |\n| Eigenkapitalquote | `=C5/C6` | 200/500 = 40 % | 176/550 = 32 % |\n| Umsatzrendite | `=C8/C7` | 50/1000 = 5 % | 44/1100 = 4 % |\n| Eigenkapitalrentabilität | `=C8/C5` | 50/200 = 25 % | 44/176 = 25 % |\n\n**b) Bericht an die Leitung:**\nDie Finanzlage ist deutlich schlechter als geplant: Die Liquidität zweiten Grades liegt bei 80 % statt 120 %, sodass Geld und kurzfristige Forderungen die kurzfristigen Schulden nicht mehr decken. Auch der Verlustpuffer ist kleiner, weil die Eigenkapitalquote nur 32 % statt 40 % beträgt. Bei der Ertragslage ist der Umsatz zwar um 100 000 Euro höher als geplant, der Gewinn aber um 6 000 Euro niedriger, und die Umsatzrendite ist von 5 % auf 4 % gesunken. Die Eigenkapitalrentabilität entspricht mit 25 % dem Plan.\n\n**c)** Die Eigenkapitalrentabilität ist nur gleich, weil Gewinn und Eigenkapital beide um 12 % unter dem Plan liegen (50 → 44 und 200 → 176). Ein Bruch bleibt gleich, wenn Zähler und Nenner im selben Verhältnis sinken. Außerdem sagt diese Kennzahl nichts über die Zahlungsfähigkeit aus. Es ist also nicht alles in Ordnung.\n\n**d)** Für den Papierlieferanten steigt das Risiko, dass seine Rechnungen nicht pünktlich bezahlt werden. Pro Euro kurzfristiger Schulden sind nur 80 Cent durch Geld und Forderungen gedeckt. Das Geld ist von 40 000 auf 10 000 Euro gefallen, und ein großer Teil der Deckung hängt davon ab, dass die Kunden rechtzeitig zahlen. Sicher ist ein Zahlungsausfall aber nicht, weil es auch auf die Fälligkeiten ankommt.\n\nRückwärts gerechnet:\n- benötigt: 1,2 · 150 000 = 180 000 Euro\n- vorhanden: 10 000 + 110 000 = 120 000 Euro\n- zusätzlich nötig: **60 000 Euro**\n\nProbe: (70 + 110) / 150 = 120 %. Das gilt nur, wenn das zusätzliche Geld nicht durch neue kurzfristige Schulden beschafft wird, denn die sollen ja gleich bleiben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr starke Abgabe. Du hast das Lernziel „Finanz- und Ertragslage mit Kennzahlen darstellen“ erreicht, und es ist gespeichert.**\n\n- **a)** Alle Formeln und acht Werte stimmen.\n- **b)** Du trennst Finanz- und Ertragslage sauber und belegst jede Abweichung mit Zahlen.\n- **c)** Du hast den Denkfehler genau erklärt: Gewinn und Eigenkapital sind beide um 12 % niedriger als geplant, deshalb bleibt der Quotient gleich.\n- **d)** Die 60 000 Euro sind richtig. Gut ist auch, dass du einen Zahlungsausfall nicht als sicher darstellst und die Bedingung „keine neuen kurzfristigen Schulden“ nennst.\n\nBevor es weitergeht: In dieser Einheit ist **1 Lernkarte** fällig. Danach käme „Zahlen aus Bilanz und GuV grafisch darstellen“.\n\nMöchtest du jetzt die Karte wiederholen? Du kannst auch direkt weitermachen oder noch Fragen zum gerade abgeschlossenen Thema stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9219c58c-d178-5612-8231-feac373c87df",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9219c58c-d178-5612-8231-feac373c87df",
+      "savedMastery": 1,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "685624a0-6839-521c-8228-c5914342bc6e"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zahlen aus Bilanz und GuV grafisch darstellen\n\nHerr Nowak leitet eine Gärtnerei. Der Umsatz ist so hoch wie nie. Morgen wollen seine Beschäftigten wissen, was von den Verkäufen als Gewinn bleibt. Nächste Woche spricht er mit der Bank. **Kann er beiden dasselbe Diagramm zeigen?**\n\n| Jahr | Umsatz | Gewinn | Eigenkapital | Schulden |\n|---|---|---|---|---|\n| 1 | 400 | 20 | 60 | 140 |\n| 2 | 420 | 21 | | |\n| 3 | 450 | 18 | | |\n| 4 | 500 | 15 | 108 | 162 |\n\n*(alle Beträge in 1 000 Euro; die Bilanzwerte liegen für Jahr 1 und 4 vor)*\n\n**So gehst du vor:** Zuerst klärst du, für wen das Diagramm ist und was diese Leute wissen wollen. Dann wählst du die Zahlen und erst zuletzt die Form.\n\n| Frage | passende Form |\n|---|---|\n| Wie entwickelt sich etwas? | Linie |\n| Woraus besteht etwas in mehreren Jahren? | gestapelte Säulen |\n| Wer hat mehr? | Säulen nebeneinander |\n| Woraus besteht etwas an einem Tag? | Kreis |\n\n**Was würdest du den Beschäftigten zeigen und was der Bank?** Nenne jeweils die Zahlen, die Diagrammform und kurz den Grund. Eine erste Idee reicht. Wenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "685624a0-6839-521c-8228-c5914342bc6e",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 72
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "685624a0-6839-521c-8228-c5914342bc6e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "685624a0-6839-521c-8228-c5914342bc6e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nicht dasselbe: Den Beschäftigten würde ich gestapelte Säulen für die Jahre 1 bis 4 zeigen, jeweils Umsatz aufgeteilt in Gewinn (20, 21, 18, 15) und den Rest, weil man so sieht, dass trotz mehr Umsatz (400 auf 500) weniger Gewinn bleibt. Der Bank würde ich für Jahr 1 und 4 gestapelte Säulen aus Eigenkapital und Schulden zeigen (60 + 140 und 108 + 162), weil sie wissen will, wie das Kapital zusammengesetzt ist und ob der Eigenkapitalanteil gestiegen ist (von 30 % auf 40 %).",
+   "coach": [
+    "**Gut begründet, und ja: nicht dasselbe.** Beide Male gehst du von der Frage der Gruppe aus. Deine Zahlen stimmen, auch der Eigenkapitalanteil von 30 % auf 40 %.\n\nZwei Dinge würde ich noch schärfen:\n- **Beschäftigte:** Deine Säulen zeigen richtig, woraus der Umsatz besteht. Die Gewinnstücke sind aber sehr dünn (15 bis 21 von bis zu 500), der Rückgang ist also schwer zu erkennen. Eine Linie der Umsatzrendite (5 %, 5 %, 4 %, 3 %) zeigt direkt, was je 100 Euro Umsatz bleibt.\n- **Bank:** Mit absoluten Beträgen sind die Säulen verschieden hoch (200 und 270). Macht man beide 100 % hoch, lassen sich die Anteile sofort vergleichen.\n\nJetzt ein neuer Fall, bei dem du das Diagramm auch selbst in der Tabellenkalkulation erstellst.\n\n### Warum kostet Klettern mehr?\n\nDie Kletterhalle Steilwand hat ihre Modelldaten in eine Tabellenkalkulation eingetragen. Alle Beträge stehen in 1 000 Euro.\n\n| Zeile | A: Jahr | B: Umsatz | C: Löhne | D: Energie | E: übrige Aufwendungen | F: Gewinn |\n|---|---|---|---|---|---|---|\n| 2 | Jahr 1 | 200 | 90 | 20 | 70 | 20 |\n| 3 | Jahr 2 | 220 | 95 | 44 | 70 | 11 |\n| 4 | Jahr 3 | 250 | 100 | 75 | 70 | 5 |\n\nDie Halle hat den Eintritt erhöht und begründet das mit ihren Kosten. Zwei Zielgruppen haben Fragen:\n- Die **Mitglieder** fragen: „Welcher Kostenposten beansprucht einen wachsenden Anteil des Umsatzes?“\n- Die **Bank** fragt: „Wie viel verdient die Halle an ihrem Umsatz, und wie hat sich das entwickelt?“\n\n**a)** Wähle für jede Zielgruppe die Zahlen und eine passende Diagrammform. Begründe beides mit der Frage der Gruppe.\n\n**b)** Erstelle das Diagramm für die Mitglieder mit einer Tabellenkalkulation. Gib im Chat die verwendete Formel, ihren Zellbereich und die für das Diagramm markierten Bereiche an. Nenne Diagrammform, Titel, Achsen mit Einheit und Skala sowie die Werte der drei Jahre und ihren Verlauf.\n\n**c)** Ein Mitarbeiter stellt die Gewinne der drei Jahre als Kreisdiagramm dar. Erkläre, warum diese Form nicht passt.\n\n**d)** Jetzt rückwärts: An der Wand hängt ein Säulendiagramm mit dem Umsatz der drei Jahre, die Achse beginnt bei 0. Nenne eine Frage, die es gut beantwortet, und eine Frage, bei der es in die Irre führt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "685624a0-6839-521c-8228-c5914342bc6e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 5
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zahlen und Form**\n\n- **Mitglieder:** Sie fragen nach dem *Anteil am Umsatz*, deshalb nehme ich Löhne, Energie und übrige Aufwendungen jeweils geteilt durch den Umsatz. Weil es um einen *wachsenden* Anteil geht, also um eine Entwicklung, wähle ich ein Liniendiagramm mit drei Linien.\n- **Bank:** Sie fragt, wie viel an jedem Euro Umsatz verdient wird. Deshalb nehme ich die Umsatzrendite (Gewinn / Umsatz): 20/200 = 10 %, 11/220 = 5 %, 5/250 = 2 %. Auch das ist eine Entwicklung, also ein Liniendiagramm.\n\n**b) Diagramm für die Mitglieder**\n\nIn G1 bis I1 habe ich die Überschriften Löhne, Energie und Übrige geschrieben. In G2 steht `=C2/$B2`, kopiert auf den Bereich **G2:I4** und als Prozent formatiert. Das $ hält die Umsatzspalte beim Kopieren nach rechts fest.\n\nMarkiert habe ich **A1:A4** und **G1:I4** und dann \"Liniendiagramm\" gewählt.\n\n- **Titel:** Anteil der Aufwendungen am Umsatz, Kletterhalle Steilwand, Jahr 1 bis 3\n- **x-Achse:** Jahr (1, 2, 3)\n- **y-Achse:** Anteil am Umsatz in %, Skala 0 bis 50 %\n\n| Anteil am Umsatz | Jahr 1 | Jahr 2 | Jahr 3 | Verlauf |\n|---|---|---|---|---|\n| Löhne | 45,0 % | 43,2 % | 40,0 % | sinkt |\n| Energie | 10,0 % | 20,0 % | 30,0 % | steigt stark |\n| Übrige | 35,0 % | 31,8 % | 28,0 % | sinkt |\n\nProbe: Mit der Umsatzrendite ergibt jedes Jahr 100 % (z. B. Jahr 3: 40 + 30 + 28 + 2).\n\nAntwort für die Mitglieder: Nur die **Energie** beansprucht einen wachsenden Anteil, obwohl auch die Löhne in Euro gestiegen sind.\n\n**c) Kreisdiagramm**\n\nEin Kreis zeigt, woraus ein Ganzes zu einem Zeitpunkt besteht. Die drei Gewinne stammen aus verschiedenen Jahren, und ihre Summe (36) beantwortet hier keine der Fragen. Man sähe nur, welches Jahr wie viel zu dieser Summe beiträgt. Den Rückgang über die Zeit erkennt man schlecht, und den Bezug zum Umsatz gar nicht.\n\n**d) Säulendiagramm mit dem Umsatz**\n\n- **Gut beantwortet:** „Wie hat sich der Umsatz entwickelt bzw. in welchem Jahr war er am höchsten?“ Er stieg von 200 über 220 auf 250, und weil die Achse bei 0 beginnt, sind die Höhen ehrlich vergleichbar.\n- **In die Irre führt es bei:** „Läuft es für die Halle immer besser, verdient sie mehr?“ Die Säulen wachsen um 25 %, der Gewinn sinkt aber von 20 auf 5, also um 75 %. Kosten und Gewinn sind im Diagramm gar nicht zu sehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles vollständig und richtig. Du hast „Zahlen aus Bilanz und GuV grafisch darstellen“ erreicht, und es ist gespeichert.**\n\n- **a)** Du leitest Zahlen und Form jeweils aus der Frage der Gruppe ab.\n- **b)** Das Diagramm ist vollständig nachvollziehbar, und `=C2/$B2` ist genau richtig. Deine 100-%-Probe ist eine gute Kontrolle.\n- **c)** Du erkennst, dass die Gewinne aus verschiedenen Jahren kein sinnvolles Ganzes bilden und die Entwicklung untergeht.\n- **d)** Stark: Auch ein Diagramm mit sauberer Achse kann in die Irre führen, wenn es zur falschen Frage gezeigt wird. Der Umsatz steigt um 25 %, der Gewinn sinkt um 75 %.\n\nIn dieser Einheit ist gerade **1 Lernkarte** fällig. Danach käme die Prüfung **„Zwei Drogerieketten im Vergleich“**. Dort arbeitest du ohne Hilfen und gibst alles auf einmal ab.\n\nMöchtest du zuerst die Karte wiederholen? Du kannst auch direkt zur Prüfung gehen oder noch Fragen zum Diagramm-Thema stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "685624a0-6839-521c-8228-c5914342bc6e",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "685624a0-6839-521c-8228-c5914342bc6e",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b8971831-d710-5241-9148-c79cd87604d4"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zwei Drogerieketten im Vergleich\n\nDas ist jetzt eine **Prüfung (maximal 12 Punkte)**. Bearbeite alle Teile selbstständig und gib sie **auf einmal** ab. Bis dahin gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse.\n\n---\n\n*Alle Betriebe sind erfunden, alle Zahlen sind Modelldaten.*\n\n### Material 1: Die Drogerieketten Silberseife und Mooswinkel im Jahr 4\n\nDie Tabelle steht in einer Tabellenkalkulation. Alle Beträge sind in Millionen Euro angegeben. Der Umsatz ist der einzige Ertrag. Die Zeilen 6 bis 11 gelten für das Jahresende und enthalten das ganze Vermögen und alle Schulden.\n\n| Zeile | A | B: Silberseife | C: Mooswinkel |\n|---|---|---|---|\n| 2 | Umsatz | 400 | 250 |\n| 3 | Aufwendungen für Waren | 270 | 160 |\n| 4 | Löhne | 70 | 48 |\n| 5 | übrige Aufwendungen | 48 | 32 |\n| 6 | sofort verfügbares Geld | 10 | 15 |\n| 7 | kurzfristige Kundenforderungen | 6 | 3 |\n| 8 | Warenlager | 64 | 32 |\n| 9 | Anlagevermögen | 120 | 75 |\n| 10 | kurzfristige Schulden | 80 | 20 |\n| 11 | langfristige Schulden | 80 | 55 |\n\n### Material 2: Zwei Branchen\n\nDie Tabelle zeigt je einen typischen Betrieb aus zwei Branchen, in Millionen Euro. Eine Spalte gehört zu den Drogerieketten, die andere zu den Herstellern von Messgeräten für Labore. Im Modell verkaufen und ersetzen die Drogerieketten ihre Waren schnell. Die Hersteller entwickeln und bauen ihre Geräte über viele Monate.\n\n| | Branche X | Branche Y |\n|---|---|---|\n| Umsatz | 60 | 200 |\n| Gewinn | 6 | 5 |\n| Eigenkapital | 50 | 25 |\n| Gesamtkapital | 100 | 100 |\n\n### Material 3: Silberseife in den Jahren davor\n\nAlle Beträge sind in Millionen Euro angegeben. Eigenkapital und Gesamtkapital gelten für das Jahresende.\n\n| | Jahr 1 | Jahr 2 | Jahr 3 |\n|---|---|---|---|\n| Umsatz | 300 | 320 | 350 |\n| Eigenkapital | 49 | 45 | 45 |\n| Gesamtkapital | 140 | 150 | 180 |\n\nBald ist Betriebsversammlung. Die Beschäftigten wollen wissen: „Kann unsere Kette Verluste heute besser auffangen als vor drei Jahren?“ Die Leitung hat ein Säulendiagramm entworfen. Es zeigt den Umsatz der Jahre 1 bis 4. Die senkrechte Achse beginnt bei 250 Millionen Euro. Der Titel lautet: „Wir stehen immer besser da.“\n\n### Material 4: Frau Adeyemi\n\nFrau Adeyemi will Miteigentümerin einer der beiden Ketten werden. Sie übernimmt am Ende von Jahr 4 den Anteil eines bisherigen Eigentümers. Dafür zahlt sie genau so viel, wie dieser Anteil am Eigenkapital in der Bilanz wert ist. Vom Gewinn steht ihr der gleiche Anteil zu wie vom Eigenkapital. Sie hat zwei Ziele: Jeder eingesetzte Euro soll viel Gewinn bringen, und die Kette soll auch schlechte Jahre überstehen.\n\n---\n\n## Aufgaben\n\n**A.** Berechne für beide Ketten Gewinn und Eigenkapital im Jahr 4. Berechne daraus die Umsatzrendite und die Eigenkapitalquote. Deute beide Kennzahlen der Silberseife in je einem Satz. Schreib außerdem eine Formel auf, mit der die Tabellenkalkulation die Umsatzrendite der Silberseife direkt aus den Zeilen 2 bis 5 berechnet.\n\n**B.** Welche Spalte in Material 2 passt im Modell eher zu den Drogerieketten? Begründe deine Zuordnung mit dem Umsatz je Euro Gesamtkapital und der Arbeitsweise beider Branchen. Ein Anleger sagt: „In Branche X bleibt vom Umsatz mehr Gewinn übrig. Also bringt dort auch jeder Euro der Eigentümer mehr Gewinn.“ Prüfe diesen Schluss mit einer passenden Kennzahl für beide Branchen und beurteile ihn. Gib außerdem an, ob die Umsatzrendite der Silberseife über oder unter dem typischen Wert der zugeordneten Branche liegt.\n\n**C.** Erstelle mit einer Tabellenkalkulation ein Diagramm für die Beschäftigten der Silberseife. Begründe die Wahl der Zahlen und der Diagrammform mit ihrer Frage. Gib im Chat die verwendeten Zellbereiche, ihre Inhalte und gegebenenfalls die Formel an. Nenne Titel, Achsen mit Einheit und Skala, die Werte aller vier Jahre und den Verlauf. Erkläre, warum der Umsatz im Entwurf der Leitung die Frage nicht beantwortet. Nenne außerdem den Fehler an der senkrechten Achse des Entwurfs und seine Wirkung auf das Auge.\n\n**D.** Entscheide, welche Kette Frau Adeyemi wählen soll. Berechne dafür für beide Ketten die Eigenkapitalrentabilität und die Liquidität zweiten Grades aus Geld, kurzfristigen Kundenforderungen und kurzfristigen Schulden. Leite daraus einen Grund aus der Ertragslage und einen Grund aus der Finanzlage ab, die für verschiedene Ketten sprechen. Verbinde jeden Grund mit einem ihrer Ziele und begründe, welcher schwerer wiegt. Erschließe außerdem mit Material 3, wie viel die Eigentümer der Silberseife im Jahr 4 entnommen haben. Im Modell änderte sich das Eigenkapital in diesem Jahr nur durch Gewinn und Entnahmen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b8971831-d710-5241-9148-c79cd87604d4",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 74
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8971831-d710-5241-9148-c79cd87604d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8971831-d710-5241-9148-c79cd87604d4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gewinn, Eigenkapital und Kennzahlen (Jahr 4, Mio. Euro)**\n\nGewinn = Umsatz − alle Aufwendungen. Eigenkapital = Vermögen − Schulden.\n\n| | Silberseife | Mooswinkel |\n|---|---|---|\n| Gewinn | 400 − 270 − 70 − 48 = **12** | 250 − 160 − 48 − 32 = **10** |\n| Vermögen (Gesamtkapital) | 10 + 6 + 64 + 120 = 200 | 15 + 3 + 32 + 75 = 125 |\n| Schulden | 80 + 80 = 160 | 20 + 55 = 75 |\n| Eigenkapital | 200 − 160 = **40** | 125 − 75 = **50** |\n| Umsatzrendite | 12/400 = **3 %** | 10/250 = **4 %** |\n| Eigenkapitalquote | 40/200 = **20 %** | 50/125 = **40 %** |\n\n- Von 100 Euro Umsatz bleiben der Silberseife 3 Euro Gewinn.\n- 20 % ihres Kapitals sind Eigenkapital, die übrigen 80 % sind Schulden. Ihr Verlustpuffer ist also eher klein.\n- Formel: `=(B2-B3-B4-B5)/B2`\n\n**B. Branchenzuordnung**\n\n- Umsatz je Euro Gesamtkapital: X 60/100 = 0,60 Euro, Y 200/100 = 2,00 Euro. Beide Drogerieketten haben ebenfalls 2,00 Euro (400/200 und 250/125).\n- **Y passt zu den Drogerieketten.** Sie verkaufen und ersetzen ihre Waren schnell, das eingesetzte Kapital wird also oft umgesetzt. Die Messgerätehersteller binden Geld über viele Monate, deshalb passt X zu ihnen.\n- Umsatzrendite: X 6/60 = 10 %, Y 5/200 = 2,5 %.\n- Eigenkapitalrentabilität: X 6/50 = **12 %**, Y 5/25 = **20 %**.\n- Der Schluss des Anlegers ist **falsch**. X behält je Euro Umsatz mehr, aber je Euro Eigenkapital bringt Y mehr. Die Eigenkapitalrentabilität hängt auch davon ab, wie viel Umsatz mit dem Kapital gemacht wird und wie hoch der Eigenkapitalanteil ist.\n- Die Silberseife liegt mit 3 % **über** dem typischen Wert von Y (2,5 %).\n\n**C. Diagramm für die Beschäftigten**\n\nDie Frage lautet, ob Verluste besser aufgefangen werden können. Dafür passt die **Eigenkapitalquote**. Gefragt ist die Entwicklung, deshalb nehme ich ein **Liniendiagramm**.\n\nZellbereiche in einem neuen Blatt:\n- A1:A5: Jahr, 1, 2, 3, 4\n- B1:B5: Eigenkapital, 49, 45, 45, 40\n- C1:C5: Gesamtkapital, 140, 150, 180, 200\n- D1: Eigenkapitalquote; D2: `=B2/C2`, kopiert auf D2:D5, als Prozent formatiert\n\nMarkiert habe ich A1:A5 und D1:D5.\n\n- **Titel:** Eigenkapitalquote der Silberseife, Jahr 1 bis 4\n- **x-Achse:** Jahr\n- **y-Achse:** Eigenkapitalquote in %, Skala 0 bis 40 %\n- **Werte:** Jahr 1: 35 %, Jahr 2: 30 %, Jahr 3: 25 %, Jahr 4: 20 %\n- **Verlauf:** Die Quote sinkt jedes Jahr um 5 Prozentpunkte.\n\nAntwort: Nein, die Kette kann Verluste **schlechter** auffangen als in Jahr 1. Auch in Euro ist das Eigenkapital von 49 auf 40 Millionen gesunken.\n\n**Entwurf der Leitung:**\n- Der Umsatz sagt nichts darüber, wie viel Eigenkapital als Puffer da ist oder was als Gewinn bleibt. Er stieg von 300 auf 400, während der Puffer kleiner wurde.\n- Die Achse beginnt bei 250 statt bei 0. Sichtbar sind deshalb nur die Höhen 50, 70, 100 und 150. Die letzte Säule sieht dreimal so hoch aus wie die erste, obwohl der Umsatz nur um ein Drittel gestiegen ist.\n\n**D. Entscheidung für Frau Adeyemi**\n\n| | Silberseife | Mooswinkel |\n|---|---|---|\n| Eigenkapitalrentabilität | 12/40 = **30 %** | 10/50 = **20 %** |\n| Liquidität 2. Grades | (10+6)/80 = **20 %** | (15+3)/20 = **90 %** |\n\n- **Ertragslage spricht für die Silberseife:** Jeder eingesetzte Euro bringt 30 statt 20 Cent Gewinn. Das passt zum Ziel \"viel Gewinn je Euro\".\n- **Finanzlage spricht für Mooswinkel:** Die kurzfristigen Schulden sind zu 90 % statt nur zu 20 % durch Geld und Forderungen gedeckt. Das passt zum Ziel \"schlechte Jahre überstehen\". Dazu kommt die doppelt so hohe Eigenkapitalquote.\n\n**Sie soll Mooswinkel wählen.** Die Finanzlage wiegt hier schwerer: Die Silberseife kann nur ein Fünftel ihrer kurzfristigen Schulden so decken, und ihr Puffer schrumpft seit Jahren. In einem schlechten Jahr könnte sie in Zahlungsprobleme geraten, dann nützt die hohe Rentabilität wenig. Mooswinkel bringt mit 20 % immer noch einen ordentlichen Gewinn. Allerdings liegt auch dort die Liquidität unter 100 %. Wäre ihr der Gewinn wichtiger als die Sicherheit, könnte man anders entscheiden.\n\n**Entnahmen der Silberseife im Jahr 4:**\nEigenkapital Jahr 3 + Gewinn − Entnahmen = Eigenkapital Jahr 4\n45 + 12 − Entnahmen = 40, also Entnahmen = **17 Millionen Euro**.\nDie Eigentümer haben mehr entnommen, als verdient wurde.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nötig waren 10. Die Prüfung ist damit erreicht und gespeichert.\n\n| Aufgabe | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kennzahlen | 3 / 3 | Gewinn und Eigenkapital richtig hergeleitet, Renditen (3 % und 4 %) und Quoten (20 % und 40 %) korrekt. Beide Werte der Silberseife gedeutet, Formel passt. |\n| **B** Branchen | 3 / 3 | Y mit dem Umsatz je Euro Gesamtkapital und der Arbeitsweise begründet. Den Anleger mit 12 % gegen 20 % widerlegt und die Silberseife richtig über dem Branchenwert eingeordnet. |\n| **C** Diagramm | 3 / 3 | Eigenkapitalquote als passende Größe, Diagramm vollständig nachvollziehbar (35 → 20 %). Beide Schwächen des Entwurfs erklärt: falsche Größe und abgeschnittene Achse. |\n| **D** Entscheidung | 3 / 3 | Ertrags- und Finanzlage den beiden Zielen zugeordnet, klar gewichtet und die 17 Millionen Euro Entnahmen richtig erschlossen. |\n\n**Zum Vergleich mit der Musterlösung:**\n- Sie nennt auch Mooswinkel als mögliches Urteil. Die Silberseife wäre ebenfalls vertretbar, wenn Frau Adeyemi ähnliche Ergebnisse wie im Jahr 4 erwartet und den Gewinn höher gewichtet. Du hast diese Gegenposition selbst angedeutet.\n- Zwei Feinheiten würden dein Urteil noch schärfen, ohne dass dafür Punkte fehlten. Die 30 % der Silberseife sind auch deshalb so hoch, weil ihr Eigenkapital klein ist. Und ob eine Kette pünktlich zahlen kann, hängt zusätzlich von den Zahlungsterminen ab.\n\nIn der Einheit ist wieder **1 Lernkarte** fällig. Danach käme **„Direkte und indirekte Steuern vergleichen“**.\n\nMöchtest du zuerst die Karte wiederholen? Du kannst auch direkt weitermachen oder noch Fragen zur Prüfung stellen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b8971831-d710-5241-9148-c79cd87604d4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8971831-d710-5241-9148-c79cd87604d4",
+      "expectedStateVersion": 74,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b8971831-d710-5241-9148-c79cd87604d4",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15,
+    "learner": 20
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Direkte und indirekte Steuern vergleichen\n\nFrau Keller hat 2 000 Euro Einkommen im Monat (vor Steuern), Herr Voss 5 000 Euro. Beide leben allein und kaufen das gleiche Fahrrad für 595 Euro. Darin stecken jeweils 95 Euro Umsatzsteuer. **Trifft die Steuer beide gleich stark?**\n\n**Zwei Arten von Steuern**\n- **Indirekt:** Wer die Steuer dem Staat schuldet, ist nicht der, der sie tragen soll. Bei der Umsatzsteuer überweist sie das Geschäft, bezahlen sollen sie aber die Kunden über den Preis.\n- **Direkt:** Wer die Steuer schuldet, soll sie auch selbst tragen, wie bei der Einkommensteuer. Das gilt auch, wenn der Betrieb sie vom Lohn abzieht und überweist.\n\n**Belastung** kannst du in Euro messen oder als Anteil am Einkommen.\n\nEin gewöhnlicher Monat der beiden sieht so aus (Modelldaten):\n\n| in Euro | Frau Keller | Herr Voss |\n|---|---|---|\n| Einkommensteuer | 200 | 1 000 |\n| Käufe, Preis mit 19 % Umsatzsteuer | 1 190 | 2 380 |\n| Miete, ohne Umsatzsteuer | 610 | 900 |\n| Ersparnis | 0 | 720 |\n\nEin Tipp zum Rechnen: Die 19 % beziehen sich auf den Preis **ohne** Steuer. Der Preis mit Steuer ist also das 1,19-Fache davon.\n\n**Was denkst du:** Welche der beiden Steuern belastet Frau Keller, gemessen an ihrem Einkommen, stärker als Herrn Voss, und warum? Rechne gern nach. Eine erste Vermutung reicht aber auch, und ein vorgerechnetes Beispiel zeige ich dir, wenn du möchtest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 76
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b3381018-f127-57f6-aeab-47029202a708"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2
+   }
+  }
+ ]
+}

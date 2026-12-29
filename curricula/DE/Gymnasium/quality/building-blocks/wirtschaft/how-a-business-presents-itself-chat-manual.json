@@ -1,0 +1,795 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "857b5d4a-0f1d-555b-8e44-cc0867ee4646",
+ "label": "how-a-business-presents-itself",
+ "title": "Wie sich ein Unternehmen zeigt",
+ "taskId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+ "contentSha256": "sha256:f8673631fc7f6566cebb694b3712bd386776d2df23fbbb3c5692b772bcd4a40b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 240,
+  "conversations": 40,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/manual/walk-manual-transcript-240.json",
+   "finalSha256": "sha256:952d86fd0e78b370b470e94e7bbbaeef01f4ae60582ec4b17215a49d4c3c158a",
+   "sha256": "sha256:6f61e3cbb14de90bcd0ab275cf52bf354a48e6f00cf9e3ec8841785379e891ce",
+   "bytes": 904397,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 75,
+   "firstGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 74
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+     "completed": true,
+     "turn": 80,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 77,
+   "conversation": 13,
+   "stoppedAtGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 78,
+   "newLearningSession": true,
+   "resumedAtGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:158eae388286bede548e3bd7874e3a9ed20a455a9062a1eb9b753e08921e0341",
+    "rubricRevision": "sha256:edfbf96901e2b4711cf552a49b7c51da9470802f707096119bc950da3ab4b529",
+    "fingerprint": "sha256:a0519ad93c07488d6d49d0b1c0a0c970ad74aa2c2ae9400eee197221b24fbe0c",
+    "passedAt": "2026-12-28T21:33:45.806635Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 81,
+   "taskCoverage": 1,
+   "handedInTurn": 82,
+   "evaluatedInTurn": 82,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 82,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 82,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:158eae388286bede548e3bd7874e3a9ed20a455a9062a1eb9b753e08921e0341",
+    "rubricRevision": "sha256:edfbf96901e2b4711cf552a49b7c51da9470802f707096119bc950da3ab4b529",
+    "fingerprint": "sha256:a0519ad93c07488d6d49d0b1c0a0c970ad74aa2c2ae9400eee197221b24fbe0c",
+    "passedAt": "2026-12-28T21:33:45.806635Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+   "toTitle": "Standorte für einen Betrieb vergleichen",
+   "to": {
+    "block": "choosing-a-business-location",
+    "unitId": "a23d62fb-00e4-58b3-a785-c789bdd28def"
+   },
+   "turn": 83,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 74,
+   "goalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 81,
+   "goalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 83,
+   "goalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:32:12.766Z",
+   "endedAt": "2026-12-28T21:32:33.788Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:32:34.392Z",
+   "endedAt": "2026-12-28T21:34:00.435Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "860ead33-2b4c-5513-8a38-b291dc387f3a": "Die Wirkung einer Unternehmenspräsentation erklären",
+  "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6": "Ein Gartenbaubetrieb, zwei Auftritte",
+  "82612f0e-cbff-5f77-a39f-92719fdfaa09": "Standorte für einen Betrieb vergleichen",
+  "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78": "Marketingmaßnahmen auf Ziel und Wirkung untersuchen"
+ },
+ "cost": {
+  "coachUsd": 0.4644,
+  "learnerUsd": 0.0763,
+  "totalUsd": 0.5407
+ },
+ "startedAt": "2026-12-28T21:32:12.766Z",
+ "finishedAt": "2026-12-28T21:34:00.435Z",
+ "transcript": [
+  {
+   "index": 74,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die Wirkung einer Unternehmenspräsentation erklären**\n\nHier geht es darum, wie sich ein Unternehmen zeigt: Für wen ist eine Präsentation gemacht, was soll sie dort erreichen, und passt sie dazu? Dein Wissen über Werbung in sozialen Medien hilft dir dabei.\n\n**Ein Fall zum Einstieg:**\nElif Brandt leitet die Bäckerei Krümelwerk. Am Montag stellt sie ihren Betrieb in einer 9. Klasse vor, weil sie Auszubildende sucht. Am Donnerstag bittet sie eine Bank um einen Kredit von 24.000 Euro für einen neuen Ofen.\n\n**Warum sollte sie nicht beide Male dieselbe Präsentation zeigen? Was würdest du jeweils hineinnehmen?**\n\nEine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "82612f0e-cbff-5f77-a39f-92719fdfaa09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Die Wirkung einer Unternehmenspräsentation erklären**\n\nStell dir vor: Elif Brandt leitet die Bäckerei Krümelwerk und stellt ihren Betrieb in einer Woche zweimal vor.\n\n- **Am Montag** sucht sie in einer 9. Klasse Auszubildende.\n- **Am Donnerstag** bittet sie eine Bank um einen Kredit über 24 000 Euro für einen neuen Ofen.\n\n**Warum sollte sie nicht zweimal dasselbe zeigen?** Überleg für beide Termine:\n\n1. Was will Elif erreichen?\n2. Welche Frage hat ihr Publikum im Kopf?\n3. Was würdest du zeigen?\n\nSchreib einfach deine erste Idee auf, Stichworte reichen. Wenn dir das Thema noch neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "82612f0e-cbff-5f77-a39f-92719fdfaa09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9
+   }
+  },
+  {
+   "index": 76,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Montag will sie Azubis gewinnen, die fragen sich „Macht das Spaß und was habe ich davon?“, also würde ich Team, Aufgaben und Chancen nach der Ausbildung zeigen. Donnerstag will sie den Kredit, die Bank fragt sich „Kann sie das Geld zurückzahlen?“, also eher Umsatz, Gewinn und warum sich der neue Ofen lohnt.",
+   "coach": [
+    "Das passt. Du hast bei beiden Terminen Absicht und Frage des Publikums getrennt und deine Auswahl daran ausgerichtet. Dass die Bank vor allem wissen will, ob das Geld zurückkommt, ist genau der Kern. Publikum nennt man hier auch **Adressaten**.\n\nZur **Auswahl** (was vorkommt) gehören noch zwei Dinge: der **Aufbau** (was wann kommt) und die **Gestaltung** (wie es aussieht und klingt). Probier das an einem neuen Fall.\n\n**Die Kletterhalle Steilwerk** (erfunden) stellt sich bei einem Treffen von Sportlehrkräften vor. Sie möchte, dass Schulen dort ihren Wandertag buchen.\n\n| Folie | Inhalt |\n|---|---|\n| 1 | 12 Zeilen in kleiner Schrift darüber, wie der Gründer als Kind auf Bäume stieg |\n| 2 | großes Foto einer Schulklasse an der Kletterwand |\n| 3 | „2 ausgebildete Trainerinnen begleiten jede Klasse.“ Darunter: „Wir sind die coolste Halle der Region!“ |\n| 4 | „9 Euro pro Kind für 2 Stunden, Schuhe inklusive.“ Darunter: Telefonnummer zum Buchen |\n\n1. Wie gut passen **Auswahl, Aufbau und Gestaltung** zu den Lehrkräften? Erkläre zu jedem der drei an einem Beispiel, was es bei ihnen bewirkt.\n2. Auf Folie 3 stehen zwei Sätze. Welcher ist eine **Information**, welcher reine **Eigenwerbung**, und woran erkennst du das?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, starte einfach wieder über „Lernen starten“ auf skillpilot.com. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Wirkung einer Unternehmenspräsentation erklären\n\nStell dir vor: Elif Brandt leitet die Bäckerei Krümelwerk.\n\n- **Am Montag** ist sie in einer 9. Klasse und sucht Auszubildende.\n- **Am Donnerstag** bittet sie eine Bank um einen Kredit über 24.000 Euro für einen neuen Ofen.\n\n**Was meinst du: Warum sollte sie nicht beide Male dasselbe zeigen?** Überleg, was die Klasse und die Bank jeweils wissen wollen und was Elif bei ihnen erreichen möchte.\n\nSchreib einfach deine erste Idee auf, sie muss nicht perfekt sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "82612f0e-cbff-5f77-a39f-92719fdfaa09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Klasse will wissen, wie die Ausbildung bei Krümelwerk ist (Aufgaben, Arbeitszeiten, Team, Chancen danach), und Elif will, dass sie Lust bekommen, sich zu bewerben. Die Bank will vor allem wissen, ob Elif die 24.000 Euro zurückzahlen kann (Umsatz, Gewinn, Nutzen des neuen Ofens), deshalb muss sie dort mit Zahlen Vertrauen schaffen.",
+   "coach": [
+    "**Das ist ein sehr guter Start.** Du hast für beide Gruppen getrennt, was sie wissen wollen und was Elif erreichen will, und passende Inhalte ausgewählt. Bei der Bank kommt es vor allem darauf an, ob nach den Ausgaben genug Geld für die Raten übrig bleibt. Umsatz allein reicht dafür nicht.\n\nNeben der **Auswahl** der Informationen zählen auch der **Aufbau** (was kommt wann?) und die **Gestaltung** (wie sieht es aus, wie klingt es?). Probier das an einem neuen Fall aus:\n\n### Die Kletterhalle wirbt um Schulklassen\n\nDie erfundene Kletterhalle Steilwerk stellt sich bei einem Treffen von Sportlehrkräften vor. Sie möchte, dass Schulen dort ihren Wandertag buchen. Das zeigt sie:\n\n| Folie | Inhalt |\n|---|---|\n| 1 | 12 Zeilen in kleiner Schrift darüber, wie der Gründer als Kind auf Bäume stieg |\n| 2 | großes Foto einer Schulklasse an der Kletterwand |\n| 3 | „2 ausgebildete Trainerinnen begleiten jede Klasse.“ Darunter: „Wir sind die coolste Halle der Region!“ |\n| 4 | „9 Euro pro Kind für 2 Stunden, Schuhe inklusive.“ Darunter: Telefonnummer zum Buchen |\n\n**a)** Nenne die Adressaten und die Absicht. Schreib eine Frage auf, die den Lehrkräften vor einer Buchung wichtig ist. Nenne dann von Folie 3 die Information und die Eigenwerbung.\n\n**b)** Erkläre an je einem Beispiel, wie gut Auswahl, Aufbau und Gestaltung zu diesem Publikum passen.\n\n**c)** Die Halle möchte später von einer Bank einen Kredit für eine neue Kletterwand. Mitarbeiter Ole sagt: „Die Folien kamen bei den Lehrkräften gut an. Also zeigen wir sie auch der Bank.“ Finde den Denkfehler. Nenne eine Information, die die Bank stattdessen braucht.\n\n**d)** Jetzt rückwärts: Auf einem anderen Plakat der Halle steht: „Kletterkurs dienstags um 10 Uhr. Wir betreuen so lange dein Kleinkind. Trag dich hier für eine Probestunde ein.“ Erschließe Adressaten und Absicht. Begründe mit zwei Angaben vom Plakat.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Adressaten sind die Sportlehrkräfte. Die Absicht ist, dass sie ihren Wandertag in der Halle buchen.\nEine wichtige Frage vor der Buchung: „Wie sicher ist das Klettern, und wer passt auf die Klasse auf?“\nFolie 3: Die Information ist „2 ausgebildete Trainerinnen begleiten jede Klasse“, weil man das nachprüfen kann. „Wir sind die coolste Halle der Region!“ ist Eigenwerbung, also nur eine Behauptung ohne Beleg.\n\n**b)**\n- **Auswahl:** Preis, Dauer und Schuhe (Folie 4) passen gut, weil die Lehrkräfte das für die Planung und die Eltern brauchen. Die Kindheit des Gründers hilft ihnen bei der Entscheidung dagegen kaum.\n- **Aufbau:** Der Anfang passt schlecht, weil zuerst die lange Gründergeschichte kommt und man da schon abschalten kann. Der Schluss ist gut, weil am Ende Preis und Telefonnummer stehen und man direkt weiß, wie man bucht.\n- **Gestaltung:** Das große Foto einer Schulklasse passt gut, weil die Lehrkräfte sich ihre eigene Klasse dort vorstellen können. 12 Zeilen in kleiner Schrift kann man bei einem Treffen schlecht lesen.\n\n**c)** Der Denkfehler: Ole schließt daraus, dass etwas bei einem Publikum gut ankommt, dass es auch bei einem anderen passt. Die Bank hat aber eine andere Frage, nämlich ob die Halle den Kredit zurückzahlen kann. Sie braucht zum Beispiel die Angabe, wie viel pro Monat nach allen Ausgaben übrig bleibt, um die Rate zu bezahlen.\n\n**d)** Adressaten sind vermutlich Eltern (oder andere Betreuungspersonen) mit kleinen Kindern, die dienstagvormittags Zeit haben. Die Absicht ist, dass sie eine Probestunde ausprobieren und später vielleicht beim Kurs bleiben.\nBegründung: „Wir betreuen so lange dein Kleinkind“ richtet sich an Leute, die ein kleines Kind versorgen. „Trag dich hier für eine Probestunde ein“ zeigt, dass man zum Mitmachen bewegt werden soll. Der Termin um 10 Uhr passt außerdem zu Leuten, die vormittags nicht arbeiten, zum Beispiel in Elternzeit.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst: Das Lernziel „Die Wirkung einer Unternehmenspräsentation erklären“ ist gemeistert und gespeichert.**\n\n- **Publikum und Absicht:** Du hast beides klar benannt und auf Folie 3 die nachprüfbare Information von der Eigenwerbung getrennt.\n- **Auswahl, Aufbau, Gestaltung:** Du hast jeweils an einem Beispiel erklärt, was es bei den Lehrkräften bewirkt, und auch die Schwächen gesehen.\n- **Oles Denkfehler:** Du hast erkannt, dass die Bank eine andere Frage hat, und die passende Information genannt.\n- **Plakat:** Du hast Adressaten und Absicht mit Angaben vom Plakat belegt und mit „vermutlich“ passend vorsichtig formuliert.\n\nAls Nächstes ist **„Ein Gartenbaubetrieb, zwei Auftritte“** vorgeschlagen. Das ist eine Prüfungsaufgabe zum Abschluss dieser Einheit: Du bearbeitest sie allein, ohne Hilfen, und gibst sie einmal vollständig ab.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "860ead33-2b4c-5513-8a38-b291dc387f3a",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 7
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ein Gartenbaubetrieb, zwei Auftritte\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise und prüfe auch keine Teillösungen.\n\n---\n\nDer erfundene Betrieb Moosgrün baut und pflegt Gärten. In einer Woche stellt er sich zweimal vor.\n\n### Präsentation Schule\n\nEine Grundschule möchte einen Schulgarten. Eine Gruppe aus Lehrkräften und Eltern entscheidet, welcher Betrieb ihn bauen darf. Sie kann höchstens 8 000 Euro ausgeben. In den Sommerferien ist niemand da, der gießen kann.\n\n| Folie | Inhalt |\n|---|---|\n| 1 | zwei Fotos derselben Fläche nebeneinander. Unter „Vor dem Bau“ ist eine leere Wiese zu sehen. Unter „Bei der Ernte“ ernten Kinder im Schulgarten, den Moosgrün dort gebaut hat. |\n| 2 | Tabelle zur Motorstärke von 4 Transportern und 2 Baggern |\n| 3 | „Unser Angebot: 6 Hochbeete für 7 500 Euro, fertig in 3 Wochen.“ |\n| 4 | „Wir sind der kreativste Betrieb weit und breit!“ Darunter: „Am Dienstag zeigen wir Ihnen gern den Schulgarten auf den Fotos.“ |\n\n### Präsentation Straße\n\nMoosgrün möchte am Ende einer ruhigen Wohnstraße einen Lagerplatz für Erde und Steine einrichten. Dort wohnen viele Familien mit kleinen Kindern. Bisher fährt kaum ein Lkw durch die Straße. Die Gemeinde hört sich zuerst an, was die Nachbarn sagen. Danach entscheidet sie, ob sie den Platz erlaubt. Moosgrün lädt die Nachbarn zu einem Treffen ein.\n\n| Folie | Inhalt |\n|---|---|\n| 1 | „Moosgrün wächst: 20 % mehr Aufträge als im Vorjahr!“ |\n| 2 | Fotos von Gärten, für die Moosgrün Preise gewonnen hat, dazu laute Musik |\n| 3 | Tabelle mit 30 Zeilen in sehr kleiner Schrift. In Zeile 28 steht: „Höchstens 6 Lkw-Fahrten am Tag, nur zwischen 9 und 12 Uhr.“ |\n| 4 | „Vielen Dank!“ Danach ist das Treffen zu Ende. Fragen sind nicht vorgesehen. |\n\nNach dem Treffen unterschreiben viele Nachbarn eine Liste gegen den Lagerplatz. Eine Nachbarin sagt: „Ich weiß immer noch nicht, was da auf uns zukommt.“\n\n---\n\n### Aufgaben\n\n**A.** Nenne für jede der beiden Präsentationen die Adressaten, die Absicht des Betriebs und eine Frage, die diesem Publikum wichtig ist. Nenne außerdem aus der Präsentation Schule eine Information, die man nachprüfen kann, und eine Eigenwerbung.\n\n**B.** Erkläre, wie gut die Präsentation Schule zu ihrem Publikum und ihrer Absicht passt. Nimm je ein Beispiel für Auswahl, Aufbau und Gestaltung und begründe jedes. Wenigstens ein Beispiel soll gut passen und wenigstens eines schlecht. Nenne außerdem eine Information, die diesem Publikum für seine Entscheidung noch fehlt.\n\n**C.** Schließe von der Reaktion der Nachbarn auf mögliche Ursachen in der Präsentation Straße. Erkläre zwei mögliche Ursachen. Sie sollen zu zwei verschiedenen Bereichen gehören, also zu Auswahl, Aufbau oder Gestaltung. Zeige bei jeder Ursache Schritt für Schritt, wie sie dazu beitragen kann, dass Nachbarn gegen den Platz unterschreiben. Schlage außerdem eine genaue Änderung vor, die eine deiner Ursachen behebt.\n\n**D.** Moosgrün bekommt den Auftrag der Grundschule. Danach plant der Betrieb ein zweites Treffen mit den Nachbarn. Ein Mitarbeiter sagt: „Der Auftrag beweist, dass unsere Folien aus der Schule überzeugt haben. Also zeigen wir sie jetzt auch den Nachbarn.“ Beurteile, ob der Auftrag das wirklich beweist. Nenne dazu eine andere mögliche Erklärung für den Auftrag. Wähle dann eine Folie aus der Schule und begründe, ob sie eine wichtige Frage der Nachbarn beantwortet. Nenne diese Frage. Der Mitarbeiter möchte außerdem die Zahl der Lkw-Fahrten beim zweiten Treffen verschweigen. Entscheide, ob der Betrieb das tun soll. Nenne einen Grund für deine Entscheidung und einen Einwand dagegen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "82612f0e-cbff-5f77-a39f-92719fdfaa09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Adressaten, Absicht, Frage**\n\n*Schule:*\n- Adressaten: die Gruppe aus Lehrkräften und Eltern, die über den Auftrag entscheidet.\n- Absicht: Moosgrün will den Auftrag für den Schulgarten bekommen.\n- Wichtige Frage: „Wer gießt in den Sommerferien, oder wie überlebt der Garten diese Zeit?“\n\n*Straße:*\n- Adressaten: die Nachbarn der Wohnstraße, darunter viele Familien mit kleinen Kindern.\n- Absicht: Die Nachbarn sollen den Lagerplatz akzeptieren, damit die Gemeinde ihn erlaubt.\n- Wichtige Frage: „Wie viele Lkw fahren wann durch unsere Straße, und ist das für die Kinder sicher?“\n\n*Aus der Präsentation Schule:*\n- Nachprüfbare Information: „6 Hochbeete für 7 500 Euro, fertig in 3 Wochen.“\n- Eigenwerbung: „Wir sind der kreativste Betrieb weit und breit!“\n\n**B. Passt die Präsentation Schule?**\n\n- **Auswahl, passt schlecht:** Die Tabelle zur Motorstärke (Folie 2) hilft der Gruppe nicht bei der Entscheidung. Sie will wissen, was der Garten kostet, kann und an Pflege braucht, nicht wie stark die Bagger sind.\n- **Aufbau, passt gut:** Am Schluss (Folie 4) steht die Einladung, den Schulgarten am Dienstag anzusehen. So weiß die Gruppe am Ende, was sie als Nächstes tun kann, und kann selbst prüfen, ob die Arbeit gut ist. Der Satz mit dem „kreativsten Betrieb“ davor hilft aber nicht.\n- **Gestaltung, passt gut:** Die zwei Fotos derselben Fläche nebeneinander (Folie 1) zeigen auf einen Blick, was aus einer Wiese werden kann. Die erntenden Kinder passen zu Lehrkräften und Eltern, weil sie sich ihre eigenen Kinder dort vorstellen können.\n\n*Fehlende Information:* wie der Garten in den Sommerferien bewässert wird, z. B. ob es eine automatische Bewässerung gibt und ob sie in den 7 500 Euro enthalten ist. Es bleiben nur 8 000 − 7 500 = 500 Euro Spielraum.\n\n**C. Mögliche Ursachen in der Präsentation Straße**\n\n*Ursache 1 (Gestaltung):* Die Angabe zu den Lkw steht in Zeile 28 einer Tabelle mit 30 Zeilen in sehr kleiner Schrift.\n→ Die Nachbarn können sie kaum lesen oder finden.\n→ Sie wissen nicht, dass es höchstens 6 Fahrten zwischen 9 und 12 Uhr sein sollen.\n→ Sie stellen sich vielleicht vor, dass den ganzen Tag Lkw fahren, auch wenn die Kinder unterwegs sind.\n→ Aus Sorge unterschreiben sie gegen den Platz.\n\n*Ursache 2 (Aufbau):* Nach „Vielen Dank!“ ist das Treffen zu Ende, Fragen sind nicht vorgesehen.\n→ Die Nachbarn können nicht nachfragen, was auf sie zukommt, etwa zu Sicherheit oder Lärm.\n→ Ihre Unklarheit bleibt, und sie können den Eindruck bekommen, dass ihre Sorgen dem Betrieb egal sind.\n→ Sie wenden sich mit der Unterschriftenliste an die Gemeinde.\n\n*Änderung zu Ursache 1:* Eine eigene Folie direkt am Anfang, in großer Schrift: „Höchstens 6 Lkw-Fahrten am Tag, nur zwischen 9 und 12 Uhr.“ Die lange Tabelle fällt weg.\n\nOb das wirklich die Gründe waren, weiß man nicht sicher. Manche Nachbarn wären vielleicht auch bei guten Folien gegen den Platz.\n\n**D. Zweites Treffen**\n\n*Beweist der Auftrag, dass die Folien überzeugt haben?* Nein. Die Gruppe kann sich auch aus anderen Gründen entschieden haben, z. B. weil Moosgrün das günstigste Angebot hatte oder weil der Besuch im Schulgarten am Dienstag sie überzeugt hat. Und selbst wenn die Folien gut waren, sind die Nachbarn ein anderes Publikum mit anderen Fragen.\n\n*Folie aus der Schule:* Folie 1 (Vorher-nachher-Fotos vom Schulgarten). Die wichtige Frage der Nachbarn ist: „Wie viele Lkw fahren wann durch unsere Straße?“ Die Folie beantwortet das nicht. Sie zeigt nur, dass Moosgrün einen Garten bauen kann, aber nichts über Verkehr oder den Lagerplatz.\n\n*Lkw-Fahrten verschweigen?* Nein, das soll der Betrieb nicht tun.\n- Grund: Die Fahrten betreffen die Nachbarn und ihre Kinder direkt. Sie brauchen die Zahl, um sich eine Meinung zu bilden. Wenn sie später merken, dass etwas verschwiegen wurde, vertrauen sie dem Betrieb nicht mehr.\n- Einwand: Die Zahl könnte manche erst recht abschrecken, weil bisher kaum ein Lkw durch die Straße fährt und 6 Fahrten dann viel wirken.\n- Trotzdem bleibe ich bei Nein: Der Betrieb sollte die Zahl offen nennen, erklären, was er für die Sicherheit tun will, und Fragen zulassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). „Ein Gartenbaubetrieb, zwei Auftritte“ ist gemeistert und gespeichert. Sehr gute Arbeit!\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | Für beide Präsentationen hast du Publikum, Absicht und eine passende Frage genannt. Information und Eigenwerbung sind richtig getrennt. |\n| **B** | 3 / 3 | Auswahl, Aufbau und Gestaltung sind jeweils mit der Wirkung auf die Gruppe begründet, mit guten und schlechten Beispielen. Die fehlende Bewässerung in den Ferien ist genau die wichtige Lücke. |\n| **C** | 3 / 3 | Zwei Ursachen aus verschiedenen Bereichen, jeweils Schritt für Schritt bis zur Unterschrift, dazu eine genaue Änderung. |\n| **D** | 3 / 3 | Du hast gezeigt, warum der Auftrag nichts über die Folien beweist, Folie 1 an einer Frage der Nachbarn geprüft und deine Entscheidung mit Grund und Einwand vertreten. |\n\n**Vergleich mit der Musterlösung:**\n- **Aufbau Schule:** Dort wird als Schwäche genannt, dass die Fahrzeugtabelle *vor* dem Angebot kommt, sodass die Gruppe den Preis erst spät erfährt. Dein Beispiel mit der Einladung am Schluss zählt genauso.\n- **Straße:** Als weitere mögliche Ursache nennt sie Folie 1: „20 % mehr Aufträge“ kann bei den Nachbarn die Sorge vor noch mehr Lkw wecken.\n- **Verschweigen:** Auch das Gegenteil wäre mit Begründung voll gewertet worden. Dein Nein mit dem Vorschlag, die Zahl offen zu nennen und Fragen zuzulassen, ist gut durchdacht.\n\nGut war auch dein Hinweis, dass man die Gründe der Nachbarn nicht sicher kennt.\n\nAls Nächstes ist **„Standorte für einen Betrieb vergleichen“** vorgeschlagen. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+      "expectedStateVersion": 52,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8102bdc5-bad6-5ab1-ab0f-6e17c9439fc6",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "82612f0e-cbff-5f77-a39f-92719fdfaa09"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.8,
+    "learner": 13.6
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Standorte für einen Betrieb vergleichen\n\nDer erfundene Betrieb **Astwerk** baut Regale und sucht einen Ort für seine neue Fabrik:\n\n- **Moorfeld** liegt ruhig auf dem Land. Dort wohnt man schön.\n- **Steinbrück** liegt an der Autobahn, gleich neben dem Sägewerk, das Astwerk das Holz liefert.\n\nEigenschaften eines Ortes, die für einen Betrieb wichtig sind, heißen **Standortfaktoren**.\n\n**Was meinst du: Wohin soll die Fabrik?** Überleg, was du über die beiden Orte wissen müsstest, um das zu entscheiden. Was davon kann man genau messen, und was nur schätzen?\n\nSchreib einfach deine erste Idee auf. Wenn du lieber erst eine Erklärung mit durchgerechnetem Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8c9f8fb2-18be-5e9c-86bf-3aea14a10b78"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.7
+   }
+  }
+ ]
+}

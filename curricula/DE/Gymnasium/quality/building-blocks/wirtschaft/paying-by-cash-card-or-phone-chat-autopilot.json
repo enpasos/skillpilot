@@ -1,0 +1,670 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "48485725-c818-51b5-ba66-d853f0999a88",
+ "label": "paying-by-cash-card-or-phone",
+ "title": "Bar, Karte oder Handy",
+ "taskId": "58a8b340-8a54-5cda-bf2d-c1c18cdf5daf",
+ "contentSha256": "sha256:d960f928462d3a3b39dc64891151f8890d3bae444fc5701e6edc69ee6fafd0d4",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 150,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/autopilot/walk-autopilot-transcript-150.json",
+   "finalSha256": "sha256:6cb129e0ecac30f023d6b30cac564a1d41b7a654e62bd6497b4c3187a7d2c529",
+   "sha256": "sha256:b4350bf83a087700babbe987eb95f14f8ced1b003c21b83161932eabf5ed523b",
+   "bytes": 524795,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 32,
+   "firstGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+   "chosenBy": "backend",
+   "startedInTurn": 31
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+     "completed": true,
+     "turn": 37,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 34,
+   "conversation": 7,
+   "stoppedAtGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 35,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "58a8b340-8a54-5cda-bf2d-c1c18cdf5daf",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b7aa55b64745c54097de2cff5d71d8a20746c30450f5bac94be760f66b65ddce",
+    "rubricRevision": "sha256:93b0f26d8188d8805221bbfcc729f3a83d05d7c1a3ca4cf566316fe5c1fb489f",
+    "fingerprint": "sha256:1fd0f76e3634e1821c84e39fdeadfd7974409950d0fc34165da752849eb1551b",
+    "passedAt": "2026-12-28T21:24:34.674766Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 38,
+   "taskCoverage": 1,
+   "handedInTurn": 39,
+   "evaluatedInTurn": 39,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 39,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 39,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:b7aa55b64745c54097de2cff5d71d8a20746c30450f5bac94be760f66b65ddce",
+    "rubricRevision": "sha256:93b0f26d8188d8805221bbfcc729f3a83d05d7c1a3ca4cf566316fe5c1fb489f",
+    "fingerprint": "sha256:1fd0f76e3634e1821c84e39fdeadfd7974409950d0fc34165da752849eb1551b",
+    "passedAt": "2026-12-28T21:24:34.674766Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+   "toTitle": "Haushaltsbudget und Sparziele planen",
+   "to": {
+    "block": "a-month-on-a-fixed-budget",
+    "unitId": "0d28fd22-5067-535d-a63c-4ad4302d1f59"
+   },
+   "turn": 39,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 31,
+   "goalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 37,
+   "goalId": "58a8b340-8a54-5cda-bf2d-c1c18cdf5daf",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 39,
+   "goalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:22:57.783Z",
+   "endedAt": "2026-12-28T21:23:21.432Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:23:22.004Z",
+   "endedAt": "2026-12-28T21:24:40.369Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e2ac2cc2-894a-5e61-8acb-f5d88811739d": "Eine passende Zahlungsart auswählen",
+  "58a8b340-8a54-5cda-bf2d-c1c18cdf5daf": "Longboard, Schlafsack und Wasser",
+  "e5b070d2-daa5-5b8e-8782-32bb8a6865d2": "Haushaltsbudget und Sparziele planen",
+  "5797927f-77d1-51e2-9c71-ccf46dec6b97": "Kupferplatten in Schweden, Taler in Modellland"
+ },
+ "cost": {
+  "coachUsd": 0.3921,
+  "learnerUsd": 0.0866,
+  "totalUsd": 0.4787
+ },
+ "startedAt": "2026-12-28T21:22:57.783Z",
+ "finishedAt": "2026-12-28T21:24:40.369Z",
+ "transcript": [
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n**Haltbarkeit:** Im Vorteil waren die Kupferplatten. Papier reißt und brennt leicht. Kupfer ist ein Metall und geht dabei nicht so schnell kaputt. Dazu passt, dass man mit den Platten noch bis ins achtzehnte Jahrhundert zahlte.\n**Reisen:** Die größten Platten wogen fast 20 kg. Ein Geldschein wiegt fast nichts, auch wenn er für viel Geld steht. Kaufleute mussten also nicht schwer schleppen.\n**Kleine Beträge:** Eine große Platte war viel wert, und man konnte nicht einfach ein Stück für den Einkauf abgeben. Dafür gab es Münzen mit geringerem Wert, mit denen man kleine Beträge passend zahlen konnte.\n\n**B.**\nDie Behauptung stimmt nicht. Die Bank versprach, jeden Schein jederzeit in Metallgeld zu tauschen. Sie gab aber immer mehr Scheine aus. Als viele Menschen gleichzeitig tauschen wollten, hatte sie nicht genug Metallgeld und wurde schließlich geschlossen. Die neuere Form hat sich hier also nicht gehalten, und mit Kupferplatten zahlte man noch bis ins achtzehnte Jahrhundert. Eine neue Form ist nicht in allem besser: Die Scheine waren leichter, aber weniger haltbar und vom Versprechen der Bank abhängig.\n**Grund für die Platten:** Ihr Kupfer war auch als Metall begehrt, zum Beispiel für Kessel. Man hatte also etwas Wertvolles in der Hand und brauchte kein Versprechen einer Bank.\n\n**C.**\n**Beobachtung 1: Tauschmittel.** Die Preise steigen ständig. Bis die Besitzerin die Taler ausgibt, bekommt sie dafür weniger. Kaffee und Brennholz kann sie selbst brauchen oder weitertauschen, deshalb nimmt sie diese lieber.\n**Beobachtung 2: Recheneinheit (Wertmaßstab).** Frau Sand fehlt der Preis des ersten Ladens am Freitag. Die 60 Taler sind vom Montag und lassen sich nicht einfach mit den 66 Talern vergleichen. Der erste Laden kann trotz Erhöhung noch günstiger sein, zum Beispiel wenn der Rucksack dort am Freitag 63 Taler kostet: 63 < 66.\n**Beobachtung 3: Wertaufbewahrung.** Zurückgelegtes Geld verliert an Kaufkraft. Die Stadt kauft deshalb lieber sofort, weil sie später für denselben Betrag weniger Papier bekäme.\nBei stabiler Kaufkraft und kaum geändertem Papierpreis könnte die Stadt Geld zurücklegen, zum Beispiel auf einem Konto, und das Papier erst kaufen, wenn sie es braucht.\n\n**D.**\nJanuar: 12 000 : 40 = 300 Holzplatten\nDezember: 12 000 : 100 = 120 Holzplatten\nProbe: 300 · 40 = 12 000 und 120 · 100 = 12 000.\nDas sind 180 Platten weniger.\n\nRichtig ist, dass die Stadt genau den vereinbarten Betrag gezahlt hat. Falsch ist, dass die Tischlerei genauso gut dasteht wie erwartet. Sie hat mit 300 Platten gerechnet und bekommt nur 120. Für 300 Platten bräuchte sie jetzt 300 · 100 = 30 000 Taler.\n\nEin Unternehmen, das erst später bezahlt wird, muss schon vorher planen können, was es mit dem Geld kaufen kann. Bei stabiler Kaufkraft hätte die Tischlerei im Dezember wie erwartet 300 Platten bekommen. So hat sie die Tische geliefert, bekommt dafür aber viel weniger Material.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Die Prüfung ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Haltbarkeit, Transport und Teilbarkeit am Material erklärt, die fast 20 kg genannt. |\n| **B** | 3 / 3 | Behauptung am Verlauf in Schweden widerlegt, Kupfer als Grund für die weitere Annahme genannt. |\n| **C** | 3 / 3 | Alle drei Geldfunktionen zugeordnet und erklärt, fehlenden Freitagspreis und passendes Beispiel (63 Taler) angegeben, Vorsorge genannt. |\n| **D** | 3 / 3 | 300 und 120 Platten berechnet, gezahlten Betrag und Kaufkraft sauber getrennt. |\n\n**Ein Tipp zu B:** Du hast das gebrochene Versprechen und die Abhängigkeit davon erklärt. Noch klarer wird es, wenn du den letzten Schritt aussprichst: Die Menschen **verloren das Vertrauen** und nahmen die Scheine deshalb nicht mehr an. Wer fürchtet, dass andere einen Schein ablehnen, will ihn selbst auch nicht mehr. Die Scheine verloren also ihre **Akzeptanz**.\n\n**Zu C:** In der Musterlösung heißen die drei Funktionen Bezahlen, Preise vergleichen und Kaufkraft aufbewahren. Das entspricht deinen Begriffen Tauschmittel, Recheneinheit und Wertaufbewahrung.\n\nAls nächstes Thema steht **„Eine passende Zahlungsart auswählen“** an. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5797927f-77d1-51e2-9c71-ccf46dec6b97",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5797927f-77d1-51e2-9c71-ccf46dec6b97",
+      "expectedStateVersion": 21,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5797927f-77d1-51e2-9c71-ccf46dec6b97",
+      "savedMastery": 1,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2,
+    "learner": 15
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Eine passende Zahlungsart auswählen**\n\nEs geht darum, bei einem Kauf zu vergleichen, welche Zahlungsarten **möglich, sicher, praktisch und günstig** sind, und dann begründet eine zu wählen.\n\nProbier es gleich an einem Fall:\n\n> Jonas kauft auf dem Flohmarkt ein gebrauchtes Fahrrad für 60 Euro. Die Verkäuferin nimmt Bargeld oder eine Überweisung direkt auf ihr Konto, aber keine Karte. Jonas hat 20 Euro dabei. Der nächste Geldautomat seiner Bank ist 20 Minuten zu Fuß entfernt und für ihn kostenlos. Ein Automat direkt nebenan verlangt 5 Euro Gebühr. Überweisen kann er sofort und kostenlos mit dem Handy.\n\n**Wie würdest du an seiner Stelle bezahlen, und warum?** Deine erste Idee reicht, sie muss noch nicht perfekt sein.\n\nWenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach „erklär mal“. Und falls du zu diesem Thema schon Aufgaben gelöst hast, schreib mir kurz, welche. Dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5b070d2-daa5-5b8e-8782-32bb8a6865d2"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde per Überweisung mit dem Handy bezahlen. Das geht sofort und kostet nichts, und ich müsste weder 20 Minuten zum Automaten laufen noch 5 Euro Gebühr für den Automaten nebenan zahlen. Vorher würde ich aber den Namen und die IBAN der Verkäuferin genau prüfen und das Geld erst schicken, wenn ich das Rad gesehen und ausprobiert habe.",
+   "coach": [
+    "Das ist eine gut begründete Wahl. Du hast die Kosten (0 statt 5 Euro) und den Aufwand (kein Fußweg) verglichen. Besonders wichtig ist, dass du erst nach der Probefahrt zahlst: Eine Überweisung lässt sich nicht einfach zurückholen.\n\nJetzt eine neue Situation, die du wieder allein löst:\n\n> **a)** Mira (18) will in einem Onlineshop, den sie nicht kennt, Kopfhörer für 60 Euro bestellen. Der Shop bietet an:\n> - **Vorkasse** per Überweisung: 58 Euro\n> - **Rechnung:** 62 Euro\n> - **Bezahldienst mit Käuferschutz:** 60 Euro\n> - **Kreditkarte:** 60 Euro\n>\n> Mira hat ein Bankkonto und ein Konto beim Bezahldienst, aber keine Kreditkarte.\n>\n> **b)** Am Samstag geht Mira auf ein Straßenfest und will höchstens 20 Euro ausgeben. Alle Stände nehmen Bargeld und Karte. Bargeld bekommt sie kostenlos. Im Gedränge kann man leicht etwas verlieren.\n\n**Wie sollte Mira in a) und in b) bezahlen?** Begründe jeweils, was für dich den Ausschlag gibt und welchen Nachteil du dabei in Kauf nimmst. Sag bei b) auch, was sie tun sollte, wenn das verloren geht, womit sie zahlen wollte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Eine passende Zahlungsart auswählen**\n\nEs geht um eine Frage, die du bei jedem Einkauf beantwortest: bar, Karte, Handy oder im Internet etwas anderes? Vier Fragen helfen dir dabei:\n\n1. **Was geht überhaupt?** Kannst du die Zahlungsart nutzen, und nimmt der Laden sie an?\n2. **Was kostet sie?** Zum Beispiel Gebühren beim Geldabheben.\n3. **Wie sicher ist sie?** Was passiert bei Verlust, und was, wenn die Ware nie ankommt?\n4. **Wie praktisch ist sie?** Geht es schnell, brauchst du Akku, behältst du den Überblick?\n\nZuerst streichst du, was nicht geht. Dann wägst du ab, was bei diesem Kauf am meisten zählt.\n\n**Probier es gleich aus:** Nuria (18) kauft Fußballschuhe für 50 €.\n\n- Sie hat 10 € Bargeld dabei, der Rest liegt auf ihrem Konto.\n- Ihre Bankkarte ist auch im Handy gespeichert.\n- Der Laden nimmt Bargeld, Karte und Handy.\n- Der Geldautomat nebenan verlangt 4 € Gebühr. Zahlen mit Karte oder Handy kostet sie nichts.\n\n**Wie sollte Nuria bezahlen, und warum?**\n\nSchreib einfach deine erste Idee, sie muss noch nicht perfekt sein. Wenn du lieber erst ein Beispiel durchgerechnet sehen möchtest oder an diesem Ziel schon gearbeitet hast, sag mir das."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 22,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "e5b070d2-daa5-5b8e-8782-32bb8a6865d2"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, Nuria zahlt mit Karte oder Handy: Bar geht nicht direkt, weil sie nur 10 € dabeihat, und erst abzuheben würde 4 € extra kosten (54 € statt 50 €). Karte und Handy werden angenommen und kosten nichts, wobei ich die Karte nehmen würde, falls ihr Handyakku fast leer ist.",
+   "coach": [
+    "Richtig, und gut begründet. Du hast erst geprüft, was verfügbar ist, dann die Kosten verglichen (54 € bar gegenüber 50 €) und mit dem Handyakku auch an das Praktische gedacht.\n\nOffen sind noch die Sicherheit und das Bezahlen im Internet. Beides steckt in dieser Übung:\n\n### Ein Sommer im Freibad\n\nArvid (18) geht ins Freibad. Der Eintritt kostet 4 Euro. Es gibt zwei Wege hinein:\n\n- Die Kasse nimmt nur Bargeld. Dort wartet man 15 Minuten.\n- Der Ticketautomat nimmt nur Karte oder Handy. Dort wartet man nicht.\n\nArvid hat 10 Euro Bargeld, eine Bankkarte und ein Handy, in dem die Karte gespeichert ist. Seine Bank verlangt für jede Zahlung mit Karte oder Handy 0,30 Euro. Bargeld bekommt er bei ihr kostenlos.\n\n**a)** Nenne alle Zahlungsarten, die für Arvid verfügbar sind. Berechne für jede, was ihn ein Besuch insgesamt kostet.\n\n**b)** Arvid geht im Sommer 40 Mal ins Freibad. Nimm an, dass Preise und Wartezeit immer gleich sind. Berechne, wie viel Gebühr er zahlt, wenn er immer die Karte nimmt, und wie lange er wartet, wenn er immer bar zahlt. Entscheide, was du ihm rätst, und begründe, was für dich schwerer wiegt.\n\n**c)** Arvids Freund Kian sagt: „Ich nehme nur die Karte mit. Damit kann meinem Geld nichts passieren.“ Seine PIN steht auf einem Zettel in der Kartenhülle. Finde den Denkfehler. Sag, was Kian vorher ändern und was er bei Verlust tun soll.\n\n**d)** Jetzt rückwärts: Arvid bestellt eine Taucherbrille in einem fremden Onlineshop. Der Shop bietet Vorkasse per direkter Überweisung an den Shop, Rechnung und einen Bezahldienst mit Käuferschutz an. Arvid zahlt, bevor das Paket kommt. Es kommt nie an. Der Zahlungsanbieter hatte für diesen Fall eine Erstattung zugesagt und zahlt Arvid das Geld zurück. Erschließe, welche der drei Zahlungsarten Arvid gewählt hat. Begründe es mit dem Zeitpunkt der Zahlung und mit der Zusage des Anbieters.\n\nLöse die Teile in deinem eigenen Tempo. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 3
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Arvid hat drei Möglichkeiten:\n- Bar an der Kasse: **4,00 €**, dazu 15 Minuten warten\n- Karte am Automaten: 4,00 € + 0,30 € = **4,30 €**, ohne Warten\n- Handy am Automaten: 4,00 € + 0,30 € = **4,30 €**, ohne Warten\n\n**b)**\n- Gebühr mit Karte: 40 · 0,30 € = **12 €**\n- Wartezeit mit Bargeld: 40 · 15 min = 600 min = **10 Stunden**\n\nIch würde ihm die Karte raten. Er zahlt 12 € mehr, spart aber 10 Stunden, also 1,20 € pro gesparter Stunde. Für mich wiegt die Zeit schwerer. Wenn er sehr wenig Geld hat und beim Warten z. B. mit Freunden quatscht, wäre bar aber auch okay.\n\n**c)** Kians Denkfehler ist, dass er denkt, eine Karte sei automatisch sicher. Sie kann verloren gehen oder geklaut werden, und mit dem PIN-Zettel in der Hülle kann der Finder Geld abheben. Kian sollte vorher den Zettel entfernen und sich die PIN merken. Weil der Zettel schon rumlag, könnte er die PIN auch ändern. Bei Verlust sollte er die Karte sofort sperren lassen (bei der Bank oder über den Sperrnotruf 116 116), seine Kontoumsätze prüfen und bei Diebstahl zur Polizei gehen.\n\n**d)** Er hat den **Bezahldienst mit Käuferschutz** gewählt.\n- Zeitpunkt: Er hat vor der Lieferung gezahlt. Damit fällt die Rechnung weg, weil man da normalerweise erst zahlt, wenn die Ware da ist.\n- Zusage: Bei der Vorkasse geht das Geld direkt an den Shop, und kein Anbieter verspricht eine Erstattung. Das macht nur der Bezahldienst mit Käuferschutz.",
+   "coach": [
+    "Alle vier Teile stimmen und sind sauber begründet. **„Eine passende Zahlungsart auswählen“ ist damit nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **a) und b):** Verfügbarkeit, Kosten und Wartezeit sind richtig berechnet. Gut ist, dass du Geld gegen Zeit abgewogen hast und auch sagst, wann bar für Arvid okay wäre.\n- **c):** Du hast den Denkfehler erkannt und beides genannt: was Kian vorher ändern und was er bei Verlust tun soll.\n- **d):** Deine Schlussfolgerung passt, weil du Zahlungszeitpunkt und Erstattungszusage verbunden hast.\n\nAls Nächstes käme die Prüfungsaufgabe **„Longboard, Schlafsack und Wasser“** (12 Punkte). Du bearbeitest sie allein und gibst alles auf einmal ab, ohne Hinweise zwischendurch.\n\nMöchtest du jetzt damit weitermachen, oder hast du erst noch Fragen zum Bezahlen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+      "expectedStateVersion": 22,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e2ac2cc2-894a-5e61-8acb-f5d88811739d",
+      "savedMastery": 1,
+      "stateVersion": 23,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58a8b340-8a54-5cda-bf2d-c1c18cdf5daf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58a8b340-8a54-5cda-bf2d-c1c18cdf5daf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Longboard, Schlafsack und Wasser**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einer Nachricht ab.\n\n---\n\nAlle Personen, Läden und Preise sind erfunden.\n\nJelena (19) hat ein Konto mit genug Geld, eine Bankkarte und ein Handy, in dem die Karte gespeichert ist. Im Portemonnaie hat sie 20 Euro. Zahlungen mit Karte oder Handy und Überweisungen kosten sie bei ihrer Bank nichts.\n\n**Das Longboard auf dem Flohmarkt.** Herr Brandt verkauft ein gebrauchtes Longboard für 45 Euro. Jelena kennt ihn nicht. Er hat kein Lesegerät. Scheine und Münzen nimmt er. Dann kann Jelena das Longboard sofort mitnehmen. Auch mit einer Überweisung ist er einverstanden. Er kann am Stand aber nicht nachsehen, ob das Geld angekommen ist. Deshalb würde er das Longboard erst am Montag als Paket schicken. Jelena müsste dann 3 Euro für den Versand zusätzlich überweisen. Solange Jelena weder bar bezahlt noch überwiesen hat, kann er das Longboard an andere verkaufen.\n\nNeben dem Flohmarkt steht der Automat einer fremden Bank. Jedes Abheben kostet dort 5 Euro Gebühr. Am Automaten von Jelenas eigener Bank ist das Abheben kostenlos. Für den Weg hin und zurück braucht sie 40 Minuten.\n\n**Der Schlafsack im Internet.** Jelena findet einen Schlafsack für 80 Euro. Sie kennt den Onlineshop nicht und findet auch keine Bewertungen. Der Versand ist kostenlos. Der Shop bietet drei Zahlungsarten an:\n\n| Zahlungsart | Bedingung |\n|---|---|\n| Vorkasse per direkter Überweisung an den Shop | Der Preis sinkt um 4 Euro. |\n| Bezahldienst mit Käuferschutz | Es kommen 2 Euro Gebühr dazu. Kommt keine Ware an, erstattet der Dienst den ganzen gezahlten Betrag. |\n| Rechnung | Es kommen 3,50 Euro Gebühr dazu. Jelena zahlt erst, wenn der Schlafsack da ist. |\n\nIhr Freund Tim rät: „Das Minimalprinzip sagt: Erreiche dein Ziel mit möglichst wenig Geld. Den Schlafsack gibt es bei allen drei Zahlungsarten. Also ist die billigste auch die beste.“\n\n**Das Wasser am Kiosk.** Frau Demir und Herr Lund kaufen am selben Kiosk je eine Flasche Wasser für 2 Euro. Beide haben genug Bargeld und ein geladenes Handy, in dem ihre Karte gespeichert ist. Der Kiosk nimmt beides an. Keine der beiden Zahlungsarten kostet eine Gebühr, und auch das Abheben war kostenlos. Frau Demir zahlt bar. Herr Lund zahlt mit dem Handy. Beide haben ihre Wahl gut überlegt.\n\n### Aufgaben\n\n**A.** Prüfe für das Longboard vier Zahlungsarten: Karte, Handy anstelle der Karte, Bargeld und Überweisung. Gib jeweils an, ob sie verfügbar ist, und begründe es mit dem Material. Berechne dann für jeden möglichen Weg, was Jelena insgesamt ausgibt. Geld von verschiedenen Automaten zählt dabei als verschiedener Weg.\n\n**B.** Berechne, was Jelena für den Schlafsack bei jeder der drei Zahlungsarten insgesamt zahlt. Beurteile dann Tims Rat. Vergleiche dazu, was Jelena mit der billigsten Zahlungsart spart, mit dem, was sie dabei verlieren kann. Erkläre auch, warum dieser Verlust bei einer der anderen Zahlungsarten nicht droht.\n\n**C.** Erschließe aus der Wahl am Kiosk, was Frau Demir und was Herrn Lund wichtig sein könnte. Nenne für jede Person einen möglichen Grund. Erkläre jeweils, warum die andere Zahlungsart zu diesem Grund schlechter passt. Begründe außerdem, warum die Kosten die verschiedene Wahl nicht erklären.\n\n**D.** Entscheide, auf welchem Weg Jelena das Longboard bezahlen soll. Nenne einen Vorteil und einen Nachteil deines Wegs. Beide müssen zu verschiedenen Kriterien gehören, zum Beispiel Kosten, Sicherheit oder Tempo, und sich auf das Material stützen. Begründe, warum der Vorteil für dich schwerer wiegt. Gib zum Schluss eine Angabe aus dem Material an, die anders sein müsste, damit du anders entscheidest, und sag, welchen Weg du dann wählst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58a8b340-8a54-5cda-bf2d-c1c18cdf5daf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Longboard: Verfügbarkeit und Kosten**\n\n- **Karte:** nicht verfügbar, weil Herr Brandt kein Lesegerät hat.\n- **Handy:** nicht verfügbar, aus demselben Grund (die Karte im Handy braucht auch ein Lesegerät).\n- **Bargeld:** verfügbar, er nimmt Scheine und Münzen. Jelena hat aber nur 20 €, also fehlen 25 €, die sie abheben muss. Auf dem Konto ist genug Geld.\n- **Überweisung:** verfügbar, er ist einverstanden, ihr Konto ist gedeckt und die Überweisung kostet nichts.\n\nGesamtausgaben:\n- Bar, fremder Automat: 45 € + 5 € = **50 €**, Board sofort\n- Bar, eigene Bank: **45 €**, dazu 40 Minuten Weg\n- Überweisung: 45 € + 3 € Versand = **48 €**, das Paket wird erst am Montag verschickt\n\n**B. Schlafsack**\n\n- Vorkasse: 80 € − 4 € = **76 €**\n- Bezahldienst: 80 € + 2 € = **82 €**\n- Rechnung: 80 € + 3,50 € = **83,50 €**\n\nTims Rat ist nicht gut. Mit Vorkasse spart Jelena 6 € gegenüber dem Bezahldienst und 7,50 € gegenüber der Rechnung. Dafür kann sie die ganzen 76 € verlieren, wenn der unbekannte Shop ohne Bewertungen nichts liefert. Beim Bezahldienst droht das nicht, weil er dann den ganzen gezahlten Betrag erstattet. Bei der Rechnung auch nicht, weil sie erst zahlt, wenn der Schlafsack da ist.\n\nTim wendet außerdem das Minimalprinzip falsch an: Das Ziel ist nicht, dass der Schlafsack angeboten wird, sondern dass Jelena ihn wirklich bekommt. Bei Vorkasse ist das nicht abgesichert.\n\n**C. Wasser am Kiosk**\n\n- **Frau Demir (bar):** Ihr könnte wichtig sein, dass keine Daten über ihren Einkauf gespeichert werden. Beim Handy entsteht eine elektronische Buchung, die Bank und Zahlungsdienst sehen können.\n- **Herr Lund (Handy):** Ihm könnte wichtig sein, dass es schnell und bequem geht. Bar müsste er Münzen heraussuchen und auf Wechselgeld warten.\n- **Kosten:** Sie erklären den Unterschied nicht, weil beide 2 € zahlen und weder Zahlung noch Abheben etwas kostet.\n\n**D. Meine Entscheidung**\n\nJelena soll **bar bezahlen und das Geld bei der eigenen Bank abheben**.\n\n- **Vorteil (Sicherheit):** Sie bekommt das Board direkt gegen das Geld und muss einem Unbekannten nichts im Voraus überweisen.\n- **Nachteil (Zeit):** Sie braucht 40 Minuten, und in dieser Zeit kann Herr Brandt das Board an jemand anderen verkaufen.\n\nDer Vorteil wiegt für mich schwerer: Bei der Überweisung könnten 48 € weg sein, und im Material steht kein Käuferschutz dafür. Wenn das Board während der 40 Minuten verkauft wird, ärgert sie sich, verliert aber kein Geld. Außerdem ist dieser Weg mit 45 € auch der billigste.\n\n**Was anders sein müsste:** Würde der Weg zur eigenen Bank statt 40 Minuten 3 Stunden dauern, würde ich **bar mit Geld vom fremden Automaten** zahlen (50 €). Die 5 € Gebühr wären mir dann lieber, als so lange unterwegs zu sein und das Board wahrscheinlich zu verpassen, und sie bekäme es immer noch direkt gegen Bargeld.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Die Prüfung ist damit nach meiner Einschätzung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Longboard | 3 / 3 | Alle vier Zahlungsarten richtig beurteilt und begründet. Die drei Gesamtbeträge (50 €, 45 €, 48 €) stimmen. |\n| **B** Schlafsack | 3 / 3 | Beträge richtig. Du hast die kleine Ersparnis gegen den möglichen Verlust von 76 € gestellt und erklärt, warum Käuferschutz und Rechnung davor schützen. |\n| **C** Kiosk | 3 / 3 | Für beide Personen ein passender Grund, jeweils mit Vergleich zur anderen Zahlungsart. Auch die Kosten hast du richtig ausgeschlossen. |\n| **D** Entscheidung | 3 / 3 | Vorteil und Nachteil aus verschiedenen Kriterien, klar gewichtet, mit einer Bedingung, unter der du anders entscheidest. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Tims Minimalprinzip passt nur, wenn alle Wege das Ziel gleich gut erreichen. Das hast du richtig erkannt. Wer das Risiko kennt und bewusst abwägt, dürfte sich trotzdem für die Vorkasse entscheiden.\n- **D:** Die Musterlösung wählt als eine Möglichkeit den fremden Automaten, weil das Board während der 40 Minuten verkauft werden könnte. Dein Weg über die eigene Bank zählt genauso. Du hast das Verkaufsrisiko selbst genannt und abgewogen.\n\nAls Nächstes käme **„Haushaltsbudget und Sparziele planen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "58a8b340-8a54-5cda-bf2d-c1c18cdf5daf",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "58a8b340-8a54-5cda-bf2d-c1c18cdf5daf",
+      "expectedStateVersion": 23,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "58a8b340-8a54-5cda-bf2d-c1c18cdf5daf",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 16.4
+   }
+  }
+ ]
+}

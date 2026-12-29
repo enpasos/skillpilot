@@ -1,0 +1,812 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "67e4d3e7-438d-555d-9bfa-a46ce9f01c4d",
+ "label": "limits-to-growth",
+ "title": "Grenzen des Wachstums",
+ "taskId": "0707ff32-6516-5e34-88c8-5901cf17df79",
+ "contentSha256": "sha256:ddc960384985f4a301eca3a8ad7de1fcab3c4195234299ecc285db791608a825",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0490315192d8b223ce44c228556a1534a4f4f8a6f7b6b9cb81f787b4abf3b159"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-lk",
+  "focus": "the selected building blocks",
+  "blocks": 10,
+  "sequence": [
+   "explaining-the-business-cycle",
+   "modelling-the-labour-market",
+   "using-models-to-guide-policy",
+   "how-banks-create-money",
+   "explanations-of-inflation",
+   "how-monetary-policy-reaches-the-economy",
+   "monetary-policy-in-booms-and-slumps",
+   "monetary-policy-in-unusual-times",
+   "sharing-costs-across-generations",
+   "limits-to-growth"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 91,
+  "conversations": 20,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-lk/autopilot/walk-autopilot-transcript-91.json",
+   "finalSha256": "sha256:688a6e741b1e54d0d86f096d1169ec490c949545a2c1f425d5b64bbfd29a8608",
+   "sha256": "sha256:54afeec23c2b321c8ee5965bf3d8a20fa0b7e56d90fa7d41cb35ca281d98aa0f",
+   "bytes": 357238,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 70,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 81,
+   "firstGoalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+   "chosenBy": "backend",
+   "startedInTurn": 80
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+     "completed": true,
+     "turn": 83,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4ac72682-a904-524f-ab56-5dad5a0d5849",
+     "completed": true,
+     "turn": 87,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 84,
+   "conversation": 19,
+   "stoppedAtGoalId": "4ac72682-a904-524f-ab56-5dad5a0d5849",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 85,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4ac72682-a904-524f-ab56-5dad5a0d5849",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0707ff32-6516-5e34-88c8-5901cf17df79",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c6f06021615cbdc449f5cb75cc938d9e004353cc695edb239fc3f191355f7de3",
+    "rubricRevision": "sha256:452a594ccd1df7ec8fb4bfef51c4b3dcf01a278d54affc99ecbf666d53333203",
+    "fingerprint": "sha256:c37ffaf4a9d8c334a6fe3352268d417413487ec17f45fead40b72ec6b0f61a8f",
+    "passedAt": "2026-12-28T22:40:58.447360Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 88,
+   "taskCoverage": 1,
+   "handedInTurn": 89,
+   "evaluatedInTurn": 89,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 89,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 89,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c6f06021615cbdc449f5cb75cc938d9e004353cc695edb239fc3f191355f7de3",
+    "rubricRevision": "sha256:452a594ccd1df7ec8fb4bfef51c4b3dcf01a278d54affc99ecbf666d53333203",
+    "fingerprint": "sha256:c37ffaf4a9d8c334a6fe3352268d417413487ec17f45fead40b72ec6b0f61a8f",
+    "passedAt": "2026-12-28T22:40:58.447360Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+   "toTitle": "Konjunkturprognosen einschätzen",
+   "to": {
+    "outside": true
+   },
+   "turn": 90,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 80,
+   "goalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 83,
+   "goalId": "4ac72682-a904-524f-ab56-5dad5a0d5849",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 87,
+   "goalId": "0707ff32-6516-5e34-88c8-5901cf17df79",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 90,
+   "goalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:38:20.898Z",
+   "endedAt": "2026-12-28T22:39:09.451Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-28T22:39:10.410Z",
+   "endedAt": "2026-12-28T22:41:34.590Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fd4c093f-93f2-5149-a1a5-96f77b898d4c": "Grenzen des Wirtschaftswachstums beurteilen",
+  "4ac72682-a904-524f-ab56-5dad5a0d5849": "Grünes Wachstum und Postwachstum vergleichen",
+  "0707ff32-6516-5e34-88c8-5901cf17df79": "Arvia und Velmark: Wie geht es weiter?",
+  "0e5b12a1-68bd-5838-8e70-02b3e7f2518a": "Konjunkturprognosen einschätzen",
+  "416c8975-f4a4-5428-b026-f32bb58b6896": "Schiene oder Rente: Modellland entscheidet",
+  "31e6c35a-a397-5464-9e29-2254e6952c0f": "Ein Solarprogramm für zwei Lagen"
+ },
+ "cost": {
+  "coachUsd": 0.6005,
+  "learnerUsd": 0.1908,
+  "totalUsd": 0.7913
+ },
+ "startedAt": "2026-12-28T22:38:20.898Z",
+ "finishedAt": "2026-12-28T22:41:34.590Z",
+ "transcript": [
+  {
+   "index": 80,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vorhaben Schiene**\n\n*Zahlungen:* Die Zinsen sind 40 Mrd. € × 2,5 % = 1 Mrd. € im Jahr.\n- Jahre 1 bis 20: 20 × 1 = **20 Mrd. €**\n- Jahre 21 bis 40: 20 × 1 + 40 (Tilgung) = **60 Mrd. €**\n- Probe: zusammen 80 Mrd. € = 40 Mrd. € Zinsen + 40 Mrd. € Kredit\n\n| | Alt | Mittel | Jung |\n|---|---|---|---|\n| Kürzere Fahrzeiten | Jahre 1–20 | Jahre 1–40 | Jahre 1–60 |\n| Weniger Klimaschäden (ab Jahr 21) | nichts | Jahre 21–40 | Jahre 21–60 |\n| Zahlungen | nichts | 20 Mrd. € | 60 Mrd. € |\n\nDie Vorteile bekommt, wer in den jeweiligen Jahren lebt, denn das Netz hält bis Jahr 60. Die Steuer zahlt nur, wer arbeitet: in den Jahren 1–20 Mittel, in den Jahren 21–40 Jung. Die Klimaschäden sinken um 0,5 Mrd. € im Jahr, in den Jahren 21–60 also um 20 Mrd. €.\n\n*Innerhalb von Jung:*\n- **Zahlen mit, aber ohne Bahnanschluss:** die 30 % auf dem Land, die in den Jahren 21–40 arbeiten. Die Steuer trifft alle Arbeitenden, aber bei ihnen fährt kein Zug. Vom geringeren Klimaschaden haben sie trotzdem etwas.\n- **Profitieren besonders bei der Hitze:** Menschen ohne kühle Wohnung. Sie sind der Hitze stärker ausgesetzt, also hilft ihnen eine geringere Erwärmung mehr.\n\n**B. Behauptung der Abgeordneten**\n\n- **Alt** ist in den Jahren 1–20 im Ruhestand, zahlt nichts zusätzlich und bekommt 5 % mehr Rente.\n- **Mittel** arbeitet in den Jahren 1–20 und zahlt 1 % vom Lohn mehr. In den Jahren 21–40 ist Mittel im Ruhestand, dann gelten aber wieder die alten Renten.\n\nDie Behauptung ist also falsch. Bei der Umlage wird das Geld nicht für die Zahlenden angespart, sondern sofort an die heutigen Rentner ausgezahlt. Alt gewinnt, Mittel zahlt drauf.\n\n*Änderung:* Die höhere Rente und der Zusatzbeitrag gelten auch in den Jahren 21–40. Dann bekäme Mittel 5 % mehr, und bezahlen würde das **Jung** mit dem Zusatzbeitrag. Jung bräuchte dafür später wieder eine nachfolgende Generation, sonst bleibt die Last bei Jung hängen.\n\n**C. Zwei Stellungnahmen**\n\n- **Stellungnahme 1:** Bedarfsgerechtigkeit. Sie schaut darauf, wie dringend jemand Hilfe braucht (kleine Rente, kaum anderes Einkommen).\n- **Stellungnahme 2:** Leistungsgerechtigkeit im Sinn von Leistung und Gegenleistung. Sie schaut darauf, wer dafür zusätzlich eingezahlt hat.\n\n*Prüfung von 1:*\n- Kleine Rente: 1.000 € × 5 % = **50 €** im Monat\n- Große Rente: 3.000 € × 5 % = **150 €** im Monat\n- Kosten: 1 Mio. × 50 € + 1 Mio. × 150 € = 200 Mio. € im Monat\n\nDie Erhöhung erreicht zwar die Bedürftigen, passt aber schlecht zum Maßstab. Drei Viertel des Geldes (150 von 200 Mio. €) gehen an die großen Renten.\n\n*Vorschlag:* **200 €** für die kleine Rente und **0 €** für die große. Kosten: 1 Mio. × 200 € = 200 Mio. € im Monat, also gleich viel. Ob einzelne mit großer Rente trotzdem bedürftig sind, etwa wegen hoher Kosten, müsste man prüfen.\n\n**D. Entscheidung: Schiene**\n\n*Maßstab zwischen den Generationen:* Wer zahlt, soll auch selbst etwas davon haben.\n- Schiene: Mittel zahlt 20 Mrd. € und nutzt das Netz bis zu 40 Jahre. Jung zahlt 60 Mrd. € und nutzt es bis zu 60 Jahre, dazu kommen die kleineren Klimaschäden. Alt profitiert 20 Jahre, ohne zu zahlen.\n- Rente: Alt bekommt mehr, ohne zusätzlich zu zahlen. Mittel zahlt und bekommt nichts zurück.\n- Hier liegt die Schiene vorn.\n\n*Maßstab innerhalb einer Generation:* Wer wenig hat, soll wenig tragen und spürbar profitieren.\n- Schiene: Höhere Einkommen zahlen einen größeren Anteil, und Menschen ohne kühle Wohnung profitieren besonders. Schlecht ist, dass die 30 % auf dem Land mitzahlen, ohne einen Zug zu haben.\n- Rente: Kleine Renten bekommen 50 €, große 150 €. Mieteinnahmen sind beitragsfrei, die Last liegt also auf den Löhnen.\n- Auch hier liegt für mich die Schiene vorn, aber weniger deutlich.\n\n*Ausschlag* gibt für mich der Maßstab zwischen den Generationen. Bei der Schiene bekommen die Zahlenden etwas Dauerhaftes, bei der Rente zahlt Mittel ohne Gegenleistung. Dass Jung dreimal so viel zahlt wie Mittel, nehme ich in Kauf, weil Jung das Netz auch länger nutzt und mehr vom Klimaschutz hat.\n\n*Einwand:* Ältere mit kleiner Rente brauchen jetzt Geld, und ein schnellerer Zug bezahlt weder Miete noch Heizung. Wohnen sie auf dem Land, haben sie von der Fahrzeit gar nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Schiene oder Rente: Modellland entscheidet“ ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | 20 Mrd. € und 60 Mrd. € stimmen. Fahrzeiten, Klimaschäden und Zahlungen hast du richtig den Generationen zugeordnet und innerhalb von Jung beide Gruppen begründet. |\n| **B** | 3 / 3 | Du hast die Behauptung am Zeitablauf widerlegt: Mittel zahlt mehr und bekommt nie mehr. Deine Änderung sagt auch, wer sie bezahlt, nämlich Jung. |\n| **C** | 3 / 3 | Bedarf und Leistung sind richtig erschlossen. 50 € gegen 150 € zeigt, warum die Erhöhung schlecht zum Bedarf passt. Dein Vorschlag 200 € und 0 € kostet gleich viel. |\n| **D** | 3 / 3 | Du hast zwei Maßstäbe genannt, beide Vorhaben danach verglichen, den Ausschlag begründet und einen Einwand genannt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **C:** Sie nennt auch 150 € und 50 € als mögliche Aufteilung. Das wäre ein milderer Weg als deiner, bei dem die großen Renten nicht leer ausgehen.\n- **D:** Sie entscheidet ebenfalls beispielhaft für die Schiene, hält die Rente aber für genauso vertretbar. Innerhalb einer Generation spricht nach ihr sogar mehr für die Rente, weil 50 € sofort bei Miete und Heizung helfen, während ein Zug das nicht tut. Du hast diesen Punkt als Einwand gebracht.\n\n**Ein Tipp für künftige Klausuren:** In D setzt du Menschen ohne kühle Wohnung in die Nähe von „wer wenig hat“. Das liegt nahe, steht aber nicht im Material. Sag dann dazu, dass es eine Annahme ist.\n\nAls nächstes Thema käme **„Grenzen des Wirtschaftswachstums beurteilen“**. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "416c8975-f4a4-5428-b026-f32bb58b6896",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "416c8975-f4a4-5428-b026-f32bb58b6896",
+      "expectedStateVersion": 36,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "416c8975-f4a4-5428-b026-f32bb58b6896",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4,
+    "learner": 21.7
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Grenzen des Wirtschaftswachstums beurteilen**\n\nEs geht um zwei Fragen: Kann eine Wirtschaft wachsen und dabei die Umwelt weniger belasten? Und wann setzen Rohstoffe oder Umwelt dem Wachstum Grenzen?\n\nDie Regierung eines Modelllands jubelt im Jahr 20: *„Je Euro Wirtschaftsleistung stoßen wir ein Fünftel weniger CO₂ aus als im Jahr 0. Unser Wachstum entlastet die Umwelt.“*\n\n| Modelldaten | Jahr 0 | Jahr 20 | Jahr 40 |\n|---|---|---|---|\n| Reales BIP in Milliarden Euro | 500 | 750 | 900 |\n| CO₂ im Inland in Millionen Tonnen | 100 | 120 | 90 |\n| CO₂ je Euro BIP in Gramm | 200 | 160 | 100 |\n\n**Stimmt der Jubel im Jahr 20? Und sieht es im Jahr 40 anders aus?** Begründe kurz mit den Zahlen.\n\nEine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel. Und falls du schon an diesem Ziel gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Im Jahr 20 stimmt der Jubel nicht. Je Euro BIP sind es zwar 20 % weniger CO₂ (von 200 auf 160 g), aber insgesamt ist der Ausstoß von 100 auf 120 Mio. t gestiegen, also um 20 %, weil das BIP um 50 % gewachsen ist. Die Umwelt wird also nicht entlastet, das ist nur eine relative Entkopplung.\n\nIm Jahr 40 sieht es anders aus: Das BIP ist mit 900 Mrd. € höher als im Jahr 20 und im Jahr 0, der Ausstoß liegt mit 90 Mio. t aber 10 % unter dem Jahr 0 und 25 % unter dem Jahr 20. Das wäre eine absolute Entkopplung.\n\nKurz geprüft: 750 Mrd. € · 160 g/€ = 120 Mio. t und 900 Mrd. € · 100 g/€ = 90 Mio. t, das passt.\n\nUnsicher bin ich aber, ob das reicht, um zu sagen, dass Wachstum dann „grün“ ist, denn es steht ausdrücklich nur CO₂ im Inland da.",
+   "coach": [
+    "**Das sitzt.** Du hast beide Veränderungen über denselben Zeitraum verglichen, relative und absolute Entkopplung richtig unterschieden und mit der Gegenrechnung geprüft.\n\n**Dein Zweifel ist berechtigt.** CO₂ im Inland erfasst nicht, was im Ausland für die Importe des Landes entsteht. Angenommen, im Modell stecken in den Importen im Jahr 20 noch 15 und im Jahr 40 schon 33 Mio. t, in den Exporten jeweils 15 Mio. t. Mit Importen und ohne Exporte sind es dann 120 bzw. 108 Mio. t. Der Ausstoß sinkt also immer noch, aber nur um 10 % statt um 25 %. Und „grün“ insgesamt belegt auch das nicht, denn über Wasser, Boden oder Rohstoffe sagen die Zahlen nichts.\n\nDamit sind wir bei der zweiten Frage: **Wann setzt die Natur dem Wachstum eine Grenze?** Probier das an einem neuen Fall. Talland und Hochland sind Modellländer und entnehmen Wasser aus dem Boden. Regen füllt das Grundwasser jedes Jahr um eine feste Menge auf, die **Neubildung**.\n\n| Modelldaten | Talland, Jahr 0 | Talland, Jahr 20 | Hochland, Jahr 0 | Hochland, Jahr 20 |\n|---|---|---|---|---|\n| Reales BIP in Milliarden Euro | 200 | 250 | 300 | 360 |\n| Entnahme pro Jahr in Milliarden m³ | 4,0 | 4,5 | 3,0 | 2,7 |\n| Neubildung pro Jahr in Milliarden m³ | 4,2 | 4,2 | 2,5 | 2,5 |\n\n1 m³ sind 1 000 Liter.\n\n**a)** Eine Zeitung schreibt: „Hochland entnimmt weniger als früher. Sein Grundwasser ist also gesichert.“ Finde den Denkfehler.\n\n**b)** Das BIP von Talland soll auf 300 Milliarden Euro steigen. Die Entnahme soll dann nicht größer sein als die Neubildung. Wie viele Liter je Euro BIP darf Talland dann höchstens entnehmen? Vergleiche das mit den Jahren 0 und 20.\n\n**c)** Jemand sagt: „Das Grundwasser macht weiteres Wachstum in Talland unmöglich.“ Beurteile den Satz. Nenne eine Bedingung, unter der das Grundwasser dem Wachstum eine Grenze setzt, und eine, unter der die Wirtschaft trotzdem wachsen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 3.8
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Fehler ist, nur mit früher zu vergleichen statt mit der Neubildung. Hochland entnimmt im Jahr 20 zwar 10 % weniger (2,7 statt 3,0), aber immer noch mehr, als nachkommt: 2,7 − 2,5 = 0,2 Mrd. m³ pro Jahr zu viel. Der Grundwasservorrat schrumpft also weiter, nur langsamer als im Jahr 0 (damals 0,5 Mrd. m³ zu viel). Gesichert ist er nicht.\n\n**b)** Höchstens darf Talland 4,2 Mrd. m³ entnehmen:\n4,2 Mrd. m³ : 300 Mrd. € = 0,014 m³ je € = **14 Liter je Euro**\n\nZum Vergleich:\n- Jahr 0: 4,0 : 200 = 0,020 m³ = 20 Liter je Euro\n- Jahr 20: 4,5 : 250 = 0,018 m³ = 18 Liter je Euro\n\nGegenüber dem Jahr 20 müsste der Wert um 4 Liter sinken, also um rund 22 %. Von Jahr 0 bis Jahr 20 sank er nur um 10 %. Probe: 300 Mrd. € · 14 l = 4,2 Billionen Liter = 4,2 Mrd. m³, passt.\n\nAußerdem liegt Talland schon im Jahr 20 um 0,3 Mrd. m³ über der Neubildung, obwohl der Wasserverbrauch je Euro gesunken ist.\n\n**c)** So pauschal stimmt der Satz nicht. Das Grundwasser begrenzt die Entnahme, aber nicht automatisch das BIP.\n\n- **Grenze:** Wenn für jeden Euro BIP weiter etwa 18 Liter nötig sind und es keinen Ersatz für das Wasser gibt, dann sind dauerhaft höchstens 4,2 Mrd. m³ : 0,018 m³ je € ≈ 233 Mrd. € möglich. Das ist sogar weniger als die heutigen 250 Mrd. €. Eine Zeit lang geht mehr, aber nur auf Kosten des Vorrats.\n- **Wachstum trotzdem:** Wenn der Verbrauch je Euro auf höchstens 14 Liter sinkt, z. B. durch sparsamere Bewässerung, Wasserkreisläufe in der Industrie oder mehr Wirtschaftszweige, die wenig Wasser brauchen, kann das BIP auf 300 Mrd. € steigen.\n\nOb das wirklich gelingt, sagen die Zahlen aber nicht. Und wenn das BIP noch weiter wachsen soll, müsste der Verbrauch je Euro immer weiter sinken.",
+   "coach": [
+    "**Alle drei Teile sind richtig gelöst.**\n\n- **a)** Du misst die Entnahme an der Neubildung. Weniger als früher kann immer noch zu viel sein.\n- **b)** 14 Liter je Euro stimmen, und auch der nötige Rückgang um rund 22 %. Gut gesehen, dass er viel größer ist als die bisherigen 10 %.\n- **c)** Du trennst die Grenze für die Entnahme von einer Grenze für das BIP und nennst für beide Fälle eine Bedingung. Deine Rechnung mit rund 233 Mrd. € zeigt, wie eng es ohne weitere Einsparung wird.\n\nDas Lernziel **„Grenzen des Wirtschaftswachstums beurteilen“ hast du aus meiner Sicht erreicht, und es ist gespeichert.**\n\nAls Nächstes käme **„Grünes Wachstum und Postwachstum vergleichen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fd4c093f-93f2-5149-a1a5-96f77b898d4c",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ac72682-a904-524f-ab56-5dad5a0d5849",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ac72682-a904-524f-ab56-5dad5a0d5849",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 9.3
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg ist gespeichert.\n\nZum Weitermachen starte am besten auf [skillpilot.com](https://skillpilot.com/) erneut mit „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ac72682-a904-524f-ab56-5dad5a0d5849",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Grünes Wachstum und Postwachstum vergleichen\n\nEs geht um die Frage, ob ein Land seine Umweltziele **mit** Wirtschaftswachstum erreichen kann oder ob es lernen muss, **ohne** Wachstum auszukommen.\n\n**Zum Einstieg:** In einem Modellland liegt das BIP bei 480 Milliarden Euro, und die Zahl der Rentner wird steigen. Eine Kommission sammelt fünf Vorschläge:\n\n1. **Forschung:** Wer CO₂ ausstößt, zahlt dafür. Mit dem Geld wird sparsame Technik entwickelt, damit die Wirtschaft weiter wachsen kann.\n2. **Zeit:** Bringt jede Arbeitsstunde mehr, sollen alle kürzer arbeiten, statt mehr herzustellen.\n3. **Stahl:** Stahlwerke bekommen Zuschüsse, wenn sie auf Windstrom umstellen und so mehr verkaufen können.\n4. **Rente:** Renten werden auch aus Umweltsteuern bezahlt, damit sie nicht nur an den Löhnen hängen.\n5. **Werkstatt:** Jede Stadt bekommt Werkstätten zum Reparieren und Leihen, damit weniger neu gekauft wird.\n\n**Deine Aufgabe:** Ordne die Vorschläge nach ihrem erkennbaren Ziel dem grünen Wachstum oder dem Postwachstum zu und begründe kurz. Markiere mehrdeutige Vorschläge. Erkläre an einem davon, mit welcher Absicht er zum einen und mit welcher er zum anderen Konzept passt.\n\nWenn dir die beiden Begriffe noch nicht vertraut sind, erkläre ich sie dir zuerst an einem Beispiel. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4ac72682-a904-524f-ab56-5dad5a0d5849",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ac72682-a904-524f-ab56-5dad5a0d5849",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Die Begriffe kenne ich grob: Grünes Wachstum heißt, dass das BIP weiter steigt, der Umweltverbrauch aber sinkt (Entkopplung). Postwachstum heißt, dass Wirtschaft und Sozialsysteme auch ohne Wachstum funktionieren sollen, weil man nicht darauf vertraut, dass die Entkopplung reicht. An diesem Lernziel habe ich noch nichts gelöst.\n\n**Zuordnung nach dem genannten Ziel:**\n\n1. **Forschung: grünes Wachstum.** Ausdrücklich soll die Wirtschaft durch sparsamere Technik weiter wachsen können.\n2. **Zeit: Postwachstum.** Der Produktivitätsgewinn wird in Freizeit statt in mehr Produktion gesteckt.\n3. **Stahl: grünes Wachstum.** Die Werke sollen sauberer produzieren *und* mehr verkaufen.\n4. **Rente: mehrdeutig.** Ein Wachstumsziel wird nicht genannt, es geht nur darum, die Finanzierung breiter aufzustellen.\n5. **Werkstatt: eher Postwachstum, aber nicht ganz eindeutig.** Es soll weniger neu gekauft werden. Das gesparte Geld könnte aber auch für anderes ausgegeben werden.\n\n**Die Rente aus beiden Sichten:**\n\n- **Grünes Wachstum:** Die Umweltsteuern sollen die Lohnnebenkosten entlasten bzw. einen Anstieg der Beiträge verhindern. Dann wird Arbeit billiger, es entstehen mehr Jobs und die Wirtschaft kann weiter wachsen.\n- **Postwachstum:** Die Rente soll auch dann gesichert sein, wenn Löhne und BIP nicht mehr steigen. Sie soll also weniger vom Wachstum abhängen.\n\nEin Problem sehe ich dabei: Wenn die Umweltsteuer wirkt und weniger CO₂ ausgestoßen wird, nimmt der Staat damit auch weniger ein. Gleichzeitig steigt die Zahl der Rentner. Deshalb glaube ich nicht, dass das allein reicht, egal nach welchem Konzept.",
+   "coach": [
+    "Das ist eine sehr gute Zuordnung. Du gehst vom genannten Ziel aus und nicht nur von der Maßnahme, und bei der Rente zeigst du, wie derselbe Vorschlag zwei Absichten dienen kann. Dein Einwand trifft auch: Bei gleichem Steuersatz schrumpfen die Einnahmen, wenn die Steuer wirkt. Höhere Sätze können das eine Zeit lang ausgleichen, aber nicht unbegrenzt.\n\nJetzt fehlen noch die Folgen für Beschäftigung und Umwelt und dein eigenes Urteil.\n\n**Dasselbe Modellland:** Das BIP beträgt 480 Milliarden Euro. Je Arbeitsstunde entstehen heute 40 Euro, in zehn Jahren 48 Euro. Alle Beschäftigten arbeiten 36 Stunden pro Woche. Die Zahl der Beschäftigten und der Arbeitswochen bleibt gleich.\n\n**a) Beschäftigung**\n- Das BIP bleibt gleich. Wie viele Arbeitsstunden sind heute und in zehn Jahren im Jahr nötig, und warum ändert sich das?\n- Wie viele Wochenstunden arbeitet dann jeder im Durchschnitt?\n- Welches BIP wäre nötig, damit es bei 36 Wochenstunden bleiben kann?\n\n**b) Ein Schluss zum Prüfen**\nJemand schreibt: „Für Windräder und Dämmung braucht man viele Fachkräfte. Grünes Wachstum nützt also der Umwelt, und niemand verliert seine Arbeit.“\nNenne je einen Einwand zur Beschäftigung und zur Umwelt.\n\n**c) Dein Urteil**\nWelchen Weg soll das Land gehen? Nenne für jede Seite den stärksten Grund, entscheide dich und begründe, warum ein Grund schwerer wiegt. Sag auch, auf welcher **Annahme** und auf welcher **Wertung** dein Urteil beruht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4ac72682-a904-524f-ab56-5dad5a0d5849",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Beschäftigung**\n\n- **Heute:** 480 Mrd. € / 40 € = **12 Mrd. Arbeitsstunden** im Jahr.\n- **In zehn Jahren:** 480 Mrd. € / 48 € = **10 Mrd. Stunden**. Jede Stunde bringt mehr, deshalb braucht man für dasselbe BIP weniger Stunden.\n- **Wochenstunden:** Beschäftigte und Wochen bleiben gleich, also 36 · 10/12 = **30 Stunden**.\n- **BIP für 36 Stunden:** 12 Mrd. · 48 € = **576 Mrd. €**. Das sind 20 % mehr, also etwa 1,8 % Wachstum pro Jahr.\n\nProbe: 576 / 480 = 1,2 = 48 / 40.\n\n**b) Einwände**\n\n- **Beschäftigung:** Neue Stellen bei Windrädern und Dämmung heißen nicht, dass niemand seine Arbeit verliert. Stellen in der Kohle oder beim Verbrennungsmotor können wegfallen, und die Betroffenen haben vielleicht nicht die passende Ausbildung oder wohnen woanders.\n- **Umwelt:** Windräder senken den CO₂-Ausstoß nur, wenn sie fossilen Strom ersetzen und nicht bloß zusätzlich laufen. Außerdem brauchen sie Material und Flächen, und bei wachsender Wirtschaft kann der Mehrverbrauch die Einsparung auffressen.\n\n**c) Mein Urteil**\n\n- **Stärkster Grund für grünes Wachstum:** Arbeitsplätze und Renten lassen sich leichter sichern, gerade wenn die Zahl der Rentner steigt. Ohne Wachstum müsste man Arbeit und Einkommen neu verteilen.\n- **Stärkster Grund für Postwachstum:** Es ist unsicher, ob die Entkopplung schnell und stark genug gelingt. Wenn nicht, werden die Umweltziele verfehlt, und manche Schäden lassen sich nicht rückgängig machen.\n\n**Entscheidung:** Ich bin für grünes Wachstum, aber mit einer festen, jährlich sinkenden Obergrenze für CO₂. Für mich wiegt die Sicherung von Renten und Arbeit schwerer, weil bei Stillstand sofort Verteilungskonflikte entstehen und Klimaschutz dann vermutlich weniger Zustimmung findet. Das Umweltrisiko fängt die Obergrenze ab: Wenn die Technik nicht reicht, muss eben das Wachstum zurückstehen.\n\n- **Annahme:** Sparsame und saubere Technik kommt schnell genug voran, dass man die Obergrenze einhalten und trotzdem wachsen kann.\n- **Wertung:** Soziale Sicherheit für die heute Lebenden ist mir sehr wichtig. Sie darf aber nicht dazu führen, dass die Obergrenze für die späteren Generationen aufgeweicht wird.\n\nFalls sich die Annahme als falsch zeigt, müsste das Land stärker auf Postwachstum setzen, zum Beispiel mit kürzeren Arbeitszeiten wie den 30 Stunden aus a).",
+   "coach": [
+    "**Stark gelöst. Das Lernziel ist aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\n- **Beschäftigung:** Alle Werte stimmen, auch die 1,8 % Wachstum pro Jahr. Du siehst, dass bei steigender Produktivität erst Wachstum die bisherige Arbeitszeit hält.\n- **Einwände:** Du trennst richtig zwischen neuen Stellen und den Menschen, die ihre alten verlieren, und zwischen zusätzlicher und ersetzender Stromerzeugung.\n- **Urteil:** Du wägst klar ab, trennst Annahme und Wertung und sagst, wann du deine Position ändern würdest.\n\nEine Stelle kannst du noch schärfen: Dass Klimaschutz bei Stillstand weniger Zustimmung findet, ist selbst eine **Annahme**, keine Wertung. Man könnte dagegenhalten, dass auch eine strenge Obergrenze Verteilungskonflikte auslösen kann, wenn sie das Wachstum bremst.\n\nAls Nächstes steht die Prüfungsaufgabe **„Arvia und Velmark: Wie geht es weiter?“** an (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab. Sollen wir damit weitermachen, oder hast du noch Fragen zum grünen Wachstum und Postwachstum?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4ac72682-a904-524f-ab56-5dad5a0d5849",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4ac72682-a904-524f-ab56-5dad5a0d5849",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0707ff32-6516-5e34-88c8-5901cf17df79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0707ff32-6516-5e34-88c8-5901cf17df79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 10.2
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arvia und Velmark: Wie geht es weiter?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab.\n\n---\n\nAlle Länder und Zahlen sind erfundene Modelldaten. Treibhausgase erwärmen die Erde. Alle Emissionen sind nach ihrer Klimawirkung in Millionen Tonnen CO₂-Äquivalenten angegeben. Die Einheit gibt an, welche Menge CO₂ ebenso stark wirken würde.\n\n### Material: Zwei Länder\n\n| | Arvia, Jahr 0 | Arvia, Jahr 20 | Velmark, Jahr 0 | Velmark, Jahr 20 |\n|---|---|---|---|---|\n| reales BIP in Milliarden Euro | 400 | 600 | 300 | 360 |\n| Rohstoffverbrauch samt Importen in Millionen Tonnen pro Jahr | 200 | 240 | 150 | 135 |\n| Treibhausgase im Inland in Millionen Tonnen pro Jahr | 100 | 70 | 90 | 72 |\n| Treibhausgase für Importe in Millionen Tonnen pro Jahr | 20 | 56 | 30 | 26 |\n| Treibhausgase für Exporte in Millionen Tonnen pro Jahr | 20 | 10 | 20 | 18 |\n\nDie Treibhausgase für Exporte sind in den Treibhausgasen im Inland enthalten.\n\nDas Umweltministerium von Arvia erklärt: „Unsere Treibhausgase im Inland sinken, obwohl unsere Wirtschaft wächst. Unser Wachstum belastet das Klima also immer weniger.“\n\n### Material: Metall und Klimaziel\n\nVelmark braucht für seine Fabriken ein Metall. Die weltweiten Reserven betrugen im Jahr 10 noch 500 Millionen Tonnen, bei einer Förderung von 20 Millionen Tonnen pro Jahr. Im Jahr 20 sind es 750 Millionen Tonnen Reserven und 30 Millionen Tonnen Förderung pro Jahr.\n\nVelmark hat sich ein Klimaziel gesetzt. Nach dem Jahr 20 will es insgesamt höchstens 1 600 Millionen Tonnen Treibhausgase verursachen. Importe zählen mit, Exporte werden abgezogen. Diese Restmenge steht fest.\n\n### Material: Zwei Programme für Velmark\n\nBeide Programme gelten vom Jahr 20 bis zum Jahr 40. In beiden Fällen steigt die Produktion je Arbeitsstunde um 25 %, und die Zahl der Rentner steigt um 10 %. Alle Beschäftigten arbeiten im Modell heute 40 Stunden pro Woche. Die Zahl der Arbeitswochen im Jahr ändert sich nicht. Die Rentenkasse lebt von Beiträgen, die ein fester Anteil der Löhne sind. Heute decken die Beiträge genau die Rentenausgaben. Die Stundenlöhne steigen so stark wie die Produktion je Arbeitsstunde.\n\n- **Programm Nordstern:** Das reale BIP steigt auf 450 Milliarden Euro. Wer Treibhausgase verursacht, zahlt dafür einen Preis. Das Geld fließt in Forschung, Stromnetze und neue Fabriken. Die Arbeitszeit bleibt gleich.\n- **Programm Ankerplatz:** Das reale BIP bleibt bei 360 Milliarden Euro. Der Staat begrenzt den Rohstoffverbrauch und fördert Reparieren und Leihen. Die Rentenkasse bekommt zusätzlich Geld aus einem Preis auf Treibhausgase. Es sollen ebenso viele Menschen Arbeit haben wie heute. Wie das gehen soll, steht noch nicht im Programm.\n\nFür die Konsumbilanz, also mit Importen und abzüglich Exporten, erwarten Fachleute von Jahr 20 bis Jahr 40 einen Rückgang der Emissionen je Euro BIP um 68 % bei Nordstern und um 60 % bei Ankerplatz. Ob diese Rückgänge gelingen, ist umstritten.\n\nEine Zeitung schreibt: „Das Programm Ankerplatz ist eine geplante Rezession. Ohne Wachstum verlieren zwangsläufig viele Menschen ihre Arbeit, und der Rentenkasse fehlt zwangsläufig Geld.“\n\n---\n\n### Aufgaben\n\n**A.** Berechne für beide Länder, um wie viel Prozent sich das BIP, der Rohstoffverbrauch und die Treibhausgase vom Jahr 0 bis zum Jahr 20 geändert haben. Rechne bei den Treibhausgasen die Importe hinzu und die Exporte ab. Gib für den Rohstoffverbrauch und für die Treibhausgase jeweils an, ob die Belastung nur langsamer wächst als die Wirtschaft oder trotz Wachstum sinkt. Beurteile damit die Aussage des Umweltministeriums von Arvia.\n\n**B.** Berechne die statische Reichweite des Metalls im Jahr 10 und im Jahr 20, also wie viele Jahre die Reserven bei gleichbleibender Förderung jeweils reichen würden. Berechne auch, nach wie vielen Jahren die Restmenge des Klimaziels verbraucht wäre, wenn Velmarks Treibhausgase so hoch blieben wie im Jahr 20, Importe mitgezählt und Exporte abgezogen. Erkläre, warum ein höherer Metallpreis die Reserven vergrößern kann, ein höherer Preis auf Treibhausgase die Restmenge aber nicht. Beurteile dann, unter welcher Bedingung das Metall und unter welcher Bedingung das Klimaziel dem weiteren Wachstum von Velmark eine Grenze setzt.\n\n**C.** Ordne jedem Programm das passende Konzept zu, grünes Wachstum oder Postwachstum. Nenne jeweils das Ziel und eine passende Maßnahme. Erschließe für Ankerplatz die durchschnittliche Wochenarbeitszeit, bei der ebenso viele Menschen wie heute Arbeit haben. Vergleiche für beide Programme die Folgen für Beschäftigung und Rentenkasse, wenn die Rente pro Person gleich hoch bleiben soll. Beurteile damit die Behauptung der Zeitung. Prüfe auch das Wort „Rezession“ am realen BIP.\n\n**D.** Berechne für beide Programme, wie viele Millionen Tonnen Treibhausgase Velmark im Jahr 40 verursacht, wenn die Erwartungen der Fachleute eintreffen. Importe zählen mit, Exporte sind abgezogen. Empfiehl dann eines der Programme. Stelle dazu einen starken Grund für Nordstern und einen starken Grund für Ankerplatz einander gegenüber. Einer der beiden Gründe soll die Umwelt betreffen, der andere die Beschäftigung oder die soziale Sicherung. Stütze deine Abwägung auf die berechneten Jahreswerte und eine unsichere Annahme. Begründe, welcher Grund schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0707ff32-6516-5e34-88c8-5901cf17df79",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Veränderung von Jahr 0 bis Jahr 20**\n\nTreibhausgase nach Konsum = Inland + Importe − Exporte\n\n- Arvia: 100 + 20 − 20 = 100 und 70 + 56 − 10 = 116\n- Velmark: 90 + 30 − 20 = 100 und 72 + 26 − 18 = 80\n\n| | BIP | Rohstoffe | Treibhausgase |\n|---|---|---|---|\n| Arvia | +50 % | +20 % (wächst nur langsamer) | +16 % (wächst nur langsamer) |\n| Velmark | +20 % | −10 % (sinkt trotz Wachstum) | −20 % (sinkt trotz Wachstum) |\n\nArvia erreicht also nur eine relative Entkopplung, Velmark eine absolute.\n\n**Aussage des Ministeriums:** Dass die Inlandswerte sinken, stimmt (100 auf 70). Der Schluss ist aber falsch, weil die Emissionen für Importe von 20 auf 56 steigen. Mit ihnen belastet Arvia das Klima stärker als vorher. Nur je Euro BIP ist es weniger (0,25 auf etwa 0,19 Mio. t je Mrd. €).\n\n**B. Metall und Klimaziel**\n\n- Reichweite Jahr 10: 500 / 20 = **25 Jahre**\n- Reichweite Jahr 20: 750 / 30 = **25 Jahre**\n- Klimaziel: 1 600 / 80 = **20 Jahre**, also bis Jahr 40\n\n**Preis:** Reserven sind nur die Vorkommen, die sich mit heutiger Technik und zu heutigen Preisen lohnend fördern lassen. Steigt der Metallpreis, lohnen sich auch teurere Lagerstätten und die Suche nach neuen. Die Restmenge ist dagegen eine festgelegte Obergrenze. Ein Preis auf Treibhausgase senkt den jährlichen Ausstoß, sodass sie länger reicht, aber sie wird dadurch nicht größer.\n\n**Grenze für das Wachstum:**\n\n- Das **Metall** begrenzt es, wenn der Bedarf steigt und neue Reserven, Recycling und Ersatzstoffe nicht mithalten. Die 25 Jahre sind also kein Ablaufdatum.\n- Das **Klimaziel** begrenzt es, wenn die Emissionen je Euro nicht schnell genug sinken, um das Wachstum mehr als auszugleichen, und so die 1 600 Mio. t überschritten würden. Auf Dauer muss der Ausstoß gegen null gehen.\n\n**C. Die Programme**\n\n- **Nordstern = grünes Wachstum.** Ziel: Die Wirtschaft wächst und die Emissionen sinken. Maßnahme: Treibhausgaspreis, mit dem Forschung und Stromnetze bezahlt werden.\n- **Ankerplatz = Postwachstum.** Ziel: Versorgung und soziale Sicherung ohne Wachstum, innerhalb von Umweltgrenzen. Maßnahme: Rohstoffverbrauch begrenzen, Reparieren und Leihen fördern.\n\n**Beschäftigung**\n\n- Ankerplatz: Benötigte Stunden = 1 / 1,25 = 0,8. Also 40 · 0,8 = **32 Wochenstunden** bei gleich vielen Beschäftigten.\n- Nordstern: 450 / 360 = 1,25 und 1,25 / 1,25 = 1. Bei 40 Stunden bleibt die Beschäftigtenzahl gleich.\n\n**Rentenkasse** (heute Einnahmen = Ausgaben = 100, Beitragssatz unverändert)\n\n- Ausgaben in beiden Programmen: 110 (10 % mehr Rentner, gleiche Rente pro Person)\n- Nordstern: Lohnsumme · 1,25, also Einnahmen 125. Überschuss 15.\n- Ankerplatz: Stundenlohn · 1,25 und Stunden · 0,8, also Einnahmen 100. **Lücke 10**, das sind rund 9 % der Ausgaben.\n\n**Zeitung:**\n\n- Arbeitslosigkeit ist nicht zwangsläufig, weil man die Arbeit mit 32 Stunden verteilen kann. Das steht aber noch nicht im Programm, und der Monatslohn würde dann trotz höherem Stundenlohn nicht steigen.\n- Ohne Zusatzgeld fehlt der Rentenkasse bei diesen Annahmen wirklich Geld. Zwangsläufig ist die Lücke trotzdem nicht: Der Treibhausgaspreis oder ein höherer Beitragssatz können sie schließen. Ob der Preis reicht, ist offen, zumal die Einnahmen bei sinkenden Emissionen schrumpfen können.\n- „Rezession“ passt nicht. Dafür müsste das reale BIP sinken, es bleibt aber bei 360 Mrd. €. Das ist Stagnation.\n\n**D. Jahr 40 und Empfehlung**\n\n- Nordstern: 80 · 1,25 · (1 − 0,68) = **32 Mio. t**\n- Ankerplatz: 80 · (1 − 0,60) = **32 Mio. t**\n\nBei Erfolg sind beide gleich. Fällt der Ausstoß gleichmäßig von 80 auf 32, sind es in 20 Jahren 56 · 20 = 1 120 Mio. t, also unter 1 600.\n\n**Gegenüberstellung**\n\n- Für Nordstern (soziale Sicherung): Die Renten sind aus Beiträgen gedeckt (125 gegen 110), und niemand muss die Arbeitszeit umverteilen.\n- Für Ankerplatz (Umwelt): Es ist weniger auf neue Technik angewiesen. Für 32 Mio. t reichen 60 % Rückgang statt 68 %. Bei gleichem Rückgang je Euro liegt sein Ausstoß immer um ein Fünftel unter dem von Nordstern.\n\n**Empfehlung: Nordstern**, mit einer jährlichen Kontrolle der Emissionen.\n\nDie unsichere Annahme ist der Rückgang um 68 %. Gelingen nur 60 %, verursacht Nordstern im Jahr 40 40 Mio. t statt 32. Über 20 Jahre sind das bei gleichmäßigem Verlauf 60 · 20 = 1 200 Mio. t, das Ziel hält also noch. Erst bei weniger als 20 % Rückgang würde es bis Jahr 40 gerissen (80 · 1,25 · 0,8 = 80 Mio. t).\n\nDeshalb wiegt für mich die Rentensicherung schwerer: Ihr Vorteil ist mit 15 gegenüber −10 deutlich, während der Umweltnachteil bei mäßigem Verfehlen 8 Mio. t im Jahr 40 beträgt und das Ziel bis dahin nicht gefährdet. Dabei werte ich sichere Renten sehr hoch. Wer das Klimarisiko höher gewichtet, kann gut für Ankerplatz sein, denn nach Jahr 40 bleiben in meinem 60-%-Fall nur noch 400 Mio. t, bei 40 Mio. t pro Jahr also 10 Jahre. Die Emissionen müssen danach weiter sinken. Sollten die Zwischenwerte zeigen, dass die Technik nicht liefert, müsste das Land das Wachstum bremsen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Daten auswerten | 3 / 3 | Alle Veränderungen stimmen. Du trennst relative und absolute Entkopplung und widerlegst das Ministerium mit den Importen. |\n| **B** Metall und Klimaziel | 3 / 3 | 25, 25 und 20 Jahre stimmen. Du erklärst, warum Reserven vom Preis abhängen und die Restmenge nicht, und nennst für beide Grenzen klare Bedingungen. |\n| **C** Programme vergleichen | 3 / 3 | Konzepte, Ziele, Maßnahmen, 32 Stunden und Rentenlücke sind richtig. Die Zeitung prüfst du differenziert, auch das Wort „Rezession“. |\n| **D** Empfehlung | 3 / 3 | 32 Mio. t für beide, zwei abgewogene Gründe und ein Test, was bei schwächerem Rückgang passiert. |\n\n**Vergleich mit der Musterlösung:** Sie empfiehlt beispielhaft Ankerplatz, weil dort für denselben Jahreswert ein kleinerer Rückgang je Euro genügt. Deine Wahl von Nordstern ist genauso gültig, denn es zählt die Begründung. Du gehst sogar weiter und schätzt die Summe bis Jahr 40 ab, mit der offen genannten Annahme eines gleichmäßigen Rückgangs.\n\n**Zum Weiterdenken (ohne Punktabzug):** Deine Werte „15 gegenüber −10“ bei der Rente und „8 Mio. t“ bei der Umwelt haben verschiedene Einheiten. Die Zahlen allein zeigen also nicht, was schwerer wiegt. Das entscheidet erst deine Wertung, die du ja benannt hast. Außerdem summieren sich die 8 Mio. t: Bei gleichmäßigem Verlauf liegt Nordstern im 60-%-Fall bis Jahr 40 um 80 Mio. t über Ankerplatz (1 200 gegenüber 1 120).\n\nDamit sind in deinem aktuellen Lernbereich alle 24 Ziele geschafft. Möchtest du jetzt den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0707ff32-6516-5e34-88c8-5901cf17df79",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0707ff32-6516-5e34-88c8-5901cf17df79",
+      "expectedStateVersion": 39,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0707ff32-6516-5e34-88c8-5901cf17df79",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.4,
+    "learner": 30.1
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 20,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung! Den Hinweis mit den verschiedenen Einheiten und den aufsummierten 80 Mio. t verstehe ich: Was schwerer wiegt, entscheidet meine Wertung, nicht der Zahlenvergleich.\n\nIch habe heute noch Zeit und möchte gern weiterlernen. Welche Lernbereiche stehen zur Wahl, und welchen empfiehlst du als nächsten? Mit dem würde ich dann anfangen.",
+   "coach": [
+    "Zur Wahl stehen **Halbjahr Q2**, die gesamte **Sekundarstufe II** und das gesamte Fach **Wirtschaftswissenschaften**. Ich empfehle Q2, weil du damit dein laufendes Halbjahr abschließt (34 von 76 Zielen sind geschafft). Ich habe den Bereich für dich eingestellt.\n\nDein aktives Lernziel: Konjunkturprognosen einschätzen\n\n**Kurz das Werkzeug dazu:**\n- Eine **Prognose** ist eine Rechnung unter Annahmen. Zwei Institute können verschiedene Zahlen nennen, ohne sich zu verrechnen.\n- Das **Gesamtwachstum** setzt sich aus Beiträgen zusammen: Anteil eines Bereichs mal seine Wachstumsrate, dann addieren.\n- Bei **widersprüchlichen Befunden** fragst du: Passt der Befund zur Frage? Wie neu ist er? Von wem stammen die Angaben, und wie wurden sie erhoben?\n\n**Deine Aufgabe:** Ein Modellland kauft sein gesamtes Öl im Ausland. Von je 100 Euro heimischer Wirtschaftsleistung entfallen 70 Euro auf den Absatz im Inland und 30 Euro auf den Absatz im Ausland, beide zu unveränderten Preisen gerechnet. Zwei Institute kennen dieselben Daten.\n\n| Annahme für das nächste Jahr | Linde | Esche |\n|---|---|---|\n| Ölpreis | bleibt gleich | steigt stark |\n| Wachstum für den Inlandsmarkt | +2 % | +1 % |\n| Wachstum für den Auslandsmarkt | +2 % | +2 % |\n\nEsche nimmt an, dass die Anbieter den höheren Ölpreis an die Haushalte weitergeben. Den Haushalten steht gleich viel Geld zum Ausgeben zur Verfügung. Sie heizen kaum weniger und fahren fast dieselben Wege mit dem Auto. Deshalb schränken sie andere Käufe bei heimischen Betrieben ein.\n\n**a)** Berechne beide Prognosen und ihren Abstand in Prozentpunkten.\n\n**b)** Erkläre in drei Schritten, wie der höhere Ölpreis unter Esches Annahmen das Wachstum der Produktion für den Inlandsmarkt bremst.\n\n**c)** Jemand sagt: „Esche nennt eine Zahl mit Nachkommastelle. Also ist ziemlich sicher, dass es genau so kommt.“ Finde den Denkfehler. Zeige mit einer Rechnung, was herauskommt, wenn die Produktion für den Inlandsmarkt gar nicht wächst.\n\n**d)** Eine Händlerin im Inland fragt: „Werden die Haushalte im nächsten Halbjahr mehr große Geräte, etwa Waschmaschinen, kaufen als im letzten?“ Sie findet zwei Umfragen aus diesem Monat:\n- **Befund 1:** 80 befragte Händler erwarten, dass die Haushalte mehr kaufen, weil im letzten Quartal mehr bestellt wurde.\n- **Befund 2:** 2 000 zufällig ausgewählte Haushalte wollen zusammen weniger kaufen als im letzten Halbjahr.\n\nWelcher Befund wiegt für ihre Frage mehr? Begründe mit zwei Prüffragen und nenne eine andere Frage, für die der andere Befund besser wäre.\n\nWenn du lieber zuerst ein durchgerechnetes Beispiel sehen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-economics-lk:structure:economics-q2"
+      ],
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 41
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "31e6c35a-a397-5464-9e29-2254e6952c0f"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0e5b12a1-68bd-5838-8e70-02b3e7f2518a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 23.3,
+    "learner": 3.4
+   }
+  }
+ ]
+}

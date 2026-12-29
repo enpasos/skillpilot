@@ -1,0 +1,1046 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "52f12d84-6abe-5acd-b3f3-2bd2fb5552d9",
+ "label": "the-social-market-economy",
+ "title": "Die Soziale Marktwirtschaft",
+ "taskId": "37d1b843-5794-524a-b612-2ee1f02f6124",
+ "contentSha256": "sha256:73e8933e38d7136585e41dfc247fc68cbae4869a9b0a1c7279bbb20f6df76251",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/autopilot/walk-autopilot-transcript-194.json",
+   "finalSha256": "sha256:b083b6a52019e6f39e10b25a4166853a4b62a8099b178e5bf1eff0c7080f8b82",
+   "sha256": "sha256:c827be8bd430d8d7a599e6b1fb5296151d97ead0b18b8499a3bebaec3d5c5c0e",
+   "bytes": 714969,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 11,
+   "firstGoalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+   "chosenBy": "backend",
+   "startedInTurn": 10
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+     "completed": true,
+     "turn": 13,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "099086bb-5100-5ce0-8334-0aab8850a48e",
+     "completed": true,
+     "turn": 18,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "a6a609cb-e8bf-5136-805b-67bddab6b28e",
+     "completed": true,
+     "turn": 21,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 14,
+   "conversation": 3,
+   "stoppedAtGoalId": "099086bb-5100-5ce0-8334-0aab8850a48e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 15,
+   "newLearningSession": true,
+   "resumedAtGoalId": "099086bb-5100-5ce0-8334-0aab8850a48e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "37d1b843-5794-524a-b612-2ee1f02f6124",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:42801aefbfe72cf4567bf7e147673dea87c545aefd72e2ac62f8ff5ef6ef62e8",
+    "rubricRevision": "sha256:4190b9d16f7a0bc4a88f81adeee09ddaaa7fd7622b0b427b456c77383575e9b8",
+    "fingerprint": "sha256:aded30d609c058dcfd5b40897579230cb30cd50e3e15fd0c3a292091b041fd72",
+    "passedAt": "2026-12-28T22:00:18.887379Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 23,
+   "taskCoverage": 1,
+   "handedInTurn": 24,
+   "evaluatedInTurn": 24,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 24,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 24,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:42801aefbfe72cf4567bf7e147673dea87c545aefd72e2ac62f8ff5ef6ef62e8",
+    "rubricRevision": "sha256:4190b9d16f7a0bc4a88f81adeee09ddaaa7fd7622b0b427b456c77383575e9b8",
+    "fingerprint": "sha256:aded30d609c058dcfd5b40897579230cb30cd50e3e15fd0c3a292091b041fd72",
+    "passedAt": "2026-12-28T22:00:18.887379Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+   "toTitle": "Instrumente des Wettbewerbsschutzes begründen",
+   "to": {
+    "block": "protecting-competition",
+    "unitId": "c373fa87-9424-528e-a4c4-483cb70e2b0a"
+   },
+   "turn": 24,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 10,
+   "goalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "099086bb-5100-5ce0-8334-0aab8850a48e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 18,
+   "goalId": "a6a609cb-e8bf-5136-805b-67bddab6b28e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 23,
+   "goalId": "37d1b843-5794-524a-b612-2ee1f02f6124",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 10
+  },
+  {
+   "turn": 24,
+   "goalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:57:02.520Z",
+   "endedAt": "2026-12-28T21:57:44.058Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:57:44.674Z",
+   "endedAt": "2026-12-28T22:00:27.164Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "1da809f7-ef85-5a2d-babf-b7639e605653": "Soziale Marktwirtschaft einordnen",
+  "099086bb-5100-5ce0-8334-0aab8850a48e": "Rechte und Grenzen des Eigentums erklären",
+  "a6a609cb-e8bf-5136-805b-67bddab6b28e": "Gesetzlichen Schutz und Vertragsfreiheit gegeneinander abwägen",
+  "37d1b843-5794-524a-b612-2ee1f02f6124": "Eine neue Bahnstrecke für Auental",
+  "98136a27-120d-5278-b9b9-d833c0ea5fc0": "Instrumente des Wettbewerbsschutzes begründen",
+  "8839f1df-3a9d-5457-add5-458556b95a7f": "Bahn, Zement und Brücken: Ein Modellland streitet",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.6883,
+  "learnerUsd": 0.1701,
+  "totalUsd": 0.8584
+ },
+ "startedAt": "2026-12-28T21:57:02.520Z",
+ "finishedAt": "2026-12-28T22:00:27.164Z",
+ "transcript": [
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zuordnungen**\n\n- **Position 1: klassisch liberal.** Die Gefahr ist, dass der Staat freie Entscheidungen verhindert, hier durch das gesetzliche Verbot für andere. Gute Angebote sollen sich im Wettbewerb ohne Plan eines Amtes durchsetzen.\n- **Position 2: ordoliberal.** Die Gefahr ist, dass Unternehmen den Wettbewerb ausschalten. Textstelle: „Dieser Vertrag nimmt den Kunden die Wahl.“ Deshalb soll ein unabhängiges Amt die Regel durchsetzen, aber nicht den Preis festlegen.\n- **Position 3: keynesianisch.** Die Gefahr ist fehlende Nachfrage in der Krise, weil alle zögern. Darum soll der Staat vorangehen.\n\n**Zum Kartell:** Aus der Begründung von Position 3 lässt sich nichts ableiten. Sie handelt von zu wenig Nachfrage in der ganzen Wirtschaft, nicht von Marktmacht und Preisabsprachen. Ein Keynesianer kann trotzdem für ein Verbot sein, aber nicht aus diesem Grund.\n\n**B. Krise**\n\n**Ausgleich im klassischen Modell:** Die Haushalte sparen mehr, also steigt das Kreditangebot. Dadurch sinkt der Zins, Kredite werden billiger und die Unternehmen investieren mehr. Das geht so weit, bis Sparen und Investieren wieder gleich groß sind.\n\n**Was ausbleibt:** Das Sparen steigt von 30 auf 38 und der Zins sinkt von 4 % auf 1 %, aber die geplanten Investitionen steigen nicht. Sie sinken sogar von 30 auf 26 Milliarden.\n\n**Keynesianische Erklärung:** Die Unternehmen erwarten wenig Absatz, weil die Haushalte weniger kaufen wollen. Dann lohnt sich eine neue Maschine auch bei billigem Kredit nicht.\n\n**Rechnung:** Das Einkommen nach Steuern ist gleich. Wenn 8 Milliarden mehr gespart werden (38 − 30), wird also 8 Milliarden weniger konsumiert.\nInvestitionen: 30 − 26 = 4 Milliarden weniger.\nZusammen: 8 + 4 = **12 Milliarden Euro weniger**.\n\n**C. Bahn**\n\n- Mit 45 Euro: 80 − 50 − 45 = **−15 Euro je km** (Verlust)\n- Mit 20 Euro: 80 − 50 − 20 = **+10 Euro je km** (Gewinn)\n\n**Warum niemand antritt:** Bei 45 Euro macht jeder Neue Verlust, obwohl das Gesetz ihn jetzt zulässt. Erst bei einem Schienenpreis unter 30 Euro gäbe es Gewinn (80 − 50 = 30).\n\n**Vorteil für Linara:** Der hohe Preis hält Konkurrenten fern, und Linara bleibt allein. Linara selbst verursacht die Nutzung nur 20 Euro Kosten. Wenn Zug und Personal auch 50 Euro kosten (das nehme ich an), verdient Linara 10 Euro je km. Würde doch jemand fahren, bekäme Linara an ihm 45 − 20 = 25 Euro.\n\n**Ordoliberale Regel:** Linara muss jedem Zugunternehmen die Schienen zu gleichen Bedingungen überlassen, zu einem Preis, der sich an den Kosten orientiert (20 Euro, eventuell mit kleinem Aufschlag). Ein unabhängiges Amt prüft das. Begründung: Eigene Schienen sind viel zu teuer, deshalb gibt es ohne Zugang zu Linaras Schienen keinen Wettbewerb. Das Gesetz zu streichen reicht nicht.\n\n**Klassisch liberaler Einwand:** Die Schienen gehören Linara. Schreibt der Staat den Preis vor, greift er in Eigentum und Vertragsfreiheit ein. Außerdem könnte Linara dann weniger Lust haben, in die Schienen zu investieren.\n\n**D. Kommentar**\n\n**Zweiter Satz (strenges Amt, also auch für das Programm): falsch.** Die Voraussetzung trifft auf Ordoliberale zu, die Folge aber nicht unbedingt. Sie wollen einen starken Staat, der Regeln setzt und den Wettbewerb schützt. Bei Konjunkturprogrammen sind sie eher skeptisch, weil wechselnde Eingriffe das Planen erschweren.\n\n**Dritter Satz (gegen das Programm, also gar kein Staat): falsch.** Die Voraussetzung trifft auf klassisch Liberale zu (und auch meist auf Ordoliberale). Klassisch Liberale lehnen das Programm ab, weil sie darauf setzen, dass sich der Markt weitgehend selbst steuert. Trotzdem wollen sie einen Staat, der Eigentum und Verträge schützt.\n\nEs geht also nicht nur um viel oder wenig Staat, sondern auch darum, *was* der Staat tun soll.\n\n**Grenze bei Keynesianern:** Die zusätzlichen Ausgaben sollen vorübergehend sein, also nur solange Nachfrage fehlt. Läuft die Wirtschaft wieder, soll der Staat sie zurückfahren.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten, das ist die volle Punktzahl.** Die Prüfung ist aus meiner Sicht geschafft und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Zuordnungen | 3 / 3 | Alle drei sind richtig und mit der jeweiligen Gefahr begründet, mit Textbeleg. Du hast Nachfragemangel und Marktmacht sauber getrennt. |\n| **B** Krise | 3 / 3 | Der Weg über Kreditangebot, Zins und Investitionen stimmt. Du hast gezeigt, dass die Investitionen trotzdem sinken, das mit Absatzerwartungen erklärt und die 12 Milliarden richtig berechnet. |\n| **C** Bahn | 3 / 3 | Beide Rechnungen stimmen (−15 € und +10 € je km). Deine Regel zum Schienenzugang und der Einwand sind gut begründet. |\n| **D** Kommentar | 3 / 3 | Du hast beide Folgerungen mit passenden Gegenbeispielen widerlegt und eine Grenze genannt. |\n\n**Zum Vergleich mit der Musterlösung, ohne Punktabzug:**\n- **B:** Ganz genau sinkt der Zins, weil *beim bisherigen Zins* mehr Kredit angeboten als nachgefragt wird.\n- **D:** Ein Ordoliberaler könnte das Brückenprogramm auch deshalb ablehnen, weil es gezielt der Baubranche Aufträge verschafft.\n- **D:** Als keynesianische Grenze wäre neben der zeitlichen Befristung auch möglich, dass Betriebe weiter selbst über Preise und Produkte entscheiden.\n\nStark war in C außerdem, dass du die Schwelle von 30 Euro bestimmt und deine Annahme zu Linaras eigenen Kosten offengelegt hast.\n\nAls Nächstes käme **„Soziale Marktwirtschaft einordnen“**. **Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+      "expectedStateVersion": 11,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8839f1df-3a9d-5457-add5-458556b95a7f",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 17.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Soziale Marktwirtschaft einordnen\n\nDie Grundprinzipien der Sozialen Marktwirtschaft hast du schon nachgewiesen. Jetzt geht es darum, sie von zwei anderen Wirtschaftsordnungen abzugrenzen und einzelne Regelungen den Prinzipien zuzuordnen.\n\nStell dir vor, Selma ist Optikerin und arbeitet nacheinander in drei Modellländern:\n\n- in einer **freien Marktwirtschaft**,\n- in einer **Sozialen Marktwirtschaft**,\n- in einer **Zentralverwaltungswirtschaft** (Planwirtschaft).\n\n**Wer entscheidet deiner Meinung nach in jedem Land, wie viele Brillen Selma anbietet und was sie kosten? Und was tut der Staat dort jeweils sonst noch?**\n\nSchreib einfach deine erste Idee auf, auch wenn sie noch unsicher ist. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an Selmas Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "98136a27-120d-5278-b9b9-d833c0ea5fc0"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: In der freien Marktwirtschaft entscheidet Selma (bzw. ihr Betrieb) nach Angebot und Nachfrage, wie viele Brillen sie anbietet und was sie kosten, und der Staat schützt fast nur Eigentum und Verträge. In der Sozialen Marktwirtschaft ist das auch so, aber der Staat greift zusätzlich ein (z. B. Wettbewerbsregeln und Sozialversicherung), während in der Planwirtschaft eine zentrale Behörde Menge und Preis vorgibt und auch sonst fast alles lenkt.",
+   "coach": [
+    "Das ist eine gute Abgrenzung. Du hast an den zwei richtigen Fragen unterschieden: **Wer entscheidet über Menge und Preis?** Und **was tut der Staat außerdem?** Dass auch in der Sozialen Marktwirtschaft grundsätzlich die Betriebe entscheiden, ist dabei der entscheidende Punkt.\n\nJetzt wendest du das auf einen neuen Fall an.\n\n### Drei Länder, ein Friseursalon\n\nDanas Friseursalon zeigt, welche Regeln in drei Modellländern in der Regel für Betriebe gelten.\n\n- **Arva:** Dana besitzt ihren Salon und bestimmt selbst, wie viele Termine sie anbietet. Den Preis von 40 Euro je Haarschnitt haben alle 12 Salons der Stadt gemeinsam vereinbart. Das ist dort erlaubt. Der Staat schützt Eigentum und Verträge und übernimmt in diesem Modell keine weiteren Aufgaben für Wettbewerb oder soziale Sicherung.\n- **Belor:** Der Salon gehört dem Staat. Ein Amt schreibt Dana 200 Haarschnitte im Monat zu je 10 Euro vor. Solche Pläne gibt es für alle Betriebe.\n- **Cumar:** Dana besitzt ihren Salon. Sie bestimmt selbst, wie viele Termine sie anbietet und was ein Haarschnitt kostet. Außerdem gelten dort diese Regelungen:\n  - Wer Preise abspricht, zahlt ein Bußgeld.\n  - Beschäftigte zahlen in eine Versicherung ein. Im Alter bekommen sie daraus eine Rente.\n  - Familien mit wenig Einkommen bekommen aus Steuern Geld für Schulsachen.\n\n**a)** Bestimme für jedes Land die Wirtschaftsordnung. Begründe jeweils, wer über Menge und Preis entscheidet und was der Staat außerdem tut.\n\n**b)** Ordne die drei Regelungen aus Cumar je einem Prinzip der Sozialen Marktwirtschaft zu. Nenne dazu den Zweck. Gib auch an, woran man in Cumar das vierte Prinzip erkennt.\n\n**c)** Jemand sagt: „In Cumar bestraft der Staat Betriebe mit Bußgeldern. Also entscheidet dort der Staat und nicht der Markt.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Arva ist 5 Jahre später eine Soziale Marktwirtschaft. Erschließe zwei Regelungen, die das Land eingeführt haben könnte. Ordne jeder ihr Prinzip zu. Sag auch, was in der Wirtschaft insgesamt bei den Entscheidungen über Menge und Preis gleich geblieben sein muss.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wirtschaftsordnungen**\n- **Arva: freie Marktwirtschaft.** Dana entscheidet selbst über die Menge. Den Preis legen die Salons privat per Absprache fest, nicht der Staat. Der Staat schützt nur Eigentum und Verträge. Die Absprache schwächt zwar den Wettbewerb, ist dort aber erlaubt.\n- **Belor: Zentralverwaltungswirtschaft.** Ein Amt schreibt Menge (200) und Preis (10 €) vor, der Salon gehört dem Staat, und solche Pläne gelten für alle Betriebe. Der Staat plant und lenkt also die ganze Wirtschaft.\n- **Cumar: Soziale Marktwirtschaft.** Dana entscheidet selbst über Menge und Preis. Der Staat sorgt zusätzlich für Wettbewerb, soziale Sicherung und Ausgleich.\n\n**b) Regelungen in Cumar**\n- Bußgeld für Preisabsprachen: **Wettbewerbsprinzip**. Zweck: Die Betriebe sollen sich nicht absprechen, damit die Kunden wählen können und die Preise nicht künstlich hoch sind.\n- Rentenversicherung: **Prinzip der sozialen Sicherung**. Zweck: Absicherung gegen Risiken, hier fehlendes Einkommen im Alter.\n- Geld für Schulsachen aus Steuern: **Prinzip des sozialen Ausgleichs**. Zweck: Familien mit wenig Einkommen unterstützen und Unterschiede verringern.\n- Viertes Prinzip, **freie Märkte mit Privateigentum**: Dana gehört ihr Salon, und sie bestimmt Angebot und Preis selbst.\n\n**c) Denkfehler**\nEine Regel setzen ist nicht dasselbe wie selbst entscheiden. Das Bußgeld verbietet nur die Absprache. Der Staat schreibt Dana weder die Zahl der Termine noch den Preis vor. Die Regel schützt sogar den Markt, weil er nur mit Wettbewerb richtig funktioniert.\n\n**d) Arva 5 Jahre später**\n- Ein Kartellverbot, sodass die 12 Salons den Preis nicht mehr gemeinsam vereinbaren dürfen: Wettbewerbsprinzip.\n- Eine gesetzliche Krankenversicherung mit Beiträgen für Beschäftigte: soziale Sicherung.\n\nGleich geblieben sein muss: Über Menge und Preis entscheiden grundsätzlich weiterhin die Betriebe und die Nachfrager am Markt (dezentral), nicht eine staatliche Planbehörde. Bei den Salons ändert sich nur, dass jeder seinen Preis jetzt einzeln festlegen muss.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**„Soziale Marktwirtschaft einordnen“ hast du aus meiner Sicht gemeistert, und das ist gespeichert.**\n\n- **a) Ordnungen:** Alle drei sind richtig und jeweils mit Entscheidung und Rolle des Staates begründet. Besonders gut: In Arva legen die Salons den Preis per Absprache fest, nicht der Staat.\n- **b) Prinzipien:** Du hast jede Regelung nach ihrem Zweck zugeordnet und auch das vierte Prinzip an Danas Eigentum und ihren eigenen Entscheidungen erkannt.\n- **c) Denkfehler:** Treffend getrennt: Das Bußgeld schützt den Markt, ein staatlicher Plan würde ihn ersetzen.\n- **d) Rückwärts:** Beide Regelungen passen, und du hast klar benannt, was sich ändert und was gleich bleibt.\n\nAls nächstes Thema steht **„Rechte und Grenzen des Eigentums erklären“** an: Was darf man mit seinem Eigentum tun, und wo darf der Staat Grenzen setzen?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Wirtschaftsordnungen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1da809f7-ef85-5a2d-babf-b7639e605653",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "099086bb-5100-5ce0-8334-0aab8850a48e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "099086bb-5100-5ce0-8334-0aab8850a48e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, bis zum nächsten Mal! Dein Erfolg ist gespeichert. Wenn du weitermachen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "099086bb-5100-5ce0-8334-0aab8850a48e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Rechte und Grenzen des Eigentums erklären\n\nEs geht darum, was Eigentümer dürfen, wo das Recht Grenzen setzt und wie die Soziale Marktwirtschaft so Freiheit mit Verantwortung verbindet.\n\n**Der Fall:** Frau Adler gehört eine Wiese am Fluss. Sie möchte dort ein Ferienhaus bauen, aber ein Gesetz verbietet das, weil die Wiese im Hochwassergebiet liegt. Außerdem plant die Stadt einen Deich über einen Streifen der Wiese, um 300 Häuser zu schützen. Einen anderen geeigneten Platz gibt es nicht, und Frau Adler will nicht verkaufen.\n\n**Der Gesetzestext dazu:**\n\n> **§ 903 BGB** (vereinfacht): Wem eine Sache gehört, der darf mit ihr tun, was er will, und andere davon ausschließen, soweit Gesetze oder Rechte anderer nicht entgegenstehen.\n>\n> **Art. 14 Grundgesetz**\n> (1) „Das Eigentum und das Erbrecht werden gewährleistet. Inhalt und Schranken werden durch die Gesetze bestimmt.“\n> (2) „Eigentum verpflichtet. Sein Gebrauch soll zugleich dem Wohle der Allgemeinheit dienen.“\n\n**Deine erste Idee:** Was darf Frau Adler mit ihrer Wiese trotzdem noch tun? Und warum darf ihr das Gesetz den Hausbau verbieten?\n\nEs muss noch nicht perfekt sein. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir den Fall gemeinsam durch. Um den Deich kümmern wir uns danach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "099086bb-5100-5ce0-8334-0aab8850a48e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a6a609cb-e8bf-5136-805b-67bddab6b28e"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "099086bb-5100-5ce0-8334-0aab8850a48e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, sie darf die Wiese trotzdem noch nutzen, etwa mähen, verpachten oder verkaufen und andere vom Betreten abhalten. Den Hausbau darf das Gesetz verbieten, weil nach § 903 und Art. 14 das Eigentum Grenzen hat und ein Haus im Hochwassergebiet anderen schaden könnte, zum Beispiel weil das Wasser dann weniger Platz hat.",
+   "coach": [
+    "Das trifft es gut. Du nennst, was Frau Adler weiterhin darf, auch dass sie andere ausschließen kann, und du begründest das Verbot damit, dass ihr Gebrauch anderen schaden könnte.\n\nIm Gesetzestext kannst du das noch genauer festmachen: **Art. 14 Abs. 1 Satz 2** erlaubt dem Gesetzgeber, Schranken zu bestimmen. **Abs. 2** liefert den Grund: „Eigentum verpflichtet“, sein Gebrauch soll auch der Allgemeinheit dienen.\n\n**Jetzt zum Deich.** Die Stadt will Frau Adler das Eigentum an dem Streifen wegnehmen. Sie stützt sich auf ein Gesetz, das Enteignungen für Deiche erlaubt und Art und Ausmaß der Entschädigung regelt.\n\n> **Art. 14 Abs. 3 Grundgesetz** (Auszug): „Eine Enteignung ist nur zum Wohle der Allgemeinheit zulässig. Sie darf nur durch Gesetz oder auf Grund eines Gesetzes erfolgen, das Art und Ausmaß der Entschädigung regelt. Die Entschädigung ist unter gerechter Abwägung der Interessen der Allgemeinheit und der Beteiligten zu bestimmen. […]“\n\n1. Darf die Stadt enteignen? Prüfe die Voraussetzungen einzeln am Fall und sag, was Frau Adler tun kann, wenn ihr die Entschädigung zu niedrig ist.\n2. Frau Adler sagt: „Das Bauverbot ist doch auch eine Enteignung, also muss der Staat dafür zahlen.“ Was antwortest du ihr?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "099086bb-5100-5ce0-8334-0aab8850a48e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.6,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Darf die Stadt enteignen?** Ich prüfe die Voraussetzungen einzeln:\n\n- **Wohl der Allgemeinheit:** Ja, der Deich schützt 300 Häuser, also viele Menschen und nicht nur die Stadt selbst oder eine einzelne Person.\n- **Durch Gesetz oder auf Grund eines Gesetzes:** Ja, die Stadt stützt sich auf ein Gesetz, das Enteignungen für Deiche erlaubt.\n- **Entschädigung geregelt:** Ja, das Gesetz regelt Art und Ausmaß.\n- **Erforderlich (letztes Mittel):** Das steht nicht in deinem Auszug, aber ich glaube, das muss auch gelten. Es gibt keinen anderen geeigneten Platz, und sie will nicht verkaufen, also gibt es kein milderes Mittel. Es wird auch nur der Streifen genommen und nicht die ganze Wiese.\n\nAlso darf die Stadt enteignen. Die Höhe der Entschädigung muss die Interessen der Allgemeinheit und von Frau Adler gerecht abwägen, sie muss also nicht unbedingt so hoch sein, wie Frau Adler es will. Ist sie ihr zu niedrig, kann sie vor Gericht klagen. Ich meine, dafür sind die ordentlichen Gerichte zuständig.\n\n**2. Ist das Bauverbot eine Enteignung?** Nein. Bei der Enteignung wird ihr das Eigentum weggenommen, wie beim Deichstreifen. Beim Bauverbot bleibt sie Eigentümerin und kann die Wiese weiter mähen, verpachten oder verkaufen. Es wird nur festgelegt, was sie damit nicht darf. Das ist eine Inhalts- und Schrankenbestimmung nach Art. 14 Abs. 1 Satz 2, und dafür muss der Staat normalerweise nichts zahlen.\n\nBei einer Sache bin ich unsicher: Muss der Staat vielleicht doch etwas ausgleichen, wenn ein Verbot jemanden extrem hart trifft, zum Beispiel wenn man das Grundstück dann gar nicht mehr nutzen kann?",
+   "coach": [
+    "Sehr stark geprüft. Du gehst die Voraussetzungen einzeln durch, und mit beiden Vermutungen liegst du richtig:\n\n- **Erforderlichkeit:** Die Enteignung muss nötig sein, es darf also kein gleich geeignetes, milderes Mittel geben.\n- **Gericht:** Bei Streit über die Höhe der Entschädigung sind die ordentlichen Gerichte zuständig. Das steht in Art. 14 Abs. 3, in dem Teil, den ich ausgelassen hatte.\n\nAuch beim Bauverbot ist deine Unterscheidung richtig: Entscheidend ist, dass Frau Adler Eigentümerin bleibt.\n\n**Zu deiner Frage:** Ja, in Härtefällen kann ein Ausgleich nötig sein. Trifft eine Schranke jemanden unzumutbar schwer, etwa weil kaum noch eine sinnvolle Nutzung bleibt, muss das Gesetz das abfedern, zum Beispiel durch Ausnahmen, Übergangsregeln oder notfalls Geld. Das Verbot wird dadurch aber nicht zur Enteignung, sondern bleibt eine **ausgleichspflichtige Inhalts- und Schrankenbestimmung**. Wo die Grenze zur Unzumutbarkeit liegt, entscheiden im Streit die Gerichte.\n\n**Ein letzter Schritt fehlt noch, der Blick auf die Wirtschaftsordnung.** Neuer Fall:\n\nHerrn Yilmaz gehört eine Werkstatt mitten in einem Wohngebiet. Er darf dort arbeiten, neue Maschinen anschaffen und den Gewinn behalten. Ein Gesetz verbietet ihm aber, nachts laut zu arbeiten.\n\nZeig an diesem Fall, wie die **Soziale Marktwirtschaft** Freiheit und Verantwortung verbindet. Was ginge jeweils verloren, wenn es nur die Freiheit gäbe oder wenn der Staat alles vorschreiben würde?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "099086bb-5100-5ce0-8334-0aab8850a48e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 7.4
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Herr Yilmaz hat Freiheit, weil er selbst entscheiden darf, was er in seiner Werkstatt macht: Er arbeitet, investiert in neue Maschinen und darf den Gewinn behalten. Seine Verantwortung zeigt sich im Nachtverbot. Er darf sein Eigentum nicht so nutzen, dass die Nachbarn nicht schlafen können. Das passt zu „Eigentum verpflichtet“ und ist wie beim Bauverbot eine Schranke, keine Enteignung, weil ihm die Werkstatt weiter gehört.\n\n**Nur Freiheit:** Er könnte auch nachts laut arbeiten. Dann hätten die Nachbarn den Schaden (Lärm, schlechter Schlaf, vielleicht gesundheitliche Probleme), und er müsste dafür nichts bezahlen. Die Schwächeren oder Betroffenen wären also nicht geschützt. Ich glaube, das nennt man einen negativen externen Effekt.\n\n**Staat schreibt alles vor:** Wenn der Staat auch bestimmt, was er herstellt, welche Maschinen er kauft und was mit dem Gewinn passiert, hätte er kaum noch einen Grund, sich anzustrengen oder zu investieren. Er könnte auch nicht so schnell auf Kundenwünsche reagieren, und seine persönliche Freiheit wäre weg.\n\nDie Soziale Marktwirtschaft liegt dazwischen: Grundsätzlich entscheidet er selbst, und der Staat setzt nur dort Grenzen, wo andere oder die Allgemeinheit betroffen sind.",
+   "coach": [
+    "**Das Lernziel „Rechte und Grenzen des Eigentums erklären“ ist geschafft und gespeichert.**\n\n- **Rechte und Grenzen:** Du hast sie an den Fällen erklärt und die Grenze mit Art. 14 begründet.\n- **Schranke oder Enteignung:** Du unterscheidest sicher danach, ob jemand Eigentümer bleibt, und hast die Voraussetzungen der Enteignung einzeln geprüft.\n- **Freiheit und Verantwortung:** Du hast beide Gegenbilder durchgespielt. „Negativer externer Effekt“ ist der richtige Begriff: Andere tragen einen Schaden, für den der Verursacher nicht aufkommt.\n\nAls Nächstes käme **„Gesetzlichen Schutz und Vertragsfreiheit gegeneinander abwägen“**. Dort geht es darum, wann der Staat zum Schutz einer Seite in Verträge eingreifen darf.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zum Eigentum?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "099086bb-5100-5ce0-8334-0aab8850a48e",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "099086bb-5100-5ce0-8334-0aab8850a48e",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a6a609cb-e8bf-5136-805b-67bddab6b28e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6a609cb-e8bf-5136-805b-67bddab6b28e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Gesetzlichen Schutz und Vertragsfreiheit gegeneinander abwägen\n\nBeim Eigentum ging es darum, was man mit seinen Sachen tun darf. Jetzt geht es darum, was man **miteinander vereinbaren** darf.\n\n**Der Fall:** Herr Novak vermietet eine Wohnung neu und verlangt 1.000 € im Monat. Für ähnliche Wohnungen am Ort sind 800 € üblich. Frau Sommer sucht seit Monaten und würde sofort unterschreiben. Die Wohnung liegt in einem Gebiet mit angespanntem Wohnungsmarkt, für das die Regierung die folgende Regel per Verordnung eingeschaltet hat. Keine Ausnahme greift.\n\n**Die Gesetzestexte dazu:**\n\n> **Art. 2 Abs. 1 Grundgesetz:** „Jeder hat das Recht auf die freie Entfaltung seiner Persönlichkeit, soweit er nicht die Rechte anderer verletzt und nicht gegen die verfassungsmäßige Ordnung […] verstößt.“ Daraus folgt auch die **Vertragsfreiheit:** Jeder entscheidet selbst, ob er einen Vertrag schließt, mit wem und mit welchem Inhalt. Gültige Gesetze können sie begrenzen.\n>\n> **§ 556d Abs. 1 BGB** (Auszug): In solchen Gebieten darf „die Miete zu Beginn des Mietverhältnisses die ortsübliche Vergleichsmiete […] höchstens um 10 Prozent übersteigen.“\n\n**Zum Einstieg:**\n\n1. Wie viel darf Herr Novak höchstens verlangen?\n2. Wen schützt die Vorschrift, und wie?\n3. Welchen Teil seiner Vertragsfreiheit schränkt sie ein, und was darf er weiterhin selbst entscheiden?\n\nOb der Eingriff gerechtfertigt ist, wägen wir im nächsten Schritt ab. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6a609cb-e8bf-5136-805b-67bddab6b28e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Höchstmiete:** 10 % von 800 € sind 80 €, also 800 € + 80 € = **880 €**. Die verlangten 1.000 € liegen 120 € darüber (25 % über der Vergleichsmiete) und sind damit nicht erlaubt, weil keine Ausnahme greift.\n\n**2. Schutz:** Die Vorschrift schützt Wohnungssuchende wie Frau Sommer. Weil es wenige Wohnungen gibt und sie schon seit Monaten sucht, würde sie fast jeden Preis unterschreiben und hat kaum Verhandlungsmacht. Die Obergrenze verhindert, dass der Vermieter diese Lage ausnutzt, auch wenn sie selbst zustimmen würde. Außerdem sollen vermutlich Leute mit weniger Geld nicht so leicht aus der Gegend verdrängt werden.\n\n**3. Eingriff:** Eingeschränkt wird die Freiheit, den **Inhalt** des Vertrags zu bestimmen, und zwar beim Preis: Die Miete zu Beginn darf höchstens 880 € betragen. Herr Novak darf weiterhin entscheiden, **ob** er überhaupt vermietet und **mit wem**, also ob Frau Sommer oder jemand anderes die Wohnung bekommt. Auch eine Miete unter 880 € kann er frei vereinbaren.",
+   "coach": [
+    "Alles richtig, auch die 25 %. Du hast klar getrennt, was begrenzt wird (der Preis) und was frei bleibt (ob und mit wem). Stark ist auch dein Hinweis, dass ihre Zustimmung allein nicht reicht: Wer kaum eine Alternative hat, wählt nicht wirklich frei.\n\n**Jetzt dein Urteil: Rechtfertigt der Schutz die Einschränkung in der Sozialen Marktwirtschaft?**\n\nZwei Zusatzinfos zur Regel: Sie ist befristet, und neuere Wohnungen sind ausgenommen.\n\n- Nenne mindestens ein Argument **für** und eines **gegen** die Mietpreisbremse.\n- Denk dabei auch an mögliche **Nebenfolgen**: Wie könnten Vermieter reagieren, und was bedeutet das für Wohnungssuchende?\n- Entscheide dann, **was schwerer wiegt, und warum**.\n\nEs gibt hier nicht die eine richtige Meinung. Es kommt darauf an, wie du sie begründest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a6a609cb-e8bf-5136-805b-67bddab6b28e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.2,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Für die Mietpreisbremse:** Wohnen ist ein Grundbedürfnis, man kann nicht einfach darauf verzichten. Auf einem angespannten Markt hat Frau Sommer kaum eine Alternative, ihre Vertragsfreiheit steht also fast nur auf dem Papier. Die Grenze schützt sie davor, dass das ausgenutzt wird, und hilft, dass Leute mit weniger Geld in der Gegend bleiben können.\n\n**Dagegen:** Sie greift in die Freiheit von Herrn Novak ein, den Preis selbst auszuhandeln. Außerdem schafft sie keine einzige neue Wohnung.\n\n**Nebenfolgen:** Vermieter könnten lieber verkaufen oder selbst einziehen statt zu vermieten, weniger in alte Wohnungen investieren oder die Regel umgehen, etwa mit teuren Zusatzkosten. Dann gäbe es weniger Mietwohnungen. Weil bei 880 € mehr Leute suchen als bei 1.000 €, gibt es vermutlich noch mehr Bewerber pro Wohnung, und der Vermieter wählt dann vielleicht die Person mit dem höchsten Einkommen. Geschützt ist also vor allem, wer eine Wohnung bekommt, nicht alle Suchenden.\n\n**Mein Urteil:** Ich halte den Eingriff für gerechtfertigt, aber nur als Übergangslösung. Der Schutz wiegt für mich schwerer, weil Frau Sommer auf eine Wohnung angewiesen ist, während Herr Novak immer noch 10 % über dem Üblichen verlangen darf und nur auf einen Teil des Gewinns verzichtet. Das passt auch zu „Eigentum verpflichtet“. Die Nebenfolgen werden dadurch begrenzt, dass neuere Wohnungen ausgenommen sind (Bauen lohnt sich weiter) und die Regel befristet ist. Gegen die Knappheit selbst hilft aber nur mehr Wohnraum, deshalb müsste der Staat gleichzeitig den Bau fördern. Wenn sich nach der Frist zeigt, dass deutlich weniger vermietet wird und die Bremse kaum wirkt, würde ich anders urteilen.",
+   "coach": [
+    "**Auch „Gesetzlichen Schutz und Vertragsfreiheit gegeneinander abwägen“ ist geschafft und gespeichert.**\n\n- **Vorschrift:** Du hast am Text erklärt, wen sie wie schützt und wo sie die Vertragsfreiheit begrenzt.\n- **Abwägung:** Dein Urteil stellt Schutz und Freiheit gegenüber und sagt klar, was schwerer wiegt und warum.\n- **Besonders stark:** Du erkennst, dass die Bremse vor allem denen hilft, die eine Wohnung bekommen. Und du nennst, unter welchen Bedingungen du anders urteilen würdest.\n\nVon den Lernkarten dieser Einheit ist gerade **1 Karte fällig**. Die kommt als Nächstes, danach könnten wir mit „Instrumente des Wettbewerbsschutzes begründen“ weitermachen.\n\nWollen wir mit der Karte loslegen, oder hast du noch Fragen zur Mietpreisbremse?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a6a609cb-e8bf-5136-805b-67bddab6b28e",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a6a609cb-e8bf-5136-805b-67bddab6b28e",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "37d1b843-5794-524a-b612-2ee1f02f6124"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.3
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** fällig. Bearbeite sie im Kartenfenster und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 15,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karten sind erledigt, als Nächstes kommt eine Prüfung. Hier ist sie vollständig.\n\nDein aktives Lernziel: Eine neue Bahnstrecke für Auental\n\n**Maximal 12 Punkte.** Das ist wie eine Klassenarbeit: Du bearbeitest alles allein und gibst **einmal vollständig** ab. Vorher gibt es keine Hinweise oder Rückmeldungen. Du kannst dir Zeit lassen oder die Prüfung auch ohne Wertung verlassen.\n\n---\n\nDie Stadt Auental, alle Personen und alle Zahlen sind erfunden. Auental bekommt eine neue Bahnstrecke.\n\n### Material 1: Ein Programm für die Region\n\nEine Gruppe schlägt vor, wie die Wirtschaft der Region geordnet sein soll. Sie zeigt am Beispiel der Bahn, was für alle Betriebe gelten soll. Ihr Programm Linde enthält vier Regelungen.\n\n- **Fahrplan:** Private Unternehmen entscheiden selbst, wie viele Züge fahren und was eine Fahrkarte kostet.\n- **Absprachen:** Unternehmen dürfen ihre Preise nicht miteinander absprechen.\n- **Kasse:** Beschäftigte zahlen jeden Monat in eine Kasse ein. Wer seine Stelle verliert, bekommt daraus eine Zeit lang Geld.\n- **Zuschuss:** Menschen mit wenig Einkommen bekommen aus Steuern Geld für Fahrkarten.\n\nDazu gibt es einen Antrag: „Eine Fahrt mit dem Schülerticket darf höchstens \\(1\\) Euro kosten, damit auch Kinder aus Familien mit wenig Einkommen mitfahren können. Was den Unternehmen dadurch an Einnahmen fehlt, ersetzt der Staat aus Steuern. Sonst bleibt alles, wie es im Programm steht.“\n\nEine Rednerin sagt: „Mit dem Antrag legt der Staat einen Preis fest. Dann ist Linde keine Marktwirtschaft mehr, sondern eine Zentralverwaltungswirtschaft.“\n\n### Material 2: Der Acker\n\nFrau Keller gehört ein Acker von \\(50\\,000\\) Quadratmetern. Die Bahnstrecke braucht davon einen Streifen von \\(8\\,000\\) Quadratmetern. Die Strecke soll die umliegenden Orte an das Bahnnetz anschließen. Eine andere geeignete Strecke gibt es nicht. Frau Keller will nichts verkaufen.\n\nAuf den übrigen \\(42\\,000\\) Quadratmetern will sie nahe an den Gleisen eine Scheune bauen. Dort brauchen die Lokführer aber freie Sicht, damit kein Unfall passiert. Niedrige Pflanzen stören die Sicht nicht.\n\nIm Fall gibt es zwei Gesetze. Das eine erlaubt der Stadt, Land für die Bahn zu enteignen, und regelt Art und Ausmaß der Entschädigung. Das andere erlaubt, das Bauen nahe an Gleisen zu verbieten.\n\nDie Stadt schlägt vor: „Wir enteignen den ganzen Acker. Dann baut dort niemand. Ein Bauverbot wäre ja auch eine Enteignung. Und Frau Keller bekommt für alles eine Entschädigung.“\n\n**Gesetzesauszug:**\n\n- § 903 BGB (vereinfacht): Wem eine Sache gehört, der darf mit ihr tun, was er will, und andere davon ausschließen, soweit Gesetze oder Rechte anderer nicht entgegenstehen.\n- Artikel 14 Absatz 1 Grundgesetz: „Das Eigentum und das Erbrecht werden gewährleistet. Inhalt und Schranken werden durch die Gesetze bestimmt.“\n- Artikel 14 Absatz 2: „Eigentum verpflichtet. Sein Gebrauch soll zugleich dem Wohle der Allgemeinheit dienen.“\n- Artikel 14 Absatz 3: „Eine Enteignung ist nur zum Wohle der Allgemeinheit zulässig. Sie darf nur durch Gesetz oder auf Grund eines Gesetzes erfolgen, das Art und Ausmaß der Entschädigung regelt. […]“\n\n### Material 3: Der Laden am Bahnhof\n\nFrau Ito möchte am neuen Bahnhof einen Buchladen mit \\(80\\) Quadratmetern mieten. Sie muss \\(30\\,000\\) Euro für Einbauten ausgeben, die sie bei einem Auszug nicht mitnehmen kann. Der Vermieter Herr Brandt bietet ihr nur einen Vertrag an, den er jederzeit mit einer Frist von \\(3\\) Monaten kündigen kann. Er rechnet damit, dass bald andere Mieter mehr zahlen. Einen anderen freien Laden findet Frau Ito dort nicht. Sie würde unterschreiben.\n\nNun wird ein Gesetzentwurf beraten. Er ist erfunden und kein geltendes Recht:\n\n> (1) Dieses Gesetz gilt für Mietverträge über Läden bis \\(100\\) Quadratmeter.\n> (2) In den ersten \\(4\\) Jahren darf der Vermieter nicht kündigen, solange der Mieter die Miete pünktlich zahlt.\n> (3) Eine Vereinbarung, die zum Nachteil des Mieters davon abweicht, ist unwirksam.\n\nIn der Modellstadt Neufurt gilt eine solche Regel schon. Sonst hat sich dort nichts Wichtiges verändert.\n\n| Läden bis \\(100\\) Quadratmeter in Neufurt | im letzten Jahr ohne die Regel | im \\(2\\). Jahr mit der Regel |\n|---|---|---|\n| Kündigungen durch Vermieter in den ersten \\(4\\) Mietjahren | \\(24\\) | \\(3\\) |\n| neue Mietverträge mit Menschen, die ihr erstes Geschäft gründen | \\(50\\) | \\(35\\) |\n\n---\n\n### Aufgaben\n\n**A.** Grenze Programm Linde ohne den Antrag von einer freien Marktwirtschaft und von einer Zentralverwaltungswirtschaft ab. Sag dazu, wer in der Wirtschaft insgesamt über Menge und Preis entscheidet. Nenne außerdem zwei Regelungen, die über die Rolle des Staates im freien Marktmodell hinausgehen, und ordne jede nach ihrem Zweck einem Prinzip der Sozialen Marktwirtschaft zu. Gib dann an, welches Prinzip der Antrag einschränkt und welchem er dient. Beurteile zum Schluss die Aussage der Rednerin.\n\n**B.** Beurteile den Vorschlag der Stadt mit Artikel 14. Prüfe dazu den Streifen und den Rest des Ackers getrennt: Darf die Stadt Frau Keller hier das Eigentum nehmen, und ist das für den Zweck nötig? Erkläre auch, ob ein Bauverbot eine Enteignung wäre. Beschreibe dann eine Nutzung, die Frau Keller trotz Bauverbot bleibt, und zeig daran, wie das Recht Freiheit und Verantwortung für das Gemeinwohl verbindet. Nenne zum Schluss noch etwas Zweites, das sie mit dem Rest des Ackers tun darf.\n\n**C.** Erkläre am Wortlaut des Entwurfs, wen er wie schützt und welche Vertragsklausel er auch bei Zustimmung beider Seiten unwirksam macht. Berechne dann für beide Zeilen der Tabelle aus Neufurt die Veränderung in Prozent. Schließe zuletzt von der Wirkung auf die Ursache: Erkläre in zwei Schritten, wie die Regel dazu beigetragen haben kann, dass weniger neue Mietverträge mit Menschen entstanden, die ihr erstes Geschäft gründen.\n\n**D.** Beurteile, ob der Schutz im Gesetzentwurf die Einschränkung der Vertragsfreiheit in der Sozialen Marktwirtschaft rechtfertigt. Stelle einen Grund für den Schutz und einen Grund für die Vertragsfreiheit gegenüber. Stütze jeden Grund auf eine Angabe aus Material 3. Entscheide dich und begründe, welcher Grund schwerer wiegt. Nenne zum Schluss eine Änderung am Entwurf, die den Grund der Gegenseite abschwächt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "37d1b843-5794-524a-b612-2ee1f02f6124",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "37d1b843-5794-524a-b612-2ee1f02f6124"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "37d1b843-5794-524a-b612-2ee1f02f6124",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "37d1b843-5794-524a-b612-2ee1f02f6124"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "37d1b843-5794-524a-b612-2ee1f02f6124",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37d1b843-5794-524a-b612-2ee1f02f6124",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "98136a27-120d-5278-b9b9-d833c0ea5fc0"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37d1b843-5794-524a-b612-2ee1f02f6124",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 28.4,
+    "learner": 2
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Programm Linde ohne den Antrag**\n\n- **Freie Marktwirtschaft:** Unternehmen und Haushalte entscheiden selbst, und Menge und Preis ergeben sich aus Angebot und Nachfrage. Der Staat sichert nur den Rahmen, etwa Eigentum, Verträge und Sicherheit.\n- **Zentralverwaltungswirtschaft:** Eine staatliche Stelle plant für die ganze Wirtschaft, was in welcher Menge hergestellt wird und was es kostet.\n- **Linde:** Menge und Preis bestimmen insgesamt die privaten Unternehmen und ihre Kunden über den Markt. Es ist also keine Zentralverwaltungswirtschaft. Es ist aber auch keine freie Marktwirtschaft, weil der Staat zusätzlich eingreift.\n\nZwei Regelungen, die über das freie Marktmodell hinausgehen:\n- **Verbot von Absprachen:** Es soll verhindern, dass Unternehmen den Wettbewerb ausschalten und zu hohe Preise verlangen. Das ist das **Wettbewerbsprinzip**.\n- **Kasse bei Stellenverlust:** Sie sichert Menschen ab, die ihr Einkommen verlieren. Das ist das **Sozialprinzip** (soziale Sicherung).\n\n**Antrag:** Er schränkt das **Marktprinzip**, also die freie Preisbildung, ein und dient dem **Sozialprinzip**, weil auch Kinder aus ärmeren Familien mitfahren können.\n\n**Rednerin:** Ihre Aussage stimmt nicht. Der Staat begrenzt nur *einen* Preis, nämlich den des Schülertickets. Die Unternehmen bleiben privat, entscheiden weiter über die Zahl der Züge und die anderen Preise, und auch in der übrigen Wirtschaft gibt es keinen staatlichen Plan. Richtig ist nur, dass an dieser Stelle der Markt den Preis nicht mehr frei bildet. Linde bleibt eine Marktwirtschaft mit sozialem Eingriff.\n\n**B. Der Acker**\n\n**Streifen (8 000 m²):** Die Stadt darf enteignen.\n- Wohl der Allgemeinheit: Ja, die Orte werden an das Bahnnetz angeschlossen.\n- Gesetz mit Regelung der Entschädigung: Ja, das erste Gesetz.\n- Nötig: Ja, es gibt keine andere geeignete Strecke, und sie will nicht verkaufen.\n\n**Rest (42 000 m²):** Hier darf die Stadt nicht enteignen. Auf dieser Fläche sollen keine Gleise liegen, es geht nur um freie Sicht. Dafür reicht ein Bauverbot nahe an den Gleisen. Das ist ein milderes Mittel, also ist die Enteignung nicht nötig. Dass Frau Keller eine Entschädigung bekäme, ändert daran nichts.\n\n**Bauverbot:** Es ist keine Enteignung, weil Frau Keller Eigentümerin bleibt. Es ist eine Inhalts- und Schrankenbestimmung (Art. 14 Abs. 1 Satz 2) auf Grund des zweiten Gesetzes. Nur wenn es sie unzumutbar hart träfe, könnte ein Ausgleich nötig sein. Danach sieht es hier nicht aus.\n\n**Nutzung:** Sie kann nahe an den Gleisen weiter niedrige Pflanzen anbauen, zum Beispiel Salat oder Kartoffeln, und die Ernte verkaufen. Ihre Freiheit zeigt sich darin, dass sie selbst entscheidet, was sie anbaut, und den Erlös behält (§ 903). Ihre Verantwortung zeigt sich darin, dass sie nichts baut, was die Sicht nimmt und Menschen gefährdet (Art. 14 Abs. 2).\n\n**Zweites:** Sie darf den Rest verpachten (oder auch verkaufen).\n\n**C. Der Entwurf und Neufurt**\n\n**Schutz:** Geschützt werden Mieter von Läden bis 100 m². Der Vermieter darf in den ersten 4 Jahren nicht kündigen, „solange der Mieter die Miete pünktlich zahlt“. Nach Abs. 3 ist eine Klausel wie „Der Vermieter kann jederzeit mit 3 Monaten Frist kündigen“ unwirksam, auch wenn Frau Ito sie unterschreibt, weil sie zu ihrem Nachteil abweicht.\n\n**Veränderungen:**\n- Kündigungen: (3 − 24) / 24 = −21/24 = **−87,5 %** (Probe: 12,5 % von 24 = 3)\n- Neue Verträge mit Gründern: (35 − 50) / 50 = −15/50 = **−30 %** (Probe: 70 % von 50 = 35)\n\n**Wie die Regel dazu beigetragen haben kann:**\n1. Der Vermieter ist 4 Jahre gebunden und kann nicht mehr kündigen, wenn jemand mehr zahlen würde oder er merkt, dass das Geschäft schlecht läuft. Sein Risiko bei der Auswahl steigt.\n2. Deshalb wählt er eher Mieter, die schon lange ein Geschäft haben und sicher wirken. Gründer haben noch keine Erfolge vorzuweisen und bekommen seltener einen Vertrag.\n\n**D. Urteil**\n\n**Für den Schutz:** Frau Ito muss 30 000 € in Einbauten stecken, die sie nicht mitnehmen kann. Bei 3 Monaten Kündigungsfrist könnte das Geld fast ganz verloren sein. Weil sie dort keinen anderen Laden findet, kann sie kaum verhandeln.\n\n**Für die Vertragsfreiheit:** Vermieter und Mieter sollen die Laufzeit selbst aushandeln dürfen. In Neufurt gab es mit der Regel nur noch 35 statt 50 neue Verträge mit Gründern (−30 %). Die Bindung kann also gerade denen schaden, die neu anfangen.\n\n**Entscheidung:** Ich halte den Schutz für gerechtfertigt. Frau Ito riskiert 30 000 € und vielleicht ihre Existenz, und ihre Zustimmung ist nicht wirklich frei. Herr Brandt verliert dagegen nur für eine begrenzte Zeit die Möglichkeit, den Mieter zu wechseln, und bekommt weiter pünktlich Miete. Der Rückgang bei den Gründern ist ein ernstes Gegenargument. Er stammt aber nur aus einer Modellstadt, und die Kündigungen sind dort zugleich stark gesunken.\n\n**Änderung:** Bei Gründern dürfen beide Seiten eine Probezeit von einem Jahr vereinbaren, in der der Vermieter kündigen kann. Dann muss er aber den Restwert der Einbauten ersetzen. So ist das Risiko für den Vermieter kleiner und er vermietet eher an Gründer, ohne dass Frau Ito ihr Geld einfach verliert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Prüfung bestanden: 12 von 12 Punkten.** „Eine neue Bahnstrecke für Auental“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Programm Linde | 3/3 | Du ordnest danach ein, wer insgesamt über Menge und Preis entscheidet, und ordnest beide Regelungen passend zu. Du zeigst auch, warum *ein* Höchstpreis noch keine Zentralverwaltungswirtschaft macht. |\n| **B** Acker | 3/3 | Du prüfst Streifen und Rest getrennt, erkennst das Bauverbot als milderes Mittel und unterscheidest es sauber von der Enteignung. Die Nutzung verbindest du mit Freiheit und Verantwortung. |\n| **C** Entwurf und Neufurt | 3/3 | Schutz und unwirksame Klausel stimmen, ebenso −87,5 % und −30 %. Deine Wirkungskette in zwei Schritten ist plausibel. |\n| **D** Urteil | 3/3 | Du stützt beide Gründe auf das Material, gewichtest sie und schlägst eine konkrete Änderung vor. |\n\n**Vergleich mit der Musterlösung**\n- **A:** Auch der Fahrkartenzuschuss hätte als Regelung gezählt (sozialer Ausgleich). Außerdem gilt der Höchstpreis beim Schülerticket unabhängig vom Einkommen, also auch für reichere Familien.\n- **C:** Die Tabelle zeigt den Rückgang, aber nicht, wie Vermieter tatsächlich ausgewählt haben. Deine Erklärung bleibt also eine begründete Möglichkeit.\n- **D:** Die Musterlösung schlägt als Änderung eine Probezeit von 6 Monaten vor, in der beide kündigen dürfen. Deine Variante mit Ersatz für die Einbauten schützt Frau Ito stärker. Auch das Gegenurteil wäre bei guter Begründung voll gewertet worden.\n\n**Ein Tipp für die nächste Prüfung:** Dein Einwand „nur aus einer Modellstadt“ sagt, dass man die Zahlen nicht einfach übertragen kann. Dass dort etwas anderes den Rückgang verursacht hat, lässt sich damit aber kaum begründen, denn laut Aufgabe hat sich sonst nichts Wichtiges verändert.\n\nAls Nächstes käme **„Instrumente des Wettbewerbsschutzes begründen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "37d1b843-5794-524a-b612-2ee1f02f6124",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "37d1b843-5794-524a-b612-2ee1f02f6124",
+      "expectedStateVersion": 17,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "37d1b843-5794-524a-b612-2ee1f02f6124",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98136a27-120d-5278-b9b9-d833c0ea5fc0",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 25.3
+   }
+  }
+ ]
+}

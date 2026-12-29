@@ -1,0 +1,1014 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "4dac51ee-9f49-5412-901b-c9feb2c00139",
+ "label": "market-models-and-online-markets",
+ "title": "Der Markt im Modell und im Netz",
+ "taskId": "8f4ecbbe-f5d5-536e-83d3-1c915f488d76",
+ "contentSha256": "sha256:5d4de30339659792a66ea831e2089392d410f472ede2794427716cfaab99fcb0",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 240,
+  "conversations": 40,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/manual/walk-manual-transcript-240.json",
+   "finalSha256": "sha256:952d86fd0e78b370b470e94e7bbbaeef01f4ae60582ec4b17215a49d4c3c158a",
+   "sha256": "sha256:6f61e3cbb14de90bcd0ab275cf52bf354a48e6f00cf9e3ec8841785379e891ce",
+   "bytes": 904397,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 34,
+   "firstGoalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 33
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+     "completed": true,
+     "turn": 36,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "52e6731e-71e9-53b1-8bb9-b03da445decf",
+     "completed": true,
+     "turn": 42,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 39,
+   "conversation": 7,
+   "stoppedAtGoalId": "52e6731e-71e9-53b1-8bb9-b03da445decf",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 40,
+   "newLearningSession": true,
+   "resumedAtGoalId": "52e6731e-71e9-53b1-8bb9-b03da445decf",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "8f4ecbbe-f5d5-536e-83d3-1c915f488d76",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4038aab1c18a76c80e1ca1320efa439c2418de1a4535e8abb606fa4df518632d",
+    "rubricRevision": "sha256:05a4ea20340484b56704536d8fc790e79ae98d7c7ecebc58454793e45a4b6b95",
+    "fingerprint": "sha256:c07d057e0bfb3d46abf3487d2ae374f6c3428277d9000aaa5aa13f69f46f9ccb",
+    "passedAt": "2026-12-28T21:25:42.113180Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 43,
+   "taskCoverage": 1,
+   "handedInTurn": 44,
+   "evaluatedInTurn": 44,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 44,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 44,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4038aab1c18a76c80e1ca1320efa439c2418de1a4535e8abb606fa4df518632d",
+    "rubricRevision": "sha256:05a4ea20340484b56704536d8fc790e79ae98d7c7ecebc58454793e45a4b6b95",
+    "fingerprint": "sha256:c07d057e0bfb3d46abf3487d2ae374f6c3428277d9000aaa5aa13f69f46f9ccb",
+    "passedAt": "2026-12-28T21:25:42.113180Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "32279527-c33f-504d-9ce0-b9892804d093",
+   "toTitle": "Produktionsfaktoren eines Betriebs bestimmen",
+   "to": {
+    "block": "inside-a-business",
+    "unitId": "e8ee1457-8819-500b-ae44-1b6cd6f4092a"
+   },
+   "turn": 45,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 33,
+   "goalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 38,
+   "goalId": "52e6731e-71e9-53b1-8bb9-b03da445decf",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 43,
+   "goalId": "8f4ecbbe-f5d5-536e-83d3-1c915f488d76",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 45,
+   "goalId": "32279527-c33f-504d-9ce0-b9892804d093",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:23:14.167Z",
+   "endedAt": "2026-12-28T21:24:13.029Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:24:13.613Z",
+   "endedAt": "2026-12-28T21:25:58.461Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8ad94aeb-81ad-58ce-8792-c691f97efd53": "Das Marktmodell anwenden und seine Grenzen erklären",
+  "52e6731e-71e9-53b1-8bb9-b03da445decf": "Folgen der Digitalisierung für Marktteilnehmer beurteilen",
+  "8f4ecbbe-f5d5-536e-83d3-1c915f488d76": "Döner in Modellstadt: vom Grill in die App",
+  "32279527-c33f-504d-9ce0-b9892804d093": "Produktionsfaktoren eines Betriebs bestimmen",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat",
+  "6d4a38df-527c-534b-8c0a-c6b546dae5b1": "Den Aufbau eines Unternehmens erklären"
+ },
+ "cost": {
+  "coachUsd": 0.5918,
+  "learnerUsd": 0.1132,
+  "totalUsd": 0.705
+ },
+ "startedAt": "2026-12-28T21:23:14.167Z",
+ "finishedAt": "2026-12-28T21:25:58.461Z",
+ "transcript": [
+  {
+   "index": 33,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Marktmodell anwenden und seine Grenzen erklären\n\nDu hast schon begründet, wie sich Preisänderungen mit Angebot und Nachfrage erklären lassen. Jetzt geht es auch darum, wann dieses Modell an seine Grenzen stößt.\n\n**Ein erfundener Fall:** Jannik sieht am Montag einen Flug auf eine Ferieninsel für 120 €. Am Dienstag wird bekannt, dass es dort ein großes Festival gibt, und derselbe Flug kostet 145 €.\n\nIm Marktmodell sieht das so aus:\n\n| Preis | nachgefragte Plätze am Montag | nachgefragte Plätze am Dienstag | angebotene Plätze (beide Tage) |\n|---|---|---|---|\n| 90 € | 500 | 700 | 300 |\n| 120 € | 400 | 600 | 400 |\n| 150 € | 300 | 500 | 500 |\n\n**Erkläre in deinen Worten:** Was passiert am Dienstag beim alten Preis von 120 €, und wie bringt der Preis Angebot und Nachfrage wieder zusammen? Was tun dabei die Reisenden und was die Fluggesellschaften?\n\nUm die Grenzen des Modells kümmern wir uns danach. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 27
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "52e6731e-71e9-53b1-8bb9-b03da445decf"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Das Marktmodell anwenden und seine Grenzen erklären\n\nEs geht darum, wie der Preis Angebot und Nachfrage aufeinander abstimmt und was das Modell auf einem echten Markt *nicht* erklären kann.\n\n**Ein Einstieg (alle Zahlen erfunden):** Jannik sieht am Montag einen Flug auf eine Ferieninsel für 120 Euro. Am Dienstag kostet derselbe Flug 145 Euro. Inzwischen wurde bekannt, dass es auf der Insel ein großes Festival gibt.\n\nIm Modell sieht das so aus, wobei das Angebot gleich bleibt:\n\n| Preis in Euro | nachgefragt am Montag | nachgefragt am Dienstag | angeboten an beiden Tagen |\n|---|---|---|---|\n| 90 | 500 | 700 | 300 |\n| 120 | 400 | 600 | 400 |\n| 150 | 300 | 500 | 500 |\n\n**Was meinst du:** Warum bleibt der Preis am Dienstag nicht bei 120 Euro, und wo pendelt er sich im Modell ein?\n\nEine erste Idee reicht, sie muss noch nicht perfekt sein. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "52e6731e-71e9-53b1-8bb9-b03da445decf"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Idee: Wegen des Festivals wollen mehr Leute auf die Insel. Bei 120 Euro werden am Dienstag 600 Plätze nachgefragt, aber nur 400 angeboten, also fehlen 200 Plätze und der Preis steigt. Im Modell pendelt er sich bei 150 Euro ein, weil dort Nachfrage und Angebot beide 500 sind.",
+   "coach": [
+    "Das passt: Du hast den Mangel von 200 Plätzen berechnet, den Preisanstieg damit begründet und bei 150 Euro den Punkt gefunden, an dem beide Mengen gleich sind. Offen ist noch, **wie** der steigende Preis den Mangel abbaut, und auch, wo das Modell an seine Grenzen kommt. Beides kannst du an einem neuen Fall zeigen.\n\n**Gebrauchte Räder auf dem Flohmarkt** (erfunden)\n\n| Preis in Euro | nachgefragte Räder | angebotene Räder |\n|---|---|---|\n| 60 | 90 | 30 |\n| 80 | 75 | 45 |\n| 100 | 60 | 60 |\n| 120 | 45 | 75 |\n\n**a)** Am Morgen verlangen alle 60 Euro. Erkläre in einer Wirkungskette, was im Modell mit dem Preis geschieht und wann er sich nicht mehr ändert. Achte darauf, was Käufer **und** Verkäufer tun.\n\n**b)** Auf dem wirklichen Flohmarkt verkauft Frau Reuter ein Rad für 100 Euro. Sie weiß, dass der Rahmen einen Riss hat, sagt es aber nicht. Der Käufer Emre merkt nichts. Welche Modellannahme trifft hier nicht zu? Was kann das Modell deshalb nicht erklären?\n\n**c)** Zwei völlig gleiche Räder in gleichem Zustand werden zur selben Zeit für 85 Euro und für 115 Euro verkauft. Es gibt viele unabhängige Verkäufer. Welche Information könnte der Person gefehlt haben, die 115 Euro zahlt? Welche Modellannahme trifft dann nicht zu?\n\n**d)** Tilda sagt: „Die Preise auf dem Flohmarkt sind verschieden. Also nützt das Modell gar nichts.“ Im Frühling wollen bei jedem Preis 30 Menschen mehr ein Rad kaufen, das Angebot bleibt gleich. Zeige damit, was das Modell trotzdem leistet, und nenne Tildas Denkfehler.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Bei 60 Euro werden 90 Räder nachgefragt, aber nur 30 angeboten, es fehlen also 60.\nWirkungskette: Mangel → Käufer gehen leer aus und manche bieten mehr, Verkäufer merken das und verlangen mehr → der Preis steigt → einige Käufer springen ab, weil es ihnen zu teuer wird, und mehr Leute wollen ihr Rad verkaufen → der Mangel wird kleiner.\nBei 80 Euro fehlen noch 75 − 45 = 30 Räder. Bei 100 Euro sind Nachfrage und Angebot beide 60. Dann gibt es keinen Grund mehr, den Preis zu ändern.\n\n**b)** Hier fehlt die vollkommene Information (Transparenz): Frau Reuter weiß von dem Riss, Emre nicht. Das Modell geht davon aus, dass alle die Qualität kennen. Deshalb kann es nicht erklären, warum Emre 100 Euro für ein Rad zahlt, das eigentlich weniger wert ist. Es sagt auch nichts darüber, ob der Handel fair war.\n\n**c)** Der Person hat wahrscheinlich die Information gefehlt, dass es das gleiche Rad im gleichen Zustand an einem anderen Stand für 85 Euro gibt. Auch hier stimmt die Annahme der vollkommenen Markttransparenz nicht. Wenn alle alle Preise kennen würden, würde niemand 115 Euro zahlen.\n\n**d)** Im Frühling ist die Nachfrage bei jedem Preis um 30 höher:\n\n| Preis | Nachfrage | Angebot |\n|---|---|---|\n| 60 | 120 | 30 |\n| 80 | 105 | 45 |\n| 100 | 90 | 60 |\n| 120 | 75 | 75 |\n\nBei 100 Euro fehlen jetzt 30 Räder, also steigt der Preis. Das neue Gleichgewicht liegt bei 120 Euro und 75 Rädern (vorher 100 Euro und 60 Räder).\nDas Modell kann also zeigen, in welche Richtung sich Preis und Menge verändern, wenn die Nachfrage steigt. Tildas Fehler ist, dass sie denkt, ein Modell müsse die Wirklichkeit genau abbilden, um nützlich zu sein. Es vereinfacht absichtlich. Dass die Preise verschieden sind, zeigt nur, dass nicht alle Annahmen erfüllt sind, z. B. sind nicht alle Räder gleich und nicht alle kennen alle Preise.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, das Lernziel **„Das Marktmodell anwenden und seine Grenzen erklären“** ist aus meiner Sicht erreicht und als gemeistert gespeichert.\n\n- **a)** Deine Wirkungskette ist vollständig: Mangel, steigender Preis, Reaktion von Käufern **und** Verkäufern, Gleichgewicht bei 100 Euro und 60 Rädern.\n- **b) und c)** Du hast die verletzte Annahme jeweils richtig erkannt und am Fall belegt: Emre kennt die Qualität nicht, die andere Person kennt den günstigeren Preis nicht.\n- **d)** Dein neues Gleichgewicht (120 Euro, 75 Räder) stimmt, und Tildas Denkfehler hast du klar benannt.\n\nZum Merken: Das Modell zeigt, in welche **Richtung** sich Preise bewegen. Warum ein bestimmtes Rad genau 85 oder 115 Euro kostet, erklärt es nicht unbedingt.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Danach wäre als nächstes Thema „Folgen der Digitalisierung für Marktteilnehmer beurteilen“ dran.\n\n**Ist es okay, wenn wir mit der Lernkarte weitermachen, oder hast du noch Fragen zum Marktmodell?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8ad94aeb-81ad-58ce-8792-c691f97efd53",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "52e6731e-71e9-53b1-8bb9-b03da445decf"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte ist jetzt in der Lernkarten-Ansicht bereit. Beantworte und bewerte sie direkt dort.\n\nWenn du fertig bist, schreib wieder **„weiter“**. Dann geht es mit „Folgen der Digitalisierung für Marktteilnehmer beurteilen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-j9",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 28,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Folgen der Digitalisierung für Marktteilnehmer beurteilen\n\nBeim Marktmodell ging es darum, dass viele nicht alle Preise kennen. Jetzt fragst du, was sich ändert, wenn der Markt ins Netz wandert, und wem das nützt oder schadet.\n\n**Ein Beispiel (Preise erfunden):** Jannik braucht einen Flug mit Koffer. Früher hätte er mehrere Reisebüros besucht, heute zeigt ihm ein Vergleichsportal viele Angebote auf einmal. Zwei Anbieter verkaufen dort denselben Flug:\n\n| Platz in der Liste | Flug | Koffer |\n|---|---|---|\n| 1 | 130 Euro | 40 Euro |\n| 2 | 150 Euro | 0 Euro |\n\n**Was meinst du:** Welchen Vorteil und welchen Nachteil hat so ein Portal für Jannik? Und wie könnte es für ein kleines Reisebüro aussehen, das dort auch seine Flüge anbietet?\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "52e6731e-71e9-53b1-8bb9-b03da445decf"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "52e6731e-71e9-53b1-8bb9-b03da445decf",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "52e6731e-71e9-53b1-8bb9-b03da445decf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "32279527-c33f-504d-9ce0-b9892804d093"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52e6731e-71e9-53b1-8bb9-b03da445decf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52e6731e-71e9-53b1-8bb9-b03da445decf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.1
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Folgen der Digitalisierung für Marktteilnehmer beurteilen\n\nEs geht darum, wie die Digitalisierung einen Markt verändert und wem das nützt oder schadet.\n\n**Ein Beispiel:** Jannik braucht einen Flug mit Koffer. Früher hätte er mehrere Reisebüros besucht, heute zeigt ihm ein Vergleichsportal viele Angebote auf einmal. Für denselben Flug sieht er (Preise erfunden):\n\n| Platz in der Liste | Flug | Koffer |\n|---|---|---|\n| 1 | 130 Euro | 40 Euro |\n| 2 | 150 Euro | 0 Euro |\n\nAuch das erfundene Reisebüro Fernlicht bietet seine Flüge über das Portal an. Für jeden Klick auf sein Angebot zahlt es eine Gebühr.\n\n**Deine erste Idee:** Nenne für Jannik und für Fernlicht je **einen Vorteil und einen Nachteil** des Portals. Es muss noch nicht perfekt sein.\n\nWenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst. Und falls du zu diesem Lernziel früher schon etwas gelöst hast: Was war das? Das kann ich von hier aus nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "52e6731e-71e9-53b1-8bb9-b03da445decf",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "32279527-c33f-504d-9ce0-b9892804d093"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52e6731e-71e9-53b1-8bb9-b03da445decf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Jannik kann schnell viele Angebote vergleichen, schaut aber vielleicht nur auf Platz 1 und übersieht, dass der Flug mit Koffer dort 170 statt 150 Euro kostet (130 + 40). Fernlicht erreicht über das Portal mehr Kunden, muss aber für jeden Klick zahlen, auch wenn niemand bucht, und steht im direkten Preisvergleich mit anderen.",
+   "coach": [
+    "Das sitzt. Du hast für beide Seiten einen Vorteil und einen Nachteil gefunden, und mit 170 statt 150 Euro belegst du gut, warum Platz 1 täuschen kann. Stark ist auch, dass Fernlicht für Klicks ohne Buchung zahlt.\n\nJetzt fehlt noch, **wie sich der Markt selbst verändert** und **was am Ende schwerer wiegt**. Dafür ein neuer Fall (alle Zahlen erfunden):\n\nDer Laden **Levelkiste** verkauft gebrauchte Videospiele, seit einem Jahr auch über eine Plattform.\n\n| im Monat | früher | heute |\n|---|---|---|\n| Verkauf im Laden | 50 Spiele zu je 20 Euro | 30 Spiele zu je 20 Euro |\n| Verkauf über die Plattform | keiner | 40 Spiele zu je 18 Euro |\n\n- Jedes Spiel kostet die Levelkiste im Einkauf 10 Euro.\n- Die Plattform behält 10 % vom Preis jedes Spiels, das über sie verkauft wird.\n- Kunden der Plattform zahlen 3 Euro Versand je Spiel an den Paketdienst.\n- In den Läden der Stadt gab es früher 300 verschiedene Spiele, auf der Plattform sind es 9.000. Den Zustand sieht man dort nur auf Fotos.\n- Die Plattform speichert, wer was kauft.\n\n**a)** Wie viel Geld bleibt der Levelkiste früher und heute im Monat nach Einkauf und Gebühr?\n\n**b)** Ein bestimmtes Spiel kostete in den drei Läden der Stadt früher 17, 20 und 24 Euro. Heute verlangen auf der Plattform fast alle 18 Euro, ohne sich abgesprochen zu haben. Wie könnte die Plattform dazu beigetragen haben?\n\n**c)** Nils sagt: „Die Levelkiste verkauft jetzt 70 statt 50 Spiele. Also hat sie klar gewonnen.“ Was übersieht er?\n\n**d)** Urteile getrennt für die Kunden und für die Levelkiste: Wiegen die Vorteile oder die Nachteile der Plattform schwerer, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "52e6731e-71e9-53b1-8bb9-b03da445decf",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Was bleibt nach Einkauf und Gebühr**\n- Früher: 50 · (20 € − 10 €) = **500 €**\n- Heute im Laden: 30 · 10 € = 300 €\n- Heute über die Plattform: Gebühr 10 % von 18 € = 1,80 €, also 18 − 1,80 − 10 = 6,20 € je Spiel. Das macht 40 · 6,20 € = 248 €.\n- Zusammen: 300 + 248 = **548 €**, also 48 € mehr als früher.\n\n**b) Warum fast alle 18 € verlangen**\nAuf der Plattform sieht jeder sofort alle Preise. Kunden kaufen eher beim billigsten Angebot, und die Verkäufer schauen, was die anderen verlangen, und passen sich an. Wer 24 € nimmt, wird kaum noch etwas los. Wer 17 € hatte, merkt, dass auch 18 € geht. Dafür braucht es keine Absprache.\n\n**c) Was Nils übersieht**\nMehr verkaufte Spiele heißt nicht viel mehr Geld. Es sind 20 Spiele mehr (40 % mehr), aber nur 48 € mehr (knapp 10 %). Im Laden sind 20 Verkäufe weggefallen, und an jedem Plattform-Spiel bleiben nur 6,20 € statt 10 €. Außerdem macht das Einstellen mit Fotos und das Verpacken wahrscheinlich mehr Arbeit, und die Levelkiste hängt von der Plattform ab, falls diese die Gebühr erhöht.\n\n**d) Urteil**\n- **Kunden:** Ich finde, die Vorteile wiegen schwerer. Sie haben 9.000 statt 300 Spiele zur Auswahl und können leicht vergleichen. Nachteile sind, dass man den Zustand nur auf Fotos sieht, 3 € Versand dazukommen (18 + 3 = 21 €, also mehr als früher bei den Läden mit 17 oder 20 €) und die Käufe gespeichert werden. Wer ein seltenes Spiel sucht, profitiert trotzdem. Wer ein häufiges will, ist im Laden vielleicht besser dran.\n- **Levelkiste:** Im Moment wiegen die Vorteile knapp schwerer, weil 48 € mehr bleiben und sie mehr Kunden erreicht. Das ist aber unsicher: Bei mehr Arbeit, höherer Gebühr oder noch weniger Ladenverkäufen kann es kippen. Schon 8 Ladenverkäufe weniger (8 · 10 € = 80 €) würden den Gewinn auffressen, wenn die Plattformverkäufe gleich bleiben.",
+   "coach": [
+    "**Sehr gut gelöst.** Das Lernziel „Folgen der Digitalisierung für Marktteilnehmer beurteilen“ hast du aus meiner Sicht erreicht, und es ist als gemeistert gespeichert.\n\n- **a)** 500 € früher und 548 € heute sind richtig.\n- **b)** Du erklärst die Annäherung schlüssig: Alle sehen die Preise, die Kunden wählen günstig und die Anbieter passen sich an.\n- **c)** 40 % mehr Spiele, aber nur knapp 10 % mehr Geld trifft genau, was Nils übersieht.\n- **d)** Du urteilst für beide Seiten getrennt und sagst, wann das Urteil kippen kann.\n\nEine kleine Schärfung zu d): Schon **5** Ladenverkäufe weniger würden reichen, um das Plus aufzufressen (5 · 10 € = 50 € > 48 €).\n\nAls Nächstes ist die Prüfungsaufgabe **„Döner in Modellstadt: vom Grill in die App“** vorgeschlagen. Sie schließt die Einheit ab, und du bearbeitest sie allein, ohne Hilfen, mit Bewertung am Ende.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "52e6731e-71e9-53b1-8bb9-b03da445decf",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "52e6731e-71e9-53b1-8bb9-b03da445decf",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8f4ecbbe-f5d5-536e-83d3-1c915f488d76"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Döner in Modellstadt: vom Grill in die App\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen ab. Vor der Abgabe gebe ich keine Hinweise und prüfe nichts.\n\n---\n\n*Alle Angaben sind erfundene Modelldaten.*\n\n**Material: Das Marktmodell**\n\nDie Tabelle zeigt, wie viele Döner in Modellstadt im Januar an einem Abend nachgefragt und angeboten wurden.\n\n| Preis in Euro | nachgefragt | angeboten |\n|---|---|---|\n| 5 | 600 | 400 |\n| 6 | 500 | 500 |\n| 7 | 400 | 600 |\n| 8 | 300 | 700 |\n\nBis Juni wird Fleisch teurer. Deshalb bieten die Läden im Juni bei jedem Preis 200 Döner weniger an. Die Nachfrage bleibt gleich.\n\n**Material: Die Läden**\n\nIn Modellstadt gibt es fünf Dönerläden. Drei davon gehören Frau Kern. Sie legt dort alle Preise fest. Drei der fünf Läden siehst du hier:\n\n| Laden | gehört | Preis im Januar | Preis im Juni | Besonderheit |\n|---|---|---|---|---|\n| Bahnhofsgrill | Frau Kern | 7,20 Euro | 8,50 Euro | einziger Dönerladen am Bahnhof |\n| Drehpunkt | Herrn Thiele | 6,40 Euro | 7,50 Euro | backt sein Brot selbst |\n| Grillhaus Nord | Frau Sommer | 5,90 Euro | 6,80 Euro | liegt am Stadtrand |\n\nViele Reisende am Bahnhof kennen die anderen Läden nicht. Neben dem Bahnhofsgrill verkauft eine Bäckerei belegte Brötchen für 4,50 Euro.\n\n**Material: Die Liefer-App**\n\nDrei Läden verkaufen im Juni auch über eine Liefer-App. Die App zeigt sie unter der Überschrift „Unsere Empfehlungen“ in dieser Reihenfolge:\n\n| Platz | Laden | Döner in der App | Liefergebühr | Lieferzeit in Minuten | Bewertung, höchstens 5 Sterne | Anteil am Dönerpreis, den der Laden an die App zahlt |\n|---|---|---|---|---|---|---|\n| 1 | Drehpunkt | 8,50 Euro | 2,50 Euro | 35 | 4,3 | 30 % |\n| 2 | Bahnhofsgrill | 9,00 Euro | 1,00 Euro | 40 | 4,1 | 25 % |\n| 3 | Grillhaus Nord | 7,80 Euro | 2,70 Euro | 25 | 4,6 | 20 % |\n\nDie Kunden zahlen Döner und Liefergebühr. Die letzte Spalte sehen sie in der App nicht.\n\nHerr Thiele vergleicht im Juni zwei Abende. Ohne App verkauft er 100 Döner im Laden. Mit App verkauft er 80 Döner im Laden und 60 über die App. Von einem Döner im Laden bleiben ihm nach den Zutaten 3,50 Euro. Von einem Döner über die App bleiben ihm nach Zutaten und Anteil 1,95 Euro. Die App kann den Anteil jeden Monat ändern. Kunden können in der App Preise und Bewertungen vergleichen und von zu Hause bestellen. Die App speichert ihre Adressen und Bestellungen.\n\n---\n\n**Aufgaben**\n\n**A.** Bestimme mit dem Marktmodell den Gleichgewichtspreis und die Gleichgewichtsmenge im Januar und im Juni. Gib an, wie viele Döner im Juni beim alten Gleichgewichtspreis fehlen. Erkläre dann in einer Wirkungskette mit Gründen, warum sich der Preis ändert und warum er beim neuen Gleichgewichtspreis stehen bleibt.\n\n**B.** Carla sagt: „In der Stadt kostet der Döner überall etwas anderes. Also ist das Marktmodell wertlos. Und am Bahnhof kann Frau Kern jeden Preis verlangen, ohne Kunden zu verlieren.“ Beurteile zuerst, ob das Modell hier wertlos ist. Vergleiche dazu seine Vorhersage mit den Preisänderungen in den drei Läden. Nenne dann zwei Modellannahmen, die in Modellstadt nicht zutreffen. Belege jede mit einer Angabe aus dem Material und erkläre jeweils, was das Modell deshalb nicht erklären kann. Beurteile zum Schluss mit einem Grund Carlas letzten Satz über Frau Kern.\n\n**C.** Berechne für alle drei Läden in der App den Gesamtpreis aus Döner und Liefergebühr. Schließe dann von der Reihenfolge auf eine mögliche Ursache: Welche Angabe aus der Tabelle der App könnte die Reihenfolge erklären? Belege deine Vermutung. Zeige an zwei anderen Merkmalen, dass sie nicht zur Reihenfolge passen. Erkläre danach je eine mögliche Folge dieser Reihenfolge für Kunden, die einfach den ersten Treffer nehmen, und für das Grillhaus Nord.\n\n**D.** Ab Juli kostet die Verpackung Herrn Thiele zusätzlich 1 Euro für jeden Döner, den er über die App verkauft. Er plant: „Ich bleibe in der App und lasse den Preis dort gleich.“ Sonst würde er nur noch im Laden verkaufen. Rechne in beiden Fällen mit den jeweiligen Verkaufsmengen, Preisen, Zutatenkosten und dem App-Anteil aus dem Juni. Nur die Verpackung kostet zusätzlich. Berechne, wie viel Geld ihm nach diesem Plan an einem Abend bleibt und wie viel ihm ohne App bleibt. Beurteile den Plan dann einmal für Herrn Thiele und einmal für seine Kunden. Nenne für jede Seite einen Vorteil und einen Nachteil mit einer Angabe aus dem Material und begründe, was schwerer wiegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8f4ecbbe-f5d5-536e-83d3-1c915f488d76",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8f4ecbbe-f5d5-536e-83d3-1c915f488d76",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "32279527-c33f-504d-9ce0-b9892804d093"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8f4ecbbe-f5d5-536e-83d3-1c915f488d76",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe A: Marktmodell**\n\n- **Januar:** Bei 6 € sind Nachfrage und Angebot gleich. Gleichgewichtspreis **6 €**, Menge **500 Döner**.\n- **Juni:** Das Angebot ist bei jedem Preis um 200 kleiner: 5 € → 200, 6 € → 300, 7 € → 400, 8 € → 500. Gleich sind beide bei **7 €** mit **400 Dönern**.\n- Beim alten Preis von 6 € fehlen im Juni 500 − 300 = **200 Döner**.\n\n**Wirkungskette:** Fleisch wird teurer → die Kosten der Läden steigen → sie bieten bei jedem Preis weniger an, weil sich mancher Döner nicht mehr lohnt → bei 6 € wollen mehr Leute kaufen, als es Döner gibt → die Läden merken, dass sie auch bei höherem Preis genug Kunden finden, und erhöhen ihn → dadurch fragen manche weniger nach, und für die Läden lohnt sich das Anbieten wieder mehr → bei 7 € passt beides zusammen (400 = 400).\nDort bleibt der Preis, weil niemand leer ausgeht und kein Laden auf Dönern sitzen bleibt. Bei 8 € wären es 500 angebotene, aber nur 300 nachgefragte Döner, und der Preis würde wieder sinken.\n\n**Aufgabe B: Carlas Aussage**\n\n**Vorhersage:** Das Modell sagt 1 € mehr voraus (6 → 7 €, knapp 17 %).\n\n| Laden | Änderung |\n|---|---|\n| Bahnhofsgrill | +1,30 € (ca. 18 %) |\n| Drehpunkt | +1,10 € (ca. 17 %) |\n| Grillhaus Nord | +0,90 € (ca. 15 %) |\n\nDas Modell ist also nicht wertlos: Die Richtung stimmt bei allen drei Läden und die Größe ungefähr. Den genauen Preis eines Ladens sagt es aber nicht.\n\n**Zwei Annahmen, die nicht zutreffen:**\n1. **Alle Güter sind gleich:** Der Drehpunkt backt sein Brot selbst. Das Modell kann deshalb nicht erklären, warum Kunden für diesen Döner vielleicht mehr zahlen als für einen anderen.\n2. **Alle kennen alle Angebote:** Viele Reisende am Bahnhof kennen die anderen Läden nicht. Das Modell kann deshalb nicht erklären, warum der Bahnhofsgrill 8,50 € verlangen kann, während Grillhaus Nord nur 6,80 € nimmt.\n\nAußerdem gehören Frau Kern drei von fünf Läden, sie hat also mehr Macht über die Preise als ein kleiner Anbieter unter vielen.\n\n**Carlas letzter Satz:** Er stimmt so nicht. Frau Kern hat am Bahnhof einen Spielraum, aber nebenan gibt es Brötchen für 4,50 €. Wird der Döner zu teuer, weichen manche darauf aus oder verzichten.\n\n**Aufgabe C: Die App**\n\n| Platz | Laden | Döner + Lieferung |\n|---|---|---|\n| 1 | Drehpunkt | 8,50 + 2,50 = **11,00 €** |\n| 2 | Bahnhofsgrill | 9,00 + 1,00 = **10,00 €** |\n| 3 | Grillhaus Nord | 7,80 + 2,70 = **10,50 €** |\n\n**Vermutung:** Die App sortiert nach dem Anteil, den sie bekommt: 30 % → 25 % → 20 %, genau in der Reihenfolge der Plätze. In Euro sind das 2,55 €, 2,25 € und 1,56 € je Döner. Bewiesen ist das bei nur drei Läden nicht.\n\n**Passt nicht dazu:**\n- **Bewertung:** Grillhaus Nord hat die beste (4,6), steht aber auf Platz 3.\n- **Lieferzeit:** Grillhaus Nord ist mit 25 Minuten am schnellsten, steht aber trotzdem hinten.\n\n**Folgen:**\n- Wer einfach den ersten Treffer nimmt, zahlt 11 € statt 10 € beim Bahnhofsgrill und bekommt auch nicht den am besten bewerteten Döner.\n- Grillhaus Nord bekommt wahrscheinlich weniger Bestellungen, obwohl es gut und schnell ist. Es könnte sich gedrängt fühlen, der App mehr zu zahlen, um nach oben zu kommen.\n\n**Aufgabe D: Herr Thieles Plan**\n\n**Mit App ab Juli:**\n- Laden: 80 · 3,50 € = 280 €\n- App: 1,95 € − 1 € = 0,95 € je Döner, also 60 · 0,95 € = 57 €\n- Zusammen: **337 €**\n\n**Ohne App:** 100 · 3,50 € = **350 €**\n\nMit dem Plan bleiben ihm also **13 € weniger** am Abend.\n\n**Für Herrn Thiele**\n- Vorteil: Er verkauft 140 statt 100 Döner und steht in der App auf Platz 1.\n- Nachteil: Er hat mehr Arbeit und trotzdem 13 € weniger. Außerdem kann die App den Anteil jeden Monat ändern.\n- **Urteil:** Die Nachteile wiegen schwerer. So sollte er den Plan nicht umsetzen, denn 40 Döner mehr bringen nichts, wenn weniger übrig bleibt. Er könnte höchstens den App-Preis neu überlegen.\n\n**Für die Kunden**\n- Vorteil: Sie können von zu Hause bestellen und Preise und Bewertungen vergleichen, und der App-Preis von 8,50 € bleibt gleich.\n- Nachteil: Geliefert kostet der Döner 11 € statt 7,50 € im Laden, also 3,50 € mehr, und die App speichert Adressen und Bestellungen.\n- **Urteil:** Für die Kunden wiegen die Vorteile etwas schwerer. Niemand muss die App nutzen: Wer sparen oder keine Daten angeben will, kann weiter in den Laden gehen, und wer nicht aus dem Haus will, hat eine zusätzliche Möglichkeit. Das gilt aber nur, wenn man auf die Gesamtpreise achtet und nicht einfach Platz 1 nimmt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht hast du die Prüfungsaufgabe gemeistert, und sie ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Marktmodell | 3 / 3 | Beide Gleichgewichte (6 € und 500, 7 € und 400), die 200 fehlenden Döner und eine vollständige Wirkungskette. Du erklärst, wie Nachfrage und Angebot auf den höheren Preis reagieren. |\n| **B** Grenzen des Modells | 3 / 3 | Vorhersage mit allen drei Läden verglichen, zwei verletzte Annahmen mit Beleg und Folge, Carlas letzten Satz mit der Bäckerei zurückgewiesen. |\n| **C** Liefer-App | 3 / 3 | Alle Gesamtpreise richtig, die Sortierregel nach App-Anteil belegt, mit Bewertung und Lieferzeit abgegrenzt und beide Folgen erklärt. |\n| **D** Herr Thieles Plan | 3 / 3 | 337 € gegen 350 € richtig berechnet und für beide Seiten mit Vorteil, Nachteil und Begründung geurteilt. |\n\n**Besonders gut:** In C schreibst du, dass drei Läden die Sortierregel nicht beweisen. Damit trennst du sauber zwischen Vermutung und Tatsache.\n\n**Vergleich mit der Musterlösung**\n- **B:** Dort wird zusätzlich „viele unabhängige Anbieter“ als Annahme genannt, weil Frau Kerns drei Läden nur als ein Anbieter zählen. Du hattest das als Ergänzung erwähnt. Auch „für Kunden macht der Ort keinen Unterschied“ wäre eine passende Annahme.\n- **D:** Die Musterlösung betont, dass auch das Gegenurteil möglich ist. Herr Thiele könnte die 13 € in Kauf nehmen, wenn ihm neue Kunden das wert sind. Dein Urteil ist genauso gut begründet.\n\nAls Nächstes ist **„Produktionsfaktoren eines Betriebs bestimmen“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "8f4ecbbe-f5d5-536e-83d3-1c915f488d76",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8f4ecbbe-f5d5-536e-83d3-1c915f488d76",
+      "expectedStateVersion": 32,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8f4ecbbe-f5d5-536e-83d3-1c915f488d76",
+      "savedMastery": 1,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "32279527-c33f-504d-9ce0-b9892804d093"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.7,
+    "learner": 22.1
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Produktionsfaktoren eines Betriebs bestimmen\n\nDie Frage dahinter: **Was braucht ein Betrieb, damit ein Produkt entsteht?**\n\nNimm den erfundenen Betrieb **Kranich**, der Fahrräder baut. Man unterscheidet hier vier Produktionsfaktoren:\n\n| Faktor | Was gehört dazu? | Bei Kranich |\n|---|---|---|\n| **Arbeit** | was Menschen mit Körper und Kopf tun | lackieren, montieren |\n| **Natur** | Boden, Rohstoffe, Wasser, Sonne | Grundstück, Sonne für das Solardach |\n| **Kapital** | hergestellte Dinge, mit denen man weiter produziert | Halle, Werkzeug, gekaufte Reifen |\n| **Wissen** | Können, Erfahrung, Pläne | Bauplan, Erfahrung mit Bremsen |\n\nAufpassen: Kapital meint hier nicht Geld in der Kasse, sondern Dinge wie Werkzeug und Maschinen.\n\n**Deine erste Idee:** Kranich hat 4 Montageständer, also Gestelle, die das Rad beim Zusammenbauen festhalten, und 4 Leute, die daran montieren. Jetzt kommen 2 Leute dazu, aber keine Ständer. Was passiert beim Montieren, und was sagt das darüber, wie die Faktoren zusammenwirken?\n\nAntworte einfach in eigenen Worten. Wenn du lieber erst mehr Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "32279527-c33f-504d-9ce0-b9892804d093",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "32279527-c33f-504d-9ce0-b9892804d093",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "6d4a38df-527c-534b-8c0a-c6b546dae5b1"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "32279527-c33f-504d-9ce0-b9892804d093",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 1.9
+   }
+  }
+ ]
+}

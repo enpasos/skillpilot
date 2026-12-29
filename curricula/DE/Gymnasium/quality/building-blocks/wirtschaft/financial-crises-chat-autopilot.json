@@ -1,0 +1,787 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "74cf4feb-84cc-586c-9d17-0e1eef013c77",
+ "label": "financial-crises",
+ "title": "Finanzkrisen",
+ "taskId": "4aa47afe-9e14-589d-b2dc-37d51c2f53a0",
+ "contentSha256": "sha256:92e7415c898a0902a904e8be4f2f5ff6a76d382ee61d2b1fbac4d465bec2edcf",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 233,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-233.json",
+   "finalSha256": "sha256:fc54e97b1c65a4f7d8ad7ef3edbafbc61f27ec3b3625c4d70881a98d1526c01c",
+   "sha256": "sha256:64b0ef92de05777f6052ae213e68f9f18bda705f2fd3dcff74f395f85a8dfa5e",
+   "bytes": 919822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 126,
+   "firstGoalId": "43acb850-7685-5e53-acf6-6675120120d1",
+   "chosenBy": "backend",
+   "startedInTurn": 125
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "43acb850-7685-5e53-acf6-6675120120d1",
+     "completed": true,
+     "turn": 128,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fb249488-944c-5123-a21e-5cb9a0431e8b",
+     "completed": true,
+     "turn": 132,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 129,
+   "conversation": 25,
+   "stoppedAtGoalId": "fb249488-944c-5123-a21e-5cb9a0431e8b",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 130,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fb249488-944c-5123-a21e-5cb9a0431e8b",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "4aa47afe-9e14-589d-b2dc-37d51c2f53a0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:046e3a833a5e8a7258a3332a73aa5203e292d0dda486ac153c72377632eb09f0",
+    "rubricRevision": "sha256:c382203dd8aba33672d74195736e70ed195270f2acca78128cb75c69903e5c0f",
+    "fingerprint": "sha256:7a9faaa1ee9b255f1db2aa1fa10c4f9c1c4de12f6f24bd2d729ec7c44f2981a5",
+    "passedAt": "2026-12-28T22:51:11.853002Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 133,
+   "taskCoverage": 1,
+   "handedInTurn": 134,
+   "evaluatedInTurn": 134,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 134,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 134,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:046e3a833a5e8a7258a3332a73aa5203e292d0dda486ac153c72377632eb09f0",
+    "rubricRevision": "sha256:c382203dd8aba33672d74195736e70ed195270f2acca78128cb75c69903e5c0f",
+    "fingerprint": "sha256:7a9faaa1ee9b255f1db2aa1fa10c4f9c1c4de12f6f24bd2d729ec7c44f2981a5",
+    "passedAt": "2026-12-28T22:51:11.853002Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+   "toTitle": "Binnenmarktmechanismen analysieren",
+   "to": {
+    "block": "the-eu-single-market",
+    "unitId": "1e75da51-6242-52bc-bdec-b4c1a39c86c1"
+   },
+   "turn": 134,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 125,
+   "goalId": "43acb850-7685-5e53-acf6-6675120120d1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 128,
+   "goalId": "fb249488-944c-5123-a21e-5cb9a0431e8b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 132,
+   "goalId": "4aa47afe-9e14-589d-b2dc-37d51c2f53a0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 134,
+   "goalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:48:45.202Z",
+   "endedAt": "2026-12-28T22:49:34.221Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:49:34.832Z",
+   "endedAt": "2026-12-28T22:51:18.768Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "43acb850-7685-5e53-acf6-6675120120d1": "Eine internationale Finanzkrise erklären",
+  "fb249488-944c-5123-a21e-5cb9a0431e8b": "Finanzmarktregulierung diskutieren",
+  "4aa47afe-9e14-589d-b2dc-37d51c2f53a0": "Die Krise in Talvia und zwei Vorschläge",
+  "9ea7d847-7425-5157-a827-ee5f8c2e8c0a": "Binnenmarktmechanismen analysieren",
+  "3c64cb67-d07c-5182-9cab-bd864c24056d": "Pflanzen aus dem Internet: Aktienkurse um das Jahr 2000"
+ },
+ "cost": {
+  "coachUsd": 0.5397,
+  "learnerUsd": 0.1348,
+  "totalUsd": 0.6745
+ },
+ "startedAt": "2026-12-28T22:48:45.202Z",
+ "finishedAt": "2026-12-28T22:51:18.768Z",
+ "transcript": [
+  {
+   "index": 125,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wissen, Jahresbericht, neues Kapital**\n\n1998 wussten einzelne Kunden aus eigener Erfahrung und aus den Gartenforen, dass viele bei Florinetz bestellen. Einige Leser kauften deshalb Aktien, und im Herbst erhöhten auch die Fachleute ihre Erwartung, sodass wohl noch mehr Anleger kauften. Durch die höhere Nachfrage stieg der Kurs von 10 € auf 20 €. Das passt zum neuen erwarteten Gewinn: 1 € / 0,05 = 20 €.\n\nIm Februar 1999 änderte sich der Kurs kaum, weil der Jahresbericht nur bestätigte, was die Anleger schon wussten oder erwarteten. Es steckte schon im Kurs.\n\nNeue Aktien für 40 Mio. €:\n- Ende 1997: 40.000.000 / 10 = **4.000.000 Aktien**\n- Ende 1998: 40.000.000 / 20 = **2.000.000 Aktien**\n\nMit dem höheren Kurs braucht Florinetz nur halb so viele Aktien. Der künftige Gewinn wird auf weniger neue Aktionäre verteilt, die Firma kommt also günstiger an Geld.\n\n**B. Viermal so viel wert?**\n\nNötiger Gewinn: 80 € · 0,05 = **4 € je Aktie**. Erwartet wird aber nur 1 €, wie schon Ende 1998. Dazu passt ein Wert von 20 €. Die Behauptung ist also falsch: Der Kurs hat sich vervierfacht, der Wert im Modell ist gleich geblieben. Der Kurs liegt 60 € darüber.\n\nDer Anstieg in zwei Schritten:\n1. Der Kurs steigt, und das macht Leute aufmerksam. Sie kaufen, weil sie dabei sein wollen und weitere Gewinne beim Kurs erhoffen.\n2. Durch diese zusätzliche Nachfrage steigt der Kurs noch mehr, was wieder neue Käufer anlockt. Das verstärkt sich selbst.\n\nBeleg: 70 von 100 neuen Käufern nennen den starken Kursanstieg als wichtigsten Grund, nur 12 die künftigen Gewinne.\n\n**C. Der Einbruch im Jahr 2000**\n\n- Florinetz: (80 − 20) / 80 = 60 / 80 = **75 %**\n- Signalto: (60 − 15) / 60 = 45 / 60 = **75 %**\n\nBei Florinetz bleibt der erwartete Gewinn bei 1 €. Der Kurs fällt ohne neue Nachricht über die Gewinne auf den Wert von 20 € zurück. Die Blase ist also geplatzt.\n\nBei Signalto sinkt der erwartete Gewinn von 3 € auf 0,75 €, weil Kunden zum Handy wechseln. Das sind auch 75 % weniger. Der neue Wert ist 0,75 / 0,05 = 15 €. Der Kurs folgt also der neuen Information.\n\nDer Schluss des Journalisten ist falsch. Signalto war Ende 1999 nicht zu teuer, denn 60 € passten genau zu 3 €. Florinetz war zwar zu teuer, aber das sieht man am Abstand zwischen 80 € und 20 € im Dezember 1999. Der Einbruch allein beweist das nicht, wie Signalto zeigt.\n\n**D. Freie Finanzmärkte**\n\n**Stimmt „immer“?** Nein. Ende 1999 kostete Florinetz 80 € bei einem Wert von 20 €. Manchmal lag der Markt aber richtig, etwa 1998 bei Florinetz und 2000 bei Signalto.\n\n**Mein Urteil:** Ich würde die Lenkung des Kapitals nicht weitgehend den freien Märkten allein überlassen. Sie sollen die Hauptrolle spielen, aber mit deutlichen Regeln.\n\n**Grund dafür:** Der Markt kann verstreutes Wissen schnell nutzen. Das Wissen der Gartenkunden kam in den Kurs, noch bevor der Jahresbericht da war, und Florinetz konnte dadurch leichter Kapital für sein wachsendes Geschäft bekommen.\n\n**Grund dagegen:** Bei einem Hype fließt Kapital an die falsche Stelle. Florinetz bekam im Dezember 1999 80 Mio. € (1 Mio. · 80 €) und baute vier Hallen, von denen drei leer bleiben. Vennholt fand dagegen nicht einmal 30 Mio. € für die Prothesenfabrik, obwohl der Kurs zum erwarteten Gewinn passte.\n\n**Abwägung:** Der Grund dagegen wiegt für mich schwerer. Hier geht nicht nur Geld von Anlegern verloren. Es wird auch etwas Echtes gebaut, das niemand braucht, und etwas Nützliches wird nicht gebaut. Das lässt sich nachträglich schwer rückgängig machen. Regeln könnten z. B. sein, dass Firmen bei neuen Aktien offenlegen müssen, wofür sie das Geld brauchen und mit wie vielen Bestellungen sie rechnen.\n\n**Einwand:** Eine Behörde weiß die künftigen Gewinne auch nicht besser. 1998 hätte sie vielleicht Florinetz gebremst, obwohl die Kunden recht hatten. Außerdem ist das Material nur ein Fall aus einer Hype-Zeit. Wenn solche Blasen selten sind und staatliche Stellen öfter danebenliegen als der Markt, müsste man den Grund dafür stärker gewichten und den Märkten mehr überlassen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Nach meiner Einschätzung ist die Prüfung damit erfüllt, und sie ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Du erklärst, wie das Kundenwissen über Käufe in den Kurs kommt, warum der Jahresbericht wenig Neues brachte und wie der höhere Kurs die Kapitalbeschaffung erleichtert. 4 und 2 Millionen Aktien stimmen. |\n| **B** | 3 / 3 | Du widerlegst die Schlagzeile mit dem unveränderten Modellwert, erklärst den sich selbst verstärkenden Anstieg und belegst ihn mit der Umfrage. 4 Euro nötiger Gewinn stimmt. |\n| **C** | 3 / 3 | Beide Rückgänge betragen 75 %, haben aber verschiedene Ursachen. Signalto widerlegt den Schluss des Journalisten sauber. |\n| **D** | 3 / 3 | Du prüfst „immer“, wägst beide Seiten mit dem Material ab, begründest das Übergewicht und zeigst, wann man anders gewichten müsste. |\n\n**Vergleich mit der Musterlösung:** In A bis C läuft dein Weg im Wesentlichen wie dort. Bei D lässt sie beide Urteile zu. Auch wer weitgehend auf freie Märkte setzt, kann volle Punkte bekommen, etwa weil der Markt laufend Wissen verarbeitet und den Fehler nach einem Jahr wieder korrigiert hat. Dagegen spricht dein Punkt: Der Kurs lässt sich korrigieren, die leeren Hallen und die nicht gebaute Prothesenfabrik aber nicht ohne Weiteres.\n\nAls Nächstes kommt **„Eine internationale Finanzkrise erklären“**: Wie können Zahlungsausfälle in einem Land auch anderswo Banken, Firmen oder Staaten in Schwierigkeiten bringen?\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3c64cb67-d07c-5182-9cab-bd864c24056d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3c64cb67-d07c-5182-9cab-bd864c24056d",
+      "expectedStateVersion": 48,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3c64cb67-d07c-5182-9cab-bd864c24056d",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43acb850-7685-5e53-acf6-6675120120d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43acb850-7685-5e53-acf6-6675120120d1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 18.7
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine internationale Finanzkrise erklären\n\nDie Frage dahinter: Wie kann eine Bankpleite in einem Land eine Firma in Schwierigkeiten bringen, die damit nie etwas zu tun hatte?\n\n**Der Fall** (Länder und Banken sind Modellbeispiele):\n\n- In **Arvenien** bauen Baufirmen viele Häuser auf Kredit. Dann fehlen die Käufer, und die Firmen können nicht zurückzahlen.\n- Die **Arvenbank** verliert mehr als ihr gesamtes Eigenkapital und geht pleite.\n- Die **Birkenbank** im Land Belmark hat der Arvenbank 60 Millionen Euro geliehen. Davon bekommt sie nichts zurück.\n- Monate später kann eine **Fliesenfabrik in Costara** nicht mehr zahlen. Sie hat Schulden in Dollar, verkauft aber nur im Inland und nimmt Kronen ein. Mit Arvenien hatte sie nie etwas zu tun.\n\n**Was vermutest du: Auf welchen Wegen könnte die Krise bis zur Fliesenfabrik wandern?**\n\nEine erste Idee in Stichworten reicht, sie muss nicht stimmen. Denk zum Beispiel an Kredite, an die Erwartungen der Anleger und an den Wechselkurs. Wenn dir das Thema neu ist oder du schon einmal daran gearbeitet hast, sag es einfach. Dann erkläre ich es dir Schritt für Schritt oder wir knüpfen an deinen Stand an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43acb850-7685-5e53-acf6-6675120120d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ea7d847-7425-5157-a827-ee5f8c2e8c0a"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43acb850-7685-5e53-acf6-6675120120d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ea7d847-7425-5157-a827-ee5f8c2e8c0a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43acb850-7685-5e53-acf6-6675120120d1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die Birkenbank verliert 60 Millionen und vergibt dann weniger Kredite, auch ins Ausland. Außerdem bekommen Anleger Angst und ziehen Geld aus Costara ab, dadurch verliert die Krone an Wert und die Dollarschulden der Fliesenfabrik werden in Kronen viel teurer.",
+   "coach": [
+    "Das ist eine starke erste Idee. Du hast **beide Wege** richtig erkannt:\n\n- **Über Kredite:** Der Verlust bei der Birkenbank führt dazu, dass sie weniger verleiht, auch ins Ausland.\n- **Über Erwartungen und Wechselkurs:** Angst führt zum Geldabzug, die Krone verliert an Wert, und die Dollarschuld wird in Kronen teurer.\n\nProbier das jetzt an einem neuen Fall aus, bei dem du auch rechnest und jeden Schritt begründest.\n\n### Ein Staat zahlt nicht mehr\n\nAlle Angaben sind erfundene Modelldaten.\n\nDer Staat **Velmar** hat sich mit Anleihen Geld geliehen. Eine Anleihe ist ein Wertpapier. Wer sie bei der Ausgabe kauft, leiht dem Herausgeber Geld. Wer sie später kauft, zahlt dem bisherigen Besitzer und übernimmt dessen Anspruch auf Rückzahlung und Zinsen. Nun erklärt Velmar, dass es nur noch einen Teil zurückzahlt. Die Anleihen verlieren 60 % ihres Werts. Zwei Banken in einem anderen Land besitzen solche Anleihen.\n\n| in Millionen Euro | Bank Erle | Bank Ulme |\n|---|---|---|\n| Anleihen aus Velmar vorher | 30 | 50 |\n| Eigenkapital vorher | 40 | 25 |\n\nDas Nachbarland **Sundal** hat mit den Anleihen nichts zu tun. Dort bezahlt man mit Talern. Wie Velmar hat Sundal hohe Schulden in Dollar. Vor der Krise kostet ein Dollar 4 Taler, wenige Wochen später 5 Taler. Die Bahn von Sundal muss in diesem Jahr 12 Millionen Dollar Kredit zurückzahlen. Sie verkauft Fahrkarten nur im Inland und hat dafür 54 Millionen Taler übrig.\n\n**a)** Berechne für beide Banken den Verlust und das Eigenkapital danach. Deute das Ergebnis für jede Bank in einem Satz.\n\n**b)** Erkläre in drei Schritten, warum der Taler fällt, obwohl Sundal alle Kredite pünktlich bezahlt.\n\n**c)** Jetzt rückwärts: Berechne, bei welchem Kurs die Bahn ihren Kredit gerade noch bezahlen kann. Sag dann, ob sie beim neuen Kurs zahlen kann.\n\n**d)** Ein Sprecher sagt: „Bank Erle hat noch Eigenkapital. Also kann sie nicht in Zahlungsschwierigkeiten kommen.“ Finde den Denkfehler.\n\nSchick mir deine Lösung mit kurzen Rechenwegen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43acb850-7685-5e53-acf6-6675120120d1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Verlust und Eigenkapital**\n\n- Bank Erle: Verlust 0,6 · 30 = 18 Mio. €, Eigenkapital danach 40 − 18 = **22 Mio. €**. Sie hat fast die Hälfte ihres Eigenkapitals verloren, kann den Verlust aber noch auffangen.\n- Bank Ulme: Verlust 0,6 · 50 = 30 Mio. €, Eigenkapital danach 25 − 30 = **−5 Mio. €**. Der Verlust ist größer als ihr Eigenkapital, sie ist also überschuldet.\n\n**b) Warum der Taler fällt**\n\n1. Velmar zahlt nicht voll zurück. Anleger befürchten dann, dass es bei Sundal auch so kommen könnte, weil Sundal ebenfalls hohe Dollarschulden hat.\n2. Deshalb ziehen sie vorsichtshalber Geld aus Sundal ab, verkaufen also ihre Anlagen dort und tauschen die Taler in Dollar.\n3. Dadurch werden viele Taler angeboten und viele Dollar nachgefragt. Der Taler verliert an Wert, ein Dollar kostet 5 statt 4 Taler.\n\nEs reicht also schon die Angst, auch wenn Sundal pünktlich zahlt.\n\n**c) Grenzkurs**\n\n54 Mio. Taler : 12 Mio. Dollar = **4,5 Taler je Dollar**.\nProbe: 12 · 4,5 = 54.\n\nBeim neuen Kurs braucht die Bahn 12 · 5 = 60 Mio. Taler. Sie hat nur 54 Mio., es **fehlen 6 Mio. Taler**. Sie kann also nicht zahlen, außer sie bekommt neuen Kredit oder Hilfe. Beim alten Kurs hätten 48 Mio. gereicht.\n\n**d) Denkfehler**\n\nDer Sprecher verwechselt Eigenkapital mit flüssigem Geld. Eigenkapital heißt nur, dass das Vermögen größer ist als die Schulden. Das Vermögen kann aber in langfristigen Krediten stecken. Wenn nach dem Verlust viele Kunden gleichzeitig ihr Geld abheben oder andere Banken Erle nichts mehr leihen, kann ihr trotz 22 Mio. € Eigenkapital das Geld zum Auszahlen fehlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, und gut begründet.** Das Lernziel „Eine internationale Finanzkrise erklären“ ist damit nach meiner Einschätzung gemeistert und gespeichert. ✅\n\n- **a)** Beide Rechnungen stimmen. Du unterscheidest klar: Erle kann den Verlust auffangen, Ulme ist überschuldet.\n- **b)** Die Kette ist vollständig: Befürchtung → Geldabzug und Tausch in Dollar → Taler verliert an Wert. Wichtig ist dein Hinweis, dass dafür schon die Angst reicht.\n- **c)** Der Grenzkurs von 4,5 Talern je Dollar und die Lücke von 6 Millionen Talern stimmen.\n- **d)** Du hast den Kern getroffen: Genug Eigenkapital heißt noch nicht, dass auch genug flüssiges Geld da ist.\n\nAls Nächstes käme **„Finanzmarktregulierung diskutieren“**: Welche Regeln könnten so eine Krise bremsen, wer trägt ihre Kosten, und wie könnte man sie umgehen?\n\nIst es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Finanzkrise bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "43acb850-7685-5e53-acf6-6675120120d1",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "43acb850-7685-5e53-acf6-6675120120d1",
+      "savedMastery": 1,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb249488-944c-5123-a21e-5cb9a0431e8b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb249488-944c-5123-a21e-5cb9a0431e8b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Deine Erklärung der Finanzkrise ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis zum nächsten Mal und eine gute Zeit! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb249488-944c-5123-a21e-5cb9a0431e8b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Finanzmarktregulierung diskutieren\n\nDie Leitfrage ist: **Kann eine Regel eine Finanzkrise bremsen, und was kostet das?** Ein Beispiel ist die **Finanztransaktionssteuer**, also eine Steuer auf jeden Kauf und Verkauf von Wertpapieren.\n\nEine solche Regel prüfst du mit drei Fragen:\n\n1. **Wo** in der Kette, die zur Krise führt, bremst sie?\n2. **Wer** trägt die Kosten?\n3. **Wie** kann man ihr ausweichen?\n\n**Probier es mit einer ersten Idee:** Im erfundenen Land Arvenien soll bei jedem Aktienkauf und jedem Aktienverkauf eine Steuer von 0,1 % anfallen.\n\n- Dana kauft morgens Aktien und verkauft sie abends wieder, und das fast jeden Tag.\n- Ines spart über viele Jahre in einem Fonds, also einem gemeinsamen Topf, aus dem Wertpapiere gekauft werden.\n\n**Wen trifft die Steuer wie stark, und was könnte das für eine Spekulationsblase bedeuten?**\n\nAntworte ruhig in eigenen Worten, eine Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an einem Zahlenbeispiel. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fb249488-944c-5123-a21e-5cb9a0431e8b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ea7d847-7425-5157-a827-ee5f8c2e8c0a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb249488-944c-5123-a21e-5cb9a0431e8b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Dana trifft die Steuer viel härter als Ines, weil sie fast jeden Tag kauft und verkauft. Bei etwa 200 Handelstagen und 0,1 % pro Kauf und pro Verkauf wären das rund 40 % ihres eingesetzten Betrags im Jahr, Ines zahlt dagegen fast nur einmal beim Einsteigen und Aussteigen. Das könnte das schnelle Spekulieren und so eine Blase etwas bremsen, aber ich bin mir nicht sicher, weil bei stark steigenden Kursen 0,1 % kaum abschrecken und man vielleicht auch ins Ausland ausweichen kann.",
+   "coach": [
+    "Deine Vermutung trägt, und deine Rechnung stimmt: 200 × 0,2 % = 40 %, wenn Dana jeden Tag denselben Betrag einsetzt. Auch beide Einschränkungen sind gut: Wer mit großen Kursgewinnen rechnet, lässt sich von 0,1 % kaum abhalten, und ein Teil des Handels kann ins Ausland wandern.\n\nZwei Ergänzungen:\n\n- **Kosten:** Ines kann mehr zahlen als nur beim Ein- und Ausstieg. Schichtet ihr Fonds selbst um, geht auch diese Steuer von ihrem Geld ab.\n- **Kette:** Bereits vergebene wacklige Kredite ändert die Steuer nicht. Sie wirkt nur an ihrer Stelle.\n\nJetzt wende die drei Fragen auf eine **andere Regel** an. Alle Angaben sind erfundene Modelldaten.\n\n### Häuser kaufen ohne eigenes Geld\n\nIn Modellland Perlau steigen die Hauspreise stark. Viele kaufen Häuser ganz auf Kredit und wollen sie bald teurer weiterverkaufen. Der Staat plant eine Regel: Eine Bank darf höchstens 80 % des Kaufpreises verleihen. Die Regel gilt nur für Banken. Das Haus dient der Bank als Sicherheit. Zahlt ein Käufer nicht, verkauft die Bank das Haus. Sie darf den Erlös bis zur Höhe der offenen Schuld behalten.\n\n**a)** Ein Haus kostet 300 000 Euro. Der Käufer kann nichts zurückzahlen. Die Bank verkauft das Haus für 15 % weniger als den Kaufpreis. Berechne den Verlust der Bank, wenn sie den ganzen Preis verliehen hat und wenn sie nur 80 % verliehen hat. Erkläre, an welchen beiden Stellen die Regel eine Krise bremsen kann.\n\n**b)** Eine Pflegerin möchte in dem Haus wohnen. Sie hat 20 000 Euro gespart und legt jedes Jahr 10 000 Euro zurück. Sie will sich nur bei einer Bank Geld leihen. Berechne, wie lange sie wegen der Regel noch sparen muss, wenn der Preis bei 300 000 Euro bleibt. Erkläre daran, wer Kosten der Regel trägt.\n\n**c)** Jetzt rückwärts: Zwei Jahre nach Einführung liegen diese Zahlen vor.\n\n| Hauskredite in Millionen Euro | vor der Regel | zwei Jahre danach |\n|---|---|---|\n| von Banken | 800 | 700 |\n| von Kreditfirmen, die keine Banken sind | 0 | 130 |\n\nEine Ministerin sagt: „Die Banken verleihen weniger. Also gibt es im Land weniger Risiko.“ Beschreibe einen möglichen Weg, auf dem Käufer der Regel ausgewichen sein könnten. Prüfe mit beiden Tabellenzeilen, ob die Zahlen den Schluss der Ministerin tragen.\n\n**d)** Beurteile, ob Perlau die Regel behalten soll. Nenne einen Grund dafür und einen dagegen und begründe, welcher schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fb249488-944c-5123-a21e-5cb9a0431e8b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 3
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Verkaufserlös ist 300 000 € × 0,85 = 255 000 €.\n\n- Ganzer Preis verliehen: 300 000 − 255 000 = **45 000 € Verlust**.\n- Nur 80 % verliehen: Die Schuld ist 240 000 €. Der Erlös von 255 000 € deckt sie, also **0 € Verlust**. Die übrigen 15 000 € bekommt die Bank nicht.\n\nDie Regel bremst an zwei Stellen:\n1. **Beim Entstehen der Blase:** Wer kein Eigenkapital hat, kann nicht mehr so leicht kaufen. Es fließt weniger Kredit in Häuser, und die Preise steigen vermutlich langsamer.\n2. **Nach dem Platzen:** Die 20 % wirken als Puffer. Die Banken verlieren weniger und geraten seltener selbst in Schwierigkeiten, sodass sich die Krise weniger ausbreitet.\n\n**b)** Sie braucht 20 % von 300 000 €, also 60 000 € Eigenkapital. Es fehlen 60 000 − 20 000 = 40 000 €. Bei 10 000 € im Jahr muss sie **noch 4 Jahre** sparen (Zinsen und Nebenkosten lasse ich weg).\n\nKosten tragen also Leute mit wenig Erspartem, auch wenn sie gar nicht spekulieren, sondern selbst wohnen wollen. Sie muss länger warten und in der Zeit wohl weiter Miete zahlen. Wer schon Vermögen hat, merkt davon wenig.\n\n**c)** Ausweichweg: Ein Käufer holt sich 80 % von der Bank und die restlichen 20 % von einer Kreditfirma, für die die Regel nicht gilt. Er kauft dann wieder ohne eigenes Geld.\n\n- Vorher: 800 + 0 = 800 Mio. €\n- Nachher: 700 + 130 = **830 Mio. €**\n\nDie Banken verleihen 100 Mio. weniger, insgesamt sind es aber 30 Mio. mehr. Der Schluss der Ministerin ist durch die Zahlen **nicht gedeckt**, denn ein Teil des Risikos ist wahrscheinlich nur zu den Kreditfirmen gewandert.\n\nDie Zahlen beweisen aber auch nicht, dass das Risiko gestiegen ist oder dass die Käufer wirklich so ausgewichen sind. Man müsste wissen, wie viel Eigenkapital die Käufer haben, ob sich die Banken Geld in den Kreditfirmen angelegt haben und wie hoch die Kredite ohne die Regel wären.\n\n**d)** Ich würde die Regel behalten, aber auf alle Kreditgeber ausweiten.\n\n- Dafür: Sie schützt vor hohen Verlusten, wenn die Preise fallen, wie in a).\n- Dagegen: Sie erschwert Leuten wie der Pflegerin den Hauskauf, wie in b).\n\nFür mich wiegt der Schutz schwerer, weil eine Bankenkrise auch viele trifft, die gar kein Haus gekauft haben, zum Beispiel durch Jobverlust. Die 4 Jahre Warten sind ein echter Nachteil, aber er ist begrenzt. Man könnte ihn etwa durch eine Förderung für Selbstnutzer abfedern. Der Puffer reicht allerdings nur begrenzt: Fallen die Preise um mehr als 20 %, verliert die Bank trotzdem.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. „Finanzmarktregulierung diskutieren“ ist gemeistert und gespeichert.**\n\n- **Wirkung:** Du hast beide Verluste richtig berechnet und sauber getrennt, wie die Regel das Entstehen der Blase und die Folgen des Platzens bremst.\n- **Kosten:** An der Pflegerin zeigst du, dass auch Menschen zahlen, die gar nicht spekulieren.\n- **Ausweichen:** Du hast den Weg über die Kreditfirma gefunden und mit der Summe (800 → 830 Mio. €) geprüft. Besonders gut ist, dass du auch sagst, was die Zahlen *nicht* beweisen.\n- **Urteil:** Du wägst beide Seiten ab, entscheidest dich und nennst die Grenze des Puffers.\n\nEin Gedanke zum Weiterdenken: Auch eine Regel für alle Kreditgeber lässt sich vielleicht umgehen, etwa durch private Darlehen oder Kredite aus dem Ausland.\n\nAls Nächstes steht die Prüfungsaufgabe **„Die Krise in Talvia und zwei Vorschläge“** an (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Regulierung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fb249488-944c-5123-a21e-5cb9a0431e8b",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fb249488-944c-5123-a21e-5cb9a0431e8b",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4aa47afe-9e14-589d-b2dc-37d51c2f53a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4aa47afe-9e14-589d-b2dc-37d51c2f53a0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 12.7
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Krise in Talvia und zwei Vorschläge\n\nDas ist eine Prüfung mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab.\n\n---\n\nAlle Länder, Betriebe und Zahlen sind erfundene Modelldaten.\n\n**Der Verlauf.** In Modellland Talvia bezahlt man mit Lumen. Jahrelang kauften ausländische Fonds neue Anleihen aus Talvia. Diese Wertpapiere bringen dem Staat oder Betrieb, der sie ausgibt, beim ersten Verkauf Geld. Oft verkauften die Fonds die Anleihen schon nach wenigen Tagen mit 0,3 % Gewinn weiter. Die neuen Käufer zahlten den Fonds und übernahmen deren Anspruch auf Rückzahlung und Zinsen. Im April wird bekannt, dass eine große Hotelkette ihre Kredite nicht zurückzahlt. Viele Fonds verkaufen ihre Anleihen an Käufer, die mit vorhandenen Lumenguthaben zahlen. Die Fonds tauschen ihre Verkaufserlöse in Dollar. Bis Juni steigt der Preis eines Dollars von 5 auf 8 Lumen. Im Juni fallen bei der Talvabank viele Kredite aus. Sie kann ihre Schulden nicht mehr bezahlen.\n\n**Zwei Betriebe in Talvia.** Beide haben einen Dollarkredit. Preise, Mengen und Kosten bleiben in der Krise gleich.\n\n| je Jahr | Lieferdienst Kolibra | Saftwerk Paluma |\n|---|---|---|\n| Kunden | in Talvia | in den USA |\n| Einnahmen | 90 Millionen Lumen | 18 Millionen Dollar |\n| Löhne und Material | 60 Millionen Lumen | 60 Millionen Lumen |\n| Kreditrate | 5 Millionen Dollar | 5 Millionen Dollar |\n\n**Zwei Banken in anderen Ländern.** Bank Rotfels hat sich Geld nur für viele Jahre geliehen. Niemand kann es vorher zurückverlangen. Bank Seegrund hat sich Geld für wenige Tage geliehen. Sie hat viele Kredite an Betriebe in Modellland Orvia vergeben. Viele dieser Kredite lauten auf Dollar, während die betreffenden Betriebe vor allem in Landeswährung verdienen. Bisher zahlen alle pünktlich.\n\n| in Millionen Dollar | Bank Rotfels | Bank Seegrund |\n|---|---|---|\n| Kredite an die Talvabank | 40 | 0 |\n| Eigenkapital vor der Krise | 36 | 45 |\n| Eigenkapital im Juli | 4 | 45 |\n| Im Juli fällige Kredite, die andere Banken nicht verlängern | 0 | 70 |\n| Geld, das die Bank im Juli auszahlen kann | 15 | 40 |\n\n**Vorschlag Kapitalregel.** Banken mit Sitz in Talvia sollen für ihre Dollarkredite mindestens 10 % Eigenkapital haben. Bisher sind es 5 %. Die Talvabank hatte nur Dollarkredite vergeben, zusammen 1 000 Millionen Dollar. Ihr Eigenkapital betrug genau 5 % davon. Durch Kreditausfälle verlor die Talvabank 90 Millionen Dollar. Das Ministerium erwartet, dass der Zins für neue Dollarkredite der Banken in Talvia durch die Regel für alle Betriebe von 6 % auf 7 % steigt.\n\n### Aufgaben\n\n**A.** Berechne für Kolibra und für Paluma, wie viele Lumen im Jahr nach Löhnen, Material und Kreditrate übrig bleiben, einmal bei 5 und einmal bei 8 Lumen je Dollar. Vergleiche, wie sich die Abwertung des Lumen auf beide Betriebe auswirkt, und erkläre den Grund. Erkläre außerdem kurz, warum der Dollar teurer wurde, als die Fonds ihr Geld abzogen. Beziehe ein, wie die Käufer der Anleihen bezahlten.\n\n**B.** Beide ausländischen Banken geraten im Juli unter Druck. Erschließe für jede Bank aus dem Material, auf welchem Weg die Krise zu ihr gekommen ist. Belege das mit je einer Angabe. Erkläre bei Bank Seegrund in zwei Schritten, warum die anderen Banken so handeln. Rotfels hat der Talvabank Geld geliehen. Berechne, wie viel Prozent dieses Kredits Rotfels verloren hat und wie viel Geld Bank Seegrund im Juli zum Auszahlen fehlt. Bei Rotfels hat sich das Eigenkapital im betrachteten Zeitraum allein durch den Verlust aus dem Kredit an die Talvabank verändert.\n\n**C.** Ein Berater sagt: „Eine Finanztransaktionssteuer von 0,2 % auf jeden Kauf und jeden Verkauf von Anleihen hätte die Krise verhindert. Dann hätten die Fonds im April nicht verkauft.“ Prüfe das an einem Fonds, der im April Anleihen im Wert von 100 Millionen Lumen besitzt. Er befürchtet, dass ein Dollar bald 8 Lumen kostet. Berechne in Dollar die Steuer, die er bei einem Verkauf zum Kurs von 5 Lumen je Dollar zahlen müsste. Berechne dann ohne Steuer, wie viele Dollar er bei 8 Lumen je Dollar weniger erlösen würde als bei 5 Lumen je Dollar. Der Preis der Anleihen in Lumen bleibt dabei gleich. Beurteile damit die Behauptung. Nenne außerdem Geschäfte vor dem April, die sich mit der Steuer nicht mehr gelohnt hätten, und begründe das mit Zahlen.\n\n**D.** Beurteile, ob Talvia die Kapitalregel einführen soll. Erkläre dazu mit Zahlen, an welcher Stelle der Krise sie gebremst hätte. Erkläre auch, wer ihre Kosten trägt. Wäge Nutzen und Kosten gegeneinander ab und entscheide. Beschreibe außerdem einen Weg, wie man der Regel ausweichen kann, und sag, bei wem das Risiko dann liegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4aa47afe-9e14-589d-b2dc-37d51c2f53a0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die beiden Betriebe** (alles in Millionen Lumen je Jahr)\n\n| | Einnahmen | Löhne und Material | Kreditrate | übrig |\n|---|---|---|---|---|\n| Kolibra bei 5 | 90 | 60 | 5 · 5 = 25 | **+5** |\n| Kolibra bei 8 | 90 | 60 | 5 · 8 = 40 | **−10** |\n| Paluma bei 5 | 18 · 5 = 90 | 60 | 25 | **+5** |\n| Paluma bei 8 | 18 · 8 = 144 | 60 | 40 | **+44** |\n\nDie Abwertung bringt Kolibra ins Minus (15 weniger), Paluma gewinnt 39 dazu. Kolibra verdient in Lumen, schuldet aber Dollar, deshalb wird nur die Rate teurer. Paluma verdient in Dollar, also steigen auch die Einnahmen in Lumen, und zwar stärker als die Rate.\n\nZum Dollarkurs: Die neuen Käufer zahlten mit vorhandenen Lumenguthaben. Es kam also kein neues Geld aus dem Ausland, die Lumen wechselten nur den Besitzer, und der Staat oder die Betriebe bekamen nichts. Die Fonds boten dann diese Lumen an, um Dollar zu kaufen. Die Nachfrage nach Dollar (und das Angebot an Lumen) stieg, also wurde der Dollar teurer.\n\n**B. Die beiden Banken**\n\n- **Rotfels:** Die Krise kam direkt über den Kredit an die Talvabank (40 Mio. $). Verlust: 36 − 4 = 32 Mio. $, das sind 32 / 40 = **80 %** des Kredits.\n- **Seegrund:** Sie hat der Talvabank nichts geliehen. Die Krise kam über die Angst der Geldgeber: 70 Mio. $ werden nicht verlängert.\n  1. Die anderen Banken sehen in Orvia das gleiche Muster wie in Talvia (Dollarschulden, Einnahmen in Landeswährung) und befürchten auch dort Ausfälle, obwohl bisher alle pünktlich zahlen.\n  2. Weil Seegrunds Geld nur für wenige Tage geliehen ist, will jede Bank ihres zurück, bevor die anderen es tun und nichts mehr da ist.\n- Es fehlen 70 − 40 = **30 Mio. $**. Das Eigenkapital ist noch 45, Seegrund hat also ein Zahlungsproblem und bisher keinen Verlust.\n\n**C. Die Transaktionssteuer**\n\n- Wert bei Kurs 5: 100 / 5 = 20 Mio. $. Steuer für den Verkauf: 0,2 % · 20 Mio. = **40 000 $**.\n- Wert bei Kurs 8: 100 / 8 = 12,5 Mio. $. Weniger Erlös: **7,5 Mio. $** (37,5 %).\n\nDie Behauptung überzeugt nicht. Wer 8 Lumen befürchtet, zahlt lieber 0,2 % Steuer, als 37,5 % zu verlieren. Außerdem ändert die Steuer nichts an den Ausfällen der Hotelkette und bei der Talvabank.\n\nNicht mehr gelohnt hätten sich die schnellen Geschäfte mit 0,3 % Gewinn. Bei 100 Mio. Lumen: Gewinn 0,3 Mio., Steuer beim Kauf 0,2 Mio. und beim Verkauf 0,2006 Mio., zusammen 0,4006 Mio. Das ergibt etwa 0,1 Mio. Lumen Verlust. Dadurch wäre vielleicht weniger kurzfristiges Geld ins Land geflossen, aber das heißt nicht, dass es keine Krise gegeben hätte.\n\n**D. Die Kapitalregel**\n\nDie Regel bremst bei den Verlusten der Bank:\n\n- Mit 5 %: 50 Mio. $ Eigenkapital − 90 Mio. Verlust = **−40 Mio.** Die Bank kann ihre Schulden nicht bezahlen.\n- Mit 10 %: 100 − 90 = **+10 Mio.** Die Bank bleibt zahlungsfähig, und Rotfels hätte diesen Verlust wohl nicht gehabt.\n\n(Dabei nehme ich gleich viele Kredite und den gleichen Verlust an.) Die 10 Mio. sind aber nur rund 1,1 % der restlichen 910 Mio. Kredite. Die Bank müsste neues Kapital holen oder weniger verleihen. Die Abwertung und den Abzug der Fonds verhindert die Regel nicht.\n\nKosten: Alle Betriebe mit neuen Dollarkrediten zahlen 7 statt 6 %, also 10 000 $ mehr im Jahr je 1 Mio. $ Kredit. Das trifft auch Paluma, obwohl ein teurerer Dollar für Paluma kein Problem ist. Vielleicht wird deshalb auch weniger investiert.\n\nEntscheidung: **Ja, einführen.** Der eine Prozentpunkt ist ein spürbarer, aber berechenbarer Preis. Eine Bankpleite trifft dagegen auch Sparer, andere Betriebe, Beschäftigte und ausländische Banken. Der Puffer reicht aber nur bis 100 Mio. Verlust.\n\nAusweichen: Kolibra leiht sich die Dollar direkt bei einer Bank im Ausland oder bei einer Kreditfirma, die keine Bank ist. Dann liegt das Ausfallrisiko bei diesem Kreditgeber und seinen Geldgebern. Das Wechselkursrisiko bleibt bei Kolibra, und die Krise könnte so trotzdem wieder ins Ausland getragen werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (nötig waren 10). Die Prüfung „Die Krise in Talvia und zwei Vorschläge“ ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Betriebe und Wechselkurs | 3/3 | Alle vier Reste stimmen. Du erklärst den Unterschied über die Währung der Einnahmen und den Kursanstieg über den Dollarkauf der Fonds. |\n| **B** Zwei Banken | 3/3 | Du trennst den direkten Verlust (80 %) klar von der Sorge der Geldgeber (30 Mio. $ fehlen), ohne Seegrund Ausfälle anzudichten. |\n| **C** Transaktionssteuer | 3/3 | 40 000 $ gegen 7,5 Mio. $ entscheidet die Frage. Auch der Vergleich mit den schnellen 0,3-%-Geschäften stimmt. |\n| **D** Kapitalregel | 3/3 | Du rechnest mit Zahlen, wägst ab, entscheidest und zeigst einen Ausweg samt Risikoträger. |\n\n**Zwei Feinheiten zur Musterlösung**, ohne Punktabzug:\n\n- **Zu C:** Du kannst den Schluss noch weiterziehen. Wenn viele Fonds trotz Steuer verkaufen und Dollar kaufen, kann der Lumen auch mit Steuer abwerten.\n- **Zu D:** Mit 10 % wäre die Talvabank nicht überschuldet gewesen. Ob sie Rotfels pünktlich hätte zahlen können, hängt aber davon ab, ob sie am Zahlungstag genug Geld zur Verfügung hat. Dein „wohl“ war also angebracht.\n\nIn D wäre auch die Gegenentscheidung mit guter Begründung voll gezählt worden: Der höhere Zins kostet auch in Jahren ohne Krise, und die Regel hält die Fonds nicht vom Abzug ab.\n\nAls Nächstes folgt **„Binnenmarktmechanismen analysieren“**. Ist es in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4aa47afe-9e14-589d-b2dc-37d51c2f53a0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4aa47afe-9e14-589d-b2dc-37d51c2f53a0",
+      "expectedStateVersion": 51,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4aa47afe-9e14-589d-b2dc-37d51c2f53a0",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea7d847-7425-5157-a827-ee5f8c2e8c0a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 23.2
+   }
+  }
+ ]
+}

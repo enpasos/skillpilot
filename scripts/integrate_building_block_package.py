@@ -43,6 +43,7 @@ SUBJECTS = {
     "physik": ("physics", "DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json", "bf980fff-b62b-4ea4-a20d-31681a7ad785"),
     "chemie": ("chemie", "DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json", "442c31c5-c561-5c7a-90bb-2335d779175c"),
     "biologie": ("biologie", "DE_DEU_S_GYM_CANONICAL_BIOLOGIE.de.json", "e8d54127-d42e-51f5-bfa5-51d826069f95"),
+    "wirtschaft": ("wirtschaft", "DE_DEU_S_GYM_CANONICAL_WIRTSCHAFT.de.json", "96183c48-b499-54d7-8530-578f6ff40207"),
 }
 # "Pfeile für gerichtete Größen lesen und zeichnen", taught in grade 8. A task that asks for such arrows may name it.
 ARROWS = "b77a7e93-22f9-5722-a4cc-f18a149ab030"
@@ -103,8 +104,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--subject", choices=SUBJECTS, required=True)
     parser.add_argument("--package", type=Path, required=True, help="folder with the authored files")
-    parser.add_argument("--date", type=date.fromisoformat, required=True, help="day of the independent readings")
+    parser.add_argument("--date", type=date.fromisoformat, help="day of the independent readings")
+    parser.add_argument("--note", help="what has really been read so far, when the readings of --date are still to come")
     args = parser.parse_args()
+    if bool(args.date) == bool(args.note):
+        raise SystemExit("Give either the day of the independent readings or a note on what has been read")
     folder, catalog_name, parent_id = SUBJECTS[args.subject]
     source = args.package.resolve()
 
@@ -144,9 +148,9 @@ def main():
             register(field, str(target.relative_to("curricula")))
             print(f"{len(data[kind])} {kind} · {target.name}")
 
-    note = (f"Independent reading in German and English, omission scripts and comparison with real basic-level Abitur "
-            f"tasks checked on {args.date.day} {args.date:%B %Y}. See "
-            f"curricula/DE/Gymnasium/quality/building-blocks/{args.subject}/review.json.")
+    review = f"curricula/DE/Gymnasium/quality/building-blocks/{args.subject}/review.json"
+    note = args.note or (f"Independent reading in German and English, omission scripts and comparison with real "
+                         f"basic-level Abitur tasks checked on {args.date.day} {args.date:%B %Y}. See {review}.")
     order = {id(block): index for index, block in enumerate(course["blocks"])}
     tasks = []
     for path in (source / GYM / "assessments" / args.subject).glob("*/author-assessment.json"):

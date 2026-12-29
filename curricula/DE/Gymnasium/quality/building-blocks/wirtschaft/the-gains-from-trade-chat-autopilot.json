@@ -1,0 +1,842 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "345d63c0-4f73-5b6e-80bf-563b13ce26bd",
+ "label": "the-gains-from-trade",
+ "title": "Warum sich Handel lohnt",
+ "taskId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
+ "contentSha256": "sha256:2519b929feffe0f4c8e89f14b6e81bda981dc58c2394a4533ae21b84ca87b5ee",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 233,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-233.json",
+   "finalSha256": "sha256:fc54e97b1c65a4f7d8ad7ef3edbafbc61f27ec3b3625c4d70881a98d1526c01c",
+   "sha256": "sha256:64b0ef92de05777f6052ae213e68f9f18bda705f2fd3dcff74f395f85a8dfa5e",
+   "bytes": 919822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 13,
+   "firstGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+   "chosenBy": "backend",
+   "startedInTurn": 12
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+     "completed": true,
+     "turn": 18,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 15,
+   "conversation": 3,
+   "stoppedAtGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 16,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a938c9aef0577c14211d1701d2e8db2a2ebce3f9b551c78c5413319b6f1984d4",
+    "rubricRevision": "sha256:271639f45b4b1246f03a675b8954acb2963e421ded15f723218e17a088b339c5",
+    "fingerprint": "sha256:17e302f552128038faa168e8523b73e37472b20d72acd76e4a600c8b297d59de",
+    "passedAt": "2026-12-28T22:22:54.958798Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 20,
+   "taskCoverage": 1,
+   "handedInTurn": 21,
+   "evaluatedInTurn": 21,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 21,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 21,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a938c9aef0577c14211d1701d2e8db2a2ebce3f9b551c78c5413319b6f1984d4",
+    "rubricRevision": "sha256:271639f45b4b1246f03a675b8954acb2963e421ded15f723218e17a088b339c5",
+    "fingerprint": "sha256:17e302f552128038faa168e8523b73e37472b20d72acd76e4a600c8b297d59de",
+    "passedAt": "2026-12-28T22:22:54.958798Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "09e58ea8-1920-5600-bd2b-cc1f199d051f",
+   "toTitle": "Outsourcing und Offshoring unterscheiden",
+   "to": {
+    "block": "production-sites-and-supply-chains",
+    "unitId": "c39a2c6e-164f-5389-b4d9-f0de64cff468"
+   },
+   "turn": 21,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 12,
+   "goalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 20,
+   "goalId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 20
+  },
+  {
+   "turn": 21,
+   "goalId": "09e58ea8-1920-5600-bd2b-cc1f199d051f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:20:57.782Z",
+   "endedAt": "2026-12-28T22:21:19.427Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:21:20.041Z",
+   "endedAt": "2026-12-28T22:23:00.848Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2af877c7-110c-52dc-9e5f-972246407df2": "Absolute und komparative Kostenvorteile bestimmen",
+  "7fb7dfc0-6745-5297-ac32-f8f9015a542b": "Arvia und Belmar verhandeln über Pumpen und Teppiche",
+  "09e58ea8-1920-5600-bd2b-cc1f199d051f": "Outsourcing und Offshoring unterscheiden",
+  "98c2d359-7fd1-5c1b-a250-5cca80afc5d4": "Hörgeräte aus Tarsia",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung"
+ },
+ "cost": {
+  "coachUsd": 0.5624,
+  "learnerUsd": 0.105,
+  "totalUsd": 0.6674
+ },
+ "startedAt": "2026-12-28T22:20:57.782Z",
+ "finishedAt": "2026-12-28T22:23:00.848Z",
+ "transcript": [
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Verflechtung 2017 und 2024**\n\n| | 2017 | 2024 |\n|---|---|---|\n| Warenexporte / BIP | 210 / 600 = **35 %** | 216 / 800 = **27 %** |\n| Dienstleistungsexporte / BIP | 42 / 600 = **7 %** | 80 / 800 = **10 %** |\n\n- **Direktinvestitionen:** Der Anteil ist gesunken. Die Zuflüsse haben sich halbiert (24 auf 12), während das BIP gestiegen ist. Ein kleinerer Zähler bei größerem Nenner ergibt einen kleineren Anteil.\n- **Nicht digitale Dienstleistungen:** 2017 waren es 42 − 21 = 21 Mrd., 2024 sind es 80 − 60 = 20 Mrd. Sie sind also leicht gesunken.\n\n**Urteil:** Richtig ist, dass die Dienstleistungsexporte stark gestiegen sind, auch im Verhältnis zum BIP, und dass die Warenexporte in Euro höher sind. Falsch ist \"in jeder Hinsicht\". Die Warenexporte sind langsamer gewachsen als das BIP, die Direktinvestitionen sind gesunken, und der Zuwachs bei den Dienstleistungen kommt nur aus den digitalen. Tarsia ist also bei digitalen Dienstleistungen enger verflochten, bei Waren und Investitionen gemessen am BIP weniger.\n\n**B. Meldungen**\n\n- **Warenexporte: Zoll (2018), politische Ursache.** Durch den Zoll werden Waren aus Tarsia in Großland teurer. Dort wird deshalb weniger davon gekauft, und weil Großland der wichtigste Kunde ist, wachsen die Exporte kaum noch (210 auf 216).\n- **Dienstleistungsexporte: Kabel (2019), technische Ursache.** Die schnellere Verbindung macht Videoberatung und große Datenübertragungen möglich. Dadurch können mehr Dienste ins Ausland verkauft werden (digital 21 auf 60).\n- **Direktinvestitionen: Zinsen (2021), wirtschaftliche Ursache.** Kredite werden für ausländische Unternehmen teurer. Deshalb lohnen sich weniger Projekte, und es fließt weniger Geld nach Tarsia (24 auf 12).\n- **Übrig: Hafen (2012).** Die Kräne kamen schon vor 2017, sind also kein neuer Auslöser im Zeitraum. Sie passen zum Anstieg der Warenexporte von 150 auf 210 zwischen 2010 und 2017.\n\n**C. Orthelia**\n\n- **Ostrell:** bessere Qualität zum gleichen Preis (2 statt 30 defekte von 1 000).\n- **Tarsia statt Rondal:** Tarsia 12 € / 4 = **3 € Lohn je Gerät**, Rondal 8 € / 2 = **4 €**. Trotz höherem Stundenlohn ist Tarsia je Gerät billiger.\n- **Großland:** großer Markt mit 5 Millionen Menschen mit Hörverlust, und die Kassen zahlen den größten Teil.\n\n**Rückwärts gerechnet:**\n- Versteuerter Gewinn: 1 Mio. / 0,25 = **4 Mio. €**\n- Gewinn vor Lizenzgebühr: 80 − 60 = 20 Mio. €\n- Lizenzgebühr: 20 − 4 = **16 Mio. €**\n- Steuer in Isola: 10 % von 16 Mio. = 1,6 Mio. €\n\nDer Konzern verschiebt den Gewinn über die Lizenzgebühr in das Land mit dem niedrigeren Steuersatz. Ohne die Gebühr hätte Großland 25 % von 20 Mio. = 5 Mio. € bekommen. Es sind jetzt also 4 Mio. weniger, und Isola bekommt 1,6 Mio. €. Der Konzern zahlt 2,6 statt 5 Mio. und spart 2,4 Mio. € (im Vergleich zum Fall ohne Gebühr).\n\n**Zeitung:** Der Schluss ist falsch. Das Geschäft bringt vor der Lizenzgebühr 20 Mio. € Gewinn bei 80 Mio. € Umsatz. Die niedrige Steuer liegt an der Gebühr, nicht an einem schlechten Geschäft.\n\n**Folge für Tarsia:** 900 Arbeitsplätze und damit Einkommen.\n\n**D. Klarton**\n\n| Vorgang | Was geht wie von wo nach wo | Einordnung |\n|---|---|---|\n| Einstellung | die Leistung über das Netz von Tarsia nach Großland, 50 € fließen zurück | digital erbrachte Dienstleistung |\n| Batterien | das Paket mit dem Schiff von Tarsia nach Großland, das Geld zurück | Warenhandel |\n| Hörprofil | Daten über das Netz von Großland nach Kelden | Datenstrom ohne Preis |\n\n**Satz 1 (auch der kleinste Betrieb erreicht Kunden im Ausland):** Das stimmt weitgehend als Möglichkeit. Die Plattform bringt Betriebe und Kunden zusammen (Suche), Bewertungen schaffen Vertrauen, und die sichere Bezahlung senkt das Risiko. Ein eigener Betrieb im Ausland ist nicht nötig. Eine Garantie für Aufträge ist das aber nicht.\n\n**Satz 2 (von niemandem mehr abhängig):** Das ist falsch. Die Betriebe hängen jetzt von Klarton ab. Die Gebühr stieg von 10 auf 30 %, und Bewertungen kann man wahrscheinlich nicht zu einer anderen Plattform mitnehmen.\n\n**Warum Klarton trotzdem attraktiv ist:** Klarton hat 90 000 Kunden, Leiseton nur 2 000, also 45-mal so viele. Bei Klarton kommen im Schnitt 90 000 / 1 500 = 60 Kunden auf einen Betrieb. Von 50 € bleiben zwar nur 35 € statt 47,50 € bei Leiseton, aber viel mehr Aufträge können das mehr als ausgleichen. Dahinter steckt der Netzwerkeffekt: Viele Kunden ziehen Betriebe an und umgekehrt. Ein Betrieb könnte auch beide Plattformen nutzen, falls Klarton das erlaubt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfung „Hörgeräte aus Tarsia“: 12 von 12 Punkten\n\n**Bestanden. Das Ziel ist gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Verflechtung** | 3 / 3 | Alle Anteile stimmen (35 % → 27 %, 7 % → 10 %). Du hast begründet, warum der Investitionsanteil sank, den Rückgang der nicht digitalen Dienste berechnet und „in jeder Hinsicht“ widerlegt. |\n| **B. Ursachen** | 3 / 3 | Jeder Strom hat die passende Meldung, die Art der Ursache und eine nachvollziehbare Wirkungskette. Die Hafenkräne hast du richtig dem Anstieg von 2010 bis 2017 zugeordnet. |\n| **C. Orthelia** | 3 / 3 | Du hast die Standorte mit Material begründet, 4 Mio. € Gewinn und 16 Mio. € Lizenzgebühr erschlossen, die Steuerfolgen erklärt, den Zeitungsschluss widerlegt und eine Folge für Tarsia genannt. |\n| **D. Klarton** | 3 / 3 | Alle drei Vorgänge sind richtig eingeordnet, beide Werbesätze begründet beurteilt, und der Netzwerkeffekt ist gut genutzt. |\n\n**Feinheiten aus der Musterlösung (ohne Punktabzug):**\n- **Zoll:** Er bremst die Bestellungen, *wenn* die Händler ihn über den Preis weitergeben.\n- **Tarsia statt Rondal:** 3 € gegen 4 € vergleicht nur die Lohnkosten. Für einen vollständigen Vergleich fehlen unter anderem die Zölle bei der Einfuhr nach Großland.\n- **Lizenzgebühr:** Ob 16 Mio. € angemessen sind, lässt sich aus dem Material nicht sagen.\n- **Klarton:** 60 Kunden je Betrieb ist ein Durchschnitt. Wie viele Aufträge ein einzelner Betrieb bekommt, zeigen die Zahlen nicht.\n\nAls Nächstes käme **„Absolute und komparative Kostenvorteile bestimmen“**: Warum kauft ein Land etwas im Ausland, obwohl es das selbst mit weniger Arbeit herstellen könnte?\n\n**Möchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "98c2d359-7fd1-5c1b-a250-5cca80afc5d4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "98c2d359-7fd1-5c1b-a250-5cca80afc5d4",
+      "expectedStateVersion": 11,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "98c2d359-7fd1-5c1b-a250-5cca80afc5d4",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 20.1
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Absolute und komparative Kostenvorteile bestimmen\n\nStarten wir mit einem Rätsel. Zwei Modellländer, Nordia und Suvia, stellen Stühle und Wolldecken her:\n\n| Arbeitsstunden je Stück | Nordia | Suvia |\n|---|---|---|\n| Stuhl | 4 | 12 |\n| Decke | 2 | 3 |\n\nNordia braucht für **beide** Güter weniger Arbeit als Suvia. Trotzdem kauft Nordia seine Decken in Suvia.\n\n**Was glaubst du: Warum könnte sich das für Nordia lohnen?** Eine erste Vermutung reicht. Ein Tipp zum Loslegen: Überlege, worauf Nordia verzichtet, wenn es selbst eine Decke webt.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst am Beispiel. Und falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "09e58ea8-1920-5600-bd2b-cc1f199d051f"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Wenn Nordia eine Decke selbst webt, braucht es 2 Stunden, in denen es auch einen halben Stuhl bauen könnte. Suvia verzichtet für eine Decke nur auf einen Viertelstuhl (3 von 12 Stunden), also sind Decken dort „billiger“, und Nordia kann sich besser auf Stühle konzentrieren.",
+   "coach": [
+    "**Das ist richtig, und der Kern sitzt.** Du hast nicht den Arbeitsaufwand verglichen, sondern das, worauf jedes Land verzichtet: Eine Decke kostet in Nordia einen halben Stuhl, in Suvia nur einen Viertelstuhl. Diese entgangene Menge heißt **Opportunitätskosten**. Suvia hat also bei Decken den **komparativen Kostenvorteil**, obwohl es dafür mehr Stunden braucht.\n\nJetzt wende das selbst auf einen neuen Fall an. Der Ökonom David Ricardo erklärte den Handel 1817 mit diesem Zahlenbeispiel. Es zeigt, wie viele Arbeitskräfte ein Jahr lang nötig sind, um eine bestimmte Menge Wein oder Tuch herzustellen. Jede dieser Mengen nennen wir eine Einheit.\n\n| Arbeitskräfte je Einheit | England | Portugal |\n|---|---|---|\n| Wein | 120 | 80 |\n| Tuch | 100 | 90 |\n\n**a)** Bestimme, welches Land bei welchem Gut den absoluten Kostenvorteil hat. Berechne dann für beide Länder die Opportunitätskosten einer Einheit Wein. Leite ab, worauf sich jedes Land im Modell spezialisiert.\n\n**b)** Die Länder tauschen eine Einheit Wein gegen eine Einheit Tuch. Berechne, wie viele Arbeitskräfte jedes Land dadurch gegenüber der eigenen Herstellung spart.\n\n**c)** Jemand sagt: „Portugal kauft Tuch in einem Land, das dafür mehr Arbeit braucht. Das ist Verschwendung, und nur England gewinnt.“ Finde den Denkfehler. Nenne danach zwei Annahmen, ohne die der Gewinn beider Länder nicht sicher ist, und erkläre jeweils den Grund.\n\n**d)** Jetzt rückwärts: Angenommen, England braucht für eine Einheit Tuch eine andere Zahl von Arbeitskräften. Die übrigen Daten bleiben gleich. Bei welcher Zahl gibt es kein Tauschverhältnis mehr, bei dem beide Länder gewinnen? Begründe.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel bleibt offen, ich habe es noch nicht als gemeistert gespeichert.\n\nWenn du später weitermachst und die Sitzung abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Absolute und komparative Kostenvorteile bestimmen\n\nEs geht um die Frage, warum sich Handel selbst dann lohnen kann, wenn ein Land alles mit weniger Arbeit herstellt.\n\nZwei Modellländer, Nordia und Suvia, stellen Stühle und Wolldecken her:\n\n| Arbeitsstunden je Stück | Nordia | Suvia |\n|---|---|---|\n| Stuhl | 4 | 12 |\n| Decke | 2 | 3 |\n\nNordia braucht für beide Güter weniger Arbeit als Suvia. **Trotzdem kauft Nordia seine Decken in Suvia. Warum könnte sich das lohnen?**\n\nSchreib einfach deine erste Idee, auch wenn sie noch unsicher ist. Ein möglicher Startpunkt: Worauf muss jedes Land verzichten, wenn es einen Stuhl mehr baut?\n\nWenn das Thema neu für dich ist, sag Bescheid. Dann erkläre ich es dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "09e58ea8-1920-5600-bd2b-cc1f199d051f"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Wenn Nordia einen Stuhl baut, kostet das 4 Stunden, in denen es auch 2 Decken machen könnte, während Suvia für einen Stuhl sogar auf 4 Decken verzichtet (12 : 3). Dann ist eine Decke in Suvia „billiger“, weil sie dort nur ¼ Stuhl kostet statt ½ Stuhl in Nordia, also sollte Nordia lieber Stühle bauen und die Decken eintauschen.",
+   "coach": [
+    "**Dein Gedanke stimmt.** Du hast nicht die Stunden verglichen, sondern das, worauf jedes Land verzichtet. Dieser Verzicht heißt **Opportunitätskosten**. Nordia hat bei Stühlen die niedrigeren (2 statt 4 Decken), Suvia bei Decken (¼ statt ½ Stuhl). Das nennt man den **komparativen Kostenvorteil**.\n\nProbier es jetzt selbst an einem neuen Fall:\n\n| Arbeitsstunden je Stück | Alvia | Borea |\n|---|---|---|\n| Tisch | 6 | 8 |\n| Lampe | 2 | 4 |\n\n1. Wer hat bei welchem Gut den **absoluten** und wer den **komparativen** Kostenvorteil? Worauf spezialisiert sich jedes Land im Modell?\n2. Bei welchen Tauschverhältnissen (Lampen je Tisch) gewinnen **beide** Länder? Wähle eines davon und rechne vor, was jedes Land gewinnt.\n3. Nenne zwei Annahmen, von denen dieser Gewinn abhängt, und erkläre jeweils, warum."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Absolut und komparativ**\n\nAbsolut: Alvia ist bei beiden Gütern im Vorteil, weil es weniger Stunden braucht (Tisch 6 < 8, Lampe 2 < 4).\n\nOpportunitätskosten:\n\n| | Alvia | Borea |\n|---|---|---|\n| 1 Tisch kostet | 6 : 2 = 3 Lampen | 8 : 4 = 2 Lampen |\n| 1 Lampe kostet | ⅓ Tisch | ½ Tisch |\n\nKomparativ: Borea hat den Vorteil bei Tischen (2 < 3 Lampen) und Alvia bei Lampen (⅓ < ½ Tisch). Also spezialisiert sich Borea auf Tische und Alvia auf Lampen.\n\n**2. Tauschverhältnis**\n\nBeide gewinnen, wenn 1 Tisch **zwischen 2 und 3 Lampen** kostet. Bei genau 2 oder 3 hätte ein Land nichts davon.\n\nIch wähle 1 Tisch = 2,5 Lampen:\n\n- **Borea** baut einen Tisch (8 Stunden) und bekommt dafür 2,5 Lampen. Selbst hätte es in der Zeit nur 2 Lampen geschafft, also **+0,5 Lampen**.\n- **Alvia** baut 2,5 Lampen (5 Stunden) und bekommt dafür einen Tisch. Selbst hätte der 6 Stunden gekostet, also **1 Stunde gespart**. In der Stunde kann es noch 0,5 Lampen herstellen.\n\nProbe: 2,5 liegt zwischen 2 und 3, und beide haben ein Plus.\n\n**3. Zwei Annahmen**\n\n- **Keine Transportkosten oder Zölle:** Der Vorteil ist klein (0,5 Lampen je Tisch). Wenn Transport oder Zoll mehr kosten, lohnt sich der Tausch für mindestens ein Land nicht mehr.\n- **Die Arbeitskräfte können problemlos das Gut wechseln:** In Alvia müssen Leute aus der Tischproduktion Lampen bauen, in Borea umgekehrt. Wenn sie das nicht können oder arbeitslos werden, wird weniger produziert und der Gewinn kann ganz wegfallen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst, alles stimmt.** Das Lernziel „Absolute und komparative Kostenvorteile bestimmen“ ist aus meiner Sicht erreicht und gespeichert.\n\n- **Vorteile:** Du hast sauber getrennt: Alvia ist bei beiden Gütern absolut im Vorteil, die Spezialisierung folgt aber aus den Opportunitätskosten.\n- **Tausch:** Der Bereich von 2 bis 3 Lampen stimmt, auch dass an den Grenzen jeweils ein Land leer ausgeht. Deine Rechnung zeigt den Gewinn beider Länder.\n- **Annahmen:** Beide sind passend begründet. Dass in Alvia die Leute von den Tischen zu den Lampen wechseln müssen und in Borea umgekehrt, hast du richtig erkannt.\n\nJetzt ist noch **1 Lernkarte** aus dieser Einheit fällig. Danach kannst du zum Beispiel die Prüfung „Arvia und Belmar verhandeln über Pumpen und Teppiche“ angehen, die gut an Produktionsdaten und Tauschverhältnisse anschließt, oder mit den Zöllen weitermachen.\n\n**Wollen wir mit der Lernkarte weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "7fb7dfc0-6745-5297-ac32-f8f9015a542b"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** aus dieser Einheit ist fällig. Übe sie direkt in der Kartenansicht und schreib mir „weiter“, wenn du fertig bist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "economics-q3",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Prüfung ist geladen, hier kommt die Aufgabe.\n\nDein aktives Lernziel: Arvia und Belmar verhandeln über Pumpen und Teppiche\n\nDas ist eine **Prüfung mit maximal 12 Punkten**. Bearbeite sie allein und gib **alle Teile A bis D zusammen in einer Abgabe** ab. Vorher gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Material: Produktion ohne Handel**\n\nDie Modellländer Arvia und Belmar stellen Pumpen und Teppiche in gleicher Qualität her. Arbeit ist der einzige Produktionsfaktor, der zählt. In jedem Land bleiben die Arbeitsstunden je Stück gleich, egal wie viel es herstellt. Noch gibt es keinen Handel.\n\n| je Woche | Arvia | Belmar |\n|---|---|---|\n| hergestellte Pumpen | 300 | 200 |\n| Arbeitsstunden für alle Pumpen | 3 000 | 2 400 |\n| hergestellte Teppiche | 1 000 | 600 |\n| Arbeitsstunden für alle Teppiche | 2 000 | 3 600 |\n\n**Material: Verhandlung**\n\nDie Länder wollen Pumpen gegen Teppiche tauschen. Drei Tauschverhältnisse sind im Gespräch: eine Pumpe gegen 1 Teppich, gegen 4 Teppiche oder gegen 6 Teppiche. Jedes Land kann beide Güter auch selbst herstellen. Es tauscht nur, wenn es dadurch besser dasteht. Transportkosten und Zölle gibt es nicht.\n\n**Material: Vorschlag eines Beraters**\n\n„Arvia soll jede Woche 60 Pumpen mehr herstellen und Belmar 60 Pumpen weniger. Arvia nimmt die nötige Arbeitszeit bei den Teppichen weg. Belmar setzt die frei gewordene Arbeitszeit bei den Teppichen ein. Ich habe verglichen, wie viele Arbeitsstunden eine Pumpe in den beiden Ländern braucht. Die Zahl der Pumpen bleibt gleich, und beide Länder zusammen haben danach mehr Teppiche.“\n\n**Material: ein Jahr später**\n\nDer Rat des Beraters wurde nicht befolgt. Beide Länder haben sich so spezialisiert, wie es das Modell beschreibt. Sie tauschen zu einem Verhältnis, das nach dem Modell beiden nützt. Belmar kann nun mehr verbrauchen als ohne Handel. Arvia kann aber nicht mehr so viele Pumpen und zugleich so viele Teppiche verbrauchen wie ohne Handel. Bekannt ist: In Arvia sind bei dem Gut, von dem es weniger herstellt, 1 000 Arbeitsstunden je Woche weggefallen. Bei dem anderen Gut sind nur 400 Arbeitsstunden je Woche dazugekommen. Transportkosten und Zölle gibt es weiterhin nicht.\n\n---\n\n**Aufgaben**\n\n**A.** Berechne für beide Länder die Arbeitsstunden je Pumpe und je Teppich und gib an, welches Land bei welchem Gut den absoluten Kostenvorteil hat. Berechne dann für beide Länder die Opportunitätskosten einer Pumpe. Begründe damit, welches Land bei welchem Gut den komparativen Kostenvorteil hat und worauf sich jedes Land im Modell spezialisiert.\n\n**B.** Beide Länder spezialisieren sich nach dem Modell. Bestimme, bei welchem der drei Tauschverhältnisse beide Länder gewinnen. Erkläre für jedes der beiden anderen Verhältnisse, welches Land den Tausch ablehnt und warum. Berechne außerdem für das passende Verhältnis, wie viele Teppiche jedes Land je getauschter Pumpe gegenüber der eigenen Herstellung gewinnt.\n\n**C.** Prüfe den Vorschlag des Beraters mit einer Rechnung. Gib an, um wie viele Teppiche je Woche sich die gemeinsame Menge beider Länder ändert und in welche Richtung. Erkläre, warum das so ist und welchen Denkfehler der Berater macht.\n\n**D.** Erschließe aus dem Material „ein Jahr später“, welche Annahme des Modells in Arvia nicht erfüllt ist. Zeige mit Rechnungen zu Produktion und Tausch, warum Arvia seine früheren Verbrauchsmengen nicht zugleich erreicht. Stell dir danach vor, diese Annahme wäre erfüllt, aber der Transport kostete je getauschter Pumpe so viel wie 4 Teppiche. Gib mit einer kurzen Begründung an, ob dann noch beide Länder gewinnen können."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fb7dfc0-6745-5297-ac32-f8f9015a542b"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7fb7dfc0-6745-5297-ac32-f8f9015a542b"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "09e58ea8-1920-5600-bd2b-cc1f199d051f"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Stunden, Kostenvorteile, Spezialisierung**\n\nStunden je Stück (Gesamtstunden : Menge):\n\n| | Arvia | Belmar |\n|---|---|---|\n| 1 Pumpe | 3 000 : 300 = 10 h | 2 400 : 200 = 12 h |\n| 1 Teppich | 2 000 : 1 000 = 2 h | 3 600 : 600 = 6 h |\n\nArvia hat bei **beiden** Gütern den absoluten Kostenvorteil.\n\nOpportunitätskosten einer Pumpe:\n- Arvia: 10 : 2 = 5 Teppiche\n- Belmar: 12 : 6 = 2 Teppiche\n\nBelmar hat den komparativen Vorteil bei Pumpen, weil es dafür weniger Teppiche aufgibt (2 < 5). Arvia hat ihn bei Teppichen, weil ein Teppich dort nur ⅕ Pumpe kostet, in Belmar ½ Pumpe. **Belmar spezialisiert sich auf Pumpen, Arvia auf Teppiche.**\n\n**B. Tauschverhältnis**\n\nBeide gewinnen nur, wenn eine Pumpe zwischen 2 und 5 Teppichen kostet. Also passt **1 Pumpe = 4 Teppiche**.\n- Bei 1 Teppich lehnt **Belmar** ab: Es gäbe eine Pumpe für 1 Teppich her, könnte mit derselben Arbeit aber selbst 2 Teppiche herstellen.\n- Bei 6 Teppichen lehnt **Arvia** ab: Es müsste 6 Teppiche für eine Pumpe zahlen, die es selbst für den Verzicht auf 5 Teppiche bauen kann.\n\nGewinn je getauschter Pumpe bei 1 : 4:\n- Belmar: 4 − 2 = **2 Teppiche**\n- Arvia: 5 − 4 = **1 Teppich**\n\n**C. Vorschlag des Beraters**\n\n- Arvia: 60 Pumpen mehr brauchen 60 · 10 = 600 h. Das sind 600 : 2 = **300 Teppiche weniger**.\n- Belmar: 60 Pumpen weniger machen 60 · 12 = 720 h frei. Das sind 720 : 6 = **120 Teppiche mehr**.\n\nZusammen: 120 − 300 = **180 Teppiche weniger je Woche**, bei gleicher Pumpenzahl.\n\nDer Grund: Die Pumpenproduktion wird in das Land verlegt, in dem eine Pumpe mehr Teppiche kostet (5 statt 2), also 60 · 3 = 180. Der Denkfehler: Der Berater vergleicht nur die Stunden je Pumpe, also den absoluten Vorteil (10 < 12). Entscheidend sind aber die Opportunitätskosten.\n\n**D. Ein Jahr später**\n\n*Produktion in Arvia:*\n- Pumpen: 1 000 h weniger = 100 Pumpen weniger, also noch **200 Pumpen**.\n- Teppiche: 400 h mehr = 200 Teppiche mehr, also **1 200 Teppiche**.\n\nVon den 1 000 freien Stunden werden 600 h nicht genutzt. Nicht erfüllt ist also die Annahme, dass die **Arbeitskräfte vollständig und problemlos in die andere Produktion wechseln** (Vollbeschäftigung). Ein Teil der Arbeit liegt brach, z. B. weil Leute aus dem Pumpenbau arbeitslos sind oder erst umlernen müssten.\n\n*Tausch:* Um wieder auf 300 Pumpen zu kommen, muss Arvia 100 Pumpen importieren. Das genaue Verhältnis ist nicht bekannt, es liegt aber zwischen 2 und 5, weil es nach dem Modell beiden nützt.\n- Beim Preis p bleiben 1 200 − 100 · p Teppiche.\n- Für mindestens 1 000 Teppiche müsste p höchstens 2 sein. Da p über 2 liegt, bleiben **weniger als 1 000 Teppiche**.\n- Beispiel p = 4: 1 200 − 400 = 800 Teppiche, also 200 weniger als früher.\n\n*Vergleich mit erfüllter Annahme:* Alle 1 000 h gingen in Teppiche, das wären 1 500 Teppiche. Nach dem Kauf von 100 Pumpen zu p = 4 blieben 1 100 Teppiche und 300 Pumpen, also mehr als früher.\n\n*Transportkosten von 4 Teppichen je Pumpe:* **Dann können nicht beide gewinnen.** Der gesamte Vorteil je Pumpe beträgt nur 5 − 2 = 3 Teppiche. Der Transport kostet mit 4 Teppichen mehr, es entsteht also je Pumpe ein Verlust von 1 Teppich, egal wer den Transport bezahlt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 12 von 12 Punkten: bestanden\n\nDie Prüfung ist aus meiner Sicht gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kostenvorteile | 3 / 3 | Stunden je Stück und Arvias absoluter Vorteil stimmen. Die Spezialisierung hast du sauber aus den Opportunitätskosten (5 gegen 2 Teppiche) abgeleitet. |\n| **B** Tauschverhältnis | 3 / 3 | 1 : 4 gewählt, beide Ablehnungen mit der eigenen Herstellung begründet, Gewinne von 2 und 1 Teppich richtig. |\n| **C** Berater | 3 / 3 | 180 Teppiche weniger, und du hast den Denkfehler benannt: Er vergleicht Stunden statt Opportunitätskosten. |\n| **D** Ein Jahr später | 3 / 3 | Ungenutzte Stunden als verletzte Annahme erkannt, den Verlust mit Produktion **und** Tausch belegt und die Transportfrage richtig entschieden. |\n\n**Zum Vergleich mit der Musterlösung:** Besonders wichtig war D. Dass 600 Stunden ungenutzt bleiben, beweist allein noch keinen Verlust. Erst der Tausch zeigt ihn: Für die 100 fehlenden Pumpen müsste Arvia **mehr als 200 Teppiche** abgeben, hat aber nur 200 zusätzliche. Genau diesen Schritt hast du über den Preis p gezeigt. Dein Weg ist gleichwertig, und der Vergleich mit erfüllter Annahme war eine gute Zugabe.\n\nAls Nächstes käme **„Outsourcing und Offshoring unterscheiden“**. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7fb7dfc0-6745-5297-ac32-f8f9015a542b",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "09e58ea8-1920-5600-bd2b-cc1f199d051f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "09e58ea8-1920-5600-bd2b-cc1f199d051f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 16.2
+   }
+  }
+ ]
+}

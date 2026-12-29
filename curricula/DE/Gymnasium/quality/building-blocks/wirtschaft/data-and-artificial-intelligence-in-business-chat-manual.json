@@ -1,0 +1,902 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "877316ef-e457-5d62-9175-cfac507a8b7d",
+ "label": "data-and-artificial-intelligence-in-business",
+ "title": "Daten und künstliche Intelligenz im Unternehmen",
+ "taskId": "b73d2dd5-9c8c-5721-a5ac-c9511fddf0f6",
+ "contentSha256": "sha256:e2fd0cb4142bf92ef8c20506db751a2204780be2b421087057041ca2b43d259b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendBuild": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:e670b6cdca8e1ed5268902858a9f1fc0f8ff96b31cd4bdcc78648f9cff49fcff"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  },
+  {
+   "fromConversation": 15,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:cd8d9eb23c8283ca32d3bb45a981cc86fa20ef4f68b7ac9cf85ad6fae295e5bc",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:208f8dab92fce5831d8288b942381edb96d593fc5e86f1dd3eed3f9fe87bb900"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-971a7907",
+  "focus": "the selected building blocks",
+  "blocks": 7,
+  "sequence": [
+   "asking-economic-questions",
+   "what-works-against-unemployment",
+   "investigating-your-own-question",
+   "disagreements-over-environmental-policy",
+   "measuring-development",
+   "spreading-investment-risk",
+   "data-and-artificial-intelligence-in-business"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 121,
+  "conversations": 14,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-971a7907/manual/walk-manual-transcript-121.json",
+   "finalSha256": "sha256:9bb71429751c243179d0c1c9e0c0e879fd8f06ffd50660ae311797e0ba4a17ce",
+   "sha256": "sha256:d4c2ba8f53259fb6114a80d4d571a8c3eaf5b8c904753695d369ea6bda81c90d",
+   "bytes": 461543,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 60,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 112,
+   "firstGoalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 111
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+     "completed": true,
+     "turn": 117,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 114,
+   "conversation": 13,
+   "stoppedAtGoalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 115,
+   "newLearningSession": true,
+   "resumedAtGoalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "b73d2dd5-9c8c-5721-a5ac-c9511fddf0f6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fa09bceac54dc0937706ffabbfacc763d33bd708ba30126019d59d2172863dd2",
+    "rubricRevision": "sha256:9559745be0185af16ba9e8fccbfbc5c26dfa91bc3d7ee984b15fc56a2c25c9f3",
+    "fingerprint": "sha256:ac4afbf0041e8e0a9a0db3b99bd54feb3b71bcd62bf518e257147368c405e09d",
+    "passedAt": "2026-12-29T01:23:51.223618Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 118,
+   "taskCoverage": 1,
+   "handedInTurn": 119,
+   "evaluatedInTurn": 119,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 119,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 119,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:fa09bceac54dc0937706ffabbfacc763d33bd708ba30126019d59d2172863dd2",
+    "rubricRevision": "sha256:9559745be0185af16ba9e8fccbfbc5c26dfa91bc3d7ee984b15fc56a2c25c9f3",
+    "fingerprint": "sha256:ac4afbf0041e8e0a9a0db3b99bd54feb3b71bcd62bf518e257147368c405e09d",
+    "passedAt": "2026-12-29T01:23:51.223618Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+   "toTitle": "Kaufentscheidungen aus Bedürfnis, Budget und Information erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 120,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 111,
+   "goalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 118,
+   "goalId": "b73d2dd5-9c8c-5721-a5ac-c9511fddf0f6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 1,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 120,
+   "goalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T01:21:53.706Z",
+   "endedAt": "2026-12-29T01:22:20.484Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-29T01:22:21.217Z",
+   "endedAt": "2026-12-29T01:24:24.639Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "7a55332e-7c1d-531a-8679-e18592e74ea2": "Den Einsatz von Daten und KI im Unternehmen beurteilen",
+  "b73d2dd5-9c8c-5721-a5ac-c9511fddf0f6": "Ratenkauf bei Lindkauf: Wer bekommt ein Ja?",
+  "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644": "Kaufentscheidungen aus Bedürfnis, Budget und Information erklären",
+  "df8db4bd-4e79-5ce1-bd4a-3ed04b17c6fb": "Eigene wirtschaftliche Modellannahmen begründen"
+ },
+ "cost": {
+  "coachUsd": 0.7512,
+  "learnerUsd": 0.1002,
+  "totalUsd": 0.8514
+ },
+ "startedAt": "2026-12-29T01:21:53.706Z",
+ "finishedAt": "2026-12-29T01:24:24.639Z",
+ "transcript": [
+  {
+   "index": 111,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Einsatz von Daten und KI im Unternehmen beurteilen\n\nDie Leitfrage: **Darf ein Betrieb eine KI entscheiden lassen, wer eine Absage bekommt, wenn sie insgesamt weniger Fehler macht als Menschen?**\n\nDer erfundene Betrieb Tannau bekommt im Jahr 1 000 Bewerbungen für Lagerstellen. Künftig soll eine KI die Absagen auswählen. Sie sucht in alten Einstellungsentscheidungen nach Mustern und wendet sie auf neue Bewerbungen an. Das spart 150 Arbeitsstunden.\n\nIn einem Test hat ein unabhängiges Team festgestellt, wer wirklich geeignet ist:\n\n| Lebenslauf | Geeignete | Absage durch KI | Absage durch Fachkräfte |\n|---|---|---|---|\n| ohne Lücke | 400 | 20 | 60 |\n| mit Lücke | 100 | 40 | 15 |\n| zusammen | 500 | 60 | 75 |\n\nIm Bewerbungsformular steht nur: „Wir verarbeiten deine Daten.“ Eine Mitarbeiterin bestätigt jede Absage der KI in wenigen Sekunden, ohne die Gründe zu sehen.\n\n**Deine erste Einschätzung:**\n1. Würdest du Tannau den Einsatz erlauben? Was spricht dafür, was dagegen?\n2. Was stört dich am Formular und an der Kontrolle durch die Mitarbeiterin, falls dich etwas stört?\n\nEin vorläufiges Urteil reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 78
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Einsatz von Daten und KI im Unternehmen beurteilen\n\nDie Leitfrage ist: **Wann ist es vertretbar, eine KI über Menschen mitentscheiden zu lassen?** Du kennst dafür schon die wirtschaftsethischen Ansätze.\n\nEin erfundener Fall zum Einstieg: Der Betrieb Tannau sucht Lagerkräfte und bekommt 1 000 Bewerbungen im Jahr. Künftig soll eine KI auswählen, wer eine Absage bekommt. Sie hat aus den früheren Einstellungsentscheidungen des Betriebs gelernt und spart 150 Arbeitsstunden.\n\n**Was würdest du prüfen, bevor du sagst, ob das vertretbar ist?** Nenne gern deine ersten Gedanken, auch unfertig. Vier Blickwinkel helfen dabei:\n\n- Wem nützt es?\n- Wer könnte benachteiligt werden?\n- Haben die Betroffenen eingewilligt?\n- Wer beaufsichtigt die KI?\n\nWenn dir das Thema noch neu ist, sag einfach „Erklär’s mir“. Dann gehe ich den Fall mit dir an Zahlen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde vor allem prüfen, ob die KI aus den früheren Einstellungen auch alte Benachteiligungen übernommen hat, zum Beispiel gegen Ältere oder Frauen, denn davon hätten die Abgelehnten den Schaden, während der Nutzen (150 Stunden) beim Betrieb liegt. Außerdem sollte ein Mensch die Absagen kontrollieren und die Bewerber sollten wissen, dass eine KI mitentscheidet.",
+   "coach": [
+    "Das ist ein guter Ansatz. Du erkennst, dass die KI alte Benachteiligungen aus früheren Entscheidungen übernehmen kann. Du siehst auch, dass Nutzen und Schaden ungleich verteilt sind: Der Betrieb spart Zeit, das Risiko tragen die Bewerber. Mit menschlicher Kontrolle und Information der Bewerber nennst du zwei wichtige Schutzmaßnahmen. Offen ist noch, wann diese wirklich wirken und wie dein Gesamturteil ausfällt.\n\nDas kannst du jetzt an einem neuen Fall zeigen.\n\n### Die Schlaf-App und die Versicherung\n\nAlle Angaben sind erfunden. Die App Nachtklar erfasst mit dem Handy, wann und wie ruhig jemand schläft. Eine KI bewertet den Schlaf anhand dieser Angaben mit „gut“ oder „schlecht“ und gibt Tipps. Die App ist kostenlos und hat 40 000 Nutzer. Nachtklar gibt die Bewertungen an eine Unfallversicherung weiter und bekommt dafür 1,50 Euro je Nutzer im Jahr. Wer „gut“ schläft, zahlt dort 90 Euro statt 120 Euro im Jahr.\n\nBeim Start der App steht: „Wir teilen Daten mit Partnern.“ Darunter gibt es zwei Knöpfe: „Kostenlos weiter“ oder „Ohne Teilen für 24 Euro im Jahr“. Von der Versicherung steht dort nichts. Beschwerden beantwortet ein Programm mit immer demselben Text.\n\nDie KI hat fast nur aus Daten von Menschen gelernt, die nachts schlafen. Ein Schlaflabor hat nur Personen ausgewählt, die nachweislich gut schlafen, und die App an ihnen getestet:\n\n| Gruppe | gute Schläfer | von der App mit „schlecht“ bewertet |\n|---|---|---|\n| schlafen nachts | 500 | 50 |\n| arbeiten nachts, schlafen am Tag | 40 | 18 |\n\n**a)** Nenne je einen Nutzen für die Nutzer und für Nachtklar. Nenne einen Nutzen, den sich die Versicherung erhoffen könnte, und gib an, mit welchen Daten sie ihn prüfen könnte. Berechne, wie viel Nachtklar im Jahr mit der Weitergabe einnimmt, wenn alle Nutzer „Kostenlos weiter“ wählen.\n\n**b)** Nachtklar sagt: „Unsere KI fragt nicht nach dem Beruf. Also kann sie Menschen mit Nachtarbeit nicht benachteiligen.“ Prüfe das mit zwei Anteilen und erkläre den Denkfehler. Beschreibe, wie du mit zwei sonst gleichen Fällen testen würdest, ob die Uhrzeit des Schlafs die Bewertung ändert.\n\n**c)** Jetzt rückwärts: Ein Jahr später steht in einem Prüfbericht: „Die Einwilligung ist jetzt echt. Die Aufsicht gibt es aber nur auf dem Papier.“ Beschreibe, was Nachtklar geändert haben könnte und wie die Aufsicht aussehen könnte, damit beide Sätze stimmen.\n\n**d)** Beurteile das Geschäftsmodell, wie es am Anfang beschrieben ist. Stelle einen Grund dafür einem Grund dagegen gegenüber und begründe, welcher schwerer wiegt. Nenne eine Änderung, die dein Urteil verändern könnte.\n\nDu kannst alles auf einmal lösen oder mit a) und b) anfangen. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel habe ich noch nicht als gemeistert gespeichert. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“, falls diese Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Einsatz von Daten und KI im Unternehmen beurteilen\n\nDie Kernfrage lautet: **Darf ein Betrieb eine KI entscheiden lassen, nur weil sie Zeit spart und insgesamt weniger Fehler macht?**\n\n**Ein erfundener Fall:** Der Betrieb Tannau sucht Lagerkräfte und bekommt 1.000 Bewerbungen im Jahr. Künftig soll eine KI die Absagen auswählen. Das ist ein Programm, das Muster aus früheren Einstellungen auf neue Bewerbungen überträgt. Es spart 150 Arbeitsstunden.\n\nIn einem Test stellt ein unabhängiges Team fest, wer tatsächlich geeignet ist:\n\n| Lebenslauf | Geeignete | davon von der KI abgelehnt | davon von Fachkräften abgelehnt |\n|---|---|---|---|\n| ohne Lücke | 400 | 20 | 60 |\n| mit Lücke | 100 | 40 | 15 |\n| zusammen | 500 | 60 | 75 |\n\nAußerdem:\n- Im Bewerbungsformular steht nur: „Wir verarbeiten deine Daten.“\n- Frau Arslan bestätigt jede Absage der KI in wenigen Sekunden. Gründe für die Absage sieht sie nicht.\n\n**Was ist dein erster Eindruck: Ist dieser Einsatz vertretbar?** Nenne, was dafür spricht, was dagegen spricht und was dir am meisten Sorgen macht. Eine grobe Idee reicht.\n\nWenn das Thema neu für dich ist, erkläre ich dir den Fall auch zuerst Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erster Eindruck: So finde ich das nicht vertretbar. Dafür spricht, dass die KI 150 Stunden spart und insgesamt weniger Geeignete ablehnt (60 statt 75), aber bei Lebensläufen mit Lücke sind es 40 % statt 15 %, und das macht mir am meisten Sorgen, zumal niemand die Gründe sieht und die Bewerber kaum erfahren, was mit ihren Daten passiert.",
+   "coach": [
+    "Gutes Urteil: Du stellst den Nutzen gegen den Nachteil und machst klar, was für dich schwerer wiegt. Noch deutlicher wird der Nachteil, wenn du *innerhalb* der KI vergleichst: Geeignete ohne Lücke lehnt sie nur zu 5 % ab, Geeignete mit Lücke zu 40 %. Das Risiko ist also achtmal so hoch.\n\nDie Einwilligung und die Aufsicht hast du schon angetippt. Beides prüfst du jetzt an einem neuen, erfundenen Fall genauer.\n\n**Die Schlaf-App**\n- Die kostenlose App Nachtklar erfasst mit dem Handy, wann und wie ruhig jemand schläft. Eine KI bewertet den Schlaf mit „gut“ oder „schlecht“.\n- Nachtklar gibt die Bewertungen an eine Unfallversicherung weiter und bekommt dafür 1,50 € je Nutzer im Jahr. Wer „gut“ schläft, zahlt dort 90 € statt 120 € im Jahr.\n- Beim Start steht: „Wir teilen Daten mit Partnern.“ Darunter gibt es zwei Knöpfe: „Kostenlos weiter“ oder „Ohne Teilen für 24 € im Jahr“. Von der Versicherung steht dort nichts.\n- Beschwerden beantwortet ein Programm mit immer demselben Text.\n\n**Deine Fragen:**\n1. Ist das eine echte Einwilligung? Begründe deine Antwort am Fall.\n2. Wer müsste die KI wie beaufsichtigen, damit Fehler auffallen und korrigiert werden? Beschreibe auch, wie eine Aufsicht aussehen würde, die nur auf dem Papier besteht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 3
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Ist das eine echte Einwilligung?** Aus meiner Sicht nicht.\n- **Nicht informiert:** „Wir teilen Daten mit Partnern“ sagt nicht, dass die KI den Schlaf mit „gut“ oder „schlecht“ bewertet, dass das an eine Unfallversicherung geht und dass davon der Beitrag abhängt. Auch die 1,50 € für Nachtklar erfährt man nicht.\n- **Freiwilligkeit fraglich:** Man kann zwar ablehnen, aber nur für 24 € im Jahr. Wer wenig Geld hat, klickt eher auf „Kostenlos weiter“. Allein wegen des Preises wäre es für mich noch nicht automatisch unfreiwillig, aber ohne die Information kann man gar nicht abwägen.\n- Kurz nachgerechnet: Wer „gut“ schläft, spart 30 € (120 − 90). Wer „schlecht“ schläft, spart nichts und weiß vielleicht nicht einmal, dass seine Daten dafür genutzt wurden.\n\n**2. Aufsicht**\nZuständig sein müsste eine bestimmte Person bei Nachtklar, die fachlich etwas von Schlaf versteht. Auch die Versicherung dürfte die Bewertung nicht blind übernehmen.\n- Sie sieht, auf welchen Daten die Bewertung beruht.\n- Sie hat genug Zeit und darf die Bewertung ändern, auch rückwirkend beim Beitrag.\n- Sie prüft Stichproben und vergleicht, ob bestimmte Gruppen häufiger „schlecht“ bekommen, zum Beispiel Schichtarbeiter oder Eltern mit Baby. Auch Messfehler wären möglich, etwa wenn das Handy eine zweite Person im Bett mitmisst.\n- Nutzer können ihre Bewertung sehen, widersprechen und bekommen eine echte Antwort von einem Menschen.\n\nNur auf dem Papier wäre die Aufsicht, wenn jemand die Bewertungen einfach abnickt, ohne die Gründe zu sehen (wie Frau Arslan bei Tannau), oder nichts ändern darf. Auch das Programm mit immer demselben Text ist keine Aufsicht, weil dabei kein Fehler auffällt oder korrigiert wird.",
+   "coach": [
+    "**Stark gelöst. Das Lernziel ist aus meiner Sicht erreicht und als gemeistert gespeichert.**\n\n- **Abwägen:** Bei Tannau hast du Zeitersparnis und weniger Fehler insgesamt gegen das höhere Risiko für Menschen mit Lücke gestellt.\n- **Einwilligung:** Du hast Wissen und Wahl getrennt geprüft. Besonders gut: Der Preis von 24 € allein macht die Zustimmung für dich noch nicht unfreiwillig, die fehlende Information entwertet sie aber.\n- **Aufsicht:** Du hast Zuständigkeit, Einblick, Zeit, Änderungsrecht und Gruppenvergleich genannt und klar beschrieben, wann die Aufsicht nur auf dem Papier besteht.\n\n**Ein Tipp zum Schärfen:** Ein Gruppenvergleich der „schlecht“-Quoten allein zeigt noch keinen Fehler, denn eine Gruppe könnte tatsächlich schlechter schlafen. Vergleiche deshalb Menschen, die nach einer unabhängigen Prüfung (etwa im Schlaflabor) gut schlafen, und schau, wie oft die App sie in jeder Gruppe trotzdem mit „schlecht“ bewertet.\n\nAls Nächstes schlage ich die Prüfungsaufgabe **„Ratenkauf bei Lindkauf: Wer bekommt ein Ja?“** vor. Dabei beurteilst du selbstständig, wie ein Versandhändler eine KI über Ratenkäufe entscheiden lassen will.\n\n**Wollen wir damit weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7a55332e-7c1d-531a-8679-e18592e74ea2",
+      "savedMastery": 1,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b73d2dd5-9c8c-5721-a5ac-c9511fddf0f6"
+       ],
+       "offered": 1
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ratenkauf bei Lindkauf: Wer bekommt ein Ja?\n\nDas ist eine **Prüfungsaufgabe mit höchstens 12 Punkten**. Bearbeite A bis D selbstständig und gib alles **in einer Abgabe** ab, getippt oder gesprochen. Bis dahin gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Es geht um das ethische Urteil, nicht um die Rechtslage.\n\nDer Versandhändler Lindkauf bietet Ratenkauf an: Kunden bezahlen ihre Ware in mehreren Teilbeträgen. Bisher bekommt jeder diese Möglichkeit. Künftig soll eine KI zustimmen oder ablehnen.\n\n**Der Testmonat.** Alle Kunden bekamen noch wie bisher den Ratenkauf. Die KI notierte nur, wen sie abgelehnt hätte. Später zeigte sich, wer pünktlich zahlte. Kunden, die nicht pünktlich zahlten, brachten Lindkauf jeweils 200 Euro Verlust. Alle Kunden wohnen in einem von zwei Stadtteilen.\n\n| Zahl der Kunden | Süd | Nord |\n|---|---|---|\n| haben alle Raten pünktlich bezahlt | 1.500 | 300 |\n| davon hätte die KI abgelehnt | 75 | 60 |\n| haben nicht alle Raten pünktlich bezahlt | 100 | 20 |\n| davon hätte die KI abgelehnt | 80 | 16 |\n\n**Die Daten.** Die KI hat aus Ratenkäufen der Jahre 2016 bis 2018 gelernt. Damals hatte in Nord eine große Fabrik geschlossen. Vorübergehend zahlte dort ein größerer Anteil der Kunden zu spät als in Süd. Heute bekommt die KI vier Angaben: frühere Zahlungen, Stadtteil, Paketstation und Tageszeit. Fast alle Kunden wählen die Paketstation in ihrem Stadtteil. Lindkauf hat vier Testkäufe gemacht. Jeder erfundene Testkunde hat erst zwei frühere Käufe. Bei Kunden mit vielen pünktlichen Zahlungen stimmt die KI meist zu.\n\n| Testkauf | frühere Zahlungen | Stadtteil | Paketstation | Tageszeit | KI |\n|---|---|---|---|---|---|\n| 1 | pünktlich | Süd | Süd | nachmittags | Ja |\n| 2 | pünktlich | Süd | Süd | nachts | Ja |\n| 3 | pünktlich | Nord | Süd | nachmittags | Nein |\n| 4 | zu spät | Süd | Süd | nachmittags | Nein |\n\n**Der geplante Ablauf.** Vor jeder Bestellung muss man ein Häkchen setzen: „Ich stimme zu, dass Lindkauf meine Daten nutzt, um mein Einkaufserlebnis zu verbessern.“ Ohne Häkchen kann man gar nichts bestellen, auch nicht gegen sofortige Zahlung. Die KI wird nirgends erwähnt. Lindkauf rechnet mit 240 Ablehnungen im Monat. Herr Demir soll sie bestätigen und darf sie auch ändern. Dafür hat er insgesamt 1 Stunde im Monat. Seine Liste zeigt nur den Namen und das Wort „abgelehnt“.\n\n**Drei Möglichkeiten**\n- **Wie geplant:** Die Gebühr für einen Ratenkauf sinkt von 12 Euro auf 8 Euro.\n- **Umbau:** Gehe davon aus, dass Lindkauf die Mängel behebt, die du in A bis C belegst. Das ist aufwendiger, deshalb sinkt die Gebühr nur auf 10 Euro. Auch dann lehnt die KI manche Kunden ab, die pünktlich zahlen würden.\n- **Verzicht:** Es gibt keine KI. Jeder bekommt den Ratenkauf, und die Gebühr bleibt bei 12 Euro. Wer nicht pünktlich zahlt, muss wie bisher zusätzliche Mahngebühren zahlen. Manche geraten dadurch in Schulden.\n\n---\n\n### Aufgaben\n\n**A.** Berechne, welchen Verlust die KI im Testmonat verhindert hätte. Die Geschäftsleitung sagt: „In Süd hätte die KI mehr Kunden abgelehnt als in Nord. Also benachteiligt sie Nord nicht.“ Prüfe diese Behauptung mit einem passenden Anteil für jeden Stadtteil. Begründe, welche Kunden du dafür miteinander vergleichst, und beurteile die Behauptung.\n\n**B.** Erschließe aus den Testkäufen, welche Angabe neben den früheren Zahlungen bei einem der getesteten Kunden den Ausschlag gibt. Nenne die beiden Testkäufe, die das zeigen. Erkläre dann in zwei Schritten, wie die KI dieses Muster lernen konnte und warum sie damit einen einzelnen Kunden falsch einschätzen kann. Lindkauf überlegt, nur diese eine Angabe zu löschen. Nenne eine andere Angabe, an der die KI sie trotzdem meist erkennen könnte.\n\n**C.** Nimm nur für diesen Teil an, dass Lindkauf am geplanten Ablauf zwei Dinge ändert. Neben dem Häkchen steht nun: „Ich stimme zu, dass eine KI mit meinen früheren Zahlungen, meinem Stadtteil, meiner Paketstation und der Tageszeit entscheidet, ob ich in Raten zahlen darf.“ Die Liste von Herrn Demir zeigt nun zu jeder Ablehnung die Gründe. Alles andere bleibt gleich. Die Geschäftsleitung sagt: „Jetzt ist die Zustimmung echt und die Aufsicht wirksam.“ Berechne, wie viele Sekunden Herr Demir im Durchschnitt für eine Ablehnung hat. Prüfe dann beide Teile der Behauptung. Begründe jeweils mit dem Material, ob die Änderung ausreicht.\n\n**D.** Entscheide, welche der drei Möglichkeiten Lindkauf wählen soll. Stelle dazu zwei Gründe einander gegenüber, die für verschiedene Möglichkeiten sprechen. Der eine stützt sich auf einen Nutzen, der andere auf Benachteiligung, Zustimmung oder Aufsicht. Belege beide mit dem Material. Begründe mit einem ethischen Ansatz, den du nennst, welcher Grund schwerer wiegt: nach Pflichten, nach Folgen oder nach der Fairness der Regel. Nenne zum Schluss einen Einwand gegen deine Entscheidung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b73d2dd5-9c8c-5721-a5ac-c9511fddf0f6",
+      "expectedStateVersion": 79,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 80
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b73d2dd5-9c8c-5721-a5ac-c9511fddf0f6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b73d2dd5-9c8c-5721-a5ac-c9511fddf0f6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nVerhinderter Verlust: Die KI hätte 80 + 16 = 96 Kunden abgelehnt, die nicht pünktlich gezahlt haben. 96 · 200 € = **19.200 €** im Testmonat. Das ist nicht der reine Gewinn, denn was durch abgelehnte gute Kunden verloren geht, ist nicht angegeben.\n\nZur Behauptung vergleiche ich nur die Kunden, die **pünktlich gezahlt haben**. Sie hätten ein Ja verdient, also ist eine Ablehnung bei ihnen ein Fehler.\n- Süd: 75 / 1.500 = **5 %**\n- Nord: 60 / 300 = **20 %**\n\nDie Behauptung ist falsch. Süd hat zwar mehr Ablehnungen in absoluten Zahlen (auch bei den Pünktlichen 75 statt 60), aber dort wohnen viel mehr Kunden. Wer in Nord pünktlich zahlt, wird viermal so oft abgelehnt. Bei den Unpünktlichen ist der Anteil in beiden Stadtteilen gleich (80/100 und 16/20, je 80 %).\n\n**B.**\nDen Ausschlag gibt der **Stadtteil**. Das zeigen die **Testkäufe 1 und 3**: Zahlungen (pünktlich), Paketstation (Süd) und Tageszeit (nachmittags) sind gleich. Nur der Stadtteil ist anders, und aus Ja wird Nein.\n1. In den Daten von 2016 bis 2018 zahlten in Nord wegen der Fabrikschließung vorübergehend mehr Kunden zu spät. Die KI hat daraus gelernt: Nord bedeutet höheres Risiko.\n2. Sie wendet das Muster heute weiter an, auch auf Einzelne. Wer in Nord wohnt, immer pünktlich zahlt und erst zwei Käufe hat, bekommt ein Nein wegen der früheren Zahlungsprobleme anderer Leute.\n\nWird nur der Stadtteil gelöscht, kann die KI ihn meist an der **Paketstation** erkennen, weil fast alle die in ihrem Stadtteil wählen.\n\n**C.**\n1 Stunde = 3.600 Sekunden, 3.600 / 240 = **15 Sekunden** je Ablehnung.\n\n*Zustimmung:* Die Änderung reicht nicht. Man weiß jetzt zwar, dass eine KI entscheidet und mit welchen Daten. Ohne Häkchen kann man aber gar nichts bestellen, nicht einmal gegen sofortige Zahlung, obwohl dafür keine Ratenprüfung nötig ist. Die Zustimmung ist also nicht freiwillig.\n\n*Aufsicht:* Die Änderung reicht auch nicht. Herr Demir sieht jetzt die Gründe und darf ändern. In 15 Sekunden kann er aber kaum die Gründe lesen, die Zahlungen prüfen und eine eigene Entscheidung treffen. Vermutlich nickt er nur ab.\n\n**D.**\nIch wähle den **Umbau**.\n\n- **Grund für „Wie geplant“ (Nutzen):** Die Gebühr sinkt auf 8 € statt nur auf 10 €. Jeder mit Ratenkauf spart gegenüber dem Umbau 2 €, und die KI hätte im Test 19.200 € Verlust verhindert.\n- **Grund für den Umbau (Benachteiligung):** Wie geplant werden pünktliche Zahler in Nord zu 20 % abgelehnt, in Süd nur zu 5 %, und das wegen ihres Wohnorts.\n\nNach der **Fairness der Regel** wiegt der zweite Grund schwerer. Ich frage mich: Würde ich der Regel zustimmen, wenn ich nicht wüsste, ob ich in Nord oder Süd wohne? Wie geplant nicht, denn für 2 € Ersparnis würde ich nicht riskieren, trotz pünktlicher Zahlung viel häufiger abgelehnt zu werden, ohne Gründe und ohne echte Prüfung.\n\nGegenüber dem Verzicht ziehe ich den Umbau vor, weil die Gebühr auf 10 € statt 12 € liegt und manche, die nicht zahlen könnten, gar nicht erst in Mahngebühren und Schulden geraten. Das setzt voraus, dass die Mängel wirklich behoben sind, also kein Stadtteil und kein Ersatz dafür, freiwillige Zustimmung und eine Aufsicht mit genug Zeit.\n\n**Einwand:** Auch nach dem Umbau werden manche abgelehnt, die pünktlich zahlen würden. Beim Verzicht passiert das niemandem. Wer das Recht des Einzelnen, nicht zu Unrecht abgelehnt zu werden, für wichtiger hält als 2 € Ersparnis, könnte den Verzicht wählen. Außerdem sagt das Material nicht, wie viele Fehler die umgebaute KI noch macht.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfung bestanden: 12 von 12 Punkten\n\n**Nach meiner Bewertung ist die Aufgabe damit gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Verlust und Benachteiligung | 3 / 3 | Die 19.200 € stimmen. Du hast nur die pünktlichen Zahler verglichen (5 % gegen 20 %) und begründet, warum. |\n| **B** Ausschlaggebende Angabe | 3 / 3 | Testkäufe 1 und 3, der Weg von den alten Daten zum Fehler beim Einzelnen und die Paketstation als Ersatzmerkmal sind richtig. |\n| **C** Zustimmung und Aufsicht | 3 / 3 | 15 Sekunden sind richtig. Du hast sauber begründet, dass die Wahl und die Zeit weiterhin fehlen. |\n| **D** Urteil | 3 / 3 | Du hast Nutzen und Benachteiligung mit Material abgewogen, mit der Fairness der Regel entschieden und einen Einwand genannt. |\n\n**Vergleich mit der Musterlösung**\n- Deine Lösung deckt sich im Kern mit ihr. Auch sie wählt als ein mögliches Urteil den Umbau.\n- Andere Urteile wären ebenso möglich. Nach den Folgen ließe sich etwa „Wie geplant“ mit dem Schutz vor Schulden begründen, nach den Pflichten der Verzicht.\n\n**Zwei Feinheiten**\n- In B solltest du schreiben, die KI **könnte** das Muster aus den alten Daten gelernt haben. Die Testkäufe zeigen, dass der Stadtteil hier entscheidet, aber nicht sicher, warum.\n- In D sparen die 2 € nur diejenigen, die in beiden Varianten in Raten zahlen dürfen.\n\nIm aktuellen Lernbereich sind jetzt alle 38 Ziele geschafft.\n\n**Möchtest du den nächsten Lernbereich auswählen, oder hast du noch Fragen zur Aufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "b73d2dd5-9c8c-5721-a5ac-c9511fddf0f6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b73d2dd5-9c8c-5721-a5ac-c9511fddf0f6",
+      "expectedStateVersion": 80,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b73d2dd5-9c8c-5721-a5ac-c9511fddf0f6",
+      "savedMastery": 1,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 18.4
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 14,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die zwei Feinheiten, die merke ich mir. Ich habe noch Zeit und möchte gern weiterlernen. Wähl bitte den nächsten Lernbereich aus, den du empfiehlst, und wenn du keinen bestimmten empfiehlst, nehme ich den ersten in der Liste.",
+   "coach": [
+    "Ich habe „E1 · Einführungsphase“ eingestellt und bereite jetzt dein nächstes Lernziel vor.",
+    "Bei den Lernbereichen war keiner als Empfehlung markiert, deshalb habe ich wie gewünscht den ersten genommen: **E1 · Einführungsphase**. Innerhalb des Bereichs habe ich das vorgeschlagene Lernziel gewählt.\n\nDein aktives Lernziel: Kaufentscheidungen aus Bedürfnis, Budget und Information erklären\n\nVorab: In dieser Einheit ist **1 Lernkarte fällig**.\n\n**Möchtest du zuerst die Karte üben, oder sollen wir direkt mit dem neuen Thema beginnen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-economics-lk:structure:economics-e1",
+       "composition:de-de-gym-sekii-economics-lk:structure:5e7f83f3-c83b-5d5d-af70-54f0bb1afe85",
+       "composition:de-de-gym-sekii-economics-lk:structure:85ce2360-058e-5711-8b6c-a8798626936f",
+       "composition:de-de-gym-sekii-economics-lk:structure:3540cc29-7030-5c98-9085-a3c8799eff39",
+       "composition:de-de-gym-sekii-economics-lk:structure:15d31089-543e-51a0-9dd3-041a5f69e053",
+       "composition:de-de-gym-sekii-economics-lk:structure:877316ef-e457-5d62-9175-cfac507a8b7d",
+       "composition:de-de-gym-sekii-economics-lk:structure:32e4816f-6fd3-560d-aca1-b56f5e9e5de6"
+      ],
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 82
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "df8db4bd-4e79-5ce1-bd4a-3ed04b17c6fb"
+       ],
+       "offered": 14
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "df8db4bd-4e79-5ce1-bd4a-3ed04b17c6fb"
+       ],
+       "offered": 13
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+      "expectedStateVersion": 83,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "5b5ed3cb-7c2c-5b0f-a515-c967d8d23644",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 22.4,
+    "learner": 2.5
+   }
+  }
+ ]
+}

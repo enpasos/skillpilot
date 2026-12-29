@@ -84,7 +84,7 @@ interface SourceCoverageAudit {
   evidencePolicy: {
     sourceBackedEvidenceKinds: Array<'provenance' | 'mapping'>
     surrogateEvidenceKinds: Array<'requires-closure'>
-    nonCoverageEvidenceKinds: Array<'override' | 'child-union' | 'requires-closure' | 'assessment-requires'>
+    nonCoverageEvidenceKinds: Array<'override' | 'child-union' | 'requires-closure' | 'course-block' | 'assessment-requires'>
   }
   curricula: CurriculumAudit[]
 }
@@ -408,7 +408,7 @@ function buildAudit(): SourceCoverageAudit {
     evidencePolicy: {
       sourceBackedEvidenceKinds: ['provenance', 'mapping'],
       surrogateEvidenceKinds: ['requires-closure'],
-      nonCoverageEvidenceKinds: ['override', 'child-union', 'requires-closure', 'assessment-requires'],
+      nonCoverageEvidenceKinds: ['override', 'child-union', 'requires-closure', 'course-block', 'assessment-requires'],
     },
     curricula,
   }

@@ -1,0 +1,785 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "999aa988-c5fa-50c1-83b5-0e8f329c4145",
+ "label": "when-the-government-sets-prices",
+ "title": "Wenn der Staat Preise festlegt",
+ "taskId": "c24589d9-c444-5b4d-9c44-17cef6d6f475",
+ "contentSha256": "sha256:af963cb1e632b30559196ca8f18c1ca8a766ea4554ce7f1584a744e20338e217",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 89 the backend offered 2dea7d3c-cbac-5246-b0b1-6463c8e6dad6 with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "how-much-power-sellers-have",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 191,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/autopilot/walk-autopilot-transcript-191.json",
+   "finalSha256": "sha256:0233e66bd5d6a60c6b80f3ff0550e22c6b3516a6ed5b20e9c8426af038566aa4",
+   "sha256": "sha256:6ab692b50bb2d96ed5bdf13e1dfad3bb682139888423da75b7e5928daeb08ffd",
+   "bytes": 704348,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 82,
+   "firstGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 89
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+     "completed": true,
+     "turn": 97,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 91,
+   "conversation": 14,
+   "stoppedAtGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 15,
+   "turn": 92,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c24589d9-c444-5b4d-9c44-17cef6d6f475",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3ba705abe5cdb5c08e59496f8d038a5ace6255dec57c6b29086ee12a7d37cb8c",
+    "rubricRevision": "sha256:5ed2360a33ad68718e8537c650233f66ca081655c83c67d8e5f71a0e1e7ce0bf",
+    "fingerprint": "sha256:1dbd0916d867cf2cc85c272de99abe1011a9a14d1ed4ce6c603aedd8288718b0",
+    "passedAt": "2026-12-28T21:57:36.884239Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 98,
+   "taskCoverage": 1,
+   "handedInTurn": 99,
+   "evaluatedInTurn": 99,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 99,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 99,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3ba705abe5cdb5c08e59496f8d038a5ace6255dec57c6b29086ee12a7d37cb8c",
+    "rubricRevision": "sha256:5ed2360a33ad68718e8537c650233f66ca081655c83c67d8e5f71a0e1e7ce0bf",
+    "fingerprint": "sha256:1dbd0916d867cf2cc85c272de99abe1011a9a14d1ed4ce6c603aedd8288718b0",
+    "passedAt": "2026-12-28T21:57:36.884239Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+   "toTitle": "Die Inselfähre und die neue Brücke",
+   "to": {
+    "block": "how-much-power-sellers-have",
+    "unitId": "43c3a93b-6e1f-5624-a5b3-5f5c0b7687e0"
+   },
+   "turn": 99,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 89,
+   "goalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 97,
+   "goalId": "c24589d9-c444-5b4d-9c44-17cef6d6f475",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 99,
+   "goalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:52:42.515Z",
+   "endedAt": "2026-12-28T21:55:25.751Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 15,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:55:26.419Z",
+   "endedAt": "2026-12-28T21:57:44.892Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6": "Staatliche Preiseingriffe darstellen und beurteilen",
+  "c24589d9-c444-5b4d-9c44-17cef6d6f475": "Konzertkarten in Modellhausen: Der Stadtrat berät",
+  "f41db3fe-e59f-58d4-bd7e-82ebb9241f79": "Die Inselfähre und die neue Brücke",
+  "1826fe19-4d06-5183-9b41-9121ae1cc219": "Marktversagen durch monopolistische Marktmacht erklären"
+ },
+ "cost": {
+  "coachUsd": 0.5186,
+  "learnerUsd": 0.1337,
+  "totalUsd": 0.6523
+ },
+ "startedAt": "2026-12-28T21:52:42.515Z",
+ "finishedAt": "2026-12-28T21:57:44.892Z",
+ "transcript": [
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Marktversagen durch monopolistische Marktmacht erklären\n\nDie Frage dahinter: **Warum kann es sich für einen Anbieter lohnen, weniger zu verkaufen, und wem schadet das?**\n\nNele verkauft als Einzige Kaffee am Badesee, denn die Gemeinde lässt keine anderen Stände zu. Jeder Becher kostet sie zusätzlich 1 € (ihr Arbeitslohn ist eingerechnet), weitere Kosten gibt es im Modell nicht. Alle Gäste zahlen denselben Preis.\n\n| Preis je Becher | Becher am Tag |\n|---|---|\n| 1 € | 160 |\n| 2 € | 120 |\n| 3 € | 80 |\n| 4 € | 40 |\n\n**Probier es zuerst selbst, eine erste Idee genügt:**\n\n1. Welchen dieser vier Preise wird Nele wählen, wenn sie möglichst viel Gewinn machen will? Zeig kurz deine Rechnung.\n2. Was geht dabei im Vergleich zu einem Preis von 1 € verloren, und für wen?\n\nWenn dir das Thema noch neu ist oder du hängst, sag einfach „Erklär es mir“, dann gehen wir das Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1826fe19-4d06-5183-9b41-9121ae1cc219",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Staatliche Preiseingriffe darstellen und beurteilen\n\nEben ging es darum, was ein Anbieter mit Marktmacht verlangt. Jetzt greift der Staat selbst beim Preis ein. Die Frage: **Wenn eine Stadt die Mieten deckelt, wem hilft das wirklich?**\n\nIn Modellstadt vermieten viele Eigentümer gleich gute Wohnungen für 800 € im Monat. Damit Wohnen bezahlbar wird, erlaubt die Stadt nun höchstens 600 €. Die Zahlen sind erfunden.\n\n| Miete | gesuchte Wohnungen | angeboten im ersten Jahr | angeboten nach Jahren |\n|---|---|---|---|\n| 600 € | 1.200 | 950 | 800 |\n| 800 € | 1.000 | 1.000 | 1.000 |\n| 1.000 € | 800 | 1.050 | 1.200 |\n\nDazwischen ändern sich die Mengen gleichmäßig.\n\n**Deine erste Einschätzung:**\n1. Wie viele Wohnungen werden bei 600 € im ersten Jahr und nach Jahren vermietet, und wie viele Gesuche gehen leer aus?\n2. Wer gewinnt durch die Obergrenze, und wer verliert?\n\nWenn du magst, skizziere dazu das Diagramm: waagerecht die Zahl der Wohnungen, senkrecht die Miete. Wenn dir das Thema neu ist, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+      "expectedStateVersion": 52,
+      "redirect": true,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 53
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Vermietete Wohnungen bei 600 €**\n\nVermietet wird nur so viel, wie angeboten wird, auch wenn mehr gesucht wird.\n\n- Erstes Jahr: **950** vermietet, 1.200 − 950 = **250** Gesuche gehen leer aus.\n- Nach Jahren: **800** vermietet, 1.200 − 800 = **400** Gesuche gehen leer aus.\n\n**2. Gewinner und Verlierer**\n\n- **Gewinner** sind die Mieter, die eine Wohnung bekommen. Sie zahlen 200 € weniger im Monat.\n- **Verlierer** sind die Vermieter, weil sie 200 € weniger je Wohnung bekommen und manche deshalb nicht mehr vermieten.\n- Verlierer sind auch die Suchenden, die bei 800 € eine Wohnung bekommen hätten und jetzt keine mehr finden. Gegenüber vorher sind es im ersten Jahr 50 Wohnungen weniger (1.000 − 950), nach Jahren 200 weniger (1.000 − 800).\n\nDie Obergrenze hilft also vor allem denen, die schon eine Wohnung haben oder eine ergattern. Wer neu sucht, hat es schwerer, und das wird mit der Zeit schlimmer.",
+   "coach": [
+    "Alles richtig. Du hast gesehen, dass die kürzere Seite die Menge bestimmt und dass sich die Lücke mit der Zeit vergrößert.\n\nJetzt der umgekehrte Eingriff, ein **Mindestpreis**.\n\n### Ein Mindestlohn für die Lager\n\nIm Modellland gibt es viele Lager und viele Menschen, die dort arbeiten wollen. Der Lohn ist der Preis der Arbeit. Die Betriebe fragen Arbeit nach, und die Arbeitskräfte bieten sie an. Alle arbeiten gleich viele Stunden. Die Zahlen sind erfunden.\n\n| Lohn je Stunde | gesuchte Arbeitskräfte | Menschen, die arbeiten wollen |\n|---|---|---|\n| 10 € | 1.100 | 900 |\n| 12 € | 1.000 | 1.000 |\n| 14 € | 900 | 1.100 |\n\nDazwischen ändern sich die Zahlen gleichmäßig. Nun gilt ein Mindestlohn von 14 €. Er ist ein Mindestpreis für Arbeit. Die Betriebe müssen die Arbeitszeit in Listen aufschreiben. In manchen Betrieben gibt es einen Betriebsrat. Die Beschäftigten wählen ihn. Wo kein Gesetz und kein Tarifvertrag Beginn und Ende der täglichen Arbeitszeit festlegen, bestimmt der Betriebsrat dabei mit. Ein Tarifvertrag ist eine Vereinbarung über Arbeitsbedingungen zwischen einer Gewerkschaft und der Arbeitgeberseite. Der Betriebsrat wacht auch darüber, dass Gesetze zum Schutz der Beschäftigten eingehalten werden, und darf dafür die Listen ansehen.\n\n**a)** Zeichne den Markt mit dem Mindestlohn auf Papier. Beschreibe die Achsen mit Einheit, je zwei Punkte beider Linien, den Schnittpunkt, die Linie des Mindestlohns und die Lücke. Erkläre dann, was ein Mindestlohn von 10 € ändern würde.\n\n**b)** Berechne, wie viel Lohn alle Beschäftigten zusammen in einer Stunde bekommen, vor und nach der Einführung. Nenne, wer gewinnt und wer verliert. Alle verbleibenden Stellen behalten Menschen, die schon vorher dort gearbeitet haben. Wer durch den Mindestlohn seine Stelle verliert, bekommt vom Staat 600 € im Monat. Wer nur neu sucht, bekommt nichts. Berechne, was der Staat dafür im Monat ausgibt.\n\n**c)** Jetzt rückwärts: Hilal arbeitet an einem Tag 8 Stunden im Lager und bekommt dafür 98 €. In der Liste stehen so viele Stunden, dass der Lohn genau zu 14 € je Stunde passt. Erschließe, was mit der Liste nicht stimmt, und berechne Hilals wirklichen Stundenlohn. In Hilals Betrieb gibt es einen Betriebsrat. Erkläre, unter welcher Bedingung er bei Beginn und Ende der täglichen Arbeitszeit mitentscheidet und was er in Hilals Fall kontrolliert.\n\n**d)** Jemand sagt: „Für 14 € wollen 1.100 Menschen arbeiten. Also hilft der Mindestlohn 1.100 Menschen.“ Erkläre den Denkfehler. Beurteile danach, wie gut der Mindestlohn sein Ziel erreicht, dass Menschen mit niedrigem Lohn mehr verdienen. Nenne einen Grund dafür, einen Grund dagegen und eine Bedingung der Durchsetzung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 14,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Heute hast du das Lernziel zur monopolistischen Marktmacht gemeistert, das ist gespeichert.\n\nOffen sind noch die **Staatlichen Preiseingriffe**, bei denen du gut angefangen hast, und die Prüfung **„Die Inselfähre und die neue Brücke“**.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 15,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Staatliche Preiseingriffe darstellen und beurteilen\n\nDie Frage dahinter: **Wem hilft es wirklich, wenn der Staat einen Preis festlegt?**\n\nEin Beispiel mit erfundenen Zahlen: In Modellstadt gibt es viele Vermieter und gleich gute Wohnungen. Die Miete liegt bei 800 € im Monat. Damit Wohnen bezahlbar wird, erlaubt die Stadt nun höchstens 600 €.\n\n| Miete | gesuchte Wohnungen | angebotene Wohnungen (nach einigen Jahren) |\n|---|---|---|\n| 600 € | 1.200 | 800 |\n| 800 € | 1.000 | 1.000 |\n\n**Was vermutest du:** Wie viele Wohnungen werden nach einigen Jahren bei 600 € vermietet, und wem nützt oder schadet die Grenze?\n\nEine erste Idee reicht, sie muss nicht perfekt sein. Wenn dir das Thema neu ist, sag einfach „erklär's mir“, dann gehen wir es zusammen Schritt für Schritt durch. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, dass nach einigen Jahren nur noch 800 Wohnungen vermietet werden, weil man nur mieten kann, was auch angeboten wird, obwohl 1.200 gesucht werden (also fehlen 400). Wer eine Wohnung für 600 € bekommt, spart 200 € im Monat, aber Suchende ohne Wohnung und die Vermieter haben eher das Nachsehen.",
+   "coach": [
+    "**Genau richtig.** Bei 600 € werden 1.200 Wohnungen gesucht, aber nur 800 vermietet. Es fehlen also 400. Du hast auch gut getrennt: Wer eine Wohnung bekommt, gewinnt, während Suchende und Vermieter eher verlieren.\n\nEine Ergänzung: Vorher kamen 1.000 Mietverträge zustande, jetzt nur noch 800. Damit fallen Verträge weg, von denen beide Seiten etwas gehabt hätten. Im Modell sinkt deshalb die Gesamtwohlfahrt.\n\n**Jetzt andersherum: ein Mindestlohn für die Lager**\n\nIm Modellland gibt es viele Lager und viele Menschen, die dort arbeiten wollen. Der Lohn ist der Preis der Arbeit. Die Betriebe fragen Arbeit nach, und die Arbeitskräfte bieten sie an. Alle arbeiten gleich viele Stunden. Die Zahlen sind erfunden.\n\n| Lohn je Stunde | gesuchte Arbeitskräfte | Menschen, die arbeiten wollen |\n|---|---|---|\n| 10 € | 1.100 | 900 |\n| 12 € | 1.000 | 1.000 |\n| 14 € | 900 | 1.100 |\n\nDazwischen ändern sich die Zahlen gleichmäßig. Nun gilt ein **Mindestlohn von 14 Euro**. Er ist ein Mindestpreis für Arbeit.\n\n**a)** Zeichne den Markt mit dem Mindestlohn auf Papier. Beschreibe die Achsen mit Einheit, je zwei Punkte beider Linien, den Schnittpunkt, die Linie des Mindestlohns und die Lücke. Erkläre dann, was ein Mindestlohn von 10 Euro ändern würde.\n\nAm besten schickst du ein Foto deiner Zeichnung mit, dazu deine kurze Erklärung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Foto kann ich gerade nicht schicken, deshalb beschreibe ich meine Zeichnung.\n\n**Achsen:** waagerecht die Anzahl der Arbeitskräfte, senkrecht der Lohn in € je Stunde.\n\n**Linien:**\n- Nachfrage (Betriebe), fallend: durch (1.100 | 10 €) und (900 | 14 €)\n- Angebot (Arbeitskräfte), steigend: durch (900 | 10 €) und (1.100 | 14 €)\n\n**Schnittpunkt:** bei 12 € und 1.000 Arbeitskräften.\n\n**Mindestlohn:** eine waagerechte Linie bei 14 €, also über dem Gleichgewicht.\n\n**Lücke:** Auf der 14-€-Linie liegt sie zwischen 900 (gesucht) und 1.100 (wollen arbeiten). 1.100 − 900 = 200 Menschen finden keine Stelle. Beschäftigt sind nur 900, also 100 weniger als vorher. Die übrigen 100 der Lücke sind Leute, die erst wegen des höheren Lohns arbeiten wollen.\n\n**Mindestlohn von 10 €:** Er würde nichts ändern, weil er unter dem Gleichgewichtslohn von 12 € liegt. Verboten sind nur Löhne unter 10 €, und 12 € sind erlaubt. Es bleibt also bei 12 € und 1.000 Beschäftigten, ohne Lücke.",
+   "coach": [
+    "**Alles richtig.** Beide Linien, der Schnittpunkt und die Lage des Mindestlohns stimmen. Besonders gut ist, dass du die Lücke von 200 zerlegt hast: 100 verlieren ihre Stelle, und 100 suchen neu. Auch beim Mindestlohn von 10 € hast du richtig begründet, warum er nicht bindet.\n\n**b)** Es gelten weiter die Zahlen von oben und der Mindestlohn von **14 €**.\n\n1. Berechne, wie viel Lohn alle Beschäftigten zusammen in einer Stunde bekommen, vor und nach der Einführung.\n2. Nenne, wer gewinnt und wer verliert. Alle verbleibenden Stellen behalten Menschen, die schon vorher dort gearbeitet haben.\n3. Wer durch den Mindestlohn seine Stelle verliert, bekommt vom Staat 600 € im Monat. Wer nur neu sucht, bekommt nichts. Berechne, was der Staat dafür im Monat ausgibt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 5.2
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Lohnsumme je Stunde**\n- Vorher: 1.000 × 12 € = 12.000 €\n- Nachher: 900 × 14 € = 12.600 €\n\nZusammen sind das 600 € mehr je Stunde.\nProbe: Die 900 bekommen je 2 € mehr (+1.800 €), bei den 100 Entlassenen fallen je 12 € weg (−1.200 €). Das ergibt +600 €.\n\n**2. Gewinner und Verlierer**\n- **Gewinner:** die 900, die ihre Stelle behalten, weil sie 2 € je Stunde mehr bekommen.\n- **Verlierer:** die 100, die ihre Stelle verlieren und damit 12 € je Stunde Lohn. Auch die Betriebe verlieren, weil sie für die 900 Leute 1.800 € je Stunde mehr zahlen und mit 100 Leuten weniger auch weniger herstellen können.\n- Die 100 neu Suchenden finden keine Stelle. Gegenüber vorher verlieren sie kein Einkommen, gewinnen aber auch nichts.\n\nDie höhere Lohnsumme heißt also nicht, dass es allen Arbeitskräften besser geht.\n\n**3. Ausgaben des Staates**\nNur die 100, die ihre Stelle verlieren, bekommen Geld: 100 × 600 € = **60.000 € im Monat**.",
+   "coach": [
+    "**Alle drei Teile stimmen**, und deine Probe ist eine gute Kontrolle. Wichtig ist auch dein Schluss: Die Lohnsumme steigt, aber nicht allen Arbeitskräften geht es besser.\n\nJetzt geht es darum, ob die Regel auch eingehalten wird und wie gut sie ihr Ziel erreicht.\n\nDie Betriebe müssen die Arbeitszeit in Listen aufschreiben. In manchen Betrieben gibt es einen Betriebsrat. Die Beschäftigten wählen ihn. Wo kein Gesetz und kein Tarifvertrag Beginn und Ende der täglichen Arbeitszeit festlegen, bestimmt der Betriebsrat dabei mit. Ein Tarifvertrag ist eine Vereinbarung über Arbeitsbedingungen zwischen einer Gewerkschaft und der Arbeitgeberseite. Der Betriebsrat wacht auch darüber, dass Gesetze zum Schutz der Beschäftigten eingehalten werden, und darf dafür die Listen ansehen.\n\n**c)** Jetzt rückwärts: Hilal arbeitet an einem Tag 8 Stunden im Lager und bekommt dafür 98 Euro. In der Liste stehen so viele Stunden, dass der Lohn genau zu 14 Euro je Stunde passt. Erschließe, was mit der Liste nicht stimmt, und berechne Hilals wirklichen Stundenlohn. In Hilals Betrieb gibt es einen Betriebsrat. Erkläre, unter welcher Bedingung er bei Beginn und Ende der täglichen Arbeitszeit mitentscheidet und was er in Hilals Fall kontrolliert.\n\n**d)** Jemand sagt: „Für 14 Euro wollen 1.100 Menschen arbeiten. Also hilft der Mindestlohn 1.100 Menschen.“ Erkläre den Denkfehler. Beurteile danach, wie gut der Mindestlohn sein Ziel erreicht, dass Menschen mit niedrigem Lohn mehr verdienen. Nenne einen Grund dafür, einen Grund dagegen und eine Bedingung der Durchsetzung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 15,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**c) Was stimmt mit der Liste nicht?**\n\n- Stunden laut Liste: 98 € : 14 €/h = 7 Stunden\n- Wirklich gearbeitet: 8 Stunden. In der Liste fehlt also 1 Stunde.\n- Wirklicher Stundenlohn: 98 € : 8 h = **12,25 €**\n\nDas sind 1,75 € weniger als der Mindestlohn. Eigentlich müsste Hilal 8 × 14 € = 112 € bekommen, es fehlen also 14 €. Auf dem Papier sieht alles richtig aus, aber der Mindestlohn wird umgangen.\n\n**Betriebsrat:** Bei Beginn und Ende der täglichen Arbeitszeit entscheidet er nur mit, wenn das nicht schon durch ein Gesetz oder einen Tarifvertrag festgelegt ist. In Hilals Fall wacht er darüber, dass das Mindestlohngesetz eingehalten wird. Dafür darf er die Listen ansehen und kann sie damit vergleichen, wann Hilal wirklich angefangen und aufgehört hat. Die Liste allein reicht nicht, er müsste also zum Beispiel Hilal fragen oder Schichtpläne prüfen.\n\n**d) Denkfehler:** Die 1.100 sind nur die Menschen, die für 14 € arbeiten *wollen*. Eingestellt werden aber nur 900, weil die Betriebe nicht mehr Arbeitskräfte nachfragen. Mehr Lohn bekommen also höchstens diese 900. Von den anderen 200 haben 100 ihre Stelle verloren und 100 suchen vergeblich.\n\n**Urteil:** Der Mindestlohn erreicht sein Ziel nur teilweise.\n\n- **Dafür:** 900 Menschen verdienen 14 € statt 12 € je Stunde, und die Lohnsumme steigt um 600 € je Stunde.\n- **Dagegen:** 100 Menschen verlieren ihre Stelle und damit ihren ganzen Lohn. Für sie bewirkt er das Gegenteil.\n- **Bedingung der Durchsetzung:** Die Arbeitszeiten müssen ehrlich und vollständig aufgeschrieben und auch kontrolliert werden, sonst passiert so etwas wie bei Hilal.\n\nIch finde ihn trotzdem eher sinnvoll, wenn es wichtiger ist, dass die große Mehrheit mehr verdient, und die 100 aufgefangen werden. Das ist aber eine Wertung, und das Ergebnis gilt nur für dieses Modell mit erfundenen Zahlen.",
+   "coach": [
+    "**Auch c) und d) sind richtig.** Du hast aus dem Betrag auf die fehlende Stunde geschlossen. Dein Urteil nennt beide Seiten und trennt die Wertung von dem, was aus dem Modell folgt.\n\nEin Fall fehlt noch: Bisher gab es viele Anbieter. Was ist, wenn es **nur eine** gibt?\n\n**Neue Aufgabe (erfundene Zahlen):** In einem Dorf vermietet nur Frau Berg Garagen, und zwar genau 10 Stück. Sie verlangt von allen denselben Preis und kann zwischen zwei Monatsmieten wählen:\n\n| Monatsmiete | Haushalte, die eine Garage mieten wollen |\n|---|---|\n| 80 € | 8 |\n| 60 € | 10 |\n\nJede vermietete Garage kostet sie 20 € im Monat.\n\n1. Welche Miete wählt Frau Berg ohne staatliche Vorgabe? Rechne nach.\n2. Nun erlaubt die Gemeinde höchstens 60 €. Was passiert mit der Zahl der vermieteten Garagen und mit der Gesamtwohlfahrt?\n3. Erkläre, warum die Höchstmiete hier anders wirkt als bei den Wohnungen in Modellstadt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 8
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 15,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**1. Ohne Vorgabe** (Gewinn = Zahl der Garagen × (Miete − 20 € Kosten)):\n- Bei 80 €: 8 × 60 € = 480 €\n- Bei 60 €: 10 × 40 € = 400 €\n\nFrau Berg wählt **80 €** und vermietet nur 8 Garagen, 2 bleiben leer. Die zwei zusätzlichen Mieter bei 60 € würden zwar 2 × 40 € = 80 € bringen, aber bei den anderen 8 müsste sie je 20 € nachlassen, also 160 €.\n\n**2. Mit Höchstmiete 60 €:** 80 € darf sie nicht mehr verlangen. Bei 60 € lohnt sich das Vermieten weiterhin, also vermietet sie **10 statt 8 Garagen**.\n\nDie **Gesamtwohlfahrt steigt**. Die zwei neuen Mieter würden mindestens 60 € zahlen (aber keine 80 €), und die Garage kostet nur 20 €. Jede bringt also mindestens 40 € Vorteil, zusammen mindestens 80 €.\n\nZur Probe die Verteilung: Die 8 bisherigen Mieter sparen 160 €, Frau Berg verliert 480 € − 400 € = 80 €. Unterm Strich sind das +80 €, dazu kommt noch, was den zwei neuen die Garage über 60 € hinaus wert ist.\n\n**3. Warum anders als in Modellstadt?**\nIn Modellstadt gibt es viele Vermieter, und keiner kann den Preis selbst bestimmen. Die Grenze drückt die Miete unter das Gleichgewicht, dadurch wird weniger angeboten (800 statt 1.000) und es entsteht eine Lücke.\n\nFrau Berg ist die einzige Anbieterin. Sie hält die Menge absichtlich knapp, um einen höheren Preis zu bekommen. Mit der Grenze bringt das nichts mehr, deshalb vermietet sie mehr. Alle 10 Nachfrager bekommen eine Garage, es gibt also keine Lücke.\n\nIch vermute, das klappt aber nur, wenn die Grenze nicht zu niedrig ist. Läge sie unter 20 €, würde sie gar nicht mehr vermieten.",
+   "coach": [
+    "**Sehr gut gelöst.** Du hast richtig gerechnet, warum Frau Berg die Menge knapp hält, und erklärt, warum die Höchstmiete hier die Gesamtwohlfahrt erhöht. Auch deine Vermutung stimmt: Läge die Grenze unter ihren Kosten von 20 €, würde sie nicht mehr vermieten.\n\nDamit ist **„Staatliche Preiseingriffe darstellen und beurteilen“** aus meiner Sicht gemeistert und gespeichert. Du hast den Markt beschrieben, die Folgen für Mengen, Verteilung und Staatskasse abgeleitet, mit Blick auf die Durchsetzung geurteilt und den Fall mit nur einer Anbieterin erklärt.\n\nAls Nächstes wäre die Prüfungsaufgabe **„Konzertkarten in Modellhausen: Der Stadtrat berät“** dran (12 Punkte). Du bearbeitest sie allein und gibst einmal alles zusammen ab. Auch eine Zeichnung auf Papier gehört dazu, die du beschreibst.\n\nWollen wir damit weitermachen, oder hast du erst noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6",
+      "savedMastery": 1,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c24589d9-c444-5b4d-9c44-17cef6d6f475",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "c24589d9-c444-5b4d-9c44-17cef6d6f475",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 98,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konzertkarten in Modellhausen: Der Stadtrat berät\n\nDas ist eine Prüfungsaufgabe mit **höchstens 12 Punkten**. Bearbeite alle Teile allein und schick mir am Ende alles zusammen.\n\n---\n\nAlle Angaben sind erfundene Modelldaten und gelten für einen Monat.\n\n### Material: Karten in Modellhausen\n\nIm städtischen Saal geben viele kleine Veranstalter gleich gute Konzerte. Keiner von ihnen kann den Preis allein bestimmen. Jede Karte steht für einen Besuch.\n\n| Preis in Euro je Karte | nachgefragte Karten | angebotene Karten |\n|---|---|---|\n| 5 | 4.000 | 0 |\n| 20 | 2.500 | 1.500 |\n| 25 | 2.000 | 2.000 |\n| 45 | 0 | 4.000 |\n\nDazwischen ändern sich die Mengen gleichmäßig. Die Nachfrage kommt von zwei Gruppen:\n\n| Preis in Euro je Karte | junge Leute | Übrige |\n|---|---|---|\n| 25 | 1.000 | 1.000 |\n| 20 | 1.400 | 1.100 |\n\nBisher gilt der Gleichgewichtspreis. Der Stadtrat plant einen Höchstpreis von 20 Euro. Sein Ziel: Die Zahl der Konzertbesuche junger Leute soll steigen.\n\n### Material: Karten in Modelltal\n\nIm weit entfernten Modelltal gilt schon ein Höchstpreis von 20 Euro. Vorher kostete jede Karte 30 Euro. Seit dem Höchstpreis werden dort 500 statt 300 Karten verkauft, zum Preis von 20 Euro je Karte. Nachfrage und Kosten sind gleich geblieben, und es gibt keine Zuschüsse. Jede verkaufte Karte verursacht 15 Euro Kosten, andere Kosten gibt es nicht. Alle Kunden zahlen denselben Preis. Wie viele Anbieter es dort gibt, ist nicht angegeben.\n\n| Preis in Euro je Karte | nachgefragte Karten |\n|---|---|\n| 35 | 200 |\n| 30 | 300 |\n| 25 | 400 |\n| 20 | 500 |\n\n### Material: Zwei Varianten für Modellhausen\n\n- **Variante Höchstpreis:** Der Höchstpreis von 20 Euro gilt nur, wenn der Veranstalter die Karte verkauft. Vier von fünf verkauften Karten sind für junge Leute reserviert, die fünfte ist für die Übrigen. Das Alter wird nur beim Kauf geprüft. Auf der Karte steht kein Name, und am Eingang wird nichts geprüft. Die Stadt zahlt für die Prüfung 500 Euro.\n- **Variante Gutschein:** Es gibt keinen Höchstpreis. Die Stadt zahlt jungen Leuten 5 Euro je Karte dazu. Dadurch steigt die Nachfrage, und der Preis steigt auf 27 Euro. Junge Leute zahlen davon selbst 22 Euro und kaufen 1.240 Karten. Die Übrigen kaufen 960 Karten. Auf jeder Karte, für die es einen Gutschein gab, steht ein Name, der am Eingang geprüft wird. Die Stadt zahlt 800 Euro für die Prüfung.\n\n### Aufgaben\n\n**A.** Zeichne das Preis-Mengen-Diagramm für Modellhausen mit dem geplanten Höchstpreis auf Papier. Beschreibe deine Zeichnung so, dass man sie nachzeichnen kann: beide Achsen mit Einheit, den Verlauf der Nachfragelinie und der Angebotslinie, das Gleichgewicht, die Linie des Höchstpreises und ihre Schnittpunkte mit den beiden anderen Linien. Gib an, wie viele Karten beim Höchstpreis verkauft werden, und begründe das. Gib auch an, wie viele Karten fehlen. Ein Veranstalter sagt: „Die Lücke zwischen den beiden Schnittpunkten zeigt, wie viele Karten wir weniger verkaufen als bisher.“ Prüfe das an deiner Zeichnung.\n\n**B.** Ein Ratsmitglied sagt: „Junge Leute reagieren stärker auf den Preis als die Übrigen. Bei 20 Euro wollen sie 400 Karten mehr. Also gibt es durch den Höchstpreis 400 Konzertbesuche junger Leute mehr.“ Berechne für beide Gruppen die Preiselastizität der Nachfrage, wenn der Preis von 25 auf 20 Euro sinkt. Beurteile dann die Folgerung des Ratsmitglieds. Nimm dafür an, dass die Karten beim Höchstpreis verlost werden und jede nachgefragte Karte dieselbe Aussicht hat. Berechne, wie viele Karten junge Leute dann im Durchschnitt bekommen, und vergleiche mit bisher.\n\n**C.** Berechne in Modelltal den Gewinn beim früheren Preis und beim Höchstpreis, wenn jeweils alle nachgefragten Karten verkauft werden. Schließe von der gestiegenen Verkaufsmenge auf die mögliche Ursache. Erkläre, welche Macht über den Preis die Anbieter dort vermutlich haben und warum sie beim Höchstpreis mehr Karten verkaufen. Vergleiche die beiden Orte. Wo verhindert der Höchstpreis Käufe, die den Kunden mehr wert sind, als die Karten zusätzlich kosten, und wo ermöglicht er solche Käufe? Begründe damit, wo der Markt im Modell schon vor dem Eingriff die größtmögliche Gesamtwohlfahrt erreichte.\n\n**D.** Der Rat muss sich zwischen den beiden Varianten entscheiden. Zeige mit den Angaben zur Nachfrage, warum sich der Weiterverkauf reservierter Karten an die Übrigen lohnen kann. Erkläre, was das für das Ziel bedeutet. Berechne die monatlichen Kosten beider Varianten für die Stadt. Stelle einen Grund für den Höchstpreis und einen Grund für den Gutschein einander gegenüber. Entscheide anhand des Materials, welcher Grund für dich schwerer wiegt und welche Variante der Rat deshalb wählen soll. Nenne zum Schluss eine Änderung an der Variante Höchstpreis, die den Weiterverkauf erschwert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c24589d9-c444-5b4d-9c44-17cef6d6f475",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 99,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Prüfungsaufgabe, meine Abgabe**\n\n## A. Zeichnung\n\n**Achsen:** waagerecht die Menge in Karten je Monat (0 bis 4.000), senkrecht der Preis in € je Karte (0 bis 45).\n\n**Linien (beide Geraden, je 100 Karten pro Euro):**\n- Nachfrage, fallend: von (0 | 45 €) über (2.000 | 25 €) und (2.500 | 20 €) bis (4.000 | 5 €)\n- Angebot, steigend: von (0 | 5 €) über (1.500 | 20 €) und (2.000 | 25 €) bis (4.000 | 45 €)\n\n**Gleichgewicht:** (2.000 | 25 €).\n\n**Höchstpreis:** waagerechte Linie bei 20 €. Sie schneidet das Angebot bei (1.500 | 20 €) und die Nachfrage bei (2.500 | 20 €).\n\n**Verkauft werden 1.500 Karten**, weil nicht mehr angeboten wird und niemand die Veranstalter zum Verkauf zwingen kann. **Es fehlen** 2.500 − 1.500 = **1.000 Karten**.\n\n**Der Satz des Veranstalters ist falsch.** Bisher wurden 2.000 Karten verkauft, jetzt 1.500, also nur 500 weniger. Die anderen 500 der Lücke sind zusätzliche Nachfrage wegen des niedrigeren Preises.\n\n## B. Elastizität\n\nElastizität = prozentuale Mengenänderung : prozentuale Preisänderung. Der Preis ändert sich um −5 / 25 = −20 %.\n\n- Junge Leute: +400 / 1.000 = +40 %, also 40 : (−20) = **−2** (elastisch)\n- Übrige: +100 / 1.000 = +10 %, also 10 : (−20) = **−0,5** (unelastisch)\n\n**Verlosung:** 1.500 Karten für 2.500 Nachfragen, jede hat eine Aussicht von 60 %.\n- Junge Leute: 0,6 × 1.400 = **840 Karten**\n- Übrige: 0,6 × 1.100 = 660 Karten (Summe 1.500, passt)\n\n**Urteil:** Die Folgerung ist falsch. Junge Leute reagieren zwar stärker, aber 400 mehr *nachgefragte* Karten sind keine 400 mehr *verkauften*. Im Durchschnitt bekommen sie 840 statt 1.000 Karten, also **160 weniger**. Das Ziel würde verfehlt.\n\n## C. Modelltal\n\n- Früher: 300 × (30 − 15) € = **4.500 €**\n- Höchstpreis: 500 × (20 − 15) € = **2.500 €**\n\n**Mögliche Ursache:** Bei vielen Anbietern, die den Preis nicht bestimmen, würde ein Höchstpreis die Verkäufe nicht erhöhen. Vermutlich gibt es also nur einen Anbieter (oder mehrere, die sich absprechen), der den Preis setzen kann. Dazu passt, dass 30 € den höchsten Gewinn bringen (bei 35 € sind es 4.000 €, bei 25 € auch 4.000 €). Er hat die Menge knapp gehalten. Mit dem Höchstpreis kann er nicht mehr als 20 € verlangen, und jede Karte bringt noch 5 € über den Kosten. Deshalb verkauft er alle 500 nachgefragten.\n\n**Vergleich:**\n- **Modellhausen:** Der Höchstpreis *verhindert* 500 Käufe (Karte 1.501 bis 2.000). Sie sind den Kunden 25 bis 30 € wert und kosten nur 20 bis 25 € zusätzlich. Verlust bis zu 500 × 10 € : 2 = 2.500 €, bei einer Verlosung eher noch mehr.\n- **Modelltal:** Er *ermöglicht* 200 Käufe, die den Kunden 20 bis 30 € wert sind und nur 15 € kosten.\n\nAlso erreichte **Modellhausen** schon vor dem Eingriff die größtmögliche Gesamtwohlfahrt, Modelltal nicht.\n\n## D. Varianten\n\n**Weiterverkauf:** Von 1.500 Karten gehen 1.200 an junge Leute und 300 an die Übrigen.\n- Von den Übrigen würden 1.000 sogar 25 € zahlen. Mindestens 700 davon haben keine Karte.\n- Von den jungen Leuten wollen bei 25 € nur 1.000 eine Karte. Mindestens 200 der 1.200 ist ihre Karte also weniger als 25 € wert.\n\nVerkaufen sie zum Beispiel für 25 € weiter, haben beide Seiten etwas davon, und am Eingang merkt es niemand. **Für das Ziel** heißt das: Die 1.200 Karten für junge Leute sind nicht gleich 1.200 Besuche. Die Besuche sinken, vielleicht sogar unter die bisherigen 1.000.\n\n**Kosten für die Stadt je Monat:**\n- Höchstpreis: **500 €**\n- Gutschein: 1.240 × 5 € + 800 € = **7.000 €**\n\n**Gegenüberstellung:**\n- Für den Höchstpreis: Er kostet die Stadt 6.500 € weniger.\n- Für den Gutschein: Die jungen Leute kommen wirklich. 1.240 statt 1.000 Besuche, durch die Namensprüfung abgesichert.\n\n**Entscheidung:** Ich wähle den **Gutschein**. Der Grund mit den gesicherten Besuchen wiegt für mich schwerer, weil das Ziel mehr Konzertbesuche junger Leute sind und eine billige Maßnahme wenig nützt, wenn sie das durch Weiterverkauf nicht sicher erreicht. Nachteile sind die hohen Kosten und dass die Übrigen mehr zahlen (27 statt 25 €) und 40 Karten weniger kaufen. Wäre das Geld der Stadt sehr knapp, könnte man anders werten.\n\n**Änderung beim Höchstpreis:** Auf jede reservierte Karte kommt ein Name, der am Eingang mit dem Ausweis geprüft wird. Das kostet vermutlich mehr als die bisherigen 500 €.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nDie Prüfung ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Diagramm | 3 / 3 | Linien, Gleichgewicht und Schnittpunkte stimmen. Du hast 1.500 verkaufte und 1.000 fehlende Karten begründet und den Satz des Veranstalters widerlegt (nur 500 weniger). |\n| **B** Verlosung | 3 / 3 | Elastizitäten −2 und −0,5, dazu 840 statt 1.000 Karten. Du hast „nachgefragt“ und „verkauft“ sauber getrennt. |\n| **C** Zwei Orte | 3 / 3 | Gewinne 4.500 € und 2.500 €, die Marktmacht erschlossen und richtig verglichen, wo Käufe verhindert und wo sie ermöglicht werden. |\n| **D** Varianten | 3 / 3 | Anreiz zum Weiterverkauf, Kosten von 500 € und 7.000 €, abgewogenes Urteil und eine passende Änderung. |\n\n**Eine Feinheit zu C**, ohne Punktabzug: Du schreibst, der Verlust in Modellhausen sei „bis zu“ 2.500 €. Es sind **mindestens** 2.500 €. Dieser Wert gilt schon im günstigsten Fall, wenn die 1.500 Karten an die Leute mit der höchsten Zahlungsbereitschaft gehen. Bei einer Verlosung wird der Verlust größer, wie du selbst angedeutet hast.\n\n**Zum Vergleich mit der Musterlösung bei D:** Sie kommt ebenfalls zum Gutschein, lässt aber auch den Höchstpreis gelten, wenn man die gesparten 6.500 € stärker gewichtet. Sie rechnet außerdem ein Beispiel: Werden 200 reservierte Karten an die Übrigen weiterverkauft und wechseln sonst keine Karten die Gruppe, bleiben 1.000 Besuche junger Leute, also so viele wie bisher.\n\nAls Nächstes wäre die Prüfung **„Die Inselfähre und die neue Brücke“** dran.\n\nIst es okay, damit weiterzumachen, oder möchtest du erst noch Fragen zu den Konzertkarten stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c24589d9-c444-5b4d-9c44-17cef6d6f475",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c24589d9-c444-5b4d-9c44-17cef6d6f475",
+      "expectedStateVersion": 54,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c24589d9-c444-5b4d-9c44-17cef6d6f475",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f41db3fe-e59f-58d4-bd7e-82ebb9241f79",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.2,
+    "learner": 25.5
+   }
+  }
+ ]
+}

@@ -24,16 +24,20 @@ const readRepositoryJson = (path: string) => JSON.parse(readFileSync(
   'utf8',
 ))
 
-// Read-only smoke test against a configured current Economics record. Neither
-// historical evidence nor live goal/profile bindings are rewritten by a test.
+// Read-only smoke test against a current Economics record. The subject's evidence stands in the
+// central register, the book itself lists none. Neither historical evidence nor live goal/profile
+// bindings are rewritten by a test.
 const config = readRepositoryJson('app/scripts/config/goal-books/de-gym-economics-current-canonical.json') as {
   landscapePath: string
   semanticKindLedgerPath: string
   goalVisualizationQaPath: string
-  evidenceReviewPaths: string[]
 }
+const register = readRepositoryJson('curricula/DE/Gymnasium/quality/deep-understanding-rollout/de-gymnasium-math-physics.config.json') as {
+  subjects: Array<{ subject: string; positiveEvidenceConfigPaths: string[] }>
+}
+const evidenceConfigPath = register.subjects.find(({ subject }) => subject === 'wirtschaftswissenschaften')!.positiveEvidenceConfigPaths[0]
 const text = readFileSync(fileURLToPath(new URL(
-  `../../${config.evidenceReviewPaths[0]}`,
+  `../../${(readRepositoryJson(evidenceConfigPath) as { reviewPath: string }).reviewPath}`,
   import.meta.url,
 )), 'utf8')
 const rawV2 = JSON.parse(text.split(/\r?\n/u).find((line) => line.trim() !== '')!) as PositiveGoalEvidenceReviewRecord

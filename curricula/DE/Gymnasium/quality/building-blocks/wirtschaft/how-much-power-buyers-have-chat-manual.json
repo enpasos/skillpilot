@@ -1,0 +1,861 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "bc1adac0-ea44-537a-917b-c2d161047696",
+ "label": "how-much-power-buyers-have",
+ "title": "Wie viel Macht Käufer haben",
+ "taskId": "58de378c-3933-5873-b3e5-327007b5270e",
+ "contentSha256": "sha256:2310900549e3e9caf9eada295290ba7ff51f52848beaea2bebc1eae59ff683f7",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ac900c0fb37549e37456364be93765f8bfce96e026192e00b58d19381c113597"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-lk",
+  "focus": "the selected building blocks",
+  "blocks": 8,
+  "sequence": [
+   "schools-of-thought-in-economic-policy",
+   "who-bears-the-tax-burden",
+   "eu-competition-policy",
+   "how-much-power-buyers-have",
+   "when-new-technologies-replace-old-ones",
+   "appraising-an-investment",
+   "financing-an-investment",
+   "co-determination-on-the-supervisory-board"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 89,
+  "conversations": 16,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-lk/manual/walk-manual-transcript-89.json",
+   "finalSha256": "sha256:18d8a05ae48e9822946187c7c7c67ee236a732763e159ec86db1ac5f52e0351b",
+   "sha256": "sha256:14086147150e3cd7d98d906df3f8b3e0516a94fe4d5a71a066bb6d5cc21aa45f",
+   "bytes": 353160,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 59,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 38,
+   "firstGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 37
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+     "completed": true,
+     "turn": 43,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 40,
+   "conversation": 7,
+   "stoppedAtGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 41,
+   "newLearningSession": true,
+   "resumedAtGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "58de378c-3933-5873-b3e5-327007b5270e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:973290ec726d1fcedff5da8694b0baff18a7e7dc4e06b11e84213a06d6d7183a",
+    "rubricRevision": "sha256:abbd713598cae0428dbf688414aeef2231b822e5d8dd8c328a88721b362d37ce",
+    "fingerprint": "sha256:7c64ff4da57176bca3e70c7ff376c62fb5f14b24fd9eb4aa6fc5d3e737de2301",
+    "passedAt": "2026-12-28T22:29:01.050324Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 45,
+   "taskCoverage": 1,
+   "handedInTurn": 46,
+   "evaluatedInTurn": 46,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 46,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 46,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:973290ec726d1fcedff5da8694b0baff18a7e7dc4e06b11e84213a06d6d7183a",
+    "rubricRevision": "sha256:abbd713598cae0428dbf688414aeef2231b822e5d8dd8c328a88721b362d37ce",
+    "fingerprint": "sha256:7c64ff4da57176bca3e70c7ff376c62fb5f14b24fd9eb4aa6fc5d3e737de2301",
+    "passedAt": "2026-12-28T22:29:01.050324Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+   "toTitle": "Strukturpolitik mit der Theorie der schöpferischen Zerstörung beurteilen",
+   "to": {
+    "block": "when-new-technologies-replace-old-ones",
+    "unitId": "4cd99dd7-aa5d-5dae-9610-e83ec43a9f77"
+   },
+   "turn": 47,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 37,
+   "goalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 45,
+   "goalId": "58de378c-3933-5873-b3e5-327007b5270e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 47,
+   "goalId": "93420275-6970-50ae-9396-739f9c2cf004",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:26:56.407Z",
+   "endedAt": "2026-12-28T22:27:19.140Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:27:19.845Z",
+   "endedAt": "2026-12-28T22:29:17.816Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e38f901c-33b3-54fa-bb73-c6797eb68e9e": "Das Leitbild der Konsumentensouveränität beurteilen",
+  "58de378c-3933-5873-b3e5-327007b5270e": "Kopfhörer in Modellland: Wer entscheidet über den Akku?",
+  "93420275-6970-50ae-9396-739f9c2cf004": "Strukturpolitik mit der Theorie der schöpferischen Zerstörung beurteilen",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat",
+  "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d": "Investitionsalternativen statisch und dynamisch beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.5313,
+  "learnerUsd": 0.0873,
+  "totalUsd": 0.6186
+ },
+ "startedAt": "2026-12-28T22:26:56.407Z",
+ "finishedAt": "2026-12-28T22:29:17.816Z",
+ "transcript": [
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Leitbild der Konsumentensouveränität beurteilen\n\nEin erfundenes Beispiel: Lale sucht im Kühlregal einen Joghurt mit wenig Zucker. Fast alles dort ist süß. Sie greift zu einem, auf dem vorn „leicht“ steht. Er hat zwar wenig Fett, aber viel Zucker, was nur klein auf der Rückseite steht.\n\nDas **Leitbild der Konsumentensouveränität** besagt: Die Käufer bestimmen mit ihrer Nachfrage, was angeboten wird.\n\n**Deine erste Einschätzung:**\n1. Wie könnte Lale mit ihrem Einkauf beeinflussen, was Molkereien herstellen?\n2. Was bremst diesen Einfluss in ihrem Fall?\n\nEin paar Sätze reichen. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 31
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "93420275-6970-50ae-9396-739f9c2cf004"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Das Leitbild der Konsumentensouveränität beurteilen\n\nEs geht darum, **wie viel Macht Käufer haben**. Das Leitbild sagt: Käufer bestimmen mit ihrer Nachfrage, was angeboten wird. Du sollst beurteilen, wie weit das in einem konkreten Markt wirklich gilt.\n\nEin erfundenes Beispiel:\n\n> Lale sucht im Kühlregal einen Joghurt mit wenig Zucker. Sie greift zum Joghurt „Vital“, auf dem vorn groß „leicht“ steht. Er hat zwar wenig Fett, aber viel Zucker, und das steht nur klein auf der Rückseite. Zwei große Molkereien liefern 90 von 100 Bechern und bieten kaum zuckerarmen Joghurt an.\n\n**Was meinst du: Kann Lale mit ihrem Einkauf mitbestimmen, was die Molkereien herstellen?** Beschreibe, wie das im Idealfall funktionieren würde und wo es hier haken könnte.\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema neu ist, sag einfach „erklär mal“, dann gehe ich es zuerst mit dir durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "93420275-6970-50ae-9396-739f9c2cf004"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Erste Vermutung: Im Idealfall kauft Lale nur, was sie wirklich will. Wenn viele Leute das so machen, verdienen die Molkereien mit zuckerarmem Joghurt Geld und stellen mehr davon her, die Käufer „stimmen“ also mit ihrem Geld ab.\n\nHier hakt es, weil Lale durch das „leicht“ getäuscht wird und den Zucker nur klein hinten sieht. Ihr Kauf von „Vital“ sagt der Molkerei dann sogar das Falsche. Außerdem gibt es bei nur zwei großen Molkereien, die 90 % liefern, kaum eine Alternative, also kann sie wenig mitbestimmen.",
+   "coach": [
+    "Das ist eine starke erste Vermutung. Du hast die Kette richtig beschrieben: **Wunsch → Kauf → Antwort der Anbieter**. Gut ist vor allem dein Gedanke, dass Lales Kauf der Molkerei sogar ein falsches Signal gibt.\n\nZwei Ergänzungen:\n\n- **Antwort der Anbieter:** Eine Molkerei stellt um, wenn die zusätzlichen Einnahmen voraussichtlich höher sind als die Kosten der Umstellung.\n- **Marktmacht:** Weil Lale kaum ausweichen kann, verlieren die großen Molkereien wenige Kunden und haben wenig Grund, etwas zu ändern.\n\nOffen sind noch die **Werbung** und ein **abgewogenes Urteil**. Probier beides an einem neuen (erfundenen) Markt:\n\n> In Modellland stammen 75 von 100 verkauften Paar Sportschuhen von der Firma Flink. Nachdem ein bekannter Fußballer für ein Flink-Modell geworben hat, steigt dessen Absatz von 20 000 auf 32 000 Paar im Monat. Schuh und Preis sind unverändert.\n>\n> Die kleine Firma Schritt verkauft Sportschuhe mit austauschbarer Sohle, die dadurch länger halten. Sie schreibt das deutlich auf den Karton, ist aber nur in wenigen Läden zu finden. Flink bietet keine austauschbaren Sohlen an.\n\n**Wie weit bestimmen hier die Käufer, was für Schuhe hergestellt werden?**\n\n1. Was zeigen die Absatzzahlen über die Wirkung der Werbung, und was zeigen sie nicht?\n2. Was spricht für und was gegen den Einfluss der Käufer? Fälle ein Urteil und begründe, was dir am wichtigsten ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Das Lernziel ist noch offen, du hattest aber schon einen guten Einstieg.\n\nWenn du weitermachen willst, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Das Leitbild der Konsumentensouveränität beurteilen\n\nEs gehört zum Abschnitt „Wie viel Macht Käufer haben“. **Das Leitbild besagt: Käufer bestimmen mit ihrer Nachfrage, was angeboten wird.** Ein Leitbild ist eine Idealvorstellung, an der man die Wirklichkeit misst.\n\n**Ein Fall (Markt und Zahlen erfunden):** Lale sucht im Kühlregal einen Joghurt mit wenig Zucker.\n\n- Vorn auf dem Joghurt „Vital“ steht „leicht“. Er hat wenig Fett, aber viel Zucker, was nur klein hinten steht. Von 100 Käufern halten ihn 70 für zuckerarm.\n- Seit eine Sportlerin für Vital wirbt, ist der Absatz von 50 000 auf 80 000 Becher im Monat gestiegen. Rezept und Preis sind gleich geblieben.\n- Zwei Molkereien liefern 90 von 100 Bechern. Beide bieten kaum zuckerarmen Joghurt an.\n\n**Deine erste Einschätzung:** Kann Lale mit ihrem Einkauf mitbestimmen, was die Molkereien herstellen? Was spricht dafür, was bremst ihren Einfluss?\n\nEin paar Stichworte reichen, du musst noch nicht richtig liegen. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Und falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "93420275-6970-50ae-9396-739f9c2cf004"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, Lale kann schon mitbestimmen: Wenn viele zuckerarmen Joghurt kaufen oder Vital stehen lassen, merken die Molkereien das am Absatz. Gebremst wird ihr Einfluss aber dadurch, dass viele „leicht“ für zuckerarm halten, die Werbung den Kauf lenkt (30 000 Becher mehr, obwohl sich am Joghurt nichts geändert hat) und zwei Molkereien mit 90 % kaum eine zuckerarme Alternative anbieten.",
+   "coach": [
+    "**Ein guter Anfang.** Du hast richtig erkannt, dass Lales Einfluss über den Absatz läuft, beim Kaufen wie beim Stehenlassen. Auch die drei Bremsen passen: fehlende Information, Werbung und Marktmacht.\n\nEine Sache würde ich genauer fassen: Die 30 000 zusätzlichen Becher *passen* zu einer Wirkung der Werbung, *beweisen* sie aber nicht. Auch etwas anderes könnte dahinterstecken, etwa warmes Wetter.\n\nOffen ist noch, wann die Anbieter auf die Käufer reagieren und wie schwer die einzelnen Bremsen wiegen. Probier das an einem neuen Fall:\n\n**Vom Ei zum Keks**\n\n**Eier in Deutschland (echt):** Auf frischen Eiern der Güteklasse A im Handel zeigt seit 2004 die erste Ziffer, wie die Hennen gehalten werden: 0 für Bio, 1 für Freiland, 2 für Boden, 3 für Käfig.\n\n**Kekse in Modellland (erfunden):** Die Firma Krümelgut verkauft 80 von 100 Packungen Kekse. Auf der Packung steht „mit frischem Ei“. Dass die Eier aus Bodenhaltung stammen, erfährt man nur auf Nachfrage. Die Werbung zeigt Hennen auf einer Wiese. Die kleine Firma Backfink nimmt Eier aus Freilandhaltung und schreibt das groß auf die Packung. Ihre Kekse kosten gleich viel und liegen in fast jedem Supermarkt daneben.\n\n**a)** Erkläre mit den Stationen Wunsch, Kauf und Antwort, wie die Ziffer auf dem Ei den Käufern Einfluss auf die Haltung geben kann. Erkläre dabei auch, wann es sich für die Anbieter lohnt, auf die veränderten Käufe mit einer Umstellung zu reagieren.\n\n**b)** Beurteile, wie weit die Käufer von Keksen bestimmen, welche Eier verwendet werden. Geh auf Information, Werbung und Marktmacht ein, wäge ab und begründe, was am stärksten begrenzt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Wunsch:** Käufer wollen, dass Hennen besser gehalten werden, zum Beispiel im Freiland.\n- **Kauf:** An der Ziffer erkennen sie die Haltung. Sie greifen öfter zu 0 oder 1 und lassen 3 liegen.\n- **Antwort:** Händler merken das am Absatz und bestellen anders, und die Höfe stellen um.\n\nUmstellen lohnt sich, wenn genug Käufer dauerhaft anders kaufen und dafür auch einen höheren Preis zahlen. Die zusätzlichen Einnahmen (oder die vermiedenen Verluste, weil Käfigeier liegen bleiben) müssen größer sein als die Kosten für neue Ställe, mehr Platz und mehr Arbeit. Ein paar Käufer für kurze Zeit reichen dafür nicht.\n\n**b)** Die Käufer bestimmen nur begrenzt mit.\n- **Information:** „Mit frischem Ei“ sagt nichts über die Haltung. Die erfährt man nur auf Nachfrage. Wer das nicht weiß, kann seinen Wunsch nicht in den Kauf übersetzen.\n- **Werbung:** Die Hennen auf der Wiese legen nahe, dass es Freilandeier sind, obwohl es Bodenhaltung ist. Manche glauben dann vermutlich, ihr Wunsch sei schon erfüllt, und wechseln nicht.\n- **Marktmacht:** Krümelgut hat 80 von 100 Packungen. Das wiegt hier aber weniger, weil es Backfink zum gleichen Preis fast überall direkt daneben gibt. Man kann also ausweichen.\n\nAm stärksten begrenzt für mich die fehlende Information, zusammen mit der Werbung, die den falschen Eindruck noch verstärkt. Die Alternative ist ja da, aber wer denkt, Krümelgut nehme Freilandeier, hat keinen Grund zu wechseln. Dann kommt bei Krümelgut auch kein Signal über den Absatz an. Anders wäre es, wenn die Käufer Bescheid wüssten und trotzdem bei Krümelgut blieben, z. B. weil ihnen der Geschmack wichtiger ist. Dann wäre das ihre eigene Entscheidung und keine Bremse.",
+   "coach": [
+    "**Das sitzt. Das Lernziel „Das Leitbild der Konsumentensouveränität beurteilen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **Kette und Antwort:** Du hast Wunsch, Kauf und Antwort sauber verbunden und erklärt, wann sich die Umstellung lohnt: Zusätzliche Einnahmen oder vermiedene Verluste müssen die Mehrkosten übersteigen.\n- **Grenzen am Keksmarkt:** Du hast alle drei Bremsen nicht nur genannt, sondern gewichtet. Die Marktmacht wiegt trotz 80 von 100 Packungen weniger, weil man leicht zu Backfink ausweichen kann.\n- **Besonders stark:** Du unterscheidest zwischen Käufern, die nicht Bescheid wissen, und Käufern, die informiert bei Krümelgut bleiben. Ein hoher Marktanteil allein zeigt also noch nicht, dass der Einfluss der Käufer begrenzt ist.\n\nAls Nächstes ist **1 Karteikarte** dieser Einheit fällig. Danach folgt als Vorschlag die Abschlussprüfung „Kopfhörer in Modellland: Wer entscheidet über den Akku?“.\n\nMöchtest du mit der Karte weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e38f901c-33b3-54fa-bb73-c6797eb68e9e",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "58de378c-3933-5873-b3e5-327007b5270e"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Karteikarte ist im Lernkarten-Fenster bereit: Dort kannst du sie beantworten und bewerten.\n\nWenn du fertig bist, schreib „weiter“. Danach geht es zur Prüfung „Kopfhörer in Modellland: Wer entscheidet über den Akku?“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "bc1adac0-ea44-537a-917b-c2d161047696",
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 32,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kopfhörer in Modellland: Wer entscheidet über den Akku?\n\nDas ist eine Prüfung mit **maximal 12 Punkten**, wie eine Klassenarbeit. Bearbeite sie allein und gib **alles auf einmal** ab. Vorher gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\nAlle Firmen und Zahlen sind erfundene Modelldaten. Von 100 verkauften Kopfhörern stammen 52 von Amsel, 44 von Dohle und 4 von Zeisig.\n\n**Laufzeit.** Die Laufzeit sagt, wie viele Stunden ein Kopfhörer mit einer Ladung spielt. Sie steht groß auf jeder Packung. Im ersten Jahr schafften 2 von 10 Modellen mindestens 30 Stunden. Im zweiten Jahr waren diese Modelle oft ausverkauft, die anderen blieben liegen. Im vierten Jahr schafften 8 von 10 Modellen mindestens 30 Stunden. Die Technik dafür war schon im ersten Jahr bekannt. Kein Gesetz verlangte die Umstellung.\n\n**Akku.** Nach etwa drei Jahren wird jeder Akku schwach. Bei allen Modellen von Amsel und Dohle ist er fest verklebt, und keine Werkstatt tauscht ihn aus. Auf ihren Packungen steht darüber nichts. Bei Zeisig kann man den Akku selbst wechseln. Alle Modelle kosten gleich viel und klingen gleich gut.\n\nVon 100 Kopfhörern werden 90 in drei großen Ladenketten verkauft. Amsel und Dohle zahlen den Ketten Geld, damit sie Zeisig nicht anbieten. Das ist in Modellland bisher erlaubt. Zeisig verkauft nur über die eigene Internetseite.\n\nBefragt wurden 1 000 Käufer von Amsel und Dohle. Für 640 von ihnen ist ein wechselbarer Akku wichtig. Von diesen 640 glaubten 480 beim Kauf, ihr Modell habe einen.\n\n**Werbung.** Im Herbst bringt Amsel ein Modell in Moosgrün heraus. Neu ist nur die Farbe. In Modellland läuft dazu eine große Kampagne mit Bildern und Musik. Im Nachbarland kommt das Modell am selben Tag zum selben Preis in die Läden, aber ohne Kampagne.\n\n| Alle Verkäufe von Amsel im Monat | vor dem Herbst | im Herbst |\n|---|---|---|\n| Modellland | 20 000 | 32 000 |\n| Nachbarland | 10 000 | 10 000 |\n\nVon 100 Befragten in Modellland wollten vor der Kampagne 8 einen neuen Kopfhörer, danach 25. Im Jahr davor warb Amsel ebenso teuer für ein Modell in Violett. Damals blieben alle Verkäufe von Amsel in Modellland zusammen bei 20 000 im Monat.\n\n**Zwei Vorschläge für eine Regel**\n- **Regel Etikett:** Auf jeder Packung muss groß stehen, ob man den Akku selbst wechseln kann.\n- **Regel Regal:** Kein Anbieter darf Läden dafür bezahlen, dass sie einen anderen Anbieter nicht verkaufen.\n\n## Aufgaben\n\n**A.** Erkläre das Leitbild der Konsumentensouveränität an der Laufzeit. Beschreibe dazu die Kette vom Wunsch der Käufer bis zu den Modellen im vierten Jahr und begründe jeden Schritt. Stütze die Kette auf eine Beobachtung aus dem zweiten Jahr. Erkläre außerdem, warum die Zahl der Modelle im vierten Jahr allein noch nicht zeigt, dass die Käufer die Umstellung ausgelöst haben.\n\n**B.** Eine Sprecherin von Amsel sagt: „Von 100 verkauften Kopfhörern haben 96 einen festen Akku. Damit haben die Käufer entschieden: Einen wechselbaren Akku wollen sie nicht.“ Beurteile diesen Schluss. Nutze dazu einen Grund, der mit Information zu tun hat, und einen Grund, der mit Marktmacht zu tun hat. Berechne außerdem, wie viel Prozent der Befragten, denen ein wechselbarer Akku wichtig ist, sich beim Kauf geirrt haben.\n\n**C.** Amsel schreibt über das Modell in Moosgrün: „Die Käufer wollten es. Wir haben nur geliefert.“ Erschließe aus dem Ländervergleich eine plausible Erklärung für Amsels gestiegene Verkäufe. Begründe, warum eine andere Erklärung weniger naheliegt. Beurteile, in welche Richtung der Einfluss vermutlich läuft und was die Werbedaten über den Kaufwunsch und die gewünschte Akkuart erkennen lassen und was sie offenlassen. Welche Angabe widerspricht der Behauptung, Amsels Gesamtabsatz steige bei jeder teuren Kampagne?\n\n**D.** Der Rat von Modellland will den Einfluss der Käufer auf die Art des Akkus stärken. Er kann zunächst nur eine der beiden Regeln beschließen. Entscheide, welche er wählen soll. Erkläre dazu für jede Regel, welche Grenze des Einflusses sie abbaut und welche Grenze die Wahl des Akkus danach noch erschwert. Begründe mit Angaben aus dem Material, warum die von dir gewählte Regel hier mehr bewirkt. Mach deutlich, wenn du dabei etwas annimmst. Nenne zum Schluss einen Einwand gegen deine Entscheidung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "58de378c-3933-5873-b3e5-327007b5270e"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "58de378c-3933-5873-b3e5-327007b5270e",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 34
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 34,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "58de378c-3933-5873-b3e5-327007b5270e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "93420275-6970-50ae-9396-739f9c2cf004"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "58de378c-3933-5873-b3e5-327007b5270e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Leitbild an der Laufzeit**\n\nDas Leitbild sagt, dass die Käufer mit ihrer Nachfrage bestimmen, was angeboten wird.\n\n1. **Wunsch:** Die Käufer wollen Kopfhörer, die lange spielen.\n2. **Information:** Die Laufzeit steht groß auf jeder Packung. So können sie vergleichen und ihren Wunsch beim Kauf umsetzen.\n3. **Kauf:** Im zweiten Jahr waren die Modelle mit mindestens 30 Stunden oft ausverkauft, die anderen blieben liegen. Das zeigt, dass viele Käufer die lange Laufzeit bevorzugten.\n4. **Signal und Antwort:** Die Anbieter merken das am Absatz. Umzustellen lohnt sich, weil sie so mehr verkaufen und nicht auf Ware sitzen bleiben. Die Technik war schon bekannt und kein Gesetz hat es verlangt.\n5. **Ergebnis:** Im vierten Jahr schafften 8 statt 2 von 10 Modellen mindestens 30 Stunden.\n\nDie Zahl 8 von 10 allein zeigt nur, dass sich das Angebot geändert hat, aber nicht warum. Die Technik könnte zum Beispiel billiger geworden sein, oder ein Anbieter hat von sich aus umgestellt und die anderen haben nachgezogen. Erst die Beobachtung aus dem zweiten Jahr stützt, dass die Käufer der Auslöser waren.\n\n**B. Der Schluss der Sprecherin**\n\nDer Schluss ist so nicht haltbar. Aus 96 von 100 verkauften Kopfhörern mit festem Akku folgt nicht, dass die Käufer das so wollten.\n\n- **Information:** Auf den Packungen von Amsel und Dohle steht nichts zum Akku. Rechnung: 480 / 640 = 0,75, also **75 %** der Befragten, denen der wechselbare Akku wichtig ist, haben sich geirrt (Probe: 75 % von 640 = 480). Sie haben sich also nicht bewusst gegen ihn entschieden.\n- **Marktmacht:** Amsel und Dohle haben zusammen 96 % und zahlen den Ketten Geld, damit Zeisig nicht angeboten wird. Über die Ketten laufen 90 % der Käufe. Dort kann man den wechselbaren Akku gar nicht wählen, sondern nur über Zeisigs Internetseite.\n\nEs kann trotzdem Käufer geben, denen der Akku egal ist. Von den 1 000 Befragten war er für 360 nicht als wichtig genannt.\n\n**C. Werbung**\n\nIn Modellland stiegen die Verkäufe von 20 000 auf 32 000 (+12 000, also +60 %), im Nachbarland blieben sie bei 10 000. Modell, Preis und Starttag sind gleich, der genannte Unterschied ist die Kampagne. Plausibel ist deshalb, dass die Kampagne den Anstieg ausgelöst hat.\n\nDass einfach die neue Farbe oder die Jahreszeit (Herbst) dahintersteckt, liegt weniger nahe, weil sich dann auch im Nachbarland etwas hätte tun müssen. Ganz sicher ist das nicht, weil sich die Länder auch sonst unterscheiden können, etwa im Geschmack oder beim Wetter.\n\n**Richtung:** Vermutlich geht der Einfluss hier eher von Amsel auf die Käufer als umgekehrt. Der Anteil mit Kaufwunsch stieg nach der Kampagne von 8 auf 25 von 100. „Die Käufer wollten es“ stimmt also höchstens so, dass viele es erst durch die Werbung wollten.\n\n**Akku:** Die Daten zeigen, dass mehr Leute einen neuen Kopfhörer wollten. Sie zeigen nicht, welche Akkuart sie wollen. Wer das neue Modell kauft, hat damit nicht für den festen Akku gestimmt. Offen bleibt auch, ob der Wunsch an der Farbe, den Bildern oder der Musik hängt und wie lange er anhält.\n\n**Widersprechende Angabe:** Beim violetten Modell warb Amsel genauso teuer, und die Verkäufe blieben bei 20 000. Teure Werbung erhöht den Gesamtabsatz also nicht automatisch.\n\n**D. Welche Regel?**\n\n| Regel | baut diese Grenze ab | danach erschwert noch |\n|---|---|---|\n| Etikett | fehlende Information | Zeisig fehlt in den großen Ketten, wo 90 % gekauft werden |\n| Regal | Marktmacht, also der gekaufte Ausschluss von Zeisig | auf den Packungen von Amsel und Dohle steht weiter nichts, viele glauben an einen wechselbaren Akku |\n\n**Ich wähle die Regel Etikett.** 75 % derer, denen der Akku wichtig ist, haben sich geirrt. Steht Zeisig nur im Regal daneben, haben diese Leute keinen Grund zu wechseln, weil sie denken, ihr Modell habe das schon. Mit dem Etikett merken sie es, können Amsel und Dohle stehen lassen und bei Zeisig online bestellen. Dass groß aufgedruckte Angaben wirken können, passt zur Laufzeit, auch wenn das kein Beweis ist. Außerdem verpflichtet die Regel Regal die Ketten nicht, Zeisig wirklich ins Sortiment zu nehmen. Sie verbietet nur die Zahlung.\n\n**Meine Annahmen:** Die Befragung ist typisch für die Käufer. Genug Informierte sind bereit, online zu kaufen oder auf andere Weise Druck zu machen, sodass es sich für Amsel oder Dohle lohnt, auch wechselbare Akkus anzubieten.\n\n**Einwand:** 90 % kaufen in den Ketten. Wenn die meisten dort bleiben, sehen sie zwar „Akku nicht wechselbar“, finden aber keine Alternative. Dann ändert sich der Absatz kaum, und Amsel und Dohle haben keinen Grund umzustellen. In diesem Fall würde die Regel Regal mehr bringen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Bestanden: 12 von 12 Punkten\n\nNach meiner Einschätzung hast du die Prüfung gemeistert, und das Ergebnis ist gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Laufzeit | 3 / 3 | Die Kette ist vollständig, stützt sich auf das zweite Jahr und erklärt, warum „8 von 10“ allein keinen Grund nennt. |\n| **B** Sprecherin | 3 / 3 | Du weist den Schluss mit Information und Marktmacht zurück und berechnest richtig 75 %. |\n| **C** Werbung | 3 / 3 | Du nutzt den Ländervergleich, nennst die Grenzen deines Schlusses und findest die Violett-Kampagne. |\n| **D** Regel | 3 / 3 | Du wägst beide Regeln mit ihren Restgrenzen ab und machst Annahmen und Einwand deutlich. |\n\n**Im Vergleich mit der Musterlösung kannst du noch schärfer werden:**\n\n- **A:** Umstellen lohnt sich erst, wenn die zusätzlichen Einnahmen die **Mehrkosten** übersteigen. Das hattest du vorhin beim Eierfall genannt, hier fehlte der Kostenvergleich. Außerdem kann ein Modell auch ausverkauft sein, weil nur wenig geliefert wurde.\n- **C:** Gefragt wurde nach dem Wunsch nach *irgendeinem* neuen Kopfhörer, die Verkaufszahlen erfassen aber *alle Amsel-Modelle*. Deshalb bleibt auch offen, ob die Werbung neue Wünsche geweckt, vorhandene verstärkt oder ohnehin geplante Käufe zu Amsel gelenkt hat.\n- **D:** Die Musterlösung zeigt beide Urteile als möglich. Für die Regel Regal spricht, dass Käufer dann direkt im Laden zu Zeisig wechseln könnten. Dein Votum für das Etikett ist genauso gut begründet, und dein Einwand trifft seine Schwachstelle.\n\nAls Nächstes schlage ich „Strukturpolitik mit der Theorie der schöpferischen Zerstörung beurteilen“ vor. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "58de378c-3933-5873-b3e5-327007b5270e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "58de378c-3933-5873-b3e5-327007b5270e",
+      "expectedStateVersion": 34,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "58de378c-3933-5873-b3e5-327007b5270e",
+      "savedMastery": 1,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "93420275-6970-50ae-9396-739f9c2cf004"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.1,
+    "learner": 19.2
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Strukturpolitik mit der Theorie der schöpferischen Zerstörung beurteilen\n\nDer Ökonom Joseph Schumpeter nannte es **schöpferische Zerstörung**: Eine Innovation schafft Neues und verdrängt dadurch Altes. **Strukturpolitik** heißt, dass der Staat gezielt beeinflusst, wie sich eine Region oder ein Wirtschaftszweig verändert.\n\n**Ein Fall (erfunden):** Im Erlental drucken Fabriken Kataloge. Immer mehr Händler zeigen ihre Waren aber nur noch im Internet, deshalb fallen bald 1 200 Stellen weg. Gleichzeitig wollen Betriebe für Versandkartons 900 Leute einstellen. Die Beschäftigten der Druckereien können Kartonmaschinen allerdings noch nicht bedienen.\n\nDas Land überlegt, den Druckereien jedes Jahr 10 000 Euro für jede bedrohte Stelle zu zahlen, die sie behalten.\n\n**Deine erste Einschätzung:** Erleichtert dieser Zuschuss den Übergang zu den neuen Arbeitsplätzen, oder hält er ihn auf? Warum?\n\nEin paar Sätze reichen. Wenn du es lieber erst erklärt haben möchtest oder an diesem Lernziel schon gearbeitet hast, sag mir das."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "93420275-6970-50ae-9396-739f9c2cf004",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8e8a672e-67c6-52dd-8f87-3c1f2e874a3d"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "93420275-6970-50ae-9396-739f9c2cf004",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.7
+   }
+  }
+ ]
+}

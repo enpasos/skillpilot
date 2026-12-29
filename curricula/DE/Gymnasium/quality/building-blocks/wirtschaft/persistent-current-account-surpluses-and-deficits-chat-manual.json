@@ -1,0 +1,872 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "eec28e40-1f48-5d56-baff-1feaa4324a1c",
+ "label": "persistent-current-account-surpluses-and-deficits",
+ "title": "Anhaltende Überschüsse und Defizite",
+ "taskId": "29a950cb-bfe9-5059-8864-e840d27366fa",
+ "contentSha256": "sha256:515b67301378e9901bc1c51cbfecc2b71a2d107c5766e7559c367c5fc04131a2",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "common-rules-despite-mistrust",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 216,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/manual/walk-manual-transcript-216.json",
+   "finalSha256": "sha256:534e017523b041d3995198eb533574cea9d50e12b6ec4ffbd3d612a44fcf60ac",
+   "sha256": "sha256:43411c6b20e67120ae139f6e7681421c0262d7488b4db6c82990a5f60815153c",
+   "bytes": 915301,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 88,
+   "firstGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 87
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+     "completed": true,
+     "turn": 93,
+     "conversation": 18,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 90,
+   "conversation": 17,
+   "stoppedAtGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 18,
+   "turn": 91,
+   "newLearningSession": true,
+   "resumedAtGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "29a950cb-bfe9-5059-8864-e840d27366fa",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:88230879492ea038d89299be932abd3879ad72c076a6fefcbcb0d2c28354f11f",
+    "rubricRevision": "sha256:78383ea1b7e4c9ccf434d1cf63fe86684519702ea64682cd994557c04bf297ef",
+    "fingerprint": "sha256:5950ef1e47898e9f904281271466b3f31550588de9c4edab2bece71583852aa1",
+    "passedAt": "2026-12-28T22:51:21.310197Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 95,
+   "taskCoverage": 1,
+   "handedInTurn": 96,
+   "evaluatedInTurn": 96,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 96,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 96,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:88230879492ea038d89299be932abd3879ad72c076a6fefcbcb0d2c28354f11f",
+    "rubricRevision": "sha256:78383ea1b7e4c9ccf434d1cf63fe86684519702ea64682cd994557c04bf297ef",
+    "fingerprint": "sha256:5950ef1e47898e9f904281271466b3f31550588de9c4edab2bece71583852aa1",
+    "passedAt": "2026-12-28T22:51:21.310197Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+   "toTitle": "Goldstandard und Bretton Woods vergleichen",
+   "to": {
+    "block": "exchange-rate-regimes-and-the-trilemma",
+    "unitId": "53c86278-48aa-5027-b399-10e08f6e8cf9"
+   },
+   "turn": 97,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 87,
+   "goalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 95,
+   "goalId": "29a950cb-bfe9-5059-8864-e840d27366fa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 16,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 97,
+   "goalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 15,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 17,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:49:00.430Z",
+   "endedAt": "2026-12-28T22:49:27.304Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 18,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:49:28.081Z",
+   "endedAt": "2026-12-28T22:51:41.168Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d933fe19-5bf7-52c7-9b73-0507fbbb095c": "Wege zum Abbau außenwirtschaftlicher Ungleichgewichte beurteilen",
+  "29a950cb-bfe9-5059-8864-e840d27366fa": "Drei Länder, zwanzig Jahre",
+  "c45b6dfd-f41f-5497-8af4-24c86df44fc2": "Goldstandard und Bretton Woods vergleichen",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung",
+  "7d632b0b-60b8-5c33-8094-ef1569b313dc": "Das währungspolitische Trilemma anwenden"
+ },
+ "cost": {
+  "coachUsd": 0.6207,
+  "learnerUsd": 0.1075,
+  "totalUsd": 0.7282
+ },
+ "startedAt": "2026-12-28T22:49:00.430Z",
+ "finishedAt": "2026-12-28T22:51:41.168Z",
+ "transcript": [
+  {
+   "index": 87,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wege zum Abbau außenwirtschaftlicher Ungleichgewichte beurteilen\n\n**Der Fall:** Uferland hat seit Jahren einen Leistungsbilanzüberschuss, Talland ein Defizit. Andere Länder gibt es im Modell nicht. Sollen die beiden etwas ändern?\n\nEin Schlüssel dafür ist dieser Zusammenhang:\n\n**Leistungsbilanzsaldo = Sparen − Investieren**\n\n| Milliarden Euro im Jahr | Sparen früher | Investieren früher | Sparen heute | Investieren heute |\n|---|---|---|---|---|\n| Uferland | 200 | 200 | 210 | 170 |\n| Talland | 120 | 120 | 90 | 130 |\n\nZum Hintergrund: Uferland hat den Ersatz alter Brücken verschoben. In Talland konsumieren Haushalte und Staat bei gleichem verfügbarem Einkommen mehr als früher.\n\n**Deine erste Einschätzung: Woher kommt jeweils der Saldo, und spricht deiner Meinung nach etwas dafür, ihn zu verringern?**\n\nEine vorläufige Idee reicht. Wenn du lieber erst erklärt haben möchtest, warum der Zusammenhang gilt und welche Gegenmaßnahmen es gibt, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+      "expectedStateVersion": 58,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 59
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c45b6dfd-f41f-5497-8af4-24c86df44fc2"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 17,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wege zum Abbau außenwirtschaftlicher Ungleichgewichte beurteilen\n\nDie Leitfrage: Ein Land hat seit Jahren einen Leistungsbilanzüberschuss, ein anderes ein Defizit. **Sollen sie etwas ändern, und wenn ja, wie?**\n\nNimm eine Modellwelt mit nur diesen zwei Ländern. Es gilt: **Leistungsbilanzsaldo = Sparen − Investieren**.\n\n| Mrd. Euro im Jahr | Sparen | Investieren |\n|---|---|---|\n| Uferland früher | 200 | 200 |\n| Uferland heute | 210 | 170 |\n| Talland früher | 120 | 120 |\n| Talland heute | 90 | 130 |\n\nIn Uferland wurde der Ersatz alter Brücken verschoben. In Talland konsumieren Haushalte und Staat bei gleichem verfügbarem Einkommen mehr.\n\n**Dein erster Schritt:** Wie hoch sind die heutigen Salden beider Länder, und woran liegt es vor allem, dass sie entstanden sind?\n\nSchreib einfach, wie du es dir denkst. Wenn dir das Thema noch neu ist oder du an diesem Ziel schon gearbeitet hast, sag es mir. Dann erkläre ich es dir zuerst oder wir steigen dort ein, wo du stehst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c45b6dfd-f41f-5497-8af4-24c86df44fc2"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 17,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Uferland: 210 − 170 = **+40 Mrd. Euro**, also ein Überschuss.\nTalland: 90 − 130 = **−40 Mrd. Euro**, also ein Defizit.\nKurze Probe: +40 und −40 ergeben zusammen null, das muss in einer Welt mit nur zwei Ländern auch so sein.\n\nWoran es vor allem liegt, sieht man an den Veränderungen gegenüber früher (da waren beide Salden null):\n\n- **Uferland:** Das Sparen ist um 10 gestiegen, das Investieren um 30 gesunken. Der Überschuss kommt also vor allem daher, dass weniger investiert wird, zum Beispiel weil der Brückenersatz verschoben wurde.\n- **Talland:** Das Sparen ist um 30 gesunken, das Investieren um 10 gestiegen. Das Defizit kommt also vor allem daher, dass mehr konsumiert und weniger gespart wird.\n\nOb sie etwas ändern sollten, würde ich vom Grund abhängig machen. Verschobene Brücken und Konsum auf Pump sehen für mich eher problematisch aus, als wenn Talland sich für Investitionen verschulden würde, die später Ertrag bringen.",
+   "coach": [
+    "Das stimmt alles. Du hast beide Salden richtig berechnet, mit der Nullsumme geprüft und für jedes Land die größere Veränderung gefunden. Auch dein Maßstab trägt: Konsum auf Kredit schafft von sich aus keine neuen Einnahmen für die Rückzahlung, ertragreiche Investitionen dagegen schon.\n\nOffen ist noch das **Wie**: Was bewirken Maßnahmen, und wen belasten sie? Das probierst du an einem neuen Fall.\n\n**Ein Hafen auf Kredit**\n\nCostria und Bergland sind die einzigen Länder einer Modellwelt. Beide haben eine eigene Währung. Die Tabelle rechnet alles in Euro um.\n\n| Mrd. Euro im Jahr | Sparen | Investieren |\n|---|---|---|\n| Costria früher | 60 | 60 |\n| Costria heute | 60 | 72 |\n| Bergland früher | 90 | 90 |\n| Bergland heute | 102 | 90 |\n\nCostria baut einen Hafen und große Windparks. Die Maschinen dafür kauft es in Bergland, das Geld leiht es sich dort. In einigen Jahren will Costria Strom nach Bergland verkaufen. In Bergland sind die Gewinne der Betriebe gestiegen, die Löhne kaum. Die Betriebe legen den größten Teil der Gewinne zurück.\n\n**1.** Eine Zeitung schreibt: „Costria hat ein Defizit. Es konsumiert also zu viel.“ Finde den Denkfehler. Erkläre, ob viel dafür spricht, das Defizit schnell zu verringern.\n\n**2.** Bergland will seinen Überschuss trotzdem verkleinern. Zwei Maßnahmen stehen zur Wahl:\n\n- **Mindestlohn erhöhen** (der niedrigste Lohn, den das Gesetz erlaubt). Im Modell steigen die Löhne zunächst um denselben Betrag, um den die Gewinne sinken. Die Haushalte mit niedrigem Lohn sparen von diesem Betrag weniger, als die Betriebe davon zurückgelegt hätten.\n- **Währung aufwerten.** Berglands Währung wird also gegenüber der anderen teurer.\n\nErkläre für jede Maßnahme die Wirkung auf den Überschuss. Nenne je eine Nebenfolge für Bergland und für Costria. Entscheide dich dann für eine Maßnahme und begründe, was für dich schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 17,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine Antwort zu Uferland und Talland war richtig. Das Lernziel ist noch nicht als gemeistert gespeichert, weil die Beurteilung der Maßnahmen noch fehlt.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Deine Antworten aus diesem Chat sehe ich in einem neuen Chat nicht. Sag dann einfach, dass du die Salden schon bestimmt hast und bei den Maßnahmen weitermachen willst.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 18,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wege zum Abbau außenwirtschaftlicher Ungleichgewichte beurteilen\n\nDie Frage dahinter: **Ein Land hat jahrelang einen Überschuss, ein anderes ein Defizit. Sollte sich etwas ändern, und wer trägt dann die Last?**\n\nDer Schlüssel dazu ist diese Gleichung:\n\n$$\\text{Leistungsbilanzsaldo} = \\text{Sparen} - \\text{Investieren}$$\n\nStell dir eine Welt mit nur zwei Ländern vor:\n\n| Mrd. Euro im Jahr | Sparen | Investieren | Saldo |\n|---|---|---|---|\n| Uferland früher | 200 | 200 | 0 |\n| Uferland heute | 210 | 170 | **+40** |\n| Talland früher | 120 | 120 | 0 |\n| Talland heute | 90 | 130 | **−40** |\n\nUferland hat den Ersatz alter Brücken verschoben. In Talland konsumieren Haushalte und Staat bei gleichem verfügbarem Einkommen mehr.\n\n**Deine erste Einschätzung:**\n1. Woran liegt Uferlands Überschuss vor allem und woran Tallands Defizit, am Sparen oder am Investieren?\n2. Welches der beiden Länder sollte deiner Meinung nach eher etwas ändern, und warum?\n\nEs muss noch nicht perfekt sein. Wenn dir das Thema neu ist, sag es einfach, dann erkläre ich es dir zuerst Schritt für Schritt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c45b6dfd-f41f-5497-8af4-24c86df44fc2"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Uferlands Überschuss kommt vor allem vom Investieren (−30, Sparen nur +10), Tallands Defizit vor allem vom Sparen (−30, Investieren nur +10).\n2. Ich würde sagen, eher Talland, weil es mehr konsumiert und dafür Schulden im Ausland macht, aber Uferland könnte auch seine Brücken endlich erneuern.",
+   "coach": [
+    "**Beides stimmt**, und du hast es mit den richtigen Zahlen belegt.\n\nDein Urteil ist auch gut angelegt. Entscheidend bei Talland ist, *wofür* es sich verschuldet: Konsum schafft keine neuen Einnahmen, aus denen man die Schulden zurückzahlen kann. Bei Uferland sprechen die fehlenden intakten Brücken für eine Änderung.\n\nJetzt ein neuer Fall, den du selbst löst.\n\n### Ein Hafen auf Kredit\n\nCostria und Bergland sind die einzigen Länder einer Modellwelt. Beide haben eine eigene Währung. Die Tabelle rechnet alles in Euro um.\n\n| Mrd. Euro im Jahr | Sparen | Investieren |\n|---|---|---|\n| Costria früher | 60 | 60 |\n| Costria heute | 60 | 72 |\n| Bergland früher | 90 | 90 |\n| Bergland heute | 102 | 90 |\n\nCostria baut einen Hafen und große Windparks. Die Maschinen dafür kauft es in Bergland, das Geld leiht es sich dort. In einigen Jahren will Costria Strom nach Bergland verkaufen. In Bergland sind die Gewinne der Betriebe gestiegen, die Löhne kaum. Die Betriebe legen den größten Teil der Gewinne zurück.\n\n**a)** Berechne für beide Länder den Leistungsbilanzsaldo früher und heute. Prüfe, ob die Salden heute zusammen null ergeben. Bestimme für jedes Land, welche Größe den Saldo verändert hat, und erkläre ihre Veränderung mit dem Text.\n\n**b)** Eine Zeitung schreibt: „Costria hat ein Defizit. Es konsumiert also zu viel.“ Finde den Denkfehler. Erkläre, ob viel dafür spricht, das Defizit schnell zu verringern.\n\n**c)** Bergland will seinen Überschuss trotzdem verkleinern. Zwei Maßnahmen stehen zur Wahl:\n- Bergland erhöht den Mindestlohn. Das ist der niedrigste Lohn, den das Gesetz erlaubt. Im Modell steigen die Löhne zunächst um denselben Betrag, um den die Gewinne sinken. Die Haushalte mit niedrigem Lohn sparen von diesem Betrag weniger, als die Betriebe davon zurückgelegt hätten.\n- Bergland lässt seine Währung aufwerten. Sie wird also gegenüber der anderen Währung teurer.\n\nErkläre für jede Maßnahme die Wirkung auf den Überschuss. Nenne je eine Nebenfolge für Bergland und für Costria. Entscheide dich dann für eine Maßnahme und begründe, was für dich schwerer wiegt.\n\n**d)** Ändere eine Angabe über Costria so, dass mehr für ein rasches Verringern des Defizits spricht. Begründe.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten. Wenn du vorher eine Erklärung dazu möchtest, wie solche Maßnahmen wirken, sag Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Saldo = Sparen − Investieren\n\n| | früher | heute |\n|---|---|---|\n| Costria | 60 − 60 = 0 | 60 − 72 = **−12** |\n| Bergland | 90 − 90 = 0 | 102 − 90 = **+12** |\n\nProbe: −12 + 12 = 0, passt.\n\n- **Costria:** Verändert hat sich das Investieren (+12), das Sparen ist gleich geblieben. Grund sind der Hafen und die Windparks.\n- **Bergland:** Verändert hat sich das Sparen (+12), das Investieren ist gleich. Die Gewinne sind gestiegen, die Löhne kaum, und die Betriebe legen den größten Teil der Gewinne zurück.\n\n**b)** Ein Defizit heißt nur, dass weniger gespart als investiert wird. Es sagt nicht, dass zu viel konsumiert wird. Costria spart genauso viel wie früher, es investiert nur mehr.\n\nFür ein schnelles Verringern spricht deshalb wenig: Mit dem Stromverkauf kann Costria später Einnahmen erzielen und die Schulden zurückzahlen. Ein Risiko bleibt aber, falls die Projekte teurer werden oder sich der Strom schlecht verkauft.\n\n**c)**\n*Mindestlohn:* Das Geld geht von den Betrieben an Haushalte, die weniger davon sparen. Das Sparen in Bergland sinkt, der Konsum steigt, und bei gleichem Investieren wird der Überschuss kleiner.\n- Nebenfolge für Bergland: Die Gewinne sinken, und manche Betriebe könnten Stellen streichen oder die Preise erhöhen.\n- Nebenfolge für Costria: Wenn die Haushalte in Bergland mehr kaufen, kann Costria vielleicht mehr dorthin verkaufen. Werden die Maschinen aus Bergland wegen höherer Löhne teurer, kosten Hafen und Windparks aber mehr.\n\n*Aufwertung:* Waren aus Bergland werden für Costria teurer und Waren aus Costria für Bergland billiger. Bergland exportiert dann eher weniger und importiert mehr, also sinkt der Überschuss (wenn die Mengen stark genug auf die Preise reagieren).\n- Nebenfolge für Bergland: Arbeitsplätze in der Exportindustrie sind in Gefahr, dafür werden Importe billiger.\n- Nebenfolge für Costria: Die Maschinen werden teurer. Falls die Schulden in Berglands Währung laufen, werden sie auch schwerer zurückzuzahlen.\n\n**Entscheidung:** Ich nehme den Mindestlohn. Er setzt an der Ursache an, nämlich am hohen Sparen aus den Gewinnen. Die Aufwertung würde Costria mitten im Bau die Maschinen und vielleicht die Schulden verteuern, und das wiegt für mich schwerer als der Gewinnrückgang und das Risiko für einige Stellen in Bergland.\n\n**d)** Ich ändere: Costria leiht sich das Geld nicht für Hafen und Windparks, sondern für mehr Konsum. Dann wäre zum Beispiel Sparen 48 und Investieren 60, der Saldo also weiter −12. Es entstehen aber keine neuen Einnahmen, aus denen Costria die Schulden zurückzahlen kann. Deshalb spricht mehr dafür, das Defizit rasch zu verringern.",
+   "coach": [
+    "**Sehr gut gelöst.** Dieses Lernziel hast du aus meiner Sicht erreicht, und es ist als gemeistert gespeichert. 🎉\n\n- **a)** Die Salden stimmen, und du hast jede Veränderung aus dem Fall erklärt.\n- **b)** Du hast den Denkfehler genau getroffen: Das Sparen in Costria ist gleich geblieben, also hat sich der Konsum nicht als Ursache gezeigt. Auch das Restrisiko der Projekte hast du mitbedacht.\n- **c)** Wirkung und Nebenfolgen sind für beide Länder klar. Du hast deine Wahl abgewogen und bei der Aufwertung die nötige Bedingung genannt, dass die Mengen stark genug reagieren.\n- **d)** Dass Costria weiter ein Defizit von 12 hat, das Geld aber in den Konsum fließt, zeigt den entscheidenden Unterschied sehr sauber.\n\nEine kleine Ergänzung zu c): Kauft Costria trotz Aufwertung fast genauso viele Maschinen, steigt seine Importrechnung zunächst. Das Defizit, und damit Berglands Überschuss, könnte dann kurzfristig sogar wachsen.\n\n**Wie geht es weiter?** In dieser Einheit ist **1 Karteikarte** fällig. Ich schlage vor, sie zuerst zu wiederholen. Danach käme die Prüfungsaufgabe **„Drei Länder, zwanzig Jahre“**.\n\nSollen wir mit der Karte weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d933fe19-5bf7-52c7-9b73-0507fbbb095c",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "29a950cb-bfe9-5059-8864-e840d27366fa"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.1,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 94,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Wiederholung ist gestartet: **1 Karte** ist fällig. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder „weiter“, dann geht es mit „Drei Länder, zwanzig Jahre“ weiter. Falls bei dir keine Karte erscheint, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "eec28e40-1f48-5d56-baff-1feaa4324a1c",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 60,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 95,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Länder, zwanzig Jahre\n\nDas ist eine **Prüfungsaufgabe mit maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie möglichst gesammelt in einer Nachricht ab. Bis dahin gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Olmark, Revania und Sumira sind die einzigen Länder dieser Modellwelt. Preise und Wirtschaftsleistung sind in den zwanzig Jahren gleich geblieben. Seit Jahr $2$ haben Olmark und Revania in jedem Jahr einen Überschuss.\n\n**Material 1: Sparen und Investieren in Milliarden Euro im Jahr**\n\n| Land | Größe | Jahr $1$ | Jahr $10$ | Jahr $20$ |\n|---|---|---|---|---|\n| Olmark | Sparen | $200$ | $215$ | $230$ |\n| Olmark | Investieren | $200$ | $200$ | $200$ |\n| Revania | Sparen | $200$ | $200$ | $200$ |\n| Revania | Investieren | $200$ | $185$ | $170$ |\n| Sumira | Sparen | $150$ | $130$ | nicht bekannt |\n| Sumira | Investieren | $150$ | $160$ | $165$ |\n\n**Material 2: Die Länder im Jahr $20$**\n- **Olmark:** Viele Menschen stehen kurz vor der Rente und sorgen vor. Von diesem Geld wollen sie später leben. Straßen, Schulen und Stromnetze sind in gutem Zustand.\n- **Revania:** Der Staat hat Reparaturen lange verschoben. Viele Bahnstrecken sind gesperrt. Betriebe bauen keine neuen Werke, weil das Stromnetz überlastet ist. Die Baubetriebe haben kaum noch freie Beschäftigte.\n- **Sumira:** Haushalte und Staat leihen sich viel Geld im Ausland. Diese Schulden lauten auf Euro. Sumira hat eine eigene Währung, die beiden anderen Länder zahlen mit Euro. Medikamente und Treibstoff muss Sumira einführen. Viele Menschen suchen Arbeit.\n\n**Material 3: Ein möglicher Verlauf (nur für Teil C)**\n\nIm Jahr $21$ ergreift Sumiras Regierung genau eine von drei Maßnahmen: Sie erhebt einen Zoll auf alle Importe, sie kürzt ihre Bestellungen bei heimischen Betrieben, oder sie lässt die Währung abwerten. Bei einem Zoll oder einer Abwertung lägen die Importpreise in Sumiras Währung im Jahr $22$ im Modell höher als im Jahr $20$. Im Jahr $22$ beobachtet man gegenüber dem Jahr $20$:\n- Sumiras Importe sind um $12$ Milliarden Euro gesunken. Weggefallen sind vor allem Bestellungen bei Betrieben in Revania.\n- Sumiras Exporte und alle übrigen Einnahmen und Ausgaben seiner Leistungsbilanz sind gleich geblieben.\n- Importierte Güter kosten in Sumira so viel wie vorher.\n- In Sumira werden auch weniger heimische Güter gekauft.\n- Das Investieren ist in allen drei Ländern gleich geblieben.\n- Die Arbeitslosigkeit ist in Sumira und in Revania gestiegen.\n\n**Material 4: Zwei Vorschläge im Jahr $20$ (nur für Teil D)**\n- **Bauprogramm:** Revanias Staat gibt $20$ Milliarden Euro im Jahr aus, um Bahnstrecken zu erneuern und das Stromnetz auszubauen. Das Geld dafür leiht er sich.\n- **Abwertung:** Sumiras Währung wird gegenüber dem Euro um $10\\,\\%$ billiger.\n\nEine Modellrechnung schätzt die Wirkung nach fünf Jahren. Die Tabelle zeigt nur Revania und Sumira.\n\n| Vorschlag | Revanias Überschuss sinkt um | Sumiras Defizit sinkt um |\n|---|---|---|\n| Bauprogramm | $12$ Milliarden Euro | $9$ Milliarden Euro |\n| Abwertung | $8$ Milliarden Euro | $15$ Milliarden Euro |\n\n### Aufgaben\n\n**A.** Berechne die Leistungsbilanzsalden von Olmark und Revania im Jahr $20$. Erschließe daraus Sumiras Saldo und Sumiras Sparen im Jahr $20$. Bestimme für jedes Land, ob seit Jahr $1$ die Veränderung des Sparens oder des Investierens rechnerisch mehr zur Saldoänderung beigetragen hat. Erkläre mit Material $2$ die jeweils größere Veränderung in Olmark und Revania. Begründe für Sumira eine Vermutung mit dem Material und sage, warum sie unsicher bleibt.\n\n**B.** Eine Beraterin sagt: „Beide Überschüsse sind gleich groß und gleich alt. Also spricht in Olmark und in Revania gleich viel dafür, sie zu verringern.“ Beurteile diesen Schluss. Vergleiche dazu, wie die beiden Überschüsse entstanden sind, und nutze für jedes der beiden Länder eine Angabe aus Material 2. Nenne außerdem ein Risiko, das Olmark durch seinen Überschuss trägt.\n\n**C.** Erschließe aus Material 3, welche der drei Maßnahmen Sumiras Regierung ergriffen hat. Begründe mit einer Beobachtung, warum die beiden anderen ausscheiden. Erkläre dann in einer Wirkungskette, wie die Maßnahme die Arbeitslosigkeit in Sumira und in Revania erhöht hat. Gib außerdem an, um wie viel sich Sumiras Leistungsbilanzdefizit verändert hat und in welche Richtung.\n\n**D.** Revania und Sumira wollen sich auf genau einen der beiden Vorschläge aus Material 4 einigen. Erkläre für jeden Vorschlag mit einer plausiblen Wirkungskette, wie Revanias Überschuss und Sumiras Defizit kleiner werden können. Nenne zu jedem Vorschlag mindestens eine Nebenfolge. Insgesamt müssen Nebenfolgen für beide Länder vorkommen. Gib mit der Modellrechnung an, welchen Vorschlag Revania wählen würde, wenn es nur seinen eigenen Überschuss möglichst stark verringern wollte, und welchen Sumira wählen würde, wenn es nur um sein eigenes Defizit ginge. Entscheide dich dann für einen gemeinsamen Vorschlag. Wäge einen Grund dafür und einen dagegen ab. Berücksichtige dabei beide Länder und stütze deine Gewichtung auf Material $2$ oder $4$."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "29a950cb-bfe9-5059-8864-e840d27366fa"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "29a950cb-bfe9-5059-8864-e840d27366fa",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 62
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "29a950cb-bfe9-5059-8864-e840d27366fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c45b6dfd-f41f-5497-8af4-24c86df44fc2"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "29a950cb-bfe9-5059-8864-e840d27366fa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 21.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 96,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Salden und Ursachen**\n\nSaldo = Sparen − Investieren, in Mrd. Euro, Jahr 20:\n\n- Olmark: 230 − 200 = **+30**\n- Revania: 200 − 170 = **+30**\n- Sumira: Die drei Salden ergeben zusammen null, also 0 − 30 − 30 = **−60**\n- Sumiras Sparen: Investieren + Saldo = 165 − 60 = **105**\n\nProbe: Sparen zusammen 230 + 200 + 105 = 535, Investieren zusammen 200 + 170 + 165 = 535. Passt.\n\n| Jahr 1 bis 20 | Sparen | Investieren | größerer Beitrag |\n|---|---|---|---|\n| Olmark | +30 | 0 | Sparen |\n| Revania | 0 | −30 | Investieren |\n| Sumira | −45 | +15 | Sparen |\n\n- **Olmark:** Viele Menschen stehen kurz vor der Rente und legen Geld zurück, um später davon zu leben. Deshalb steigt das Sparen.\n- **Revania:** Der Staat hat Reparaturen verschoben, und die Betriebe bauen wegen des überlasteten Stromnetzes keine neuen Werke. Deshalb sinkt das Investieren.\n- **Sumira (Vermutung):** Haushalte und Staat leihen sich viel im Ausland, vermutlich weil sie im Verhältnis zum Einkommen mehr für Konsum ausgeben. Unsicher bleibt das, weil Material 2 nicht sagt, wofür das Geld verwendet wird. Das Sparen könnte auch gesunken sein, weil viele keine Arbeit und damit weniger Einkommen haben.\n\n**B. Die Beraterin**\n\nDer Schluss überzeugt nicht. Größe und Dauer sind gleich, die Entstehung ist aber verschieden.\n\n- **Olmark:** Der Überschuss kommt vom höheren Sparen für das Alter. Straßen, Schulen und Netze sind in gutem Zustand, es fehlt also nicht offensichtlich an Investitionen. Hier spricht weniger für ein Verringern.\n- **Revania:** Der Überschuss kommt vom gesunkenen Investieren. Gesperrte Bahnstrecken zeigen, dass etwas fehlt. Hier spricht mehr für ein Verringern.\n\n**Risiko für Olmark:** Der Überschuss baut Forderungen gegen das Ausland auf. Kann Sumira seine Schulden nicht zurückzahlen, verlieren die Sparer in Olmark einen Teil des Geldes, von dem sie im Alter leben wollten.\n\n**C. Sumiras Maßnahme**\n\nDie Regierung hat **die Bestellungen bei heimischen Betrieben gekürzt**. Zoll und Abwertung scheiden aus, weil importierte Güter in Sumira so viel kosten wie vorher. Bei beiden wären sie teurer geworden.\n\nWirkungskette:\n1. Der Staat bestellt weniger bei heimischen Betrieben.\n2. Diese haben weniger Aufträge und entlassen Leute, die Arbeitslosigkeit in Sumira steigt.\n3. Die Einkommen sinken, die Haushalte kaufen weniger, sowohl heimische als auch importierte Güter. Das kostet in Sumira weitere Stellen.\n4. Die Importe sinken um 12 Mrd., vor allem aus Revania.\n5. Betriebe in Revania verlieren Aufträge, auch dort steigt die Arbeitslosigkeit.\n\nDas Defizit ist **um 12 Mrd. Euro kleiner** geworden, von 60 auf 48, weil die Exporte und alles Übrige gleich geblieben sind.\n\n**D. Bauprogramm oder Abwertung**\n\n**Bauprogramm:** Revanias Staat leiht sich Geld und baut. Das Investieren steigt (oder, je nach Buchung, das staatliche Sparen sinkt), also wird der Überschuss kleiner. Die Aufträge schaffen Einkommen, Revania kauft mehr im Ausland, auch in Sumira. Sumiras Exporte steigen und das Defizit sinkt.\n- Nebenfolge Revania: höhere Staatsschulden, und weil die Baubetriebe kaum freie Beschäftigte haben, können die Baupreise steigen.\n- Nebenfolge Sumira: Mehr Exporte können Arbeit schaffen. Waren aus Revania könnten aber teurer werden.\n\n**Abwertung:** Sumiras Güter werden in Euro billiger, Importe in Sumira teurer. Sumira exportiert mehr und importiert weniger, wenn die Mengen stark genug reagieren. Das Defizit sinkt. Revania verkauft weniger nach Sumira, sein Überschuss sinkt.\n- Nebenfolge Sumira: Medikamente und Treibstoff werden teurer, und die Euro-Schulden sind in eigener Währung schwerer zurückzuzahlen.\n- Nebenfolge Revania: Stellen in der Exportindustrie sind gefährdet.\n\n**Eigene Interessen:** Revania würde das Bauprogramm wählen (12 statt 8 Mrd.), Sumira die Abwertung (15 statt 9 Mrd.).\n\n**Entscheidung: Bauprogramm.**\n- **Dafür:** Es setzt bei Revanias fehlenden Investitionen an, und Sumira muss die Lasten einer Abwertung nicht tragen.\n- **Dagegen:** Sumiras Defizit sinkt nur um 9 statt 15 Mrd., es bleiben also etwa 51 statt 45 Mrd. (wenn sich sonst nichts ändert).\n- **Gewichtung:** Für mich wiegt das Dafür schwerer. Die 6 Mrd. Unterschied zählen, aber bei Euro-Schulden und eingeführten Medikamenten und Treibstoff kann eine Abwertung Sumira hart treffen und die Rückzahlung gefährden. Die knappen Baubetriebe sprechen dafür, das Programm schrittweise umzusetzen. Dann könnte die Wirkung aber später kommen als berechnet.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten – bestanden 🎉\n\nDie Prüfung „Drei Länder, zwanzig Jahre“ ist aus meiner Sicht gemeistert und als bestanden gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Salden und Ursachen | 3/3 | Alle Werte stimmen (+30, +30, −60, Sparen 105). Für Sumira hast du eine Vermutung als solche gekennzeichnet und eine zweite mögliche Erklärung genannt. |\n| **B** Beraterin | 3/3 | Du hast den Schluss mit der unterschiedlichen Entstehung zurückgewiesen und das Risiko für Olmarks Sparer benannt. |\n| **C** Maßnahme | 3/3 | Die Kürzung ist richtig aus den unveränderten Importpreisen erschlossen. Die Kette reicht bis in beide Länder, und das Defizit sinkt um 12 Mrd. |\n| **D** Entscheidung | 3/3 | Du hast beide Ketten, die Nebenfolgen und die Eigeninteressen dargestellt und mit Blick auf beide Länder abgewogen. |\n\n**Vergleich mit der Musterlösung**\n- **D, Abwertung:** Du hast über Mengen argumentiert. Noch genauer wird es so: Das Defizit sinkt, wenn sich die Lücke zwischen Sumiras Einfuhrzahlungen und Ausfuhrerlösen **in Euro** verkleinert.\n- **D, Bauprogramm:** Die Musterlösung nennt auch den direkten Weg, dass Revanias Baubetriebe Material in Sumira bestellen. Dein Weg über höhere Einkommen ist genauso plausibel.\n- **D, Urteil:** Auch die Abwertung wäre vertretbar, etwa weil in Sumira schon heute viele Menschen Arbeit suchen. Es zählt die Begründung, nicht die Wahl.\n\nAls Nächstes käme **„Goldstandard und Bretton Woods vergleichen“**. Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "29a950cb-bfe9-5059-8864-e840d27366fa",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "29a950cb-bfe9-5059-8864-e840d27366fa",
+      "expectedStateVersion": 62,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "29a950cb-bfe9-5059-8864-e840d27366fa",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c45b6dfd-f41f-5497-8af4-24c86df44fc2"
+       ],
+       "offered": 15
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.6,
+    "learner": 23.3
+   }
+  },
+  {
+   "index": 97,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Goldstandard und Bretton Woods vergleichen\n\nDie Leitfrage: **1931 gibt Großbritannien die Goldbindung auf, 1971 die USA. Warum?**\n\n### Zwei Regelwerke\n\n**Goldstandard:** Jede Währung entspricht einer festen Menge Gold, und die Zentralbank tauscht Geld in Gold um. Daraus folgen die Wechselkurse. Ist eine Krone 2 g Gold wert und ein Gulden 0,5 g, kostet eine Krone 4 Gulden.\n\n**Bretton Woods (ab 1944):** Nur der Dollar hängt direkt am Gold (35 Dollar je Feinunze), und nur ausländische Währungsbehörden dürfen Dollar in Gold tauschen. Die anderen Länder legen einen **Leitkurs** zum Dollar fest, von dem der Marktkurs um 1 % abweichen darf.\n\n| | Goldstandard | Bretton Woods |\n|---|---|---|\n| Anker | Gold | Dollar, der am Gold hängt |\n| Ausgleich bei Defizit | im Modell: Gold fließt ab, Geld wird knapper, Preise und Löhne sinken | Reserven oder Kredite des Internationalen Währungsfonds (IWF); bei grundlegendem Ungleichgewicht Abwertung |\n| Geldpolitik | kaum Spielraum, der Zins muss die Goldbindung schützen | mehr Spielraum: Leitkurse sind änderbar, viele Länder beschränken Geldanlagen im Ausland |\n\nWarum die beiden Systeme aufgegeben wurden, schauen wir uns danach an den Fällen 1931 und 1971 an.\n\n**Zum Einstieg:** Stell dir ein Land mit dauerhaftem Defizit und vielen Arbeitslosen vor. Unter welchem der beiden Systeme trifft die Anpassung die Beschäftigten vermutlich härter, und warum?\n\nAntworte einfach mit deiner ersten Idee. Wenn du an einer Stelle lieber erst eine Erklärung möchtest, frag nach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "7d632b0b-60b8-5c33-8094-ef1569b313dc"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c45b6dfd-f41f-5497-8af4-24c86df44fc2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11,
+    "learner": 2.6
+   }
+  }
+ ]
+}

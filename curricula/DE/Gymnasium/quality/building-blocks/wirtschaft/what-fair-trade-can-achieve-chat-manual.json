@@ -1,0 +1,947 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "8896d410-cae8-5f78-8653-a56221885ab5",
+ "label": "what-fair-trade-can-achieve",
+ "title": "Was fairer Handel leistet",
+ "taskId": "f5b17465-f970-55eb-bc46-7eff2e41517b",
+ "contentSha256": "sha256:bb7439f668bfa5f97bd60acda7010ebb9b4c9f6f4f3dea59213298d202936483",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 178,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/manual/walk-manual-transcript-178.json",
+   "finalSha256": "sha256:4288e3423478aa176271333e0562c07c11bb74b5fd44c7e37edbcf8c306504fe",
+   "sha256": "sha256:e16f12bcdee84b899af3588e27735bf3cb9cdd220443fe97dc8fc6312172fb43",
+   "bytes": 708864,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 115,
+   "firstGoalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 114
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+     "completed": true,
+     "turn": 117,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5",
+     "completed": true,
+     "turn": 122,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 119,
+   "conversation": 23,
+   "stoppedAtGoalId": "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 120,
+   "newLearningSession": true,
+   "resumedAtGoalId": "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f5b17465-f970-55eb-bc46-7eff2e41517b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:56e77d8e01d6540bbc152637b21c9bb3a44081509c41302ea477ffb3b66514df",
+    "rubricRevision": "sha256:84944ffaa2769201b4a0a4eab91d5d4f351646d40004f21fab64c8deac0f9a1f",
+    "fingerprint": "sha256:8130c7d8253053d0c9f1ec44ba5fd2fcf1118aee308801704249ad44f19aeab3",
+    "passedAt": "2026-12-28T21:44:56.444270Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 123,
+   "taskCoverage": 1,
+   "handedInTurn": 124,
+   "evaluatedInTurn": 124,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 124,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 124,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:56e77d8e01d6540bbc152637b21c9bb3a44081509c41302ea477ffb3b66514df",
+    "rubricRevision": "sha256:84944ffaa2769201b4a0a4eab91d5d4f351646d40004f21fab64c8deac0f9a1f",
+    "fingerprint": "sha256:8130c7d8253053d0c9f1ec44ba5fd2fcf1118aee308801704249ad44f19aeab3",
+    "passedAt": "2026-12-28T21:44:56.444270Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+   "toTitle": "Eine Rechtsnorm auf einen Fall anwenden",
+   "to": {
+    "block": "solving-a-legal-case",
+    "unitId": "f077a837-7fcc-571e-b26d-5f2fe73bb2fd"
+   },
+   "turn": 125,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 114,
+   "goalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 118,
+   "goalId": "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 123,
+   "goalId": "f5b17465-f970-55eb-bc46-7eff2e41517b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 125,
+   "goalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:42:26.862Z",
+   "endedAt": "2026-12-28T21:43:27.957Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:43:28.504Z",
+   "endedAt": "2026-12-28T21:45:16.794Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e21158e7-3bc3-51f2-887f-9eb5a8dd6243": "Wirkungen des fairen Handels beurteilen",
+  "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5": "Ethische Konflikte globaler Produktion analysieren",
+  "f5b17465-f970-55eb-bc46-7eff2e41517b": "Zwei Kaffeeangebote für das Lehrerzimmer",
+  "dae93971-726c-56e5-8044-19dbd40febf7": "Eine Rechtsnorm auf einen Fall anwenden",
+  "61da4203-44c1-5e60-8880-5e8a64943675": "Öffentlich-rechtliche Regelungen beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.5807,
+  "learnerUsd": 0.1194,
+  "totalUsd": 0.7001
+ },
+ "startedAt": "2026-12-28T21:42:26.862Z",
+ "finishedAt": "2026-12-28T21:45:16.794Z",
+ "transcript": [
+  {
+   "index": 114,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirkungen des fairen Handels beurteilen\n\nEs geht darum, was Preis, Zahlungsbedingungen und Standards eines Fairhandels-Angebots für Erzeuger und Käufer bewirken. Probier es gleich an einem Fall. Wenn du zuerst eine Erklärung mit Beispiel möchtest, sag Bescheid.\n\n### Bananen für den Vereinslauf\n\nDer Sportverein Lindental kauft für seinen Lauf 100 kg Bananen. Ein Importeur kauft sie bei einer Kooperative ein (einem Betrieb, der den Erzeugern gemeinsam gehört) und verkauft sie an den Verein. Zwei Angebote liegen vor. Alle Zahlen sind Modelldaten.\n\n| | Klassisch | Fair |\n|---|---|---|\n| Preis für den Verein je kg in Euro | 1,20 | 1,60 |\n| Preis für die Kooperative je kg in Euro | Marktpreis | Mindestpreis 0,50 |\n| Prämie je kg in Euro | keine | 0,05 |\n| Zahlung an die Kooperative | nach der Lieferung | 40 Euro vor der Ernte, Rest bei Lieferung |\n| Standards | nur Gesetze | Schutzkleidung beim Spritzen, einmal im Jahr geprüft |\n\n**a)** Der Marktpreis beträgt 0,40 Euro je kg. Berechne für beide Angebote, wie viel die Kooperative für 100 kg bekommt. Berechne auch, wie viel mehr der Verein bei Fair zahlt.\n\n**b)** Ohne die frühe Zahlung müsste sich die Kooperative 40 Euro zu 10 % Zinsen leihen. Berechne die gesparten Zinsen. Erkläre, welches Risiko der Importeur dafür trägt.\n\n**c)** Jetzt rückwärts: In einem anderen Monat bekommt die Kooperative bei Fair für 100 kg zusammen mit der Prämie 65 Euro. Bestimme den Marktpreis je kg in diesem Monat. Begründe, warum hier nicht der Mindestpreis zählt.\n\n**d)** Trainerin Samira sagt: „Mit dem Mindestpreis hat jede Familie ein sicheres Einkommen.“ Die Kooperative kann aber nur ein Fünftel ihrer Ernte zu fairen Bedingungen verkaufen. Finde den Denkfehler. Beurteile dann, ob der Verein Fair wählen soll. Wäge dafür einen Grund dafür und einen Grund dagegen ab."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 69
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirkungen des fairen Handels beurteilen\n\nAm Ende sollst du begründet sagen können, was ein faires Angebot für **Erzeuger und Käufer** bewirkt, und wo seine Wirkung endet.\n\n**Der Fall:** Neles Schule will für das Schulfest 200 Tafeln Schokolade kaufen. Der Kakao kommt bei beiden Angeboten von einer Kooperative, also einem Betrieb, der den Bauernfamilien gemeinsam gehört. Alle Zahlen sind Modelldaten.\n\n| | Basis | Fair |\n|---|---|---|\n| Preis je Tafel | 1,00 € | 1,40 € |\n| Kakaopreis je kg | Marktpreis, heute 3 € | mindestens 4 € |\n| Prämie je kg (für gemeinsame Vorhaben) | 0 € | 0,50 € |\n| Fabrik zahlt den Kakao | nach der Lieferung | zur Hälfte vor der Ernte |\n| Standards | nur Gesetze | zusätzliche, geprüfte Regeln |\n\nFür jede Tafel braucht man 50 g Kakao.\n\n**Deine erste Vermutung:** Nele sagt: „Wenn wir Fair kaufen, geht der ganze Aufpreis an die Bauernfamilien.“ Stimmt das? Rechne nach, wie viel die Schule mehr zahlt und wie viel die Kooperative mehr bekommt.\n\nDu darfst auch einfach losraten. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Und falls du schon früher daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube, das stimmt nicht.\n\n- **Mehrkosten für die Schule:** 200 · (1,40 € − 1,00 €) = 80 €\n- **Kakaomenge:** 200 · 50 g = 10.000 g = 10 kg\n- **Basis:** 10 kg · 3 € = 30 € an die Kooperative\n- **Fair:** 10 kg · (4 € + 0,50 € Prämie) = 45 €\n- **Mehr für die Kooperative:** 45 € − 30 € = 15 €\n\nKontrolle pro Tafel: 0,05 kg · 1,50 € = 0,075 €, mal 200 sind das 15 €.\n\nVon den 80 € Aufpreis kommen also nur 15 € zusätzlich bei der Kooperative an, knapp 19 %. Und auch die gehen nicht direkt an die Familien, weil die Prämie für gemeinsame Vorhaben gedacht ist. Wo die restlichen 65 € bleiben, kann man aus der Tabelle nicht sehen. Ich vermute, bei Fabrik, Handel und für die Prüfung der Regeln.",
+   "coach": [
+    "Genau, das stimmt nicht. Deine Rechnung ist richtig, und du hast auch sauber getrennt, was die Tabelle zeigt und was nur Vermutung ist. Eine kleine Ergänzung: Von den 15 € zusätzlich sind 10 € höherer Kakaopreis und 5 € Prämie. Beides geht an die Kooperative, aber nur die Prämie ist für gemeinsame Vorhaben bestimmt.\n\nOffen sind noch die frühe Zahlung, die Standards, dein Gesamturteil und die Grenzen der Wirkung. Dafür kommt ein neuer Fall.\n\n### Bananen für den Vereinslauf\n\nDer Sportverein Lindental kauft für seinen Lauf 100 kg Bananen. Ein Importeur kauft sie bei einer Kooperative ein und verkauft sie an den Verein. Alle Zahlen sind Modelldaten.\n\n| | Klassisch | Fair |\n|---|---|---|\n| Preis für den Verein je kg | 1,20 € | 1,60 € |\n| Preis für die Kooperative je kg | Marktpreis | Mindestpreis 0,50 € |\n| Prämie je kg | keine | 0,05 € |\n| Zahlung an die Kooperative | nach der Lieferung | 40 € vor der Ernte, Rest bei Lieferung |\n| Standards | nur Gesetze | Schutzkleidung beim Spritzen, einmal im Jahr geprüft |\n\n**a)** Der Marktpreis beträgt 0,40 € je kg. Berechne für beide Angebote, wie viel die Kooperative für 100 kg bekommt. Berechne auch, wie viel mehr der Verein bei Fair zahlt.\n\n**b)** Ohne die frühe Zahlung müsste sich die Kooperative 40 € zu 10 % Zinsen leihen. Berechne die gesparten Zinsen. Erkläre, welches Risiko der Importeur dafür trägt.\n\n**c)** Jetzt rückwärts: In einem anderen Monat bekommt die Kooperative bei Fair für 100 kg zusammen mit der Prämie 65 €. Bestimme den Marktpreis je kg in diesem Monat. Begründe, warum hier nicht der Mindestpreis zählt.\n\n**d)** Trainerin Samira sagt: „Mit dem Mindestpreis hat jede Familie ein sicheres Einkommen.“ Die Kooperative kann aber nur ein Fünftel ihrer Ernte zu fairen Bedingungen verkaufen. Finde den Denkfehler. Beurteile dann, ob der Verein Fair wählen soll. Wäge dafür einen Grund dafür und einen Grund dagegen ab.\n\n**Zusatz zu d):** Was bewirkt die geprüfte Schutzkleidungsregel für die Menschen in der Kooperative und für den Verein als Käufer, und was kann die Prüfung nicht garantieren?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zahlungen für 100 kg** (Marktpreis 0,40 €)\n\n- Klassisch: 100 · 0,40 € = **40 €**\n- Fair: Der Mindestpreis von 0,50 € liegt über dem Marktpreis, also gilt er: 100 · 0,50 € = 50 €. Dazu kommt die Prämie von 100 · 0,05 € = 5 €, zusammen **55 €**.\n- Der Verein zahlt bei Fair 160 € − 120 € = **40 € mehr**. Davon kommen 15 € zusätzlich bei der Kooperative an.\n\n**b) Frühe Zahlung**\n\n- Gesparte Zinsen: 40 € · 0,10 = **4 €** (wenn die 10 % für den ganzen Leihzeitraum gelten).\n- Risiko des Importeurs: Er zahlt, bevor er Ware hat. Wenn die Ernte durch Sturm oder Krankheit ausfällt oder die Qualität nicht stimmt, bekommt er vielleicht keine Bananen und sein Geld nicht oder erst spät zurück. Außerdem fehlen ihm die 40 € in der Zwischenzeit.\n\n**c) Rückwärts**\n\n- Ohne Prämie: 65 € − 5 € = 60 €\n- Je kg: 60 € : 100 kg = **0,60 €**\n- Probe: 100 · 0,60 € + 5 € = 65 €\n- Der Mindestpreis ist nur eine Untergrenze. Liegt der Marktpreis mit 0,60 € darüber, wird der höhere Marktpreis gezahlt. Bei 0,50 € kämen nur 55 € heraus.\n\n**d) Denkfehler und Urteil**\n\nSamira verwechselt den Preis je kg mit dem Einkommen. Das Einkommen hängt auch davon ab, wie viel geerntet und verkauft wird und wie hoch die Kosten sind. Außerdem gilt der Mindestpreis nur für das eine Fünftel, das fair verkauft wird. Die anderen vier Fünftel bekommen die normalen Bedingungen.\n\n- Dafür: Die Kooperative bekommt in unserem Fall 55 € statt 40 €, ist bei fallenden Preisen für diese Menge abgesichert und bekommt früh Geld.\n- Dagegen: Der Verein zahlt 40 € mehr, aber nur 15 € davon kommen zusätzlich bei der Kooperative an.\n\nMein Urteil: Der Verein sollte Fair wählen, wenn er die 40 € tragen kann, ohne an Wichtigerem zu sparen. Er sollte aber nicht behaupten, damit seien die Familien abgesichert. Wäre das Geld sehr knapp, fände ich auch Klassisch vertretbar.\n\n**Zusatz: Schutzkleidung**\n\n- Für die Menschen in der Kooperative: Beim Spritzen kommen weniger Gifte an Haut und Atemwege, das Gesundheitsrisiko sinkt.\n- Für den Verein: Er bekommt eine geprüfte Information darüber, wie produziert wird, und kann sich eher darauf verlassen als auf ein bloßes Werbeversprechen. Die Bananen selbst werden dadurch nicht unbedingt besser.\n- Nicht garantiert: Die Prüfung findet nur einmal im Jahr statt. Sie kann nicht sicherstellen, dass die Kleidung an allen anderen Tagen und von allen getragen wird, und auch nicht, dass niemand krank wird.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Du hast alle Teile richtig gelöst. Aus meiner Sicht ist das Lernziel „Wirkungen des fairen Handels beurteilen“ erreicht, und es ist gespeichert.**\n\nBesonders gelungen:\n- **Preis:** Du hast in a) und c) richtig entschieden, wann der Mindestpreis gilt und wann der Marktpreis.\n- **Frühe Zahlung:** Du hast beide Seiten gezeigt, die gesparten Zinsen der Kooperative und das Risiko des Importeurs.\n- **Denkfehler:** Du hast Preis und Einkommen klar getrennt und an die vier Fünftel gedacht, für die der Mindestpreis nicht gilt.\n- **Urteil und Standards:** Du hast deine Entscheidung an eine Bedingung geknüpft und deutlich gesagt, was eine Prüfung einmal im Jahr nicht garantieren kann.\n\nAls Nächstes käme **„Ethische Konflikte globaler Produktion analysieren“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum fairen Handel?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e21158e7-3bc3-51f2-887f-9eb5a8dd6243",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Ethische Konflikte globaler Produktion analysieren\n\nGerade ging es darum, was ein faires Angebot bewirkt. Jetzt fragen wir: **Wo entsteht eigentlich der Konflikt, und wer kann was daran ändern?**\n\n**Der Fall:** Für das Schulfest bestellt Neles Schule auch 100 T-Shirts. Sie sollen je 6 € kosten und in drei Wochen da sein. Der Hersteller lässt sie in seiner Fabrik in einem Modellland nähen und sagt zu, weil die Schule sonst woanders bestellt. Dort arbeitet Daria.\n- Für die drei Wochen stellt er niemanden zusätzlich ein, weil das teuer wäre. Daria näht deshalb bis zu 12 Stunden am Tag. Sie macht mit, weil sie den Lohn braucht.\n- Der Hersteller spart auch an der Reinigung des Färbewassers.\n\n**Zwei Begriffe dazu:**\n- Ein **Interesse** ist das, was jemand für sich erreichen will.\n- Ein **ethischer Maßstab** ist eine Regel, mit der wir prüfen, ob wir andere richtig behandeln, zum Beispiel: Arbeit soll niemanden krank machen. Oder: Auch spätere Menschen brauchen sauberes Wasser.\n\nEin Interesse ist nicht von sich aus schlecht. Ein Konflikt entsteht, wenn es **auf Kosten eines Maßstabs** erfüllt wird.\n\n**Dein erster Gedanke:** Ein Mitschüler sagt: „Schuld ist nur der Hersteller.“ Siehst du das auch so? Überlege, wer was will und wie die Bestellung der Schule mit Darias langen Schichten zusammenhängt.\n\nEine Vermutung reicht. Wenn du lieber erst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dae93971-726c-56e5-8044-19dbd40febf7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel zum fairen Handel ist gespeichert. Die ethischen Konflikte sind noch offen.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Ethische Konflikte globaler Produktion analysieren**\n\nEs geht darum, an einem weltweit gehandelten Produkt zu zeigen, wo und warum die Wünsche der Beteiligten damit zusammenstoßen, was richtig wäre.\n\n**Der Fall:** Für das Schulfest bestellt Neles Schule 100 T-Shirts. Sie sollen je 6 Euro kosten und in drei Wochen da sein. Der Hersteller lässt sie in seiner Fabrik in einem Modellland nähen. Dort arbeitet Daria.\n\n**Zwei Begriffe, die du brauchst:**\n- Ein **Interesse** ist das, was jemand für sich erreichen will. Es ist nicht von sich aus schlecht.\n- Ein **ethischer Maßstab** ist eine Regel, mit der wir prüfen, ob wir andere richtig behandeln, zum Beispiel Gesundheit, fairer Lohn, Schutz der Kinder oder Rücksicht auf die Natur.\n\nEin **Konflikt** entsteht, wenn ein Interesse auf Kosten eines Maßstabs erfüllt wird.\n\n**Deine erste Idee:** Wie könnte der Wunsch der Schule (billig und in drei Wochen) bei Daria ankommen? Beschreibe es Schritt für Schritt und nenne den Maßstab, der dabei in Gefahr gerät.\n\nEs muss noch nicht perfekt sein. Wenn du lieber erst ein vollständig erklärtes Beispiel möchtest oder gleich eine Übungsaufgabe probieren willst, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dae93971-726c-56e5-8044-19dbd40febf7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Weil die Schule nur 6 Euro pro Shirt zahlt und es schnell gehen soll, drückt der Hersteller seine Kosten, also bekommt Daria wenig Lohn und muss in den drei Wochen viele Überstunden machen, vielleicht ohne Pausen. Dabei geraten vor allem ihre Gesundheit und ein fairer Lohn in Gefahr.",
+   "coach": [
+    "Das ist eine gute Wirkungskette: Du gehst von der Schule über den Hersteller bis zu Daria und nennst zwei passende Maßstäbe.\n\nZwei Dinge machen sie noch genauer:\n- **Lohn:** Ein niedriger Preis kann auf den Lohn drücken. Unfair ist der Lohn nach unserem Maßstab dann, wenn Daria trotz voller Arbeit nicht davon leben kann.\n- **Darias Sicht:** Sie hat auch selbst ein Interesse. Sie braucht den Lohn und macht die Überstunden deshalb vielleicht mit, obwohl sie ihr schaden.\n\nProbier das jetzt selbstständig an einem neuen Fall.\n\n### Rosen für den Abschlussball\n\nEin Jahrgang bestellt für den Abschlussball 300 Rosen. Sie kommen von einer Blumenfarm an einem See in einem Modellland. Vier Beteiligte erzählen:\n\n- **Jahrgang:** „Die Rosen sollen makellos sein und höchstens 1 Euro je Stück kosten.“\n- **Farm:** „Für die vielen Ballbestellungen wie eure verlangt der Händler kurzfristig doppelt so viele makellose Rosen. Dann spritzen wir mehr Gift gegen Insekten. Die Leute müssen gleich danach wieder ins Gewächshaus. Schaffen wir die Menge nicht, kauft er woanders.“\n- **Arbeiterin Grace:** „Nach dem Spritzen brennen meine Augen. Aber hier verdiene ich mehr als bei anderen Betrieben. Ich will die Stelle behalten.“\n- **Fischer am See:** „Das Abwasser der Farm fließt in den See. Eine Wasserprobe zeigt, dass damit Reste des Spritzmittels in Mengen in den See gelangen, die Fischen schaden.“\n\n**a)** Nenne je ein Interesse des Jahrgangs, der Farm und der Arbeiterin Grace.\n\n**b)** Nenne zwei ethische Maßstäbe, die hier verletzt werden. Belege jeden mit einer Aussage aus dem Fall.\n\n**c)** Ein Schüler sagt: „Unser Jahrgang hat damit nichts zu tun. Schuld ist allein die Farm.“ Erkläre mit einer Wirkungskette, was er übersieht.\n\n**d)** Jetzt rückwärts: Ein Jahr später kostet jede Rose 10 Cent mehr. Graces Augen brennen nicht mehr. Eine neue Wasserprobe zeigt, dass mit dem Abwasser der Farm noch immer so viel Spritzmittel in den See gelangt, dass es Fischen schadet. Erschließe, was die Farm wahrscheinlich geändert hat und welcher Konflikt geblieben ist. Schlage eine Maßnahme gegen diesen Konflikt vor und nenne eine Folge für die Käufer.\n\nStichpunkte reichen, solange deine Begründungen erkennbar sind."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Interessen**\n- Jahrgang: makellose Rosen für höchstens 1 Euro je Stück.\n- Farm: die bestellte Menge liefern, damit der Händler nicht woanders kauft.\n- Grace: ihre Stelle mit dem vergleichsweise guten Verdienst behalten.\n\n**b) Verletzte Maßstäbe**\n- Gesundheit: Die Leute müssen gleich nach dem Spritzen wieder ins Gewächshaus, und Grace sagt: „Nach dem Spritzen brennen meine Augen.“\n- Rücksicht auf die Natur: Laut Wasserprobe gelangen Spritzmittelreste in Mengen in den See, die Fischen schaden. Das trifft wahrscheinlich auch den Fischer.\n\n**c) Wirkungskette**\nDie Jahrgänge bestellen zum Ball viele makellose, billige Rosen → der Händler verlangt von der Farm kurzfristig doppelt so viele → die Farm spritzt mehr Gift und schickt die Leute gleich wieder hinein → Graces Augen brennen und mit dem Abwasser kommt Spritzmittel in den See.\n\nDer Schüler übersieht, dass die Nachfrage des Jahrgangs ein Teil des Drucks ist. Die Farm ist trotzdem verantwortlich, weil sie entscheidet, wie sie spritzt und was mit dem Abwasser passiert. Der Jahrgang ist also mitbeteiligt, aber nicht allein schuld.\n\n**d) Rückwärts**\n- Vermutlich geändert: Die Farm schützt jetzt die Arbeiterinnen besser, zum Beispiel durch eine Wartezeit, bevor sie nach dem Spritzen wieder ins Gewächshaus dürfen, oder durch Schutzbrillen und Schutzkleidung. Das könnte von den 10 Cent bezahlt worden sein. Sicher weiß man das aber nicht.\n- Geblieben: Das Interesse an vielen makellosen und günstigen Rosen geht weiter auf Kosten der Natur und des Fischers, weil noch genauso schädliche Mengen in den See gelangen.\n- Maßnahme: Die Farm reinigt das Abwasser, bevor es in den See fließt (z. B. mit einer Filteranlage), und eine regelmäßige Wasserprobe kontrolliert das.\n- Folge für die Käufer: Die Rosen werden wahrscheinlich noch etwas teurer. Bei angenommen weiteren 10 Cent wären das für 300 Rosen 300 · 0,10 € = 30 € mehr.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst: Das Lernziel „Ethische Konflikte globaler Produktion analysieren“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **a) Interessen:** Du nennst für alle drei, was sie selbst erreichen wollen, und vermischst das nicht mit Maßstäben.\n- **b) Maßstäbe:** Gesundheit und Rücksicht auf die Natur sind beide mit Aussagen aus dem Fall belegt.\n- **c) Wirkungskette:** Sie ist vollständig, und du verteilst die Verantwortung: Der Jahrgang macht mit Druck, die Farm entscheidet über das Spritzen und das Abwasser.\n- **d) Rückwärts:** Du erschließt eine plausible Änderung und sagst ehrlich, dass sie nicht sicher ist. Auch den verbleibenden Konflikt, die Maßnahme und die Folge für die Käufer hast du klar benannt.\n\nEin kleiner Gedanke zur Maßnahme: Ein Filter hilft nur, wenn er die Spritzmittelreste tatsächlich zurückhält. Deshalb ist deine Kontrolle durch Wasserproben wichtig. Weniger zu spritzen wäre ein zweiter Weg, der schon an der Ursache ansetzt.\n\nAls Nächstes ist die Abschlussaufgabe **„Zwei Kaffeeangebote für das Lehrerzimmer“** vorgeschlagen. Sie ist eine Prüfung, die du ohne Hilfen bearbeitest und auf einmal abgibst. **Wollen wir damit weitermachen, oder hast du noch Fragen zum Rosenfall?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5",
+      "expectedStateVersion": 71,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e5ed258-dfe5-5ea6-9a40-859e79ef0ce5",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f5b17465-f970-55eb-bc46-7eff2e41517b"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 8.1
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Zwei Kaffeeangebote für das Lehrerzimmer**\n\nDas ist eine Prüfung mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einem Mal ab. Vor der Abgabe gebe ich keine Hinweise und prüfe auch keine Zwischenergebnisse.\n\n---\n\nDas Kollegium einer Schule trinkt im Jahr 40 kg Kaffee. Zwei Angebote liegen vor: Hochtal und Morgen. Jedes kommt von einer eigenen Rösterei. Alle Angaben sind erfundene Modelldaten. Steuern sind weggelassen.\n\n**Die Angebote heute, je kg Kaffee**\n\n| | Hochtal | Morgen |\n|---|---|---|\n| Erzeuger | Kooperative | Plantage |\n| Preis für die Erzeuger | 4,50 Euro | 3,00 Euro |\n| Prämie für die Erzeuger | 0,50 Euro | keine |\n| Transport und Handel | 3,00 Euro | 2,00 Euro |\n| Rösterei | 7,00 Euro | 5,00 Euro |\n| Laden | 5,00 Euro | 5,00 Euro |\n| Verkaufspreis | 20,00 Euro | 15,00 Euro |\n| Anbaukosten der Erzeuger ohne Zinsen | 3,50 Euro | 2,80 Euro |\n| Dünger | 0,3 kg | 0,1 kg |\n| Felder | keine Schattenbäume | viele Schattenbäume, in denen Vögel leben |\n| Regeln | Siegel: Kinderarbeit verboten, einmal im Jahr geprüft | nur Gesetze, keine Prüfung durch die Rösterei |\n\nDie Plantage Morgen bekommt immer den Marktpreis. Er beträgt heute 3,00 Euro je kg. Für Hochtal gilt ein Mindestpreis von 4,50 Euro je kg. Viel Dünger kann Flüsse und Grundwasser belasten.\n\n**Die Kooperative Hochtal in zwei Jahren**\n\n| | erstes Jahr | zweites Jahr |\n|---|---|---|\n| verkaufte Menge in kg | 10 000 | 10 000 |\n| Preis je kg in Euro | 4,50 | 4,50 |\n| Prämie je kg in Euro | 0,50 | 0,50 |\n| Anbaukosten je kg ohne Zinsen in Euro | 3,50 | 3,50 |\n| Rest nach Anbaukosten und Zinsen, ohne Prämie, in Euro | 8 000 | 9 500 |\n\nVor jeder Ernte leiht sich die Kooperative Geld. Die Bank verlangt in beiden Jahren 10 % Zinsen auf den geliehenen Betrag. Zwischen den beiden Jahren änderte die Rösterei genau eine Bedingung im Vertrag. Sonst blieb alles gleich.\n\n**Stimmen zum Kaffee Morgen**\n- **Rösterei:** „Vor den Feiertagen brauchen wir schnell mehr Kaffee. Wir zahlen der Plantage denselben Preis wie sonst, weil wir bei teurerem Kaffee Kunden verlieren könnten.“\n- **Plantage:** „Bei diesem Preis halten wir unsere Kosten niedrig, indem wir wenig je Korb zahlen.“\n- **Pflückerin Elena:** „Die Plantage zahlt mir wenig Geld je Korb. Der Lohn reicht nur, wenn viele Körbe voll werden. Deshalb pflückt mein Sohn Tomás mit. Er ist 11 Jahre alt und fehlt in der Erntezeit wochenlang in der Schule.“\n- **Kollegium:** „Bisher wollten wir nie mehr als 15 Euro je kg zahlen.“\n\n**ILO-Übereinkommen über das Mindestalter, Artikel 2 und 7 (vereinfacht):** Auch für leichte Arbeit liegt die Altersgrenze bei mindestens 12 Jahren. Sie darf den Schulbesuch nicht stören.\n\n---\n\n### Aufgaben\n\n**A.** Der Marktpreis ändert sich. Berechne für Hochtal und für Morgen, wie viel Euro den Erzeugern je kg nach Abzug der Anbaukosten bleiben, erst bei einem Marktpreis von 2,50 Euro je kg, dann bei 5,00 Euro je kg. Lass Prämie und Zinsen dabei weg. Erkläre mit deinen Ergebnissen, wann der Mindestpreis Hochtal schützt und wann er keine Rolle spielt. Berechne außerdem für beide Angebote, wie viel Prozent des heutigen Verkaufspreises die Erzeuger bekommen, bei Hochtal mit der Prämie.\n\n**B.** Erschließe aus der Tabelle, wie sich der Bankkredit der Kooperative verändert hat. Welche Vertragsänderung könnte das erklären? Begründe deine Vermutung mit der Tabelle und erkläre, welchen Nachteil die Änderung für die Rösterei haben kann. Berechne außerdem, um wie viel Euro sich der Bankkredit verändert hat.\n\n**C.** Analysiere den Konflikt beim Kaffee Morgen. Nenne je ein Interesse der Rösterei, der Pflückerin Elena und des Kollegiums. Nenne den ethischen Maßstab, der bei Tomás verletzt wird. Erkläre in mindestens drei Schritten mit Gründen, wie die Interessen zusammen dazu beitragen, dass Tomás pflückt. Eine Lehrerin schlägt vor: „Die Plantage verbietet, Kinder mitzubringen. Dann ist alles gelöst.“ Gib außerdem an, welches Problem Elenas Familie dann droht und unter welcher Bedingung es eintritt.\n\n**D.** Ein Lehrer sagt: „Hochtal hat das Siegel. Also ist es für Menschen, Umwelt und Käufer das bessere Angebot, und wir müssen nichts mehr vergleichen.“ Erkläre, was die geprüfte Regel von Hochtal verlangt und was das Kollegium aus der Prüfung erfährt. Prüfe damit den Schluss des Lehrers. Entscheide dann selbst, welches Angebot das Kollegium wählen soll. Stelle dafür einen Grund für Hochtal und einen Grund für Morgen gegenüber. Die beiden Gründe sollen aus verschiedenen Dimensionen der Nachhaltigkeit kommen und sich auf das Material stützen. Begründe, welcher schwerer wiegt. Nenne zum Schluss eine Frage, die das Material offenlässt und die das Kollegium vor dem Kauf klären sollte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f5b17465-f970-55eb-bc46-7eff2e41517b",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 73
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f5b17465-f970-55eb-bc46-7eff2e41517b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dae93971-726c-56e5-8044-19dbd40febf7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f5b17465-f970-55eb-bc46-7eff2e41517b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Marktpreis ändert sich**\n\nGerechnet: Preis für die Erzeuger minus Anbaukosten, je kg, ohne Prämie und Zinsen.\n\n| Marktpreis | Hochtal | Morgen |\n|---|---|---|\n| 2,50 € | 4,50 − 3,50 = **1,00 €** (Mindestpreis gilt) | 2,50 − 2,80 = **−0,30 €** (Verlust) |\n| 5,00 € | 5,00 − 3,50 = **1,50 €** | 5,00 − 2,80 = **2,20 €** |\n\nDer Mindestpreis schützt Hochtal, wenn der Marktpreis unter 4,50 € liegt. Bei 2,50 € bleibt so noch 1,00 € übrig, während Morgen draufzahlt. Liegt der Marktpreis über 4,50 €, spielt er keine Rolle. Ich nehme an, dass Hochtal dann den höheren Marktpreis bekommt, weil ein Mindestpreis nur eine Untergrenze ist.\n\nAnteil am heutigen Verkaufspreis:\n- Hochtal: (4,50 + 0,50) / 20 = 5 / 20 = **25 %**\n- Morgen: 3 / 15 = **20 %**\n\n**B. Bankkredit der Kooperative**\n\n- Einnahmen ohne Prämie: 10 000 · 4,50 = 45 000 €\n- Anbaukosten: 10 000 · 3,50 = 35 000 €\n- Rest vor Zinsen: 10 000 €\n- 1. Jahr: Zinsen 10 000 − 8 000 = 2 000 €, also Kredit 2 000 / 0,10 = 20 000 €\n- 2. Jahr: Zinsen 10 000 − 9 500 = 500 €, also Kredit 500 / 0,10 = 5 000 €\n\nDer Kredit ist um **15 000 € gesunken**.\n\nVermutung: Die Rösterei zahlt jetzt einen Teil des Kaufpreises schon vor der Ernte (Vorauszahlung, etwa 15 000 €). Das passt zur Tabelle, weil Menge, Preis, Prämie und Kosten gleich sind und nur die Zinsen kleiner wurden.\n\nNachteil für die Rösterei: Ihr Geld ist früher weg und fehlt ihr bis zum Verkauf, vielleicht muss sie selbst einen Kredit aufnehmen. Außerdem trägt sie das Risiko, bei einer schlechten Ernte weniger Kaffee für ihr Geld zu bekommen.\n\n**C. Konflikt beim Kaffee Morgen**\n\nInteressen:\n- Rösterei: schnell mehr Kaffee bekommen, ohne mehr zu zahlen, damit sie keine Kunden verliert.\n- Elena: genug verdienen, damit der Lohn zum Leben reicht.\n- Kollegium: höchstens 15 € je kg zahlen.\n\nVerletzter Maßstab: Schutz der Kinder, mit dem Recht auf Schulbesuch. Tomás ist 11, die Altersgrenze liegt auch für leichte Arbeit bei mindestens 12, und er fehlt wochenlang in der Schule.\n\nWirkungskette:\n1. Das Kollegium will höchstens 15 € zahlen, und die Rösterei fürchtet, bei teurerem Kaffee Kunden zu verlieren.\n2. Deshalb zahlt sie der Plantage nicht mehr, obwohl sie vor den Feiertagen schnell mehr Kaffee will.\n3. Die Plantage hält bei diesem Preis ihre Kosten niedrig (bei 3,00 € Preis und 2,80 € Anbaukosten bleiben nur 0,20 €) und zahlt wenig je Korb.\n4. Elena braucht deshalb viele volle Körbe, um leben zu können. Also pflückt Tomás mit und verpasst die Schule.\n\nDas Kollegium ist damit nur ein Teil der Ursache. Die Plantage entscheidet selbst über den Korblohn.\n\nZum Vorschlag der Lehrerin: Damit ist nicht alles gelöst. Der Familie droht, dass das Geld nicht mehr zum Leben reicht. Das passiert, wenn das Verbot wirklich eingehalten wird, der Lohn je Korb gleich bleibt und die Familie kein anderes Einkommen hat. Besser wäre ein Verbot zusammen mit einem höheren Korblohn.\n\n**D. Siegel und Entscheidung**\n\nDie geprüfte Regel verlangt, dass es keine Kinderarbeit gibt. Geprüft wird einmal im Jahr. Das Kollegium erfährt daraus höchstens, ob bei dieser Prüfung ein Verstoß gefunden wurde. Über den Rest des Jahres, über Löhne von Pflückern oder über die Umwelt sagt sie nichts.\n\nDer Schluss des Lehrers stimmt deshalb nicht. Bei der Umwelt ist Hochtal sogar schlechter: keine Schattenbäume und 0,3 statt 0,1 kg Dünger je kg Kaffee. Für die Käufer ist es teurer: 40 · 20 = 800 € statt 40 · 15 = 600 €, also 200 € mehr im Jahr.\n\nGegenüberstellung:\n- Für Hochtal (sozial): Kinderarbeit ist verboten und wird geprüft, dazu gibt es Mindestpreis und Prämie.\n- Für Morgen (ökologisch): viele Schattenbäume, in denen Vögel leben, und weniger Dünger, also weniger Belastung für Flüsse und Grundwasser.\n\n**Ich wähle Hochtal.** Der soziale Grund wiegt für mich schwerer, weil es bei Morgen nicht nur ein mögliches Risiko ist: Tomás arbeitet dort und fehlt in der Schule, und das kann er später schwer nachholen. Der Nachteil bei der Umwelt bleibt aber echt, und das Kollegium müsste mehr als seine bisherigen 15 € zahlen.\n\nOffene Frage: Findet die Prüfung bei Hochtal in der Erntezeit und unangekündigt statt, und was hat die letzte Prüfung ergeben?\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nZum Bestehen waren 10 Punkte nötig. **„Zwei Kaffeeangebote für das Lehrerzimmer“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Mindestpreis | 3/3 | Alle vier Werte stimmen. Du erklärst den Mindestpreis richtig als Untergrenze, und die Anteile von 25 % und 20 % sind korrekt. |\n| **B** Bankkredit | 3/3 | Du schließt von den gesunkenen Zinsen auf den kleineren Kredit (20 000 € auf 5 000 €, also 15 000 € weniger). Die Vorauszahlung und der Nachteil für die Rösterei passen dazu. |\n| **C** Konflikt | 3/3 | Interessen, Maßstab und eine begründete Kette in vier Schritten. Beim Verbot nennst du die drohende Folge und die Bedingungen. |\n| **D** Siegel und Urteil | 3/3 | Du trennst sauber, was die Prüfung zeigt und was nicht, wägst Soziales gegen Ökologie ab und stellst eine wichtige offene Frage. |\n\n**Zum Vergleich mit der Musterlösung**\n- **B:** Auch dort ist ein höherer Vorschuss die mögliche Erklärung. Welche Änderung wirklich vereinbart wurde, verrät die Tabelle nicht. Du hast das richtig als Vermutung formuliert.\n- **C, ein Feinschliff ohne Abzug:** Sprich das Zwischenglied offen aus: Ohne Tomás füllt Elena **weniger Körbe**, deshalb verdient sie weniger.\n- **D:** Die Entscheidung für Morgen wäre mit guter Begründung genauso richtig gewesen, etwa mit Wasserschutz, Vogellebensraum und Elenas Lohn.\n\nAls Nächstes ist **„Eine Rechtsnorm auf einen Fall anwenden“** vorgeschlagen. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f5b17465-f970-55eb-bc46-7eff2e41517b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f5b17465-f970-55eb-bc46-7eff2e41517b",
+      "expectedStateVersion": 73,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f5b17465-f970-55eb-bc46-7eff2e41517b",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dae93971-726c-56e5-8044-19dbd40febf7"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 19.1
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Eine Rechtsnorm auf einen Fall anwenden**\n\nJetzt geht es darum, einen Rechtsfall so zu lösen, wie ein Gericht vorgeht.\n\n**Das Werkzeug in Kürze:** Eine **Rechtsnorm** ist eine Regel im Gesetz. Lies sie mit der Frage „Wenn was? Dann was?“:\n- Die Bedingungen nach dem „Wenn“ heißen **Tatbestandsmerkmale**, alle zusammen der **Tatbestand**.\n- Das „Dann“ ist die **Rechtsfolge**.\n- Achte auf **„und“** (die Merkmale müssen zusammen vorliegen) und **„oder“** (eines genügt).\n- Eine **Ausnahme** prüfst du erst, wenn die Grundregel erfüllt ist.\n\nWenn dir das neu ist, erkläre ich es dir zuerst an einem Fall mit einer gefundenen Kamera. Sonst probier es direkt:\n\n### Geld zurück für die Saisonkarte?\n\nModellstadt hat für ihr Freibad eigene Regeln erlassen, eine Satzung. In dieser erfundenen Freibadsatzung steht:\n\n> „Wer eine Saisonkarte gekauft hat und das Freibad wegen Krankheit oder wegen eines Umzugs mindestens 4 Wochen lang nicht besuchen kann, bekommt von der Stadt die Hälfte des Kaufpreises zurück. Das gilt nicht, wenn in dieser Zeit eine andere Person die Karte benutzt hat und der Käufer damit einverstanden war.“\n\nHelin hat eine Saisonkarte für 70 Euro gekauft. Im Juni wird sie krank und kann 6 Wochen lang nicht ins Freibad. In dieser Zeit nimmt ihr Bruder heimlich die Karte und geht damit schwimmen. Helin weiß davon nichts. Sie hätte es ihm verboten.\n\n**a)** Nenne für beide Sätze die Tatbestandsmerkmale und die Rechtsfolge. Gib an, welche Merkmale zusammen vorliegen müssen und wo eines genügt.\n\n**b)** Prüfe, ob der erste Satz bei Helin erfüllt ist. Nenne zu jedem nötigen Merkmal eine Angabe aus dem Fall.\n\n**c)** Die Stadt schreibt: „Eine andere Person hat die Karte benutzt. Also bekommen Sie nichts.“ Finde den Denkfehler. Sag dann, wie viel Geld Helin zurückbekommt.\n\n**d)** Jetzt rückwärts: Auch Tom hat eine Saisonkarte gekauft. Im Sommer ist er umgezogen. Krank war er nie, und niemand sonst hat seine Karte benutzt. Trotzdem lehnt die Stadt seinen Antrag zu Recht ab. Erschließe, welches Merkmal fehlt, und erfinde eine Angabe, die dazu passt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 75
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "61da4203-44c1-5e60-8880-5e8a64943675"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dae93971-726c-56e5-8044-19dbd40febf7",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 1.8
+   }
+  }
+ ]
+}

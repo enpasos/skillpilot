@@ -181,6 +181,15 @@ const grandfatheredOccurrences: GrandfatheredOccurrence[] = [
     found: 'learning landscape',
     lineSha256: 'd56397c29971e66420b28775bc935dacf9279e30bcc372cac29ea6db7a41b749',
   },
+  // The corrected picture was made with the prompt of its first version. The record keeps the text as it was sent.
+  {
+    ruleId: 'TRM-001',
+    path: 'curricula/DE/Gymnasium/visualizations/wirtschaftswissenschaften/e2ac2cc2-894a-5e61-8acb-f5d88811739d/e2ac2cc2-894a-5e61-8acb-f5d88811739d.m9-20261228.prompt.md',
+    line: 37,
+    column: 88,
+    found: 'learning landscape',
+    lineSha256: 'd4c5ad4494cf34d5d851a396a41b671f11da6accae6adb0f766a91b66bc5a236',
+  },
   // Preserve exact original Economics provider inputs and their provenance quotes.
   // Independently reviewed in wirtschaft-37-historical-provider-wording-exact-eligibility-20261008-v1.
   {

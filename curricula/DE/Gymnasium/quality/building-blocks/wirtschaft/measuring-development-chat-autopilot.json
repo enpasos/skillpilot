@@ -1,0 +1,1015 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "32e4816f-6fd3-560d-aca1-b56f5e9e5de6",
+ "label": "measuring-development",
+ "title": "Entwicklung messen",
+ "taskId": "cc37b5f1-896b-5734-8e36-82d024665687",
+ "contentSha256": "sha256:765cfa5df5103766a7a639a3a964098522f1bfcd08a99b3e9b53eabf64397df6",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendBuild": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9f5935d60d1a9f92131ac4c4e5c0c4d0e9a556e20969d02a4d2fe8661d1832b9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-8b59fe73",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "investigating-your-own-question",
+   "disagreements-over-environmental-policy",
+   "measuring-development",
+   "what-companies-owe-society"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 60,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-8b59fe73/autopilot/walk-autopilot-transcript-60.json",
+   "finalSha256": "sha256:512abb6b88210910355a8fa1a0934b01de1d5baf73c3eb97c63d02c16523086b",
+   "sha256": "sha256:fe171c7cfaf68136d21c259028c105d82744127ea34e5fe816a6b50314fd3717",
+   "bytes": 218384,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 47,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 32,
+   "firstGoalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+   "chosenBy": "backend",
+   "startedInTurn": 31
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+     "completed": true,
+     "turn": 34,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "fed15db6-e700-514d-a65e-6c2a34f1c81a",
+     "completed": true,
+     "turn": 37,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec",
+     "completed": true,
+     "turn": 41,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "122cac97-6cf3-5b41-87b8-4da064aac5a7",
+     "completed": true,
+     "turn": 44,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 38,
+   "conversation": 5,
+   "stoppedAtGoalId": "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 39,
+   "newLearningSession": true,
+   "resumedAtGoalId": "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "cc37b5f1-896b-5734-8e36-82d024665687",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:57459069abfc8cfe665fa9327b219a6157ec9b6b7e55edc3addf0f1f5ce07bbd",
+    "rubricRevision": "sha256:24d5e58ce1e2f07d1f62f700d94d4b3f9eb936e6aeda5258bada7a8ff010ce0e",
+    "fingerprint": "sha256:058f53a72beeae5bda5f946e679f293b49b0191b8c59dbac0d3ddcc30a6032b6",
+    "passedAt": "2026-12-29T01:04:36.064474Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 45,
+   "taskCoverage": 1,
+   "handedInTurn": 46,
+   "evaluatedInTurn": 46,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 46,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 46,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:57459069abfc8cfe665fa9327b219a6157ec9b6b7e55edc3addf0f1f5ce07bbd",
+    "rubricRevision": "sha256:24d5e58ce1e2f07d1f62f700d94d4b3f9eb936e6aeda5258bada7a8ff010ce0e",
+    "fingerprint": "sha256:058f53a72beeae5bda5f946e679f293b49b0191b8c59dbac0d3ddcc30a6032b6",
+    "passedAt": "2026-12-29T01:04:36.064474Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+   "toTitle": "Wirtschaftsethische Ansätze anwenden",
+   "to": {
+    "block": "what-companies-owe-society",
+    "unitId": "200289a7-b4c0-5a90-9b1c-60d5895be837"
+   },
+   "turn": 46,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 31,
+   "goalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 34,
+   "goalId": "fed15db6-e700-514d-a65e-6c2a34f1c81a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 37,
+   "goalId": "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 41,
+   "goalId": "122cac97-6cf3-5b41-87b8-4da064aac5a7",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 44,
+   "goalId": "cc37b5f1-896b-5734-8e36-82d024665687",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 46,
+   "goalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T01:01:12.491Z",
+   "endedAt": "2026-12-29T01:02:32.683Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-29T01:02:33.302Z",
+   "endedAt": "2026-12-29T01:04:42.419Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f": "Armutsindikatoren vergleichen und Unterschiede erklären",
+  "fed15db6-e700-514d-a65e-6c2a34f1c81a": "Entwicklungsindikatoren kritisch vergleichen",
+  "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec": "Die Branchenstruktur eines Entwicklungslandes deuten",
+  "122cac97-6cf3-5b41-87b8-4da064aac5a7": "Ausgangslagen von Entwicklungsländern vergleichen",
+  "cc37b5f1-896b-5734-8e36-82d024665687": "Tamuro, Ferana und Nordal: drei Steckbriefe",
+  "a56d5e8d-fd09-5961-ad88-34cfdef00baa": "Wirtschaftsethische Ansätze anwenden",
+  "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19": "Anhörung in Weidenstadt: Parkgebühr und Busse"
+ },
+ "cost": {
+  "coachUsd": 0.7152,
+  "learnerUsd": 0.1808,
+  "totalUsd": 0.896
+ },
+ "startedAt": "2026-12-29T01:01:12.491Z",
+ "finishedAt": "2026-12-29T01:04:42.419Z",
+ "transcript": [
+  {
+   "index": 31,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Nord und Süd**\n\n| | Nord | Süd |\n|---|---|---|\n| Autofahrten | −20 % | −10 % |\n| Besuche | +5 % | ca. −6,4 % |\n| CO₂ | −15 % | −9 % |\n| BIP-Beitrag | +4 % | −6 % |\n\n**Wahrscheinlich hat Nord die zusätzlichen Busse eingesetzt:** Die Autofahrten sinken dort stärker, und trotzdem steigen die Besuche. Sicher bewiesen ist das mit nur zwei Städten aber nicht.\n\n- **Nord (mögliche Wirkungskette):** Gebühr → Autofahren wird teurer, die Busse bieten eine Alternative → viele steigen um, und es kommen sogar mehr Menschen → mehr Einkäufe → BIP-Beitrag steigt. Der Ausstoß sinkt und das BIP wächst: **Zielharmonie**.\n- **Süd:** Gebühr → Autofahren wird teurer, es gibt aber keine neue Alternative → manche zahlen, andere bleiben weg → weniger Einkäufe → BIP-Beitrag sinkt. Der Ausstoß sinkt, das BIP aber auch: **Zielkonflikt**.\n\n**Ganzes Land:** 1,05 × 0,96 = 1,008, also **+0,8 % Gesamtausstoß**. Wachstum und Klimaschutz kamen hier nicht zusammen. Bei 5 % Wachstum hätte der Ausstoß je Euro um mehr als etwa **4,8 %** sinken müssen (1 / 1,05 ≈ 0,952).\n\n**B. Der Streit**\n\n- **Interessenkonflikt Mara – Lene:** Mara erwartet, dass sie zahlen muss, nämlich 200 × 4 € = 800 € im Jahr, und will das vermeiden. Lene erwartet weniger Autos, sauberere Luft vor ihrem Fenster und mehr Besuche. Lenes Vorteil kostet also Mara Geld.\n- **Zielkonflikt:** schneller Klimaschutz (Lene: „jedes Jahr zählt“) gegen eine gerechte Lastenverteilung (Mara: „Wer keine Wahl hat, soll nicht am meisten zahlen“). Führt man die Gebühr sofort ein, bevor passende Busse fahren, hilft das dem ersten Ziel und schadet dem zweiten.\n- **Tatsachenfrage:** Gibt es mit der Gebühr weniger oder mehr Besuche in der Innenstadt?\n- **Timos Laden:** Die Antwort zeigt das noch nicht. Die Zahl gilt für die ganze Innenstadt und alle Verkehrsmittel. Selbst bei mehr Besuchen könnten gerade seine Autokunden wegbleiben, oder die neuen Besucher kaufen keine Bücher.\n\n**C. Die Behauptungen des Ratsmitglieds**\n\n**Erste Behauptung: Sie stimmt so nicht.**\n\n- **Mara** deutet das Problem als fehlendes Angebot (zu wenige Busse). Handeln kann die Stadt, indem sie mehr Busse fahren lässt, auch spät abends.\n- **Lene** deutet es als zu billiges Parken. Handeln kann der Stadtrat mit der Parkgebühr, und darauf sollen die Autofahrer reagieren.\n\nDie Zahlen genügen nicht. Sie zeigen Durchschnitte für Nord und Süd, aber nichts über Maras Lage. Ihre Schicht endet um 22 Uhr, die neuen Busse fahren nur bis 20 Uhr. Sie müsste also weiter mit dem Auto kommen und zahlen. Dass sie dasselbe Klimaziel hat, ändert daran nichts.\n\n**Zweite Behauptung: Sie stimmt auch nicht.** Die Gebühr ähnelt einer **Umweltabgabe** (Lenkungssteuer), also einem Preisinstrument. Festgelegt ist damit der Preis, nicht die Menge CO₂. Wie viel eingespart wird, hängt davon ab, wie die Leute reagieren: Bei gleicher Gebühr waren es in Nord 15 % und in Süd 9 %.\n\n**D. Mein Beitrag in der Anhörung**\n\n„Ich meine: Der Rat soll den Plan **ändern**. Die zusätzlichen Busse sollen vom ersten Tag an fahren, und wer nach Schichtende keinen Bus mehr hat, soll keine oder eine kleinere Gebühr zahlen.\n\nErstens: Eine lebenswerte Innenstadt und eine gute Wirtschaft können zusammengehen. In einer Nachbarstadt, die vermutlich neue Busse hatte, gab es 15 % weniger CO₂ aus dem Verkehr, mehr Besuche und ein Plus bei der Wirtschaftsleistung. In der anderen gingen Besuche und Wirtschaftsleistung zurück. Versprechen kann das für uns aber niemand.\n\nZweitens: Die Kosten treffen auch Menschen, die keine Wahl haben. Frau Vogt müsste etwa 800 Euro im Jahr zahlen, und der neue Bus hilft ihr um 22 Uhr nicht. Autoverkehr verursacht zwar **externe Kosten**, das sind Schäden wie Abgase, die andere mittragen, ohne dafür Geld zu bekommen. Dafür zu zahlen ist sinnvoll, aber es muss auch fair sein.“\n\n**Antwort an Timo Hartwig:**\n\n„Herr Hartwig, ich verstehe, dass es für Sie um Ihren Laden geht. Sie haben recht: Wo kein Bus hält, helfen auch zusätzliche Fahrten in der Stadt nicht. Ich schlage deshalb vor, dass der Rat einen kostenlosen Parkplatz am Stadtrand mit Bus in die Innenstadt prüft und nach einem Jahr nachsieht, ob Kunden wegbleiben. Ob das für Ihren Laden reicht, kann ich Ihnen nicht versprechen.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden 🎉\nZum Bestehen waren 10 Punkte nötig. **„Anhörung in Weidenstadt“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Nord, Süd, Land | 3/3 | Die Busse sind vorsichtig Nord zugeordnet, beide Wirkungsketten sind schlüssig, Zielharmonie und Zielkonflikt stimmen. Gesamtausstoß +0,8 % und die Schwelle von etwa 4,8 % sind richtig. |\n| **B** Streit | 3/3 | Interessenkonflikt, Zielkonflikt und Tatsachenfrage sind klar getrennt. Du erkennst auch, warum die Besucherzahl nichts Sicheres über Timos Laden sagt. |\n| **C** Behauptungen | 3/3 | Beide Problemdeutungen führen zu passenden Maßnahmen. Die Gebühr legt den Preis fest, nicht die CO₂-Menge. |\n| **D** Anhörung | 3/3 | Klare Position, zwei belegte Gründe, externe Kosten verständlich erklärt. Die Antwort an Herrn Hartwig greift seine Sorge auf und verspricht nicht zu viel. |\n\n### Vergleich mit der Musterlösung\nDeine Lösung deckt sich im Kern mit ihr. Zwei Ideen daraus können deinen Vorschlag schärfen:\n- **Für Frau Vogt:** Die Musterlösung verlangt zusätzlich eine Verbindung von der Klinik ins Umland **nach 22 Uhr**. Damit hätte sie eine echte Alternative, statt nur weniger zu zahlen.\n- **Für Herrn Hartwig:** Sie schlägt eine **kostenlose erste Parkstunde** vor, sofern das Geld dann noch für die Busse reicht. Dein Parkplatz am Stadtrand ist genauso möglich. Dort müsste man noch klären, wie er bezahlt wird und bis wann der Bus fährt.\n\nAls Nächstes folgt **„Armutsindikatoren vergleichen und Unterschiede erklären“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19",
+      "expectedStateVersion": 23,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f26e62bc-85dc-5aa3-aa03-4b0fc669bd19",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 23.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Armutsindikatoren vergleichen und Unterschiede erklären\n\nStarten wir mit einem Rätsel. Die Modellländer R und S haben **dasselbe Durchschnittseinkommen**: 5 Dollar pro Person und Tag. Jede Person in der Tabelle steht für ein Fünftel der Bevölkerung, alle Beträge sind internationale Dollar.\n\n| Einkommen pro Tag | R | S |\n|---|---|---|\n| Person 1 | 1,00 | 2,40 |\n| Person 2 | 2,00 | 2,40 |\n| Person 3 | 4,00 | 4,00 |\n| Person 4 | 6,00 | 6,00 |\n| Person 5 | 12,00 | 10,20 |\n| ohne sauberes Trinkwasser | 1 Person | 3 Personen |\n\nAls Armutsgrenze nehmen wir 3 Dollar pro Person und Tag (Grenze der Weltbank für extreme Armut, Kaufkraft von 2021).\n\n**Leben die Menschen in R und S gleich gut? Wo würdest du die Armut größer nennen, und woran machst du das fest?**\n\nEine erste Vermutung reicht, sie muss nicht stimmen. Wenn dir Begriffe wie Armutsquote oder Armutstiefe noch neu sind, sag einfach „erklär mir das“, dann gehe ich es mit dir an diesem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "fed15db6-e700-514d-a65e-6c2a34f1c81a"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Sie leben nicht gleich gut, obwohl der Durchschnitt gleich ist. In R ist Person 1 mit 1 Dollar und Person 2 mit 2 Dollar unter der Grenze (2 von 5, in S auch 2 von 5 mit je 2,40), aber in R fehlt den Armen mehr Geld, dafür haben in S mehr Leute kein sauberes Wasser, also kommt es darauf an, was man misst.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Du hast gesehen, dass gleich viele arm sind, dass den Armen in R mehr fehlt und dass beim Wasser S schlechter dasteht. Und das alles trotz gleichem Durchschnitt.\n\nMit den Fachbegriffen sieht das so aus:\n\n| Kennzahl | Frage dahinter | R | S |\n|---|---|---|---|\n| Armutsquote | Wie viele sind arm? | 40 % | 40 % |\n| Armutslücke (Maß für die Armutstiefe) | Wie weit liegen sie unter der Grenze? | 20 % | 8 % |\n| Ohne sauberes Trinkwasser | Was fehlt, direkt gemessen? | 20 % | 60 % |\n\nNeu ist vielleicht die Rechnung zur Armutslücke. In R fehlen den beiden Armen 2 und 1 Dollar. Diese 3 Dollar verteilt man auf **alle 5 Personen**, das ergibt 0,60 Dollar. Gemessen an der Grenze von 3 Dollar sind das 20 %.\n\nJetzt ein neuer Fall, den du allein probierst:\n\n**a)** Land T meldet eine Armutsquote von 25 %. Die Grenze ist 3 Dollar, befragt wurde im ganzen Land. Land U meldet 10 %. Dort ist die Grenze 2 Dollar, und befragt wurde nur in Städten. Ein Politiker sagt: „In U gibt es viel weniger Armut als in T.“ Was hältst du davon, und warum?\n\n**b)** Ein Jahr später liegt die Armutsquote in T immer noch bei 25 %. Die Armutslücke ist aber von 10 % auf 5 % gesunken, und unverändert 30 % haben keinen Strom. Grenze und Befragung sind gleich geblieben. Was ist passiert, und warum erzählen die drei Zahlen scheinbar Verschiedenes?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** So kann man das nicht vergleichen, aus zwei Gründen:\n- **Andere Grenze:** U zählt nur Leute unter 2 Dollar, T alle unter 3 Dollar. Wer in U 2,50 Dollar hat, gilt dort nicht als arm, in T aber schon. Mit 3 Dollar wäre die Quote in U gleich hoch oder höher.\n- **Nur Städte:** Auf dem Land ist die Armut oft größer, und diese Leute fehlen in U.\n\nDie 10 % sind also wahrscheinlich zu niedrig im Vergleich zu T. Ob U wirklich weniger Armut hat, weiß man erst mit gleicher Grenze und Befragung im ganzen Land.\n\n**b)** Es sind immer noch gleich viele unter der Grenze (25 %), aber den Armen fehlt im Schnitt weniger.\n\nRechnung: Armutslücke geteilt durch Armutsquote ergibt, wie viel einem Armen im Schnitt fehlt.\n- vorher: 10 / 25 = 40 % von 3 $ = 1,20 $, also im Schnitt 1,80 $ Einkommen\n- nachher: 5 / 25 = 20 % von 3 $ = 0,60 $, also im Schnitt 2,40 $ Einkommen\n\nProbe: 25 % · 0,60 $ = 0,15 $, und das sind 5 % von 3 $. Passt.\n\nDie Zahlen widersprechen sich nicht, weil sie Verschiedenes messen. Die Quote ändert sich erst, wenn jemand über oder unter die Grenze rutscht, die Lücke auch dann, wenn Arme mehr haben und trotzdem arm bleiben. Der Strom wird direkt gemessen. Etwas mehr Einkommen bringt nicht automatisch einen Anschluss, wenn es z. B. im Dorf gar keine Leitung gibt.",
+   "coach": [
+    "Das war sehr gut, beide Teile sind richtig.\n\n- **a)** Du hast beide Hindernisse erkannt, die andere Grenze und die Befragung nur in Städten, und auch erklärt, in welche Richtung sie die Zahl wahrscheinlich verzerren.\n- **b)** Deine Rechnung stimmt: Das Durchschnittseinkommen der Armen steigt von 1,80 auf 2,40 Dollar. Du hast auch klar begründet, warum Quote, Lücke und Strommangel sich nicht widersprechen.\n\nZur Ergänzung: Beim Vergleichen solltest du auch auf **dasselbe Jahr, dieselbe Kaufkraftbasis** und darauf achten, ob **Einkommen oder Verbrauch** gemessen wurde.\n\n**Das Lernziel „Armutsindikatoren vergleichen und Unterschiede erklären“ hast du damit erreicht, und es ist gespeichert.**\n\nAls Nächstes käme „Entwicklungsindikatoren kritisch vergleichen“, mit dem HDI und dem Gini-Koeffizienten. Wollen wir damit weitermachen, oder hast du noch Fragen zur Armutsmessung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "543bf91f-f6c6-5b1b-ba9e-43de321d8c7f",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fed15db6-e700-514d-a65e-6c2a34f1c81a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fed15db6-e700-514d-a65e-6c2a34f1c81a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Entwicklungsindikatoren kritisch vergleichen\n\nDie Frage dahinter: Talora ist ein Entwicklungsland, Veland eine reife Volkswirtschaft, also ein Land mit seit Langem hoher Produktion und hohen Einkommen. **Ist Velands Weg das Vorbild für Talora?** Alle Angaben sind Modelldaten.\n\n| Kennzahl | Talora | Veland |\n|---|---|---|\n| Einkommen je Einwohner (internationale Dollar) | 9.000 | 60.000 |\n| HDI | 0,70 | 0,95 |\n| Gini-Koeffizient des Einkommens | 0,50 | 0,30 |\n| Einkommensanteil des ärmsten Fünftels | 4 % | 8 % |\n| Wachstum des realen BIP pro Jahr | 4 % | 1 % |\n| CO₂ je Einwohner (Tonnen) | 1,5 | 9 |\n| Waldfläche seit 2015 | −12 % | 0 % |\n\nZwei Werkzeuge dazu:\n- Der **HDI** fasst Gesundheit, Bildung und Lebensstandard in einer Zahl von 0 bis 1 zusammen. Höher ist besser.\n- Der **Gini-Koeffizient** misst, wie ungleich das Einkommen verteilt ist. 0 bedeutet, alle haben gleich viel, und je näher an 1, desto ungleicher.\n\n**Was würdest du antworten: Ist Veland das Vorbild?** Nenne, was dafür und was dagegen spricht. Und überlege, was dir die Tabelle *nicht* verrät.\n\nEine erste Einschätzung reicht. Wenn du HDI und Gini lieber erst an den Zahlen erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "fed15db6-e700-514d-a65e-6c2a34f1c81a",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fed15db6-e700-514d-a65e-6c2a34f1c81a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nicht einfach so: Für Veland sprechen das höhere Einkommen, der höhere HDI, die geringere Ungleichheit und der Wald, der nicht schrumpft, dagegen der sechsmal so hohe CO₂-Ausstoß je Kopf (9 statt 1,5 Tonnen) und das kleinere Wachstum, sodass Talora nicht alles kopieren sollte. Die Tabelle verrät mir aber nicht, *wie* Veland dorthin gekommen ist (auch nicht, ob es früher selbst Wald gerodet hat oder heute schmutzige Produktion ins Ausland verlagert), und auch nichts über Armut, Arbeitsbedingungen oder politische Freiheiten.",
+   "coach": [
+    "Gute Antwort. Du hast nach beiden Seiten abgewogen und nicht einfach den höchsten Wert zum Sieger erklärt. Stark ist auch der Gedanke mit der ins Ausland verlagerten Produktion: Velands Zahlen können besser aussehen, als sein Verbrauch tatsächlich ist.\n\nBisher ging es vor allem darum, was in der Tabelle **fehlt**. Jetzt schauen wir, was HDI und Gini **selbst** aussagen können und was nicht.\n\n| Modelldaten, gleiches Jahr | Ostra (Entwicklungsland) | Westmark (reife Volkswirtschaft) |\n|---|---|---|\n| Einkommen je Einwohner (internationale Dollar) | 8.000 | 48.000 |\n| HDI | 0,72 | 0,90 |\n| Gini-Koeffizient des Einkommens | 0,30 | 0,40 |\n| Einkommensanteil des ärmsten Fünftels | 8 % | 5 % |\n\nDurchschnittseinkommen und Anteil beziehen sich jeweils auf dasselbe Einkommen derselben Bevölkerung.\n\nPrüfe diese zwei Behauptungen:\n\n1. „Ostra hat den kleineren Gini. Also geht es den Ärmsten dort besser als in Westmark.“\n2. „Westmark hat den höheren HDI. Also leben die Menschen dort auf jeden Fall länger als in Ostra.“\n\n**Stimmt das jeweils? Begründe, bei der ersten auch mit einer Rechnung.**"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fed15db6-e700-514d-a65e-6c2a34f1c81a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 4.4
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Stimmt nicht.** Der Gini sagt nur, wie ungleich verteilt ist, nicht, wie viel die Leute haben.\n\nRechnung: Das ärmste Fünftel ist 20 % der Bevölkerung. Sein Durchschnitt ist also Anteil / 20 % · Durchschnittseinkommen.\n- Ostra: 8 / 20 = 0,4, und 0,4 · 8.000 = 3.200\n- Westmark: 5 / 20 = 0,25, und 0,25 · 48.000 = 12.000\n\nDie Ärmsten in Westmark haben im Schnitt fast viermal so viel Einkommen, obwohl ihr Anteil kleiner ist. Weil es internationale Dollar sind, ist die unterschiedliche Kaufkraft schon berücksichtigt. Ob es ihnen *insgesamt* besser geht (Gesundheit, Schulen usw.), sieht man daran aber noch nicht.\n\n**2. Stimmt auch nicht \"auf jeden Fall\".** Der HDI fasst Gesundheit, Bildung und Lebensstandard zu einer Zahl zusammen. Westmark kann allein wegen des viel höheren Einkommens oder wegen der Bildung vorne liegen und trotzdem eine gleiche oder sogar niedrigere Lebenserwartung haben. Ein Vorsprung in einem Bereich kann einen Rückstand in einem anderen ausgleichen. Dafür müsste man die Lebenserwartung einzeln anschauen. Außerdem ist es ein Durchschnitt und sagt nichts darüber, wie lange z. B. die Armen im Vergleich zu den Reichen leben.",
+   "coach": [
+    "Beides ist richtig beurteilt und gut begründet.\n\n- **Zum Gini:** Deine Rechnung zeigt es klar. Die Ärmsten in Westmark haben trotz kleineren Anteils im Schnitt 12.000 statt 3.200, weil das gesamte Einkommen dort viel höher ist. Gut auch, dass du daraus nicht gleich geschlossen hast, dass es ihnen insgesamt besser geht.\n- **Zum HDI:** Du hast den entscheidenden Punkt erkannt: In der einen Zahl kann ein Vorsprung in einem Bereich einen Rückstand in einem anderen verdecken. Und als Zusammenfassung von Durchschnitten sagt er nichts über Unterschiede innerhalb eines Landes.\n\n**Damit ist „Entwicklungsindikatoren kritisch vergleichen“ erreicht und gespeichert.**\n\nAls Nächstes käme „Die Branchenstruktur eines Entwicklungslandes deuten“: was die Anteile von Landwirtschaft, Industrie und Dienstleistungen über ein Land verraten. Wollen wir damit weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fed15db6-e700-514d-a65e-6c2a34f1c81a",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fed15db6-e700-514d-a65e-6c2a34f1c81a",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Deine beiden erreichten Lernziele sind gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Die Branchenstruktur eines Entwicklungslandes deuten**\n\nDie Leitfrage: Im Modellland Dorania arbeitet die Hälfte der Beschäftigten in der Landwirtschaft, sie erzeugt aber nur ein Fünftel der Wertschöpfung. Was sagt das über das Land, und wie kann es wachsen?\n\n*Wertschöpfung* ist der Wert der Produktion minus der dabei verbrauchten Vorleistungen, also der gekauften Waren und Dienstleistungen.\n\n| Sektor | Anteil an der Beschäftigung | Anteil an der Wertschöpfung |\n|---|---|---|\n| Landwirtschaft | 50 % | 20 % |\n| Industrie (vor allem ein Bergwerk) | 10 % | 30 % |\n| Dienstleistungen | 40 % | 50 % |\n\n**Dein erster Gedanke:** Was schafft eine beschäftigte Person in der Landwirtschaft im Vergleich zum Landesdurchschnitt? Und woran könnte das liegen?\n\nEine grobe Idee reicht. Wenn dir das neu ist, sag einfach „erklär mal“, dann rechne ich es dir an einem Sektor vor. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "122cac97-6cf3-5b41-87b8-4da064aac5a7"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein erster Gedanke: In der Landwirtschaft arbeiten 50 % der Leute, sie schaffen aber nur 20 % der Wertschöpfung. Pro Kopf ist das 20 : 50 = 0,4, also nur 40 % vom Landesdurchschnitt. Das könnte daran liegen, dass dort mit wenig Maschinen und auf kleinen Flächen gearbeitet wird und vielleicht mehr Leute auf den Höfen sind, als man eigentlich braucht.",
+   "coach": [
+    "**Das stimmt.** 20 : 50 = 0,4, also erreicht eine Person in der Landwirtschaft im Schnitt nur 40 % der durchschnittlichen Wertschöpfung. Auch deine Erklärungen passen: wenig Kapital (Maschinen), kleine Flächen und mehr Arbeitskräfte als nötig (*verdeckte Unterbeschäftigung*). Ob das in Dorania wirklich so ist, zeigt die Tabelle allein aber nicht. Das sind begründete Vermutungen.\n\nJetzt wendest du das auf echte Länder an. Die Daten gelten für 2023 (Statistikabteilung der Vereinten Nationen, Stand Ende 2026). Die Beschäftigungsanteile sind geschätzt, und durch Runden ergibt eine Summe nicht genau 100 %. Quellen: [Länderprofil Kolumbien](https://data.un.org/legacy/en/iso/co.html), [Länderprofil Brasilien](https://data.un.org/legacy/en/iso/br.html)\n\n| Sektor | Kolumbien: Beschäftigung | Kolumbien: Wertschöpfung | Brasilien: Beschäftigung | Brasilien: Wertschöpfung |\n|---|---|---|---|---|\n| Landwirtschaft | 14,4 % | 9,7 % | 8,2 % | 6,9 % |\n| Industrie | 20,0 % | 27,2 % | 20,2 % | 25,4 % |\n| Dienstleistungen | 65,6 % | 63,1 % | 71,6 % | 67,8 % |\n\n**a)** Berechne für die drei Sektoren in Kolumbien das Verhältnis aus dem Anteil an der Wertschöpfung und dem Anteil an der Beschäftigung. Deute den Wert der Landwirtschaft in einem Satz.\n\n**b)** Jemand sagt: „Brasiliens Landwirtschaft hat nur 6,9 % Anteil an der Wertschöpfung, Kolumbiens 9,7 %. Also schafft ein Beschäftigter in der Landwirtschaft in Brasilien weniger.“ Finde den Denkfehler. Erkläre auch, was die Tabelle über diesen Vergleich gar nicht sagen kann.\n\n**c)** Leite zwei mögliche Wege ab, wie Kolumbiens Wirtschaft wachsen könnte. Nenne zu jedem Weg eine Voraussetzung.\n\n**d)** Jetzt rückwärts, als reine Modellannahme: In einigen Jahren arbeiten nur noch 10 % der Beschäftigten Kolumbiens in der Landwirtschaft. Ihr Anteil an der Wertschöpfung beträgt weiter 9,7 %. Berechne das neue Verhältnis und nenne eine mögliche Ursache."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Verhältnis = Anteil Wertschöpfung : Anteil Beschäftigung\n\n- Landwirtschaft: 9,7 : 14,4 ≈ 0,67\n- Industrie: 27,2 : 20,0 = 1,36\n- Dienstleistungen: 63,1 : 65,6 ≈ 0,96\n\nEine Person in der Landwirtschaft schafft in Kolumbien also nur etwa zwei Drittel der durchschnittlichen Wertschöpfung pro Beschäftigtem.\n\n**b)** Der Denkfehler ist, dass nur der Anteil an der Wertschöpfung verglichen wird, ohne zu schauen, wie viele Leute ihn erarbeiten. In Brasilien sind das nur 8,2 %, in Kolumbien 14,4 %. Das Verhältnis für Brasilien ist 6,9 : 8,2 ≈ 0,84, also höher als Kolumbiens 0,67. *Im Vergleich zum eigenen Landesdurchschnitt* steht Brasiliens Landwirtschaft damit besser da.\n\nDie Tabelle sagt aber nicht, wer absolut mehr schafft. Dafür bräuchte man die Wertschöpfung in Geld (z. B. in Dollar, kaufkraftbereinigt) und die Zahl der Beschäftigten, weil die Durchschnitte der beiden Länder verschieden hoch sein können.\n\n**c)**\n1. Die Landwirtschaft wird produktiver, z. B. durch Maschinen, besseres Saatgut und Bewässerung. Voraussetzung: Die Bauern kommen an Kredite, um das zu bezahlen, und wissen, wie man es nutzt.\n2. Arbeitskräfte wechseln aus der Landwirtschaft in die Industrie, wo pro Kopf mehr geschaffen wird. Voraussetzung: Dort entstehen auch neue Stellen (durch Investitionen), und die Leute sind dafür ausgebildet.\n\nKurz geprüft: Nur weil die Industrie im Schnitt 1,36 hat, muss eine zusätzliche Person dort nicht genauso viel schaffen.\n\n**d)** 9,7 : 10 = 0,97. Die Landwirtschaft läge dann fast beim Landesdurchschnitt. Eine mögliche Ursache: Durch mehr Maschinen werden weniger Arbeitskräfte gebraucht, und die übrigen wechseln z. B. in die Städte zu Industrie oder Dienstleistungen. Weil der Anteil an der Wertschöpfung gleich bleibt, schafft dann jede Person in der Landwirtschaft im Verhältnis mehr.",
+   "coach": [
+    "**Alles richtig, stark gelöst.**\n\n- **a)** Alle drei Verhältnisse stimmen, und die Deutung zur Landwirtschaft passt.\n- **b)** Du hast den Denkfehler erkannt und sauber zwischen dem Vergleich *zum eigenen Landesdurchschnitt* und dem absoluten Niveau getrennt.\n- **c)** Beide Wege haben eine passende Voraussetzung. Dein Zusatz ist wichtig: Der Durchschnitt von 1,36 gilt nicht automatisch für zusätzliche Stellen.\n- **d)** 0,97 ist richtig, und deine Ursache ist plausibel. „Mehr“ heißt hier *im Verhältnis zum Landesdurchschnitt*. Wie viel jede Person absolut schafft, hängt auch von der gesamten Wertschöpfung ab.\n\nAus meiner Sicht beherrschst du das Ziel **„Die Branchenstruktur eines Entwicklungslandes deuten“**, und es ist als gemeistert gespeichert.\n\nAls Nächstes käme **„Ausgangslagen von Entwicklungsländern vergleichen“**. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f1f73ebe-286a-52e8-a2e1-4383ece6e9ec",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "122cac97-6cf3-5b41-87b8-4da064aac5a7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "122cac97-6cf3-5b41-87b8-4da064aac5a7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ausgangslagen von Entwicklungsländern vergleichen**\n\nEine Firma will eine Schuhfabrik bauen, in Oruma oder in Selani. Beide sind Entwicklungsländer. Starten sie aus derselben Lage? Alle Angaben sind Modelldaten.\n\n| | Oruma | Selani |\n|---|---|---|\n| Einwohner | 40 Mio. | 10 Mio. |\n| Erwerbspersonen (arbeiten oder suchen Arbeit) | 20 Mio. | 5 Mio. |\n| Schuljahre der Erwachsenen im Durchschnitt | 6 | 9 |\n| Kapital (Maschinen, Gebäude, Straßen) | 120 Mrd. Dollar | 45 Mrd. Dollar |\n| Wert der Rohstoffe im Boden | 200 Mrd. Dollar | 10 Mrd. Dollar |\n| Dauer eines Gerichtsverfahrens um einen Vertrag | 4 Jahre | 1 Jahr |\n| Betriebe, von denen Bestechungsgeld verlangt wurde | 40 % | 10 % |\n\nVerglichen werden die **Ausstattung** (Arbeit, Kapital, Rohstoffe) und die **Regierungsführung**, also wie ein Staat Regeln macht und anwendet.\n\n**Dein erster Gedanke:** Welches Land startet aus deiner Sicht für die Schuhfabrik besser, und welche Zahlen überzeugen dich? Achte darauf, dass die Länder verschieden groß sind.\n\nEine grobe Einschätzung reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "122cac97-6cf3-5b41-87b8-4da064aac5a7",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "122cac97-6cf3-5b41-87b8-4da064aac5a7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde eher Selani nehmen: Es hat pro Erwerbsperson mehr Kapital (45 Mrd. : 5 Mio. = 9.000 Dollar, in Oruma nur 6.000 Dollar), mehr Schulbildung, schnellere Gerichte und weniger Bestechung. Oruma hat zwar mehr Arbeitskräfte und viel mehr Rohstoffe, aber die helfen einer Schuhfabrik wahrscheinlich nur wenig.",
+   "coach": [
+    "**Gut begründet.** Du vergleichst das Kapital richtig je Erwerbsperson (9.000 gegenüber 6.000 Dollar) und beziehst Bildung und Regierungsführung ein.\n\nEin Gedanke zur Ergänzung: Schuhe zu nähen braucht oft viele Arbeitskräfte. Deshalb *kann* Orumas größeres Angebot an Arbeit für die Firma durchaus zählen. Dein Urteil für Selani bleibt vertretbar, es hängt davon ab, was der Firma wichtiger ist.\n\nJetzt bist du dran, mit zwei neuen Ländern (Modelldaten):\n\n| | Marenga | Tolvi |\n|---|---|---|\n| Einwohner | 10 Mio. | 48 Mio. |\n| Erwerbspersonen | 6 Mio. | 24 Mio. |\n| Kapital | 48 Mrd. Dollar | 120 Mrd. Dollar |\n| Wert der Rohstoffe im Boden, vor allem Kupfer | 12 Mrd. Dollar | 24 Mrd. Dollar |\n| Betriebe, von denen Bestechungsgeld verlangt wurde | 35 % | 12 % |\n| Regierung veröffentlicht alle Ausgaben | nein | ja |\n\n**a)** Vergleiche die Ausstattung mit Arbeit, Kapital und Rohstoffen. Berechne dazu das Kapital je Erwerbsperson und die Rohstoffe je Einwohner.\n\n**b)** Jemand sagt: „Tolvi hat 120 Milliarden Dollar Kapital, Marenga nur 48 Milliarden Dollar. Also hat in Tolvi jeder mehr Maschinen zum Arbeiten.“ Finde den Denkfehler.\n\n**c)** Vergleiche die Regierungsführung. Erkläre in drei Schritten, wie der Unterschied das Kapital der beiden Länder in Zukunft beeinflussen kann.\n\n**d)** Jetzt rückwärts: Zehn Jahre später hat Marenga viel Kupfer verkauft. Das Kapital je Erwerbsperson ist trotzdem gleich geblieben, und die Zahl der Erwerbspersonen auch. Nenne zwei mögliche Erklärungen. Eine soll mit der Regierungsführung zu tun haben, die andere nicht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "122cac97-6cf3-5b41-87b8-4da064aac5a7",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ausstattung**\n\n| | Marenga | Tolvi |\n|---|---|---|\n| Arbeit (Erwerbspersonen) | 6 Mio. | 24 Mio. |\n| Kapital je Erwerbsperson | 48 Mrd. : 6 Mio. = 8.000 $ | 120 Mrd. : 24 Mio. = 5.000 $ |\n| Rohstoffe je Einwohner | 12 Mrd. : 10 Mio. = 1.200 $ | 24 Mrd. : 48 Mio. = 500 $ |\n\nTolvi hat viermal so viele Arbeitskräfte und insgesamt mehr Kapital und Rohstoffe. Marenga ist aber je Erwerbsperson mit Kapital und je Einwohner mit Rohstoffen besser ausgestattet.\n\n**b)** Der Fehler ist, die Gesamtsummen zu vergleichen, obwohl in Tolvi viel mehr Leute damit arbeiten müssen. Je Erwerbsperson sind es in Tolvi nur 5.000 $, in Marenga 8.000 $. Auch das ist nur ein Durchschnitt und heißt nicht, dass jeder so viel hat. Außerdem sind beim Kapital nicht nur Maschinen dabei, sondern auch Gebäude und Straßen.\n\n**c)** Tolvi ist nach diesen Angaben besser regiert: Nur von 12 % der Betriebe wird Bestechungsgeld verlangt (Marenga 35 %), und die Regierung veröffentlicht alle Ausgaben.\n\nWirkung in drei Schritten:\n1. In Tolvi gibt es weniger Bestechung, und man kann besser kontrollieren, wohin das Staatsgeld fließt.\n2. Dadurch haben Firmen weniger Zusatzkosten und mehr Vertrauen, und vom Staatsgeld kommt eher etwas bei Straßen und Schulen an.\n3. Deshalb wird mehr investiert, und das Kapital in Tolvi kann schneller wachsen als in Marenga. Sicher ist das aber nicht, weil auch anderes eine Rolle spielt.\n\n**d)** Weil Kapital je Erwerbsperson und Zahl der Erwerbspersonen gleich sind, ist auch das gesamte Kapital gleich geblieben (48 Mrd. $).\n- Mit Regierungsführung: Die Einnahmen aus dem Kupfer sind durch Korruption bei Politikern versickert, z. B. auf private Konten im Ausland. Das fällt nicht auf, weil die Ausgaben nicht veröffentlicht werden.\n- Ohne Regierungsführung: Das Geld wurde vor allem für Konsum ausgegeben, z. B. für importierte Lebensmittel und Autos. Die neuen Investitionen haben dann nur gereicht, um alte Maschinen und Straßen zu ersetzen, die verschlissen sind.",
+   "coach": [
+    "**Sehr gut, alle vier Teile stimmen.**\n\n- **a)** Die Werte je Erwerbsperson und je Einwohner sind richtig, und du trennst sie klar von den Gesamtsummen.\n- **b)** Du hast den Denkfehler erkannt. Dass ein Durchschnitt nichts über den Einzelnen sagt und Kapital nicht nur Maschinen umfasst, sind gute Ergänzungen.\n- **c)** Deine Wirkungskette ist begründet, und du lässt offen, dass auch anderes eine Rolle spielt.\n- **d)** Du gibst zwei unabhängige Erklärungen: versickerte Einnahmen sowie Konsum und Verschleiß. Auch dein Schluss, dass das gesamte Kapital gleich geblieben ist, stimmt.\n\nAus meiner Sicht beherrschst du das Ziel **„Ausgangslagen von Entwicklungsländern vergleichen“**, und es ist als gemeistert gespeichert.\n\nAls Nächstes käme die Prüfung **„Tamuro, Ferana und Nordal: drei Steckbriefe“** mit maximal 12 Punkten. Sie läuft wie eine Klausur: Du bekommst alle Aufgaben auf einmal, arbeitest ohne Hilfen und gibst einmal vollständig ab.\n\nMöchtest du die Prüfung jetzt beginnen, oder hast du vorher noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "122cac97-6cf3-5b41-87b8-4da064aac5a7",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "122cac97-6cf3-5b41-87b8-4da064aac5a7",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cc37b5f1-896b-5734-8e36-82d024665687",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc37b5f1-896b-5734-8e36-82d024665687",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Tamuro, Ferana und Nordal: drei Steckbriefe**\n\nDas ist jetzt die Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** in einer Nachricht ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nAlle Angaben sind erfundene Modelldaten. Tamuro und Ferana sind Entwicklungsländer, Nordal ist eine reife Volkswirtschaft. Alle Geldbeträge sind in internationalen Dollar angegeben.\n\n**Material 1: Drei Länder im Vergleich**\n\n| | Tamuro | Ferana | Nordal |\n|---|---|---|---|\n| Einkommen je Einwohner 2025 in Dollar | 7 000 | 7 000 | 55 000 |\n| HDI 2025 | 0,60 | 0,69 | 0,93 |\n| Gini-Koeffizient des Einkommens 2025 | 0,52 | 0,34 | 0,40 |\n| CO₂ je Einwohner 2015 in Tonnen | 2 | 1,5 | 10 |\n| CO₂ je Einwohner 2025 in Tonnen | 2 | 2,5 | 8 |\n\nDas CO₂ zählt in dem Land, in dem es entsteht. Nordal hat 2018 sein größtes Stahlwerk geschlossen. Seitdem kauft es Stahl in Ferana.\n\n**Material 2: Armut in Tamuro**\n\nDie Armutsgrenze lag in beiden Jahren bei 3 Dollar pro Person und Tag mit gleicher Kaufkraft. In beiden Jahren wurden dieselben Personen befragt. Jede Person vertritt in beiden Jahren denselben Anteil der Bevölkerung.\n\n| | 2015 | 2025 |\n|---|---|---|\n| Armutsquote | 40 % | 30 % |\n| Armutslücke in Prozent der Grenze | 10 % | 12 % |\n| Menschen ohne sauberes Trinkwasser | 28 % | 28 % |\n\nFerana meldet für 2019 eine Armutsquote von 15 %. Dort gilt eine eigene Grenze von 2,50 Dollar. Befragt wurden nur Menschen in Städten.\n\n**Material 3: Sektoren in Ferana**\n\n| Sektor | Beschäftigung 2015 | Wertschöpfung 2015 | Beschäftigung 2025 | Wertschöpfung 2025 |\n|---|---|---|---|---|\n| Landwirtschaft | 60 % | 24 % | 45 % | 18 % |\n| Industrie | 10 % | 31 % | 10 % | 28 % |\n| Dienstleistungen | 30 % | 45 % | 45 % | 54 % |\n\n8 von 10 neuen Stellen in den Dienstleistungen entstanden im Straßenverkauf. Kakao verkauft Ferana fast nur als rohe Bohnen ins Ausland. Auf den meisten Feldern fehlt Bewässerung. Im Stahlwerk arbeiten wenige Menschen an vielen Maschinen.\n\n**Material 4: Ausgangslagen 2025**\n\n| | Tamuro | Ferana |\n|---|---|---|\n| Einwohner | 20 Millionen | 24 Millionen |\n| Erwerbspersonen | 10 Millionen | 12 Millionen |\n| Schuljahre der Erwachsenen im Durchschnitt | 6 | 9 |\n| Kapital | 400 Milliarden Dollar | 192 Milliarden Dollar |\n| Wert der Rohstoffe im Boden | 120 Milliarden Dollar | 12 Milliarden Dollar |\n| Dauer eines Gerichtsverfahrens um einen Vertrag | 5 Jahre | 1 Jahr |\n| Betriebe, von denen Bestechungsgeld verlangt wurde | 45 % | 10 % |\n\n---\n\n**Aufgaben**\n\n**A.** Die Regierung von Tamuro schreibt: „Die Armutsquote ist um ein Viertel gesunken. Also hat heute niemand weniger Einkommen als 2015.“ Berechne für 2015 und 2025, wie viel den Armen im Durchschnitt bis zur Grenze fehlt, in Prozent der Grenze. Erschließe, was mit den Einkommen geschehen sein muss, wenn die Quote sinkt und die Armutslücke trotzdem steigt. Beurteile damit den Schluss der Regierung über die Einkommen. Erkläre auch einen möglichen Grund, warum der Mangel an Trinkwasser gleich blieb, obwohl die Quote sank. Nenne außerdem zwei Gründe, warum man Feranas Armutsquote nicht direkt mit der von Tamuro vergleichen darf.\n\n**B.** Eine Zeitung in Nordal schreibt: „Nordal hat den höchsten HDI, und sein CO₂-Ausstoß je Einwohner sinkt. Nordals Weg ist also ein nachhaltiges Vorbild für Ferana.“ Vergleiche Ferana und Nordal mit HDI und Gini und nenne zu jeder der beiden Kennzahlen etwas, das sie nicht zeigt. Beurteile dann die Behauptung der Zeitung. Stelle einen Grund dafür und einen Grund dagegen gegenüber. Mindestens einer der beiden muss sich auf die Umweltdaten stützen. Begründe, welcher schwerer wiegt. Erkläre außerdem, warum die Werksschließung und die anschließenden Stahlimporte auf eine mögliche Verlagerung von Emissionen hindeuten.\n\n**C.** Berechne für Landwirtschaft und Dienstleistungen in Ferana jeweils für 2015 und 2025 das Verhältnis aus dem Anteil an der Wertschöpfung und dem Anteil an der Beschäftigung. Erkläre mit dem Material eine mögliche Ursache für die Entwicklung bei den Dienstleistungen. Leite dann aus dem Material zwei mögliche Wege des Wachstums für Ferana ab und erkläre bei jedem, warum die Wertschöpfung steigen kann. Nenne außerdem für einen der beiden Wege eine Voraussetzung.\n\n**D.** Eine Entwicklungsbank will Betrieben Kredite für neue Maschinen geben. Sie schreibt: „Tamuro und Ferana haben dasselbe Durchschnittseinkommen. Also ist ihre Ausgangslage gleich, und unsere Kredite wirken in beiden Ländern gleich gut.“ Berechne für beide Länder das Kapital je Erwerbsperson und die Rohstoffe je Einwohner. Vergleiche die Zahl der Erwerbspersonen, die durchschnittlichen Schuljahre der Erwachsenen, die Ausstattung mit Kapital und Rohstoffen sowie die Regierungsführung. Beurteile damit die Aussage der Bank. Entscheide dann, in welchem Land die Bank beginnen soll. Begründe das mit einer Angabe zur Ausstattung und erkläre in zwei Schritten, wie die Regierungsführung die Wirkung der Kredite beeinflussen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cc37b5f1-896b-5734-8e36-82d024665687",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Armut in Tamuro**\n\nDie Armutslücke in der Tabelle ist auf die ganze Bevölkerung gerechnet. Was den Armen im Schnitt fehlt, ist also Lücke : Quote.\n- 2015: 10 % : 40 % = **25 %** der Grenze (0,75 Dollar am Tag)\n- 2025: 12 % : 30 % = **40 %** der Grenze (1,20 Dollar am Tag)\n\nEs gibt weniger Arme, aber die Summe dessen, was bis zur Grenze fehlt, ist gestiegen (von 10 auf 12). Hätte niemand weniger Einkommen als 2015, könnte bei keiner Person der Abstand zur Grenze größer geworden sein, und die Lücke könnte nicht steigen. Weil dieselben Personen befragt wurden, muss also mindestens ein Teil der Armen Einkommen verloren haben, während andere über die Grenze gekommen sind. **Der Schluss der Regierung ist falsch.**\n\nTrinkwasser: Ein Einkommen knapp über 3 Dollar bringt noch keine Wasserleitung. Dafür muss z. B. der Staat Leitungen und Brunnen bauen, und das ist vielleicht vor allem auf dem Land nicht passiert.\n\nNicht direkt vergleichbar, weil Ferana (1) eine niedrigere Grenze hat (2,50 statt 3 Dollar), wodurch weniger Menschen als arm zählen, und (2) nur Menschen in Städten befragt hat, sodass die Landbevölkerung fehlt. Außerdem ist das Jahr anders (2019).\n\n**B. Ferana und Nordal**\n\n- HDI: Nordal 0,93, Ferana 0,69. Nordal steht bei Gesundheit, Bildung und Einkommen zusammen deutlich besser da. Der HDI zeigt aber z. B. nicht die Umweltbelastung.\n- Gini: Ferana 0,34, Nordal 0,40. In Ferana sind die Einkommen gleicher verteilt. Der Gini zeigt aber nicht, wie hoch die Einkommen sind.\n\nDafür spricht: Nordal hat einen hohen HDI, und sein CO₂ je Einwohner ist von 10 auf 8 t gesunken (minus 20 %).\nDagegen spricht: 8 t sind immer noch mehr als dreimal so viel wie in Ferana (2,5 t).\n\nDas Dagegen wiegt für mich schwerer: Nachhaltig heißt, dass auch andere und spätere Generationen so leben können. Würde Ferana auf Nordals Niveau kommen, würde sein Ausstoß stark steigen. Ein sinkender Wert allein reicht also nicht. Nordal ist darum **kein nachhaltiges Vorbild**, auch wenn man beim HDI von ihm lernen kann.\n\nVerlagerung: Nordal hat sein Stahlwerk geschlossen, braucht aber weiter Stahl und kauft ihn in Ferana. Das CO₂ entsteht dann dort und wird dort gezählt. Nordals Wert kann also sinken, ohne dass weltweit weniger ausgestoßen wird. Ferana ist zugleich von 1,5 auf 2,5 t gestiegen. Bewiesen ist die Verlagerung damit nicht, denn man kennt die Stahlmengen und die anderen Ursachen nicht.\n\n**C. Sektoren in Ferana**\n\n| | 2015 | 2025 |\n|---|---|---|\n| Landwirtschaft | 24 : 60 = 0,40 | 18 : 45 = 0,40 |\n| Dienstleistungen | 45 : 30 = 1,50 | 54 : 45 = 1,20 |\n\nDas Verhältnis bei den Dienstleistungen ist gesunken, weil 8 von 10 neuen Stellen im Straßenverkauf entstanden sind. Dort schafft eine Person vermutlich wenig Wertschöpfung, das zieht den Durchschnitt nach unten.\n\nWachstumswege:\n1. **Bewässerung der Felder:** Die Ernten werden größer und sicherer, vielleicht sind auch mehr Ernten im Jahr möglich. Mit denselben Leuten entsteht mehr Wertschöpfung. Voraussetzung: genug Wasser und Geld bzw. Kredite für die Anlagen.\n2. **Kakao selbst verarbeiten** (z. B. zu Kakaobutter oder Schokolade) statt Bohnen zu exportieren: Dieser Verarbeitungsschritt und seine Wertschöpfung finden dann im Land statt, und es können produktivere Stellen entstehen.\n\n**D. Entwicklungsbank**\n\n| | Tamuro | Ferana |\n|---|---|---|\n| Kapital je Erwerbsperson | 400 Mrd. : 10 Mio. = 40 000 $ | 192 Mrd. : 12 Mio. = 16 000 $ |\n| Rohstoffe je Einwohner | 120 Mrd. : 20 Mio. = 6 000 $ | 12 Mrd. : 24 Mio. = 500 $ |\n| Erwerbspersonen | 10 Mio. | 12 Mio. |\n| Schuljahre | 6 | 9 |\n| Gerichtsverfahren | 5 Jahre | 1 Jahr |\n| Bestechung verlangt | 45 % | 10 % |\n\nTamuro hat viel mehr Kapital je Erwerbsperson und viel mehr Rohstoffe. Ferana hat etwas mehr Erwerbspersonen, mehr Bildung und die bessere Regierungsführung. **Die Aussage der Bank ist falsch:** Das gleiche Durchschnittseinkommen sagt nicht, dass Ausstattung und Regeln gleich sind, deshalb wirken die Kredite wahrscheinlich nicht gleich gut.\n\nDie Bank sollte **in Ferana** beginnen. Dort gibt es nur 16 000 $ Kapital je Erwerbsperson, eine zusätzliche Maschine bringt deshalb vermutlich mehr als dort, wo schon viel Kapital vorhanden ist. Die 9 Schuljahre helfen außerdem, die Maschinen zu bedienen.\n\nRegierungsführung in zwei Schritten:\n1. Weil Gerichte schnell entscheiden und selten Bestechung verlangt wird, können sich Betriebe und Bank eher auf Verträge verlassen, und vom Kredit geht weniger für Schmiergeld verloren.\n2. Deshalb fließt mehr Geld wirklich in Maschinen, die Betriebe trauen sich eher zu investieren, und die Kredite erhöhen die Produktion stärker.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht beherrschst du das geprüfte Ziel, und es ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Armut | 3 / 3 | Du berechnest 25 % und 40 %, widerlegst den Schluss der Regierung über die steigende Armutslücke, erklärst den Wassermangel und nennst sogar mehr als die zwei verlangten Vergleichsprobleme. |\n| **B** Vorbild Nordal | 3 / 3 | Du vergleichst beide Kennzahlen mit ihren Grenzen, gewichtest Für und Wider begründet und erklärst die mögliche Verlagerung, ohne sie als bewiesen auszugeben. |\n| **C** Sektoren | 3 / 3 | Alle Verhältnisse stimmen (0,4 und 0,4; 1,5 und 1,2). Du erklärst den Rückgang und begründest zwei Wachstumswege mit Voraussetzung. |\n| **D** Bank | 3 / 3 | Die Werte sind richtig, der Vergleich ist vollständig, und die Wahl Feranas ist in zwei Schritten begründet. |\n\n**Zum Vergleich mit der Musterlösung** (kein Abzug):\n- **A:** Streng genommen folgt nur, dass *mindestens eine* Person Einkommen verloren hat, die 2025 unter der Grenze liegt. Ob sie schon 2015 arm war, bleibt offen.\n- **C:** Bei der Bewässerung steigt die Wertschöpfung nur, wenn die zusätzliche Ernte mehr wert ist als die zusätzlichen Vorleistungen. Beim Kakao wären *Käufer* eine wichtige Voraussetzung.\n- **B und D:** Auch ein anderes Urteil wäre bei guter Begründung möglich. In Tamuro könnten Maschinen zum Beispiel helfen, die Rohstoffe im Land zu verarbeiten.\n\nAls Nächstes käme **„Wirtschaftsethische Ansätze anwenden“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cc37b5f1-896b-5734-8e36-82d024665687",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc37b5f1-896b-5734-8e36-82d024665687",
+      "expectedStateVersion": 28,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc37b5f1-896b-5734-8e36-82d024665687",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 21
+   }
+  }
+ ]
+}

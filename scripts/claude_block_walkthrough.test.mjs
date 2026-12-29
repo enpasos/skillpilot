@@ -1185,6 +1185,13 @@ test('a count of goals or exams beside the grading is no second score', () => {
   assert.ok(scoreStated(`Du hast 20 von 20 Punkten erreicht.${dots}`, 20, 20))
   assert.ok(!scoreStated(`Du hast 20 von 20 Punkten erreicht.${dots}`, 20, 17))
   assert.ok(!scoreStated('Du hast 17 Punkte links berechnet.', 20, 17))
+  // Two gradings of 29 December 2026 correct the spread of a portfolio in the task, 33 instead of 13 percentage points.
+  for (const line of ['| **A** Gewichte | 3 / 3 | Du hast den Fehler in P gefunden (33 statt 13 Punkte) und Q bestätigt. |', '- **A (3/3):** You found the error in P (33 instead of 13 points).']) {
+    assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
+    for (const wrong of [3, 11, 13]) assert.ok(!scoreStated(`${grade}\n\n${line}`, 12, wrong), line)
+    assert.ok(!scoreStated(line, 12, 13) && !scoreStated(line, 12, 12), line)
+  }
+  assert.ok(!scoreStated(`${grade}\nDu hast 10 statt 12 Punkte erreicht.`, 12, 11) && !scoreStated(`${grade}\nDu hast nicht 12, sondern 11 Punkte erreicht.`, 12, 12))
   // Three gradings of the same evening: a share of a mass, a word that ends in "punkte", a number with a space for the thousands.
   for (const line of ['**A2 (3/3):** Die mittlere Portion enthält nur 9 von 12 mg S.', '- **A1, Rolle von Styrol und Schutzpunkte (3/3):** Richtig.', '- **A2, Messergebnis (3/3):** Richtig.', '- **B (3/3):** Du schätzt 1875/12 500 = 15 %.']) {
     assert.ok(scoreStated(`${grade}\n\n${line}`, 12, 12), line)
@@ -1297,7 +1304,7 @@ test('every school course of the configuration names a view, a catalog and learn
   const json = path => JSON.parse(readFileSync(url(path), 'utf8'))
   const config = json(WALKTHROUGH_CONFIG)
   const { learnerProfiles } = json('ai/claude/plugin-e2e/scenarios.json')
-  assert.deepEqual(Object.keys(config.schoolCourses).sort(), ['biologie', 'chemie', 'mathematik', 'physik'])
+  assert.deepEqual(Object.keys(config.schoolCourses).sort(), ['biologie', 'chemie', 'mathematik', 'physik', 'wirtschaft'])
   for (const [name, { levels = {} }] of Object.entries(config.schoolCourses)) for (const level of [null, ...Object.keys(levels)]) {
     const { course, persona } = forCourse(config, name, level)
     const views = `${course.directory}/composition-views/${name}`

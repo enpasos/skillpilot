@@ -1,0 +1,954 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "7d974d66-b536-5bbd-bac9-8313a7482d6a",
+ "label": "working-out-profit",
+ "title": "Den Gewinn ermitteln",
+ "taskId": "0e234628-4d35-5133-b7b5-c3171cb2c94c",
+ "contentSha256": "sha256:f4c67a2fe598d2dd6893e34d29da0335c988b3c42fac4a30475604f6e3b56d95",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/autopilot/walk-autopilot-transcript-194.json",
+   "finalSha256": "sha256:b083b6a52019e6f39e10b25a4166853a4b62a8099b178e5bf1eff0c7080f8b82",
+   "sha256": "sha256:c827be8bd430d8d7a599e6b1fb5296151d97ead0b18b8499a3bebaec3d5c5c0e",
+   "bytes": 714969,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 80,
+   "firstGoalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+   "chosenBy": "backend",
+   "startedInTurn": 79
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+     "completed": true,
+     "turn": 83,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "9a1a3f9b-909d-53d3-8851-759c416bd763",
+     "completed": true,
+     "turn": 88,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 84,
+   "conversation": 15,
+   "stoppedAtGoalId": "9a1a3f9b-909d-53d3-8851-759c416bd763",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 85,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9a1a3f9b-909d-53d3-8851-759c416bd763",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0e234628-4d35-5133-b7b5-c3171cb2c94c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:96d33dc5cb08e83b714387f423731e14f127fe85bd42d10b54666ba39e2a18d9",
+    "rubricRevision": "sha256:324e43e1fcd03f765185989bc45f4a46591a22ccce61246a12e1c3a1db0f9b72",
+    "fingerprint": "sha256:d17ac246f850c5330c7a8b6974c2ff6a8dd5f617d6bdcee77432b4d3f413418f",
+    "passedAt": "2026-12-28T22:16:33.655041Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 90,
+   "taskCoverage": 1,
+   "handedInTurn": 91,
+   "evaluatedInTurn": 91,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 91,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 91,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:96d33dc5cb08e83b714387f423731e14f127fe85bd42d10b54666ba39e2a18d9",
+    "rubricRevision": "sha256:324e43e1fcd03f765185989bc45f4a46591a22ccce61246a12e1c3a1db0f9b72",
+    "fingerprint": "sha256:d17ac246f850c5330c7a8b6974c2ff6a8dd5f617d6bdcee77432b4d3f413418f",
+    "passedAt": "2026-12-28T22:16:33.655041Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+   "toTitle": "Bilanz und GuV mit Kennzahlen analysieren",
+   "to": {
+    "block": "interpreting-financial-ratios",
+    "unitId": "804c3ecd-57d0-55e4-8b89-e3011d78d72a"
+   },
+   "turn": 91,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 79,
+   "goalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 83,
+   "goalId": "9a1a3f9b-909d-53d3-8851-759c416bd763",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 90,
+   "goalId": "0e234628-4d35-5133-b7b5-c3171cb2c94c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 8
+  },
+  {
+   "turn": 91,
+   "goalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:14:01.233Z",
+   "endedAt": "2026-12-28T22:14:42.112Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:14:42.675Z",
+   "endedAt": "2026-12-28T22:16:38.356Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c7bd5875-b547-5ba6-8b41-122420cf0bf1": "Erfolgswirksame Geschäftsvorfälle beschreiben",
+  "9a1a3f9b-909d-53d3-8851-759c416bd763": "Unternehmenserfolg mit der GuV ermitteln",
+  "0e234628-4d35-5133-b7b5-c3171cb2c94c": "Volle Auftragsbücher, fast leeres Konto: ein Jahr in der Dachdeckerei",
+  "ae7b3074-2d62-5156-8862-4584c73ff75f": "Bilanz und GuV mit Kennzahlen analysieren",
+  "4b466bec-4323-518a-86e3-f4f8112a272b": "Ein Sommer in der Buchhandlung",
+  "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04": "Direkte und indirekte Steuern vergleichen",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung"
+ },
+ "cost": {
+  "coachUsd": 0.5946,
+  "learnerUsd": 0.1311,
+  "totalUsd": 0.7257
+ },
+ "startedAt": "2026-12-28T22:14:01.233Z",
+ "finishedAt": "2026-12-28T22:16:38.356Z",
+ "transcript": [
+  {
+   "index": 79,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Prüfung des Entwurfs**\n\n**Fehler 1: E-Reader.** Alle 2.500 € stehen im Umlaufvermögen. Die Vorführgeräte für 1.000 € bleiben aber mehrere Jahre im Laden und dienen dauerhaft dem Betrieb, sie gehören also ins **Anlagevermögen**. Die 1.500 € sollen verkauft werden und bleiben im **Umlaufvermögen**.\n\n**Fehler 2: Schule.** Die offene Rechnung steht bei den Verbindlichkeiten. Aber die Schule schuldet der Buchhandlung das Geld, nicht umgekehrt. Es ist also eine **Forderung** und gehört auf die Aktivseite ins Umlaufvermögen.\n\n**Richtige Bilanz zum 30. Juni (in €)**\n\nAktiva:\n- Anlagevermögen\n  - Regale, Ladentheke, Kasse: 26.000\n  - Lastenrad: 4.000\n  - E-Reader (Vorführgeräte): 1.000\n- Umlaufvermögen\n  - E-Reader zum Verkauf: 1.500\n  - Bücher zum Verkauf: 38.000\n  - Forderung an die Schule: 3.500\n  - Bankguthaben: 12.000\n- **Bilanzsumme: 86.000** (31.000 AV + 55.000 UV)\n\nPassiva:\n- Eigenkapital: 46.000\n- Bankkredit: 28.000\n- Lieferanten: 12.000\n- **Bilanzsumme: 86.000**\n\nEigenkapital: 86.000 − 28.000 − 12.000 = 46.000. Das sind **7.000 € mehr** als im Entwurf. Die 3.500 € wurden nämlich als Schuld abgezogen, obwohl sie als Vermögen dazuzählen (2 × 3.500).\n\n**B. Vorfälle 1 bis 3**\n\n| Vorfall | Änderungen | Bilanzsumme |\n|---|---|---|\n| 1 | Bücher +5.000 (43.000), Lieferanten +5.000 (17.000) | 91.000 |\n| 2 | Bankguthaben +3.500 (15.500), Forderung −3.500 (0) | 91.000 |\n| 3 | Bankguthaben −8.000 (7.500), Lieferanten −8.000 (9.000) | 83.000 |\n\nZu Vorfall 2: Es kommt kein neues Vermögen dazu. Die Forderung wird nur zu Geld auf dem Konto. Beide Posten stehen auf der Aktivseite (Aktivtausch), deshalb bleibt die Summe gleich.\n\nBankguthaben nach Vorfall 3: 12.000 + 3.500 − 8.000 = **7.500 €**\n\n**C. Vorfall 4**\n\nDer Fehler in der Begründung: „Zunahme im Soll, Abnahme im Haben“ gilt nur für **Aktivposten**. Bei Passivposten ist es umgekehrt: Zunahme im Haben, Abnahme im Soll.\n\n| Konto | Soll | Haben | Begründung |\n|---|---|---|---|\n| Lieferanten | 4.000 | | Passivposten nimmt ab |\n| Bankkredit | | 3.000 | Passivposten nimmt zu |\n| Bankguthaben | | 1.000 | Aktivposten nimmt ab |\n\nSoll 4.000 = Haben 3.000 + 1.000 = 4.000. (Beim Auszubildenden stehen 3.000 im Soll und 5.000 im Haben, das geht nicht auf.)\n\nDie Bilanzsumme **sinkt um 1.000 €**, von 83.000 auf 82.000. Passivseite: −4.000 + 3.000 = −1.000. Aktivseite: Bankguthaben −1.000.\n\n**D. Möglichkeiten X und Y**\n\nVermögen = Eigenkapital + Schulden, also: Änderung Schulden = Änderung Vermögen − Änderung Eigenkapital.\n\n- **X:** 10.000 − 0 = **Schulden +10.000 €**. Möglicher Vorfall: Frau Demir nimmt einen Bankkredit über 10.000 € auf, der auf das Geschäftskonto geht.\n- **Y:** 10.000 − 10.000 = **Schulden unverändert (0 €)**. Möglicher Vorfall: Frau Demir zahlt 10.000 € von ihrem privaten Geld als Einlage auf das Geschäftskonto ein.\n\n**Urteil zur Behauptung des Freundes:** Mehr Vermögen allein heißt nicht reicher, man muss auch die Schulden ansehen.\n- Bei **X** ist die Behauptung falsch. Den 10.000 € mehr Vermögen stehen 10.000 € mehr Schulden gegenüber, das Eigenkapital bleibt gleich.\n- Bei **Y** stimmt sie für die Buchhandlung, weil das Eigenkapital um 10.000 € steigt. Die Buchhandlung hat das Geld aber nicht selbst erwirtschaftet, sondern von der Inhaberin bekommen. Frau Demir persönlich ist dadurch nicht reicher, weil sie nur Geld aus ihrem Privatvermögen in den Betrieb verschoben hat.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht hast du „Ein Sommer in der Buchhandlung“ gemeistert, und es ist so gespeichert.\n\n| Teil | Punkte | Bewertung |\n|---|---|---|\n| **A** Bilanz berichtigen | 3 / 3 | Beide Fehler sind richtig erkannt und begründet. Die Bilanz mit 86.000 € und 46.000 € Eigenkapital stimmt, ebenso die Abweichung von +7.000 €. |\n| **B** Vorfälle 1–3 | 3 / 3 | Posten, Richtungen, Beträge und Bilanzsummen (91.000, 91.000, 83.000 €) stimmen. Den Aktivtausch hast du gut erklärt, und das Bankguthaben von 7.500 € ist richtig. |\n| **C** Buchung des Auszubildenden | 3 / 3 | Die Regel für Passivposten, die berichtigte Buchung mit Gründen, die Summengleichheit und der Rückgang um 1.000 € stimmen. |\n| **D** X und Y | 3 / 3 | Die Schuldenänderungen und passende Vorfälle sind richtig, und du unterscheidest beide Fälle beim Urteil. |\n\n**Zum Vergleich mit der Musterlösung**\n- Du kommst überall auf dieselben Ergebnisse.\n- In **A** erklärt deine Rechnung „2 × 3.500“ gut, warum die Abweichung doppelt so groß ist wie die Rechnung der Schule: Der Betrag wird nicht mehr abgezogen und kommt zusätzlich als Vermögen dazu.\n- In **D** gehst du etwas weiter als die Musterlösung: Du trennst die Buchhandlung von Frau Demirs Privatvermögen. Das ist eine treffende Ergänzung.\n\nAls Nächstes käme **„Erfolgswirksame Geschäftsvorfälle beschreiben“**: Wann verdient ein Betrieb etwas, und warum ist das nicht dasselbe wie eine Zahlung?\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4b466bec-4323-518a-86e3-f4f8112a272b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4b466bec-4323-518a-86e3-f4f8112a272b",
+      "expectedStateVersion": 40,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4b466bec-4323-518a-86e3-f4f8112a272b",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.9,
+    "learner": 15.6
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Erfolgswirksame Geschäftsvorfälle beschreiben\n\nEs geht darum, wann ein Betrieb wirklich etwas **verdient** oder **verliert**, und warum das nicht dasselbe ist wie Geld, das ein- oder ausgeht.\n\n**Ein Beispiel:** Nora liefert Buffets für Feiern. Ende November hat ihr Betrieb 20.000 € Vermögen und 8.000 € Schulden, also **12.000 € Eigenkapital**.\n\nIm Dezember liefert sie ein Buffet für 5.000 € **auf Rechnung**. Der Kunde zahlt erst im Januar.\n\n**Was meinst du: Hat Nora schon im Dezember etwas verdient?** Überlege, was sich im Dezember an ihrem Vermögen, ihren Schulden und damit an ihrem Eigenkapital ändert, obwohl noch kein Geld da ist.\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema noch neu ist, sag einfach „erklär's mir“, dann gehen wir es gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, ja: Nora hat schon im Dezember etwas verdient, weil sie das Buffet geliefert hat und jetzt eine Forderung von 5.000 € gegen den Kunden hat. Ihr Vermögen steigt also auf 25.000 €, die Schulden bleiben bei 8.000 € und das Eigenkapital wäre 17.000 € (wenn man die Kosten für Zutaten erst mal weglässt).",
+   "coach": [
+    "Genau richtig, auch deine Rechnung: 25.000 € − 8.000 € = **17.000 €**. Entscheidend ist, dass Nora **geliefert** hat. So ein Wertzuwachs aus dem Geschäft heißt **Ertrag**, auch wenn noch kein Geld geflossen ist.\n\nJetzt die Gegenseite. Ein **Aufwand** entsteht, wenn der Betrieb Werte für sein Geschäft verbraucht, und dadurch sinkt das Eigenkapital.\n\nEbenfalls im Dezember passiert bei Nora Folgendes:\n\n1. Sie verbraucht für das Buffet Zutaten für 2.000 €, die sie schon im November bezahlt hat.\n2. Sie zahlt 2.800 € von ihrem Bankkredit zurück.\n\n**Wie ändert sich bei jedem Vorfall im Dezember das Eigenkapital? Und welcher Vorfall ist ein Aufwand?** Begründe kurz, auch mit Blick darauf, wann jeweils Geld fließt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Zutaten:** Das Vermögen (Vorräte) sinkt um 2.000 €, die Schulden bleiben gleich, also sinkt das Eigenkapital um 2.000 €. Das ist ein **Aufwand**, weil die Zutaten für das Geschäft verbraucht werden. Bezahlt wurde zwar schon im November, aber verbraucht wird erst im Dezember.\n\n2. **Kreditrückzahlung:** Das Geld auf dem Konto sinkt um 2.800 € und die Schulden sinken auch um 2.800 €. Das Eigenkapital ändert sich also nicht. Es ist **kein Aufwand**, obwohl im Dezember Geld abfließt, weil nichts verbraucht wird, sondern nur Schulden getilgt werden.\n\nProbe (mit dem Buffet): Vermögen 25.000 − 2.000 − 2.800 = 20.200 €, Schulden 8.000 − 2.800 = 5.200 €, Eigenkapital 15.000 €. Das sind 12.000 + 5.000 − 2.000, passt.",
+   "coach": [
+    "Alles richtig, und die Probe ist eine gute Kontrolle. Du trennst sauber zwischen **Zahlung** und **Aufwand**: Bei den Zutaten liegt die Zahlung früher, und die Kredittilgung ist eine Zahlung ganz ohne Aufwand.\n\nJetzt geht es um die **Buchung**. Man könnte jeden Ertrag und jeden Aufwand direkt auf dem Konto Eigenkapital buchen. Stattdessen legt man eigene Konten an, etwa „Umsatzerlöse“ und „Aufwand für Strom“.\n\n**Ein neuer Fall:** Nora verbraucht im Dezember Strom für 300 €. Die Rechnung bezahlt sie erst im Januar.\n\n1. Wie lautet die Buchung im Dezember (Soll an Haben)?\n2. Warum steht der Aufwand auf dieser Seite? Was hat das Aufwandskonto mit dem Eigenkapitalkonto zu tun?\n3. Wozu legt man überhaupt eigene Konten an, statt alles direkt auf das Eigenkapital zu buchen?\n\nWenn du bei Soll und Haben unsicher bist, sag Bescheid, dann erkläre ich es dir."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.3,
+    "learner": 4.5
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. **Buchung im Dezember:** Aufwand für Strom 300 € **an** Verbindlichkeiten 300 €. Bezahlt wird erst im Januar, deshalb steht im Haben noch nicht die Bank, sondern die Schuld.\n\n2. **Warum Soll:** Das Aufwandskonto ist sozusagen ein Unterkonto vom Eigenkapital. Eigenkapital ist ein Passivkonto, es nimmt im Haben zu und im Soll ab. Aufwand verringert das Eigenkapital, also wird er im Soll gebucht. Bei Erträgen wie den Umsatzerlösen ist es umgekehrt, sie stehen im Haben.\n\n3. **Wozu eigene Konten:** Damit man sieht, *wodurch* sich das Eigenkapital geändert hat, zum Beispiel wie viel für Strom oder Zutaten draufging und wie viel durch Buffets reinkam. Auf dem Eigenkapitalkonto allein wäre das ein großes Durcheinander. Am Jahresende werden die Konten, soweit ich weiß, über die GuV abgeschlossen, und nur der Gewinn oder Verlust geht ins Eigenkapital.\n\nKurze Probe: Die Schulden steigen um 300 €, am Vermögen ändert sich nichts, also sinkt das Eigenkapital um 300 €. Das passt zum Aufwand.",
+   "coach": [
+    "Alle drei Antworten stimmen:\n\n- **Buchung:** „Aufwand für Strom 300 € an Verbindlichkeiten 300 €“ ist richtig. Der Aufwand entsteht durch den Verbrauch, die Zahlung folgt erst später.\n- **Soll-Seite:** Das Aufwandskonto ist nicht nur „sozusagen“, sondern tatsächlich ein Unterkonto des Eigenkapitalkontos. Deshalb gelten dessen Buchungsregeln.\n- **Eigene Konten:** Sie zeigen, woher die Änderungen kommen. Auch dein Hinweis zur GuV passt: Dort werden Erträge und Aufwendungen gegenübergestellt, und der Saldo geht ins Eigenkapital.\n\n**Nach meiner Einschätzung beherrschst du „Erfolgswirksame Geschäftsvorfälle beschreiben“. Das Lernziel ist gespeichert.**\n\nAls Nächstes käme **„Unternehmenserfolg mit der GuV ermitteln“**, das direkt an deinen letzten Gedanken anschließt. Wollen wir damit weitermachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c7bd5875-b547-5ba6-8b41-122420cf0bf1",
+      "savedMastery": 1,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9a1a3f9b-909d-53d3-8851-759c416bd763",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a1a3f9b-909d-53d3-8851-759c416bd763",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5.3
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, für heute ist Schluss. Dein letztes Lernziel ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls die jetzige Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a1a3f9b-909d-53d3-8851-759c416bd763",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Unternehmenserfolg mit der GuV ermitteln\n\nStarten wir mit einem Rätsel. Nora liefert Buffets. Am 1. Januar ist ihr Geschäftskonto leer, am 31. Dezember ist es wieder leer. **War das ganze Jahr Arbeit umsonst?**\n\nDas ist in ihrem Jahr passiert:\n\n| Vorfall | Euro |\n|---|---|\n| Buffets geliefert (davon 12.000 noch nicht bezahlt) | 88.000 |\n| Geschirr vermietet, Geld erhalten | 2.000 |\n| Zutaten, Löhne, Miete und Zinsen (alles verbraucht und bezahlt) | 67.000 |\n| Kunde zahlt eine Rechnung aus dem Vorjahr | 5.000 |\n| Teil eines Kredits zurückgezahlt | 4.000 |\n| Geld für ihr Privatleben entnommen | 12.000 |\n\nDie Gewinn- und Verlustrechnung (GuV) beantwortet die Frage. Sie stellt nur die **Erträge** und **Aufwendungen** des Jahres gegenüber, also das, was das Geschäft in diesem Jahr erwirtschaftet und verbraucht hat. Das ist nicht dasselbe wie Geld, das hinein- oder hinausfließt.\n\n**Dein erster Versuch:** Welche Posten gehören deiner Meinung nach in die GuV, und was kommt dabei für Nora heraus? Eine Vermutung reicht.\n\nWenn dir das neu ist, erkläre ich es dir zuerst. Hast du zu diesem Ziel schon Aufgaben gelöst, sag mir kurz welche, dann steigen wir mit einer neuen Aufgabe ein."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9a1a3f9b-909d-53d3-8851-759c416bd763",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "51bcbc9e-7a1c-5caa-9766-9ab97fa72f04"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a1a3f9b-909d-53d3-8851-759c416bd763",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.5
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde in die GuV nehmen:\n\n- **Erträge:** Buffets 88.000 € (auch die noch nicht bezahlten 12.000 €, weil sie dieses Jahr geliefert wurden) und Geschirrmiete 2.000 €, zusammen 90.000 €\n- **Aufwendungen:** Zutaten, Löhne, Miete und Zinsen, zusammen 67.000 €\n\n**Gewinn: 90.000 € − 67.000 € = 23.000 €.** Die Arbeit war also nicht umsonst.\n\nNicht in die GuV gehören für mich die 5.000 € (Ertrag schon im Vorjahr), die Kredittilgung (nur Schulden zurückgezahlt) und die Privatentnahme (kein Verbrauch fürs Geschäft).\n\nKontrolle beim Geld: 76.000 + 2.000 + 5.000 − 67.000 − 4.000 − 12.000 = 0 €. Das passt zum leeren Konto.",
+   "coach": [
+    "Das stimmt alles. Du hast Erträge und Aufwendungen sauber von Zahlungen getrennt, und deine Geldkontrolle erklärt gleich mit, warum das Konto trotz Gewinn leer ist.\n\nOffen ist noch, wie die GuV als Konto aussieht, was mit dem Eigenkapital passiert und ob du auch rückwärts rechnen kannst. Probier das an einem neuen Fall:\n\n**Das Jahr der Kletterhalle**\n\nJule gehört eine Kletterhalle. Ihr Eigenkapital betrug am 1. Januar 40.000 Euro. Im abgelaufenen Jahr geschah Folgendes. Steuern und der Wertverlust der Geräte bleiben weg.\n\n| Vorfall | Betrag in Euro |\n|---|---|\n| Eintritte und Kurse des Jahres, davon 6.000 Euro noch nicht bezahlt | 140.000 |\n| Miete von einem Café, das einen Raum der Halle nutzt | 8.000 |\n| Löhne | 70.000 |\n| Miete für die Halle | 48.000 |\n| Strom und Heizung des Jahres, davon 2.000 Euro noch nicht bezahlt | 17.000 |\n| Zinsen für Kredite | 3.000 |\n| Rückzahlung eines alten Kredits | 12.000 |\n| Aufnahme eines neuen Kredits | 15.000 |\n| Entnahme für Jules Privatleben | 5.000 |\n\n**a)** Stelle die GuV als Konto mit zwei Seiten auf und ermittle den Erfolg. Gib an, auf welcher Seite er steht.\n\n**b)** Berechne das Eigenkapital am 31. Dezember.\n\n**c)** Ein Helfer rechnet: 140.000 + 8.000 + 15.000 − 138.000 − 12.000 = 13.000. Er sagt: „Der Gewinn beträgt 13.000 Euro.“ Finde seine zwei Denkfehler und erkläre sie.\n\n**d)** Jetzt rückwärts: Im nächsten Jahr sinkt das Eigenkapital von 45.000 auf 38.000 Euro. Jule entnimmt 4.000 Euro und macht keine Einlage. Die Aufwendungen betragen 151.000 Euro. Erschließe den Erfolg und die Erträge dieses Jahres."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a1a3f9b-909d-53d3-8851-759c416bd763",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 5
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) GuV der Kletterhalle**\n\n| Aufwendungen | € | Erträge | € |\n|---|---|---|---|\n| Löhne | 70.000 | Eintritte und Kurse | 140.000 |\n| Miete Halle | 48.000 | Mieterträge Café | 8.000 |\n| Strom und Heizung | 17.000 | | |\n| Zinsen | 3.000 | | |\n| **Gewinn (Saldo)** | **10.000** | | |\n| **Summe** | **148.000** | **Summe** | **148.000** |\n\nDer Gewinn von 10.000 € steht auf der linken Seite (Aufwandsseite), weil er die Differenz ist, die beide Seiten ausgleicht. Die noch nicht bezahlten 6.000 € und 2.000 € zählen mit, weil sie in dieses Jahr gehören.\n\n**b) Eigenkapital am 31.12.**\n40.000 + 10.000 (Gewinn) − 5.000 (Entnahme) = **45.000 €**\n\n**c) Die zwei Denkfehler**\n1. Er zählt den neuen Kredit (15.000) als Ertrag. Das Geld ist aber nur geliehen und muss zurückgezahlt werden. Es entstehen gleich hohe Schulden, also wird Jule dadurch nicht reicher.\n2. Er zieht die Rückzahlung (12.000) als Aufwand ab. Dabei wird nichts verbraucht, es sinken nur Geld und Schulden gleich stark. Aufwand sind nur die Zinsen.\n\nProbe: 13.000 − 15.000 + 12.000 = 10.000 €, das passt.\n\n**d) Rückwärts**\nEndkapital = Anfangskapital + Erfolg − Entnahme\n38.000 = 45.000 + Erfolg − 4.000\nErfolg = **−3.000 €**, also ein Verlust.\n\nErträge = Aufwendungen + Erfolg = 151.000 − 3.000 = **148.000 €**\n\nProbe: 45.000 + 148.000 − 151.000 − 4.000 = 38.000 €, stimmt.",
+   "coach": [
+    "Alles richtig, a) bis d). Besonders gut ist deine Begründung zu c): Ein neuer Kredit und eine Rückzahlung ändern Geld und Schulden, machen Jule aber weder reicher noch ärmer. Auch dein Rückwärtsschluss samt Probe sitzt.\n\nZwei Fälle fehlen noch: ein Verlust im GuV-Konto und privates Geld, das *in* den Betrieb fließt. Dafür eine letzte, kurze Aufgabe:\n\n**Toms Fahrradwerkstatt**\n\nToms Eigenkapital betrug am 1. Januar 30.000 Euro. In diesem Jahr gab es:\n\n| Vorfall | Betrag in Euro |\n|---|---|\n| Reparaturen des Jahres | 52.000 |\n| Löhne | 35.000 |\n| Miete | 14.000 |\n| Verbrauchte Ersatzteile | 9.000 |\n| Tom zahlt privates Erspartes auf das Geschäftskonto ein | 8.000 |\n\n1. Stelle das GuV-Konto auf. Auf welcher Seite steht der Erfolg, und warum?\n2. Berechne das Eigenkapital am 31. Dezember.\n3. Tom sagt: „Mein Eigenkapital ist gestiegen, also lief die Werkstatt gut.“ Stimmt das?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9a1a3f9b-909d-53d3-8851-759c416bd763",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. GuV-Konto der Fahrradwerkstatt**\n\n| Aufwendungen | € | Erträge | € |\n|---|---|---|---|\n| Löhne | 35.000 | Reparaturen | 52.000 |\n| Miete | 14.000 | **Verlust (Saldo)** | **6.000** |\n| Verbrauchte Ersatzteile | 9.000 | | |\n| **Summe** | **58.000** | **Summe** | **58.000** |\n\nEs ist ein **Verlust von 6.000 €**, weil die Aufwendungen (58.000) größer sind als die Erträge (52.000). Er steht rechts auf der Ertragsseite, weil dort der Betrag fehlt, um beide Seiten auszugleichen. Die 8.000 € von Tom gehören nicht in die GuV, weil die Werkstatt sie nicht erwirtschaftet hat.\n\n**2. Eigenkapital am 31.12.**\n30.000 − 6.000 (Verlust) + 8.000 (Einlage) = **32.000 €**\n\n**3. Lief die Werkstatt gut?**\nNein. Das Eigenkapital ist zwar um 2.000 € gestiegen, aber nur, weil Tom 8.000 € privates Geld eingezahlt hat. Ohne die Einlage wäre es auf 24.000 € gesunken. Ob der Betrieb gut lief, sieht man am Erfolg in der GuV, und der ist negativ.",
+   "coach": [
+    "Stark: **„Unternehmenserfolg mit der GuV ermitteln“ ist damit gemeistert und gespeichert.**\n\n- **GuV-Konto:** Bei Gewinn steht der Saldo links, bei Verlust rechts, und du hast beides richtig begründet.\n- **Erfolg und Zahlungen:** Unbezahlte Beträge hast du mitgezählt, Kredite, Tilgung und Einlage aus der GuV herausgelassen.\n- **Eigenkapital:** Du hast es vorwärts und rückwärts berechnet. Bei Tom hast du erkannt, dass gestiegenes Eigenkapital noch keinen guten Geschäftsverlauf bedeutet.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach kannst du zum Beispiel mit **„Bilanz und GuV mit Kennzahlen analysieren“** weitermachen oder dich an der Prüfung **„Volle Auftragsbücher, fast leeres Konto: ein Jahr in der Dachdeckerei“** versuchen.\n\nSollen wir mit der Karte weitermachen, oder hast du noch Fragen zur GuV?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9a1a3f9b-909d-53d3-8851-759c416bd763",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9a1a3f9b-909d-53d3-8851-759c416bd763",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0e234628-4d35-5133-b7b5-c3171cb2c94c"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 5
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Es ist **1 Lernkarte** aus dieser Einheit fällig. Übe sie in der Kartenansicht und schreib mir danach „fertig“, dann geht es weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "fertig",
+   "coach": [
+    "Kurz zum Stand: Ich habe deine nächste Aufgabe geladen. Es ist eine Prüfung, hier kommt sie vollständig.\n\nDein aktives Lernziel: Volle Auftragsbücher, fast leeres Konto: ein Jahr in der Dachdeckerei\n\n**So läuft sie:** Du kannst höchstens 12 Punkte erreichen. Bearbeite alle Teile allein und gib sie zusammen in einer Antwort ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nInes Kolb gehört eine erfundene Dachdeckerei. Ihr Bruder Jan hilft im Büro. Am 1. Januar betrug das Eigenkapital 70.000 Euro. Auf dem Geschäftskonto lagen 32.000 Euro. Das Lager war leer, und es gab keine offenen Rechnungen. Am 31. Dezember liegen 2.000 Euro auf dem Konto. Steuern und der Wertverlust der Maschinen bleiben in der ganzen Aufgabe weg.\n\n| Vorfall | Was im abgelaufenen Jahr geschah |\n|---|---|\n| 1 | Der Betrieb hat Dächer fertig gedeckt und dafür Rechnungen über zusammen 240.000 Euro verschickt. Davon haben die Kunden bis zum 31. Dezember 195.000 Euro bezahlt. Der Rest kommt im nächsten Jahr. |\n| 2 | Im Dezember hat eine Kundin 10.000 Euro für ein Dach überwiesen, das der Betrieb erst im Februar deckt. Dieser Betrag ist in Vorfall 1 nicht enthalten. |\n| 3 | Der Betrieb hat Ziegel und Holz für 90.000 Euro gekauft und bezahlt. Davon hat er Material für 80.000 Euro verbaut. Der Rest liegt im Lager. |\n| 4 | Die Löhne für die Arbeit des Jahres betrugen 96.000 Euro. Sie sind alle bezahlt. |\n| 5 | Miete und Strom für das ganze Jahr kosten 24.000 Euro. Davon sind 22.000 Euro bezahlt. Eine Rechnung über 2.000 Euro für den Dezember ist noch offen. |\n| 6 | Der Betrieb hat 19.000 Euro an die Bank überwiesen. Davon sind 4.000 Euro Zinsen und 15.000 Euro Rückzahlung eines Kredits. |\n| 7 | Ines hat 8.000 Euro vom Geschäftskonto für private Zwecke genommen. |\n\n**Entwurf der Gewinn- und Verlustrechnung.** Eine Aushilfe hat für das abgelaufene Jahr diesen Entwurf geschrieben. Er enthält Fehler.\n\n| Posten im Entwurf | Art | Betrag in Euro |\n|---|---|---|\n| Rechnungen für fertige Dächer | Ertrag | 240.000 |\n| Zahlung der Kundin im Dezember | Ertrag | 10.000 |\n| Material | Aufwand | 90.000 |\n| Löhne | Aufwand | 96.000 |\n| Miete und Strom | Aufwand | 22.000 |\n| Zahlung an die Bank | Aufwand | 19.000 |\n\n**Ein Jahr später.** Kurz vor dem 31. Dezember stehen vier Maßnahmen zur Wahl:\n\n- **Maßnahme Rechnung:** Ein Kunde bezahlt sofort seine offene Rechnung über 12.000 Euro für ein Dach, das im Oktober fertig wurde.\n- **Maßnahme Kredit:** Die Bank überweist dem Betrieb sofort einen neuen Kredit über 12.000 Euro.\n- **Maßnahme Auftrag:** Der Betrieb deckt noch im Dezember ein Garagendach und stellt dafür 12.000 Euro in Rechnung. Der Kunde zahlt im Februar. Verbaut wird Material für 5.000 Euro aus dem Lager, das schon bezahlt ist. Weitere Aufwendungen entstehen nicht.\n- **Maßnahme Erspartes:** Ines überweist sofort 12.000 Euro von ihrem privaten Sparkonto auf das Geschäftskonto.\n\n### Aufgaben\n\n**A.** Gib für jeden der Vorfälle 2, 3 und 5 an, um welchen Betrag er das Eigenkapital im abgelaufenen Jahr verändert. Erkläre jeweils, warum dieser Betrag nicht mit der Zahlung übereinstimmt. Erkläre außerdem, warum die Konten für Aufwendungen Unterkonten des Eigenkapitalkontos sind, und nenne die Seite, auf der man Aufwendungen bucht.\n\n**B.** Prüfe jeden Posten im Entwurf der Gewinn- und Verlustrechnung. Gib für jeden falschen Posten an, was stattdessen richtig ist, und begründe die Korrektur kurz. Ermittle dann aus den richtigen Erträgen und Aufwendungen den Erfolg und gib an, ob es ein Gewinn oder ein Verlust ist. Berechne zum Schluss das Eigenkapital am 31. Dezember dieses Jahres.\n\n**C.** Jan sagt über das abgelaufene Jahr: „Am 1. Januar hatten wir 32.000 Euro auf dem Konto, jetzt sind es 2.000 Euro. Also haben wir 30.000 Euro Verlust gemacht.“ Beurteile diesen Schluss. Erkläre dazu am unbezahlten Teil der Rechnungen aus Vorfall 1, wie sich durch ihn Forderungen, Eigenkapital und Bankguthaben im abgelaufenen Jahr ändern. Erkläre dann an einem weiteren Vorfall mit Betrag, warum das Konto schlechter dasteht, als es der Erfolg aus der GuV erwarten lässt. Nenne außerdem einen Vorfall mit Betrag, der in die andere Richtung wirkt.\n\n**D.** Genau eine der vier Maßnahmen wurde umgesetzt. Am 31. Dezember sind dadurch das Bankguthaben und das Eigenkapital jeweils um 12.000 Euro höher, als sie es ohne Maßnahme gewesen wären. Erschließe, welche Maßnahme es war, und schließe jede der drei anderen mit einem Grund aus. Erkläre, ob die umgesetzte Maßnahme den Gewinn des Jahres verändert. Berechne außerdem, um wie viel sich der Gewinn durch die Maßnahme Auftrag geändert hätte."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "0e234628-4d35-5133-b7b5-c3171cb2c94c",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0e234628-4d35-5133-b7b5-c3171cb2c94c"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "0e234628-4d35-5133-b7b5-c3171cb2c94c",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "0e234628-4d35-5133-b7b5-c3171cb2c94c"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0e234628-4d35-5133-b7b5-c3171cb2c94c",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0e234628-4d35-5133-b7b5-c3171cb2c94c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ae7b3074-2d62-5156-8862-4584c73ff75f"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0e234628-4d35-5133-b7b5-c3171cb2c94c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23.6,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vorfälle 2, 3 und 5**\n\n| Vorfall | Änderung des Eigenkapitals | Zahlung | Warum das abweicht |\n|---|---|---|---|\n| 2 | 0 € | + 10.000 € | Das Dach wird erst im Februar gedeckt, also gibt es noch keinen Ertrag. Der Betrieb schuldet der Kundin die Leistung (Verbindlichkeit). |\n| 3 | − 80.000 € | − 90.000 € | Aufwand ist nur das verbaute Material. Die übrigen 10.000 € liegen als Vorrat im Lager und sind noch Vermögen. |\n| 5 | − 24.000 € | − 22.000 € | Die Kosten für das ganze Jahr sind angefallen. Die offenen 2.000 € sind eine Verbindlichkeit, mindern das Eigenkapital aber schon jetzt. |\n\nAufwandskonten sind **Unterkonten des Eigenkapitalkontos**, weil jeder Aufwand das Eigenkapital mindert. Man sammelt die Aufwendungen getrennt, damit man sieht, wofür es weniger wurde. Am Jahresende gehen sie über die GuV ins Eigenkapital. Minderungen des Eigenkapitals stehen links, also bucht man Aufwendungen **auf der linken Seite (Soll)**.\n\n**B. Prüfung des Entwurfs**\n\n| Posten | Urteil | Richtig | Begründung |\n|---|---|---|---|\n| Rechnungen 240.000 | richtig | Ertrag 240.000 | Die Dächer sind fertig, auch wenn 45.000 noch offen sind. |\n| Zahlung der Kundin 10.000 | falsch | kein Ertrag (0) | Die Leistung kommt erst im nächsten Jahr. |\n| Material 90.000 | falsch | Aufwand 80.000 | Nur das verbaute Material ist verbraucht. |\n| Löhne 96.000 | richtig | Aufwand 96.000 | Arbeit dieses Jahres. |\n| Miete und Strom 22.000 | falsch | Aufwand 24.000 | Die offene Dezemberrechnung gehört dazu. |\n| Zahlung an die Bank 19.000 | falsch | Zinsaufwand 4.000 | Die Tilgung von 15.000 senkt nur Geld und Schulden. |\n\nErträge: 240.000 €\nAufwendungen: 80.000 + 96.000 + 24.000 + 4.000 = 204.000 €\n**Gewinn: 240.000 − 204.000 = 36.000 €**\n\nEigenkapital am 31.12.: 70.000 + 36.000 − 8.000 (Entnahme) = **98.000 €**\n\n**C. Jans Schluss**\n\nEr ist falsch. Die Veränderung des Kontos zeigt nur, wie viel Geld rein- und rausgeflossen ist, nicht den Erfolg. Tatsächlich gab es 36.000 € Gewinn.\n\nDer unbezahlte Teil aus Vorfall 1 (45.000 €):\n- Forderungen: + 45.000 €\n- Eigenkapital: + 45.000 € (über den Ertrag)\n- Bankguthaben: keine Änderung\n\nEin weiterer Grund, warum das Konto schlechter dasteht: Die **Kredittilgung von 15.000 €** (Vorfall 6) kostet Geld, ist aber kein Aufwand.\n\nIn die andere Richtung wirkt die **Anzahlung von 10.000 €** (Vorfall 2): Sie erhöht das Konto, aber nicht den Gewinn.\n\nKontrolle Konto: 32.000 + 195.000 + 10.000 − 90.000 − 96.000 − 22.000 − 19.000 − 8.000 = 2.000 €, passt.\n\n**D. Welche Maßnahme?**\n\nUmgesetzt wurde die **Maßnahme Erspartes**: Das Bankguthaben steigt um 12.000 €, und als Einlage steigt auch das Eigenkapital um 12.000 €.\n\nDie anderen scheiden aus:\n- **Rechnung:** Das Konto steigt, aber die Forderung sinkt gleich stark. Das Eigenkapital bleibt gleich, weil der Ertrag schon mit der Fertigstellung im Oktober entstanden ist.\n- **Kredit:** Das Konto steigt, aber die Schulden steigen gleich stark. Das Eigenkapital bleibt gleich.\n- **Auftrag:** Das Konto ändert sich bis zum 31.12. nicht, weil der Kunde erst im Februar zahlt. Außerdem steigt das Eigenkapital nur um 7.000 €.\n\nDie Einlage **verändert den Gewinn nicht**, weil das Geld nicht vom Betrieb erwirtschaftet wurde. Sie ist kein Ertrag.\n\nMit der Maßnahme Auftrag wäre der Gewinn um 12.000 − 5.000 = **7.000 € höher** gewesen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Eigenkapital | 3 / 3 | 0 €, −80.000 € und −24.000 € mit Leistung, Verbrauch und offener Schuld begründet; Unterkonten erklärt und Soll genannt |\n| **B** GuV-Entwurf | 3 / 3 | alle vier falschen Posten korrigiert, 36.000 € Gewinn und 98.000 € Eigenkapital |\n| **C** Jans Schluss | 3 / 3 | Zahlungen und Erfolg getrennt, die 45.000 € Forderungen richtig erklärt, Tilgung und Anzahlung als Gegenbeispiele |\n| **D** Maßnahme | 3 / 3 | „Erspartes“ erschlossen, die anderen drei ausgeschlossen, Gewinn unverändert, beim Auftrag +7.000 € |\n\n**Zur Musterlösung:** Sie kommt zu denselben Ergebnissen. Für Teil C nennt sie neben der Tilgung zwei ebenso gültige Gründe, warum das Konto schlechter dasteht: 10.000 € bezahltes Material, das noch im Lager liegt, und 8.000 € Entnahme. In die andere Richtung wirkt auch die noch offene Rechnung über 2.000 €.\n\nAls Nächstes kommt **„Bilanz und GuV mit Kennzahlen analysieren“**: Damit vergleichst du, wie gut verschieden große Unternehmen arbeiten.\n\nSollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0e234628-4d35-5133-b7b5-c3171cb2c94c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0e234628-4d35-5133-b7b5-c3171cb2c94c",
+      "expectedStateVersion": 45,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0e234628-4d35-5133-b7b5-c3171cb2c94c",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae7b3074-2d62-5156-8862-4584c73ff75f",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 15.4
+   }
+  }
+ ]
+}

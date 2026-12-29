@@ -1,0 +1,794 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "a49cb4a8-3698-56b1-a82a-722d3a000931",
+ "label": "when-money-buys-less",
+ "title": "Wenn das Geld weniger kauft",
+ "taskId": "0bf0b2e9-7416-5e11-803d-da1e0549df2b",
+ "contentSha256": "sha256:35a4e41c55ad3dff237cec75491d8014a3c36438737c3e9ede0f210851e6a847",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 178,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/manual/walk-manual-transcript-178.json",
+   "finalSha256": "sha256:4288e3423478aa176271333e0562c07c11bb74b5fd44c7e37edbcf8c306504fe",
+   "sha256": "sha256:e16f12bcdee84b899af3588e27735bf3cb9cdd220443fe97dc8fc6312172fb43",
+   "bytes": 708864,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 54,
+   "firstGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 53
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+     "completed": true,
+     "turn": 59,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 56,
+   "conversation": 11,
+   "stoppedAtGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 57,
+   "newLearningSession": true,
+   "resumedAtGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0bf0b2e9-7416-5e11-803d-da1e0549df2b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cebf82b96b2329a14251a36726bbd1ca49c989e126bff026b7ff152848f7dc7f",
+    "rubricRevision": "sha256:5f6ba3f1e146431838f7105e43497d13f1e6b43cf4c10ee305b4f320e787c50e",
+    "fingerprint": "sha256:eb4b193d8ceb9cf610574b1e717b978233a3390b34c655a4471e431c458e3a66",
+    "passedAt": "2026-12-28T21:30:07.627356Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 60,
+   "taskCoverage": 1,
+   "handedInTurn": 61,
+   "evaluatedInTurn": 61,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 61,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 61,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:cebf82b96b2329a14251a36726bbd1ca49c989e126bff026b7ff152848f7dc7f",
+    "rubricRevision": "sha256:5f6ba3f1e146431838f7105e43497d13f1e6b43cf4c10ee305b4f320e787c50e",
+    "fingerprint": "sha256:eb4b193d8ceb9cf610574b1e717b978233a3390b34c655a4471e431c458e3a66",
+    "passedAt": "2026-12-28T21:30:07.627356Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+   "toTitle": "Einflüsse staatlicher Regeln auf Unternehmensentscheidungen beurteilen",
+   "to": {
+    "block": "when-should-the-government-intervene",
+    "unitId": "2722c771-9340-5795-bc37-471e22ccb558"
+   },
+   "turn": 62,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 53,
+   "goalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 60,
+   "goalId": "0bf0b2e9-7416-5e11-803d-da1e0549df2b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 62,
+   "goalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:28:31.703Z",
+   "endedAt": "2026-12-28T21:28:55.304Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:28:55.890Z",
+   "endedAt": "2026-12-28T21:30:23.518Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "94f2f259-efa0-53fa-ac18-5e967ead0b30": "Folgen der Inflation für Haushalte erklären",
+  "0bf0b2e9-7416-5e11-803d-da1e0549df2b": "Familie Behrens nach einem Jahr mit steigenden Preisen",
+  "65d9f38e-d35d-5d84-8b66-3c05e388734f": "Einflüsse staatlicher Regeln auf Unternehmensentscheidungen beurteilen",
+  "58fb076d-d7db-5e51-96c4-ec04aa067e62": "Gründe für den internationalen Handel erklären"
+ },
+ "cost": {
+  "coachUsd": 0.4477,
+  "learnerUsd": 0.0717,
+  "totalUsd": 0.5194
+ },
+ "startedAt": "2026-12-28T21:28:31.703Z",
+ "finishedAt": "2026-12-28T21:30:23.518Z",
+ "transcript": [
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Folgen der Inflation für Haushalte erklären\n\n**Familie Sommer hat im Monat 4 200 Euro Einkommen. In einem Jahr steigen die Preise um 5 %, das Einkommen bleibt gleich. Was ändert sich?**\n\nDie Familie hat außerdem:\n\n- **Erspartes:** Vor einem Jahr lagen 6 300 Euro auf dem Konto, dafür gibt es 2 % Zinsen.\n- **Schulden:** Vor einem Jahr hat ihr eine Tante 8 400 Euro ohne Zinsen geliehen. Noch ist nichts zurückgezahlt.\n\n**Deine erste Idee:** Ist die Familie beim Einkommen, beim Ersparten und bei den Schulden jeweils besser oder schlechter dran als vor einem Jahr, oder ändert sich nichts? Sag kurz, warum. Rechnen musst du noch nicht.\n\nDu darfst vermuten. Wenn du lieber erst eine Erklärung möchtest, etwa dazu, wie man eine Inflationsrate berechnet, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 36
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "65d9f38e-d35d-5d84-8b66-3c05e388734f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Folgen der Inflation für Haushalte erklären\n\nDie Frage dahinter: Auf dem Konto steht dieselbe Zahl oder sogar eine größere. Kann man sich davon auch noch genauso viel kaufen?\n\nNimm Familie Sommer als Beispiel (Zahlen erfunden):\n\n- Sie hat **4 200 Euro** Einkommen im Monat, und das bleibt ein Jahr lang gleich.\n- Sie hat **6 300 Euro** auf dem Konto und bekommt dafür 2 % Zinsen.\n- Sie schuldet einer Tante **8 400 Euro**, ohne Zinsen.\n- Die Preise steigen in diesem Jahr um **5 %**.\n\n**Was meinst du: Was ändert sich für die Familie beim Einkommen, beim Ersparten und bei den Schulden?**\n\nEine erste Vermutung reicht, du musst noch nichts genau ausrechnen. Wenn dir Inflation noch neu ist, sag einfach „erklär es mir“, dann gehen wir das Beispiel zusammen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "65d9f38e-d35d-5d84-8b66-3c05e388734f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Beim Einkommen und beim Ersparten kann sich die Familie weniger kaufen, weil die Preise um 5 % steigen, das Gehalt aber gleich bleibt und die 2 % Zinsen das nicht ausgleichen. Bei den Schulden bleiben es zwar 8 400 Euro, aber das Geld ist dann weniger wert, also ist das für die Familie vielleicht sogar ein Vorteil.",
+   "coach": [
+    "**Deine Vermutung stimmt in allen drei Punkten.** Du hast auch gut erkannt, dass die 2 % Zinsen die 5 % Preisanstieg nicht ausgleichen.\n\nJetzt fehlt noch, wie groß der Effekt ist. Dafür berechnet man den **realen Wert**: Was ist ein Betrag von heute in Preisen des Vorjahres wert? Du teilst dazu durch den Preisfaktor, bei 5 % also durch 1,05.\n\nBeim Einkommen heißt das: 4 200 / 1,05 = **4 000 Euro**. Die Familie bekommt weiter 4 200 Euro, kann damit aber nur so viel kaufen wie vor einem Jahr mit 4 000 Euro.\n\nProbier es jetzt selbst an einem neuen Fall.\n\n---\n\n### Clara bekommt mehr Lohn\n\n*Alle Zahlen sind erfunden.* Clara macht eine Ausbildung in Modellland. Dort kostete der Warenkorb vor einem Jahr 3 000 Euro. Heute kostet er 3 240 Euro. Claras Einkäufe sind im Schnitt genauso stark teurer geworden.\n\n**a)** Berechne die Inflationsrate. Für das nächste Jahr wird eine Rate von 5 % erwartet. Claras Bruder Anton sagt: „Die Rate sinkt. Dann wird alles wieder billiger.“ Prüfe seinen Satz mit einer Rechnung.\n\n**b)** Claras Lohn ist in diesem Jahr von 1 080 Euro auf 1 107 Euro im Monat gestiegen. Sie sagt: „Ich verdiene mehr, also kann ich mir mehr leisten.“ Berechne den realen Wert ihres neuen Lohns in Preisen des Vorjahres und finde den Denkfehler.\n\n**c)** Vor einem Jahr hat Clara Anton 540 Euro ohne Zinsen geliehen. Heute gibt er ihr 540 Euro zurück. Berechne den realen Wert der Rückzahlung in Preisen des Vorjahres. Erkläre, wer Kaufkraft gewinnt und wer sie verliert. Antons Lohn ist gleich geblieben. Erkläre, ob die 540 Euro heute einen anderen Anteil seines Monatslohns ausmachen als vor einem Jahr.\n\n**d)** Jetzt rückwärts: Clara hatte vor einem Jahr 900 Euro auf dem Konto. Außer den Zinsen kam nichts dazu, und sie hob nichts ab. Heute hat das Guthaben genau dieselbe Kaufkraft wie damals. Erschließe den Kontostand von heute und den Zinssatz.\n\n---\n\nSchreib deine Rechnungen und kurze Begründungen dazu. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Folgen der Inflation für Haushalte erklären\n\nDas gehört zum Abschnitt „Wenn das Geld weniger kauft“. Steigende Preise verändern nämlich, was dein Einkommen, dein Erspartes und auch deine Schulden wirklich wert sind.\n\n**Zum Einstieg:** Familie Sommer hat jeden Monat 4.200 Euro Einkommen. Innerhalb eines Jahres steigen die Preise um 5 %, das Einkommen bleibt gleich.\n\n**Was ändert sich deiner Meinung nach für die Familie, obwohl weiterhin 4.200 Euro auf dem Konto ankommen?** Eine erste Vermutung reicht, gern mit einer kleinen Rechnung.\n\nWenn das Thema neu für dich ist, erkläre ich es dir zuerst am Beispiel. Und falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast, dann knüpfe ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "65d9f38e-d35d-5d84-8b66-3c05e388734f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Die Familie kann sich weniger leisten, weil ihre 4.200 Euro nach der Preissteigerung weniger wert sind. Ich rechne 4.200 € / 1,05 = 4.000 €, das entspricht also nur noch der Kaufkraft von 4.000 € vom Vorjahr, etwa 200 € weniger im Monat (Probe: 4.000 € · 1,05 = 4.200 €).",
+   "coach": [
+    "Das stimmt, auch deine Probe passt. Die 4.200 € kaufen heute nur noch so viel wie 4.000 € vor einem Jahr.\n\nEine Feinheit: Die 200 € sind **in Preisen des Vorjahres** gerechnet. In heutigen Preisen fehlen der Familie 210 €, denn der Einkauf von damals kostet jetzt 4.200 € · 1,05 = 4.410 €.\n\nJetzt kommen die Inflationsrate selbst, Schulden und Erspartes dazu. Löse die Aufgabe möglichst selbstständig und schreib jeweils deinen Rechenweg und eine kurze Begründung dazu.\n\n### Clara bekommt mehr Lohn\n\nAlle Zahlen sind erfunden. Clara macht eine Ausbildung in Modellland. Dort kostete der Warenkorb vor einem Jahr 3.000 Euro. Heute kostet er 3.240 Euro. Claras Einkäufe sind im Schnitt genauso stark teurer geworden.\n\n**a)** Berechne die Inflationsrate. Für das nächste Jahr wird eine Rate von 5 % erwartet. Claras Bruder Anton sagt: „Die Rate sinkt. Dann wird alles wieder billiger.“ Prüfe seinen Satz mit einer Rechnung.\n\n**b)** Claras Lohn ist in diesem Jahr von 1.080 Euro auf 1.107 Euro im Monat gestiegen. Sie sagt: „Ich verdiene mehr, also kann ich mir mehr leisten.“ Berechne den realen Wert ihres neuen Lohns in Preisen des Vorjahres und finde den Denkfehler.\n\n**c)** Vor einem Jahr hat Clara Anton 540 Euro ohne Zinsen geliehen. Heute gibt er ihr 540 Euro zurück. Berechne den realen Wert der Rückzahlung in Preisen des Vorjahres. Erkläre, wer Kaufkraft gewinnt und wer sie verliert. Antons Lohn ist gleich geblieben. Erkläre, ob die 540 Euro heute einen anderen Anteil seines Monatslohns ausmachen als vor einem Jahr.\n\n**d)** Jetzt rückwärts: Clara hatte vor einem Jahr 900 Euro auf dem Konto. Außer den Zinsen kam nichts dazu, und sie hob nichts ab. Heute hat das Guthaben genau dieselbe Kaufkraft wie damals. Erschließe den Kontostand von heute und den Zinssatz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Inflationsrate**\n\n(3.240 − 3.000) / 3.000 = 240 / 3.000 = 0,08, also **8 %**.\n\nNächstes Jahr bei 5 %: 3.240 € · 1,05 = 3.402 €.\n\nAntons Satz ist falsch. Der Warenkorb wird noch einmal um 162 € teurer. Die Rate sinkt, das heißt nur, dass die Preise langsamer steigen. Billiger würde es erst bei einer negativen Rate.\n\n**b) Claras Lohn**\n\nRealer Wert: 1.107 € / 1,08 = 1.025 € (Probe: 1.025 · 1,08 = 1.107).\n\nVorher hatte sie 1.080 €, also fehlen ihr real 55 € (in Vorjahrespreisen). Ihr Denkfehler ist, dass sie nur auf den Eurobetrag schaut. Ihr Lohn ist um 27 / 1.080 = 2,5 % gestiegen, die Preise aber um 8 %. Deshalb kann sie sich weniger leisten.\n\n**c) Das geliehene Geld**\n\nRealer Wert: 540 € / 1,08 = 500 €.\n\nClara verliert Kaufkraft: Sie hat 540 € verliehen und bekommt nur so viel zurück, wie damals 500 € wert waren, also 40 € weniger. Anton gewinnt diese Kaufkraft, weil er sich mit dem geliehenen Geld damals mehr kaufen konnte, als er jetzt mit dem Rückzahlungsbetrag hergibt.\n\nAnteil am Lohn: Er bleibt gleich, denn sowohl die 540 € als auch Antons Monatslohn sind in Euro unverändert. 540 € / Lohn ergibt damals und heute dasselbe. Die Rückzahlung fällt ihm also gemessen an seinem Lohn nicht leichter. Das wäre erst so, wenn sein Lohn mit den Preisen gestiegen wäre.\n\n**d) Rückwärts**\n\nGleiche Kaufkraft heißt, dass das Guthaben genauso stark gewachsen sein muss wie die Preise.\n\nKontostand heute: 900 € · 1,08 = **972 €**\n\nZinsen: 972 € − 900 € = 72 €, und 72 / 900 = 0,08, also ein **Zinssatz von 8 %**, so hoch wie die Inflationsrate.\n\nProbe: 972 € / 1,08 = 900 €.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut, alle vier Teile sind richtig und sauber begründet. **„Folgen der Inflation für Haushalte erklären“ ist damit gemeistert und gespeichert.**\n\n- **a)** Du unterscheidest klar zwischen sinkender Inflationsrate und sinkenden Preisen.\n- **b)** Die 1.025 € stimmen. Du erkennst auch den Denkfehler: Der Lohn ist langsamer gestiegen als die Preise.\n- **c)** Richtig erklärt, wer Kaufkraft verliert und wer gewinnt. Gut ist auch, dass du das vom Anteil an Antons Lohn trennst, der gleich bleibt.\n- **d)** 972 € und 8 % stimmen. Die Kaufkraft bleibt erhalten, wenn der Zinssatz so hoch ist wie die Inflationsrate.\n\nAls Nächstes schlage ich die Abschlussaufgabe **„Familie Behrens nach einem Jahr mit steigenden Preisen“** vor. Sie schließt diese Einheit ab und läuft wie eine kleine Klassenarbeit: Du bearbeitest sie allein und gibst einmal komplett ab, die Rückmeldung kommt danach.\n\n**Wollen wir damit weitermachen, oder hast du vorher noch Fragen zur Inflation?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "94f2f259-efa0-53fa-ac18-5e967ead0b30",
+      "savedMastery": 1,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "0bf0b2e9-7416-5e11-803d-da1e0549df2b"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Familie Behrens nach einem Jahr mit steigenden Preisen\n\nDas ist eine Prüfung wie eine Klassenarbeit. Du bearbeitest alle Teile allein und gibst **einmal komplett** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen. Du kannst höchstens **12 Punkte** erreichen.\n\n---\n\nAlle Länder, Personen und Zahlen sind erfunden.\n\n**Der Warenkorb in Modellland.** Er besteht aus vier Bereichen. Die Mengen sind in beiden Jahren gleich.\n\n| Bereich | Kosten vor einem Jahr | Kosten heute |\n|---|---|---|\n| Lebensmittel | 500 Euro | 540 Euro |\n| Wohnen und Energie | 1.000 Euro | 1.070 Euro |\n| Verkehr | 300 Euro | 300 Euro |\n| Freizeit und Übriges | 700 Euro | 690 Euro |\n\n**Herr Tann** wohnt in Modellland. Er gibt fast sein ganzes Geld für Lebensmittel, Wohnen und Energie aus. Er sagt: „Meine Einkäufe sind stärker teurer geworden, als die Inflationsrate angibt. Also ist die Rate falsch.“\n\n**Familie Behrens** wohnt auch in Modellland. Ihre Einkäufe sind im Schnitt so stark teurer geworden wie der Warenkorb.\n\n- **Lohn:** Die Familie lebt vom Lohn von Frau Behrens. Vor einem Jahr bekam sie 3.900 Euro im Monat. Heute sind es 3.978 Euro.\n- **Sparguthaben:** Vor einem Jahr lagen 5.200 Euro auf dem Konto. Seitdem kamen nur die Zinsen für ein Jahr dazu. Abgehoben wurde nichts.\n- **Schulden:** Vor einem Jahr hat die Firma, bei der Frau Behrens arbeitet, der Familie 7.800 Euro ohne Zinsen geliehen. Die Familie hat noch nichts zurückgezahlt.\n\n**Jule**, eine Freundin von Frau Behrens, wohnt im Nachbarland. Auch dort zahlt man mit Euro. Vor einem Jahr kosteten dieselben Güter in beiden Ländern gleich viel. Seitdem betrug die Inflationsrate im Nachbarland 1 %. Jules Einkäufe sind im Schnitt so stark teurer geworden. Ihr Lohn betrug vor einem Jahr 3.900 Euro im Monat und ist heute genauso hoch.\n\n### Aufgaben\n\n**A.** Berechne die Inflationsrate in Modellland. Beurteile dann mit der Tabelle beide Sätze von Herrn Tann: Kann sein Eindruck von den eigenen Einkäufen stimmen? Ist die Inflationsrate deshalb falsch? Begründe beide Antworten.\n\n**B.** Frau Behrens schreibt an Jule: „Mein Lohn ist gestiegen, deiner nicht. Also kann ich mir von meinem Lohn heute mehr kaufen als du von deinem.“ Berechne für beide den realen Wert des heutigen Monatslohns in Preisen des Vorjahres. Runde auf ganze Euro. Beurteile dann den Satz von Frau Behrens und erkläre den Grund für dein Ergebnis.\n\n**C.** Mit ihrem Sparguthaben kann Familie Behrens heute genau so viel kaufen wie mit 5.100 Euro vor einem Jahr. Erschließe daraus, wie viel Geld heute auf dem Konto liegt und wie hoch der Zinssatz war. Erkläre, wie sich die Zahl der Euro auf dem Konto und die Kaufkraft des Guthabens verändert haben und warum.\n\n**D.** Eine Kollegin sagt zu Frau Behrens: „Ihr habt Schulden. Wenn man Lohn und Schulden zusammen betrachtet, nützt euch die Inflation. Und beim Kredit hat niemand verloren.“\n\nPrüfe die Aussagen im Vergleich zweier Modelljahre. Im ersten Modelljahr gelten zwölf Monate lang der Lohn und die Preise von vor einem Jahr. Die Familie nimmt den Kredit am Ende dieses Jahres auf. Im zweiten Modelljahr gelten zwölf Monate lang der heutige Lohn und die heutigen Preise. Die Familie zahlt in diesem Jahr nichts zurück.\n\nBerechne in Preisen des ersten Modelljahres, um wie viel sich der reale Wert der Schuld von der Kreditaufnahme bis zum Ende des zweiten Modelljahres ändert. Berechne in denselben Preisen den Unterschied zwischen den beiden Jahreslöhnen. Vergleiche beide Ergebnisse und beurteile, ob der Vorteil bei der Schuld den Kaufkraftverlust beim Lohn ausgleicht. Erkläre außerdem, was die Änderung des realen Werts der Schuld für die Firma als Kreditgeberin bedeutet."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "0bf0b2e9-7416-5e11-803d-da1e0549df2b",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0bf0b2e9-7416-5e11-803d-da1e0549df2b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "65d9f38e-d35d-5d84-8b66-3c05e388734f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0bf0b2e9-7416-5e11-803d-da1e0549df2b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Inflationsrate und Herr Tann**\n\n- Warenkorb vor einem Jahr: 500 + 1.000 + 300 + 700 = 2.500 €\n- Warenkorb heute: 540 + 1.070 + 300 + 690 = 2.600 €\n- Inflationsrate: (2.600 − 2.500) / 2.500 = 100 / 2.500 = **4 %**\n\n*Erster Satz:* Sein Eindruck kann stimmen. Lebensmittel sowie Wohnen und Energie kosteten zusammen 1.500 € und kosten jetzt 1.610 €. Das sind 110 / 1.500 ≈ 7,3 % mehr, also mehr als 4 %.\n\n*Zweiter Satz:* Die Rate ist deshalb nicht falsch. Sie misst den ganzen Warenkorb, also einen Durchschnitt. Darin stecken auch Verkehr (unverändert) und Freizeit und Übriges (10 € billiger). Wer anders einkauft als der Warenkorb, hat eine andere persönliche Teuerung.\n\n**B. Löhne von Frau Behrens und Jule**\n\n- Frau Behrens: 3.978 € / 1,04 = **3.825 €**\n- Jule: 3.900 € / 1,01 ≈ **3.861 €**\n\nDer Satz von Frau Behrens ist falsch. Jule kann sich heute mehr kaufen, nämlich real etwa 36 € im Monat mehr. Der Lohn von Frau Behrens ist zwar um 78 / 3.900 = 2 % gestiegen, ihre Preise aber um 4 %. Jules Lohn ist gleich geblieben, ihre Preise sind nur um 1 % gestiegen. Entscheidend ist also der Lohn im Verhältnis zu den Preisen und nicht der Eurobetrag allein. Vor einem Jahr konnten beide gleich viel kaufen (gleicher Lohn, gleiche Preise).\n\n**C. Sparguthaben**\n\n- Kontostand heute: 5.100 € · 1,04 = **5.304 €**\n- Zinsen: 5.304 − 5.200 = 104 €\n- Zinssatz: 104 / 5.200 = **2 %**\n- Probe: 5.200 · 1,02 = 5.304 und 5.304 / 1,04 = 5.100\n\nAuf dem Konto sind 104 € mehr, die Kaufkraft ist aber um 100 € gesunken (von 5.200 € auf 5.100 € in Vorjahrespreisen). Der Grund ist, dass der Zinssatz von 2 % kleiner ist als die Inflationsrate von 4 %. Die Zinsen gleichen die Preissteigerung also nicht aus.\n\n**D. Aussage der Kollegin**\n\n*Schuld:*\n- Bei der Aufnahme (Ende des ersten Modelljahres) ist sie real 7.800 € wert.\n- Am Ende des zweiten Modelljahres: 7.800 € / 1,04 = 7.500 €\n- Änderung: **300 € weniger**\n\n*Jahreslöhne:*\n- Erstes Jahr: 12 · 3.900 = 46.800 €\n- Zweites Jahr: 12 · 3.978 = 47.736 €, real 47.736 / 1,04 = 45.900 €\n- Unterschied: **900 € weniger**\n\n*Vergleich:* Der Vorteil bei der Schuld von 300 € gleicht den Verlust beim Lohn von 900 € nicht aus. Zusammen steht die Familie real um 600 € schlechter da. Der erste Satz der Kollegin ist deshalb falsch. Die Inflation hilft zwar bei der Schuld, aber insgesamt nützt sie der Familie nicht.\n\n*Firma:* Auch der zweite Satz ist falsch. Die Firma bekommt bei einer Rückzahlung am Ende des zweiten Jahres zwar 7.800 € zurück, kann damit aber nur so viel kaufen wie vorher mit 7.500 €. Sie verliert als Kreditgeberin also 300 € Kaufkraft (in Preisen des ersten Modelljahres), weil der Kredit zinslos ist. Diese 300 € gewinnt die Familie als Schuldnerin.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. „Familie Behrens nach einem Jahr mit steigenden Preisen“ ist gemeistert und gespeichert.** Eine starke Arbeit.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Inflationsrate und Herr Tann | 3 / 3 | 4 % richtig. Du erklärst die Rate als Durchschnitt und belegst mit der Tabelle, warum Herr Tanns Eindruck trotzdem stimmen kann. |\n| **B** Löhne | 3 / 3 | 3.825 € und 3.861 € richtig. Du begründest mit dem Verhältnis von Lohn und Preisen. |\n| **C** Sparguthaben | 3 / 3 | 5.304 € und 2 % richtig. Du trennst klar zwischen mehr Euro und weniger Kaufkraft. |\n| **D** Aussage der Kollegin | 3 / 3 | 300 € Vorteil gegen 900 € Verlust richtig verglichen. Du erkennst auch den Verlust der Firma. |\n\n**Zum Vergleich mit der Musterlösung:**\n- In A rechnet sie Lebensmittel (8 %) und Wohnen und Energie (7 %) einzeln. Deine zusammengefassten rund 7,3 % sind genauso gültig.\n- In B hebt sie hervor, dass beide Kaufkraft verloren haben, Frau Behrens aber mehr. Das steckt in deinen Zahlen schon drin und ist ein guter Schlusssatz.\n- In C und D gehen die Lösungswege im Wesentlichen wie deine.\n\nAls Nächstes schlage ich **„Einflüsse staatlicher Regeln auf Unternehmensentscheidungen beurteilen“** vor.\n\n**Wollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0bf0b2e9-7416-5e11-803d-da1e0549df2b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0bf0b2e9-7416-5e11-803d-da1e0549df2b",
+      "expectedStateVersion": 38,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0bf0b2e9-7416-5e11-803d-da1e0549df2b",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "65d9f38e-d35d-5d84-8b66-3c05e388734f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 12.6
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einflüsse staatlicher Regeln auf Unternehmensentscheidungen beurteilen\n\nJetzt geht es um den Abschnitt „Eingreifen oder laufen lassen“: Was bewirkt eine staatliche Regel bei einem Betrieb, und wem nützt oder schadet sie?\n\n**Zum Einstieg:** Aylin bedruckt in ihrem Betrieb T-Shirts. Reste giftiger Farbe laufen dabei in den Fluss. Ab Januar verbietet das eine neue Regel. Aylin will möglichst viel Gewinn erzielen.\n\n**Was könnte Aylin jetzt tun, und wessen Interessen stoßen dabei zusammen?** Eine erste Idee reicht.\n\nWenn du lieber erst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "58fb076d-d7db-5e51-96c4-ec04aa067e62"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "65d9f38e-d35d-5d84-8b66-3c05e388734f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 1.9
+   }
+  }
+ ]
+}

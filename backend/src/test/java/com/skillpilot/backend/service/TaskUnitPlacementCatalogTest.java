@@ -46,6 +46,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 class TaskUnitPlacementCatalogTest {
     static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+    static final String ECONOMICS = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
     static final List<String> SUBJECT_FOLDERS = List.of("biologie", "chemie", "mathematik", "physik", "wirtschaft");
     static final Path REPOSITORY = findRepositoryRoot();
     static final Path VIEWS = REPOSITORY.resolve("curricula/DE/Gymnasium/composition-views");
@@ -205,7 +206,8 @@ class TaskUnitPlacementCatalogTest {
     })
     void theAbiturProblemsOfEveryNationalCourseStayInQ4(String stage, String course) throws Exception {
         Map<String, String> landscapes = Map.of("math", "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "physics", PHYSICS,
-                "chemistry", "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0", "biology", "08a43a1b-d97e-522c-9dfa-c950a493364e");
+                "chemistry", "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0", "biology", "08a43a1b-d97e-522c-9dfa-c950a493364e",
+                "economics", ECONOMICS);
         for (var subject : landscapes.entrySet()) {
             var result = nationalPlacement(stage, course, subject.getValue(), subject.getKey());
             String group = subject.getKey() + "-abitur";
@@ -221,12 +223,32 @@ class TaskUnitPlacementCatalogTest {
         }
     }
 
+    /**
+     * The final paper after grade 10 stays together, also where one of its tasks examines a single earlier grade. Without
+     * this the coach proposed the first task of the Economics paper at the end of grade 8 (29 December 2026).
+     */
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.CsvSource({"SekI,", "CrossStage,GK", "CrossStage,LK", "CrossStage,GK+LK"})
+    void theFinalPaperAfterGrade10StaysTogether(String stage, String course) throws Exception {
+        Map<String, String> landscapes = Map.of("physics", PHYSICS, "chemistry", "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0",
+                "biology", "08a43a1b-d97e-522c-9dfa-c950a493364e", "economics", ECONOMICS);
+        for (var subject : landscapes.entrySet()) {
+            var result = nationalPlacement(stage, course, subject.getValue(), subject.getKey());
+            String group = subject.getKey() + "-j10-paper";
+            assertThat(parents(result.view())).as("%s %s", stage, course).containsEntry(group, subject.getKey() + "-j10");
+            assertThat(in(result, group)).as("%s %s %s", subject.getKey(), stage, course).hasSize(4)
+                    .noneMatch(placement -> placement.outcome() == TaskUnitPlacement.Outcome.MOVES);
+            assertThat(childIds(result.view()).get(group)).as("%s %s %s", subject.getKey(), stage, course)
+                    .containsExactlyElementsOf(in(result, group).stream().map(TaskUnitPlacement.Placement::taskId).toList());
+        }
+    }
+
     private TaskUnitPlacement.Result nationalPlacement(String stage, String course, String landscapeId, String subject)
             throws Exception {
         Object projection = projection(Map.of("stage", stage), landscapeId, course);
         Map<String, TaskUnitPlacement.Result> placements = invoke(projection, "taskPlacements");
-        String prefix = "de-de-gym-" + ("SekII".equals(stage) ? "sekii-" : "") + subject;
-        String viewId = "GK+LK".equals(course) ? "merged:" + prefix + "-lk+" + prefix + "-gk"
+        String prefix = "de-de-gym-" + ("SekII".equals(stage) ? "sekii-" : "SekI".equals(stage) ? "seki-" : "") + subject;
+        String viewId = course == null ? prefix : "GK+LK".equals(course) ? "merged:" + prefix + "-lk+" + prefix + "-gk"
                 : prefix + ("GK".equals(course) ? "-gk" : "-lk");
         assertThat(placements).containsKey(viewId);
         return placements.get(viewId);

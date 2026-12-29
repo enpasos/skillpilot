@@ -1,0 +1,1013 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "e253c6ae-252a-5c31-9f4b-094290a5e148",
+ "label": "sharing-the-cost-of-risk",
+ "title": "Füreinander einstehen",
+ "taskId": "c78d092c-765c-54b8-a899-e13b36ced34c",
+ "contentSha256": "sha256:9fb91a06d9290b27e6a550e3a76f412355da610c9d9060a4d276cff408fc202f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 178,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/manual/walk-manual-transcript-178.json",
+   "finalSha256": "sha256:4288e3423478aa176271333e0562c07c11bb74b5fd44c7e37edbcf8c306504fe",
+   "sha256": "sha256:e16f12bcdee84b899af3588e27735bf3cb9cdd220443fe97dc8fc6312172fb43",
+   "bytes": 708864,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 32,
+   "firstGoalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 31
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+     "completed": true,
+     "turn": 34,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c",
+     "completed": true,
+     "turn": 40,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 37,
+   "conversation": 7,
+   "stoppedAtGoalId": "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 38,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c78d092c-765c-54b8-a899-e13b36ced34c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:008eba94b9ca59c6440baf9d7a54c6e021dd6ba16b0c04b4f2f959875f36f5ed",
+    "rubricRevision": "sha256:5c5fe5695e9bd5dece6192277f0c5128378dffb7f259880ec51a5c9071596f73",
+    "fingerprint": "sha256:b7a3dabab58c993df835771302a1dea9f7bf4a141aa4fa320415aab16167f547",
+    "passedAt": "2026-12-28T21:25:43.840041Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 41,
+   "taskCoverage": 1,
+   "handedInTurn": 42,
+   "evaluatedInTurn": 42,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 42,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 42,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:008eba94b9ca59c6440baf9d7a54c6e021dd6ba16b0c04b4f2f959875f36f5ed",
+    "rubricRevision": "sha256:5c5fe5695e9bd5dece6192277f0c5128378dffb7f259880ec51a5c9071596f73",
+    "fingerprint": "sha256:b7a3dabab58c993df835771302a1dea9f7bf4a141aa4fa320415aab16167f547",
+    "passedAt": "2026-12-28T21:25:43.840041Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+   "toTitle": "Konjunkturphasen beschreiben",
+   "to": {
+    "block": "ups-and-downs-in-the-economy",
+    "unitId": "9ffa72d8-2ac1-587f-a73d-ee186eeedfda"
+   },
+   "turn": 43,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 31,
+   "goalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 36,
+   "goalId": "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 41,
+   "goalId": "c78d092c-765c-54b8-a899-e13b36ced34c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 12,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 43,
+   "goalId": "99195977-df44-54f1-84cd-1c61c98db174",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:23:14.988Z",
+   "endedAt": "2026-12-28T21:24:13.290Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:24:13.888Z",
+   "endedAt": "2026-12-28T21:26:01.788Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d36f51d7-de24-5498-952d-4fa4f053340d": "Sozialversicherung und Solidarprinzip erklären",
+  "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c": "Zusätzliche Altersvorsorge beurteilen",
+  "c78d092c-765c-54b8-a899-e13b36ced34c": "Was Jules Lohnabrechnung mit später zu tun hat",
+  "99195977-df44-54f1-84cd-1c61c98db174": "Konjunkturphasen beschreiben",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik",
+  "94f2f259-efa0-53fa-ac18-5e967ead0b30": "Folgen der Inflation für Haushalte erklären"
+ },
+ "cost": {
+  "coachUsd": 0.6127,
+  "learnerUsd": 0.1038,
+  "totalUsd": 0.7165
+ },
+ "startedAt": "2026-12-28T21:23:14.988Z",
+ "finishedAt": "2026-12-28T21:26:01.788Z",
+ "transcript": [
+  {
+   "index": 31,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Sozialversicherung und Solidarprinzip erklären\n\nAuf Tareks Lohnabrechnung standen Beiträge zur Kranken-, Renten- und Arbeitslosenversicherung. Jetzt geht es darum, wie Versicherte damit Lebensrisiken **gemeinsam tragen**.\n\nHanna verdient 2 000 Euro brutto im Monat, Ole 4 000 Euro. Beide sind in derselben Krankenkasse und zahlen 8,75 % ihres Lohns als eigenen Anteil, also Hanna 175 Euro und Ole 350 Euro.\n\nHanna braucht eine Operation für 9 000 Euro. Ole ist gesund.\n\n**Was meinst du: Warum ist es sinnvoll, dass Ole Monat für Monat in dieselbe Kasse zahlt, sogar doppelt so viel wie Hanna? Und bekommt er dafür im Krankheitsfall mehr Behandlung?**\n\nEine erste Idee reicht. Wenn du möchtest, erkläre ich dir zuerst die Sozialversicherung mit ihren fünf Zweigen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "99195977-df44-54f1-84cd-1c61c98db174"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sozialversicherung und Solidarprinzip erklären\n\nDu hast schon gezeigt, dass du Risiken einschätzen und Versicherungen auswählen kannst. Jetzt geht es darum, wie Menschen Lebensrisiken **gemeinsam** tragen.\n\n**Ein Beispiel:** Hanna verdient 2 000 Euro brutto im Monat (also vor allen Abzügen), Ole 4 000 Euro. Beide sind gesetzlich krankenversichert. Ihr Beitragsanteil ist jeweils 8,75 % vom Lohn: Hanna zahlt 175 Euro im Monat, Ole 350 Euro.\n\nNun braucht Hanna eine medizinisch nötige Operation für 9 000 Euro. Ole ist gesund.\n\n**Was meinst du: Warum zahlt Ole trotzdem jeden Monat ein, sogar doppelt so viel wie Hanna? Und was hat er selbst davon?**\n\nEine erste Vermutung in eigenen Worten reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst. Falls du an diesem Lernziel schon einmal gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "99195977-df44-54f1-84cd-1c61c98db174"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Ole zahlt mehr, weil er mehr verdient und so Kranke wie Hanna mitträgt, deren Operation sie allein kaum bezahlen könnte. Er selbst hat davon, dass er im Krankheitsfall die gleichen nötigen Leistungen bekommt, egal wie teuer sie sind oder wie viel er gerade verdient.",
+   "coach": [
+    "Sehr gut, das trifft den Kern, nämlich das **Solidarprinzip**: Der Beitrag richtet sich nach dem Lohn, die nötige Behandlung nach der Krankheit. Ole ist selbst abgesichert, falls es ihn trifft.\n\nJetzt zum Vergleich mit der **Rentenversicherung**. Dafür brauchst du eine Rechenregel (vereinfachtes Modell):\n\n- Rentenpunkte pro Beitragsjahr = eigener Lohn ÷ Durchschnittslohn\n- Der Durchschnittslohn beträgt 4 000 Euro im Monat.\n- Jeder Punkt bringt 40 Euro Monatsrente.\n\n**Neuer Fall:** Mira verdient 40 Jahre lang 3 000 Euro im Monat, Jonas 40 Jahre lang 5 000 Euro. Beide gehen dann in Rente. Mira wird sehr alt und bezieht 30 Jahre lang Rente, Jonas 10 Jahre lang.\n\n1. Wie hoch ist die monatliche Rente der beiden?\n2. Vergleiche mit der Krankenversicherung: Welche Rolle spielt der frühere Beitrag jeweils für die Leistung?\n3. Welches Risiko trägt die Rentenversicherung bei Mira, und wie tragen die Versicherten es gemeinsam?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Monatsrenten**\n\n- Mira: 3 000 ÷ 4 000 = 0,75 Punkte pro Jahr. Mal 40 Jahre sind das 30 Punkte, also 30 · 40 € = **1 200 € im Monat**.\n- Jonas: 5 000 ÷ 4 000 = 1,25 Punkte pro Jahr. Mal 40 Jahre sind das 50 Punkte, also 50 · 40 € = **2 000 € im Monat**.\n\nProbe: Jonas verdient 5/3 so viel wie Mira, und 1 200 € · 5/3 = 2 000 €. Passt.\n\n**2. Vergleich mit der Krankenversicherung**\n\nBei der Rente hängt die Leistung vom früheren Beitrag ab: Wer mehr verdient und einzahlt, bekommt auch mehr Rente. Bei der Krankenversicherung richtet sich zwar der Beitrag nach dem Lohn, die Behandlung aber nur danach, was man medizinisch braucht. Ole bekommt also nicht mehr als Hanna, obwohl er doppelt so viel zahlt.\n\n**3. Risiko bei Mira**\n\nDas Risiko ist, sehr alt zu werden und länger Geld zu brauchen, als man angespart hat. Mira bekommt insgesamt 1 200 € · 12 · 30 = 432 000 €, Jonas 2 000 € · 12 · 10 = 240 000 €. Sie bekommt also mehr, obwohl er mehr eingezahlt hat. Die Versicherten tragen das gemeinsam, weil die Rente bis zum Tod gezahlt wird: Was bei Leuten, die früher sterben, nicht mehr ausgezahlt wird, hilft, die langen Renten zu bezahlen. Soweit ich aus der Schule weiß, zahlen außerdem die heutigen Beitragszahler die heutigen Renten (Umlageverfahren).",
+   "coach": [
+    "**Alles richtig.** Deine Renten stimmen (1 200 € und 2 000 €). Du hast auch den Unterschied klar getrennt: Bei der Rente bestimmt der Beitrag die Höhe mit, bei der Behandlung zählt der medizinische Bedarf. Und du hast erklärt, wie die Versicherten das Risiko eines langen Lebens gemeinsam tragen. Auch das Umlageverfahren trifft zu.\n\nEine Feinheit: Beim Umlageverfahren wird nicht für jede Person ein eigenes Guthaben „angespart“. Genauer ist deshalb: Das Risiko ist, im Alter **sehr lange ohne Lohn** auskommen zu müssen.\n\nDamit ist **„Sozialversicherung und Solidarprinzip erklären“ gemeistert und gespeichert.**\n\nAus dieser Einheit ist **1 Lernkarte fällig**. Danach wäre **„Zusätzliche Altersvorsorge beurteilen“** dran, was gut an deine Rentenrechnung anschließt.\n\n**Möchtest du jetzt die Karte wiederholen und so weitermachen, oder hast du erst noch Fragen zur Sozialversicherung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d36f51d7-de24-5498-952d-4fa4f053340d",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist geöffnet. Wiederhole und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib **„weiter“**, dann geht es mit der zusätzlichen Altersvorsorge los. Falls du keine Karte siehst oder sie überspringen willst, sag mir das einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-j10",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 26,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Zusätzliche Altersvorsorge beurteilen\n\nDu weißt schon, wie die gesetzliche Rente entsteht. Jetzt ist die Frage: **Reicht sie, und was tut man, wenn nicht?**\n\n**Der Fall:** Ole ist 27 Jahre alt. Mit 67 bekommt er im Modell 1 600 Euro gesetzliche Rente im Monat. Er schätzt, dass er im Alter 2 100 Euro im Monat zum Leben braucht. Für plötzliche Ausgaben hat er schon genug zurückgelegt, und er könnte jeden Monat 100 Euro sparen.\n\nEr überlegt: *„Mit 27 ist es doch viel zu früh, an die Rente zu denken.“*\n\n**Was würdest du ihm raten?**\n\n- Wie groß ist seine Lücke?\n- Sollte er schon jetzt vorsorgen, und wenn ja, wie: Tagesgeldkonto, Aktienfonds, private Rentenversicherung oder Betriebsrente?\n- Begründe deine Wahl mit **Zeit**, **Verlustrisiko** und **Verfügbarkeit** des Geldes.\n\nEin erster Gedanke reicht. Wenn dir die Vorsorgeformen noch nicht vertraut sind, erkläre ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "99195977-df44-54f1-84cd-1c61c98db174"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du wieder weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Zusätzliche Altersvorsorge beurteilen\n\nEs geht um die Frage, ob die gesetzliche Rente später reicht und was man sonst tun kann. Am Ende sollst du das für eine Person ausrechnen und begründet entscheiden können.\n\n**Ein Beispiel zum Einstieg** (Modellzahlen): Ole ist 27. Mit 67 bekommt er 1.600 € gesetzliche Rente im Monat. Er schätzt, dass er dann 2.100 € im Monat zum Leben braucht.\n\n**Was meinst du: Sollte Ole jetzt schon etwas zusätzlich tun, und warum?** Rechne dabei kurz aus, wie viel ihm im Monat fehlt. Eine erste Vermutung reicht.\n\nWenn dir das Thema noch neu ist, erkläre ich es dir zuerst. Und falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "99195977-df44-54f1-84cd-1c61c98db174"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Ole fehlen 2.100 € − 1.600 € = 500 € im Monat, also sollte er jetzt schon zusätzlich sparen. Er hat noch 40 Jahre Zeit, da reichen kleinere monatliche Beträge, und durch die Inflation könnte die Lücke später sogar noch größer sein.",
+   "coach": [
+    "Das stimmt: Oles **Rentenlücke** ist 500 € im Monat. Dass 40 Jahre Zeit kleinere Sparbeträge möglich machen, ist ein gutes Argument. Zur Inflation eine Präzisierung: Die Lücke wächst in Euro, wenn sein Bedarf mit den Preisen steigt. Ihre Kaufkraft-Größe nimmt aber nur zu, wenn die Rente mit den Preisen nicht mithält.\n\nOffen ist noch das **Wie**. Dabei zählen neben der Zeit auch das Verlustrisiko und die Verfügbarkeit des Geldes. Probier das an zwei neuen Personen.\n\n**Zwei Lücken, zwei Wege**\n\nLotte und Ilja sind erfunden. Alle Zahlen sind Modelldaten, und die Preise bleiben im Modell immer gleich.\n\n| | Lotte | Ilja |\n|---|---|---|\n| Alter | 27 Jahre | 61 Jahre |\n| Zeit bis zur Rente | 40 Jahre | 4 Jahre |\n| gesetzliche Rente im Monat | 1.500 € | 1.350 € |\n| Ausgaben im Alter im Monat | 1.900 € | 1.450 € |\n| kann jeden Monat sparen | 80 € | 250 € |\n\nBeide haben schon genug Geld für plötzliche Ausgaben. Ilja kann keinen Verlust verkraften.\n\n**a)** Berechne für beide die Rentenlücke.\n\n**c)** Tagesgeldkonto, Aktienfonds oder private Rentenversicherung? Wähle für Lotte und für Ilja eine passende Form und begründe sie. Jetzt rückwärts: Beschreibe eine Person, zu der die private Rentenversicherung gut passt.\n\nZur Erinnerung: Eine private Rentenversicherung zahlt bis zum Tod. Sie kostet aber Gebühren, und das Geld ist lange gebunden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Rentenlücke**\n- Lotte: 1.900 € − 1.500 € = **400 € im Monat**\n- Ilja: 1.450 € − 1.350 € = **100 € im Monat**\n\n**c) Passende Form**\n\n**Lotte: Aktienfonds** als monatlicher Sparplan mit 80 €, möglichst breit gestreut. Sie hat 40 Jahre Zeit, sodass sie Kursverluste eher aussitzen kann, und auf lange Sicht sind höhere Erträge wahrscheinlich, aber nicht sicher. Ihre Notfallreserve hat sie schon, und im Notfall kann sie Anteile verkaufen. Ich nehme dabei an, dass sie Schwankungen aushält, denn dazu steht nichts da.\nOhne Erträge hätte sie 80 € · 12 · 40 = 38.400 €. Das reicht für 38.400 : 400 = 96 Monate, also nur 8 Jahre. Ohne Erträge wäre die Lücke damit nicht dauerhaft geschlossen.\n\n**Ilja: Tagesgeldkonto.** Er hat nur 4 Jahre und darf nichts verlieren, deshalb passt ein Aktienfonds nicht. Bei der Rentenversicherung wäre das Geld lange gebunden, und die Gebühren würden stören.\nEr spart 250 € · 12 · 4 = 12.000 €. Das reicht für 12.000 : 100 = 120 Monate, also 10 Jahre ohne Zinsen (Probe: 100 € · 120 = 12.000 €). Falls er älter als 75 wird, ist das Geld aber aufgebraucht, wenn er mit 65 in Rente geht.\n\n**Rückwärts: Zu wem passt die private Rentenversicherung?**\nZum Beispiel zu Mira (erfunden), 45 Jahre alt. Sie hat schon eine Notfallreserve, will das Geld vor der Rente sicher nicht brauchen und möchte keine großen Verluste riskieren. In ihrer Familie werden viele sehr alt, und sie hat Angst, dass ihr Erspartes irgendwann leer ist. Dafür nimmt sie die Gebühren und die lange Bindung in Kauf. Wenn sie früh stirbt, hat sie aber vielleicht weniger zurückbekommen, als sie eingezahlt hat.",
+   "coach": [
+    "Sehr gut gelöst. **„Zusätzliche Altersvorsorge beurteilen“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\n- **Lücken:** 400 € und 100 € sind richtig.\n- **Wahl der Form:** Du hast beide mit Zeit, Risiko und Verfügbarkeit begründet. Stark ist auch, dass du deine Annahme zu Lottes Umgang mit Schwankungen offen genannt hast.\n- **Grenzen:** Du hast selbst gesehen, dass das Ersparte irgendwann aufgebraucht sein kann: ohne Erträge bei Lotte nach 8 Jahren, bei Ilja nach 10.\n- **Rückwärtsfall:** Mira passt gut. Du nennst den Schutz bei langem Leben ebenso wie den Preis dafür.\n\nEine kleine Ergänzung: Verkaufen kann Lotte ihre Fondsanteile im Notfall zwar, aber vielleicht gerade dann, wenn die Kurse niedrig stehen. Deshalb ist ihre Notfallreserve so wichtig.\n\nAls Nächstes bietet sich die Abschlussaufgabe **„Was Jules Lohnabrechnung mit später zu tun hat“** an. Das ist eine Prüfung zu Sozialversicherung und Altersvorsorge an Fällen aus einem Restaurant, die du allein bearbeitest.\n\n**Ist es für dich okay, damit weiterzumachen, oder hast du erst noch Fragen zur Altersvorsorge?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4776eb0f-cca4-5b5f-b9d3-e9d466175f5c",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c78d092c-765c-54b8-a899-e13b36ced34c"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 8
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Was Jules Lohnabrechnung mit später zu tun hat\n\nDas ist eine **Prüfung** mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab. Vor der Abgabe prüfe oder bespreche ich nichts.\n\n---\n\nDas Restaurant Kupferkelle in Kassel ist erfunden. Die Beitragssätze haben den Stand Ende 2026. Die Krankenkasse von Jule und Arne erhebt den durchschnittlichen Zusatzbeitrag. Alle anderen Zahlen sind Modelldaten. Im Modell bleiben Löhne und Preise immer gleich. Alle Personen sind in allen Zweigen gesetzlich versichert.\n\n**Jules Lohnabrechnung.** Jule ist Köchin und hat ein Kind. Sie verdient 3.000 Euro brutto im Monat. Steuern sind hier weggelassen.\n\n| Versicherung | Jules Anteil vom Lohn | Jules Beitrag im Monat |\n|---|---|---|\n| Krankenversicherung | 8,75 % | 262,50 Euro |\n| Rentenversicherung | 9,3 % | 279 Euro |\n| Arbeitslosenversicherung | 1,3 % | 39 Euro |\n| Pflegeversicherung | 1,8 % | 54 Euro |\n\nArne leitet das Restaurant. Er verdient 5.000 Euro brutto im Monat und zahlt 437,50 Euro Krankenbeitrag.\n\n**Fünf Fälle**\n- Fall 1: Jule verbrennt sich beim Kochen im Restaurant die Hand und muss behandelt werden.\n- Fall 2: Kellnerin Rieke bricht sich im Urlaub beim Wandern das Bein und muss behandelt werden.\n- Fall 3: Beikoch Pavel ist so schwer krank, dass er dauerhaft nicht mehr arbeiten kann. Ihm fehlt der Lohn.\n- Fall 4: Arnes Vater braucht auf Dauer Hilfe beim Anziehen und Essen.\n- Fall 5: Kellner Tom verliert seine Stelle, weil weniger Gäste kommen.\n\n**Arnes Vorschlag.** „Ich zahle mehr als Jule und war nie krank. Für mein Geld bekomme ich also nichts. Besser wäre ein eigenes Gesundheitskonto für jeden. Darauf kommen nur die eigenen Krankenbeiträge und die gleich hohen Beiträge des Arbeitgebers. Davon bezahlt jeder seine Behandlungen selbst.“\n\n**Die Rente.** Für jedes Beitragsjahr gibt es Rentenpunkte: Lohn geteilt durch Durchschnittslohn. Der Durchschnittslohn beträgt 4.000 Euro im Monat. Jeder Punkt bringt 40 Euro Rente im Monat. Jule und Arne verdienen in allen Beitragsjahren so viel wie heute. Jule zahlt 40 Jahre lang Beiträge. Im Modell stehen beiden später jeweils 1.200 Euro gesetzliche Rente im Monat für ihre Ausgaben zur Verfügung.\n\n**Jules Plan.** Jule geht in 6 Jahren in Rente. Dann braucht sie 1.650 Euro im Monat. Heute kann sie monatlich 100 Euro zurücklegen. Einen Verlust ihrer eigenen Einzahlungen kann sie sich nicht leisten. Sie will den ganzen Betrag zunächst für einen dieser Wege nutzen:\n- Betriebsrente: Für jede Einzahlung legt das Restaurant 20 Euro dazu. Bis zur Rente ist das Geld gebunden. Jules eigene Einzahlungen sind ihr bei Rentenbeginn sicher. Der Zuschuss kann bis dahin an Wert verlieren.\n- Reserve: Auf dem Tagesgeldkonto bleibt jeder eingezahlte Euro erhalten und ist täglich verfügbar. Jule hat dort bisher 300 Euro. Sie braucht ihr altes Auto für den Heimweg nach der Spätschicht. Eine Reparatur für 1.500 Euro kann jederzeit nötig werden.\n\n---\n\n### Aufgaben\n\n**A.** Ordne jedem der fünf Fälle den Zweig der Sozialversicherung zu, der zuständig ist. Begründe jede Zuordnung in einem Satz mit dem Risiko, das eingetreten ist. Ein Zweig fehlt auf Jules Lohnabrechnung. Erkläre, warum er dort nicht steht.\n\n**B.** Prüfe Arnes Vorschlag. Nimm an, Jule hat ihr Gesundheitskonto 12 Monate lang gefüllt und noch nichts ausgegeben. Dann braucht sie wegen einer Blinddarmentzündung eine Operation für 14.000 Euro. Berechne, wie viel Geld ihr fehlt. Erkläre, wonach sich für Jule und Arne beim Solidarprinzip der Beitrag und die Behandlung richten und was der Vorschlag daran ändert. Erkläre auch, was Arne an der heutigen Krankenversicherung hat, obwohl er nie krank war.\n\n**C.** Arne zahlt jeden Monat mehr Rentenbeitrag als Jule, bekommt aber später dieselbe Rente. Erschließe die Ursache und berechne, wie viele Jahre lang Arne Beiträge zahlt. Rieke folgert: „Bei der Rente ist es also egal, wie viel man verdient.“ Erkläre, warum das nicht stimmt. Muss Jule fürchten, dass ihre gesetzliche Altersrente aufgebraucht ist, wenn sie viel länger lebt als Arne? Begründe deine Antwort mit der Finanzierung der gesetzlichen Rente.\n\n**D.** Tom sagt: „Jule zahlt 40 Jahre lang ein. Dann reicht die gesetzliche Rente, und zusätzliche Vorsorge ist überflüssig.“ Berechne Jules monatliche Rentenlücke und prüfe damit Toms Behauptung. Welchen Weg soll Jule zuerst wählen? Wäge einen Grund für die Betriebsrente gegen einen Grund für die Reserve ab. Berücksichtige dabei die Zeit bis zur Rente, mögliche Verluste und den Zugriff auf das Geld für eine Reparatur. Begründe, was für Jule schwerer wiegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c78d092c-765c-54b8-a899-e13b36ced34c",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c78d092c-765c-54b8-a899-e13b36ced34c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "99195977-df44-54f1-84cd-1c61c98db174"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c78d092c-765c-54b8-a899-e13b36ced34c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 42,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zuständige Zweige**\n- Fall 1: **Unfallversicherung**, weil das Risiko ein Arbeitsunfall ist (Jule verbrennt sich bei der Arbeit).\n- Fall 2: **Krankenversicherung**, weil Rieke durch einen Unfall in der Freizeit eine Behandlung braucht, der nichts mit der Arbeit zu tun hat.\n- Fall 3: **Rentenversicherung** (Erwerbsminderungsrente), weil Pavel dauerhaft nicht mehr arbeiten kann und ihm deshalb der Lohn fehlt.\n- Fall 4: **Pflegeversicherung**, weil Arnes Vater auf Dauer Hilfe im Alltag braucht.\n- Fall 5: **Arbeitslosenversicherung**, weil Tom seine Stelle verliert und damit sein Einkommen.\n\nDie Unfallversicherung steht nicht auf Jules Abrechnung, weil der Arbeitgeber ihre Beiträge allein zahlt. Jule wird dafür nichts vom Lohn abgezogen.\n\n**B. Arnes Vorschlag**\n- Auf Jules Konto kämen im Monat 262,50 € + 262,50 € = 525 €.\n- In 12 Monaten sind das 525 € · 12 = 6.300 €.\n- Ihr fehlen 14.000 € − 6.300 € = **7.700 €**.\n\nBeim Solidarprinzip richtet sich der **Beitrag nach dem Einkommen**: Beide zahlen 8,75 %, Arne also mehr Euro als Jule. Die **Behandlung richtet sich nach dem medizinischen Bedarf**. Beim Gesundheitskonto hinge die Behandlung davon ab, was man selbst angespart hat, also vom Einkommen und von der Zeit, die man schon einzahlt. Gesunde würden nicht mehr für Kranke mitzahlen und Besserverdienende nicht mehr für die, die weniger verdienen.\n\nArne bekommt für sein Geld den **Schutz**: Wird er schwer krank, werden die nötigen Behandlungen bezahlt, auch wenn sie viel mehr kosten als seine Beiträge. Auch er hätte auf einem eigenen Konto nach einem Jahr erst 875 € · 12 = 10.500 € und könnte die Operation nicht voll bezahlen.\n\n**C. Die Rente**\n- Jule: 3.000 : 4.000 = 0,75 Punkte im Jahr. In 40 Jahren sind das 30 Punkte, also 30 · 40 € = 1.200 €.\n- Arne: 5.000 : 4.000 = 1,25 Punkte im Jahr. Für 1.200 € braucht er 1.200 : 40 = 30 Punkte.\n- 30 : 1,25 = **24 Beitragsjahre**.\n\nDie Ursache ist also, dass Arne viel kürzer Beiträge zahlt als Jule (24 statt 40 Jahre).\n\nRieke hat nicht recht: Der Lohn bestimmt die Punkte pro Jahr. Hätte Arne auch 40 Jahre gezahlt, hätte er 50 Punkte und damit 2.000 € Rente, also 800 € mehr als Jule.\n\nJule muss **nicht** fürchten, dass ihre Altersrente aufgebraucht ist. Die gesetzliche Rente läuft im Umlageverfahren: Die Beiträge der heute Arbeitenden bezahlen die heutigen Renten. Es gibt kein persönliches Guthaben, das leer werden kann, und die Rente wird bis zum Tod gezahlt. In Wirklichkeit kann sich aber die Höhe im Verhältnis zu Löhnen und Preisen ändern, zum Beispiel wenn weniger Menschen einzahlen.\n\n**D. Jules Plan**\n\nRentenlücke: 1.650 € − 1.200 € = **450 € im Monat**. Toms Behauptung ist falsch, denn trotz 40 Beitragsjahren reicht die Rente nicht.\n\nIn 6 Jahren (72 Monaten):\n- Betriebsrente: 72 · 120 € = 8.640 €, davon 7.200 € eigene sichere Einzahlungen und 1.440 € Zuschuss (ohne Wertänderung).\n- Reserve: 72 · 100 € = 7.200 €, dazu die vorhandenen 300 €.\n\n**Jule soll zuerst die Reserve wählen.**\n- Für die Betriebsrente spricht der Zuschuss von 20 € im Monat. Ihre eigenen Einzahlungen sind bei Rentenbeginn sicher, verlieren kann nur der Zuschuss. Bis zur Rente sind es nur 6 Jahre, also zählt jeder Monat.\n- Für die Reserve spricht, dass die Reparatur jederzeit kommen kann. Jule hat nur 300 €, ihr fehlen 1.200 €. An das Geld in der Betriebsrente käme sie nicht heran.\n\nFür mich wiegt der Zugriff schwerer: Ohne Auto kommt sie nach der Spätschicht nicht heim, und sie müsste sich vielleicht Geld leihen. Nach **12 Monaten** (300 € + 12 · 100 € = 1.500 €) ist die Reparatur abgedeckt. Dafür entgehen ihr 12 · 20 € = 240 € Zuschuss. Kommt die Reparatur schon früher, reicht auch die Reserve noch nicht ganz.\n\nDanach sollte sie in die Betriebsrente wechseln: 60 · 120 € = 7.200 €. Das schließt die Lücke aber nur für 7.200 : 450 = 16 Monate. Selbst alle 72 Monate in der Betriebsrente würden nur für etwa 19 Monate reichen. Die Lücke ist damit nicht dauerhaft geschlossen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\n**„Was Jules Lohnabrechnung mit später zu tun hat“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Zweige | 3 / 3 | Alle fünf Fälle sind richtig und mit dem Risiko begründet. Die fehlende Unfallversicherung hast du richtig erklärt. |\n| **B** Arnes Vorschlag | 3 / 3 | 7.700 € stimmen. Du trennst klar zwischen Beitrag nach Einkommen und Behandlung nach Bedarf und zeigst Arnes Schutz. |\n| **C** Rente | 3 / 3 | 24 Jahre stimmen. Rieke hast du mit der Vergleichsrechnung widerlegt und die lebenslange Zahlung mit der Umlage begründet. |\n| **D** Jules Plan | 3 / 3 | Die Lücke von 450 € stimmt. Du hast beide Wege abgewogen und gesagt, was für Jule schwerer wiegt. |\n\n**Zum Vergleich mit der Musterlösung**\n- **C:** Die Ursache hat zwei Seiten: Arne sammelt **mehr Punkte pro Jahr**, zahlt aber **kürzer** ein. Beides gleicht sich genau aus. In deiner Antwort stand der höhere Lohn erst beim Teil zu Rieke. Am klarsten ist es, beides in einem Satz zu nennen.\n- **D:** Die Musterlösung kommt wie du zu „erst Reserve, dann Betriebsrente“. Auch das Gegenteil wäre mit guter Begründung richtig gewesen: erst der Zuschuss, mit dem Risiko, dass bei einer frühen Reparatur Geld fehlt.\n\nStark war außerdem, dass du über die Aufgabe hinaus gezeigt hast, dass selbst die Betriebsrente Jules Lücke nur für etwa 19 Monate füllt.\n\nAls Nächstes schlage ich **„Konjunkturphasen beschreiben“** vor: wie sich Produktion, Beschäftigung und Einkommen im Auf und Ab der Wirtschaft verändern.\n\n**Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei der Prüfung bleiben und Fragen stellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c78d092c-765c-54b8-a899-e13b36ced34c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c78d092c-765c-54b8-a899-e13b36ced34c",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c78d092c-765c-54b8-a899-e13b36ced34c",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "99195977-df44-54f1-84cd-1c61c98db174"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 19.3
+   }
+  },
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Konjunkturphasen beschreiben\n\nDie Wirtschaft wächst nicht gleichmäßig, sondern in Wellen. Ein Beispiel dazu (Modellzahlen): Ein Fahrradwerk sucht im Jahr 3 dringend Leute, im Jahr 6 stellt es niemanden ein. Seine Räder sind so gut wie vorher.\n\nDas **reale BIP** ist der Wert aller Waren und Dienstleistungen, die in einem Land in einem Jahr entstehen, ohne den Einfluss von Preisänderungen.\n\n| Jahr | reales BIP in Mrd. € | Beschäftigte in Tausend |\n|---|---|---|\n| 1 | 100 | 1.500 |\n| 2 | 104 | 1.490 |\n| 3 | 108 | 1.530 |\n| 4 | 110 | 1.570 |\n| 5 | 106 | 1.580 |\n| 6 | 103 | 1.550 |\n| 7 | 106 | 1.530 |\n\n**Was meinst du: Warum sucht das Werk im Jahr 3 Leute und im Jahr 6 nicht?** Beschreibe dazu kurz, wie sich die Wirtschaft in diesen Jahren entwickelt. Eine erste Idee reicht.\n\nWenn dir die Konjunkturphasen noch neu sind, erkläre ich sie dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "99195977-df44-54f1-84cd-1c61c98db174",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "94f2f259-efa0-53fa-ac18-5e967ead0b30"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "99195977-df44-54f1-84cd-1c61c98db174",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 1.8
+   }
+  }
+ ]
+}

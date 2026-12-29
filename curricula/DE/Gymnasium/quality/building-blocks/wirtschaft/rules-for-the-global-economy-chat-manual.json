@@ -1,0 +1,984 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "aa4c3384-5454-5c6d-97ce-f3b34be5228a",
+ "label": "rules-for-the-global-economy",
+ "title": "Regeln für die Weltwirtschaft",
+ "taskId": "d2aa9863-2e80-53fa-a18f-b7d1edbe6cd8",
+ "contentSha256": "sha256:356c73149b8e2fc53f20b563729fe170e70515c5ab8762ec3400a2fdb307dad0",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "common-rules-despite-mistrust",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 216,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/manual/walk-manual-transcript-216.json",
+   "finalSha256": "sha256:534e017523b041d3995198eb533574cea9d50e12b6ec4ffbd3d612a44fcf60ac",
+   "sha256": "sha256:43411c6b20e67120ae139f6e7681421c0262d7488b4db6c82990a5f60815153c",
+   "bytes": 915301,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 139,
+   "firstGoalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 138
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+     "completed": true,
+     "turn": 142,
+     "conversation": 25,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+     "completed": true,
+     "turn": 148,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 144,
+   "conversation": 25,
+   "stoppedAtGoalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 26,
+   "turn": 145,
+   "newLearningSession": true,
+   "resumedAtGoalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "d2aa9863-2e80-53fa-a18f-b7d1edbe6cd8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f8a6cc780474a2802732ebb09e1eceec2be1b3ecae54d9d7a615dafab9839f28",
+    "rubricRevision": "sha256:57340a22c7409aac3a695711c7672910029b5a953ca6b70b7f9b9fb5930be7a6",
+    "fingerprint": "sha256:efcfeae286a610cb8d600323c8505325c5d94e92275d0e177cb706a5ba035890",
+    "passedAt": "2026-12-28T23:06:01.500053Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 149,
+   "taskCoverage": 1,
+   "handedInTurn": 150,
+   "evaluatedInTurn": 150,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 150,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 150,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f8a6cc780474a2802732ebb09e1eceec2be1b3ecae54d9d7a615dafab9839f28",
+    "rubricRevision": "sha256:57340a22c7409aac3a695711c7672910029b5a953ca6b70b7f9b9fb5930be7a6",
+    "fingerprint": "sha256:efcfeae286a610cb8d600323c8505325c5d94e92275d0e177cb706a5ba035890",
+    "passedAt": "2026-12-28T23:06:01.500053Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+   "toTitle": "Den Einfluss von Nichtregierungsorganisationen beurteilen",
+   "to": {
+    "block": "having-a-say-without-being-elected",
+    "unitId": "59fe87cd-68c6-5a4f-8549-72917206ee7b"
+   },
+   "turn": 151,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 138,
+   "goalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 143,
+   "goalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 149,
+   "goalId": "d2aa9863-2e80-53fa-a18f-b7d1edbe6cd8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 151,
+   "goalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 25,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:02:19.924Z",
+   "endedAt": "2026-12-28T23:03:48.943Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 26,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:03:50.018Z",
+   "endedAt": "2026-12-28T23:06:23.770Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "f440efea-9d86-589f-8ff9-18e8d3b2efd3": "Reformen internationaler Organisationen beurteilen",
+  "dc55f829-9c65-5bde-952c-47f5eacdeb5f": "Weltwirtschaftspolitik nach Werten beurteilen",
+  "d2aa9863-2e80-53fa-a18f-b7d1edbe6cd8": "Thunfisch im Silbermeer: Zehn Länder suchen eine Regel",
+  "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8": "Den Einfluss von Nichtregierungsorganisationen beurteilen",
+  "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850": "Bedingungen für das Aufholen eines Landes begründen"
+ },
+ "cost": {
+  "coachUsd": 0.7458,
+  "learnerUsd": 0.1685,
+  "totalUsd": 0.9143
+ },
+ "startedAt": "2026-12-28T23:02:19.924Z",
+ "finishedAt": "2026-12-28T23:06:23.770Z",
+ "transcript": [
+  {
+   "index": 138,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Reformen internationaler Organisationen beurteilen\n\nDamit beginnt ein neues Kapitel: **Regeln für die Weltwirtschaft**. Ein echter Fall zum Einstieg:\n\n> Im Dezember 2023 beschloss der Internationale Währungsfonds (IWF), alle **Quoten** um 50 % zu erhöhen. Die Quote legt fest, wie viel ein Mitglied einzahlt, und sie bestimmt weitgehend sein Stimmgewicht. Am 30. Oktober 2026 war die Erhöhung noch immer nicht wirksam.\n\nZwei Dinge dazu:\n- Ein Quotenbeschluss braucht **mindestens 85 % aller Stimmen**.\n- Wirksam wird die Erhöhung erst, wenn Mitglieder mit mindestens **85 % der maßgeblichen Quoten** zugestimmt haben. Ein Land zahlt die höhere Quote auch erst, wenn es selbst zugestimmt hat.\n\nDie USA hielten am 29. Oktober 2026 **16,49 % der Stimmen**.\n\n**Was meinst du:** Was bedeutet dieser Anteil für die Macht der USA? Und warum kann ein Beschluss gefasst sein, ohne dass er schon wirkt?\n\nEine erste Vermutung reicht. Wenn du lieber erst hören willst, wie eine solche Organisation die Weltwirtschaft mitsteuert (**Global Governance**), sag einfach „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+      "expectedStateVersion": 87,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 88
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dc55f829-9c65-5bde-952c-47f5eacdeb5f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 25,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Reformen internationaler Organisationen beurteilen\n\nAm Ende kannst du begründet beurteilen, ob ein Reformvorschlag eine Organisation wirklich besser macht. Unser Fall ist der **Internationale Währungsfonds (IWF)**, der Ländern in Zahlungskrisen Kredite gibt, oft mit Auflagen.\n\nIm Dezember 2023 beschloss der IWF, alle **Quoten um 50 % zu erhöhen**. Die Quote legt fest, wie viel ein Land einzahlt, und bestimmt größtenteils sein Stimmgewicht. Am 30. Oktober 2026 war die Erhöhung trotzdem **noch nicht wirksam**.\n\n**Was vermutest du: Wie kann etwas beschlossen sein und trotzdem nicht gelten?**\n\nEine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir erst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 88,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "dc55f829-9c65-5bde-952c-47f5eacdeb5f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Der Beschluss im IWF ist vielleicht erst eine Art Zusage, und die Mitgliedsländer müssen ihm danach noch zu Hause zustimmen, zum Beispiel durch ihr Parlament, wie bei einem völkerrechtlichen Vertrag. Solange nicht genug Länder (oder die mit dem größten Stimmgewicht) das getan haben, gilt die Erhöhung noch nicht.",
+   "coach": [
+    "**Deine Vermutung trifft den Kern.** Die nötige Stimmenmehrheit für den Beschluss kam im Dezember 2023 zustande. Danach muss aber jedes Mitglied der Erhöhung seiner Quote noch selbst zustimmen und dann zahlen. Wirksam wird sie erst, wenn Mitglieder mit mindestens **85 % der maßgeblichen Quoten** zugestimmt haben. Am 30. Oktober 2026 waren es erst **77,65 %**. Wie ein Land zustimmt, ob etwa das Parlament entscheiden muss, regelt sein eigenes Recht.\n\nDahinter steht eine größere Frage: Es gibt keine Weltregierung, aber Krisen machen nicht an Grenzen halt. Deshalb steuern Staaten gemeinsam über Regeln und Organisationen wie den IWF, und auch Unternehmen und Nichtregierungsorganisationen reden mit. Das heißt **Global Governance**. Reformvorschläge dafür kannst du mit drei Fragen prüfen:\n\n1. **Mitsprache:** Wer entscheidet mit?\n2. **Durchsetzung:** Werden Beschlüsse auch befolgt?\n3. **Verteilung:** Wer hat den Nutzen, wer trägt die Lasten?\n\nProbier das jetzt selbst aus.\n\n### Ein Fonds für alle oder einer je Region?\n\n*Alle Länder und Zahlen sind erfundene Modelldaten.*\n\nZum Weltfinanzsystem gehören alle Regeln, Einrichtungen und Märkte, über die Geld zwischen Ländern fließt. In einer Modellwelt gibt es zwei Regionen. Nord ist reich, Süd ist arm. Plötzlich ziehen Anleger ihr Geld aus drei Ländern im Süden ab. Jedem der drei Länder fehlen nun 30 Milliarden Euro, um Schulden und Einfuhren zu bezahlen. Viele ihrer Kredite stammen von Banken im Norden. Danach liegen zwei Pläne für das ganze Weltfinanzsystem auf dem Tisch.\n\n- **Plan Weltfonds:** Alle zahlen in einen einzigen Fonds ein, Nord 240 Milliarden Euro und Süd 60 Milliarden Euro. Die Stimmen richten sich nach der Einzahlung. Für einen Beschluss braucht man mehr als die Hälfte der Stimmen. Der Fonds vergibt Kredite und beschließt Regeln für alle Banken der Welt. Hält sich ein Land nicht an die Regeln, bekommt es keinen Kredit. Andere Strafen gibt es nicht.\n- **Plan Regionalfonds:** Jede Region hat einen eigenen Fonds, Nord mit 240 Milliarden Euro und Süd mit 60 Milliarden Euro. Jede Region entscheidet allein über ihre Kredite und ihre Bankregeln. Die Fonds helfen einander nicht.\n\n**a)** Erkläre in zwei Schritten, wie die Krise im Süden auch Banken im Norden treffen kann. Folgere daraus, warum das Weltfinanzsystem eine Steuerung über Grenzen hinweg braucht.\n\n**b)** Berechne, ob das Geld für die drei Länder nach jedem Plan reicht. Berechne auch den Stimmenanteil des Südens im Weltfonds.\n\n**c)** Vergleiche beide Pläne: Wer entscheidet mit, lassen sich Beschlüsse durchsetzen, wie sind Nutzen und Lasten verteilt? Entscheide dich für einen Plan und begründe, welche Frage für dich am schwersten wiegt.\n\n**d)** Jemand sagt: „Im Weltfonds gelten dieselben Bankregeln für alle. Also halten sich auch alle daran.“ Finde den Denkfehler. Unter welcher Bedingung übt die Kreditsperre im Norden kaum Druck aus?\n\nDu kannst alles auf einmal beantworten oder mit a) und b) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wie die Krise im Süden den Norden trifft**\n\n1. Den drei Ländern fehlt Geld, also können sie ihre Kredite nicht mehr zurückzahlen.\n2. Viele dieser Kredite stammen von Banken im Norden. Die Banken machen Verluste und vergeben dann vielleicht selbst weniger Kredite, auch im Norden.\n\nEine Krise bleibt also nicht in der Region, in der sie beginnt. Wenn jede Region nur ihre eigenen Regeln macht, kann eine Lücke auf der einen Seite der anderen schaden. Deshalb braucht es eine Steuerung über Grenzen hinweg.\n\n**b) Rechnung**\n\nBedarf: 3 · 30 = 90 Mrd. Euro\n\n- Weltfonds: 240 + 60 = 300 Mrd. Euro. 300 − 90 = 210, das Geld reicht (wenn der Kredit beschlossen wird).\n- Regionalfonds: Süd hat nur 60 Mrd. Euro. 60 − 90 = −30, es fehlen 30 Mrd. Euro. Das reicht nur für zwei der drei Länder voll. Die 240 Mrd. im Norden helfen nicht.\n- Stimmenanteil Süd im Weltfonds: 60 / 300 = 0,2 = 20 %. Nord hat also 80 %.\n\n**c) Vergleich**\n\n| | Weltfonds | Regionalfonds |\n|---|---|---|\n| Mitsprache | Nord entscheidet mit 80 % praktisch allein, Süd kann überstimmt werden | jede Region entscheidet selbst |\n| Durchsetzung | Kreditsperre, wirkt vor allem auf Länder, die Kredite brauchen | jede Region setzt nur ihre eigenen Regeln durch, für die andere gilt nichts |\n| Nutzen und Lasten | Süd bekommt genug Geld, Nord trägt den größten Teil, schützt aber auch seine Banken | Nord behält sein Geld, Süd trägt die Krise mit zu wenig Geld |\n\nIch entscheide mich für den **Weltfonds**. Am schwersten wiegt für mich die Verteilung: Beim Regionalfonds fehlen 30 Mrd. Euro genau dort, wo die Krise ist, und das kann über die Banken auch den Norden treffen. Der Nachteil ist die Mitsprache. Ich würde deshalb verlangen, dass der Süden mehr Gewicht bekommt, zum Beispiel dass für Beschlüsse auch eine Mehrheit im Süden nötig ist. Das stand aber nicht im Plan und könnte Kredite auch blockieren, wenn Süd sich nicht einig ist.\n\n**d) Denkfehler**\n\nDass eine Regel für alle gilt, heißt noch nicht, dass alle sie befolgen. Dafür braucht es Kontrolle und eine Strafe, die wirklich wehtut. Die Kreditsperre übt im Norden kaum Druck aus, wenn die Länder dort reich sind und gar keinen Kredit vom Fonds brauchen. Außerdem hat Nord die Mehrheit und könnte Regeln, die ihm nicht passen, selbst ändern.",
+   "coach": [
+    "**Das ist richtig und gut begründet.**\n\n- **a) und b):** Die Kette über die Banken stimmt, die Rechnung auch. Dein Zusatz „wenn der Kredit beschlossen wird“ ist wichtig: Genug Geld im Topf heißt noch nicht, dass es fließt.\n- **c):** Du prüfst alle drei Fragen, sagst, was am schwersten wiegt, und benennst den Nachteil deiner Wahl. Auch bei deiner Zusatzidee siehst du gleich den Preis: mehr Mitsprache für den Süden, aber die Gefahr einer Blockade.\n- **d):** Genau, ein Beschluss ist noch keine Durchsetzung. Wer keinen Kredit braucht, den schreckt die Sperre kaum.\n\nEines fehlt noch: Bisher hast du zwei neue Pläne miteinander verglichen. Jetzt geht es darum, ob **Reformen eine bestehende Organisation gegenüber heute verbessern**.\n\n### Der Welthandelsrat\n\n*Organisation und Länder sind erfunden.*\n\nIm Welthandelsrat sind 100 Staaten Mitglied. Sie vereinbaren Höchstzölle und andere Handelsregeln.\n\n**So läuft es heute:**\n- Eine neue Regel gilt nur, wenn alle Mitglieder zustimmen.\n- Bei Streit prüft ein Gericht des Rats, ob ein Land eine Regel verletzt hat. Ist das so und lenkt das Land nicht ein, darf nur das geschädigte Land als Gegenmaßnahme Zölle auf Waren des Regelbrechers erhöhen.\n\nDas große Land Magnia verletzt eine Regel und schadet damit dem kleinen Land Parvia. Parvia verkauft viel nach Magnia, kauft dort aber nur sehr wenig.\n\n**Zwei Reformvorschläge:**\n- **Reform 1:** Für eine neue Regel genügt die Zustimmung von drei Vierteln der Mitglieder. Sie gilt dann für alle.\n- **Reform 2:** Lenkt ein verurteiltes Land nicht ein, müssen alle Mitglieder gemeinsam ihre Zölle auf seine Waren erhöhen.\n\n**a)** Erkläre, wie der Rat die Weltwirtschaft mitsteuert, obwohl er keine Weltregierung ist.\n\n**b)** Beurteile **jede Reform gegenüber heute** nach Mitsprache, Durchsetzung sowie Verteilung von Nutzen und Lasten. Wenn eine Reform an einem Punkt nichts ändert oder etwas verschlechtert, sag das.\n\n**c)** Welche Reform würdest du eher einführen, und warum? Unter welcher Bedingung würdest du anders urteilen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Steuerung ohne Weltregierung**\n\nDie 100 Staaten vereinbaren freiwillig Höchstzölle und Regeln, an die sie sich dann halten sollen. Der Rat hat ein Gericht, das Verstöße feststellt, und erlaubt Gegenmaßnahmen. Er hat aber keine eigene Polizei und kann selbst nichts erzwingen. Trotzdem beeinflusst er, wie gehandelt wird, weil Staaten sich auf die Regeln verlassen können und ein Verstoß etwas kosten kann.\n\n**b) Die Reformen gegenüber heute**\n\n**Reform 1 (drei Viertel)**\n- **Mitsprache:** Heute hat jedes Land ein Veto, mit der Reform nicht mehr. Bis zu 25 Staaten können überstimmt werden und sind trotzdem gebunden. Für sie ist das eine Verschlechterung. Dafür kann ein einzelnes Land nicht mehr alle anderen blockieren.\n- **Durchsetzung:** Am Verfahren ändert sich nichts. Parvia hat gegen Magnia weiter nur seinen eigenen Zoll. Vielleicht wird es sogar schlechter, weil überstimmte Länder die Regel eher missachten.\n- **Nutzen und Lasten:** Den Nutzen haben die Länder, die neue Regeln wollen. Die Lasten tragen die Überstimmten. Ob das eher die kleinen oder die großen trifft, hängt davon ab, wer die drei Viertel bildet.\n\n**Reform 2 (gemeinsame Zölle)**\n- **Mitsprache:** Beim Beschließen von Regeln ändert sich nichts. Bei der Strafe verliert aber jedes Land die Wahl, ob es mitmacht.\n- **Durchsetzung:** Deutlich besser. Heute kann Parvia Magnia kaum treffen, weil es dort sehr wenig kauft. Ein Zoll auf so wenig Ware tut Magnia nicht weh. Wenn 99 Länder die Zölle erhöhen, verliert Magnia viel Absatz. Sicher ist das aber nicht: Die anderen müssen auch wirklich mitmachen.\n- **Nutzen und Lasten:** Parvia und andere kleine Länder haben den Nutzen. Die Lasten tragen aber auch Unbeteiligte: Ihre Verbraucher zahlen mehr für Waren aus Magnia, und Magnia könnte mit Gegenzöllen antworten. Länder, die stark von Magnia abhängen, trifft das besonders. Parvia selbst bekommt durch die Zölle der anderen auch keinen direkten Ersatz für seinen Schaden.\n\n**c) Meine Entscheidung**\n\nIch würde eher **Reform 2** einführen. Für mich wiegt die Durchsetzung am schwersten, weil eine Regel wenig wert ist, wenn ein großes Land sie gegenüber einem kleinen folgenlos brechen kann. Reform 1 bringt zwar mehr Regeln, löst aber genau dieses Problem nicht.\n\nAnders würde ich urteilen, wenn viele Mitglieder so abhängig von Magnia sind, dass sie die Zölle gar nicht erhöhen würden oder deshalb aus dem Rat austreten. Dann stünde die Strafe nur auf dem Papier. Anders wäre es auch, wenn Verstöße selten sind, aber dringend nötige neue Regeln ständig an einem einzigen Veto scheitern. Dann fände ich Reform 1 wichtiger.",
+   "coach": [
+    "**Das Lernziel „Reformen internationaler Organisationen beurteilen“ ist gemeistert und gespeichert.**\n\n- **Steuerung:** Du hast erklärt, wie der Rat auch ohne eigene Zwangsgewalt wirkt, nämlich über verlässliche Regeln, ein Gericht und Gegenmaßnahmen.\n- **Reform 1:** Du hast erkannt, dass leichteres Beschließen noch keine bessere Durchsetzung bringt.\n- **Reform 2:** Dein stärkster Punkt ist, dass gemeinsame Zölle zwar Magnia härter treffen, aber auch Unbeteiligte belasten und Parvias Schaden nicht ersetzen.\n- **Urteil:** Du hast klar gewichtet und gesagt, unter welchen Bedingungen du anders entscheiden würdest.\n\nJetzt ist **1 Lernkarte** dieser Einheit fällig. Danach wäre als nächstes Thema **„Weltwirtschaftspolitik nach Werten beurteilen“** dran.\n\n**Möchtest du zuerst die Lernkarte wiederholen, oder hast du noch Fragen zum gerade abgeschlossenen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+      "expectedStateVersion": 88,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f440efea-9d86-589f-8ff9-18e8d3b2efd3",
+      "savedMastery": 1,
+      "stateVersion": 89,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "dc55f829-9c65-5bde-952c-47f5eacdeb5f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 11.5
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Weltwirtschaftspolitik nach Werten beurteilen\n\nEs geht darum, nach welchen Regeln die Weltwirtschaft laufen soll und wem sie nützen oder schaden.\n\n**Ein Modellfall:** Avia verkauft Weizen an das reiche Belmar und das arme Corund. Beide brauchen je 20 Millionen Tonnen. Nach einer Dürre hat Avia über den eigenen Bedarf hinaus aber nur 20 Millionen Tonnen übrig. Drei Wege stehen zur Wahl:\n\n- **Wettbewerb:** Die Grenzen sind offen, den Weizen bekommt, wer am meisten bietet. Belmar erhält 17, Corund 3 Millionen Tonnen.\n- **Abschottung:** Avia verbietet die Ausfuhr. Beide erhalten nichts, dafür bleibt mehr Weizen in Avia.\n- **Zusammenarbeit:** Alle drei haben früher gemeinsam einen Vorrat von 10 Millionen Tonnen bezahlt. Er wird zusammen mit Avias Rest nach Bedarf verteilt, Belmar und Corund erhalten je 15 Millionen Tonnen.\n\n**Was meinst du: Welchen Weg würdest du wählen, und woran machst du fest, dass er besser ist als die beiden anderen?**\n\nEine erste Idee reicht. Wenn du lieber erst wissen möchtest, welche Wertmaßstäbe sich dafür eignen, erkläre ich sie dir."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+      "expectedStateVersion": 89,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 90
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 25,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn die jetzige Sitzung gilt nur 24 Stunden.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 26,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Weltwirtschaftspolitik nach Werten beurteilen\n\n**Zuerst, wenn du magst:** In dieser Einheit ist 1 Lernkarte fällig. Du kannst mit ihr beginnen oder direkt in das Lernziel einsteigen.\n\n**Der Einstieg ins Lernziel:** Nach welchen Regeln soll die Weltwirtschaft laufen, wenn etwas Lebenswichtiges knapp wird?\n\nDas Modellland Avia verkauft Weizen an das reiche Belmar und das arme Corund. Beide brauchen je 20 Millionen Tonnen. Nach einer Dürre hat Avia aber nur 20 Millionen Tonnen übrig. Es gibt drei Wege:\n\n- **Wettbewerb:** Die Grenzen sind offen, den Weizen bekommt, wer am meisten bietet.\n- **Abschottung:** Avia verbietet die Ausfuhr, damit im eigenen Land die Preise weniger steigen.\n- **Zusammenarbeit:** Alle drei haben früher gemeinsam einen Vorrat von 10 Millionen Tonnen bezahlt. Er wird nun zusammen mit Avias Rest nach Bedarf verteilt.\n\n| Lieferung in Mio. Tonnen | Wettbewerb | Abschottung | Zusammenarbeit |\n|---|---|---|---|\n| an Belmar | 17 | 0 | 15 |\n| an Corund | 3 | 0 | 15 |\n\n**Deine erste Einschätzung:** Welchen Weg würdest du wählen, und woran misst du ihn? Eine vorläufige Idee reicht. Wenn du lieber erst eine Erklärung möchtest, wie man die drei Wege fair vergleicht, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 90,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.7
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde die Zusammenarbeit wählen. Ich messe das daran, ob beide Länder genug zum Leben bekommen: Dort sind es je 15 statt 17 zu 3 beim Wettbewerb, obwohl auch 15 noch unter dem Bedarf von 20 liegen.",
+   "coach": [
+    "Das ist ein klar begründeter Anfang. Du legst offen, was dein Maßstab ist, nämlich die Grundversorgung, und wendest ihn auf beide Empfängerländer an. Richtig ist auch deine Einschränkung: Zusammenarbeit lindert den Mangel, beseitigt ihn aber nicht, denn beiden fehlen noch je 5 Millionen Tonnen.\n\nJetzt fehlt noch die Gegenprobe. In Avia leben auch Betroffene: Die Käufer dort wollen nach der Dürre bezahlbares Brot.\n\n**Prüfe alle drei Wege mit einem zweiten Maßstab:** Könntest du der Regel zustimmen, ohne zu wissen, ob du in Avia, Belmar oder Corund lebst?\n\nGeh dabei auch auf die Abschottung ein und sag, was für Avias Käufer für sie spricht. Bleibst du danach bei deiner Wahl?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich prüfe jede Regel so, als wüsste ich nicht, in welchem Land ich lande. Offen ist für mich nur, wie viel bei jedem Weg in Avia selbst bleibt. In der Tabelle stehen nur die Lieferungen, und beim Wettbewerb gehen 17 + 3 = 20 Mio. t raus, also der ganze Rest.\n\n- **Wettbewerb:** Lebe ich in Corund, bekomme ich nur 3 von 20. In Avia bliebe nichts übrig, außer die Käufer dort bieten selbst mit, und dann steigen die Preise stark. Dem würde ich nicht zustimmen.\n- **Abschottung:** Für Avias Käufer spricht, dass die 20 Mio. t im Land bleiben, das Angebot im Inland also gesichert ist und das Brot eher bezahlbar bleibt. Das ist ein berechtigtes Interesse, weil es dort auch arme Menschen gibt. Lebe ich aber in Belmar oder Corund, bekomme ich 0. Deshalb würde ich auch nicht zustimmen.\n- **Zusammenarbeit:** 20 (Rest) + 10 (Vorrat) = 30 Mio. t, davon je 15 an Belmar und Corund. Damit ist alles verteilt, für Avia selbst bleibt laut Tabelle also nichts. Wenn das so gemeint ist, würde ich als Avianer auch nicht zustimmen.\n\nIch bleibe bei der Zusammenarbeit, aber nur unter der Bedingung, dass Avia beim Verteilen nach Bedarf mitzählt. Bei je 20 Mio. t Bedarf wären das z. B. je 10 für drei Länder, falls Avia auch 20 braucht. Die Zahl steht aber nicht in der Aufgabe, oder habe ich das falsch verstanden?",
+   "coach": [
+    "Du hast nichts falsch verstanden, **der Fehler lag bei mir**. In meiner Kurzfassung fehlte ein entscheidender Halbsatz: Avia hat **über den eigenen Bedarf hinaus** 20 Millionen Tonnen übrig.\n\nAvias eigene Versorgung ist also schon gedeckt, und verteilt wird nur, was darüber hinausgeht. Deine Bedingung, dass Avia mitzählt, ist damit mengenmäßig erfüllt. Für die Abschottung spricht dort also vor allem der niedrigere Preis, weniger die Sorge, nicht genug zu bekommen.\n\nStark an deiner Antwort: Du hast alle drei Wege am selben Maßstab geprüft, das Interesse von Avias Käufern ernst genommen, obwohl du die Abschottung ablehnst, und die Lücke in den Angaben bemerkt.\n\nJetzt kannst du das an einem neuen Fall allein anwenden.\n\n### Zwei Länder, ein Steuerstreit\n\nAlle Länder und Zahlen sind erfundene Modelldaten.\n\nAmra ist ein reiches Land, Bero ist ein armes. Beide erheben eine Gewinnsteuer. Das heißt: Betriebe geben einen Teil ihres Gewinns an den Staat ab. Beide Länder bezahlen damit Schulen und Krankenhäuser. Die Betriebe zahlen dort Steuern, wo ihr Gewinn anfällt. Drei Wege stehen zur Wahl.\n\n- **Wettbewerb:** Jedes Land legt seinen Steuersatz selbst fest. Bero lockt Betriebe mit einem niedrigen Satz an.\n- **Abschottung:** Amra verbietet seinen Betrieben, Werke nach Bero zu verlegen. Manche können dann nicht mehr dort arbeiten, wo es am günstigsten ist.\n- **Zusammenarbeit:** Beide vereinbaren, dass kein Land weniger als 20 % verlangt.\n\n| | Wettbewerb | Abschottung | Zusammenarbeit |\n|---|---|---|---|\n| Steuersatz in Amra | 30 % | 30 % | 30 % |\n| Gewinne in Amra in Mio. € | 600 | 800 | 850 |\n| Steuersatz in Bero | 10 % | 10 % | 20 % |\n| Gewinne in Bero in Mio. € | 400 | 100 | 150 |\n\n**a)** Berechne für jeden Weg die Steuereinnahmen beider Länder. Gib an, welcher Weg jedem Land am meisten bringt.\n\n**b)** Miss alle drei Wege an den Folgen und an der Fairness der Regel. Nutze bei den Folgen die gemeinsamen Steuereinnahmen und die gemeinsamen Gewinne.\n\n**c)** Jemand sagt: „Zusammenarbeit bringt beiden Ländern zusammen am meisten Steuern. Also ist sie für beide gerecht.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Bero lehnt den Vertrag zuerst ab. Nach einer Änderung stimmt es zu. Erfinde eine passende Änderung mit einem Betrag. Entscheide dann, welchen Weg du für den besten hältst, und begründe, welcher Maßstab für dich schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Steuereinnahmen (Steuersatz × Gewinn, in Mio. €)**\n\n| | Wettbewerb | Abschottung | Zusammenarbeit |\n|---|---|---|---|\n| Amra | 0,30 · 600 = 180 | 0,30 · 800 = 240 | 0,30 · 850 = 255 |\n| Bero | 0,10 · 400 = 40 | 0,10 · 100 = 10 | 0,20 · 150 = 30 |\n| zusammen | 220 | 250 | 285 |\n\nFür Amra bringt die Zusammenarbeit am meisten (255), für Bero der Wettbewerb (40).\n\n**b) Folgen und Fairness**\n\nGemeinsame Gewinne: Wettbewerb 600 + 400 = 1000, Abschottung 800 + 100 = 900, Zusammenarbeit 850 + 150 = 1000.\n\n- **Wettbewerb:** Die Gewinne sind hoch, aber die Steuern mit 220 am niedrigsten. Fair daran ist, dass jedes Land selbst entscheiden darf und das arme Bero so Betriebe anlocken kann. Unfair ist, dass Bero Amra Gewinne und damit Steuern wegzieht.\n- **Abschottung:** Die Steuern liegen mit 250 in der Mitte, die Gewinne sind mit 900 am niedrigsten. Die Regel halte ich für am wenigsten fair: Amra entscheidet allein, und Bero verliert viel (10 statt 40), ohne mitreden zu können. Außerdem werden die Betriebe eingeschränkt.\n- **Zusammenarbeit:** Sie hat die höchsten Steuern (285) und die Gewinne bleiben bei 1000. Die Mindestregel gilt formal für beide und wird gemeinsam vereinbart. Praktisch bindet sie aber nur Bero, weil Amra schon bei 30 % liegt. Bero verliert seinen Vorteil.\n\n**c) Denkfehler**\n\nDie Summe sagt nichts darüber, wer wie viel bekommt. Zusammen steigen die Steuern gegenüber dem Wettbewerb um 65, aber Amra gewinnt 75 und das ärmere Bero verliert 10. Außerdem sinken Beros Gewinne von 400 auf 150, dort gehen also vermutlich auch Arbeitsplätze verloren. \"Insgesamt am meisten\" heißt deshalb nicht \"für beide gerecht\".\n\n**d) Änderung und Urteil**\n\nÄnderung: Amra zahlt Bero jedes Jahr 12 Mio. € als Ausgleich.\n\n- Bero: 30 + 12 = 42, das ist mehr als 40 im Wettbewerb.\n- Amra: 255 − 12 = 243, das ist mehr als 180 im Wettbewerb und noch etwas mehr als 240 bei der Abschottung.\n\nDamit lohnt sich der Vertrag bei den Steuern für beide. Ich halte diese Zusammenarbeit mit Ausgleich für den besten Weg. Die Fairness wiegt für mich schwerer als die größte Summe, weil Bero arm ist und das Geld für Schulen und Krankenhäuser dringender braucht. Ein Vertrag, bei dem gerade das ärmere Land verliert, wäre für mich nicht zustimmungsfähig. Eine Grenze hat mein Vorschlag: Er gleicht nur die Steuern aus, nicht die Arbeitsplätze, die in Bero wegfallen könnten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **Das Lernziel „Weltwirtschaftspolitik nach Werten beurteilen“ ist aus meiner Sicht erreicht und gespeichert.**\n\n- **Rechnung:** Alle Steuereinnahmen und gemeinsamen Gewinne stimmen.\n- **Maßstäbe:** Du hast alle drei Wege an Folgen und Fairness gemessen und gesehen, dass die Mindestregel zwar für beide gilt, praktisch aber nur Bero bindet.\n- **Denkfehler:** Du hast Summe und Verteilung sauber getrennt (+75 für Amra, −10 für Bero).\n- **Urteil:** Deine Änderung funktioniert, deine Gewichtung ist begründet, und du nennst selbst ihre Grenze bei den Arbeitsplätzen.\n\nEine Ergänzung zu d): Bei den Steuern muss der Ausgleich **mehr als 10 Mio. €** betragen, damit Bero besser dasteht als im Wettbewerb. Er muss **unter 15 Mio. €** bleiben, damit Amra mehr hat als bei der Abschottung. Deine 12 liegen in diesem Fenster. Amras Vorsprung ist mit 3 Mio. € aber knapp.\n\n**Wie es weitergehen kann:** In dieser Einheit ist 1 Lernkarte fällig, die du zuerst bearbeiten kannst. Danach folgt als Abschlussaufgabe der Einheit die Prüfung „Thunfisch im Silbermeer: Zehn Länder suchen eine Regel“.\n\nIst es für dich in Ordnung weiterzugehen, mit der Karte oder direkt mit der Prüfung, oder möchtest du noch Fragen zum Steuerfall klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+      "expectedStateVersion": 90,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dc55f829-9c65-5bde-952c-47f5eacdeb5f",
+      "savedMastery": 1,
+      "stateVersion": 91,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "d2aa9863-2e80-53fa-a18f-b7d1edbe6cd8"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Thunfisch im Silbermeer: Zehn Länder suchen eine Regel\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen in einer Abgabe ab. Vorher gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\nAlle Länder und Zahlen sind erfundene Modelldaten.\n\n### Der Silbermeerrat\n\nThunfische wandern durch die Gewässer von zehn Ländern. Diese Länder haben den Silbermeerrat gegründet. Der Bestand bleibt erhalten, wenn alle zusammen höchstens 100 000 Tonnen im Jahr fangen. Der Rat hat diese Grenze vor Jahren beschlossen. Trotzdem fangen die Länder heute zusammen 125 000 Tonnen. Der Rat kann Verstöße nur veröffentlichen.\n\nDie Stimmen richten sich nach dem Beitrag zur Kasse des Rats. Ein Beschluss braucht mindestens 75 % der Stimmen. Im letzten Jahr ging es um den Kauf von Kontrollschiffen. Neun Länder stimmten mit Ja, eines stimmte mit Nein. Der Antrag scheiterte.\n\nIn den fünf kleinen Küstenländern leben viele Familien vom Fischen. In den anderen fünf Ländern gibt es viele andere Arbeitsplätze.\n\n### Zwei Reformvorschläge\n\n- **Vorschlag Stimmen:** Jedes Land hat künftig genau eine Stimme. Für einen Beschluss genügen sechs der zehn Stimmen. Verstöße werden weiter nur veröffentlicht.\n- **Vorschlag Häfen:** Die Stimmen und die Schwelle bleiben wie heute. Fängt ein Land mehr als erlaubt, sperren die anderen Mitglieder seinen Schiffen ihre Häfen. Die meisten Schiffe verkaufen ihren Fang in Häfen anderer Mitglieder.\n\nBei beiden Vorschlägen erhält jedes Land eine eigene Fanggrenze. Die Tabelle fasst die Grenzen der mittleren und der kleinen Küstenländer jeweils zusammen.\n\n| | Orlan | vier mittlere Länder zusammen | fünf kleine Küstenländer zusammen |\n|---|---|---|---|\n| Stimmen im letzten Jahr und heute | 28 % | 52 %, je Land 13 % | 20 %, je Land 4 % |\n| Fang heute in Tonnen | 60 000 | 40 000 | 25 000 |\n| Grenze beim Vorschlag Stimmen in Tonnen | 45 000 | 30 000 | 25 000 |\n| Grenze beim Vorschlag Häfen in Tonnen | 48 000 | 32 000 | 20 000 |\n\n### Drei Wege für die Zukunft\n\n- **Wettbewerb:** Der Rat wird aufgelöst. Alle fangen, so viel sie wollen, und verkaufen, wohin sie wollen.\n- **Abschottung:** Der Rat wird aufgelöst. Jedes Land sperrt seine Gewässer für fremde Schiffe und verkauft Thunfisch nur noch im eigenen Land.\n- **Zusammenarbeit:** Der Rat bleibt. Im Modell halten alle die Grenzen aus dem Vorschlag Häfen ein. Die Kontrolle kostet 30 Millionen Euro im Jahr. Die zehn Länder zahlen sie gemeinsam.\n\n| | Wettbewerb | Abschottung | Zusammenarbeit |\n|---|---|---|---|\n| Durchschnittspreis je Kilogramm im ersten Jahr in Euro | 8 | 14 | 12 |\n| Fang aller zehn Länder im ersten Jahr in Tonnen | 150 000 | 80 000 | 100 000 |\n| Fang aller zehn Länder im zehnten Jahr in Tonnen | 50 000 | 80 000 | 100 000 |\n| davon Fang der fünf kleinen Küstenländer in Tonnen | 5 000 | 28 000 | 20 000 |\n| Können Länder ohne Küste Thunfisch kaufen? | ja | nein | ja |\n\n### Ein Kommentar\n\n„Wettbewerb ist ein guter Weg, denn im ersten Jahr kostet das Kilogramm nur 8 Euro. Zusammenarbeit ist ein guter Weg, denn auch im zehnten Jahr werden noch 100 000 Tonnen gefangen. Abschottung ist ein schlechter Weg, denn Länder ohne Küste bekommen keinen Fisch. Damit ist bewiesen: Abschottung ist der schlechteste der drei Wege.“\n\n### Aufgaben\n\n**A.** Erkläre am Silbermeerrat, was Global Governance bedeutet. Zeig dazu in zwei Schritten, warum ein einzelnes Land den Bestand nicht allein zuverlässig sichern kann. Zeig am heutigen Fang, ob die Grenze eingehalten wird. Erkläre anhand der Befugnisse des Rates, warum er die Einhaltung nicht erzwingen kann. Bestimme außerdem mit einer Rechnung, welches Land gegen die Kontrollschiffe gestimmt haben muss.\n\n**B.** Berechne für jeden Reformvorschlag die prozentuale Kürzung gegenüber dem heutigen Fang, für Orlan und für die fünf kleinen Küstenländer als Gruppe getrennt. Beurteile für jeden Vorschlag im Vergleich zu heute: Verbessert sich die Mitsprache? Lassen sich Beschlüsse besser durchsetzen? Sind Nutzen und Lasten angemessener verteilt? Entscheide, welchen Vorschlag die Länder annehmen sollen, und begründe, welcher Gesichtspunkt für dich am schwersten wiegt.\n\n**C.** Beurteile, ob der Kommentar seinen Schluss wirklich bewiesen hat. Erkläre dazu den Fehler in seinem Vorgehen. Zeig dann mit Angaben aus der Tabelle, wie man den Vergleich richtig führt, und nenne das Ergebnis deines Vergleichs. Nenne außerdem einen Vorteil der Abschottung, den der Kommentar verschweigt.\n\n**D.** Entscheide selbst, welchen der drei Wege die zehn Länder wählen sollen. Beurteile dafür jeden Weg nach den Folgen und dazu entweder nach den Pflichten oder nach der Fairness der Regel. Belege beide Maßstäbe am Material. Begründe anhand unterschiedlicher Interessen der Betroffenen, welcher Maßstab schwerer wiegt. Nenne zum Schluss eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d2aa9863-2e80-53fa-a18f-b7d1edbe6cd8",
+      "expectedStateVersion": 91,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 92
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 92,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d2aa9863-2e80-53fa-a18f-b7d1edbe6cd8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d2aa9863-2e80-53fa-a18f-b7d1edbe6cd8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.2,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Global Governance am Silbermeerrat**\n\nGlobal Governance heißt, dass Staaten ein grenzüberschreitendes Problem mit gemeinsamen Regeln und Einrichtungen bearbeiten, ohne dass es eine Weltregierung gibt. Hier sind das die zehn Länder mit ihrem Rat und der gemeinsamen Fanggrenze.\n\nWarum ein Land allein nicht reicht:\n1. Die Thunfische wandern durch alle Gewässer, ein Land kann aber nur begrenzen, was bei ihm bzw. von seinen Schiffen gefangen wird.\n2. Hält es sich zurück, können die anderen die Fische fangen. Es trägt dann den Verzicht, und der Bestand ist trotzdem nicht sicher.\n\nHeutiger Fang: 60 000 + 40 000 + 25 000 = 125 000 t. Das sind 25 000 t bzw. 25 % über der Grenze, sie wird also nicht eingehalten. Der Rat kann Verstöße nur veröffentlichen. Er darf weder strafen noch Häfen sperren, und die Länder bleiben souverän.\n\nNein-Stimme: Bei einem kleinen Land wären 96 % Ja gewesen, bei einem mittleren 87 %. Beides reicht. Bei Orlan sind es 100 − 28 = 72 % und damit weniger als 75 %. **Also hat Orlan mit Nein gestimmt** und kann allein blockieren.\n\n**B. Reformvorschläge**\n\n| Kürzung | Orlan | fünf kleine Länder |\n|---|---|---|\n| Stimmen | (60 − 45) / 60 = 25 % | (25 − 25) / 25 = 0 % |\n| Häfen | (60 − 48) / 60 = 20 % | (25 − 20) / 25 = 20 % |\n\n(Die mittleren Länder kürzen um 25 % bzw. 20 %. Beide Vorschläge ergeben zusammen 100 000 t.)\n\n**Vorschlag Stimmen**\n- Mitsprache: Gleicher je Land. Die kleinen haben zusammen 50 % statt 20 %, brauchen für einen Beschluss aber noch eine Stimme. Orlan sinkt von 28 % auf 10 % und verliert sein Veto.\n- Durchsetzung: Beschlüsse kommen leichter zustande, befolgt werden müssen sie aber weiterhin nicht, weil nur veröffentlicht wird.\n- Verteilung: Angemessener, weil die vom Fischen abhängigen Länder nicht kürzen müssen.\n\n**Vorschlag Häfen**\n- Mitsprache: Unverändert, Orlan behält sein Veto.\n- Durchsetzung: Deutlich besser, weil die meisten Schiffe in Häfen anderer Mitglieder verkaufen. Ein Verstoß kostet also Absatz. Es setzt voraus, dass die anderen wirklich sperren.\n- Verteilung: Alle kürzen um 20 %. Das sieht gleich aus, trifft aber die kleinen Länder härter. Gegenüber heute verlieren sie 5 000 t.\n\nIch würde **Häfen** annehmen. Am schwersten wiegt für mich die Durchsetzung, weil die heutige Grenze zeigt, dass ein Beschluss ohne Folgen den Bestand nicht schützt. Der Nachteil für die kleinen Länder bleibt.\n\n**C. Der Kommentar**\n\nEr hat seinen Schluss nicht bewiesen. Er misst jeden Weg an etwas anderem: den Wettbewerb am Preis, die Zusammenarbeit am Fang im zehnten Jahr, die Abschottung am Zugang. So kann man keine Rangfolge bilden. Richtig ist, alle Wege an denselben Maßstäben zu messen:\n\n| | Wettbewerb | Abschottung | Zusammenarbeit |\n|---|---|---|---|\n| Preis im 1. Jahr | 8 € | 14 € | 12 € |\n| Fang im 10. Jahr | 50 000 t | 80 000 t | 100 000 t |\n| kleine Küstenländer | 5 000 t | 28 000 t | 20 000 t |\n| Zugang ohne Küste | ja | nein | ja |\n\nErgebnis: Abschottung ist nicht in jeder Hinsicht am schlechtesten. Bei Preis und Zugang ist sie es, beim langfristigen Fang liegt sie aber vor dem Wettbewerb. Welcher Weg der schlechteste ist, hängt also von der Gewichtung ab. Für mich ist es der Wettbewerb. Verschwiegener Vorteil der Abschottung: Die kleinen Küstenländer fangen mit 28 000 t am meisten.\n\n**D. Meine Entscheidung: Zusammenarbeit**\n\n**Folgen**\n- Wettbewerb: Der Fang bricht von 150 000 auf 50 000 t ein, die kleinen Länder haben nur noch 5 000 t.\n- Abschottung: Der Fang bleibt bei 80 000 t, die kleinen Länder haben 28 000 t, aber der Preis ist mit 14 € am höchsten.\n- Zusammenarbeit: Der Fang bleibt bei 100 000 t, die kleinen Länder haben 20 000 t, der Preis ist 12 €. Die Kontrolle kostet 30 Mio. €. Zum Vergleich: 100 000 t = 100 Mio. kg × 12 € = 1 200 Mio. € Verkaufswert, die Kosten sind also 2,5 % davon.\n\n**Fairness der Regel**\n- Wettbewerb: Alle dürfen gleich viel, nämlich unbegrenzt. Praktisch setzen sich aber die mit den stärksten Flotten durch.\n- Abschottung: Jedes Land darf dasselbe, aber Länder ohne Küste sind ganz ausgeschlossen.\n- Zusammenarbeit: Alle sind an Grenzen gebunden, und der Zugang bleibt offen. Schwächen: Orlan behält sein Veto, und wie die 30 Mio. € aufgeteilt werden, steht nicht im Material.\n\n**Interessen und Gewichtung:** Die Familien in den kleinen Küstenländern wollen viel fangen, für sie spricht kurzfristig die Abschottung. Länder ohne Küste und Käufer wollen Zugang und niedrige Preise. Alle, auch die Fischerfamilien, brauchen den Bestand auf Dauer. Deshalb wiegen für mich die **Folgen** schwerer: Eine formal gleiche Regel wie beim Wettbewerb hilft niemandem, wenn danach der Fisch fehlt.\n\n**Bedingung:** Wenn sich zeigt, dass die Hafensperren nicht angewendet werden und weiter rund 125 000 t gefangen werden, würde ich anders entscheiden und die Abschottung wählen, sofern dort die 80 000 t wirklich eingehalten werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht ist die Prüfung gemeistert und gespeichert.\n\n| Teil | Punkte | Was trägt |\n|---|---|---|\n| **A** | 3 / 3 | Du erklärst Global Governance am Rat, zeigst, warum ein Land allein nicht reicht, und belegst die Überschreitung um 25 000 t und die fehlenden Befugnisse. Die Rechnung zu Orlan (72 %) stimmt. |\n| **B** | 3 / 3 | Beide Vorschläge sind nach Mitsprache, Durchsetzung und Verteilung beurteilt, alle Kürzungen stimmen (25 %, 0 %, 20 %, 20 %), und deine Wahl ist gewichtet. |\n| **C** | 3 / 3 | Du erkennst den Maßstabwechsel des Kommentars, vergleichst alle Wege an gemeinsamen Maßstäben und nennst einen verschwiegenen Vorteil. |\n| **D** | 3 / 3 | Alle drei Wege sind nach Folgen und Fairness geprüft, die Interessen wägst du ab, und du nennst eine Bedingung. |\n\n**Im Vergleich mit der Musterlösung**, ohne Punktabzug:\n- **A:** Präziser wäre, dass die anderen so viel *zusätzlich* fangen können, dass trotz der Kürzung eines Landes die Gesamtgrenze überschritten wird.\n- **B:** Warum gleiche Prozente die kleinen Länder härter treffen, kannst du direkt begründen: Ihre Familien leben vom Fang und es gibt dort weniger andere Arbeit. Die Musterlösung wählt auch Häfen, lässt Stimmen aber ebenso gelten.\n- **C:** Die Musterlösung führt den Vergleich an einem einzelnen Maßstab vor, etwa am Fang im zehnten Jahr. Dann ist der Wettbewerb am schlechtesten. Deine Tabelle zeigt zusätzlich, dass die Rangfolge vom Maßstab abhängt.\n- **D:** Die Musterlösung wählt wie du die Zusammenarbeit, gewichtet aber die Fairness stärker. Dass sich beim Wettbewerb die stärksten Flotten durchsetzen, ist eine plausible Annahme, steht aber nicht im Material. Bei deiner Bedingung bleibt offen, wer die 80 000 t ohne Rat sichern würde.\n\n**Nächster Schritt:** In dieser Einheit ist 1 Lernkarte fällig, mit der du beginnen kannst. Danach folgt das Lernziel „Den Einfluss von Nichtregierungsorganisationen beurteilen“.\n\nIst es für dich in Ordnung weiterzugehen, oder möchtest du noch bei der Prüfung bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "d2aa9863-2e80-53fa-a18f-b7d1edbe6cd8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d2aa9863-2e80-53fa-a18f-b7d1edbe6cd8",
+      "expectedStateVersion": 92,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d2aa9863-2e80-53fa-a18f-b7d1edbe6cd8",
+      "savedMastery": 1,
+      "stateVersion": 93,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.2,
+    "learner": 29.8
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Einfluss von Nichtregierungsorganisationen beurteilen\n\nIn dieser Einheit ist 1 Lernkarte fällig. Du kannst sie zuerst bearbeiten oder gleich hier weitermachen.\n\n**Die Frage dahinter:** Wie kann jemand die Regeln der Weltwirtschaft verändern, der gar nicht mit abstimmen darf?\n\n**Ein Fall:** Im Jahr 2001 sind wichtige Medikamente für viele Kranke in armen Ländern zu teuer. Oft liegt darauf ein **Patent**: Wo es gilt, kann der Inhaber anderen die Herstellung verbieten. Ein Abkommen der Welthandelsorganisation (WTO) schützt solche Patente. Mit einer **Zwangslizenz** kann ein Staat die Herstellung trotzdem ohne Zustimmung des Inhabers erlauben. Wie weit er dabei gehen darf, ist umstritten.\n\nÄrzte ohne Grenzen und Oxfam werben öffentlich für bezahlbare Medikamente. Beide sind **Nichtregierungsorganisationen (NGOs)**, sie vertreten also gemeinsame Anliegen unabhängig vom Staat und ohne Gewinnabsicht. Entscheiden können in der WTO aber nur die Mitgliedstaaten.\n\n**Deine erste Idee:** Wie könnten die beiden NGOs trotzdem Einfluss auf die Regeln nehmen? Nenne ein oder zwei Wege und erkläre, warum eine Regierung darauf reagieren sollte. Eine Vermutung reicht, und wenn du lieber zuerst eine Erklärung möchtest, bekommst du sie."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 94
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.6
+   }
+  }
+ ]
+}

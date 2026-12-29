@@ -1,0 +1,1033 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "0d28fd22-5067-535d-a63c-4ad4302d1f59",
+ "label": "a-month-on-a-fixed-budget",
+ "title": "Ein Monat mit festem Budget",
+ "taskId": "bd1d285b-ad07-56b3-a9fa-68c931f2bf6b",
+ "contentSha256": "sha256:393ca227fd21b1981bc0de71952f1be0e3d5882b490883d92fef8e537419cfdc",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 177,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/manual/walk-manual-transcript-177.json",
+   "finalSha256": "sha256:b2d0fffea3147f0d47d2b58ac9929cf2799346d9e6466af22f2072212d2559f8",
+   "sha256": "sha256:25dab4a60b2eb46a06054467699c891913d0b86ec406e3e608e1d610e9e62ed0",
+   "bytes": 612573,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 47,
+   "firstGoalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 46
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+     "completed": true,
+     "turn": 49,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+     "completed": true,
+     "turn": 56,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 52,
+   "conversation": 9,
+   "stoppedAtGoalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 53,
+   "newLearningSession": true,
+   "resumedAtGoalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "bd1d285b-ad07-56b3-a9fa-68c931f2bf6b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4985d9d112b1260caa5ded22b750245bd5076589ca2425936f48f20833b2a37b",
+    "rubricRevision": "sha256:01a78e6f78288e4058fdca6bb667c6c04a21dfdee36187ce48c854fae0213079",
+    "fingerprint": "sha256:a2147889f48d3be05e2676b5dadbafefb051f4ca348e87bcbd955ac5fc7ea512",
+    "passedAt": "2026-12-28T21:28:26.812388Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 57,
+   "taskCoverage": 1,
+   "handedInTurn": 58,
+   "evaluatedInTurn": 58,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 58,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 58,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:4985d9d112b1260caa5ded22b750245bd5076589ca2425936f48f20833b2a37b",
+    "rubricRevision": "sha256:01a78e6f78288e4058fdca6bb667c6c04a21dfdee36187ce48c854fae0213079",
+    "fingerprint": "sha256:a2147889f48d3be05e2676b5dadbafefb051f4ca348e87bcbd955ac5fc7ea512",
+    "passedAt": "2026-12-28T21:28:26.812388Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+   "toTitle": "Geldanlagen nach Sicherheit, Verfügbarkeit und Ertrag vergleichen",
+   "to": {
+    "block": "saving-and-investing",
+    "unitId": "06f29cbe-3a92-52cb-8aa1-50f4a2e9596d"
+   },
+   "turn": 59,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 46,
+   "goalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 51,
+   "goalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 57,
+   "goalId": "bd1d285b-ad07-56b3-a9fa-68c931f2bf6b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 59,
+   "goalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:26:00.425Z",
+   "endedAt": "2026-12-28T21:26:56.900Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:26:57.465Z",
+   "endedAt": "2026-12-28T21:28:43.328Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e5b070d2-daa5-5b8e-8782-32bb8a6865d2": "Haushaltsbudget und Sparziele planen",
+  "caf3ceaa-b376-519e-bc36-c3f819082402": "Konsumdaten grafisch darstellen und interpretieren",
+  "bd1d285b-ad07-56b3-a9fa-68c931f2bf6b": "Tilda, Oskar und die Waschmaschine",
+  "18c41f02-758b-5fb1-89e7-18ebe2c0a951": "Geldanlagen nach Sicherheit, Verfügbarkeit und Ertrag vergleichen",
+  "ac31cdc4-d88e-55fd-8b72-d1dc2ca3f97f": "Lernkarten - Haushalt, Geldanlage und Beruf",
+  "9e9c1f94-4f3f-5182-8a94-82f3e038991b": "Risiken einschätzen und Versicherungen auswählen"
+ },
+ "cost": {
+  "coachUsd": 0.5803,
+  "learnerUsd": 0.1096,
+  "totalUsd": 0.6899
+ },
+ "startedAt": "2026-12-28T21:26:00.425Z",
+ "finishedAt": "2026-12-28T21:28:43.328Z",
+ "transcript": [
+  {
+   "index": 46,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Haushaltsbudget und Sparziele planen\n\nHier geht es darum, ob das Geld eines Monats für alle Ausgaben **und** ein Sparziel reicht. Das prüfst du mit einer Tabelle, die selbst rechnet. Probier die Aufgabe direkt, oder schreib „erklär mal“, wenn du erst ein Beispiel sehen möchtest.\n\n### Zelturlaub mit Tabelle\n\nFrau Lorenz und ihr Sohn Theo wollen in sechs Monaten zelten fahren. Die Reise kostet 700 Euro. 100 Euro haben sie schon gespart. Für Lebensmittel haben sie in den letzten drei Monaten 490, 530 und 510 Euro ausgegeben. Alle drei Monate waren normale Monate.\n\n| Zelle | Posten | Euro im Monat |\n|---|---|---|\n| B1 | Lohn, einzige Einnahme | 2 300 |\n| B2 | Miete mit Heizung | 1 050 |\n| B3 | Strom, Internet und Handys | 160 |\n| B4 | Fahrkarten | 110 |\n| B5 | Lebensmittel | ? |\n| B6 | Freizeit und Kleidung | 350 |\n| B7 | Ausgaben | ? |\n| B8 | Sparen für die Reise | ? |\n| B9 | Rest nach dem Sparen | ? |\n\n**a)** Übertrage die Tabelle ohne Kopfzeile und ohne die Spalte „Zelle“. Beginne mit „Lohn, einzige Einnahme“ in A1 und 2 300 in B1. Bestimme die fehlenden Beträge. Schreib für B7 und B9 auch die Formel auf. Sag in einem Satz, ob das Geld für das Sparziel reicht.\n\n**b)** Theo hat dieselben Beträge eingetippt. Bei ihm zeigt B9 aber 370 Euro. In B9 steht die richtige Formel. In B7 hat er beim Addieren genau einen Posten ausgelassen. Erschließe, welcher es ist.\n\n**c)** Die Fahrkarten werden um 45 Euro im Monat teurer. Prüfe, ob der Plan noch aufgeht. Berechne dann, wie viele Monate die beiden sparen müssen, wenn sie sonst nichts ändern.\n\n**d)** Theo sagt: „Wir müssen das Sparen gar nicht einplanen. Wir sparen einfach, was am Monatsende übrig ist.“ Erkläre, welches Problem dabei entsteht.\n\nWenn du eine Tabellenkalkulation zur Hand hast, probier die Formeln dort aus. Sonst schreib sie einfach hier auf."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+      "expectedStateVersion": 34,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 35
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "caf3ceaa-b376-519e-bc36-c3f819082402"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Haushaltsbudget und Sparziele planen**\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Du kannst zuerst die Karte üben oder direkt mit dem Lernziel weitermachen.\n\nBeim Lernziel geht es darum, mit einer Tabellenkalkulation zu prüfen, ob das Geld in einem Monat auch für ein Sparziel reicht. Zum Einstieg ein Fall:\n\n> Samira ist in der Ausbildung und hat im Monat 1.000 € sichere Einnahmen. Ihre Ausgaben betragen zusammen 930 €. In vier Monaten will sie ein gebrauchtes Fahrrad für 400 € kaufen, 40 € hat sie schon.\n\n**Was meinst du: Reicht ihr Geld für das Sparziel?** Schreib kurz auf, wie du rechnen würdest. Wenn dir das neu ist, sag einfach „erklär's mir“, dann gehen wir es zusammen an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 35,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "caf3ceaa-b376-519e-bc36-c3f819082402"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, es reicht nicht ganz: 1.000 € − 930 € = 70 € bleiben pro Monat übrig, in 4 Monaten also 280 €, plus die 40 € sind das 320 €. Für das Fahrrad fehlen dann 80 €, sie bräuchte 90 € pro Monat (360 € : 4), also 20 € mehr als jetzt.",
+   "coach": [
+    "**Genau richtig.** Nach den Ausgaben bleiben 70 €, für das Ziel braucht Samira aber 90 € im Monat. Es fehlen also 20 € monatlich, insgesamt 80 €. Dass Geld übrig bleibt, heißt noch nicht, dass es für das Sparziel reicht.\n\nJetzt planst du selbst ein Budget mit Tabellenkalkulation. Du kannst die Tabelle in einem Programm anlegen oder die Werte und Formeln hier aufschreiben.\n\n### Zelturlaub mit Tabelle\n\nFrau Lorenz und ihr Sohn Theo wollen in sechs Monaten zelten fahren. Die Reise kostet 700 €. 100 € haben sie schon gespart. Für Lebensmittel haben sie in den letzten drei Monaten 490 €, 530 € und 510 € ausgegeben. Alle drei Monate waren normale Monate.\n\n| Zelle | Posten | Euro im Monat |\n|---|---|---|\n| B1 | Lohn, einzige Einnahme | 2.300 |\n| B2 | Miete mit Heizung | 1.050 |\n| B3 | Strom, Internet und Handys | 160 |\n| B4 | Fahrkarten | 110 |\n| B5 | Lebensmittel | ? |\n| B6 | Freizeit und Kleidung | 350 |\n| B7 | Ausgaben | ? |\n| B8 | Sparen für die Reise | ? |\n| B9 | Rest nach dem Sparen | ? |\n\n**a)** Übertrage die Tabelle ohne Kopfzeile und ohne die Spalte „Zelle“. Beginne mit „Lohn, einzige Einnahme“ in A1 und 2.300 in B1. Bestimme die fehlenden Beträge. Schreib für B7 und B9 auch die Formel auf. Sag in einem Satz, ob das Geld für das Sparziel reicht.\n\n**b)** Theo hat dieselben Beträge eingetippt. Bei ihm zeigt B9 aber 370 €. In B9 steht die richtige Formel. In B7 hat er beim Addieren genau einen Posten ausgelassen. Erschließe, welcher es ist.\n\n**c)** Die Fahrkarten werden um 45 € im Monat teurer. Prüfe, ob der Plan noch aufgeht. Berechne dann, wie viele Monate die beiden sparen müssen, wenn sie sonst nichts ändern.\n\n**d)** Theo sagt: „Wir müssen das Sparen gar nicht einplanen. Wir sparen einfach, was am Monatsende übrig ist.“ Erkläre, welches Problem dabei entsteht."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 3.5
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- B5 (Lebensmittel, Durchschnitt): (490 + 530 + 510) : 3 = **510 €**\n- B7 (Ausgaben): `=SUMME(B2:B6)` = 1.050 + 160 + 110 + 510 + 350 = **2.180 €**\n- B8 (Sparen): (700 − 100) : 6 = **100 €**\n- B9 (Rest): `=B1-B7-B8` = 2.300 − 2.180 − 100 = **20 €**\n\nDas Geld reicht für das Sparziel, weil nach dem Sparen noch 20 € im Monat übrig bleiben.\n\n**b)** Wenn B9 = 370 € ist, hat Theo als Ausgaben 2.300 − 100 − 370 = 1.830 € gerechnet. Das sind 2.180 − 1.830 = 350 € zu wenig, er hat also **Freizeit und Kleidung** ausgelassen.\n\n**c)** Die Fahrkarten kosten dann 155 € und die Ausgaben 2.225 €. B9 = 2.300 − 2.225 − 100 = **−25 €**, der Plan geht also nicht mehr auf. Es bleiben nur 75 € im Monat zum Sparen: 600 € : 75 € = **8 Monate**, also 2 Monate länger als geplant. Probe: 8 · 75 € + 100 € = 700 €.\n\n**d)** Wenn man nur den Rest spart, weiß man vorher nicht, wie viel das ist. Man gibt vielleicht mehr aus, weil das Geld noch da ist, und am Monatsende bleibt wenig oder nichts übrig. Dann fehlt in sechs Monaten Geld für die Reise, und man merkt es womöglich zu spät. Plant man die 100 € fest ein, sieht man gleich, ob die anderen Ausgaben dazu passen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. Das Lernziel „Haushaltsbudget und Sparziele planen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Durchschnitt, Sparbetrag und beide Formeln stimmen, ebenso dein Schluss aus den 20 € Rest.\n- **b)** Du hast vom falschen Ergebnis aus zurückgerechnet und so den fehlenden Posten gefunden.\n- **c)** Du hast das Minus von 25 € erkannt und die neue Dauer von 8 Monaten mit einer Probe abgesichert.\n- **d)** Deine Begründung trifft den Kern: Nur mit einem fest eingeplanten Betrag sieht man rechtzeitig, ob die übrigen Ausgaben dazu passen.\n\nIn dieser Einheit ist **1 Lernkarte fällig**, die kannst du jetzt als Erstes üben. Danach ginge es mit „Konsumdaten grafisch darstellen und interpretieren“ weiter.\n\n**Möchtest du so weitermachen, oder hast du noch Fragen zum Haushaltsbudget?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+      "expectedStateVersion": 35,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e5b070d2-daa5-5b8e-8782-32bb8a6865d2",
+      "savedMastery": 1,
+      "stateVersion": 36,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "caf3ceaa-b376-519e-bc36-c3f819082402"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Lernkarte ist jetzt in der Kartenansicht bereit. Beantworte und bewerte sie dort.\n\nWenn du fertig bist, schreib **„weiter“**. Dann geht es mit „Konsumdaten grafisch darstellen und interpretieren“ los."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "ac31cdc4-d88e-55fd-8b72-d1dc2ca3f97f",
+      "practiceScopeId": "economics-j8",
+      "expectedStateVersion": 36,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 36,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Konsumdaten grafisch darstellen und interpretieren**\n\nEben hast du die Ausgaben eines Haushalts geplant. Jetzt geht es darum, solche Zahlen fair zu vergleichen, sie in einem Diagramm darzustellen und zu prüfen, was man daraus wirklich ablesen kann.\n\nZum Einstieg:\n\n> Haushalt A gibt im Mai 200 € für Lebensmittel aus, Haushalt B 300 €. In beiden leben zwei Personen. A hat 1.000 € Einnahmen, B hat 2.000 €.\n>\n> Jule sagt: „Die Lebensmittel belasten B stärker.“\n\n**Stimmt das? Womit würdest du die beiden Beträge vergleichen, und warum?** Wenn du lieber zuerst eine Erklärung möchtest, sag „erklär's mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 37,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "caf3ceaa-b376-519e-bc36-c3f819082402"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+      "expectedStateVersion": 37,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 38
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "18c41f02-758b-5fb1-89e7-18ebe2c0a951"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder über „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Konsumdaten grafisch darstellen und interpretieren\n\nEs gehört zur Einheit „Ein Monat mit festem Budget“. Hier geht es darum, wie man Ausgaben fair vergleicht und ehrlich zeichnet.\n\n**Ein Fall zum Einstieg:** Zwei Haushalte mit je zwei Personen kaufen im Mai Lebensmittel.\n\n| Haushalt | Einnahmen | Lebensmittel |\n|---|---|---|\n| A | 1 000 € | 200 € |\n| B | 2 000 € | 300 € |\n\nJule sagt: „Lebensmittel belasten Haushalt B stärker.“\n\n**Hat Jule recht? Womit würdest du vergleichen, und warum?**\n\nSchreib einfach deine erste Idee, sie muss nicht perfekt sein. Wenn dir das Thema neu ist, sag Bescheid, dann erkläre ich es dir zuerst an einem Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du dabei schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "18c41f02-758b-5fb1-89e7-18ebe2c0a951"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, Jule hat nicht recht. B gibt zwar mehr Euro aus, aber man sollte den Anteil an den Einnahmen vergleichen: A hat 200 : 1000 = 20 %, B nur 300 : 2000 = 15 %, also belasten Lebensmittel Haushalt A stärker.",
+   "coach": [
+    "Richtig, und gut begründet. B zahlt 100 € mehr, aber gefragt ist die Belastung. Dafür ist der Anteil an den Einnahmen die passende Bezugsgröße, und der ist bei A mit 20 % höher als bei B mit 15 %.\n\nJetzt probier das an neuen Daten aus, mit Diagramm und der Frage, was man daraus schließen darf.\n\n**Zwei Klassen am Schulkiosk**\n\nEine Schülerzeitung hat aufgeschrieben, was zwei Klassen im Mai am Schulkiosk ausgegeben haben. Die Daten sind erfunden.\n\n| Klasse | Kinder | Ausgaben am Kiosk | davon für Obst |\n|---|---|---|---|\n| 8a | 25 | 150 € | 45 € |\n| 8b | 20 | 140 € | 35 € |\n\n**a)** Wähle für jede der zwei Fragen eine passende Bezugsgröße, begründe deine Wahl kurz und rechne.\n1. In welcher Klasse gibt ein Kind im Durchschnitt mehr am Kiosk aus?\n2. Welche Klasse gibt einen größeren Teil ihrer Kioskausgaben für Obst aus?\n\n**b)** Zeichne auf Papier ein Balkendiagramm zur ersten Frage. Beschreibe es so, dass man es nachzeichnen kann: beide Achsen mit Einheit, Anfang der senkrechten Achse, Bedeutung von 1 cm und Höhe beider Balken.\n\n**c)** Die Zeitung druckt zur ersten Frage ein Diagramm, in dem die senkrechte Achse bei 5 € beginnt. 1 cm steht dort für 1 €. Darunter steht: „Kinder der 8b geben doppelt so viel aus.“ Finde den Denkfehler und stelle ihn mit einer Rechnung richtig.\n\n**d)** Jetzt rückwärts: Ein Leser behauptet: „In der 8b wird immer mehr pro Kind ausgegeben als in der 8a, weil ihr Unterricht länger dauert.“ Nenne für das Wort „immer“ und für das Wort „weil“ je eine Angabe, die man noch bräuchte.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.7,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) 1.** Bezugsgröße ist die Zahl der Kinder, weil die Klassen verschieden groß sind und nach \"pro Kind\" gefragt ist.\n8a: 150 € : 25 = 6 € pro Kind\n8b: 140 € : 20 = 7 € pro Kind\nIn der 8b gibt ein Kind im Durchschnitt mehr aus.\n\n**a) 2.** Bezugsgröße sind die gesamten Kioskausgaben der Klasse, weil nach dem Teil davon gefragt ist, der für Obst draufgeht.\n8a: 45 : 150 = 30 %\n8b: 35 : 140 = 25 %\nDie 8a gibt den größeren Teil für Obst aus.\n\n**b)**\n- Waagerechte Achse: Klasse (8a, 8b)\n- Senkrechte Achse: durchschnittliche Ausgaben pro Kind im Mai in €, beginnt bei 0 €\n- 1 cm steht für 1 €\n- Balken 8a: 6 cm hoch, Balken 8b: 7 cm hoch, beide gleich breit\n\n**c)** Weil die Achse erst bei 5 € beginnt, sieht man von 8a nur 6 − 5 = 1 cm und von 8b 7 − 5 = 2 cm. Der Balken ist also doppelt so hoch, die Ausgaben aber nicht. 7 : 6 ≈ 1,17, die Kinder der 8b geben also nur etwa 17 % (1 € pro Kind) mehr aus. Doppelt so viel wären 12 €.\n\n**d)**\n- Für \"immer\": die Ausgaben und Kinderzahlen beider Klassen aus weiteren Monaten, denn wir haben nur den Mai.\n- Für \"weil\": wie lange der Unterricht in beiden Klassen wirklich dauert. Selbst wenn die 8b länger Unterricht hat, ist das noch kein Beweis, es könnte auch z. B. am Taschengeld liegen.",
+   "coach": [
+    "Das ist alles richtig. Du hast zu jeder Frage die passende Bezugsgröße gewählt und das Diagramm vollständig beschrieben, mit Start bei 0. Die abgeschnittene Achse hast du sauber nachgerechnet. Auch in d) trennst du gut zwischen dem, was die Daten zeigen, und dem, was nur vermutet wird.\n\nEin Teil des Lernziels fehlt noch: **mit Daten aus mehreren Monaten planen.**\n\n**Familie Kaya** hat für Lebensmittel ausgegeben (erfundene Daten):\n\n| Januar | Februar | März | April | Mai |\n|---|---|---|---|---|\n| 400 € | 420 € | 380 € | 610 € | 400 € |\n\nIm April gab es ein großes Geburtstagsfest.\n\n**a)** Wie ordnest du die Monate im Balkendiagramm an, und was fällt darin auf? Was kannst du aus dem Diagramm allein über den Grund sagen?\n\n**b)** Die Familie will wissen, wie viel sie für einen normalen Monat einplanen soll. Rechne für zwei Fälle:\n1. Sie weiß, dass das Fest 200 € zusätzlich gekostet hat.\n2. Sie weiß nicht, was das Fest zusätzlich gekostet hat.\n\n**c)** Im Juni ist wieder ein Fest geplant, mit erwarteten Zusatzkosten von 150 €. Was planst du für Juni ein, und wie sicher ist dieser Wert?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ich ordne die Monate der Zeit nach an (Januar bis Mai), mit der senkrechten Achse in € ab 0. Auffällig ist der April: 610 € sind deutlich mehr als in den anderen Monaten, die zwischen 380 € und 420 € liegen. Über den Grund sagt das Diagramm allein nichts. Dass es am Fest lag, wissen wir nur aus der Zusatzinformation.\n\n**b) 1.** Ich ziehe die Festkosten vom April ab: 610 € − 200 € = 410 €.\nDurchschnitt: (400 + 420 + 380 + 410 + 400) : 5 = 2010 : 5 = **402 €**\n\n**b) 2.** Dann kann ich den April nicht bereinigen und lasse ihn als Sondermonat weg:\n(400 + 420 + 380 + 400) : 4 = 1600 : 4 = **400 €**\nWürde man den April einfach mitrechnen, käme 2210 : 5 = 442 € heraus. Das wäre für einen normalen Monat zu hoch.\n\n**c)** Ich nehme den Wert aus b) 1: 402 € + 150 € = **552 €**, also rund 550 €.\nSicher ist das nicht. Die 150 € sind nur erwartet, und auch die normalen Monate schwanken (380 € bis 420 €). Außerdem haben wir nur fünf Monate. Ich würde eher mit etwa 530 € bis 570 € rechnen und ein bisschen Puffer lassen.",
+   "coach": [
+    "Alles richtig. Du hast den April als Ausreißer erkannt und keinen Grund aus dem Diagramm herausgelesen. Beide Planwerte stimmen (402 € und 400 €), und beim Juni hast du die 552 € zu Recht als Schätzung mit Spielraum behandelt. Ein kleiner Zusatz: Die Spanne von 530 bis 570 € ist ein sinnvoller Puffer, aber aus den Daten berechnet ist sie nicht.\n\n**Das Lernziel „Konsumdaten grafisch darstellen und interpretieren“ ist aus meiner Sicht erreicht und gespeichert.**\n\nAls Nächstes steht zum Abschluss der Einheit die Prüfungsaufgabe **„Tilda, Oskar und die Waschmaschine“** an. Dort arbeitest du allein, ohne Hilfen, und gibst alles auf einmal ab.\n\nWollen wir damit weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "caf3ceaa-b376-519e-bc36-c3f819082402",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "bd1d285b-ad07-56b3-a9fa-68c931f2bf6b"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 6
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Tilda, Oskar und die Waschmaschine\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **einmal vollständig** ab. Vorher gibt es keine Hinweise und keine Rückmeldung.\n\n---\n\nAlle Angaben sind erfunden. Tilda (22) und ihr Bruder Oskar (24) wohnen zusammen. Es ist Ende Mai, und sie planen den Juni.\n\n**Das Sparziel.** Eine gebrauchte Waschmaschine kostet 460 Euro. 100 Euro haben die beiden schon gespart. Den Rest wollen sie im Juni, Juli und August in drei gleichen Beträgen sparen und die Maschine Ende August kaufen. Bis zum Kauf waschen sie im Waschsalon.\n\n**Bisherige Ausgaben für Essen**\n\n| Monat | Februar | März | April | Mai |\n|---|---|---|---|---|\n| Euro | 410 | 430 | 620 | 420 |\n\nIm April gaben sie ein großes Fest mit vielen Gästen. So ein Fest planen sie in diesem Jahr nicht mehr.\n\n**Das Budget für Juni in der Tabellenkalkulation**\n\n| Zelle | Posten | Euro im Monat |\n|---|---|---|\n| B1 | Lohn von Tilda | 1 100 |\n| B2 | Lohn von Oskar | 1 000 |\n| B3 | Einnahmen | ? |\n| B4 | Miete mit Heizung | 980 |\n| B5 | Strom | 60 |\n| B6 | Internet und Handys | 70 |\n| B7 | Fahrkarten | 100 |\n| B8 | Waschsalon | 30 |\n| B9 | Freizeit und Kleidung | 350 |\n| B10 | Essen (Planwert) | ? |\n| B11 | Ausgaben | ? |\n| B12 | Sparen für die Waschmaschine | ? |\n| B13 | Rest nach dem Sparen | ? |\n\nBeide Löhne sind sicher und waren auch im Mai so hoch. Weitere Einnahmen gab es im Mai nicht. Für Juli, August und September erwarten die beiden dieselben Einnahmen und Ausgaben wie im Juni. Nur der Waschsalon fällt weg, sobald die Maschine gekauft ist.\n\n**Oskars Prämie.** Oskar bekommt im Juni vielleicht einmal 150 Euro Prämie. Ob sie kommt, erfährt er erst Ende Juni.\n\n**Fridas Diagramm.** Cousine Frida wohnt allein. Im Mai hatte sie 1 500 Euro Einnahmen und gab 270 Euro für Essen aus. Sie zeichnet für den Mai ein Balkendiagramm zum Essen mit einem Balken für die Geschwister und einem für sich. Die senkrechte Achse beginnt bei 0, ihre Beschriftung hat Frida vergessen. Der Balken der Geschwister reicht bis 210, ihr eigener bis 270. Frida sagt: „Das Diagramm beweist, dass ich beim Essen Geld verschwende.“\n\n---\n\n**A.** Zeichne auf Papier ein Balkendiagramm der monatlichen Ausgaben für Essen von Februar bis Mai. Die senkrechte Achse darf höchstens 7 cm lang sein. Wähle für 1 cm entweder 50 Euro oder 100 Euro. Beschreibe deine Zeichnung im Chat. Nenne die Achsenbeschriftungen, Anfang und Ende der senkrechten Achse, die Skala und die Balkenhöhe in Zentimetern für jeden Monat. Begründe den Achsenbeginn. Zeige mit einer Rechnung, warum die andere Skala nicht passt.\n\n**B.** Lege für das Essen im Juni einen Planwert fest und begründe ihn mit den Angaben zu den vier Monaten. Übertrage die Tabelle ohne Kopfzeile und ohne die Spalte „Zelle“. Beginne mit „Lohn von Tilda“ in A1 und 1 100 in B1. Fülle das Tabellenblatt für den Kauf Ende August aus. Rechne ohne Oskars Prämie. Lass die Tabellenkalkulation in B11 die Ausgaben und in B13 den Rest berechnen. Kopiere das ausgefüllte Blatt als Text in den Chat und gib zu diesen beiden Zellen auch die verwendeten Formeln an. Erkläre an den Ergebnissen, ob das Geld im Juni für die Ausgaben und den nötigen Sparbetrag reicht.\n\n**C.** Erschließe mit einer Rechnung, welche Größe Frida auf der senkrechten Achse dargestellt hat. Nenne eine Aussage, die ihr Diagramm sicher belegt. Entscheide dann, ob es auch Fridas Behauptung belegt, und begründe deine Entscheidung. Berechne für beide Haushalte, wie viel Prozent ihrer Einnahmen sie im Mai für Essen ausgaben. Gib an, wo der Anteil höher war, und erkläre, was du hier anders vergleichst als im Diagramm.\n\n**D.** Tilda überlegt, in vier gleichen Beträgen von Juni bis September zu sparen und die Maschine erst Ende September zu kaufen. Oskar will beim August bleiben. Entscheide dich für einen der beiden Termine. Nutze deinen Planwert aus B. Gib an, wie viel die beiden für deinen Termin im Juni sparen müssen. Gib auch an, ob und um wie viel Euro sie ohne Prämie ihre geplanten Ausgaben senken müssen. Nenne einen Grund für deine Entscheidung und einen Grund dagegen, beide mit einer Angabe aus dem Material. Erkläre, warum dein Grund schwerer wiegt. Beurteile außerdem in ein bis zwei Sätzen Oskars Vorschlag: „Wir tragen die Prämie schon jetzt als Einnahme ein.“"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bd1d285b-ad07-56b3-a9fa-68c931f2bf6b",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bd1d285b-ad07-56b3-a9fa-68c931f2bf6b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "18c41f02-758b-5fb1-89e7-18ebe2c0a951"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bd1d285b-ad07-56b3-a9fa-68c931f2bf6b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.3,
+    "learner": 2
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Diagramm Essen**\n- Waagerechte Achse: Monat (Februar, März, April, Mai)\n- Senkrechte Achse: Ausgaben für Essen im Monat in Euro, von 0 € bis 700 € (7 cm)\n- Skala: 1 cm = 100 €\n- Balkenhöhen: Februar 4,1 cm, März 4,3 cm, April 6,2 cm, Mai 4,2 cm\n- Die Achse beginnt bei 0, damit die Balkenhöhen im gleichen Verhältnis stehen wie die Beträge. Sonst sähen die Unterschiede größer aus, als sie sind.\n- 50 € pro cm passt nicht, weil der April dann 620 : 50 = 12,4 cm hoch wäre, erlaubt sind nur 7 cm.\n\n**B. Budget Juni**\n\nPlanwert Essen: **420 €**. Februar, März und Mai liegen nah beieinander: (410 + 430 + 420) : 3 = 420. Den April lasse ich weg, weil er wegen des großen Fests höher war und so ein Fest nicht mehr geplant ist.\n\nNötiger Sparbetrag: (460 − 100) : 3 = 120 € pro Monat.\n\n| | A | B |\n|---|---|---|\n| 1 | Lohn von Tilda | 1100 |\n| 2 | Lohn von Oskar | 1000 |\n| 3 | Einnahmen | 2100 |\n| 4 | Miete mit Heizung | 980 |\n| 5 | Strom | 60 |\n| 6 | Internet und Handys | 70 |\n| 7 | Fahrkarten | 100 |\n| 8 | Waschsalon | 30 |\n| 9 | Freizeit und Kleidung | 350 |\n| 10 | Essen (Planwert) | 420 |\n| 11 | Ausgaben | 2010 |\n| 12 | Sparen für die Waschmaschine | 120 |\n| 13 | Rest nach dem Sparen | −30 |\n\nFormeln:\n- B11: `=SUMME(B4:B10)` ergibt 2010\n- B13: `=B3-B11-B12` ergibt −30\n- (B3 ist `=B1+B2`.)\n\nDas Geld reicht für die Ausgaben, denn es bleiben 2100 − 2010 = 90 €. Für den Sparbetrag von 120 € reicht es aber nicht, es fehlen 30 €.\n\n**C. Fridas Diagramm**\n\nDie Geschwister gaben im Mai 420 € für Essen aus und sind zu zweit: 420 : 2 = 210. Auf der senkrechten Achse stehen also die **Essensausgaben pro Person im Mai in Euro**.\n\nSicher belegt: Frida hat im Mai pro Person 270 − 210 = 60 € mehr für Essen ausgegeben als die Geschwister im Durchschnitt.\n\nIhre Behauptung belegt das nicht. Mehr Ausgaben heißen nicht Verschwendung. Das Diagramm zeigt nicht, was und wie viel sie gekauft hat, ob etwas weggeworfen wurde oder ob sie zum Beispiel Gäste hatte. Außerdem ist es nur ein Monat.\n\nAnteile an den Einnahmen:\n- Geschwister: 420 : 2100 = 20 %\n- Frida: 270 : 1500 = 18 %\n\nDer Anteil ist bei den Geschwistern höher. Im Diagramm wird verglichen, wie viele Euro auf eine Person kommen. Hier vergleiche ich, welchen Teil seiner Einnahmen jeder Haushalt für Essen braucht.\n\n**D. Termin**\n\nIch entscheide mich für **Ende September**. Im Juni müssen sie dann 360 : 4 = **90 €** sparen. Es bleiben genau 2100 − 2010 = 90 €, sie müssen ihre Ausgaben also um **0 €** senken (Rest 0 €).\n\n- Dafür: Beim August müssten sie im Juni um 30 € kürzen (120 € − 90 €), und ebenso im Juli und August, zusammen 90 €.\n- Dagegen: Sie müssen einen Monat länger in den Waschsalon, das kostet 30 € mehr.\n- Abwägung: Die 30 € fallen nur einmal an und sind im September im Budget schon drin (2010 € Ausgaben + 90 € Sparen = 2100 €). Beim August fehlt dagegen dreimal Geld, solange sie nichts kürzen, und sie könnten die Maschine dann nicht wie geplant bezahlen. Ein Nachteil bleibt: Bei 0 € Rest gibt es keinen Puffer, falls zum Beispiel das Essen mal teurer wird.\n\nZu Oskars Vorschlag: Das würde ich nicht machen, weil die 150 € unsicher sind und sie erst Ende Juni davon erfahren. Wenn sie fest damit planen und die Prämie nicht kommt, fehlt Geld. Kommt sie, können sie sie einmalig als Puffer oder zusätzlich zum Sparen nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung „Tilda, Oskar und die Waschmaschine“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Diagramm | 3 / 3 | Die Achsen sind beschriftet, die Achse reicht von 0 bis 700 €, und alle vier Höhen stimmen. Du hast den Start bei 0 begründet und mit 12,4 cm gezeigt, warum die andere Skala nicht passt. |\n| **B** Budget | 3 / 3 | Der Planwert von 420 € ist begründet, die Formeln für B11 und B13 stimmen. Die −30 € hast du richtig gedeutet: Die Ausgaben sind gedeckt, der Sparbetrag nicht ganz. |\n| **C** Fridas Diagramm | 3 / 3 | Du hast „pro Person“ rechnerisch erschlossen, eine sichere Aussage genannt, „Verschwendung“ zurückgewiesen und 20 % gegen 18 % gestellt. |\n| **D** Termin | 3 / 3 | Du hast dich entschieden, den Plan ohne Prämie aufgehen lassen, Gründe dafür und dagegen abgewogen und Oskars Vorschlag richtig beurteilt. |\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt bei A bis C auf dieselben Werte. Bei D sind beide Termine möglich:\n- **September (dein Weg):** 90 € sparen und nichts kürzen.\n- **August:** 120 € sparen und 30 € im Monat kürzen, zum Beispiel bei Freizeit und Kleidung. Dafür fällt der Waschsalon im September weg.\n\nBesonders gut war, dass du auch den Nachteil deiner Wahl genannt hast, nämlich dass bei 0 € Rest kein Puffer bleibt.\n\nAls Nächstes schlägt SkillPilot **„Geldanlagen nach Sicherheit, Verfügbarkeit und Ertrag vergleichen“** vor. Ist es okay, damit weiterzumachen, oder möchtest du vorher noch Fragen zur Prüfung stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "bd1d285b-ad07-56b3-a9fa-68c931f2bf6b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bd1d285b-ad07-56b3-a9fa-68c931f2bf6b",
+      "expectedStateVersion": 40,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bd1d285b-ad07-56b3-a9fa-68c931f2bf6b",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "18c41f02-758b-5fb1-89e7-18ebe2c0a951"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 17.1
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Geldanlagen nach Sicherheit, Verfügbarkeit und Ertrag vergleichen\n\nEben ging es darum, Geld für die Waschmaschine zurückzulegen. Jetzt fragen wir, **wo** gespartes Geld am besten liegt. Dabei helfen drei Fragen:\n\n- **Sicherheit:** Bekomme ich mein Geld vollständig zurück?\n- **Verfügbarkeit:** Wie schnell komme ich daran?\n- **Ertrag:** Was bringt es mir?\n\n**Ein Fall zum Einstieg:** Selma (16) hat 800 € gespart. In genau zwei Jahren will sie damit Fahrstunden bezahlen. Das Angebot ist erfunden:\n\n| Anlage | Ertrag | Verfügbarkeit | Sicherheit |\n|---|---|---|---|\n| Tagesgeld | 1 % Zinsen pro Jahr | jeden Tag | hoch |\n| Festgeld | 2,5 % Zinsen pro Jahr | erst nach zwei Jahren | hoch |\n| Aktienfonds | schwankt | fast jeden Werktag | Verlust möglich |\n\n**Welche Anlage würdest du Selma empfehlen, und warum? Wie viel Geld hätte sie damit nach zwei Jahren?**\n\nSchreib deine erste Idee mit Rechenweg. Wenn dir das Zinsrechnen oder eine der Anlagen neu ist, sag Bescheid, dann erkläre ich es zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9e9c1f94-4f3f-5182-8a94-82f3e038991b"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18c41f02-758b-5fb1-89e7-18ebe2c0a951",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 1.9
+   }
+  }
+ ]
+}

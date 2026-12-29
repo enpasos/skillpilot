@@ -1,0 +1,783 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "8c3062a0-afc5-5c43-8c0e-a5861e81cfa1",
+ "label": "production-and-the-environment",
+ "title": "Was Produktion der Umwelt nimmt und gibt",
+ "taskId": "5dd2984b-2592-52d7-8864-e3e27b4362c0",
+ "contentSha256": "sha256:780f2b77f0db73c6c5501c330078d17ad4483ff0fd552b9ece385336d251bd73",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "goalChoice: in turn 117 the backend offered 055ef95c-0b64-5675-8f14-2524c3438009 with AutoPilot on but named no choice; the coach started it at the learner's request"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:99d03aa4aedb56bbeecc6828dcc38f0a4d635608029d2fa9bd2d8908b9f5164f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 15,
+  "sequence": [
+   "when-everyone-spends-less",
+   "gross-domestic-product",
+   "measuring-prosperity",
+   "checking-figures-and-headlines",
+   "costs-borne-by-others",
+   "goods-that-benefit-everyone",
+   "when-anyone-can-use-a-resource",
+   "when-one-side-knows-more",
+   "when-firms-join-forces",
+   "choosing-the-right-rules",
+   "production-and-the-environment",
+   "routes-to-a-sustainable-economy",
+   "prices-and-rules-in-environmental-policy"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 167,
+  "conversations": 29,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e2/autopilot/walk-autopilot-transcript-167.json",
+   "finalSha256": "sha256:d28fbac87c1e1b0edcd32db2b6190039a90efdbe1b8462c1ac6121f4c4a9a55b",
+   "sha256": "sha256:7619f5b481aa8837967d84824344d1902309ed9613ffbb6674cf63cb93befdab",
+   "bytes": 591713,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 111,
+   "firstGoalId": "055ef95c-0b64-5675-8f14-2524c3438009",
+   "chosenBy": "learner in chat, offered without an AutoPilot choice",
+   "startedInTurn": 117
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "80c92945-155b-56ea-8aa2-46ee72852303",
+     "completed": true,
+     "turn": 123,
+     "conversation": 23,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "055ef95c-0b64-5675-8f14-2524c3438009",
+     "completed": true,
+     "turn": 119,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 120,
+   "conversation": 22,
+   "stoppedAtGoalId": "80c92945-155b-56ea-8aa2-46ee72852303",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 23,
+   "turn": 121,
+   "newLearningSession": true,
+   "resumedAtGoalId": "80c92945-155b-56ea-8aa2-46ee72852303",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5dd2984b-2592-52d7-8864-e3e27b4362c0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:47918e880de95516a2dd0fe0ae76a3824416de8f00060d70f84959a4528848bd",
+    "rubricRevision": "sha256:41e794b891ce8d5be9f28518e32822e9e71786d34a81d6c238ddde42acb75440",
+    "fingerprint": "sha256:894f6b2bbf422a50ea12b25f948aab4d5cc5ac84b833d77ec80aff1951ef320d",
+    "passedAt": "2026-12-28T22:02:50.974530Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 124,
+   "taskCoverage": 1,
+   "handedInTurn": 125,
+   "evaluatedInTurn": 125,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 125,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 125,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:47918e880de95516a2dd0fe0ae76a3824416de8f00060d70f84959a4528848bd",
+    "rubricRevision": "sha256:41e794b891ce8d5be9f28518e32822e9e71786d34a81d6c238ddde42acb75440",
+    "fingerprint": "sha256:894f6b2bbf422a50ea12b25f948aab4d5cc5ac84b833d77ec80aff1951ef320d",
+    "passedAt": "2026-12-28T22:02:50.974530Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+   "toTitle": "Effizienz, Suffizienz und Konsistenz unterscheiden",
+   "to": {
+    "block": "routes-to-a-sustainable-economy",
+    "unitId": "ca2370b9-1108-580b-b1ef-301932719453"
+   },
+   "turn": 125,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 117,
+   "goalId": "055ef95c-0b64-5675-8f14-2524c3438009",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 119,
+   "goalId": "80c92945-155b-56ea-8aa2-46ee72852303",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 123,
+   "goalId": "5dd2984b-2592-52d7-8864-e3e27b4362c0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 125,
+   "goalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 22,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:59:36.329Z",
+   "endedAt": "2026-12-28T22:01:37.810Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 23,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:01:38.432Z",
+   "endedAt": "2026-12-28T22:02:56.577Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "80c92945-155b-56ea-8aa2-46ee72852303": "Umweltwirkungen der Produktion ordnen",
+  "055ef95c-0b64-5675-8f14-2524c3438009": "Die statische Reichweite von Rohstoffen berechnen und erklären",
+  "5dd2984b-2592-52d7-8864-e3e27b4362c0": "Die Getränkedose und das Bauxit",
+  "78ba2a34-a3e7-55e8-a538-d5945280f6b8": "Effizienz, Suffizienz und Konsistenz unterscheiden",
+  "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6": "Wirtschaftliche Informationen gezielt recherchieren"
+ },
+ "cost": {
+  "coachUsd": 0.4542,
+  "learnerUsd": 0.0924,
+  "totalUsd": 0.5466
+ },
+ "startedAt": "2026-12-28T21:59:36.329Z",
+ "finishedAt": "2026-12-28T22:02:56.577Z",
+ "transcript": [
+  {
+   "index": 111,
+   "conversation": 22,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftliche Informationen gezielt recherchieren\n\nDie Voraussetzung dafür, eine wirtschaftliche Untersuchungsfrage zu präzisieren, hast du schon nachgewiesen. Jetzt geht es darum, wie du an Informationen kommst, die deine Frage wirklich beantworten.\n\n**Ein Beispiel:** Leyla will prüfen, ob im Café Morgenrot ein Rabatt den Anteil der Heißgetränke im eigenen Becher erhöht hat. Sie tippt „Mehrweg Rabatt“ in eine Suchmaschine und bekommt Tausende Treffer.\n\n**Deine erste Idee:** Was sollte Leyla *vor* der Suche klären? Welche Informationen braucht sie, und wer könnte sie haben?\n\nEin Stichpunktversuch reicht. Du kannst dir die Sache auch erst erklären lassen. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, dann knüpfe ich mit einer neuen Aufgabe daran an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "80c92945-155b-56ea-8aa2-46ee72852303"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "80c92945-155b-56ea-8aa2-46ee72852303"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ja.",
+   "coach": [
+    "Dein aktives Lernziel: Die statische Reichweite von Rohstoffen berechnen und erklären\n\nDu untersuchst hier, was Produktion der Umwelt entnimmt, und prüfst eine typische Schlagzeile.\n\n**Modellfall:** Eine Zeitung schreibt über Kupfer: **„In 45 Jahren ist Schluss.“** In unseren Modelldaten gibt es weltweit **900 Millionen Tonnen Reserven**, und jedes Jahr werden **20 Millionen Tonnen** gefördert.\n\n**Deine erste Idee:**\n1. Wie könnte die Zeitung auf die 45 Jahre gekommen sein?\n2. Ist der Satz „dann ist Schluss“ gerechtfertigt? Was könnte sich bis dahin ändern?\n\nProbier es einfach, auch wenn du unsicher bist. Wenn dir das Thema neu ist, erkläre ich dir zuerst, was mit „Reserven“ gemeint ist."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "055ef95c-0b64-5675-8f14-2524c3438009",
+      "redirect": true,
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "055ef95c-0b64-5675-8f14-2524c3438009",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "055ef95c-0b64-5675-8f14-2524c3438009",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Zeitung hat wahrscheinlich die Reserven durch die jährliche Förderung geteilt: 900 Mio. t / 20 Mio. t pro Jahr = 45 Jahre. Probe: 45 · 20 = 900 ✓\n\n2. „Dann ist Schluss“ halte ich nicht für gerechtfertigt. Die 45 Jahre gelten nur, wenn Reserven und Förderung gleich bleiben. Es könnten aber neue Vorkommen gefunden werden, oder bessere Technik und höhere Preise machen weitere Lagerstätten abbaubar, und Recycling könnte den Bedarf an neu gefördertem Kupfer senken. Andersherum könnte die Förderung auch steigen, z. B. durch mehr Elektroautos und Stromleitungen, dann wären die Reserven sogar früher aufgebraucht.",
+   "coach": [
+    "Beides stimmt. Du hast die Rechnung selbst gefunden, und deine Erklärung nennt Einflüsse in beide Richtungen: Die Reserven können wachsen, und die Förderung kann sinken oder steigen. Deshalb ist die Zahl eine Momentaufnahme und kein Ablaufdatum.\n\nZur Einordnung: **Reserven** sind nur der bekannte Teil eines Vorkommens, dessen Abbau sich mit heutiger Technik und zu heutigen Preisen lohnt. **„Statisch“** heißt die Reichweite, weil sie annimmt, dass die jährliche Förderung gleich bleibt und sich die Reserven nur durch den Abbau ändern.\n\nPrüfe das jetzt an einem neuen Fall.\n\n### Nickel: Zehn Jahre später\n\nNickel braucht man für Edelstahl und für viele Akkus. Die Tabelle zeigt Modelldaten für die ganze Welt.\n\n| | vor zehn Jahren | heute |\n|---|---|---|\n| Reserven in Millionen Tonnen | 75 | 96 |\n| Fördermenge in Millionen Tonnen pro Jahr | unbekannt | 3,2 |\n| statische Reichweite in Jahren | 30 | gesucht |\n\nIn den zehn Jahren dazwischen wurden zusammen **28 Millionen Tonnen** gefördert.\n\n**a)** Berechne die heutige statische Reichweite und deute sie in einem Satz.\n\n**b)** Enno kennt nur die Reichweite von damals. Er sagt: „Zehn Jahre sind vorbei. Also reicht das Nickel heute noch 30 − 10 = 20 Jahre.“ Vergleiche mit deinem Ergebnis. Erkläre, welche zwei Annahmen Enno macht.\n\n**c)** Jetzt rückwärts: Berechne die Fördermenge pro Jahr von damals. Berechne dann, um wie viele Millionen Tonnen neue Funde und andere Änderungen die Reserven in den zehn Jahren vergrößert haben. Berücksichtige den Abbau dabei getrennt.\n\n**d)** Nimm an, der Preis für Nickel fällt plötzlich stark. Für ein Viertel der heutigen Reserven lohnt sich der Abbau nicht mehr. Die Fördermenge bleibt wie heute. Berechne die neue Reichweite. Erkläre, wie Reserven schrumpfen können, ohne dass jemand Nickel aus dem Boden holt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "055ef95c-0b64-5675-8f14-2524c3438009",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 3.3
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Heutige Reichweite**\n96 Mio. t / 3,2 Mio. t pro Jahr = 30 Jahre\nProbe: 30 · 3,2 = 96 ✓\n\nBei gleicher Förderung und unveränderten Reserven (außer durch den Abbau) würden die heute bekannten Reserven noch 30 Jahre reichen. Das ist aber kein Datum, an dem das Nickel wirklich ausgeht.\n\n**b) Ennos Rechnung**\nEnno kommt auf 20 Jahre, ich komme auf 30 Jahre. Die Reichweite ist also trotz zehn Jahren Abbau gleich geblieben.\n\nEr nimmt an:\n1. Die Reserven ändern sich nur durch den Abbau, es kommt also nichts durch neue Funde, bessere Technik oder höhere Preise dazu.\n2. Die jährliche Förderung bleibt gleich. Tatsächlich ist sie gestiegen.\n\n**c) Rückwärts**\nFörderung damals: 75 Mio. t / 30 Jahre = 2,5 Mio. t pro Jahr (heute sind es 3,2).\n\nOhne neue Funde wären heute noch übrig: 75 − 28 = 47 Mio. t\nTatsächlich sind es 96 Mio. t, also sind 96 − 47 = 49 Mio. t durch neue Funde und andere Änderungen dazugekommen.\nProbe: 75 − 28 + 49 = 96 ✓\n\n**d) Preisverfall**\nEs fällt ein Viertel weg: 96 / 4 = 24 Mio. t, übrig bleiben 72 Mio. t.\n72 / 3,2 = 22,5 Jahre\nProbe: 22,5 · 3,2 = 72 ✓\n\nReserven sind nur das, was bekannt ist und sich mit heutiger Technik zu heutigen Preisen abzubauen lohnt. Fällt der Preis, decken die Erlöse bei teuren Lagerstätten die Kosten nicht mehr. Das Nickel liegt dann immer noch im Boden, zählt aber nicht mehr zu den Reserven. Steigt der Preis wieder, kann es auch wieder dazuzählen.",
+   "coach": [
+    "Alle vier Teile sind richtig. **Das Lernziel „Die statische Reichweite von Rohstoffen berechnen und erklären“ ist damit erreicht und gespeichert.**\n\n- **a)** 30 Jahre, und du sagst gleich dazu, dass das kein Enddatum ist.\n- **b)** Du nennst beide Annahmen hinter Ennos Rechnung.\n- **c)** Die 2,5 Mio. t und die 49 Mio. t stimmen, und du hast Abbau und Zuwachs sauber getrennt.\n- **d)** 22,5 Jahre. Gut erklärt: Das Nickel bleibt im Boden, zählt aber nicht mehr zu den Reserven.\n\nAls Nächstes käme **„Umweltwirkungen der Produktion ordnen“**. Die Recherche zu den Hamburger Übernachtungen ist weiterhin offen und kann später nachgeholt werden.\n\nIst es okay, zum nächsten Thema weiterzugehen, oder möchtest du noch bei Fragen zur Reichweite bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "055ef95c-0b64-5675-8f14-2524c3438009",
+      "expectedStateVersion": 50,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "055ef95c-0b64-5675-8f14-2524c3438009",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80c92945-155b-56ea-8aa2-46ee72852303",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80c92945-155b-56ea-8aa2-46ee72852303",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 7
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 22,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Die statische Reichweite ist gespeichert. Die Recherche zu den Übernachtungen in Hamburg bleibt offen.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder **„Lernen starten“**, falls diese Sitzung dann abgelaufen ist. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80c92945-155b-56ea-8aa2-46ee72852303",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 121,
+   "conversation": 23,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Umweltwirkungen der Produktion ordnen\n\nEs geht darum, was Produktion der Umwelt **nimmt** und was sie an sie **abgibt**, wo das wirkt und was Wirtschaftswachstum daran ändert.\n\nStell dir ein erfundenes Zementwerk im Dorf Kalkberg vor. Es holt Kalkstein aus einem Steinbruch und verbrennt Kohle im Ofen. Dabei entstehen unter anderem Staub und Kohlendioxid.\n\nDie Bürgermeisterin sagt: *„Was das Werk mit der Umwelt macht, betrifft nur uns im Dorf.“*\n\n**Was meinst du: Hat sie recht?** Begründe deine erste Idee an ein oder zwei Wirkungen des Werks. Sie muss noch nicht perfekt sein.\n\nWenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir es zuerst gemeinsam durch. Falls du schon an diesem Ziel gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "80c92945-155b-56ea-8aa2-46ee72852303",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80c92945-155b-56ea-8aa2-46ee72852303",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9
+   }
+  },
+  {
+   "index": 122,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube, sie hat nicht recht. Der Staub trifft zwar vor allem das Dorf, aber das CO₂ aus dem Ofen verteilt sich in der ganzen Atmosphäre und trägt weltweit zum Klimawandel bei, also auch bei Leuten, die mit Kalkberg gar nichts zu tun haben.",
+   "coach": [
+    "**Richtig, und gut begründet.** Du hast die Wirkungen danach unterschieden, wo sie ankommen: Der Staub wirkt eher örtlich, das CO₂ weltweit. Entscheidend ist also nicht, wo der Schornstein steht.\n\nDazu kommt eine zweite Frage: Entsteht die Wirkung, weil das Werk der Natur etwas **entnimmt** (Rohstoffe), oder weil es etwas an sie **abgibt** (Emissionen, Abwasser, Abfall)? Staub und CO₂ sind beides Abgaben. Beide Fragen lassen sich kombinieren.\n\nProbier das an einem neuen Fall aus. Die erfundene Firma Blaufaden lässt Jeans nähen und färben (Modelldaten):\n\n- **Wasser:** Für die Baumwollfelder wird Wasser aus einem Fluss geleitet. Weiter unten sinkt dadurch das Grundwasser, und in 12 Dörfern versiegen Brunnen.\n- **Farbe:** Beim Einfüllen von Farbpulver reizt Staub in der Halle die Augen von 2 Beschäftigten.\n- **Erdöl:** Für Kunststoffgarn wird Erdöl gefördert. Dadurch bleibt weltweit weniger Erdöl im Boden.\n- **Heizung:** Die Färberei erhitzt Wasser mit Gas. Dabei entsteht CO₂.\n\n**a)** Ordne jede der vier Wirkungen doppelt ein: Entnahme oder Abgabe? Eher örtlich oder eher weltweit?\n\n**b)** Die Wirtschaft wächst, die Leute kaufen mehr, und Blaufaden stellt mehr Jeans her. Erkläre anhand deiner Ordnung, warum das die Umweltwirkungen verstärken kann. Gehe auf beide Seiten ein, Entnahme und Abgabe."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "80c92945-155b-56ea-8aa2-46ee72852303",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 123,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Wasser:** Entnahme, eher örtlich bzw. regional, weil die Brunnen in den 12 Dörfern flussabwärts betroffen sind.\n- **Farbe:** Abgabe (Staub gelangt in die Luft), örtlich, sogar nur in der Halle. Ich bin aber unsicher, ob das schon eine Umweltwirkung ist oder eher Arbeitsschutz, weil es nur die 2 Beschäftigten trifft.\n- **Erdöl:** Entnahme, eher weltweit, weil der Vorrat insgesamt kleiner wird. Am Förderort gibt es sicher auch örtliche Folgen, aber die stehen nicht im Fall.\n- **Heizung:** Abgabe, weltweit, weil sich das CO₂ in der Atmosphäre verteilt.\n\n**b)** Wenn Blaufaden mehr Jeans herstellt und dabei genauso produziert wie vorher, braucht die Firma auf der Entnahmeseite mehr Wasser für die Baumwolle und mehr Erdöl für das Garn. Dann können noch mehr Brunnen versiegen, und der Ölvorrat schrumpft schneller. Auf der Abgabeseite entsteht beim Heizen mehr CO₂ und beim Einfüllen mehr Farbstaub.\n\nDas muss aber nicht im gleichen Maß steigen. Wenn die Firma pro Jeans weniger Wasser oder Gas braucht, z. B. durch bessere Technik, wächst die Belastung weniger oder könnte sogar sinken. Deshalb heißt es wohl „kann verstärken“.",
+   "coach": [
+    "**Stark gelöst. „Umweltwirkungen der Produktion ordnen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Alle vier Wirkungen sind richtig eingeordnet. Gut ist auch dein Hinweis, dass die Ölförderung zusätzlich örtliche Folgen haben kann, die nur nicht im Fall stehen.\n- **b)** Du hast Entnahme- und Abgabeseite erklärt und richtig eingeschränkt: Wachstum *kann* verstärken, muss aber nicht. Sinkt der Verbrauch oder Ausstoß je Jeans stark genug, kann die Gesamtbelastung trotz höherer Produktion sinken.\n\n**Zu deiner Frage nach dem Farbstaub:** Beides trifft zu. Er ist ein Fall für den Arbeitsschutz und zugleich eine Wirkung der Produktion, weil ein Stoff an die Luft abgegeben wird. In der Ordnung dieser Einheit zählt er als örtliche Abgabe mit personaler Folge, auch wenn er nur zwei Menschen in einer Halle trifft. Eine kleine Reichweite sagt außerdem nichts darüber, wie schlimm eine Wirkung für die Betroffenen ist.\n\nAls Nächstes käme die Prüfungsaufgabe **„Die Getränkedose und das Bauxit“** (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab.\n\n**Möchtest du damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "80c92945-155b-56ea-8aa2-46ee72852303",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "80c92945-155b-56ea-8aa2-46ee72852303",
+      "savedMastery": 1,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5dd2984b-2592-52d7-8864-e3e27b4362c0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dd2984b-2592-52d7-8864-e3e27b4362c0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 124,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Getränkedose und das Bauxit\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen **einmal vollständig** ab. Bis dahin gebe ich keine Hinweise und prüfe keine Teile.\n\n---\n\n*Alle Angaben sind erfundene Modelldaten.*\n\n**Das Unternehmen.** Aluminium wird aus dem Gestein Bauxit gewonnen. Das Unternehmen Silberdose baut in einem Modellland Bauxit ab, macht daraus Aluminium und stellt Getränkedosen her. Sein Werk liegt an einem Fluss. So sah es dort vor fünf Jahren aus:\n\n- **Wasser:** Silberdose pumpte viel Wasser aus dem Fluss und wusch damit Gestein. Dieses Wasser floss nicht in den Fluss zurück.\n- **Rotschlamm:** Beim Verarbeiten von Bauxit blieb ätzender Schlamm übrig. Ein Teil lief in denselben Fluss.\n- **Gemeinden:** Sechs Gemeinden flussabwärts hatten wegen der Entnahme zeitweise zu wenig Wasser für ihre Felder. Rotschlamm verunreinigte das Wasser an ihren Entnahmestellen.\n- **Kohlendioxid:** Die Herstellung von Aluminium brauchte viel Strom. Er kam aus einem Kohlekraftwerk neben dem Werk, das Kohlendioxid ausstieß.\n\n**Die Entwicklung.** Die Wirtschaft wächst, und es werden mehr Getränke in Dosen verkauft.\n\n| Silberdose, Angaben pro Jahr | vor fünf Jahren | heute |\n|---|---|---|\n| hergestellte Dosen | 200 Millionen | 300 Millionen |\n| abgebautes Bauxit in Tonnen | 12 000 | 18 000 |\n| Rotschlamm, der in den Fluss läuft, in Tonnen | 500 | 0 |\n| Kohlendioxid in Tonnen | 30 000 | 36 000 |\n\n**Bauxit weltweit.** Die Reserven betragen heute 30 000 Millionen Tonnen. Im Jahr werden 400 Millionen Tonnen gefördert. Dazu gibt es drei Meldungen:\n\n- Für Autos, Stromleitungen und Dosen wird immer mehr Aluminium gebraucht.\n- Viele bekannte Vorkommen liegen tief im Boden. Ihr Abbau kostet heute mehr, als er einbringt. Der Preis für Bauxit steigt aber.\n- Aus alten Dosen kann man neues Aluminium machen. Das geht ohne Bauxit und mit viel weniger Energie. Bisher geschieht es nur mit einem Teil der Dosen.\n\n**Zwei Szenarien.** Ein Institut beschreibt zwei mögliche Zustände in der Zukunft. In beiden beträgt die statische Reichweite von Bauxit 100 Jahre. Im **Szenario Alpha** sind die Reserven so groß wie heute. Im **Szenario Beta** ist die Fördermenge pro Jahr so groß wie heute.\n\n---\n\n### Aufgaben\n\n**A.** Erkläre, auf welche zwei Arten Silberdose vor fünf Jahren die sechs Gemeinden am Fluss belastete. Ordne jede Art als Entnahme oder als Abgabe ein. Eine Beraterin sagt: „Rotschlamm und Kohlendioxid stammen aus derselben Gegend. Also reichen ihre Wirkungen auch gleich weit.“ Beurteile diesen Schluss und begründe für beide Stoffe, wie weit ihre Wirkung reicht. Nenne außerdem für die Reichweite jeder Wirkung das passende Fachwort: lokal, regional oder global.\n\n**B.** Silberdose wirbt: „In den Fluss läuft kein Rotschlamm mehr, und jede Dose verursacht weniger Kohlendioxid als vor fünf Jahren. Unser Wachstum belastet die Umwelt also nicht mehr.“ Berechne für beide Zeitpunkte, wie viel Gramm Kohlendioxid auf eine Dose kommen. Eine Tonne sind 1 000 000 Gramm. Beurteile den Schluss der Werbung anhand der Tabelle. Gehe auf den Rotschlamm ein und erkläre mit der Dosenmenge und den Werten je Dose, warum sich Bauxitabbau und Gesamtausstoß an Kohlendioxid so entwickelt haben.\n\n**C.** Eine Zeitung schreibt: „Die statische Reichweite sagt uns, in welchem Jahr das letzte Bauxit abgebaut wird.“ Berechne die heutige statische Reichweite von Bauxit. Prüfe den Satz an folgendem Fall: Der Mehrbedarf an Aluminium wird aus zusätzlich gefördertem Bauxit gedeckt. Zugleich steigt der Preis so weit, dass tiefe Vorkommen zu den heutigen Reserven hinzugerechnet werden können. Erkläre, wie jede Änderung für sich auf die Reichweite wirkt und welche Modellannahme sie betrifft. Kannst du für beide Änderungen zusammen entscheiden, ob die neue Reichweite länger oder kürzer ist als die heutige? Begründe.\n\n**D.** Schließe von der Reichweite auf die Ursache: Berechne für jedes Szenario die Größe, die sich gegenüber heute geändert hat. Nenne zu jedem Szenario ein Ereignis, das zu dieser Änderung geführt haben kann. Ein Blog folgert: „Die Reichweite ist in beiden Szenarien gleich. Also sind beide für die Umwelt gleich gut.“ Beurteile das, indem du für beide Szenarien die Entnahme von Bauxit und den Ausstoß an Kohlendioxid pro Jahr mit heute vergleichst. Betrachte dabei nur den Abbau und die Verarbeitung des weltweit geförderten Bauxits. Nimm an, dass dabei je Tonne Bauxit so viel Kohlendioxid entsteht wie heute."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5dd2984b-2592-52d7-8864-e3e27b4362c0",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 125,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Aufgabe A**\n\nVor fünf Jahren belastete Silberdose die sechs Gemeinden auf zwei Arten:\n- **Entnahme:** Die Firma pumpte Wasser aus dem Fluss und leitete es nicht zurück. Dadurch hatten die Gemeinden zeitweise zu wenig Wasser für ihre Felder.\n- **Abgabe:** Rotschlamm lief in den Fluss und verunreinigte das Wasser an den Entnahmestellen.\n\nDer Schluss der Beraterin ist falsch. Wo ein Stoff entsteht, sagt noch nicht, wie weit er wirkt. Das hängt davon ab, wie er sich ausbreitet.\n- **Rotschlamm:** Er wird mit dem Fluss weitergetragen und trifft die Gemeinden flussabwärts. Die Wirkung ist **regional**. Direkt an der Einleitstelle ist sie auch lokal, aber sie reicht darüber hinaus.\n- **Kohlendioxid:** Es verteilt sich in der gesamten Atmosphäre und trägt zum Klimawandel bei. Die Wirkung ist **global**.\n\n**Aufgabe B**\n\n- Vor fünf Jahren: 30 000 t · 1 000 000 g/t = 30 000 000 000 g. Geteilt durch 200 000 000 Dosen = **150 g je Dose**\n- Heute: 36 000 000 000 g : 300 000 000 Dosen = **120 g je Dose**\n\nBeide Aussagen der Werbung zu den Zahlen stimmen: Es läuft kein Rotschlamm mehr in den Fluss, und je Dose sind es 30 g bzw. 20 % weniger CO₂. Der Schluss daraus ist aber falsch.\n- **CO₂:** Es werden 50 % mehr Dosen hergestellt (200 → 300 Mio.), aber je Dose sinkt das CO₂ nur um 20 %. Insgesamt ergibt das 1,5 · 0,8 = 1,2, also **20 % mehr** (30 000 → 36 000 t).\n- **Bauxit:** Je Dose sind es vorher 12 000 t : 200 Mio. = 60 g und heute 18 000 t : 300 Mio. = 60 g. Der Wert je Dose ist gleich geblieben, deshalb steigt der Abbau genau wie die Dosenzahl um **50 %**.\n- **Rotschlamm:** Der Eintrag in den Fluss ist von 500 t auf 0 gesunken, das ist eine echte Entlastung. Die Tabelle sagt aber nicht, ob weniger Rotschlamm entsteht. Bei mehr Bauxit entsteht vermutlich eher mehr, und er muss irgendwo bleiben, z. B. auf einer Deponie, die auch Risiken haben kann.\n\nAußerdem steht in der Tabelle nichts dazu, wie viel Wasser heute entnommen wird. Das Wachstum belastet die Umwelt also weiterhin.\n\n**Aufgabe C**\n\nStatische Reichweite = Reserven : jährliche Förderung = 30 000 Mio. t : 400 Mio. t pro Jahr = **75 Jahre**\n\nDer Satz der Zeitung ist falsch. Die Reichweite sagt nur, wie lange die heutigen Reserven reichen würden, *wenn* Förderung und Reserven so blieben. Sie ist keine Vorhersage.\n- **Mehr Förderung:** Der Nenner wird größer, also wird die Reichweite für sich genommen **kürzer**. Das betrifft die Annahme, dass die jährliche Förderung gleich bleibt.\n- **Höherer Preis:** Tiefe Vorkommen lohnen sich dann und zählen zu den Reserven. Der Zähler wird größer, also wird die Reichweite für sich genommen **länger**. Das betrifft die Annahme, dass die Reserven gleich bleiben (keine neuen wirtschaftlich abbaubaren Mengen).\n\nZusammen kann man es **nicht** entscheiden, weil nicht angegeben ist, wie stark beides steigt. Wachsen die Reserven prozentual stärker als die Förderung, wird die Reichweite länger, bei umgekehrtem Verhältnis kürzer, und bei gleichem Prozentsatz bleibt sie bei 75 Jahren.\n\nAuch nach 75 Jahren wäre nicht unbedingt das letzte Bauxit weg, weil es außerhalb der Reserven noch Vorkommen gibt.\n\n**Aufgabe D**\n\n- **Alpha** (Reserven wie heute): Förderung = 30 000 Mio. t : 100 Jahre = **300 Mio. t pro Jahr** (heute 400). Mögliches Ereignis: Viel mehr alte Dosen werden recycelt, sodass weniger Bauxit gebraucht wird.\n- **Beta** (Förderung wie heute): Reserven = 400 Mio. t pro Jahr · 100 Jahre = **40 000 Mio. t** (heute 30 000). Mögliches Ereignis: Der Preis steigt, und tiefe Vorkommen werden wirtschaftlich abbaubar.\n\nCO₂ je Tonne Bauxit heute (Werte von Silberdose): 36 000 t : 18 000 t = 2 t CO₂ je t Bauxit\n\n| pro Jahr | heute | Alpha | Beta |\n|---|---|---|---|\n| Bauxitentnahme | 400 Mio. t | 300 Mio. t | 400 Mio. t |\n| CO₂-Ausstoß | 800 Mio. t | 600 Mio. t | 800 Mio. t |\n\nDer Blog hat nicht recht. In Alpha sinken Entnahme und CO₂-Ausstoß um 25 %, in Beta bleiben beide so hoch wie heute. Alpha ist bei diesen beiden Punkten also besser für die Umwelt. Die gleiche Reichweite entsteht nur dadurch, dass einmal der Nenner kleiner und einmal der Zähler größer ist. Über die Umweltwirkung sagt die Reichweite allein nichts. In Beta könnte der Abbau tiefer Vorkommen sogar mehr Energie kosten, das ist hier durch die Annahme aber ausgeklammert.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Volle Punktzahl: 12 von 12. Bestanden** (nötig waren 10). „Die Getränkedose und das Bauxit“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Belastungen und Reichweite | 3/3 | Entnahme und Abgabe richtig getrennt, den Schluss der Beraterin über die Ausbreitung widerlegt, Rotschlamm als regional und CO₂ als global eingeordnet |\n| **B** Werbung prüfen | 3/3 | 150 g und 120 g je Dose richtig berechnet, die wahren Angaben vom falschen Schluss getrennt, die Gesamtmengen über Dosenzahl mal Wert je Dose erklärt |\n| **C** Statische Reichweite | 3/3 | 75 Jahre, beide Änderungen mit der verletzten Annahme erklärt, die Richtung zu Recht offengelassen |\n| **D** Szenarien | 3/3 | 300 und 40 000 Mio. t richtig zurückgerechnet, passende Ereignisse genannt, den Blog über die Jahresmengen widerlegt |\n\n**Zum Vergleich mit der Musterlösung:** Dein Weg stimmt in allen Ergebnissen damit überein. An einigen Stellen gehst du darüber hinaus:\n- In B weist du darauf hin, dass „kein Rotschlamm im Fluss“ nicht „kein Rotschlamm“ heißt und dass Angaben zum heutigen Wasserverbrauch fehlen.\n- In C nennst du Vorkommen außerhalb der Reserven als weiteren Grund gegen ein festes Enddatum.\n\nAls Nächstes käme **„Effizienz, Suffizienz und Konsistenz unterscheiden“**, also drei Wege, nachhaltiger zu wirtschaften.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5dd2984b-2592-52d7-8864-e3e27b4362c0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5dd2984b-2592-52d7-8864-e3e27b4362c0",
+      "expectedStateVersion": 52,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5dd2984b-2592-52d7-8864-e3e27b4362c0",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "78ba2a34-a3e7-55e8-a538-d5945280f6b8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.9,
+    "learner": 16
+   }
+  }
+ ]
+}

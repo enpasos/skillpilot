@@ -1,0 +1,935 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "665df8f8-e59b-59f9-b159-00a9d1af40e1",
+ "label": "demand-side-or-supply-side-policy",
+ "title": "Nachfrage oder Angebot",
+ "taskId": "735a3385-fefa-5d5e-9544-844d424713b6",
+ "contentSha256": "sha256:5cb820cb04866a82e76aea22db9a4d59af76875646f546bb2d4dce844b23fb9f",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 217,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/manual/walk-manual-transcript-217.json",
+   "finalSha256": "sha256:2a9545253591e972a6d5bd68c0ae3b50a57ac3c8759e63f9fb5541ee7a855390",
+   "sha256": "sha256:7d211aa2a89bbfb52078ecee9d3251c52859971c176592addc95316b9c92f12b",
+   "bytes": 821521,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 83,
+   "firstGoalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 82
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+     "completed": true,
+     "turn": 86,
+     "conversation": 15,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "950caf4f-1082-56bb-84db-b7174ce6c63f",
+     "completed": true,
+     "turn": 90,
+     "conversation": 16,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 88,
+   "conversation": 15,
+   "stoppedAtGoalId": "950caf4f-1082-56bb-84db-b7174ce6c63f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 16,
+   "turn": 89,
+   "newLearningSession": true,
+   "resumedAtGoalId": "950caf4f-1082-56bb-84db-b7174ce6c63f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "735a3385-fefa-5d5e-9544-844d424713b6",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1481b85d0d67566027a386a7e195368cef078617e14610beeb5c85cf7fb3f519",
+    "rubricRevision": "sha256:75564329ff344624129aa892c1a091e82af34004589eeeaede9cd37a49863d00",
+    "fingerprint": "sha256:00a0a0d0d8523d7398f32e8374310ca0eaf9b4b395e2d2bacbc25862be27e7bb",
+    "passedAt": "2026-12-28T22:17:27.254582Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 91,
+   "taskCoverage": 1,
+   "handedInTurn": 92,
+   "evaluatedInTurn": 92,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 92,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 92,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1481b85d0d67566027a386a7e195368cef078617e14610beeb5c85cf7fb3f519",
+    "rubricRevision": "sha256:75564329ff344624129aa892c1a091e82af34004589eeeaede9cd37a49863d00",
+    "fingerprint": "sha256:00a0a0d0d8523d7398f32e8374310ca0eaf9b4b395e2d2bacbc25862be27e7bb",
+    "passedAt": "2026-12-28T22:17:27.254582Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+   "toTitle": "Die Inflationsrate mit dem Verbraucherpreisindex bestimmen",
+   "to": {
+    "block": "measuring-inflation",
+    "unitId": "db18e5d9-9ec1-527d-9a2d-369384970c7d"
+   },
+   "turn": 93,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 82,
+   "goalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 87,
+   "goalId": "950caf4f-1082-56bb-84db-b7174ce6c63f",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 91,
+   "goalId": "735a3385-fefa-5d5e-9544-844d424713b6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 93,
+   "goalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 15,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:14:59.815Z",
+   "endedAt": "2026-12-28T22:15:57.778Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 16,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:15:58.354Z",
+   "endedAt": "2026-12-28T22:17:45.961Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "764e9eca-3392-5eb1-8df6-603356a47fd9": "Wachstums- und Beschäftigungswirkungen mit Modellen erklären",
+  "950caf4f-1082-56bb-84db-b7174ce6c63f": "Wirtschaftspolitische Maßnahmen zuordnen und bewerten",
+  "735a3385-fefa-5d5e-9544-844d424713b6": "Arland und Belmark: Zwei Länder in der Krise",
+  "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8": "Die Inflationsrate mit dem Verbraucherpreisindex bestimmen",
+  "8ebbbe19-43dd-53ff-a6d0-9d94a5973616": "Ursachen von Inflation und Deflation erklären"
+ },
+ "cost": {
+  "coachUsd": 0.5757,
+  "learnerUsd": 0.127,
+  "totalUsd": 0.7027
+ },
+ "startedAt": "2026-12-28T22:14:59.815Z",
+ "finishedAt": "2026-12-28T22:17:45.961Z",
+ "transcript": [
+  {
+   "index": 82,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wachstums- und Beschäftigungswirkungen mit Modellen erklären\n\nDie Frage dahinter: **Eine Regierung verspricht mit einer Maßnahme „Wachstum und Arbeitsplätze“. Wie genau soll das funktionieren?**\n\nEin Beispiel: Ein Modellland steckt im Abschwung. Baufirmen haben kaum Aufträge, viele Bauleute suchen Arbeit. Der Staat lässt für 6 Milliarden Euro alte Brücken erneuern.\n\nZwei Modelle schauen darauf verschieden:\n\n- **Nachfragemodell:** Haben die Betriebe genug Aufträge?\n- **Angebotsmodell:** Was können die Betriebe auf Dauer herstellen?\n\n**Was ist deine erste Idee: Wie führt der Brückenauftrag Schritt für Schritt zu mehr Arbeitsplätzen? Und könnten die neuen Brücken auch nach den Bauarbeiten noch etwas bewirken?**\n\nDen Multiplikator kennst du schon, du kannst ihn hier gern nutzen. Ich kann dir den Weg auch erst erklären."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 15,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wachstums- und Beschäftigungswirkungen mit Modellen erklären\n\nEs geht darum, ob Nachfrage- oder Angebotspolitik in einer bestimmten Lage hilft, und vor allem, *warum*.\n\n**Zum Einstieg ein Fall:** Ein Modellland steckt im Abschwung. Baufirmen haben kaum Aufträge, und viele Bauleute suchen Arbeit. Der Staat lässt für 6 Milliarden Euro alte Brücken erneuern. Die Regierung verspricht Wachstum und Arbeitsplätze.\n\n**Wie könnte das funktionieren?** Beschreib in deinen Worten die Kette vom Staatsauftrag bis zu den Arbeitsplätzen. Eine erste Vermutung reicht, und rechnen musst du noch nicht.\n\nWenn dir das Thema neu ist, sag „erklär es mir“, dann gehen wir es zusammen am Beispiel durch. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Der Staat gibt den Auftrag an die Baufirmen, also steigt die Nachfrage, und die Firmen stellen wieder Bauleute ein, weil sie die Arbeit sonst nicht schaffen. Die verdienen dann Geld und geben einen Teil davon aus, zum Beispiel beim Bäcker oder im Elektromarkt, sodass auch dort die Nachfrage steigt und vielleicht weitere Jobs entstehen.",
+   "coach": [
+    "Die Kette stimmt: Staatsauftrag → mehr Nachfrage beim Bau → mehr Produktion und Beschäftigung → mehr Einkommen → weitere Nachfrage in anderen Branchen. Du hast auch richtig gesehen, dass nur **ein Teil** des Einkommens wieder ausgegeben wird.\n\nErgänzen würde ich: Am Anfang der Beschäftigung steht die *zusätzliche Produktion*. Wie viele Arbeitsplätze daraus werden, hängt davon ab, wie viel Arbeit dafür nötig ist.\n\nPrüfe das jetzt mit Zahlen. Von jedem zusätzlichen Euro Einkommen werden **50 Cent** für Güter aus dem Inland ausgegeben, auch in allen späteren Runden. Eine Vollzeitkraft trägt im Jahr **60 000 €** zur Produktion bei. Alle Runden laufen innerhalb eines Jahres ab.\n\n1. Wie stark steigt die Produktion durch den 6-Milliarden-Auftrag insgesamt, und wie viele Arbeitsjahre (ein Jahr Vollzeit für eine Person) sind dafür nötig?\n2. Damit das so klappt, muss etwas erfüllt sein. Was setzt das Modell bei den Firmen und Arbeitskräften voraus, und was passiert, wenn es nicht zutrifft?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Produktion und Arbeitsjahre**\n\nDie Runden sind: 6 Mrd. + 3 Mrd. + 1,5 Mrd. + 0,75 Mrd. + … Jede Runde ist halb so groß wie die davor.\nZusammen ergibt das 6 · 1/(1 − 0,5) = 6 · 2 = **12 Mrd. €** zusätzliche Produktion.\n\nArbeitsjahre: 12 000 000 000 € : 60 000 € = **200 000 Arbeitsjahre**.\n\nProbe: 200 000 · 60 000 € = 12 Mrd. €, passt.\n\n**2. Voraussetzung**\n\nDie Firmen müssen freie Kapazitäten haben, also Maschinen und Material, und es muss Arbeitslose geben, die die passende Qualifikation haben und dort arbeiten können, wo sie gebraucht werden. Nicht nur beim Bau, sondern auch in den Branchen der späteren Runden. Im Abschwung passt das ganz gut.\n\nWenn das nicht zutrifft, etwa weil alle schon ausgelastet sind oder Fachkräfte fehlen, kann die Produktion kaum steigen. Dann steigen eher die Preise und Löhne, oder der Brückenauftrag verdrängt andere Bauaufträge.\n\nIch glaube außerdem, dass nicht unbedingt 200 000 neue Leute eingestellt werden. Die Firmen könnten auch erst Überstunden machen oder Kurzarbeit beenden, oder?",
+   "coach": [
+    "Alle Rechnungen stimmen, und deine Voraussetzungen sind gut begründet. Du hast auch an die späteren Runden gedacht.\n\nUnd ja: 200 000 Arbeitsjahre sind nicht 200 000 neue Stellen. Überstunden oder das Ende der Kurzarbeit liefern zusätzliche Arbeitsstunden ganz ohne Neueinstellungen.\n\nBisher hast du mit der **Nachfrage** argumentiert: Den Betrieben fehlen Aufträge. Jetzt kommt ein anderer Fall, die **Angebotsseite**.\n\nDer Staat fördert neue Geräte für Malerbetriebe. Eine Malerin schafft damit **5 statt 4 Räume** pro Woche. In einer Stadt werden bisher **200 Räume** pro Woche bestellt. Der Lohn bleibt gleich. Die Regierung sagt: „Das bringt Wachstum und neue Arbeitsplätze.“\n\n1. Erkläre, auf welchem Weg diese Förderung das Wachstum auf Dauer erhöhen soll.\n2. Was passiert mit der Beschäftigung? Rechne nach und erkläre, unter welcher Bedingung tatsächlich neue Stellen entstehen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 5
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Weg zum dauerhaften Wachstum**\n\nMit den neuen Geräten steigt die Produktivität: 5 statt 4 Räume sind **+25 %**. Bei gleichem Lohn sinken die Lohnkosten pro Raum, weil sich der Wochenlohn auf 5 statt 4 Räume verteilt (1/5 statt 1/4, also **20 % weniger**).\n\nDie Betriebe können dann die Preise senken oder mehr Gewinn machen und wieder investieren. Außerdem kann mit denselben Leuten mehr produziert werden, also wächst das Produktionspotenzial. Das wirkt dauerhaft, weil die Geräte jedes Jahr weiter genutzt werden und nicht nur einmal ein Auftrag kommt.\n\n**2. Beschäftigung**\n\n- Vorher: 200 : 4 = **50 Vollzeitkräfte**\n- Nachher bei gleicher Bestellmenge: 200 : 5 = **40 Vollzeitkräfte**\n\nWenn nicht mehr bestellt wird, braucht man also 10 Kräfte weniger.\n\nDamit es bei 50 Stellen bleibt, müssen 50 · 5 = **250 Räume** bestellt werden. Neue Stellen entstehen erst bei **mehr als 250 Räumen** pro Woche, also wenn die Nachfrage um mehr als 25 % steigt. Probe: 300 Räume : 5 = 60 Kräfte, das wären 10 mehr als vorher.\n\nDafür müssten die Betriebe die Kostenersparnis als niedrigere Preise weitergeben, und die Kunden müssten darauf deutlich reagieren. Ich bezweifle das ein bisschen: Der Preis sinkt wahrscheinlich um weniger als 20 %, weil Farbe gleich viel kostet und die Geräte auch bezahlt werden müssen. Und wegen etwas billigerer Preise streicht kaum jemand viel öfter.\n\nDie Regierung verspricht also zu viel. Wachstum ist möglich, neue Stellen sind aber nicht sicher. Vielleicht finden die 10 Leute woanders Arbeit, das kommt aber darauf an, ob es dort Nachfrage gibt und ob sie dafür qualifiziert sind.",
+   "coach": [
+    "Das war stark, und deine Rechnungen stimmen alle. **Das Lernziel „Wachstums- und Beschäftigungswirkungen mit Modellen erklären“ ist gemeistert und gespeichert.**\n\n- **Nachfrageseite:** Du hast die Wirkungskette erklärt, Multiplikator und Arbeitsjahre berechnet und die Grenzen benannt: freie Kapazitäten, passende Arbeitskräfte und Überstunden.\n- **Angebotsseite:** Du hast sauber getrennt zwischen mehr *möglicher* Produktion und tatsächlich mehr Stellen. Die Schwelle von mehr als 250 Räumen ist richtig.\n- **Urteil:** Besonders gut war dein Zweifel am Versprechen der Regierung. Weil die Lohnkosten nur ein Teil der Kosten sind, sinkt der Preis pro Raum wohl um deutlich weniger als 20 %.\n\nAls Nächstes würde **„Wirtschaftspolitische Maßnahmen zuordnen und bewerten“** passen. Dabei geht es darum, ob eine Maßnahme an Nachfrage, Angebot oder beidem ansetzt und was sie für Staatshaushalt und Umwelt bedeutet.\n\nIst es okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+      "expectedStateVersion": 52,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "764e9eca-3392-5eb1-8df6-603356a47fd9",
+      "savedMastery": 1,
+      "stateVersion": 53,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "950caf4f-1082-56bb-84db-b7174ce6c63f"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 7.6
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 15,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftspolitische Maßnahmen zuordnen und bewerten\n\nDu kennst Nachfrage- und Angebotsseite schon. Neu ist, dass du eine Maßnahme selbst **einordnest** und dann **urteilst**, auch mit Blick auf Staatshaushalt und Umwelt.\n\nBeim Einordnen zählt, *was sich durch die Maßnahme ändert*, nicht, wer das Geld bekommt.\n\n**Zum Einstieg ein Fall:** Ein Modellland steckt im Abschwung, Handwerksbetrieben fehlen Aufträge, und viele Fachkräfte sind frei. Der Staat gibt Hauseigentümern einen Zuschuss, wenn sie ihre alte Heizung durch eine Wärmepumpe ersetzen. Das Geld dafür leiht er sich.\n\n1. Setzt die Maßnahme an der Nachfrage, am Angebot oder an beidem an? Warum?\n2. Welche Folgen siehst du für Staatshaushalt und Umwelt, jeweils kurz- und langfristig?\n\nEine erste Einschätzung reicht. Wenn du lieber erst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "950caf4f-1082-56bb-84db-b7174ce6c63f",
+      "expectedStateVersion": 53,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 54
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "950caf4f-1082-56bb-84db-b7174ce6c63f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "950caf4f-1082-56bb-84db-b7174ce6c63f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 15,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Für das nächste Mal startest du am besten über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/).\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "950caf4f-1082-56bb-84db-b7174ce6c63f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.5
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 16,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftspolitische Maßnahmen zuordnen und bewerten\n\nEs geht darum, ob ein Staat mit einer Maßnahme überhaupt am richtigen Problem ansetzt und welchen Preis sie hat. Falls du daran schon gearbeitet hast: Was davon hast du bereits gelöst? Sonst starte direkt mit diesem Fall.\n\n### Volle Auftragsbücher, lange Wartezeiten\n\nIn einem Modellland sinkt das reale BIP. Der Auftragsbestand reicht für 10 Monate, üblich sind 4. Auf 100 Arbeitslose kommen 120 offene Stellen. Die Regierung prüft drei Maßnahmen.\n\n- **Zahlung:** Jeder Haushalt bekommt einmalig 200 Euro.\n- **Genehmigung:** Über neue Werkhallen entscheiden die Behörden in 3 statt in 12 Monaten.\n- **Werkstätten:** Der Staat lässt neue Lehrwerkstätten bauen. Dort lernen Arbeitslose Berufe, in denen Leute fehlen.\n\n**Weitere Angaben zur Genehmigung:** Das zusätzliche Personal der Behörden kostet jedes Jahr 20 Millionen Euro. Ab dem dritten Jahr nimmt der Staat jährlich 70 Millionen Euro mehr Steuern ein, weil mehr produziert wird. Für die Prüfung, ob Tiere und Gewässer Schaden nehmen, bleibt nur noch 1 Monat statt 6 Monaten. Die neuen Hallen bedecken Wiesen. Sie brauchen je Produkt 20 % weniger Energie als alte Hallen.\n\n**a)** Bestimme für jede Maßnahme, ob sie direkt an der Nachfrage, am Angebot oder an beidem ansetzt. Begründe kurz. Nenne bei der Genehmigung auch eine mögliche weitere Wirkung.\n\n**b)** Erkläre, warum die Zahlung in dieser Krise wenig hilft. Dann rückwärts: Beschreibe eine Lage, in der sie passen würde. Nenne dazu Auftragsbestand und offene Stellen.\n\n**c)** Ein Berater sagt: „Die schnellere Genehmigung kostet fast nichts. Also hat sie keine Nachteile.“ Berechne ihre Wirkung auf den Haushalt im ersten Jahr und im dritten Jahr. Finde dann den Denkfehler.\n\n**d)** Bewerte die schnellere Genehmigung aus der Sicht eines Betriebs mit langen Wartelisten und aus der Sicht eines Naturschutzvereins. Entscheide danach selbst, ob das Land sie einführen soll, und begründe, welcher Grund schwerer wiegt.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten. Wenn dir das Thema noch neu ist, erkläre ich es dir vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 54,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "950caf4f-1082-56bb-84db-b7174ce6c63f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "950caf4f-1082-56bb-84db-b7174ce6c63f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Wo setzt die Maßnahme an?**\n- **Zahlung:** an der Nachfrage. Die Haushalte haben mehr Geld und können mehr kaufen, produziert wird dadurch nicht mehr.\n- **Genehmigung:** am Angebot. Betriebe können neue Hallen früher bauen und dann mehr herstellen. Eine weitere Wirkung: Der Bau der Hallen bringt Aufträge für Baufirmen, das erhöht auch die Nachfrage.\n- **Werkstätten:** an beidem. Der Bau ist zusätzliche Nachfrage, und die Ausbildung erhöht später das Angebot, weil mehr passende Fachkräfte da sind.\n\n**b) Zahlung**\nDas BIP sinkt hier nicht, weil Aufträge fehlen: Der Bestand reicht für 10 statt 4 Monate, und es gibt mehr offene Stellen als Arbeitslose (120 zu 100). Die Betriebe *können* also nicht mehr liefern. Mehr Nachfrage führt dann vor allem zu noch längeren Wartezeiten und wahrscheinlich zu höheren Preisen.\n\nPassen würde die Zahlung, wenn die Nachfrage fehlt: zum Beispiel Auftragsbestand nur 2 Monate und 30 offene Stellen auf 100 Arbeitslose. Dann sind Maschinen und Leute frei, und mehr Käufe können zu mehr Produktion führen. Allerdings nur, wenn die Haushalte die 200 Euro nicht sparen.\n\n**c) Haushalt**\n- 1. Jahr: 0 − 20 Mio. = **−20 Mio. Euro**\n- 3. Jahr: 70 Mio. − 20 Mio. = **+50 Mio. Euro**\n\nProbe: Die Mehreinnahmen beginnen erst ab Jahr 3, im ersten Jahr gibt es also nur die Personalkosten.\n\nDer Denkfehler: Der Berater setzt „kostet den Staat wenig Geld“ mit „hat keine Nachteile“ gleich. Es gibt aber Kosten, die nicht im Haushalt stehen: Für die Prüfung von Tieren und Gewässern bleibt nur 1 statt 6 Monaten, also können Schäden übersehen werden, und Wiesen werden bebaut.\n\n**d) Bewertung**\n- **Betrieb mit Wartelisten:** dafür. Er kann 9 Monate früher mit der neuen Halle planen, Aufträge schneller abarbeiten und verliert weniger Kunden. Außerdem spart er Energie je Produkt.\n- **Naturschutzverein:** dagegen. In 1 Monat kann man Tiere kaum richtig untersuchen, weil manche nur in bestimmten Jahreszeiten da sind. Eine bebaute Wiese ist auch schwer zurückzubekommen. Die 20 % weniger Energie gelten nur je Produkt. Wenn viel mehr produziert wird, kann der Verbrauch insgesamt trotzdem steigen.\n\n**Meine Entscheidung:** Ich würde sie einführen, aber nur mit einer Bedingung: Die Umweltprüfung behält ihre 6 Monate, und die restliche Bearbeitung wird durch das zusätzliche Personal beschleunigt, am besten gleichzeitig mit der Prüfung. So wie sie im Fall beschrieben ist, also mit nur 1 Monat Prüfung, würde ich sie **nicht** einführen. Schwerer wiegt für mich, dass Naturschäden oft nicht rückgängig zu machen sind, während die Mehrproduktion auch etwas später noch kommen kann. Außerdem löst die Halle allein nicht das Problem mit den fehlenden Leuten.",
+   "coach": [
+    "**Stark gelöst. Ich habe das Lernziel als beherrscht gespeichert.**\n\n- **Zuordnung:** Alle drei Maßnahmen stimmen. Du hast danach entschieden, was sich ändert, und bei der Genehmigung die zusätzliche Nachfrage als mögliche weitere Wirkung erkannt.\n- **Passung zur Krise:** Du hast mit Auftragsbestand und offenen Stellen begründet, und auch dein Gegenbeispiel passt. Der Hinweis auf das Sparen ist eine gute Einschränkung.\n- **Haushalt:** −20 Mio. Euro im ersten und +50 Mio. Euro im dritten Jahr sind richtig. Den Denkfehler hast du getroffen: Wenig Kosten im Haushalt heißt nicht, dass es keine Nachteile gibt.\n- **Urteil:** Du wägst beide Sichtweisen ab und begründest deine Gewichtung mit der Unumkehrbarkeit von Naturschäden. Deine Bedingung ist ein sinnvoller eigener Vorschlag. Ob sich die Bearbeitung mit mehr Personal und paralleler Prüfung wirklich genug beschleunigen lässt, ist allerdings eine Annahme, die im Fall nicht steht.\n\nAls Nächstes schlage ich die Prüfung **„Arland und Belmark: Zwei Länder in der Krise“** vor. Sie schließt diese Einheit ab, und du bearbeitest sie ohne Hilfen.\n\nIst es für dich okay, damit weiterzumachen, oder möchtest du vorher noch Fragen zum letzten Thema klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "950caf4f-1082-56bb-84db-b7174ce6c63f",
+      "expectedStateVersion": 54,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "950caf4f-1082-56bb-84db-b7174ce6c63f",
+      "savedMastery": 1,
+      "stateVersion": 55,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "735a3385-fefa-5d5e-9544-844d424713b6"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 11.3
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arland und Belmark: Zwei Länder in der Krise\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen **einmal** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\nArland und Belmark sind erfundene Modellländer. Alle Zahlen sind Modelldaten.\n\n### Material: Die Lage\n\n| Angabe | Arland | Belmark |\n|---|---|---|\n| reales BIP gegenüber dem Vorjahr | −2 % | −2 % |\n| genutzter Anteil der Maschinen | 75 % | 75 % |\n| Auftragsbestand vor einem Jahr | 4 Monate | 5 Monate |\n| Auftragsbestand heute | 1 Monat | 9 Monate |\n| offene Stellen je 100 Arbeitslose | 10 | 130 |\n| Preise gegenüber dem Vorjahr | +0,5 % | +7 % |\n\nDer Auftragsbestand sagt, wie lange die Betriebe mit den vorliegenden Aufträgen noch zu tun haben.\n\n### Material: Zwei Varianten für Arland\n\nJede Variante kostet den Staat einmal 4 Milliarden Euro. Er leiht sich das Geld, sobald er es ausgibt. Dafür zahlt er jedes Jahr 3 % Zinsen. Er tilgt vorerst nichts.\n\n- **Variante Gutscheine:** Die Haushalte bekommen sofort Gutscheine über zusammen 4 Milliarden Euro. Sie gelten nur für Güter, die in Arland hergestellt werden, und werden alle im ersten Jahr eingelöst. Für 1 Milliarde Euro davon kaufen die Haushalte Güter aus Arland, die sie ohnehin gekauft hätten. Das eigene Geld, das dabei übrig bleibt, sparen sie. Die zusätzliche Produktion verursacht einmal 1 Million Tonnen Treibhausgase.\n- **Variante Schiene:** Der Staat lässt Betriebe aus Arland Strecken für Güterzüge ausbauen. Auf 2 Jahre Planung folgen die Baujahre drei und vier. Bis Ende des vierten Jahres sind die 4 Milliarden Euro ausgegeben. Ab dem fünften Jahr kommen die Waren der Betriebe schneller und billiger ans Ziel. Das bringt dem Staat jedes Jahr 0,2 Milliarden Euro mehr Steuern. Der Bau verursacht einmal 3 Millionen Tonnen Treibhausgase und zerschneidet ein Feuchtgebiet. Ab dem fünften Jahr spart die Strecke jedes Jahr 0,25 Millionen Tonnen, weil Züge Lastwagen ersetzen.\n\nWeitere Wirkungen auf die Steuereinnahmen bleiben hier außer Betracht. In Arland geben die Haushalte von jedem zusätzlichen Euro Einkommen 50 Cent wieder für Güter aus dem Inland aus. Eine Vollzeitkraft trägt im Jahr 80 000 Euro zur Produktion bei.\n\n### Material: Ein Versuch in Belmark\n\nBelmark erprobt zwei Maßnahmen, jede in einer anderen Region. Beide Regionen hatten vorher dieselbe Lage wie das ganze Land. Sonst änderte sich nichts.\n\n- **Kaufprämie:** Haushalte bekommen Geld, wenn sie neue Möbel aus ihrer Region kaufen.\n- **Kurse:** Der Staat bezahlt Arbeitslosen Kurse für Berufe, in denen die Betriebe Leute suchen.\n\n**Ergebnisse nach einem Jahr**\n\n| Angabe | Region West | Region Ost |\n|---|---|---|\n| reale Produktion, Veränderung seit Versuchsbeginn | +1 % | +5 % |\n| Zahl der Vollzeitkräfte, Veränderung seit Versuchsbeginn | 0 % | +3 % |\n| Auftragsbestand am Ende, in Monaten | 11 | 7 |\n| Preise, Veränderung seit Versuchsbeginn | +9 % | +3 % |\n\n---\n\n### Aufgaben\n\n**A.** Ein Berater sagt: „In beiden Ländern sinkt das BIP, und Maschinen stehen still. Also brauchen beide dieselbe Politik.“ Erkläre für jedes Land, was die Produktion wahrscheinlich bremst und ob Politik deshalb an der Nachfrage oder am Angebot ansetzen sollte. Begründe für jedes Land mit zwei Angaben aus der Tabelle. Beurteile dann den Schluss des Beraters und erkläre dabei, was stillstehende Maschinen allein über die Ursache einer Krise verraten.\n\n**B.** Bestimme für beide Varianten in Arland, ob sie an der Nachfrage, am Angebot oder an beidem ansetzen. Nenne für jede Seite, an der eine Variante ansetzt, einen Grund. Erkläre dann mit einem volkswirtschaftlichen Modell Schritt für Schritt, wie die Gutscheine Produktion und Beschäftigung in Arland beeinflussen sollen. Berechne dabei die zusätzliche Produktion aller Runden und die Zahl der Arbeitsjahre bei unveränderter Produktion je Arbeitsstunde.\n\n**C.** Erschließe aus den Ergebnissen, welche Region in Belmark die Kaufprämie und welche die Kurse bekam. Erkläre für beide Regionen, wie die Maßnahme zu den Werten bei realer Produktion, Auftragsbestand und Preisen geführt hat. Gib außerdem an, ob die reale Produktion je Vollzeitkraft in der Region Ost gestiegen, gesunken oder gleich geblieben ist, und begründe das mit zwei Zahlen.\n\n**D.** Eine Abgeordnete in Arland sagt: „Beide Varianten kosten 4 Milliarden Euro Kredit. Also belasten sie die künftigen Haushalte gleich stark.“ Berechne für beide Varianten, wie sich der Haushalt im fünften Jahr gegenüber dem Haushalt ohne die Maßnahme verändert. Beurteile die Aussage. Vergleiche für beide Varianten die kurz- und langfristigen Folgen für Staatshaushalt und Umwelt. Für den langfristigen Haushalt genügt das fünfte Jahr. Wäge die Folgen aus der Sicht zweier Beteiligter ab, etwa einer arbeitslosen Verkäuferin, eines Naturschutzvereins oder künftiger Steuerzahlender. Entscheide, welche Variante Arland wählen soll, und begründe, was für dich am schwersten wiegt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "735a3385-fefa-5d5e-9544-844d424713b6",
+      "expectedStateVersion": 55,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 56
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 56,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "735a3385-fefa-5d5e-9544-844d424713b6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "735a3385-fefa-5d5e-9544-844d424713b6",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 92,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Arland und Belmark**\n\n**Arland:** Hier bremst die **fehlende Nachfrage**. Der Auftragsbestand ist von 4 auf 1 Monat gefallen, und es gibt nur 10 offene Stellen je 100 Arbeitslose. Betriebe könnten mehr herstellen, aber es bestellt kaum jemand. Die Politik sollte an der Nachfrage ansetzen.\n\n**Belmark:** Hier bremst das **Angebot**. Der Auftragsbestand ist von 5 auf 9 Monate gestiegen, und es gibt 130 offene Stellen je 100 Arbeitslose. Die Preise steigen außerdem um 7 %. Aufträge sind da, aber vermutlich fehlen passende Arbeitskräfte. Die Politik sollte am Angebot ansetzen.\n\n**Berater:** Sein Schluss ist falsch. Stillstehende Maschinen (in beiden Ländern 25 %) zeigen nur, dass weniger produziert wird, als möglich wäre, aber nicht warum. Sie können stillstehen, weil Aufträge fehlen oder weil Leute fehlen, die sie bedienen (oder z. B. auch Vorprodukte).\n\n**B. Varianten für Arland**\n\n**Gutscheine: Nachfrage.** Die Haushalte kaufen zusätzlich Güter aus Arland. Die Produktionsmöglichkeiten ändern sich dadurch nicht.\n\n**Schiene: beides.**\n- Nachfrage: In den Jahren 3 und 4 bekommen Betriebe Bauaufträge.\n- Angebot: Ab Jahr 5 kommen Waren schneller und billiger ans Ziel, die Betriebe können also günstiger produzieren.\n\n**Wirkung der Gutscheine (Multiplikator im Wirtschaftskreislauf):**\n1. Von 4 Mrd. ersetzt 1 Mrd. Käufe, die es ohnehin gegeben hätte, und das freie Geld wird gespart. Zusätzliche Nachfrage am Anfang: 4 − 1 = 3 Mrd. Euro.\n2. Die Betriebe haben freie Kapazitäten, produzieren 3 Mrd. mehr und brauchen dafür mehr Arbeit.\n3. Die 3 Mrd. werden zu Einkommen. Davon werden 50 % wieder im Inland ausgegeben: 1,5 Mrd.\n4. Daraus entsteht wieder Einkommen: 0,75 Mrd., dann 0,375 Mrd. und so weiter.\n\nSumme aller Runden: 3 + 1,5 + 0,75 + … = 3 / (1 − 0,5) = **6 Mrd. Euro**\n\nArbeitsjahre: 6 000 000 000 / 80 000 = **75 000 Arbeitsjahre**\n\nProbe: 75 000 · 80 000 = 6 Mrd. Das gilt nur im Modell. In echt könnten Betriebe auch Überstunden machen oder erst die vorhandenen Leute besser auslasten, und die Runden brauchen Zeit.\n\n**C. Versuch in Belmark**\n\n**West = Kaufprämie, Ost = Kurse.**\n\n**West:** Die Prämie erhöht die Nachfrage nach Möbeln, obwohl schon Leute fehlen. Die Produktion kann kaum wachsen (+1 %, Vollzeitkräfte 0 %). Die zusätzlichen Bestellungen stauen sich (Auftragsbestand von 9 auf 11 Monate), und die Preise steigen stark (+9 %).\n\n**Ost:** Durch die Kurse finden Betriebe passende Fachkräfte (+3 % Vollzeitkräfte). Sie können mehr herstellen (+5 %) und Aufträge abarbeiten (von 9 auf 7 Monate). Weil das Angebot besser zur Nachfrage passt, steigen die Preise weniger (+3 %).\n\n**Produktion je Vollzeitkraft in Ost:** Sie ist **gestiegen**, weil die Produktion (+5 %) stärker wuchs als die Zahl der Vollzeitkräfte (+3 %): 1,05 / 1,03 ≈ 1,019, also etwa +1,9 %.\n\n**D. Haushalt und Umwelt**\n\n**Fünftes Jahr gegenüber ohne Maßnahme:**\n- Zinsen bei beiden: 4 Mrd. · 0,03 = 0,12 Mrd. Euro\n- Gutscheine: **−0,12 Mrd. Euro**\n- Schiene: +0,2 − 0,12 = **+0,08 Mrd. Euro**\n\n**Aussage der Abgeordneten:** Sie stimmt nicht. Die Schulden sind zwar gleich hoch (je 4 Mrd.), aber die Schiene bringt Einnahmen, die die Zinsen mehr als decken. Bei den Gutscheinen müssen die Zinsen aus anderen Mitteln bezahlt werden.\n\n**Kurz- und langfristig:**\n\n| | Gutscheine | Schiene |\n|---|---|---|\n| Haushalt kurz | 4 Mrd. Kredit sofort im Jahr 1, Zinsen ab dann | Jahre 1–2 noch keine Bauausgaben, 4 Mrd. Kredit bis Ende Jahr 4 |\n| Haushalt Jahr 5 | −0,12 Mrd. | +0,08 Mrd. |\n| Umwelt kurz | 1 Mio. t einmal | 3 Mio. t beim Bau, Feuchtgebiet zerschnitten |\n| Umwelt lang | keine Einsparung | 0,25 Mio. t weniger pro Jahr, Schaden am Feuchtgebiet bleibt |\n\nDie 3 Mio. t der Schiene sind erst nach 3 / 0,25 = 12 Betriebsjahren ausgeglichen (Ende Jahr 16). Gegenüber den Gutscheinen (1 Mio. t) ist sie nach (3 − 1) / 0,25 = 8 Betriebsjahren gleichauf, danach besser.\n\n**Zwei Sichtweisen:**\n- **Arbeitslose Verkäuferin:** Sie ist für die Gutscheine. Die Nachfrage kommt sofort, auch im Handel. Die Schiene bringt erst ab Jahr 3 Aufträge, vor allem im Bau, was ihr wenig hilft.\n- **Künftige Steuerzahlende:** Sie sind für die Schiene. Sie erben in beiden Fällen die Schulden, aber nur bei der Schiene auch etwas, das Geld einbringt. Der Unterschied ist 0,2 Mrd. pro Jahr.\n\n**Entscheidung:** Ich wähle die **Gutscheine**. Am schwersten wiegt für mich, dass Arland **jetzt** ein Nachfrageproblem hat (1 Monat Aufträge, 10 offene Stellen). Die Schiene wirkt erst nach 2 Jahren Planung, bis dahin können viele Menschen lange arbeitslos sein und Betriebe schließen. Außerdem bleibt das Feuchtgebiet erhalten. Dafür nehme ich in Kauf, dass die Gutscheine künftig 0,12 Mrd. Zinsen pro Jahr kosten, keine dauerhafte Verbesserung bringen und beim Klima auf lange Sicht schlechter sind. Wäre die Krise nicht so akut oder könnte sofort gebaut werden, würde ich die Schiene neu prüfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfung habe ich als bestanden gespeichert.\n\n| Aufgabe | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Beide Diagnosen mit passenden Angaben und der richtigen Politik. Den Schluss des Beraters hast du widerlegt: Stillstehende Maschinen verraten die Ursache nicht. |\n| **B** | 3 / 3 | Die Zuordnung stimmt. Du hast nur 3 statt 4 Mrd. als zusätzliche Nachfrage angesetzt und kommst richtig auf 6 Mrd. und 75 000 Arbeitsjahre. |\n| **C** | 3 / 3 | West ist die Kaufprämie, Ost sind die Kurse, beides über den Fachkräfteengpass erklärt. Der Anstieg je Vollzeitkraft ist richtig begründet. |\n| **D** | 3 / 3 | −0,12 und +0,08 Mrd. stimmen. Du vergleichst kurz- und langfristig, wägst Haushalts- und Umweltgründe ab und begründest deine Entscheidung. |\n\n**Besonders gut:** Bei B sagst du, wo die Modellrechnung an Grenzen stößt. Bei D rechnest du aus, wann die Schiene beim Klima gleichzieht und wann sie ihre Bauemissionen ausgeglichen hat.\n\n**Zum Vergleich mit der Musterlösung:**\n- In A nutzt sie bei Arland zusätzlich die kaum steigenden Preise (+0,5 %). Das hätte dein Argument noch gestützt, war aber nicht nötig.\n- In D hält sie als ein mögliches Urteil die Schiene für richtig: Die laufenden Einsparungen und der Nutzen für spätere Haushalte geben dort den Ausschlag. Sie nennt deine Wahl, die Gutscheine, aber ausdrücklich als ebenso möglich.\n- Ein Gedanke zum Weiterdenken: Du stellst Gutscheine und Schiene als Entweder-oder gegenüber, weil die Aufgabe das so verlangt. In der Wirklichkeit könnte man auch nach Maßnahmen suchen, die schnell wirken und trotzdem etwas Dauerhaftes schaffen.\n\nAls Nächstes schlage ich **„Die Inflationsrate mit dem Verbraucherpreisindex bestimmen“** vor. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "735a3385-fefa-5d5e-9544-844d424713b6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "735a3385-fefa-5d5e-9544-844d424713b6",
+      "expectedStateVersion": 56,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "735a3385-fefa-5d5e-9544-844d424713b6",
+      "savedMastery": 1,
+      "stateVersion": 57,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 22.3
+   }
+  },
+  {
+   "index": 93,
+   "conversation": 16,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Inflationsrate mit dem Verbraucherpreisindex bestimmen\n\nDie Nachrichten melden 4 % Inflation, aber jemand sagt: „Bei mir ist alles viel stärker teurer geworden.“ Beide können recht haben, und warum, klärst du an diesem Fall.\n\n### Die Monatskarte wird billiger\n\nEin Modellland senkt den Preis für den Nahverkehr. Das Statistikamt rechnet mit drei Gütergruppen. Je ein Gut steht für die ganze Gruppe.\n\n| Gruppe und Gut | Gewicht | Preis im Basisjahr | Preis ein Jahr später |\n|---|---|---|---|\n| Wohnen: Miete je Quadratmeter | 40 % | 8,00 Euro | 8,40 Euro |\n| Verkehr: eine Monatskarte | 10 % | 50,00 Euro | 40,00 Euro |\n| Übriges: ein Essen im Restaurant | 50 % | 20,00 Euro | 20,80 Euro |\n\n**a)** Berechne den Preisindex ein Jahr nach dem Basisjahr und die Inflationsrate. Deute den Index in einem Satz.\n\n**b)** Noch ein Jahr später steht der Index bei 107,1. Eine Zeitung schreibt: „Die Inflationsrate beträgt jetzt 7,1 %.“ Finde den Denkfehler und berechne die richtige Rate.\n\n**c)** Frau Ott arbeitet zu Hause und nutzt keine Verkehrsmittel. Im Basisjahr gibt sie je 50 % für Wohnen und für Übriges aus. Berechne ihren persönlichen Index ein Jahr nach dem Basisjahr. Erkläre, warum er vom Index aus a) abweicht, obwohl sie dieselben Preise zahlt.\n\n**d)** Jetzt rückwärts: In einem anderen Modellland gibt es nur zwei Gruppen. Energie hat das Gewicht 20 %, alles andere hat 80 %. Der Index steigt gegenüber dem Basisjahr von 100 auf 103. Die Preise für alles andere sind gleich geblieben. Berechne, um wie viel Prozent Energie teurer geworden ist.\n\nSchreib deine Rechenwege mit auf. Wenn dir der Preisindex noch neu ist, erkläre ich ihn dir vorher an einem anderen Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+      "expectedStateVersion": 57,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 58
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 58,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8ebbbe19-43dd-53ff-a6d0-9d94a5973616"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8bb5a78b-2330-5ce0-a24d-ab5dc5780bb8",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 1.8
+   }
+  }
+ ]
+}

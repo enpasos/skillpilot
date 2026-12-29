@@ -1,0 +1,861 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "6acc5645-6a6e-5445-8c08-00985271b724",
+ "label": "what-share-prices-tell-us",
+ "title": "Wissen Kurse mehr als wir",
+ "taskId": "3c64cb67-d07c-5182-9cab-bd864c24056d",
+ "contentSha256": "sha256:d4bc433f69e3d6aeea1f163ad5189c5687d77dcefa02bf9c488b6bfa7ff15be8",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 267,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/manual/walk-manual-transcript-267.json",
+   "finalSha256": "sha256:4df45c3022da58668b614f011f814de0ab5c7053638ed9c399595ff677f6a724",
+   "sha256": "sha256:8b897fad4f124e26c343a537ae815fc115577a28dff3d1ad827c77b9f239a978",
+   "bytes": 1120400,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 135,
+   "firstGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 134
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+     "completed": true,
+     "turn": 141,
+     "conversation": 24,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 138,
+   "conversation": 23,
+   "stoppedAtGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 24,
+   "turn": 139,
+   "newLearningSession": true,
+   "resumedAtGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "3c64cb67-d07c-5182-9cab-bd864c24056d",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0b574edfc2097b3d9e889def3c9fbac44dc3447c03fb6648f0cc0b76d57fe965",
+    "rubricRevision": "sha256:389e570596a363d5e0496fcfe31337632f74d4d726635fb92b761ff6f6d7b5a5",
+    "fingerprint": "sha256:746c99ad61828b7010fda0c766f35a72d081ea3c66c080bd0083e676575bc1ca",
+    "passedAt": "2026-12-28T22:53:15.584415Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 142,
+   "taskCoverage": 1,
+   "handedInTurn": 143,
+   "evaluatedInTurn": 143,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 143,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 143,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:0b574edfc2097b3d9e889def3c9fbac44dc3447c03fb6648f0cc0b76d57fe965",
+    "rubricRevision": "sha256:389e570596a363d5e0496fcfe31337632f74d4d726635fb92b761ff6f6d7b5a5",
+    "fingerprint": "sha256:746c99ad61828b7010fda0c766f35a72d081ea3c66c080bd0083e676575bc1ca",
+    "passedAt": "2026-12-28T22:53:15.584415Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "43acb850-7685-5e53-acf6-6675120120d1",
+   "toTitle": "Eine internationale Finanzkrise erklären",
+   "to": {
+    "block": "financial-crises",
+    "unitId": "74cf4feb-84cc-586c-9d17-0e1eef013c77"
+   },
+   "turn": 144,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 134,
+   "goalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 142,
+   "goalId": "3c64cb67-d07c-5182-9cab-bd864c24056d",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 14,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 144,
+   "goalId": "43acb850-7685-5e53-acf6-6675120120d1",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 13,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 23,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:50:52.041Z",
+   "endedAt": "2026-12-28T22:51:36.887Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 24,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:51:37.828Z",
+   "endedAt": "2026-12-28T22:53:33.507Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a": "Leistungen und Grenzen freier Finanzmärkte beurteilen",
+  "3c64cb67-d07c-5182-9cab-bd864c24056d": "Pflanzen aus dem Internet: Aktienkurse um das Jahr 2000",
+  "43acb850-7685-5e53-acf6-6675120120d1": "Eine internationale Finanzkrise erklären",
+  "9ea7d847-7425-5157-a827-ee5f8c2e8c0a": "Binnenmarktmechanismen analysieren"
+ },
+ "cost": {
+  "coachUsd": 0.5756,
+  "learnerUsd": 0.1072,
+  "totalUsd": 0.6828
+ },
+ "startedAt": "2026-12-28T22:50:52.041Z",
+ "finishedAt": "2026-12-28T22:53:33.507Z",
+ "transcript": [
+  {
+   "index": 134,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Leistungen und Grenzen freier Finanzmärkte beurteilen**\n\nDie Lerneinheit fragt: **Wissen Kurse mehr als wir?**\n\n**Ein Fall (erfunden):** Die Halmora AG macht Verpackungen aus Stroh.\n\n- Sie zahlt ihren ganzen Gewinn an die Aktionäre aus.\n- Die Anleger verlangen jährlich 5 % auf den Kaufpreis.\n- Anfangs erwarten sie für jedes künftige Jahr 2 Euro je Aktie. Dazu passt ein Kurs von 40 Euro, denn 5 % von 40 Euro sind 2 Euro.\n\nDann nutzen immer mehr Läden Strohschalen. Die Anleger erwarten nun 3 Euro je Aktie. Später steigt der Kurs auf 150 Euro, obwohl die Erwartung bei 3 Euro bleibt.\n\n**Deine erste Idee:** Ist die Aktie bei 150 Euro wirklich fast viermal so viel wert wie bei 40 Euro? Und warum könnte trotzdem jemand zu diesem Preis kaufen?\n\nVermute ruhig. Oder sag „Erklär es mir“, dann gehen wir den Fall zusammen durch. Falls du zu diesem Lernziel schon Aufgaben gelöst hast, nenn sie mir kurz."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+      "expectedStateVersion": 80,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 81
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ea7d847-7425-5157-a827-ee5f8c2e8c0a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 23,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Leistungen und Grenzen freier Finanzmärkte beurteilen\n\nEs geht um die Frage: **Wissen Kurse mehr als wir?**\n\nDie erfundene **Halmora AG** macht Verpackungen aus Stroh. Ihre Aktie kostet erst 40 Euro, später 150 Euro. **Ist die Aktie jetzt fast viermal so viel wert?**\n\nDafür nehmen wir ein einfaches Modell an:\n- Halmora zahlt den ganzen Gewinn an die Aktionäre aus.\n- Die Anleger verlangen jährlich 5 % auf den Kaufpreis.\n- Beim Kurs von 40 Euro erwarten sie für alle künftigen Jahre 2 Euro Gewinn je Aktie.\n- Beim Kurs von 150 Euro erwarten sie dauerhaft 3 Euro je Aktie.\n\n**Was vermutest du:** Ist die Aktie wirklich so viel mehr wert? Und warum könnte trotzdem jemand 150 Euro dafür zahlen?\n\nEine erste Idee reicht, sie muss nicht fertig sein. Wenn dir das Thema neu ist, erkläre ich es dir zuerst am Beispiel. Falls du schon daran gearbeitet hast, sag mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ea7d847-7425-5157-a827-ee5f8c2e8c0a"
+       ],
+       "offered": 12
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ea7d847-7425-5157-a827-ee5f8c2e8c0a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.4
+   }
+  },
+  {
+   "index": 136,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, sie ist nicht fast viermal so viel wert, weil der erwartete Gewinn nur von 2 auf 3 Euro steigt, also um das 1,5-Fache. 150 Euro könnte trotzdem jemand zahlen, wenn er hofft, die Aktie bald noch teurer an jemand anderen weiterzuverkaufen.",
+   "coach": [
+    "**Ja, das stimmt.** Zu 3 Euro Gewinn passen im Modell 3 / 0,05 = **60 Euro**, also das 1,5-Fache von 40 Euro. Für 150 Euro müssten die Anleger 150 · 0,05 = 7,50 Euro je Aktie erwarten.\n\nAuch dein zweiter Gedanke trifft es: Wer nur deshalb kauft, weil er später teurer verkaufen will, setzt auf den Kursanstieg und nicht auf den Gewinn. Tun das viele, kann sich der Kurs weit vom Wert entfernen. Das nennt man eine **Kursblase**.\n\nJetzt schauen wir, was Kurse gut können. Probier es an einem neuen Fall:\n\n> Die erfundene **Gondria AG** baut Seilbahnen für Städte. Sie zahlt den ganzen Gewinn aus. Die Anleger erwarten an jedem Stichtag für alle künftigen Jahre dieselbe Ausschüttung je Aktie und verlangen jährlich 5 % auf den Kaufpreis.\n>\n> - **Januar:** Die Anleger erwarten 4 Euro Gewinn je Aktie. Der Kurs liegt bei 80 Euro.\n> - **März:** In einer Lokalzeitung steht eine kleine Meldung: Eine Großstadt hat ihre geplante Seilbahn abgesagt. Nur wenige lesen das. Bald erwarten die Anleger nur noch 3 Euro Gewinn je Aktie.\n\n**a)** Berechne den Kurs, der im März zur neuen Erwartung passt. Erkläre, wie die Meldung in den Kurs gelangt, obwohl nur wenige sie lesen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 137,
+   "conversation": 23,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der neue Kurs ist 3 € / 0,05 = **60 €**.\nProbe: 5 % von 60 € sind 3 €, das passt. Der Kurs fällt also um 20 € bzw. 25 %, so wie auch der erwartete Gewinn um 25 % sinkt.\n\n**Wie die Meldung in den Kurs kommt:** Die wenigen, die sie lesen, merken, dass die Aktie für 80 € jetzt zu teuer ist, denn 3 € auf 80 € sind nur 3,75 % statt 5 %. Deshalb verkaufen sie ihre Aktien oder kaufen keine neuen. Dadurch gibt es mehr Angebot und weniger Nachfrage, und der Kurs sinkt, bis er bei ungefähr 60 € liegt. Die anderen sehen dann den niedrigeren Kurs, auch wenn sie die Meldung nie gelesen haben. Der Kurs gibt die Information also sozusagen weiter.\n\nIch glaube aber, das klappt nur, wenn die Leser genug Aktien haben oder handeln, damit sich der Kurs wirklich bewegt.",
+   "coach": [
+    "**Richtig, und gut erklärt.** Kurs, Probe und Weg der Information passen: Wenige handeln, der Kurs ändert sich, und so wirkt ihr Wissen auch auf alle, die die Meldung nie gelesen haben.\n\nAuch deine Einschränkung ist berechtigt. Die Leser müssen genug handeln können, also Aktien zum Verkaufen haben oder andere mit ihrem Wissen erreichen. Sonst bewegt sich der Kurs nur wenig oder erst später. Und die anderen sehen zwar, **dass** er fällt, aber nicht, **warum**.\n\nSo geht es mit Gondria weiter:\n\n> - **September:** Der Kurs liegt bei 140 Euro. Neue Aufträge gibt es nicht, und die Gewinnerwartung ist gleich geblieben (3 Euro). In einem Forum schreiben viele: „Seit Mai geht es nur bergauf. Ich kaufe jetzt und verkaufe im Dezember.“\n> - **Oktober:** Gondria verkauft neue Aktien für 70 Millionen Euro und baut davon eine zweite Fabrik. Schon die erste hat zu wenig Arbeit.\n\n**b)** Welchen Gewinn je Aktie müssten die Anleger erwarten, damit der Kurs im September passt? Nenne dann zwei Anzeichen für eine Kursblase.\n\n**c)** Ein Freund sagt: „Gondria hat im Oktober viel Geld bekommen. Also hat der Markt das Kapital gut gelenkt.“\n- Erkläre seinen Denkfehler.\n- Vergleiche außerdem: Wie viele neue Aktien muss Gondria für die 70 Millionen Euro beim Kurs von 140 Euro ausgeben, und wie viele wären es beim Kurs von 60 Euro? Was bedeutet das dafür, wohin das Geld der Anleger fließt?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 138,
+   "conversation": 23,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Zum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn der Zugang gilt nur 24 Stunden. Wenn du in einem neuen Chat weitermachst, sag kurz, was du bei diesem Lernziel schon gelöst hast.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6
+   }
+  },
+  {
+   "index": 139,
+   "conversation": 24,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Leistungen und Grenzen freier Finanzmärkte beurteilen\n\nEs gehört zum Abschnitt **„Wissen Kurse mehr als wir?“**, und dazu passt dieser erfundene Fall:\n\nDie **Halmora AG** macht Verpackungen aus Stroh. Ihre Aktie kostet erst **40 €**, später **150 €**.\n\n**Ist die Aktie jetzt fast viermal so viel wert?**\n\nZum Rechnen nehmen wir ein einfaches Modell:\n\n- Halmora zahlt den ganzen Gewinn an die Aktionäre aus.\n- Die Anleger erwarten für alle künftigen Jahre **2 € je Aktie**.\n- Sie verlangen jährlich **5 %** auf den Kaufpreis.\n\nDann passt ein Kurs von 2 € / 0,05 = **40 €**.\n\n**Was meinst du: Was müsste sich geändert haben, damit 150 € gerechtfertigt wären? Und woran könnte es sonst liegen, dass der Kurs so hoch steigt?**\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst am Beispiel. Falls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 81,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ea7d847-7425-5157-a827-ee5f8c2e8c0a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6
+   }
+  },
+  {
+   "index": 140,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Für 150 € müssten die Anleger bei 5 % jedes Jahr 150 € · 0,05 = 7,50 € Gewinn je Aktie erwarten statt 2 €, oder sie müssten sich mit nur etwa 1,3 % Rendite zufriedengeben (2/150). Sonst könnte es auch eine Blase sein, bei der Leute nur kaufen, weil sie hoffen, die Aktie später noch teurer weiterverkaufen zu können.",
+   "coach": [
+    "Das passt. 7,50 € Gewinn würden den Kurs bei 5 % rechtfertigen. Gut ist auch dein zweiter Weg: Gibt man sich mit rund 1,3 % zufrieden, geht die Rechnung ebenfalls auf. Und du trennst richtig zwischen einem höheren erwarteten Ertrag und der bloßen Hoffnung auf einen teureren Weiterverkauf, also einer Blase.\n\nEs fehlt noch, warum man solchen Kursen überhaupt eine Aufgabe zutraut:\n\n- **Information:** Sieht eine Bäckerin, dass Strohschalen immer beliebter werden, rechnet sie mit mehr Gewinn und kauft. Durch viele solche Käufe und Verkäufe fließt verstreutes Wissen in den Kurs.\n- **Kapital:** Braucht Halmora 120 Mio. € für eine Fabrik, sind beim Kurs von 40 € dafür 3 Mio. neue Aktien nötig, bei 60 € nur 2 Mio. Ein höherer Kurs macht es also leichter, Geld zu bekommen.\n\nJetzt kannst du das an einem neuen Fall selbst anwenden. Du darfst die Teile auch nacheinander beantworten.\n\n### Eine Seilbahn für die Stadt\n\nDie erfundene Gondria AG baut Seilbahnen für Städte. Im Modell zahlt sie den ganzen Gewinn aus. An jedem Stichtag erwarten Anleger für alle künftigen Jahre dieselbe Ausschüttung je Aktie. Sie verlangen jährlich 5 % auf den Kaufpreis.\n\n- **Januar:** Die Anleger erwarten 4 € Gewinn je Aktie. Der Kurs liegt bei 80 €.\n- **März:** In einer Lokalzeitung steht eine kleine Meldung: Eine Großstadt hat ihre geplante Seilbahn abgesagt. Nur wenige lesen das. Bald erwarten die Anleger nur noch 3 € Gewinn je Aktie.\n- **September:** Der Kurs liegt bei 140 €. Neue Aufträge gibt es nicht, und die Gewinnerwartung ist gleich geblieben. In einem Forum schreiben viele: „Seit Mai geht es nur bergauf. Ich kaufe jetzt und verkaufe im Dezember.“\n- **Oktober:** Gondria verkauft neue Aktien für 70 Millionen € und baut davon eine zweite Fabrik. Schon die erste hat zu wenig Arbeit.\n\n**a)** Berechne den Kurs, der im März zur neuen Erwartung passt. Erkläre, wie die Meldung in den Kurs gelangt, obwohl nur wenige sie lesen.\n\n**b)** Jetzt rückwärts: Berechne, welchen Gewinn je Aktie die Anleger erwarten müssten, damit der Kurs im September passt. Nenne dann zwei Anzeichen für eine Kursblase.\n\n**c)** Ein Freund sagt: „Gondria hat im Oktober viel Geld bekommen. Also hat der Markt das Kapital gut gelenkt.“ Erkläre seinen Denkfehler.\n\n**d)** Nun ein echter Fall. Eine Aktie von Amazon kostete Ende 1999 ≈ 3,81 US-Dollar und Ende 2000 ≈ 0,78 US-Dollar. Die Kurse sind für alle Aktiensplits bis Ende 2026 umgerechnet. Bei einem Aktiensplit wird jede Aktie in mehrere Aktien aufgeteilt. Ende 1999 war als letztes Jahresergebnis ein Verlust von ≈ 124,5 Millionen US-Dollar bekannt. Jemand schlägt vor: „Eine Behörde soll den Handel mit einer Aktie stoppen, sobald der Kurs mehr als doppelt so hoch ist wie der Wert, der zum letzten bekannten Gewinn passt. Bei einem Verlust gilt als Wert null.“ Beurteile den Vorschlag. Nenne einen Grund dafür und einen Grund dagegen, nutze den Fall Amazon und wäge ab.\n\n*Quellen: Der Jahresverlust steht in Amazons Jahresbericht für 1998. Die historischen Dezember-Schlusskurse stehen im Archiv der US-Börsenaufsicht SEC bei der Einreichung mit der Kennung 0000947871-03-001873, in Anhang A der Datei ex99-1_081203holders.txt.*"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 141,
+   "conversation": 24,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**a)** Kurs = 3 € / 0,05 = **60 €** (Probe: 5 % von 60 € sind 3 €).\nDie Meldung muss nicht jeder lesen. Die wenigen, die sie kennen, rechnen mit weniger Gewinn und verkaufen ihre Aktien oder kaufen nicht mehr. Dadurch sinkt der Kurs, und so steckt ihr Wissen dann im Preis, den alle sehen.\n\n**b)** Gewinn = 140 € · 0,05 = **7 € je Aktie**. Erwartet werden aber nur 3 €, passend wären also 60 €. Der Kurs ist mehr als doppelt so hoch.\nZwei Anzeichen für eine Blase:\n1. Der Kurs steigt stark, obwohl es keine neuen Aufträge und keine höhere Gewinnerwartung gibt.\n2. Die Leute kaufen, weil der Kurs zuletzt gestiegen ist und sie teurer weiterverkaufen wollen, nicht wegen des Gewinns.\n\n**c)** Dass viel Geld ankommt, heißt noch nicht, dass es gut eingesetzt ist. Gondria bekommt die 70 Mio. € wegen des überhöhten Kurses leicht: Bei 140 € reichen 500.000 neue Aktien, bei 60 € wären es etwa 1,17 Mio. gewesen. Damit wird eine zweite Fabrik gebaut, obwohl schon die erste nicht ausgelastet ist. Das Geld fehlt dann anderswo, wo es mehr gebracht hätte. Der Markt hat das Kapital hier also fehlgelenkt.\n\n**d)** Ende 1999 gab es zuletzt einen Verlust, der Wert nach der Regel wäre also null. Jeder Kurs über null ist mehr als doppelt so hoch, deshalb wäre der Handel mit Amazon gestoppt worden.\n\n- **Dafür:** Der Kurs fiel 2000 von 3,81 auf 0,78 Dollar, also um (3,81 − 0,78) / 3,81 ≈ 80 %. Wer Ende 1999 gekauft hätte, wäre vor diesem Verlust geschützt worden.\n- **Dagegen:** Der Kurs hängt an den künftigen Gewinnen, nicht nur am letzten. Junge Firmen machen oft erst Verluste, weil sie viel aufbauen. Amazon wurde nach meinem Schulwissen später sehr erfolgreich und viel mehr wert. Mit dem Stopp hätte man solchen Firmen das Geldsammeln sehr erschwert, und auch die Information über den Kurs wäre weggefallen.\n\n**Abwägung:** Ich lehne den Vorschlag ab. Der Absturz zeigt, dass Kurse stark übertreiben können, aber er beweist nicht allein, dass jeder Preis über null falsch war. Die Behörde kennt die Zukunft auch nicht besser, und ihre Regel trifft jede Firma mit Verlust. Besser fände ich Pflichten zur Offenlegung und deutliche Warnungen vor dem Risiko. Dann können Anleger selbst entscheiden, auch wenn das sie nicht vor allen Verlusten schützt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile stimmen. **Das Lernziel „Leistungen und Grenzen freier Finanzmärkte beurteilen“ ist damit aus meiner Sicht erreicht und gespeichert.**\n\n- **a)** 60 € ist richtig. Du erklärst auch, wie das Wissen weniger Leser über ihre Käufe und Verkäufe in den Kurs gelangt.\n- **b)** 7 € statt der erwarteten 3 € stimmt, und beide Anzeichen für eine Blase sind mit dem Fall belegt.\n- **c)** Stark ist, dass du mit den Aktienzahlen zeigst, warum Gondria so leicht an Geld kommt: 500.000 statt rund 1,17 Millionen neue Aktien. Du erkennst auch, dass das Geld dann anderswo fehlen kann.\n- **d)** Du wägst klar ab und sagst richtig, dass der Absturz um rund 80 % nicht beweist, dass jeder Preis über null falsch war.\n\nNoch ein Gedanke zu d): Ein Handelsstopp schützt zwar neue Käufer, hält aber auch alle fest, die ihre Aktien schon haben und verkaufen möchten. Das wäre ein weiteres Argument gegen den Vorschlag.\n\nAls Nächstes ist die Prüfungsaufgabe **„Pflanzen aus dem Internet: Aktienkurse um das Jahr 2000“** vorgeschlagen, mit der du diesen Abschnitt abschließt. **Wollen wir damit weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+      "expectedStateVersion": 81,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3f3de0a5-2c6c-574b-bf72-7512ccd84b3a",
+      "savedMastery": 1,
+      "stateVersion": 82,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3c64cb67-d07c-5182-9cab-bd864c24056d"
+       ],
+       "offered": 14
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 12.5
+   }
+  },
+  {
+   "index": 142,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Pflanzen aus dem Internet: Aktienkurse um das Jahr 2000\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite sie allein und gib alle Teile **zusammen in einer Abgabe** ab. Vorher prüfe oder bespreche ich nichts davon.\n\n---\n\nUm das Jahr 2000 setzten viele Anleger große Hoffnungen auf das Internet. Die Unternehmen in dieser Aufgabe sind erfunden, alle Zahlen sind Modelldaten.\n\n**Die Unternehmen.** Die Florinetz AG verkauft Pflanzen über das Internet. Die Signalto AG baut Pager. Das sind kleine Geräte, die kurze Nachrichten empfangen.\n\n**Das Modell.** Beide Unternehmen zahlen den ganzen Gewinn aus. An jedem Stichtag erwarten Anleger für alle künftigen Jahre dieselbe Ausschüttung je Aktie. Sie verlangen jährlich 5 % auf den Kaufpreis. Die Tabelle zeigt, welchen jährlichen Gewinn je Aktie Fachleute am jeweiligen Stichtag nach den öffentlichen Informationen erwarten. Der „Wert“ einer Aktie ist hier der Kurs, der zum erwarteten Gewinn passt. Alle Angaben sind in Euro.\n\n| Jahresende | Florinetz: Kurs | Florinetz: erwarteter Gewinn | Signalto: Kurs | Signalto: erwarteter Gewinn |\n|---|---|---|---|---|\n| 1997 | 10 | 0,50 | 60 | 3 |\n| 1998 | 20 | 1 | 60 | 3 |\n| 1999 | 80 | 1 | 60 | 3 |\n| 2000 | 20 | 1 | 15 | 0,75 |\n\n**Was geschah?**\n\n- **1998:** In öffentlichen Gartenforen erzählen immer mehr Kunden, dass sie schon mehrmals bei Florinetz bestellt haben. Einige Leser kaufen daraufhin Aktien. Im Herbst erhöhen auch die Fachleute ihre Erwartung.\n- **Februar 1999:** Der Jahresbericht von Florinetz bestätigt die vielen Bestellungen. An diesem Tag ändert sich der Kurs kaum.\n- **Herbst 1999:** Eine Umfrage fragt neue Käufer der Florinetz-Aktie nach ihrem wichtigsten Grund. Von 100 Befragten sagen 70: „Der Kurs ist so stark gestiegen, da will ich dabei sein.“ Nur 12 nennen die künftigen Gewinne.\n- **Dezember 1999:** Florinetz verkauft 1 Million neue Aktien zu je 80 Euro und baut davon vier Lagerhallen. Für die erwarteten Bestellungen genügt eine Halle. Die anderen drei bleiben leer. In denselben Wochen sucht die Vennholt AG 30 Millionen Euro für eine Fabrik, die Prothesen herstellen soll. Ihr Kurs passt im Modell zum erwarteten Gewinn. Sie findet trotzdem zu wenige Käufer für neue Aktien, weil viele Anleger lieber Internetaktien kaufen. Die Fabrik wird nicht gebaut.\n- **2000:** Viele Kunden von Signalto wechseln zum Handy, das selbst kurze Nachrichten empfängt. Über die künftigen Gewinne von Florinetz wird das ganze Jahr nichts Neues bekannt.\n\n### Aufgaben\n\n**A.** Erkläre, wie das Wissen einzelner Kunden im Jahr 1998 in den Kurs von Florinetz gelangt ist und warum sich der Kurs am Tag des Jahresberichts kaum geändert hat. Erkläre dann, wie der gestiegene Kurs Florinetz hilft, neues Kapital zu bekommen. Berechne dazu, wie viele neue Aktien Florinetz für 40 Millionen Euro ausgeben müsste, einmal zum Kurs von Ende 1997 und einmal zum Kurs von Ende 1998.\n\n**B.** Im Dezember 1999 schreibt eine Zeitschrift: „Der Kurs von Florinetz hat sich in einem Jahr vervierfacht. Also ist jede Aktie jetzt viermal so viel wert.“ Berechne, welchen Gewinn je Aktie die Anleger im Modell erwarten müssten, damit der Kurs von Ende 1999 passt. Beurteile damit die Behauptung. Erkläre dann in zwei Schritten, warum der Kurs im Jahr 1999 so stark steigen konnte. Belege den Kaufgrund mit der Umfrage.\n\n**C.** Ende 2000 schreibt ein Journalist: „Beide Kurse sind gleich stark eingebrochen. Dieser Einbruch beweist, dass beide Kurse Ende 1999 viel zu hoch waren.“ Berechne für beide Unternehmen, um wie viel Prozent der Kurs im Jahr 2000 gefallen ist. Deute beide Rückgänge mithilfe der Gewinnerwartungen. Beurteile danach den Schluss des Journalisten.\n\n**D.** Eine Anlegerin sagt: „Der Markt hat immer recht. Deshalb soll man es freien Finanzmärkten überlassen, wohin Kapital fließt.“ Prüfe zuerst am Material, ob das Wort „immer“ stimmt. Entscheide dann selbst, ob man die Lenkung des Kapitals weitgehend freien Finanzmärkten überlassen soll. Stelle dazu einen Grund dafür und einen Grund dagegen einander gegenüber. Stütze beide auf das Material. Mindestens einer der Gründe soll zeigen, wohin Kapital fließt oder wo es fehlt. Begründe, welcher Grund schwerer wiegt. Nenne zum Schluss einen Einwand und erkläre, warum man die Gründe deshalb anders gewichten könnte. Du darfst dazu eine Angabe aus dem Material erneut verwenden."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3c64cb67-d07c-5182-9cab-bd864c24056d",
+      "expectedStateVersion": 82,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 83
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 83,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3c64cb67-d07c-5182-9cab-bd864c24056d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "43acb850-7685-5e53-acf6-6675120120d1"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3c64cb67-d07c-5182-9cab-bd864c24056d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 143,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n1998 haben Kunden in Gartenforen erzählt, dass sie mehrmals bei Florinetz bestellt haben. Einige Leser haben daraus auf höhere Gewinne geschlossen und Aktien gekauft. Die höhere Nachfrage hat den Kurs nach oben getrieben. Im Herbst haben auch die Fachleute ihre Erwartung von 0,50 € auf 1 € erhöht. Zum Jahresende passt der Kurs: 1 € / 0,05 = 20 €.\nBeim Jahresbericht im Februar 1999 war das Wissen schon im Kurs. Er bestätigte nur, was erwartet wurde, also gab es kaum Grund zu kaufen oder zu verkaufen.\n\nEin höherer Kurs hilft, weil für denselben Betrag weniger neue Aktien nötig sind:\n- Ende 1997: 40 Mio. € / 10 € = **4 Mio. Aktien**\n- Ende 1998: 40 Mio. € / 20 € = **2 Mio. Aktien**\n\nDer Gewinn muss dann auf weniger zusätzliche Aktien verteilt werden, und die bisherigen Aktionäre geben weniger Anteile ab.\n\n**B.**\nNötiger Gewinn: 80 € · 0,05 = **4 € je Aktie**. Erwartet wird aber nur 1 €, der Wert ist also weiterhin 1 € / 0,05 = 20 €.\nDie Behauptung ist falsch: Der Kurs hat sich vervierfacht (20 € auf 80 €), der Wert nicht. Der Kurs ist viermal so hoch wie der Wert.\n\n1. Der Kurs steigt, und das macht andere aufmerksam, die auch dabei sein wollen. In der Umfrage nennen das 70 von 100 neuen Käufern als wichtigsten Grund, nur 12 die künftigen Gewinne.\n2. Durch ihre Käufe steigt die Nachfrage und damit der Kurs noch weiter. Das lockt wieder neue Käufer an, sodass sich der Anstieg selbst verstärkt (Blase).\n\n**C.**\n- Florinetz: (80 − 20) / 80 = **75 %**\n- Signalto: (60 − 15) / 60 = **75 %**\n\nBei Florinetz bleibt die Gewinnerwartung bei 1 €. Neues wird nicht bekannt. Der Kurs fällt von 80 € auf den Wert von 20 € zurück, die Übertreibung verschwindet also.\nBei Signalto sinkt die Erwartung von 3 € auf 0,75 €, also auch um 75 %, weil Kunden zum Handy wechseln. Der Wert fällt von 60 € auf 15 €. Der Kurs folgt einfach der neuen Information.\n\nDer Schluss des Journalisten ist so falsch. Ein Einbruch allein beweist nicht, dass der Kurs vorher zu hoch war. Signaltos 60 € passten Ende 1999 zu dem, was man damals wusste. Nur Florinetz war zu hoch, und das sieht man schon 1999 am Vergleich von Kurs (80 €) und Wert (20 €), ohne den Absturz abzuwarten.\n\n**D.**\n„Immer“ stimmt nicht: Ende 1999 kostete Florinetz 80 €, obwohl nach den öffentlichen Informationen nur 20 € passten.\n\n**Dafür:** Märkte sammeln verstreutes Wissen und lenken Geld dorthin, wo Erfolg erwartet wird. 1998 floss das Wissen der Kunden in den Kurs, und Florinetz hätte für 40 Mio. € nur noch halb so viele Aktien gebraucht. Das war, bevor die Fachleute alles bestätigt hatten bzw. bevor der Jahresbericht da war.\n\n**Dagegen:** In einer Blase wird Kapital falsch gelenkt. Florinetz bekam im Dezember 1999 80 Mio. € (1 Mio. Aktien zu 80 €) und baute vier Hallen, von denen drei leer blieben. Vennholt fand nicht einmal 30 Mio. € für die Prothesenfabrik, obwohl der Kurs zum erwarteten Gewinn passte.\n\n**Entscheidung:** Ich würde die Lenkung weitgehend den Märkten überlassen, aber mit Regeln zur Offenlegung und Warnungen. Der Grund dafür wiegt für mich schwerer, weil keine Behörde das Wissen so vieler Menschen hat und auch sie die künftigen Gewinne nicht kennt. Die Fehllenkung bei Florinetz ist schlimm, aber sie entstand in einer besonderen Übertreibung, und der Kurs wurde 2000 wieder korrigiert. Die Korrektur macht die leeren Hallen allerdings nicht rückgängig.\n\n**Einwand:** Bei Vennholt fehlt Geld für Prothesen, also für etwas, das Menschen dringend brauchen. Wenn solche Blasen häufig sind oder gerade wichtige Güter leer ausgehen, könnte man den Grund dagegen höher gewichten. Dann wäre mehr staatliches Eingreifen sinnvoll, zum Beispiel eine Förderung für solche Fabriken.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfungsaufgabe „Pflanzen aus dem Internet: Aktienkurse um das Jahr 2000“ ist damit aus meiner Sicht gemeistert und gespeichert. Bestanden hätte man ab 10 Punkten.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3/3 | Du erklärst den Weg vom Forenwissen über die Käufe in den Kurs und warum der Jahresbericht kaum noch etwas änderte. Du zeigst auch, wie der höhere Kurs die Kapitalbeschaffung erleichtert (4 bzw. 2 Mio. Aktien). |\n| **B** | 3/3 | Du widerlegst die Behauptung mit dem unveränderten Gewinn und Wert, nennst die nötigen 4 € und erklärst den sich selbst verstärkenden Anstieg mit Beleg aus der Umfrage. |\n| **C** | 3/3 | Beide Kurse fielen um 75 %. Du trennst sauber: Bei Signalto sank der Wert selbst, bei Florinetz verschwand eine Überbewertung. |\n| **D** | 3/3 | Du widerlegst „immer“, stützt beide Gründe auf das Material, gewichtest sie und begründest, wann man anders gewichten könnte. |\n\n**Vergleich mit der Musterlösung:** Inhaltlich liegst du nah daran. Sie zeigt auch, dass in D das Gegenurteil genauso gut vertretbar ist, wenn man es begründet.\n\n**Ein Tipp für künftige Urteile, ohne Punktabzug:** Du schreibst, die Fehllenkung sei in einer „besonderen Übertreibung“ entstanden. Dass solche Übertreibungen selten sind, lässt sich aus dem Material nicht ablesen. Stärker wäre es, das offen als Annahme zu kennzeichnen. Dein Satz, dass die Kurskorrektur die leeren Hallen nicht rückgängig macht, ist dagegen ein sehr guter Punkt.\n\nAls Nächstes ist **„Eine internationale Finanzkrise erklären“** vorgeschlagen. **Wollen wir damit weitermachen, oder möchtest du vorher noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "3c64cb67-d07c-5182-9cab-bd864c24056d",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3c64cb67-d07c-5182-9cab-bd864c24056d",
+      "expectedStateVersion": 83,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3c64cb67-d07c-5182-9cab-bd864c24056d",
+      "savedMastery": 1,
+      "stateVersion": 84,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "43acb850-7685-5e53-acf6-6675120120d1"
+       ],
+       "offered": 13
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.6,
+    "learner": 19.3
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 24,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine internationale Finanzkrise erklären\n\nDu hast eben an Florinetz gesehen, was eine Übertreibung am Aktienmarkt anrichten kann. Jetzt geht es darum, wie ein solcher Schaden **über Ländergrenzen wandert**.\n\n**Der Fall (erfundene Modellländer):**\n\n- In **Arvenien** haben Baufirmen auf Kredit viele Häuser gebaut. Dann fehlen die Käufer, die Firmen können nicht zurückzahlen, und die **Arvenbank** geht pleite.\n- Die **Birkenbank** in Belmark hat der Arvenbank 60 Mio. € geliehen und bekommt nichts zurück. Sie selbst leiht sich bei anderen Banken Geld, immer nur für wenige Tage.\n- Monate später kann eine **Fliesenfabrik im fernen Costara** nicht mehr zahlen. Sie hatte nie mit Arvenien zu tun, verkauft nur im Inland (in Kronen), hat aber **Schulden in Dollar**.\n\n**Wie könnte die Krise bis zur Fliesenfabrik gelangen?** Beschreib die Kette so, wie du sie dir vorstellst. Überleg dabei auch, was die anderen Banken und die Geldanleger jetzt befürchten könnten.\n\nEine erste Idee reicht, auch mit Lücken. Wenn du lieber zuerst eine Erklärung am Beispiel möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "43acb850-7685-5e53-acf6-6675120120d1",
+      "expectedStateVersion": 84,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 85
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 85,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43acb850-7685-5e53-acf6-6675120120d1",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "9ea7d847-7425-5157-a827-ee5f8c2e8c0a"
+       ],
+       "offered": 12
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43acb850-7685-5e53-acf6-6675120120d1",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.1
+   }
+  }
+ ]
+}

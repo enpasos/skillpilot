@@ -1,0 +1,896 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "f84a9320-e430-535e-ad53-777d07a352c6",
+ "label": "europe-and-global-competition",
+ "title": "Europa im weltweiten Wettbewerb",
+ "taskId": "18352a00-25e5-59a2-bdd5-49d3d33f9856",
+ "contentSha256": "sha256:e6759706d915e322dec823b23ea345f13a10b1df2bb608b769508bd26670d866",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "common-rules-despite-mistrust",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 216,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/manual/walk-manual-transcript-216.json",
+   "finalSha256": "sha256:534e017523b041d3995198eb533574cea9d50e12b6ec4ffbd3d612a44fcf60ac",
+   "sha256": "sha256:43411c6b20e67120ae139f6e7681421c0262d7488b4db6c82990a5f60815153c",
+   "bytes": 915301,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 65,
+   "firstGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 64
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+     "completed": true,
+     "turn": 71,
+     "conversation": 14,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 67,
+   "conversation": 13,
+   "stoppedAtGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 14,
+   "turn": 68,
+   "newLearningSession": true,
+   "resumedAtGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "18352a00-25e5-59a2-bdd5-49d3d33f9856",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a5282be4e60787a4ec941a106e7128977ec4d26a03a5370add5532c1e24e2e68",
+    "rubricRevision": "sha256:e7c99519c17caaa4827eedf10970ebddc953e7d6acaad800089476e8a01f2598",
+    "fingerprint": "sha256:9d3ba39588741830f704c572d4e6c3072cc6999831a25ffae6d654b3c9294136",
+    "passedAt": "2026-12-28T22:45:42.445012Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 73,
+   "taskCoverage": 1,
+   "handedInTurn": 74,
+   "evaluatedInTurn": 74,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 74,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 74,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a5282be4e60787a4ec941a106e7128977ec4d26a03a5370add5532c1e24e2e68",
+    "rubricRevision": "sha256:e7c99519c17caaa4827eedf10970ebddc953e7d6acaad800089476e8a01f2598",
+    "fingerprint": "sha256:9d3ba39588741830f704c572d4e6c3072cc6999831a25ffae6d654b3c9294136",
+    "passedAt": "2026-12-28T22:45:42.445012Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+   "toTitle": "Handelsmuster mit der Faktorproportionentheorie erklären",
+   "to": {
+    "block": "newer-theories-of-trade",
+    "unitId": "60c5f221-7d90-5f0a-bce0-26217dcdb734"
+   },
+   "turn": 75,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 64,
+   "goalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 73,
+   "goalId": "18352a00-25e5-59a2-bdd5-49d3d33f9856",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 75,
+   "goalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 17,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 13,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:42:58.465Z",
+   "endedAt": "2026-12-28T22:43:28.647Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 14,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:43:29.520Z",
+   "endedAt": "2026-12-28T22:46:00.751Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c": "Die EU als Antwort auf die Globalisierung beurteilen",
+  "18352a00-25e5-59a2-bdd5-49d3d33f9856": "Karvel und die günstigen Elektroautos",
+  "575c08d4-204f-5f78-8f2f-1994db6f19ee": "Handelsmuster mit der Faktorproportionentheorie erklären",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung",
+  "d933fe19-5bf7-52c7-9b73-0507fbbb095c": "Wege zum Abbau außenwirtschaftlicher Ungleichgewichte beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.688,
+  "learnerUsd": 0.131,
+  "totalUsd": 0.819
+ },
+ "startedAt": "2026-12-28T22:42:58.465Z",
+ "finishedAt": "2026-12-28T22:46:00.751Z",
+ "transcript": [
+  {
+   "index": 64,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die EU als Antwort auf die Globalisierung beurteilen**\n\nJetzt führst du zusammen, was du schon kannst (Zölle, Regionalförderung, finanziellen Ausgleich), und fragst: Was kann ein Staat allein, und was sollte die EU gemeinsam regeln?\n\n**Der Fall** (erfunden)\n\nIn der Region Tilva im Euroland Sorland bauen 10 000 Menschen Wärmepumpen. Eine Pumpe aus Tilva kostet 5 000 Euro. Ein neuer Anbieter aus Land K außerhalb der EU verlangt nur 4 000 Euro. In Tilva sind 4 000 Arbeitsplätze in Gefahr.\n\nSorlands Regierung sagt: **„Wir schützen Tilva selbst und erheben einen eigenen Zoll auf Pumpen aus Land K.“**\n\n**Deine erste Einschätzung:** Kann Sorland das, und was könnte es allein oder gemeinsam mit den anderen EU-Staaten tun, um Tilva zu helfen? Ein paar Stichpunkte genügen.\n\nWenn du lieber zuerst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 13,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die EU als Antwort auf die Globalisierung beurteilen\n\nDie Leitfrage lautet: **Wann hilft es einer Region, dass in der EU gemeinsam entschieden wird, und wann stößt das an Grenzen?**\n\n**Ein Fall dazu:** Tilva ist eine erfundene Region im Euroland Sorland. Dort bauen Betriebe Wärmepumpen, die 5.000 € kosten. Ein neuer Anbieter aus Land K außerhalb der EU verlangt nur 4.000 €. In Tilva sind 4.000 Arbeitsplätze in Gefahr.\n\nDrei Wege stehen zur Debatte:\n\n- **Zoll:** Einfuhren aus Land K werden verteuert.\n- **Regionalförderung:** Tilva bekommt Geld, etwa für Umschulungen und neue Branchen.\n- **Finanzieller Ausgleich:** Einkommen werden in der Krise gestützt.\n\n**Deine erste Einschätzung:** Die Regierung von Sorland sagt: „Wir schützen Tilva selbst und erheben einen eigenen Zoll.“ Geht das? Und was könnte Sorland ohne die anderen EU-Staaten tun, um den Menschen in Tilva zu helfen?\n\nEine grobe Idee genügt. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 13,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Einen eigenen Zoll kann Sorland nicht erheben, weil die EU eine Zollunion ist und über Außenzölle gemeinsam in Brüssel entschieden wird. Selbst helfen könnte Sorland vielleicht mit Umschulungen, Arbeitslosengeld oder Förderung für neue Betriebe, soweit das Geld reicht und die EU-Regeln zu Beihilfen das erlauben.",
+   "coach": [
+    "Deine Vermutung stimmt. Die gemeinsame Handelspolitik ist **ausschließlich Sache der EU** (Art. 3 AEUV), Sorland darf also keinen eigenen Zoll erheben. Das hätte auch praktisch wenig Sinn: Innerhalb der Zollunion gibt es keine Zölle, Ware aus Land K könnte also über ein Nachbarland nach Sorland kommen.\n\nGut ist auch, dass du zwei Grenzen für eigene Hilfen nennst: das **Geld** und das **EU-Beihilferecht**. Dass Sorland etwas *darf*, heißt noch nicht, dass es das auch durchhalten kann.\n\nProbier das jetzt an einem neuen Fall, bei dem du die Wege gegeneinander abwägst.\n\n### Fahrräder aus Eskam\n\nEskam ist eine erfundene Region im Euroland Talvia. Die Fahrradhersteller in Eskam verkaufen ihre Räder für je 800 €. Seit Kurzem verkauft Land R, das nicht zur EU gehört, ähnliche Räder für 600 €. Zwei Pläne liegen vor:\n\n- **Plan Zoll:** ein Zoll von 25 % auf Räder aus Land R.\n- **Plan Kurzarbeit:** Betriebe in Eskam kürzen vorübergehend die Arbeitszeit, statt Leute zu entlassen. Der Staat ersetzt 5.000 Beschäftigten einen Teil des fehlenden Lohns, je 600 € im Monat. Diese Zahlung heißt Kurzarbeitergeld. Bezahlen soll sie eine neue Abgabe auf alle Betriebe in Talvia.\n\nDas EU-Land Norrin baut keine Fahrräder. Es kauft jedes Jahr 200.000 Räder aus Land R. Im Modell wird der Zoll vollständig auf den bisherigen Käuferpreis aufgeschlagen. Norrin kauft gleich viele Räder wie bisher.\n\n**a)** Gib für beide Pläne an, ob die EU oder Talvia entscheidet. Berechne die Kosten der Kurzarbeit, wenn alle genannten Beschäftigten die Leistung zwölf Monate erhalten. Erkläre, warum Talvia dabei trotz eigener Zuständigkeit nicht völlig frei ist.\n\n**b)** Land R wird dauerhaft günstiger bleiben. Nenne für den Zoll der EU, die Regionalförderung und den finanziellen Ausgleich je eine Stärke und eine Grenze für Eskam. Begründe, welche zwei Wege du verbinden würdest.\n\n**c)** Talvias Ministerin sagt: „Der Zoll hilft unserer Region. Also nützt er jedem EU-Staat.“ Berechne, wie viel mehr Norrins Käufer im Jahr zahlen, und finde den Denkfehler. Dann rückwärts: Norrin lehnt den Zoll zuerst ab. Nach einer Änderung des Pakets stimmt es zu, obwohl der Zoll gleich hoch bleibt. Erschließe, was sich geändert haben kann.\n\n**d)** Soll künftig die EU über das Kurzarbeitergeld in allen Mitgliedstaaten entscheiden? Nenne den stärksten Grund dafür und den stärksten dagegen. Entscheide dann und begründe, was für dich schwerer wiegt.\n\nDu kannst alles auf einmal beantworten oder mit a) anfangen. Stichpunkte mit kurzer Begründung reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 13,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das Lernziel zur EU und Globalisierung ist noch offen, ich habe es nicht als gemeistert gespeichert.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Falls du dann in einem neuen Chat bist, sag kurz, dass du beim Fall „Fahrräder aus Eskam“ warst und was du davon schon gelöst hast.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.7
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 14,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die EU als Antwort auf die Globalisierung beurteilen\n\nDie Leitfrage dahinter: **Wann hilft es einem Staat, Entscheidungen an die EU abzugeben, und wann engt es ihn zu sehr ein?**\n\nEin Beispiel: In der erfundenen Region Tilva im Euroland Sorland bauen 10 000 Menschen Wärmepumpen für 5 000 Euro das Stück. Ein Anbieter von außerhalb der EU verlangt nur 4 000 Euro. 4 000 Arbeitsplätze sind in Gefahr.\n\n**Was meinst du: Was kann Sorland hier allein tun, und wofür braucht es die EU? Und warum?**\n\nEine erste Vermutung reicht. Du kannst auch sagen „Erklär es mir“, dann gehen wir Handelspolitik, Regionalförderung und finanziellen Ausgleich zuerst gemeinsam durch. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Allein kann Sorland wahrscheinlich die eigene Region unterstützen, etwa mit Umschulungen oder Geld für die Betriebe, aber bei Zöllen braucht es die EU, weil die Zollunion die Handelspolitik gemeinsam macht. Sonst käme die billige Ware einfach über ein anderes EU-Land herein, und bei Subventionen gibt es, glaube ich, auch EU-Regeln, die Sorland einschränken.",
+   "coach": [
+    "Deine Vermutung trifft den Kern, auch mit dem Umweg über ein anderes EU-Land. Eine Ergänzung: Sorland *dürfte* gar keinen eigenen Zoll erheben, selbst wenn er sich nicht umgehen ließe. Die gemeinsame Handelspolitik ist **ausschließliche Zuständigkeit** der EU (Art. 3 AEUV). Auch bei den Subventionen liegst du richtig: Das EU-Beihilferecht setzt staatlicher Hilfe für Betriebe Grenzen, lässt aber Ausnahmen zu.\n\nJetzt probier es an einem neuen Fall. Du kannst die Teile nacheinander bearbeiten.\n\n### Fahrräder aus Eskam\n\nEskam ist eine erfundene Region im Euroland Talvia. Die Fahrradhersteller in Eskam verkaufen ihre Räder für je 800 Euro. Seit Kurzem verkauft Land R, das nicht zur EU gehört, ähnliche Räder für 600 Euro. Zwei Pläne liegen vor:\n\n- **Plan Zoll:** ein Zoll von 25 % auf Räder aus Land R.\n- **Plan Kurzarbeit:** Betriebe in Eskam kürzen vorübergehend die Arbeitszeit, statt Leute zu entlassen. Der Staat ersetzt 5 000 Beschäftigten einen Teil des fehlenden Lohns, je 600 Euro im Monat. Diese Zahlung heißt Kurzarbeitergeld. Bezahlen soll sie eine neue Abgabe auf alle Betriebe in Talvia.\n\nDas EU-Land Norrin baut keine Fahrräder. Es kauft jedes Jahr 200 000 Räder aus Land R. Im Modell wird der Zoll vollständig auf den bisherigen Käuferpreis aufgeschlagen. Norrin kauft gleich viele Räder wie bisher.\n\n**a)** Gib für beide Pläne an, ob die EU oder Talvia entscheidet. Berechne die Kosten der Kurzarbeit, wenn alle genannten Beschäftigten die Leistung zwölf Monate erhalten. Erkläre, warum Talvia dabei trotz eigener Zuständigkeit nicht völlig frei ist.\n\n**b)** Land R wird dauerhaft günstiger bleiben. Nenne für den Zoll der EU, die Regionalförderung und den finanziellen Ausgleich je eine Stärke und eine Grenze für Eskam. Begründe, welche zwei Wege du verbinden würdest.\n\n**c)** Talvias Ministerin sagt: „Der Zoll hilft unserer Region. Also nützt er jedem EU-Staat.“ Berechne, wie viel mehr Norrins Käufer im Jahr zahlen, und finde den Denkfehler. Dann rückwärts: Norrin lehnt den Zoll zuerst ab. Nach einer Änderung des Pakets stimmt es zu, obwohl der Zoll gleich hoch bleibt. Erschließe, was sich geändert haben kann.\n\n**d)** Soll künftig die EU über das Kurzarbeitergeld in allen Mitgliedstaaten entscheiden? Nenne den stärksten Grund dafür und den stärksten dagegen. Entscheide dann und begründe, was für dich schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Plan Zoll:** Das entscheidet die EU, weil die Handelspolitik ihre ausschließliche Zuständigkeit ist.\n- **Plan Kurzarbeit:** Das entscheidet Talvia.\n- **Kosten:** 5 000 × 600 € = 3 Mio. € im Monat, mal 12 = **36 Mio. € im Jahr**.\n- **Nicht völlig frei:** Als Euroland muss Talvia die EU-Haushaltsregeln einhalten. Die Abgabe deckt zwar die Kosten, Einnahmen und Ausgaben zählen aber trotzdem zum Staatshaushalt. Und wenn die Hilfe nur bestimmten Betrieben oder Branchen zugutekäme, könnte das Beihilferecht greifen.\n\n**b)** Der Zoll macht aus 600 € einen Preis von 600 × 1,25 = 750 €. Das liegt immer noch unter den 800 € aus Eskam.\n\n| Weg | Stärke | Grenze |\n|---|---|---|\n| Zoll der EU | Der Preisabstand sinkt sofort von 200 € auf 50 €. | Er schließt die Lücke nicht, verteuert Räder für Käufer, und Land R könnte mit Gegenzöllen antworten. |\n| Regionalförderung | Eskam kann produktiver werden oder neue Branchen aufbauen. | Das dauert lange und der Erfolg ist unsicher. |\n| Finanzieller Ausgleich | Er hilft den Betroffenen schnell. | Er macht die Betriebe nicht wettbewerbsfähiger. |\n\nIch würde **Regionalförderung und Ausgleich** verbinden. Weil Land R dauerhaft günstiger bleibt, muss sich Eskam verändern, und der Ausgleich überbrückt die Zeit, bis die Förderung wirkt.\n\n**c)** Der Zoll beträgt 25 % von 600 € = 150 € je Rad. Mal 200 000 Räder sind das **30 Mio. € mehr im Jahr**.\n\nDer Denkfehler ist, vom Nutzen einer Region auf den Nutzen aller Staaten zu schließen. Norrin hat keine Fahrradhersteller, die geschützt werden, seine Käufer zahlen nur drauf. Die Zolleinnahmen fließen zum großen Teil in den EU-Haushalt und nicht direkt an die Käufer zurück.\n\nRückwärts: Wenn der Zoll gleich bleibt und Norrin trotzdem zustimmt, muss es an anderer Stelle etwas bekommen haben. Das kann mehr Fördergeld aus dem EU-Haushalt sein oder ein Zugeständnis bei einem anderen Thema, das Norrin wichtig ist (Paketlösung). Möglich wäre auch eine Befristung des Zolls.\n\n**d)**\n- **Stärkster Grund dafür:** In einer Krise könnten die Staaten das Risiko gemeinsam tragen. Auch ein Land mit knappen Kassen könnte dann Jobs halten, und Euroländer haben keine eigene Geldpolitik, um gegenzusteuern.\n- **Stärkster Grund dagegen:** Die Arbeitsmärkte, Löhne und Sozialsysteme sind sehr verschieden. Eine einheitliche Regel passt schlecht, und manche Länder würden dauerhaft für andere zahlen.\n\nIch entscheide mich **dagegen**. Für mich wiegt schwerer, dass die Staaten passend zu ihrem Arbeitsmarkt entscheiden können und die Verantwortung für die Kosten dort bleibt. Für schwere Krisen könnte die EU aber Kredite anbieten, ohne selbst über das Kurzarbeitergeld zu entscheiden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist eine starke Abgabe. Rechnungen und Zuordnungen stimmen.\n\n- **b)** Du hast gesehen, dass der Zoll die Lücke nicht schließt (750 € gegen 800 €), und deine Kombination mit dem dauerhaften Preisvorteil begründet.\n- **c)** Denkfehler und Paketlösung sind sauber erschlossen.\n- **d)** Du stellst zwei Gründe gegenüber und sagst, welcher schwerer wiegt. Der Vorschlag mit den EU-Krediten ist ein kluger Mittelweg.\n\nEine Sache fehlt noch, und zwar in **a)**. Du hast erklärt, welche **rechtlichen** Regeln Talvia binden. Ein Staat kann aber auch dann an Grenzen stoßen, wenn ihm keine Regel etwas verbietet.\n\n**Dazu eine letzte Aufgabe:**\nAngenommen, es gäbe für Talvia weder EU-Haushaltsregeln noch Beihilferecht. Die Krise dauert drei Jahre, und immer mehr Betriebe brauchen Kurzarbeit.\n\n**Könnte Talvia das Kurzarbeitergeld dann beliebig hoch und lange über die Abgabe auf alle Betriebe bezahlen?** Begründe mit dem, was dabei **wirtschaftlich** passieren kann, auch mit Blick darauf, dass Talvia Teil des Binnenmarkts und des Euroraums ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 12.8
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 14,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Nein, beliebig hoch und lange ginge das auch ohne EU-Regeln nicht.\n\n1. **Die Abgabe belastet alle Betriebe.** Wenn immer mehr Betriebe Kurzarbeit brauchen, steigen die Kosten. Gleichzeitig läuft es in der Krise auch bei den zahlenden Betrieben schlechter, also muss der Satz pro Betrieb steigen. Ein Rechenbeispiel: Bei 15 000 statt 5 000 Beschäftigten wären es 15 000 × 600 € × 12 = 108 Mio. € statt 36 Mio. € im Jahr, über drei Jahre 324 Mio. €.\n\n2. **Binnenmarkt:** Die höhere Abgabe macht Produkte aus Talvia teurer oder senkt die Gewinne. Konkurrenten aus anderen EU-Staaten dürfen ohne Zölle nach Talvia liefern. Betriebe aus Talvia verlieren also Aufträge, investieren weniger oder verlegen Standorte, und auch Kapital und Fachkräfte können abwandern. Dann gibt es weniger Zahler und vielleicht noch mehr Kurzarbeit, was sich selbst verstärkt.\n\n3. **Euroraum:** Talvia kann weder die eigene Währung abwerten, um wieder billiger zu werden, noch selbst die Zinsen senken oder Geld drucken. Wenn es die Lücke stattdessen mit Schulden schließt, können die Geldgeber an der Rückzahlung zweifeln und höhere Zinsen verlangen.\n\n4. **Dauer:** Wenn Land R dauerhaft billiger bleibt, hält langes Kurzarbeitergeld vielleicht Stellen fest, die keine Zukunft haben. Die Leute wechseln dann später oder gar nicht in produktivere Jobs.\n\n**Ergebnis:** Talvia darf in diesem Gedankenspiel zwar selbst entscheiden, ist aber wirtschaftlich trotzdem begrenzt. Eine befristete Hilfe in einer vorübergehenden Krise kann sinnvoll sein, als Dauerlösung für alle aber nicht.",
+   "coach": [
+    "Genau das hat noch gefehlt. **„Die EU als Antwort auf die Globalisierung beurteilen“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n- **Binnenmarkt und Euroraum:** Du erklärst, warum höhere Abgaben Betriebe, Kapital und Fachkräfte vertreiben können und warum Talvia weder abwerten noch selbst die Zinsen senken kann.\n- **Selbstverstärkung:** Weniger Zahler bei mehr Kurzarbeit ist der entscheidende Zusammenhang. Damit trennst du klar zwischen dem, was Talvia darf, und dem, was es durchhalten kann.\n- **Eine Präzisierung:** Dass die Abgabe Produkte verteuert, setzt voraus, dass die Betriebe die Kosten auf die Preise überwälzen können. Sonst sinken eben die Gewinne, wie du auch gesagt hast.\n\nAls Nächstes ist **1 Karteikarte** aus diesem Themenblock fällig. Danach kannst du die Abschlussaufgabe **„Karvel und die günstigen Elektroautos“** angehen, die du wie eine Klausur allein bearbeitest.\n\n**Wollen wir mit der Karteikarte weitermachen, oder hast du erst noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 6.2
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Karteikarte ist bereit: **„Lernkarten · Europa im weltweiten Wettbewerb“**, 1 Karte. Beantworte und bewerte sie direkt in der Kartenansicht, nicht hier im Chat.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es zur Abschlussaufgabe **„Karvel und die günstigen Elektroautos“**."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "f84a9320-e430-535e-ad53-777d07a352c6",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 48,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Karvel und die günstigen Elektroautos\n\nDas ist eine Prüfungsaufgabe wie eine Klausur, mit maximal **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Hinweise und Rückmeldung gibt es erst danach.\n\n---\n\nAlle Länder, Pläne und Zahlen sind erfunden. Ardan, Belmar und Cordin gehören zur EU und haben den Euro. Land P gehört nicht zur EU.\n\n**Die Lage.** In der Region Karvel in Ardan arbeiten heute 50 000 Menschen. Viele von ihnen bauen Elektroautos. Der Verkaufspreis beträgt 29 000 Euro je Stück. Nun verkauft Land P ähnliche Autos für 24 000 Euro. Auch Belmar baut Autos. Cordin ist ein kleines Land und baut keine.\n\n### Material 1: Drei Maßnahmen im Modell\n\nUntersucht wurden ein gemeinsamer Zoll der EU, eine Regionalförderung für eine Berufsschule und neue Branchen in Karvel und eine einmalige Zahlung im ersten Jahr aus einem gemeinsamen Topf an den Staat Ardan. Ardan bezahlt damit öffentliche Aufträge in Karvel. Manche Käufer würden für ein Auto aus Karvel bis zu 1 500 Euro mehr zahlen als für ein Auto aus Land P, weil sie es schneller reparieren lassen können. Jede Maßnahme wurde einzeln berechnet. In der Tabelle fehlen ihre Namen.\n\n| | Beschäftigte in Karvel nach einem Jahr | Beschäftigte in Karvel nach sechs Jahren | Preis eines Autos aus Land P in Euro |\n|---|---|---|---|\n| ohne Maßnahme | 40 000 | 30 000 | 24 000 |\n| Maßnahme X | 46 000 | 30 000 | 24 000 |\n| Maßnahme Y | 40 500 | 41 000 | 24 000 |\n| Maßnahme Z | 45 000 | 35 000 | 28 000 |\n\n### Material 2: Cordin und die gemeinsame Handelspolitik\n\nDie Tabelle vergleicht mit einem Zustand, in dem Cordin seine Handelspolitik allein macht und nichts davon gilt.\n\n| Folge für Cordin | Vorteil oder Nachteil in Millionen Euro im Jahr |\n|---|---|\n| Handelsabkommen der EU mit großen Ländern: zusätzlicher Gewinn der Maschinenbauer nach Abzug aller Kosten | +120 |\n| Zoll der EU auf Autos aus Land P: Belastung der Haushalte | −50 |\n| Gegenzoll von Land P: entgangener Gewinn der Lebensmittelbetriebe | −30 |\n\n### Material 3: Zwei Pakete\n\n- **Paket 1:** Die EU erhebt den Zoll auf Autos aus Land P. Dazu kommt eine gemeinsame Arbeitslosenkasse, in die alle Euroländer einzahlen. Sie zahlt Arbeitslosen in jedem Euroland 1 400 Euro im Monat. Die Regeln beschließen die Euroländer mit Mehrheit.\n- **Paket 2:** Es gibt keinen Zoll. Die EU fördert Karvel sechs Jahre lang mit insgesamt 1,5 Milliarden Euro, und unabhängige Prüfer kontrollieren die Projekte. Jedes Land regelt sein Arbeitslosengeld weiter selbst. Ardan bekommt dafür von den anderen Euroländern einen Kredit, den es zurückzahlen muss.\n\nDer durchschnittliche Nettolohn, also der Lohn nach Abzug von Steuern und Sozialabgaben, beträgt im Monat 2 800 Euro in Ardan, 3 500 Euro in Belmar und 1 750 Euro in Cordin.\n\n### Material 4: Auszug aus dem Vertrag über die Arbeitsweise der Europäischen Union (AEUV)\n\n- **Artikel 3 Absatz 1:** „Die Union hat ausschließliche Zuständigkeit in folgenden Bereichen: a) Zollunion, […] c) Währungspolitik für die Mitgliedstaaten, deren Währung der Euro ist, […] e) gemeinsame Handelspolitik.“\n- **Artikel 207 Absatz 1:** „Die gemeinsame Handelspolitik wird nach einheitlichen Grundsätzen gestaltet; dies gilt insbesondere für die Änderung von Zollsätzen, für den Abschluss von Zoll- und Handelsabkommen, die den Handel mit Waren und Dienstleistungen betreffen […].“\n\n---\n\n## Aufgaben\n\n**A.** Ardans Regierung will allein ein Abkommen mit Land P schließen: Ardan lässt Autos aus Land P immer zollfrei ins Land. Dafür baut ein Hersteller aus Land P ein Batteriewerk in Karvel. Prüfe mit Material 4, ob Ardan das allein darf. Nimm dann an: Die EU erhebt einen gemeinsamen Zoll auf Autos aus Land P. Ardan erhebt den EU-Zoll auf diese Autos nicht und gibt sie zum regulären Verkauf frei. Erkläre in einer Wirkungskette, welche Folge das für diesen Zoll in Belmar und Cordin hätte. Eine Unternehmerin schlägt außerdem vor: „Ardan soll seine Währung abwerten.“ Gib an, warum Ardan das nicht allein kann.\n\n**B.** Erschließe aus Material 1, welche Maßnahme X, Y und Z jeweils ist. Begründe jede Zuordnung mit den Daten und erkläre mit den Angaben im Material, warum die Maßnahme so wirkt. Ändert eine Maßnahme den Preis, erkläre auch, warum manche Käufer dann zu Autos aus Karvel wechseln, obwohl diese weiterhin mehr kosten. Berechne außerdem für jede Maßnahme, wie viele Beschäftigte es nach sechs Jahren mehr gibt als ohne Maßnahme.\n\n**C.** Cordin wurde beim Zoll überstimmt und muss ihn trotzdem anwenden. Eine Abgeordnete aus Cordin sagt: „Durch diesen Zoll verlieren wir. Das beweist: Wer Zuständigkeiten abgibt, verliert. Cordin sollte seine Handelspolitik wieder allein machen.“ Berechne mit Material 2, was der Zoll zusammen mit dem Gegenzoll für Cordin bedeutet und was die gemeinsame Handelspolitik insgesamt bedeutet. Beurteile damit, ob ihr Beweis trägt. Erkläre dabei, warum Cordin solche Abkommen allein schwerer aushandeln könnte. Erkläre zum Schluss an einem Beispiel, warum Kritik an der gemeinsamen Entscheidung trotz des Gesamtergebnisses berechtigt sein kann.\n\n**D.** Welches Paket sollen die EU-Staaten wählen? Vergleiche die Wirkung von Zoll und Förderung für Karvel und die Verteilung der Krisenkosten bei Kasse und Kredit. Nenne aus jedem Vergleich einen Grund, der für oder gegen deine Paketwahl spricht. Belege beide Gründe mit dem Material und erkläre, welcher schwerer wiegt. Nenne dann einen Bereich der Wirtschafts- oder Sozialpolitik für eine gemeinsame Entscheidung der EU oder der Euroländer und einen für eine Entscheidung jedes einzelnen Staates. Begründe beides mit je einem Satz. Nenne zuletzt eine Bedingung, unter der du das andere Paket wählen würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 18
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "18352a00-25e5-59a2-bdd5-49d3d33f9856",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 50
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 50,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "18352a00-25e5-59a2-bdd5-49d3d33f9856",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "18352a00-25e5-59a2-bdd5-49d3d33f9856",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 74,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Darf Ardan das allein?**\n\n- **Abkommen:** Nein. Die gemeinsame Handelspolitik ist ausschließliche Zuständigkeit der EU (Art. 3 Abs. 1 e AEUV). Art. 207 Abs. 1 nennt Zollsätze sowie Zoll- und Handelsabkommen über Waren ausdrücklich. Auch das versprochene Batteriewerk ändert daran nichts.\n- **Wirkungskette:** Ardan erhebt den Zoll nicht → Autos aus Land P kommen dort ohne Aufschlag herein und sind zum Verkauf frei → in der Zollunion und im Binnenmarkt können sie ohne weiteren Zoll weiterverkauft werden → sie gelangen über Ardan nach Belmar und Cordin → der Zoll wird dort umgangen. Belmars Autobauer sind kaum noch geschützt, Cordins Käufer zahlen weniger, und Zolleinnahmen gehen verloren.\n- **Abwerten:** Ardan hat den Euro und damit keine eigene Währung. Die Währungspolitik der Euroländer ist ausschließliche Zuständigkeit der EU (Art. 3 Abs. 1 c).\n\n**B. Zuordnung**\n\n- **X ist die einmalige Zahlung.** Die Beschäftigung liegt nach einem Jahr bei 46 000, nach sechs Jahren aber wieder bei 30 000 wie ohne Maßnahme. Öffentliche Aufträge schaffen sofort Nachfrage. Sind sie abgearbeitet, verpufft der Effekt, und am Preisnachteil hat sich nichts geändert.\n- **Y ist die Regionalförderung.** Anfangs bewirkt sie wenig (40 500), nach sechs Jahren sind es 41 000. Berufsschule und neue Branchen brauchen Zeit, schaffen dann aber Arbeit, die nicht vom Autopreis abhängt.\n- **Z ist der Zoll.** Nur hier steigt der Preis, von 24 000 auf 28 000 € (4 000 € Aufschlag, etwa 16,7 %). Der Abstand zu Karvel sinkt von 5 000 auf 1 000 €. Wer für die schnellere Reparatur mehr als 1 000 € (bis zu 1 500 €) zahlen würde, wechselt jetzt. Vorher reichte das bei 5 000 € Abstand nicht. Die Beschäftigung sinkt trotzdem, auf 45 000 und dann 35 000.\n\nMehr Beschäftigte nach sechs Jahren als ohne Maßnahme:\n- X: 30 000 − 30 000 = **0**\n- Y: 41 000 − 30 000 = **11 000**\n- Z: 35 000 − 30 000 = **5 000**\n\n**C. Cordin**\n\n- Zoll und Gegenzoll: −50 − 30 = **−80 Mio. € im Jahr**\n- Gemeinsame Handelspolitik insgesamt: +120 − 80 = **+40 Mio. € im Jahr**\n\nDer Beweis trägt nicht. Die Abgeordnete greift nur den nachteiligen Teil heraus und lässt die Abkommen weg. Insgesamt gewinnt Cordin in diesem Modell. Außerdem kann ein einzelner Fall nicht beweisen, dass jede Abgabe von Zuständigkeiten schadet.\n\nAllein könnte Cordin solche Abkommen schwerer aushandeln, weil es als kleines Land nur einen kleinen Markt anbietet. Große Länder haben dann wenig Grund, ihm Zugeständnisse zu machen. Die EU verhandelt mit dem Gewicht des ganzen Binnenmarkts.\n\nKritik kann trotzdem berechtigt sein, weil die +40 Mio. € ungleich verteilt sind: Die Maschinenbauer gewinnen 120 Mio. €, die Haushalte verlieren 50 und die Lebensmittelbetriebe 30. Sie werden nicht automatisch entschädigt. Cordin baut selbst keine Autos, hat also vom Schutz wenig und wurde überstimmt.\n\n**D. Paketwahl: Ich wähle Paket 2.**\n\n*Vergleich Zoll und Förderung:* Der Zoll hilft schneller (45 000 gegen 40 500 nach einem Jahr). Nach sechs Jahren liegt die Förderung aber vorn (41 000 gegen 35 000), und sie verteuert die Autos nicht.\n**Grund für Paket 2:** die 6 000 Stellen mehr auf längere Sicht. Das gilt, wenn die 1,5 Mrd. € so wirken wie die berechnete Förderung. Auch mit ihr bleiben es weniger als die heutigen 50 000.\n\n*Vergleich Kasse und Kredit:* Bei der Kasse tragen alle Euroländer die Krisenkosten mit. Beim Kredit bekommt Ardan zwar Geld, muss es aber zurückzahlen und trägt die Kosten am Ende selbst.\n**Grund gegen Paket 2:** Ardan bekommt Schulden in der Krise, und die Lasten werden nicht geteilt.\n\n*Abwägung:* Die Förderung wiegt für mich schwerer, weil sie das Problem selbst angeht, denn Karvel braucht auf Dauer neue Arbeit. Dazu kommt, dass die 1 400 € in der Kasse überall gleich sind, die Löhne aber nicht: Das sind 40 % des Nettolohns in Belmar, 50 % in Ardan und 80 % in Cordin. In Cordin lohnt sich die Arbeitssuche dann weniger, und die Mehrheit könnte Regeln beschließen, die ein Land nicht will.\n\n*Zuständigkeiten:*\n- **Gemeinsam:** die Regeln für staatliche Beihilfen, weil sich die Staaten im Binnenmarkt sonst mit Subventionen gegenseitig Betriebe abwerben könnten.\n- **Jeder Staat allein:** die Höhe des Arbeitslosengelds, weil sie zu den jeweiligen Löhnen und Lebenshaltungskosten passen sollte.\n\n*Bedingung für Paket 1:* Ich würde es wählen, wenn die Kasse statt 1 400 € einen Anteil vom bisherigen Nettolohn zahlt und Ardan den Kredit wegen seiner Schulden voraussichtlich nicht tragen könnte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (nötig waren 10). **„Karvel und die günstigen Elektroautos“ ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Alleingang | 3 / 3 | Verbot mit Art. 3 und 207 belegt, die Umgehung des Zolls als vollständige Kette erklärt und den Euro als Grund gegen die Abwertung genannt |\n| **B** Maßnahmen | 3 / 3 | Alle drei richtig zugeordnet, den Wechsel zu Karvel mit der Reparatur begründet; 0, 11 000 und 5 000 stimmen |\n| **C** Cordin | 3 / 3 | −80 und +40 Mio. € richtig, den Schluss der Abgeordneten widerlegt, Verhandlungsgewicht und ungleiche Verteilung erklärt |\n| **D** Pakete | 3 / 3 | Beide Vergleiche, klare Gewichtung, Zuständigkeiten begründet und eine Bedingung für Paket 1 genannt |\n\n**Zum Vergleich mit der Musterlösung**, ohne Punktabzug:\n- **Bei Y** wird die Musterlösung konkreter: Die Berufsschule bildet Fachkräfte aus, die neue Betriebe einstellen können. „Berufsschule und neue Branchen brauchen Zeit“ trifft das, diese Verbindung kannst du aber ausdrücklich nennen.\n- **Bei der Kasse** entlastet das gemeinsame Einzahlen Ardan nur dann, wenn es mehr Leistungen erhält, als es an Beiträgen zahlt. Diesen Vorbehalt solltest du in einer Klausur dazuschreiben.\n- **Bei D** ist auch Paket 1 vertretbar, etwa weil die schnelle Absicherung der Einkommen schwerer wiegt.\n\nAls Nächstes schlage ich **„Handelsmuster mit der Faktorproportionentheorie erklären“** vor.\n\n**Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "18352a00-25e5-59a2-bdd5-49d3d33f9856",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "18352a00-25e5-59a2-bdd5-49d3d33f9856",
+      "expectedStateVersion": 50,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "18352a00-25e5-59a2-bdd5-49d3d33f9856",
+      "savedMastery": 1,
+      "stateVersion": 51,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 22.9
+   }
+  },
+  {
+   "index": 75,
+   "conversation": 14,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Handelsmuster mit der Faktorproportionentheorie erklären\n\nBisher hast du Handel oft mit komparativen Kostenvorteilen begründet. Jetzt geht es einen Schritt tiefer: **Woher kommen diese Vorteile, wenn beide Länder dieselben Verfahren kennen?**\n\nAsira und Belmar sind zwei Modellländer. Beide können Taschen und Metallteile herstellen.\n\n| | Asira | Belmar |\n|---|---|---|\n| Erwerbspersonen | 30 Millionen | 5 Millionen |\n| Kapital (z. B. Maschinen) | 150 Mrd. € | 100 Mrd. € |\n\n| Bedarf je Stück | Arbeitsstunden | Maschinenstunden |\n|---|---|---|\n| Tasche | 4 | 1 |\n| Metallteil | 1 | 4 |\n\n**Was vermutest du: Welches Land exportiert die Taschen, und warum?** Achtung, Asira hat insgesamt *mehr* Kapital als Belmar.\n\nEine erste Idee reicht. Wenn dir das neu ist, schreib „Erklär es mir“, dann rechnen wir das Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+      "expectedStateVersion": 51,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 52
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 52,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d933fe19-5bf7-52c7-9b73-0507fbbb095c"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.1
+   }
+  }
+ ]
+}

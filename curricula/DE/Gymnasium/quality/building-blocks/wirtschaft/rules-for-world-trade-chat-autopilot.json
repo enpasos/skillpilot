@@ -1,0 +1,825 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "ca267777-f801-5638-9f3f-8936215386dd",
+ "label": "rules-for-world-trade",
+ "title": "Regeln für den Welthandel",
+ "taskId": "887683e0-07ce-5df7-997f-dacb097078e3",
+ "contentSha256": "sha256:fa3149286627fd3869f3e20c1508e5f2d20ee01a0cb3fa0ae1a15d149039f335",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 233,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-233.json",
+   "finalSha256": "sha256:fc54e97b1c65a4f7d8ad7ef3edbafbc61f27ec3b3625c4d70881a98d1526c01c",
+   "sha256": "sha256:64b0ef92de05777f6052ae213e68f9f18bda705f2fd3dcff74f395f85a8dfa5e",
+   "bytes": 919822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 45,
+   "firstGoalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+   "chosenBy": "backend",
+   "startedInTurn": 44
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+     "completed": true,
+     "turn": 47,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+     "completed": true,
+     "turn": 52,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 48,
+   "conversation": 9,
+   "stoppedAtGoalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 49,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "887683e0-07ce-5df7-997f-dacb097078e3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c8af82dae1e2d4aa2ccb52ef0fb9434814dcb6059c4b769c79388d78c1c7ece4",
+    "rubricRevision": "sha256:69a937df334c88ad4fd27523b3cabd50b8ff246f1cfc92187a0f959676df9287",
+    "fingerprint": "sha256:6cc175130724a99a8f6979a8414edcd3471b1cc2f0596875b1866c7576ac502a",
+    "passedAt": "2026-12-28T22:31:18.802157Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 53,
+   "taskCoverage": 1,
+   "handedInTurn": 54,
+   "evaluatedInTurn": 54,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 54,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 54,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:c8af82dae1e2d4aa2ccb52ef0fb9434814dcb6059c4b769c79388d78c1c7ece4",
+    "rubricRevision": "sha256:69a937df334c88ad4fd27523b3cabd50b8ff246f1cfc92187a0f959676df9287",
+    "fingerprint": "sha256:6cc175130724a99a8f6979a8414edcd3471b1cc2f0596875b1866c7576ac502a",
+    "passedAt": "2026-12-28T22:31:18.802157Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "54049ed4-9364-5564-a55a-3959193d9018",
+   "toTitle": "Einen Handelskonflikt analysieren",
+   "to": {
+    "block": "free-trade-or-protection",
+    "unitId": "21d65c3b-9a51-5f88-8d2a-15b3218285e1"
+   },
+   "turn": 54,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 44,
+   "goalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 47,
+   "goalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 52,
+   "goalId": "887683e0-07ce-5df7-997f-dacb097078e3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "54049ed4-9364-5564-a55a-3959193d9018",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:28:46.679Z",
+   "endedAt": "2026-12-28T22:29:33.724Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:29:34.447Z",
+   "endedAt": "2026-12-28T22:31:24.984Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "e7542590-40e7-5d06-99f3-f295be1f9e12": "Aufgaben internationaler Wirtschaftsinstitutionen unterscheiden",
+  "0509ae79-abb4-5e6b-8db2-521c1bccacf4": "Handelsabkommen bewerten",
+  "887683e0-07ce-5df7-997f-dacb097078e3": "Streit um Rindfleisch: Talland, Weidland und Heideland",
+  "54049ed4-9364-5564-a55a-3959193d9018": "Einen Handelskonflikt analysieren",
+  "ecfd4dd4-4b08-59f4-9841-159f68043259": "Modellland streitet über ausländische Fahrräder",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung"
+ },
+ "cost": {
+  "coachUsd": 0.5679,
+  "learnerUsd": 0.1487,
+  "totalUsd": 0.7166
+ },
+ "startedAt": "2026-12-28T22:28:46.679Z",
+ "finishedAt": "2026-12-28T22:31:24.984Z",
+ "transcript": [
+  {
+   "index": 44,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Linie und Diagramm**\n\n**Richtig ist Linie K.** Mit Zoll bleibt den Ausländern vom Käuferpreis 120 € weniger, die heimischen Anbieter bekommen den vollen Preis.\n- Bei 620 €: heimisch 54 + ausländisch (bei 500 € Erlös) 75 = 129\n- Bei 660 €: heimisch 62 + ausländisch (bei 540 € Erlös) 85 = 147\n\nLinie L ist falsch, weil sie auch das heimische Angebot um 120 € verschiebt (30 + 75 = 105).\n\n**Diagramm:**\n- x-Achse: Menge in Tausend Rädern, y-Achse: Preis je Rad in Euro\n- Nachfrage: Gerade durch (180 | 500) und (132 | 660)\n- Heimisches Angebot: Gerade durch (30 | 500) und (62 | 660)\n- Linie K: durch (129 | 620) und (147 | 660), Schnittpunkt mit der Nachfrage bei (138 | 640)\n- Erlös der Ausländer: waagerechte Linie bei 520 €\n- **Staatseinnahmen:** Rechteck zwischen den Mengen 58 und 138 und den Preisen 520 und 640 €\n\n**Ergebnis:** Käuferpreis **640 €**, Erlös der Ausländer **520 €**, gekauft **138.000**, heimisch **58.000**, eingeführt **80.000** Räder.\nProbe: 58 + 80 = 138.\n\n**B. Plan Vorschrift**\n\nDie Einfuhr ist Nachfrage minus heimisches Angebot. Bei 620 € sind das 144 − 54 = 90, also zahlen die Käufer **620 €**. Die Ausländer bieten 90.000 Räder bei einem Erlös von 560 € an. Die **Mehrkosten** sind also 620 − 560 = **60 €**.\n\nEin Zoll von 60 € hätte denselben Preis (620 €) und dieselben Mengen: 144.000 gekauft, 54.000 heimisch, 90.000 eingeführt. Der Unterschied ist, wohin das Geld fließt: Bei der Vorschrift geht es an die private Prüffirma, beim Zoll an den Staat. Er würde 90.000 · 60 = **5,4 Mio. €** einnehmen.\n\n**C. Behauptung des Ministers**\n\nDie Behauptung ist falsch.\n- **Aufteilung:** Die Käufer tragen 640 − 600 = **40 €**, die ausländischen Anbieter 600 − 520 = **80 €**.\n- **Reaktion:** Bei 20 € Preisänderung (ab 600 €) ändert sich der Einfuhrbedarf um 10.000 Räder (10 %), das ausländische Angebot nur um 5.000 (5 %).\n- **Erklärung:** Modellland kann also stärker ausweichen als die Ausländer und trägt deshalb weniger. Bei 40 € mehr sinkt der Einfuhrbedarf um 20.000, und bei 80 € weniger Erlös sinkt das Angebot auch um 20.000. So passt beides zusammen.\n- **Verlierer im Inland:** die Fahrradkäufer, denn sie zahlen 40 € mehr, auch für heimische Räder.\n- **Rechenfehler:** Der Minister rechnet mit den 100.000 Rädern vom Freihandel. Mit Zoll werden nur noch 80.000 eingeführt. Die Einnahmen sind 80.000 · 120 = **9,6 Mio. €**, nicht 12 Mio.\n\n**D. Gewinner, Verlierer, Urteil**\n\n- **Käufer verlieren** (640 statt 600 €, 138.000 statt 150.000 Räder).\n- **Heimische Hersteller gewinnen** (höherer Preis, 58.000 statt 50.000 Räder).\n- **Staat gewinnt** 9,6 Mio. €.\n- **Fabriken:** 1.000 → 1.160 Stellen, also +160\n- **Läden:** 750 → 690 Stellen, also −60\n- Zusammen **+100 Stellen**\n\n**Abwägung:** Für den Zoll spricht, dass 160 Fabrikstellen in einer Region mit wenig anderer Arbeit entstehen. Dagegen spricht, was in der Rechnung der Abgeordneten fehlt: Die Käufer zahlen allein für die noch gekauften Räder 138.000 · 40 = 5,52 Mio. € mehr. Familien mit kleinem Einkommen kaufen ebenso viele Räder wie reiche, die Verteuerung trifft sie also im Verhältnis zum Einkommen härter.\n\n**Entscheidung: Beim Freihandel bleiben.** Die Mehrbelastung der Käufer wiegt für mich schwerer. Auf 100 zusätzliche Stellen kommen rund 55.000 € Mehrkosten je Stelle und Jahr, und 12.000 Räder werden gar nicht mehr gekauft. Außerdem droht der Gegenzoll, der die Käsehersteller treffen würde. Zwar sind die Zolleinnahmen (9,6 Mio.) höher als die Mehrkosten der Käufer, aber es ist offen, ob das Geld den Familien zugutekommt. Der Region würde ich lieber direkt helfen.\n\nDas ist meine vollständige Abgabe. Die Zeichnung habe ich nur auf Papier und lade kein Foto hoch, die Beschreibung steht bei A.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Die Prüfung „Modellland streitet über ausländische Fahrräder“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Diagramm | 3 / 3 | Linie K mit der Tabelle begründet und Linie L widerlegt. Preis 640 €, Erlös 520 €, Mengen 138.000, 58.000 und 80.000 sowie das Einnahmen-Rechteck stimmen. |\n| **B** Vorschrift | 3 / 3 | 620 € und 60 € Mehrkosten richtig erschlossen. Gleiche Wirkung wie ein Zoll, aber anderer Geldempfänger, und 5,4 Mio. € berechnet. |\n| **C** Minister | 3 / 3 | Aufteilung 40 € zu 80 € aus den unterschiedlichen Mengenreaktionen erklärt, Verlierer genannt und den Rechenfehler mit 9,6 Mio. € korrigiert. |\n| **D** Urteil | 3 / 3 | Alle Wirkungen richtig, +160 und −60 Stellen, beide Seiten belegt abgewogen und klar entschieden. |\n\n**Zur Zeichnung:** Dein Blatt habe ich nicht gesehen. Bewertet habe ich deine Beschreibung, mit der sich das Diagramm nachzeichnen lässt. Ob die Zeichnung selbst sauber ist, kann ich nicht beurteilen.\n\n**Vergleich mit der Musterlösung**\n- **A bis C:** Deine Ergebnisse und Begründungen decken sich mit ihr.\n- **D:** Die Musterlösung entscheidet sich beispielhaft für den Zoll, weil eine Stelle in dieser Region ein ganzes Einkommen sichert. Sie nennt ausdrücklich auch den Freihandel als ebenso möglich, mit Gründen wie deinen.\n\n**Ein Feinschliff, ohne Abzug:** Deine „rund 55.000 € je Stelle“ zeigen, was die Käufer pro zusätzlicher Stelle mehr zahlen. Das sind aber nicht die Kosten für Modellland insgesamt, denn ein Teil des Geldes kommt bei den heimischen Herstellern und beim Staat an. Du hast die Staatseinnahmen selbst angesprochen, und genau dieser Unterschied lohnt sich in einem Urteil.\n\nAls Nächstes käme **„Aufgaben internationaler Wirtschaftsinstitutionen unterscheiden“**, also WTO, IWF, Weltbank und UN.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ecfd4dd4-4b08-59f4-9841-159f68043259",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ecfd4dd4-4b08-59f4-9841-159f68043259",
+      "expectedStateVersion": 23,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ecfd4dd4-4b08-59f4-9841-159f68043259",
+      "savedMastery": 1,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 23,
+    "learner": 22.1
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Aufgaben internationaler Wirtschaftsinstitutionen unterscheiden\n\nEs geht darum, wer bei welchem Problem helfen kann (WTO, IWF, Weltbank oder UN) und wo die Hilfe jeweils endet. Wenn dir das noch neu ist, erkläre ich es dir zuerst an einem Beispiel. Sonst kannst du direkt loslegen.\n\n## Vier Meldungen aus Holmland\n\nHolmland und Brookland sind erfundene Länder und Mitglieder der WTO. In der Zeitung stehen vier Meldungen.\n\n- **Meldung Möbel:** Brookland verlangt beim Verkauf im Laden auf Möbel aus Holmland 12 % Steuer. Für gleichartige heimische Möbel sind es 5 %.\n- **Meldung Strom:** Holmland bekommt einen Kredit über viele Jahre, um arme Dörfer an das Stromnetz anzuschließen.\n- **Meldung Plastik:** Viele Staaten beschließen das gemeinsame Ziel, den Plastikmüll im Meer zu halbieren.\n- **Meldung Treibstoff:** Holmland hat kaum noch fremdes Geld und kann Treibstoff aus dem Ausland bald nicht mehr bezahlen. Es bekommt einen Kredit und muss dafür seine Staatsausgaben kürzen.\n\n**a)** Ordne jeder Meldung die Institution zu, die am besten passt: WTO, IWF, Weltbank oder UN. Nenne das Merkmal, an dem du sie erkennst.\n\n**b)** Welchen Verstoß gegen einen WTO-Grundsatz belegt die Meldung über die Möbel? Begründe deine Antwort. Welche Angabe fehlt, um den anderen Grundsatz zu prüfen? Nenne dann die ersten beiden Schritte, mit denen Holmland den Streit klären kann.\n\n**c)** Jemand sagt: „IWF und Weltbank machen dasselbe. Beide leihen Ländern Geld.“ Finde den Denkfehler mit zwei Meldungen.\n\n**d)** Jetzt rückwärts: Nach fünf Jahren ist der Plastikmüll kaum weniger geworden, obwohl das Ziel noch gilt. Erschließe eine mögliche Ursache, die mit den Grenzen der zuständigen Institution zu tun hat. Vergleiche diese Grenze mit der Grenze der WTO.\n\nAntworte in deinen eigenen Worten, Stichpunkte mit Begründung reichen. Falls du an diesem Lernziel schon einmal gearbeitet hast, sag mir kurz, was du bereits gelöst hast. Dann stelle ich dir eine passende neue Aufgabe."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 24,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "54049ed4-9364-5564-a55a-3959193d9018"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n- Möbel: **WTO**. Es geht um Handel und darum, dass ausländische Waren benachteiligt werden.\n- Strom: **Weltbank**. Ein langfristiger Kredit für ein Entwicklungsprojekt gegen Armut.\n- Plastik: **UN**. Viele Staaten einigen sich auf ein gemeinsames globales Ziel.\n- Treibstoff: **IWF**. Holmland hat eine akute Zahlungskrise mit dem Ausland und bekommt einen Kredit mit Auflagen.\n\n**b) Möbel**\n- Verstoß gegen die **Inländerbehandlung**: Die Möbel sind gleichartig und schon im Land, werden aber mit 12 % statt 5 % besteuert. Das sind 7 Prozentpunkte mehr, nur weil sie aus Holmland kommen.\n- Für die **Meistbegünstigung** fehlt die Angabe, wie Brookland Möbel aus anderen Ländern behandelt. Wenn die z. B. nur 5 % zahlen, wäre auch dieser Grundsatz verletzt.\n- Schritte: 1. Holmland beantragt bei der WTO **Konsultationen** mit Brookland. 2. Wenn das nichts bringt, beantragt es ein **Panel**, das den Fall prüft.\n\n**c) Denkfehler**\nBeide verleihen Geld, aber für verschiedene Zwecke. Beim Treibstoff (IWF) geht es darum, eine akute Krise zu überbrücken, damit das Land wieder im Ausland zahlen kann. Beim Stromnetz (Weltbank) geht es um langfristige Entwicklung. Das gleiche Mittel heißt also nicht, dass es die gleiche Aufgabe ist.\n\n**d) Plastik**\n- Mögliche Ursache: Das UN-Ziel ist nicht verbindlich durchsetzbar. Jeder Staat muss es selbst umsetzen, und wer nichts tut, bekommt keine Strafe. Manche Staaten scheuen wahrscheinlich die Kosten und hoffen, dass die anderen handeln.\n- Vergleich WTO: Dort gibt es verbindliche Regeln und eine Streitschlichtung, und der Kläger darf notfalls Gegenzölle verhängen. Aber die WTO ist nur für Handel zuständig, wird erst bei einer Klage eines Mitglieds tätig und kann selbst nichts erzwingen. Soweit ich weiß, ist außerdem die Berufungsinstanz seit einigen Jahren blockiert.",
+   "coach": [
+    "Das ist sehr stark, alle vier Teile stimmen.\n\n- **a)** Alle vier Zuordnungen passen, jeweils mit dem entscheidenden Merkmal.\n- **b)** Verstoß, fehlende Angabe und die ersten beiden Schritte sind richtig.\n- **c)** Du trennst sauber nach dem Zweck: eine Krise überbrücken oder langfristig entwickeln.\n- **d)** Der Vergleich trifft den Kern, und auch dein Hinweis zur Berufungsinstanz stimmt (Stand Ende 2026).\n\nEine Präzisierung zu d): Gegenzölle darf der Kläger nicht schon nach einem Verstoß verhängen. Erst wenn der andere Staat eine endgültige Entscheidung nicht befolgt, kann die WTO sie erlauben.\n\nZum Lernziel gehören auch die **Grenzen** aller vier Institutionen. Für UN und WTO hast du sie gezeigt, für die anderen beiden noch nicht ganz. Dazu eine letzte Aufgabe:\n\n**Holmland zwei Jahre später:** Das Land hat beide Kredite bekommen, den für den Treibstoff und den für das Stromnetz. Ein Minister sagt: „Damit sind unsere Probleme gelöst. IWF und Weltbank haben das jetzt in der Hand.“\n\nWidersprich ihm. Nenne für **IWF** und **Weltbank** je eine Grenze ihrer Hilfe und beschreibe jeweils, was in Holmland trotz des Kredits schiefgehen könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 9
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Der Minister macht es sich zu einfach. Ein Kredit ist nur eine Hilfe, umsetzen und zurückzahlen muss Holmland selbst.\n\n**IWF**\n- **Grenze:** Der Kredit überbrückt die Zahlungskrise nur vorübergehend. Er beseitigt nicht automatisch die Ursachen, und der IWF kann nicht selbst in Holmland regieren.\n- **Was schiefgehen kann:** Wenn Holmland weiter viel mehr aus dem Ausland kauft, als es dorthin verkauft, oder der Treibstoff noch teurer wird, ist das fremde Geld bald wieder knapp. Außerdem können die Ausgabenkürzungen arme Leute hart treffen, z. B. wenn Zuschüsse gestrichen werden. Dann gibt es vielleicht Proteste, und die Regierung hält die Auflagen nicht ein.\n\n**Weltbank**\n- **Grenze:** Sie finanziert und berät ein bestimmtes Projekt, aber bauen, betreiben und warten muss das Land. Das Stromprojekt löst auch nicht die anderen wirtschaftlichen Probleme.\n- **Was schiefgehen kann:** Geld versickert durch Korruption oder der Bau verzögert sich. Oder die Leitungen liegen zwar, aber niemand repariert sie, oder die armen Familien können sich den Strom nicht leisten.\n\n**Kurz geprüft:** Beide Kredite müssen auch zurückgezahlt werden. Holmland hat also zusätzliche Schulden, und die Probleme sind nicht einfach „bei IWF und Weltbank“.",
+   "coach": [
+    "**„Aufgaben internationaler Wirtschaftsinstitutionen unterscheiden“ ist aus meiner Sicht gemeistert und gespeichert.** 🎉\n\nDu hast auch die fehlenden Grenzen klar gezeigt:\n\n- **IWF:** Der Kredit hilft nur vorübergehend und beseitigt die Ursachen nicht von selbst. Dein Hinweis, dass harte Kürzungen Proteste auslösen und die Auflagen gefährden können, war besonders gut.\n- **Weltbank:** Der Erfolg hängt davon ab, ob das Land baut, betreibt und wartet. Auch dass arme Familien sich den Strom vielleicht nicht leisten können, ist ein wichtiger Punkt.\n\nAls Nächstes steht **1 fällige Lernkarte** aus dieser Einheit an, danach geht es mit dem Thema **„Handelsabkommen bewerten“** weiter. Wollen wir weitermachen, oder hast du noch Fragen zu den Institutionen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "e7542590-40e7-5d06-99f3-f295be1f9e12",
+      "savedMastery": 1,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel zu den internationalen Institutionen ist gespeichert.\n\nWenn du ein anderes Mal weitermachst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn die jetzige Lernsitzung gilt nur 24 Stunden. Bis bald! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Heute ist **1 Lernkarte** aus dieser Einheit fällig. Übe sie bitte im Kartenfenster und schreib mir danach „weiter“, dann machen wir mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "54049ed4-9364-5564-a55a-3959193d9018"
+       ],
+       "offered": 16
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "economics-q3",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 25,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Handelsabkommen bewerten\n\nAm Ende sollst du ein Abkommen zwischen zwei Ländern an den Regeln der Welthandelsorganisation (WTO) messen und selbst begründet urteilen können. Dazu ein Fall mit erfundenen Ländern, alle drei in der WTO:\n\nNordau kauft Fahrräder im Ausland, und zwar dort, wo sie am wenigsten kosten.\n\n| Rad aus | Preis ohne Zoll | Zoll heute |\n|---|---|---|\n| Südau | 420 Euro | 10 % |\n| Ostau | 400 Euro | 10 % |\n\nBeide Räder sind gleich gut. Nun wollen **Nordau und Südau** die Zölle untereinander abschaffen. Für Ostau bleibt alles wie bisher.\n\n**Was meinst du: Soll Nordau unterschreiben?** Überleg, wer dabei gewinnt und wer verliert. Eine erste Vermutung genügt.\n\nWenn dir das Thema neu ist, sag „erklär es mir“, dann gehen wir den Fall Schritt für Schritt durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "54049ed4-9364-5564-a55a-3959193d9018"
+       ],
+       "offered": 16
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.1,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Nordau sollte eher nicht einfach unterschreiben. Die Käufer bekommen zwar das Rad aus Südau für 420 statt 440 Euro (Ostau mit Zoll), aber Nordau verliert die Zolleinnahmen und kauft beim teureren Anbieter, und Ostau verliert seine Aufträge.",
+   "coach": [
+    "Gute Vermutung, und du hast sie an Gewinnern und Verlierern begründet.\n\n- Die Käufer sparen 440 − 420 = **20 Euro** je Rad.\n- Der Staat verliert **40 Euro** Zoll je Rad, also mehr, als die Käufer sparen.\n- Ostau verliert Aufträge, obwohl es ohne Zoll billiger ist. Das heißt **Handelsumlenkung**.\n\nFür ein Gesamturteil über das Abkommen reicht das eine Rad aber noch nicht. Zwei Dinge fehlen.\n\n**1. Erlaubt die WTO das überhaupt?** Eigentlich müsste Nordau nach der Meistbegünstigung die Zollfreiheit auch Ostau geben. Artikel XXIV des GATT (WTO-Vertrag über den Warenhandel) erlaubt aber Freihandelszonen als Ausnahme. Im Modell gibt es drei Prüfpunkte:\n1. Die Partner schaffen die Zölle für im Wesentlichen ihren gesamten Handel mit Waren aus den Partnerländern ab.\n2. Gegenüber Dritten erhöhen sie keine Zölle und verschärfen keine anderen Handelsregeln.\n3. Sie unterrichten die WTO unverzüglich und legen die Angaben zur Prüfung vor.\n\n**2. Wie bewertet man es?** Nach **Nutzen** (z. B. billigere Waren, mehr Absatz für eigene Firmen), **Standards** (Mindestregeln für Umwelt oder Arbeit: Wer kontrolliert sie, was folgt bei Verstößen?) und **Folgen für Dritte**.\n\n---\n\n**Jetzt du: Jacken für Lindland**\n\nLindland, Torland und Uferland sind erfundene Länder und Mitglieder der WTO. Lindland kauft Jacken im Ausland. Alle Jacken sind gleich gut, und die Händler kaufen dort, wo es am billigsten ist. Ohne Zoll kostet eine Jacke aus Torland 50 Euro und eine aus Uferland 48 Euro. Lindland verlangt auf beide 25 % Zoll.\n\nLindland und Torland planen ein Abkommen:\n- Für fast den gesamten Handel zwischen den Partnern mit Waren aus ihren Ländern fallen die Zölle weg, auch für Jacken.\n- Lindland erhöht den Zoll auf Jacken aus Uferland auf 30 %. Sonst ändern beide Partner gegenüber Dritten weder Zölle noch andere Handelsregeln.\n- Die Partner unterrichten die WTO unverzüglich und legen die Angaben zur Prüfung vor.\n- In Torlands Nähereien darf niemand mehr als 48 Stunden pro Woche arbeiten. Unabhängige Fachleute kontrollieren das. Verstößt eine Näherei dagegen, gilt für ihre Jacken wieder der Zoll.\n\n**a)** Wende die drei Prüfpunkte des Modells zu Artikel XXIV GATT an. Bei welchem Punkt scheitert der Plan, und was muss Lindland ändern?\n\n**b)** Lindland streicht die Zollerhöhung. Für Uferland bleibt es bei 25 %. Berechne die Preise beider Jacken vor und nach dem Beginn des Abkommens. Gib an, wo Lindland vorher und nachher kauft, wie viel ein Käufer je Jacke spart und wie viel Zoll der Staat je Jacke verliert.\n\n**c)** Eine Händlerin sagt: „Nach dem Abkommen kaufen wir in Torland. Also stellt Torland die Jacken am billigsten her.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: In einem Gutachten steht: „Lindland soll das Abkommen schließen, denn Jacken werden billiger, und die Arbeitszeit wird gut geschützt.“ Welches Kriterium fehlt in diesem Urteil? Ergänze einen Grund dazu und entscheide dann selbst."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n1. Zölle für fast den gesamten Handel zwischen den Partnern weg: erfüllt. Ich verstehe \"fast den gesamten\" als \"im Wesentlichen den gesamten\".\n2. Keine höheren Zölle gegenüber Dritten: **nicht erfüllt**, weil Lindland den Zoll für Uferland von 25 % auf 30 % erhöht.\n3. WTO unverzüglich unterrichten: erfüllt.\n\nDer Plan scheitert also an Punkt 2. Lindland muss die Erhöhung streichen und bei höchstens 25 % bleiben.\n\n**b)**\n\n| Jacke aus | vorher | nachher |\n|---|---|---|\n| Torland | 50 × 1,25 = 62,50 € | 50 € |\n| Uferland | 48 × 1,25 = 60 € | 60 € |\n\nVorher kauft Lindland in Uferland (60 €), nachher in Torland (50 €).\nDer Käufer spart 60 − 50 = **10 €** je Jacke. Der Staat verliert 48 × 0,25 = **12 €** Zoll je Jacke.\nProbe: 12 − 10 = 2 €. Das ist genau der Unterschied zwischen 50 € und 48 €, Lindland zahlt also insgesamt 2 € mehr je Jacke.\n\n**c)** Die Händlerin verwechselt den Preis an der Kasse mit den Kosten der Herstellung. Ohne Zoll ist Uferland mit 48 € billiger als Torland mit 50 €. Torland gewinnt nur, weil seine Jacken keinen Zoll mehr zahlen und die aus Uferland schon. Das ist Handelsumlenkung.\n\n**d)** Es fehlen die **Folgen für Dritte**. Uferland verliert die Aufträge für Jacken, obwohl es billiger anbietet, und dort können dadurch Arbeitsplätze wegfallen.\n\nMein Urteil: Ich würde das Abkommen so, nur auf die Jacken gesehen, eher **nicht** schließen. Die Käufer sparen zwar 10 €, aber der Staat verliert 12 €, und Uferland wird benachteiligt. Für den Arbeitsschutz spricht, dass er kontrolliert wird und Verstöße Folgen haben. Er begrenzt aber nur die Arbeitszeit und hilft nur den Beschäftigten in Torland. Anders könnte ich urteilen, wenn Lindlands Firmen durch das Abkommen bei anderen Waren viel mehr in Torland verkaufen. Dazu steht im Fall aber nichts.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **„Handelsabkommen bewerten“ ist damit aus meiner Sicht gemeistert und gespeichert.**\n\n- **a)** Du hast den Verstoß beim zweiten Prüfpunkt gefunden und die passende Änderung genannt.\n- **b)** Preise, Lieferantenwechsel, Ersparnis und Zollverlust stimmen. Deine Probe zeigt, dass Lindland insgesamt 2 € je Jacke schlechter dasteht.\n- **c)** Du hast den Preis mit Zoll sauber von den Kosten ohne Zoll getrennt und die Handelsumlenkung erklärt.\n- **d)** Du hast die Folgen für Uferland ergänzt und dein Urteil abgewogen. Besonders stark: Du nennst die Grenzen des Arbeitsschutzes und sagst, unter welcher Bedingung du anders urteilen würdest.\n\nAls Nächstes käme die Prüfungsaufgabe **„Streit um Rindfleisch: Talland, Weidland und Heideland“** (12 Punkte). Du bearbeitest sie allein, ohne Hinweise, und gibst einmal vollständig ab.\n\n**Wollen wir damit weitermachen, oder hast du erst noch Fragen zu den Handelsabkommen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0509ae79-abb4-5e6b-8db2-521c1bccacf4",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "887683e0-07ce-5df7-997f-dacb097078e3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "887683e0-07ce-5df7-997f-dacb097078e3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 10
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Streit um Rindfleisch: Talland, Weidland und Heideland\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie einmal vollständig ab.\n\n---\n\n*Alle Länder und Zahlen sind erfundene Modelldaten.*\n\n### Der Streit\nTalland, Weidland und Heideland sind Mitglieder der WTO. Zwischen den drei Ländern besteht kein Handelsabkommen. Für die beanstandeten Maßnahmen gilt keine WTO-Ausnahme. Vor einem Jahr hat Talland den Zoll auf Rindfleisch aus Weidland von 10 % auf 30 % erhöht. Für gleichartiges Rindfleisch aus Heideland blieb er bei 10 %. Derzeit bezieht Talland seine Rindfleischeinfuhren aus Heideland. Weidland hat bei der WTO drei Beschwerden eingereicht:\n- **Beschwerde Zollsatz:** Rindfleisch aus Weidland wird höher verzollt als Rindfleisch aus Heideland.\n- **Beschwerde Zollpflicht:** Auf eingeführtes Rindfleisch verlangt Talland Zoll, auf heimisches nicht.\n- **Beschwerde Theke:** Läden in Talland dürfen eingeführtes Rindfleisch nur an einer eigenen Theke verkaufen, gleichartiges heimisches dagegen an jeder Theke.\n\nDas Panel gab Weidland bei zwei der drei Beschwerden recht. Talland hat Berufung eingelegt. Das Berufungsgremium der WTO ist unbesetzt. Ein Ersatzverfahren haben die beiden Länder nicht vereinbart.\n\n### Weidlands Sorgen\n- **Dollar:** Seit dem Zollstreit nimmt Weidland kaum noch Dollar ein. Der Vorrat reicht nur noch sechs Wochen, um Medikamente und Treibstoff aus dem Ausland zu bezahlen.\n- **Kühlhäuser:** In den nächsten zehn Jahren sollen in armen Regionen Kühlhäuser und Straßen entstehen.\n- **Antibiotika:** Möglichst viele Staaten sollen sich das gemeinsame Ziel setzen, in Ställen weniger Antibiotika zu verwenden.\n\nWeidlands Finanzministerin plant: „Wir beantragen einen Kredit beim IWF. Das ganze Geld stecken wir in die Kühlhäuser und Straßen. Davon hat Weidland auf Dauer mehr als von bezahlten Rechnungen. Einen weiteren Kredit brauchen wir nicht.“\n\n### Der Entwurf für ein Abkommen\n- Talland schafft den Zoll auf Rindfleisch aus Weidland ab. Weidland schafft den Zoll auf Maschinen aus Talland ab. Diese beiden Waren machen zusammen 35 % des Handels zwischen den beiden Ländern aus. Für alle anderen Waren bleiben die Zölle.\n- Gegenüber Dritten lassen beide Länder ihre Zölle und sonstigen Handelsregeln unverändert. Für Rindfleisch aus Heideland bleibt der Zoll also bei 10 %.\n- Die Partner unterrichten die WTO unverzüglich und legen die Angaben zur Prüfung vor.\n- Wer Rindfleisch aus Weidland liefert, muss erstmals nachweisen, dass die Tiere keine Antibiotika für schnelleres Wachstum bekommen haben. Von je 50 Höfen wird einer im Jahr besucht. Bei einem Verstoß folgen nur Gespräche.\n\n### Preise\nEin Kilogramm Rindfleisch kostet ohne Zoll 4,80 Euro aus Weidland und 5,00 Euro aus Heideland. Mit dem Abkommen kommen für Rindfleisch aus Weidland 0,10 Euro je Kilogramm für die Nachweise dazu. Die Qualität ist gleich, und die Händler in Talland kaufen dort, wo es für sie am billigsten ist. Von dem Rindfleisch, das Heideland ausführt, gehen zurzeit 60 % nach Talland.\n\n### GATT: Zusammenfassung für den Fall\n- **Artikel I:** Ein Zollvorteil für Waren aus einem Land muss grundsätzlich auch für gleichartige Waren aus allen WTO-Mitgliedern gelten.\n- **Artikel III:** Eingeführte Waren dürfen bei Inlandssteuern und Inlandsvorschriften nicht schlechter behandelt werden als gleichartige heimische Waren.\n- **Artikel XXIV:** Für die Ausnahme zugunsten einer Freihandelszone betrachtet das Modell drei Prüfpunkte. Die Partner schaffen die Zölle für im Wesentlichen ihren gesamten gegenseitigen Handel mit Waren aus den Partnerländern ab. Gegenüber Dritten erhöhen sie keine Zölle und verschärfen keine anderen Handelsregeln. Sie unterrichten die WTO unverzüglich und legen die Angaben zur Prüfung vor.\n\n---\n\n### Aufgaben\n\n**A.** Beurteile den Plan der Finanzministerin. Gib dazu an, welche Institution für die Sorge Dollar und welche für die Sorge Kühlhäuser zuständig ist. Begründe beides mit der Art des Problems. Was geschieht nach sechs Wochen, wenn alle geliehenen Dollar für die Bauvorhaben gebunden sind und kein weiteres fremdes Geld verfügbar wird? Wer kann beim Antibiotikaziel wie helfen, und wo endet diese Hilfe?\n\n**B.** Weidlands Handelsminister sagt: „Wir haben vor dem Panel gewonnen. Jetzt senkt die WTO den Zoll. Wenn Talland sich weigert, zwingt sie es dazu.“ Erschließe zuerst, bei welchen beiden Beschwerden das Panel Weidland recht gab. Nenne zu jeder den Namen des verletzten Grundsatzes. Beurteile dann die Aussage des Ministers in zwei Schritten: Erkläre, warum der Streit noch nicht endgültig entschieden ist. Erkläre danach, was die WTO nach einer endgültigen Entscheidung gegen Talland tun könnte und was nicht.\n\n**C.** Über den Entwurf wird gestritten. Heidelands Vertreterin sagt: „Ein Zollvorteil für nur ein Land ist nach den WTO-Regeln immer verboten.“ Tallands Vertreter sagt: „Handelsabkommen sind nach den WTO-Regeln immer erlaubt.“ Beurteile beide Aussagen mit der Zusammenfassung zum GATT. Wende dazu die drei Prüfpunkte des Modells zu Artikel XXIV auf den Entwurf an. Nenne eine Änderung, die den festgestellten Zollkonflikt löst.\n\n**D.** Soll Talland das Abkommen schließen? Ob die WTO-Regeln es erlauben, spielt in diesem Teil keine Rolle. Berechne zuerst, was ein Kilogramm Rindfleisch aus Weidland und eines aus Heideland die Händler heute und mit dem Abkommen kostet. Entscheide dann. Nenne je einen Grund zum Nutzen, zu den Standards und zu den Folgen für Dritte. Stütze jeden Grund auf das Material. Mindestens ein Grund muss gegen deine Entscheidung sprechen. Begründe, welcher Grund für dich am schwersten wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "887683e0-07ce-5df7-997f-dacb097078e3",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Plan der Finanzministerin**\n- **Dollar:** Zuständig ist der **IWF** (Internationaler Währungsfonds). Das ist ein kurzfristiges Zahlungsbilanzproblem: Es fehlen Devisen, um lebenswichtige Einfuhren zu bezahlen.\n- **Kühlhäuser und Straßen:** Zuständig ist die **Weltbank**. Das ist langfristige Entwicklung und Armutsbekämpfung über zehn Jahre.\n- **Urteil:** Der Plan ist falsch. Sind alle Dollar in den Bauten gebunden, kann Weidland nach sechs Wochen keine Medikamente und keinen Treibstoff mehr im Ausland kaufen. Es kommt zu Versorgungsengpässen, Transporte fallen aus und auch die Bauarbeiten können stocken. Weidland sollte den IWF-Kredit für die Devisenlücke nutzen und für die Bauten einen eigenen Kredit bei der Weltbank beantragen.\n- **Antibiotika:** Helfen können die Vereinten Nationen, vor allem die Weltgesundheitsorganisation (WHO), zusammen mit der Welternährungsorganisation (FAO). Sie können Staaten an einen Tisch bringen, Daten und Empfehlungen liefern und ein gemeinsames Ziel vorbereiten. Die Hilfe endet dort, wo ein Staat nicht mitmachen will: Sie können ihn nicht zwingen, und umsetzen müssen die Staaten selbst.\n\n**B. Aussage des Handelsministers**\n- **Zollsatz:** Recht für Weidland. Verletzt ist die **Meistbegünstigung** (Art. I), weil gleichartiges Fleisch aus Heideland nur 10 % zahlt, das aus Weidland 30 %.\n- **Theke:** Recht für Weidland. Verletzt ist die **Inländerbehandlung** (Art. III), weil eingeführtes Fleisch durch eine Verkaufsvorschrift schlechter gestellt wird.\n- **Zollpflicht:** Kein Verstoß. Ein Zoll trifft an der Grenze naturgemäß nur eingeführte Waren und ist grundsätzlich erlaubt.\n- **Noch nicht endgültig:** Talland hat Berufung eingelegt, aber das Berufungsgremium ist unbesetzt, und es gibt kein Ersatzverfahren. Die Berufung kann nicht entschieden werden, also wird der Bericht des Panels nicht verbindlich.\n- **Nach einer endgültigen Entscheidung:** Die WTO kann Talland auffordern, die Regeln einzuhalten. Tut Talland das nicht, kann sie Weidland Gegenmaßnahmen erlauben, z. B. höhere Zölle auf Waren aus Talland (oder beide einigen sich auf eine Entschädigung). Die WTO kann aber **nicht selbst den Zoll senken** und Talland auch nicht mit eigener Gewalt zwingen. Der Minister hat also unrecht.\n\n**C. Die beiden Aussagen**\n- **Heideland (\"immer verboten\"):** Falsch. Art. I gilt nur grundsätzlich, Art. XXIV erlaubt Freihandelszonen als Ausnahme.\n- **Talland (\"immer erlaubt\"):** Auch falsch, die Ausnahme gilt nur unter Bedingungen.\n\nPrüfung des Entwurfs:\n1. Im Wesentlichen der gesamte Handel zollfrei: **nicht erfüllt**, es sind nur 35 %.\n2. Keine höheren Zölle oder schärferen Regeln gegenüber Dritten: erfüllt. Heideland bleibt bei 10 %, und der Antibiotika-Nachweis gilt nur für Fleisch aus Weidland.\n3. WTO unterrichten: erfüllt.\n\nDie Ausnahme greift also nicht, und 0 % nur für Weidland verstößt gegen die Meistbegünstigung. **Änderung:** Beide Länder schaffen die Zölle für im Wesentlichen ihren gesamten Handel miteinander ab.\n\n**D. Soll Talland abschließen?**\n\n| je kg | heute | mit Abkommen |\n|---|---|---|\n| Weidland | 4,80 × 1,30 = 6,24 € | 4,80 + 0,10 = 4,90 € |\n| Heideland | 5,00 × 1,10 = 5,50 € | 5,50 € |\n\nHeute kaufen die Händler in Heideland, mit dem Abkommen in Weidland.\n\n**Entscheidung: Ja, Talland soll abschließen.**\n- **Nutzen (dafür):** Die Händler sparen 5,50 − 4,90 = 0,60 € je kg. Der Staat verliert 0,50 € Zoll, unterm Strich bleibt ein Vorteil von 0,10 €. Weidland ist auch ohne Zoll und mit Nachweiskosten billiger (4,90 € gegen 5,00 €). Außerdem fällt Weidlands Zoll auf Maschinen aus Talland weg.\n- **Standards (dagegen):** Der Nachweis ist neu, aber schwach. Nur 1 von 50 Höfen, also 2 %, wird im Jahr besucht, und bei Verstößen gibt es nur Gespräche.\n- **Folgen für Dritte (dagegen):** Heideland verliert voraussichtlich seine Lieferungen nach Talland, und dorthin gehen 60 % seiner Rindfleischausfuhr.\n\n**Am schwersten** wiegt für mich der Nutzen: Anders als in einem Fall mit reiner Handelsumlenkung wandert der Auftrag hier zum günstigeren Hersteller, und Talland gewinnt auch nach Abzug des Zollverlusts. Der Schaden für Heideland ist groß, entsteht aber, weil sein Fleisch teurer ist. Die Kontrollen sollte man trotzdem verschärfen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Stark: **12 von 12 Punkten, bestanden.** Die Prüfungsaufgabe ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3 / 3 | IWF für die Devisenlücke, Weltbank für den Aufbau, die Folge nach sechs Wochen klar benannt. Beim Antibiotikaziel hast du Hilfe und Grenze gezeigt. |\n| **B** | 3 / 3 | Beide Beschwerden mit dem richtigen Grundsatz. Du hast erklärt, warum der Streit offen ist und dass die WTO Gegenmaßnahmen erlauben, aber den Zoll nicht selbst senken kann. |\n| **C** | 3 / 3 | Beide „immer“-Aussagen widerlegt, alle drei Prüfpunkte angewendet, das Scheitern an den 35 % erkannt und eine passende Änderung genannt. |\n| **D** | 3 / 3 | Preise richtig, klare Entscheidung, je ein Grund zu Nutzen, Standards und Dritten, davon zwei dagegen, und eine Gewichtung. |\n\n**Zum Vergleich mit der Musterlösung**\n- **C:** Sie nennt noch einen zweiten Weg: Die Partner geben die Zollvorteile für Rindfleisch und Maschinen **allen WTO-Mitgliedern**. Dann braucht es dafür keine Ausnahme.\n- **D:** Auch ein „Nein“ lässt sich gut begründen, etwa mit den schwachen Kontrollen. Günstigeres Fleisch bekäme Talland nämlich auch ohne Abkommen, wenn es für Weidland wieder 10 % Zoll verlangt: 4,80 × 1,10 = 5,28 € statt 5,50 € aus Heideland. Dein Nutzenargument hängt also zum Teil daran, dass der erhöhte Zoll wegfällt. Dagegen spricht wiederum, dass Tallands Maschinenbauer dann auf den zollfreien Zugang verzichten müssten.\n\nAls Nächstes käme das Thema **„Einen Handelskonflikt analysieren“**: warum sich Zollstreits hochschaukeln und was eine Einigung möglich macht.\n\n**Wollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "887683e0-07ce-5df7-997f-dacb097078e3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "887683e0-07ce-5df7-997f-dacb097078e3",
+      "expectedStateVersion": 27,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "887683e0-07ce-5df7-997f-dacb097078e3",
+      "savedMastery": 1,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "54049ed4-9364-5564-a55a-3959193d9018",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "54049ed4-9364-5564-a55a-3959193d9018",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 17.5,
+    "learner": 23.6
+   }
+  }
+ ]
+}

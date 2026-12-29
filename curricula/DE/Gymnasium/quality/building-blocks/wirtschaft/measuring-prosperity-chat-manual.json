@@ -1,0 +1,1018 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "a5d36d07-cabd-5be8-9442-7f13b514761d",
+ "label": "measuring-prosperity",
+ "title": "Wohlstand messen",
+ "taskId": "c9758fee-c686-5748-9c58-0cce21154b4a",
+ "contentSha256": "sha256:4555dca027e4dc14a65d9c15596482b50cc8576f740b510e9d232d307de0be93",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:99d03aa4aedb56bbeecc6828dcc38f0a4d635608029d2fa9bd2d8908b9f5164f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 15,
+  "sequence": [
+   "when-everyone-spends-less",
+   "gross-domestic-product",
+   "measuring-prosperity",
+   "checking-figures-and-headlines",
+   "costs-borne-by-others",
+   "goods-that-benefit-everyone",
+   "when-anyone-can-use-a-resource",
+   "when-one-side-knows-more",
+   "when-firms-join-forces",
+   "choosing-the-right-rules",
+   "production-and-the-environment",
+   "routes-to-a-sustainable-economy",
+   "prices-and-rules-in-environmental-policy"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 190,
+  "conversations": 29,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e2/manual/walk-manual-transcript-190.json",
+   "finalSha256": "sha256:95406be0b914050c874dfbe8febace8689fbe3350dc81fc05d01034d4fdc723c",
+   "sha256": "sha256:8315fd821764d2dc0ae9b89b68dfc176e91fdc5d63d787bc9d89055c72e0ec3e",
+   "bytes": 662389,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 28,
+   "firstGoalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 27
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+     "completed": true,
+     "turn": 30,
+     "conversation": 5,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1d38aa8d-c667-5edf-85c1-4111999f03d4",
+     "completed": true,
+     "turn": 36,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 33,
+   "conversation": 5,
+   "stoppedAtGoalId": "1d38aa8d-c667-5edf-85c1-4111999f03d4",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 34,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1d38aa8d-c667-5edf-85c1-4111999f03d4",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c9758fee-c686-5748-9c58-0cce21154b4a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1b2b09bf95c599fd5206b8f9166b96fa56056d30da0c0f3a068742177c6b6a70",
+    "rubricRevision": "sha256:1615649895c674f13059f2f3db165b76ea0bf20b862ae16aa02c61474f8354f5",
+    "fingerprint": "sha256:2f28ffb2e890b308cea9a0a54e5ba7b8cbd7fc721f5b9b66fb02fcf2b470f425",
+    "passedAt": "2026-12-28T21:41:49.103327Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 37,
+   "taskCoverage": 1,
+   "handedInTurn": 38,
+   "evaluatedInTurn": 38,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 38,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 38,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1b2b09bf95c599fd5206b8f9166b96fa56056d30da0c0f3a068742177c6b6a70",
+    "rubricRevision": "sha256:1615649895c674f13059f2f3db165b76ea0bf20b862ae16aa02c61474f8354f5",
+    "fingerprint": "sha256:2f28ffb2e890b308cea9a0a54e5ba7b8cbd7fc721f5b9b66fb02fcf2b470f425",
+    "passedAt": "2026-12-28T21:41:49.103327Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+   "toTitle": "Wirtschafts-, Sozial- und Umweltstatistiken auswerten",
+   "to": {
+    "block": "checking-figures-and-headlines",
+    "unitId": "220c6838-af1c-551c-9fa8-236352f7baef"
+   },
+   "turn": 39,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 27,
+   "goalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 32,
+   "goalId": "1d38aa8d-c667-5edf-85c1-4111999f03d4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 37,
+   "goalId": "c9758fee-c686-5748-9c58-0cce21154b4a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 11,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 39,
+   "goalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:39:26.037Z",
+   "endedAt": "2026-12-28T21:40:24.465Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:40:25.110Z",
+   "endedAt": "2026-12-28T21:42:10.059Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "5262a0ba-0ede-5f47-a6a2-4778d24fc95a": "Wohlstandsindikatoren vergleichen",
+  "1d38aa8d-c667-5edf-85c1-4111999f03d4": "Vorstellungen von Lebensqualität vergleichen",
+  "c9758fee-c686-5748-9c58-0cce21154b4a": "Arvia und Belmar: zwei Länder kaufen weniger",
+  "26ebbe6e-6512-520d-80a4-2e7e80f29f72": "Wirtschafts-, Sozial- und Umweltstatistiken auswerten",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik",
+  "d76af11e-7fb3-5e81-a622-9f3642efedaf": "Eine wirtschaftliche Untersuchungsfrage präzisieren"
+ },
+ "cost": {
+  "coachUsd": 0.6155,
+  "learnerUsd": 0.101,
+  "totalUsd": 0.7165
+ },
+ "startedAt": "2026-12-28T21:39:26.037Z",
+ "finishedAt": "2026-12-28T21:42:10.059Z",
+ "transcript": [
+  {
+   "index": 27,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wohlstandsindikatoren vergleichen\n\nBeim Nationaleinkommen ging es darum, was die Einwohner verdienen. Jetzt fragst du weiter: **Wie gut geht es den Menschen damit?**\n\n| Kennzahl (2025, Stand Ende 2026) | Deutschland | Costa Rica | USA |\n|---|---|---|---|\n| BIP je Einwohner (internationale Dollar) | ca. 76 400 | ca. 33 800 | ca. 90 000 |\n| HDI (Index der menschlichen Entwicklung, 0 bis 1; höher ist besser) | 0,963 | 0,838 | 0,940 |\n| Fossiler CO₂-Ausstoß je Einwohner (Tonnen) | ca. 6,9 | ca. 1,9 | ca. 13,8 |\n\n*Quellen: Weltbank (BIP), UNDP Human Development Report 2026 (HDI), EDGAR 2026 der Europäischen Kommission (CO₂).*\n\n**Was meinst du: In welchem dieser Länder geht es den Menschen am besten, und warum kann man darüber unterschiedlich urteilen?**\n\nEine erste Einschätzung reicht. Wenn du lieber erst eine Erklärung zu den drei Kennzahlen möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+      "expectedStateVersion": 24,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 25
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "26ebbe6e-6512-520d-80a4-2e7e80f29f72"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wohlstandsindikatoren vergleichen\n\n**In welchem Land geht es den Menschen am besten: in Deutschland, in Costa Rica oder in den USA?** Die Werte gelten für 2025 (Stand Ende 2026).\n\n| Kennzahl | Deutschland | Costa Rica | USA |\n|---|---|---|---|\n| BIP je Einwohner (internationale Dollar) | ca. 76 400 | ca. 33 800 | ca. 90 000 |\n| HDI (0 bis 1, mehr ist besser) | 0,963 | 0,838 | 0,940 |\n| Fossiler CO₂-Ausstoß je Einwohner (Tonnen) | ca. 6,9 | ca. 1,9 | ca. 13,8 |\n\nQuellen: [Weltbank](https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD) (BIP), [UNDP, Human Development Report 2026](https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf) (HDI), [EDGAR 2026](https://edgar.jrc.ec.europa.eu/report_2026?vis=co2pop) (CO₂)\n\n- **BIP je Einwohner:** der Wert der Produktion im Inland je Person. Internationale Dollar gleichen Preisunterschiede zwischen den Ländern aus.\n- **HDI (Index der menschlichen Entwicklung):** fasst Gesundheit, Bildung und Einkommen in einer Zahl zusammen.\n- **CO₂ je Einwohner:** ein Umweltindikator. Hier ist weniger besser.\n\n**Deine erste Einschätzung:** Welches Land liegt bei jeder der drei Kennzahlen vorn? Und warum können die drei zu verschiedenen Urteilen darüber führen, wo es den Menschen am besten geht?\n\nSchreib einfach, was du denkst, es muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 25,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "26ebbe6e-6512-520d-80a4-2e7e80f29f72"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Vorne liegen beim BIP je Einwohner die USA (ca. 90 000), beim HDI Deutschland (0,963) und beim CO₂ Costa Rica (1,9 t, weil weniger besser ist). Die Urteile unterscheiden sich, weil jede Kennzahl etwas anderes misst: das BIP nur die Produktion, der HDI auch Gesundheit und Bildung und der CO₂-Wert die Umweltbelastung, sodass es darauf ankommt, was man unter „gut gehen“ versteht.",
+   "coach": [
+    "Richtig, alle drei Spitzenreiter stimmen. Auch dein Kerngedanke passt: Jede Kennzahl misst etwas anderes, deshalb hängt das Urteil davon ab, was man unter „gut gehen“ versteht. Ergänzend: Im HDI zählt neben Gesundheit und Bildung auch das Einkommen.\n\nJetzt wendest du das auf einen neuen Fall an, diesmal **im Zeitvergleich**.\n\n### Talland im Zeitvergleich\n\nTalland ist ein Modellland. Alle Angaben sind erfundene Modelldaten.\n\n| Kennzahl | Jahr 1 | Jahr 10 |\n|---|---|---|\n| reales BIP in Milliarden Euro | 240 | 288 |\n| Einwohner in Millionen | 8 | 9 |\n| HDI | 0,840 | 0,832 |\n| CO₂ je Einwohner in Tonnen | 8 | 6 |\n\n**a)** Berechne das reale BIP je Einwohner für beide Jahre und seine Veränderung in Prozent. Deute das Ergebnis in einem Satz.\n\n**b)** Gib für jede der drei Kennzahlen an, ob sie für eine Verbesserung oder eine Verschlechterung spricht: reales BIP je Einwohner, HDI und CO₂ je Einwohner. Erkläre, warum die Urteile verschieden ausfallen.\n\n**c)** Jetzt rückwärts: Auch das Einkommen je Einwohner, das im HDI zählt, ist in Talland gestiegen. Trotzdem ist der HDI gesunken. Erschließe, in welchen Bereichen des HDI die Ursache liegen kann. Nenne zu jedem Bereich ein Beispiel.\n\n**d)** Jemand sagt: „Das reale BIP ist um 20 % gestiegen. Also kann sich jeder Mensch in Talland 20 % mehr leisten.“ Finde zwei Denkfehler."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 30,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Jahr 1: 240 Mrd. € / 8 Mio. = 30 000 € je Einwohner\n- Jahr 10: 288 Mrd. € / 9 Mio. = 32 000 € je Einwohner\n- Veränderung: (32 000 − 30 000) / 30 000 ≈ +6,7 %\n- Probe: Das BIP ist um 20 % gestiegen, die Bevölkerung um 12,5 %, und 1,2 / 1,125 ≈ 1,067. Passt.\n\nDeutung: Je Kopf wird real etwa 6,7 % mehr produziert, also deutlich weniger als die 20 % beim gesamten BIP.\n\n**b)**\n- Reales BIP je Einwohner: 30 000 → 32 000 €, Verbesserung\n- HDI: 0,840 → 0,832, Verschlechterung\n- CO₂ je Einwohner: 8 → 6 t, Verbesserung (weniger ist besser)\n\nDie Urteile sind verschieden, weil jede Kennzahl etwas anderes misst: die Produktion je Kopf, die menschliche Entwicklung (Gesundheit, Bildung, Einkommen) und die Umweltbelastung. Diese Bereiche können sich unterschiedlich entwickeln.\n\n**c)** Wenn das Einkommen gestiegen und der HDI trotzdem gesunken ist, muss sich Gesundheit oder Bildung (oder beides) verschlechtert haben.\n- Gesundheit: Die Lebenserwartung sinkt, zum Beispiel durch eine Epidemie oder eine schlechtere medizinische Versorgung.\n- Bildung: Die Schuljahre gehen zurück, zum Beispiel weil mehr Jugendliche die Schule früh abbrechen.\n\n**d)**\n1. Die Bevölkerung ist auch gewachsen. Je Einwohner sind es nur etwa 6,7 % mehr, nicht 20 %.\n2. Das ist nur ein Durchschnitt und sagt nichts über die Verteilung. Manche können viel mehr bekommen haben, andere gleich viel oder sogar weniger.\n\nAußerdem ist das BIP nicht dasselbe wie das Einkommen, das die Haushalte wirklich ausgeben können.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig.** Nach meiner Einschätzung beherrschst du das Lernziel „Wohlstandsindikatoren vergleichen“, und es ist gespeichert.\n\n- **Rechnung:** 30 000 € und 32 000 € je Einwohner, also rund +6,7 %. Deine Probe mit 1,2 / 1,125 ist eine gute Kontrolle.\n- **Urteile:** Du hast alle drei Richtungen richtig gedeutet, auch dass beim CO₂ weniger besser ist.\n- **Rückschluss beim HDI:** Die Ursache muss bei Gesundheit oder Bildung liegen, und deine Beispiele passen.\n- **Denkfehler:** Bevölkerungswachstum und Verteilung treffen es. Dein Zusatz, dass das BIP nicht das verfügbare Einkommen der Haushalte ist, ist ebenfalls richtig.\n\nIn dieser Einheit ist **1 Lernkarte fällig**. Die würde ich zuerst wiederholen, danach käme „Vorstellungen von Lebensqualität vergleichen“.\n\nIst es für dich okay, so weiterzumachen, oder möchtest du noch bei Fragen zum Wohlstandsvergleich bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+      "expectedStateVersion": 25,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5262a0ba-0ede-5f47-a6a2-4778d24fc95a",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1d38aa8d-c667-5edf-85c1-4111999f03d4"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 31,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Los geht's mit deiner fälligen Lernkarte. Beantworte und bewerte sie direkt in der Kartenansicht, nicht hier im Chat. Wenn du fertig bist, schreib „weiter“, dann geht es mit „Vorstellungen von Lebensqualität vergleichen“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-e2",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 26,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 32,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vorstellungen von Lebensqualität vergleichen\n\nEben hast du gesehen, dass Kennzahlen zu verschiedenen Urteilen führen. Jetzt geht es darum, welche **Vorstellung vom guten Leben** hinter einer Kennzahl steckt.\n\n**Ein Streit im Modellland:** Soll ein gesetzlicher Feiertag wegfallen?\n\n- **Frau Duarte**, Ökonomin, ist dafür. Sie denkt an materiellen Wohlstand: Mit einem zusätzlichen Arbeitstag, so erwartet sie, stellen die Betriebe mehr her.\n- **Herr Wendt** aus einem Nachbarschaftsverein ist dagegen. Er denkt an gemeinsame Zeit: Am Feiertag haben die meisten zugleich frei, Familien und Vereine können sich treffen.\n\nBeide sagen: „Mir geht es um die Lebensqualität.“\n\n**Deine erste Idee:** Mit welcher Kennzahl würdest du prüfen, ob das Leben im Sinn von Frau Duarte besser wird, und mit welcher im Sinn von Herrn Wendt? Und was übersieht jede der beiden Kennzahlen?\n\nEin erster Versuch reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1d38aa8d-c667-5edf-85c1-4111999f03d4"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1d38aa8d-c667-5edf-85c1-4111999f03d4",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 28
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d38aa8d-c667-5edf-85c1-4111999f03d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "26ebbe6e-6512-520d-80a4-2e7e80f29f72"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d38aa8d-c667-5edf-85c1-4111999f03d4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. „Wohlstandsindikatoren vergleichen“ hast du heute abgeschlossen und gespeichert. Den Feiertagsstreit zur Lebensqualität kannst du ein anderes Mal angehen.\n\nWenn du weitermachst, starte am besten über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/) neu, denn eine Lernsitzung gilt nur 24 Stunden. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d38aa8d-c667-5edf-85c1-4111999f03d4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.5
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Vorstellungen von Lebensqualität vergleichen\n\nMit „Wohlstandsindikatoren vergleichen“ hast du schon eine Grundlage. Jetzt geht es darum, **welche Kennzahl zu welcher Vorstellung vom guten Leben passt** und was sie übersieht.\n\n**Ein Fall zum Einstieg:** Im Modellland soll ein gesetzlicher Feiertag wegfallen.\n\n- Die Ökonomin Frau Duarte ist **dafür**.\n- Herr Wendt aus einem Nachbarschaftsverein ist **dagegen**.\n- Beide sagen: „Mir geht es um die Lebensqualität.“\n\n**Was denkst du:**\n\n1. Was könnte jede der beiden Personen unter „Lebensqualität“ verstehen?\n2. Mit welcher Kennzahl würdest du jeweils prüfen, ob das Leben in ihrem Sinn besser wird?\n3. Was würde diese Kennzahl **nicht** zeigen?\n\nEine erste Vermutung in Stichworten reicht. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1d38aa8d-c667-5edf-85c1-4111999f03d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "26ebbe6e-6512-520d-80a4-2e7e80f29f72"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d38aa8d-c667-5edf-85c1-4111999f03d4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Frau Duarte meint wohl materiellen Wohlstand, also mehr Arbeitstage, mehr Einkommen und mehr Geld für z. B. Schulen. Messen würde ich das mit dem BIP pro Kopf, das aber Freizeit, Ehrenamt und die Verteilung nicht zeigt.\n\nHerr Wendt meint eher gemeinsame freie Zeit mit Familie und Verein. Das könnte man mit den Stunden für Freizeit und Ehrenamt prüfen, aber die sagen nichts darüber, wie zufrieden die Leute damit sind oder ob sie genug Geld haben.",
+   "coach": [
+    "Das ist ein guter Vergleich. Du hast beide Vorstellungen getrennt, jeweils eine passende Kennzahl gewählt und ihre Lücken benannt.\n\nZwei Punkte zum Schärfen:\n\n- **Gemeinsame Zeit:** Herrn Wendt geht es darum, dass viele *gleichzeitig* frei haben. Freizeitstunden pro Woche zeigen das nicht: Zwei Menschen können gleich viel freie Zeit haben und sich trotzdem nie treffen.\n- **Geld für Schulen:** Das folgt nicht automatisch aus mehr Arbeit. Dafür müssten Produktion und Steuereinnahmen tatsächlich steigen und das Geld auch dort ankommen.\n\n**Jetzt ein neuer Fall: Welche Stadt ist die lebenswerteste?**\n\nEin Magazin will die lebenswertere von zwei erfundenen Städten küren. Alle Angaben sind Modelldaten.\n\n| Kennzahl | Nordstadt | Südstadt |\n|---|---|---|\n| Einkommen je Einwohner im Monat | 2 600 € | 2 100 € |\n| Lebenserwartung in Jahren | 80 | 83 |\n| Grünfläche je Einwohner in m² | 12 | 40 |\n| Lebenszufriedenheit in einer Umfrage (0 bis 10) | 7,4 | 7,1 |\n\nDrei Leute aus der Redaktion diskutieren:\n\n- **Ayla:** „Gut lebt, wer sich etwas leisten kann.“\n- **Bruno:** „Das Wichtigste ist, dass man lange gesund bleibt.“\n- **Carla:** „Ob ein Leben gut ist, kann nur jeder selbst sagen.“\n\n**a)** Ordne jeder Person die Kennzahl zu, die am besten zu ihrer Vorstellung passt. Begründe und nenne die Stadt, die danach vorn liegt.\n\n**b)** Gib zu jeder der drei Kennzahlen aus a) etwas an, das für die Lebensqualität wichtig sein kann und das sie nicht erfasst.\n\n**c)** Jetzt rückwärts: Das Magazin hat genau drei der vier Kennzahlen benutzt. Je Kennzahl bekam die bessere Stadt einen Punkt. Mehr Einkommen, Lebenserwartung, Grünfläche und Zufriedenheit galten jeweils als besser. Nordstadt gewann. Erschließe, welche Kennzahlen sicher dabei waren.\n\n**d)** Die Chefredakteurin sagt: „Unsere Rangliste beruht nur auf Zahlen. Also ist sie neutral.“ Erkläre den Denkfehler."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1d38aa8d-c667-5edf-85c1-4111999f03d4",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Ayla → Einkommen, weil es zeigt, was man sich leisten kann. Vorn liegt Nordstadt (2 600 € gegen 2 100 €).\n- Bruno → Lebenserwartung, weil es ihm um ein langes, gesundes Leben geht. Vorn liegt Südstadt (83 gegen 80 Jahre).\n- Carla → Lebenszufriedenheit, weil dort die Leute selbst ihr Leben bewerten. Vorn liegt Nordstadt (7,4 gegen 7,1).\n\n**b)**\n- Einkommen: Es zeigt nicht, wie teuer Wohnen und Leben in der Stadt sind, also was man sich wirklich leisten kann. Auch die Verteilung fehlt.\n- Lebenserwartung: Sie zeigt nicht, wie viele dieser Jahre man gesund verbringt. Jemand kann lange leben und dabei lange krank sein.\n- Zufriedenheit: Sie erfasst nicht die objektiven Bedingungen. Menschen können sich an schlechte Verhältnisse gewöhnen und trotzdem zufrieden antworten. Außerdem sieht man beim Durchschnitt nicht, wem es schlecht geht.\n\n**c)** Nordstadt ist bei Einkommen und Zufriedenheit besser, Südstadt bei Lebenserwartung und Grünfläche. Bei drei Kennzahlen braucht Nordstadt mindestens 2 Punkte, und die kann es nur durch Einkommen und Zufriedenheit bekommen. Diese beiden waren also sicher dabei. Die dritte war Lebenserwartung oder Grünfläche, das lässt sich nicht entscheiden. In beiden Fällen steht es 2 : 1 für Nordstadt.\n\n**d)** Die Zahlen selbst entscheiden nicht, welche davon zählen und wie stark. Das hat die Redaktion festgelegt, und darin steckt eine Vorstellung vom guten Leben. Hätte sie z. B. Einkommen, Lebenserwartung und Grünfläche genommen, hätte Südstadt 2 : 1 gewonnen. Die Rangliste ist also nicht neutral, sie sollte ihre Auswahl offenlegen und begründen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**„Vorstellungen von Lebensqualität vergleichen“ hast du gemeistert, und das ist gespeichert.** Deine Abgabe ist in allen vier Teilen überzeugend:\n\n- **a)** Alle Zuordnungen sind danach begründet, was die Kennzahl misst, und die führende Stadt stimmt jeweils.\n- **b)** Du hast zu jeder Kennzahl eine wichtige Lücke gefunden. Besonders gut ist der Hinweis, dass Menschen sich an schlechte Verhältnisse gewöhnen können.\n- **c)** Dein Rückwärtsschluss stimmt: Einkommen und Zufriedenheit waren sicher dabei, die dritte Kennzahl bleibt offen.\n- **d)** Du hast erkannt, dass schon die Auswahl eine Wertentscheidung ist, und das mit einem Gegenbeispiel belegt, bei dem Südstadt gewinnt. Dasselbe gilt für die Gewichtung: Zählt eine Kennzahl doppelt, kann sich das Ergebnis ebenfalls ändern.\n\nAls Nächstes steht die Prüfungsaufgabe **„Arvia und Belmar: zwei Länder kaufen weniger“** an. Darin wertest du Kennzahlen zweier Modellländer aus und beurteilst, ob eine einzige Kennzahl für einen Bericht über Lebensqualität genügt. Du bearbeitest sie ohne Hilfen und gibst sie einmal vollständig ab.\n\nIst es okay, damit weiterzumachen, oder möchtest du vorher noch Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1d38aa8d-c667-5edf-85c1-4111999f03d4",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1d38aa8d-c667-5edf-85c1-4111999f03d4",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "c9758fee-c686-5748-9c58-0cce21154b4a"
+       ],
+       "offered": 11
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 6.7
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arvia und Belmar: zwei Länder kaufen weniger\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und schick mir deine Lösung am Ende einmal vollständig. Vorher gebe ich keine Hinweise und bewerte keine Teile.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\nIn den Ländern Arvia und Belmar kaufen die Haushalte im Jahr 4 weniger Güter als im Jahr 1. Die Gründe sind verschieden.\n\n**Arvia.** Viele Menschen fürchten um ihren Arbeitsplatz. Deshalb kaufen sie weniger und bringen mehr Geld zur Bank. Die Unternehmen investieren nicht mehr als vorher. Auch der Staat und das Ausland kaufen nicht mehr als vorher. 300 000 Menschen haben ihre Arbeit verloren, und ihr Einkommen ist stark gesunken. Die meisten anderen verdienen so viel wie vorher.\n\n**Belmar.** Beschäftigte und Betriebe haben kürzere Arbeitszeiten vereinbart. Die Beschäftigten verdienen weniger, kaufen weniger und haben mehr freie Zeit. Viele treiben mehr Sport, und die Lebenserwartung ist gestiegen. Viele fahren in ihrer freien Zeit auch mehr Auto.\n\n| Kennzahl | Arvia, Jahr 1 | Arvia, Jahr 4 | Belmar, Jahr 1 | Belmar, Jahr 4 |\n|---|---|---|---|---|\n| nominales BIP in Milliarden Euro | 400 | 403,2 | 180 | 185,22 |\n| Einwohner in Millionen | 10 | 10 | 6 | 6,125 |\n| HDI | 0,900 | 0,892 | 0,850 | 0,856 |\n| CO₂ je Einwohner in Tonnen | 9,0 | 8,1 | 5,0 | 5,4 |\n| freie Stunden der Beschäftigten pro Woche | 30 | 30 | 30 | 34 |\n| Lebenszufriedenheit | 7,0 | 6,4 | 6,8 | 7,1 |\n\nFür die Berechnung des realen BIP zählt das Preisniveau der im Inland produzierten Waren und Dienstleistungen. Dieses Preisniveau lag in beiden Ländern im Jahr 4 um 5 % höher als im Jahr 1. Die Lebenszufriedenheit stammt aus einer Umfrage. Dabei heißt 0 „ganz unzufrieden“ und 10 „ganz zufrieden“.\n\n**Zwei Stimmen aus Belmar**\n\n- Frau Sommer: „Die zusätzlichen freien Stunden sind ein Rückschritt. Viele machen jetzt lange Ausflüge mit dem Auto, und unsere Enkel müssen einmal mit der Hitze leben.“\n- Herr Kaya: „Die zusätzlichen freien Stunden sind ein Fortschritt. Eltern holen ihre Kinder selbst ab, und am Nachmittag treffen sich wieder die Nachbarn.“\n\n### Aufgaben\n\n**A.** In einer Talkshow heißt es: „In beiden Ländern ist das BIP gestiegen. Also war auch der Wert der inländischen Produktion je Einwohner zu festen Preisen im Jahr 4 höher als im Jahr 1.“ Berechne für beide Länder das reale BIP je Einwohner im Jahr 1 und im Jahr 4, beides in Preisen des Jahres 1. Gib auch die Veränderung in Prozent an. Beurteile damit die Aussage. Erkläre außerdem, warum höhere Ersparnisse den Konsumrückgang in Arvia nicht automatisch über zusätzliche Investitionen ausgleichen. Nenne dazu einen möglichen Grund, warum die Unternehmen nicht mehr investieren.\n\n**B.** Eine Zeitung schreibt: „Der HDI fasst alles zusammen, was zum Wohlstand gehört. Also hat sich Belmar in jeder Hinsicht verbessert und Arvia in jeder Hinsicht verschlechtert.“ Prüfe diesen Schluss mit dem CO₂-Ausstoß je Einwohner. Erkläre dabei, was der HDI misst und warum HDI und CO₂-Ausstoß in beiden Ländern zu verschiedenen Urteilen führen. Berechne auch, um wie viel Prozent sich der CO₂-Ausstoß je Einwohner in jedem Land verändert hat.\n\n**C.** Frau Sommer und Herr Kaya beurteilen dieselben freien Stunden verschieden. Erschließe aus ihren Aussagen, welche Vorstellung von Lebensqualität jeweils dahintersteht. Ordne jeder Vorstellung eine passende Kennzahl aus der Tabelle zu und begründe, warum sie passt. Gib außerdem zu jeder der beiden Kennzahlen etwas an, das für die Lebensqualität wichtig sein kann und das sie nicht erfasst.\n\n**D.** Das Parlament von Arvia will jedes Jahr über die Lebensqualität im Land berichten. Ein Vorschlag lautet: „Eine Zahl genügt: das reale BIP je Einwohner. Wächst es, geht es allen besser.“ Beurteile den Vorschlag. Nenne einen Grund, warum diese Kennzahl etwas Wichtiges über das Leben der Menschen sagt, und einen Grund, warum sie allein nicht genug sagt. Stütze beide Gründe auf das Material, du darfst beide Länder heranziehen. Entscheide dann, ob der Bericht nur diese Zahl oder auch andere Kennzahlen enthalten soll, und begründe, welcher Grund für dich schwerer wiegt. Nenne zum Schluss einen Einwand gegen deine Entscheidung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c9758fee-c686-5748-9c58-0cce21154b4a",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 30
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c9758fee-c686-5748-9c58-0cce21154b4a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "26ebbe6e-6512-520d-80a4-2e7e80f29f72"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c9758fee-c686-5748-9c58-0cce21154b4a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Reales BIP je Einwohner (in Preisen des Jahres 1)**\n\nIm Jahr 1 ist reales = nominales BIP. Für Jahr 4 teile ich durch 1,05.\n\n| | Jahr 1 | Jahr 4 | Veränderung |\n|---|---|---|---|\n| Arvia | 400 Mrd. / 10 Mio. = 40 000 € | 403,2 / 1,05 = 384 Mrd.; / 10 Mio. = 38 400 € | −4 % |\n| Belmar | 180 Mrd. / 6 Mio. = 30 000 € | 185,22 / 1,05 = 176,4 Mrd.; / 6,125 Mio. = 28 800 € | −4 % |\n\nDie Aussage ist für beide Länder falsch. Gestiegen ist nur das nominale BIP. Nach Abzug der Preissteigerung und je Einwohner ist die Produktion um 4 % gesunken.\n\nErsparnisse: Das Geld auf der Bank wird nicht von selbst investiert. Unternehmen investieren nur, wenn es sich für sie lohnt. Weil die Haushalte weniger kaufen, erwarten sie weniger Absatz und haben freie Kapazitäten. Dann brauchen sie keine neuen Maschinen, auch wenn Kredite verfügbar wären.\n\n**B. HDI und CO₂**\n\n- Arvia: (8,1 − 9,0) / 9,0 = **−10 %**\n- Belmar: (5,4 − 5,0) / 5,0 = **+8 %**\n\nDer HDI misst drei Bereiche: Gesundheit (Lebenserwartung), Bildung (Schuljahre) und Einkommen (Bruttonationaleinkommen je Einwohner, kaufkraftbereinigt). Umwelt und CO₂ kommen darin nicht vor.\n\nIn Belmar steigt der HDI (0,850 → 0,856), passend zur höheren Lebenserwartung. Gleichzeitig steigt der CO₂-Ausstoß, wozu das zusätzliche Autofahren beitragen kann. In Arvia sinkt der HDI (0,900 → 0,892), vermutlich vor allem wegen des Einkommens. Der CO₂-Ausstoß sinkt aber, was zu weniger Konsum passt.\n\nDer Schluss der Zeitung ist also falsch: Belmar hat sich beim Klima verschlechtert und Arvia verbessert. „In jeder Hinsicht“ kann der HDI nicht zeigen. Der Rückgang beim CO₂ in Arvia heißt aber nicht, dass es den Menschen dort besser geht.\n\n**C. Zwei Vorstellungen**\n\n- **Frau Sommer:** Ein gutes Leben darf nicht auf Kosten der künftigen Generationen gehen (Nachhaltigkeit). Passende Kennzahl ist der CO₂-Ausstoß je Einwohner (5,0 → 5,4 t), weil er die Belastung des Klimas misst, die die Enkel trifft. Er erfasst aber nicht andere Umweltschäden wie Lärm, Flächenverbrauch oder Artensterben.\n- **Herr Kaya:** Lebensqualität heißt Zeit für Familie und Nachbarschaft. Passende Kennzahl sind die freien Stunden der Beschäftigten (30 → 34), weil diese Zeit dafür nötig ist. Sie zeigt aber nicht, wie die Stunden genutzt werden und ob Familie und Nachbarn gleichzeitig frei haben.\n\n**D. Bericht für Arvia**\n\n*Etwas Wichtiges sagt die Zahl:* Sie zeigt, wie viel je Einwohner produziert wird, und damit etwas über die materiellen Möglichkeiten. In Arvia sank sie um 4 %, gleichzeitig verloren 300 000 Menschen ihre Arbeit und viel Einkommen.\n\n*Allein reicht sie nicht:*\n- Sie ist ein Durchschnitt. In Arvia traf der Einbruch vor allem die Arbeitslosen, während die meisten anderen so viel verdienten wie vorher. „Allen“ geht es bei Wachstum also nicht automatisch besser.\n- Sie erfasst vieles nicht. In Belmar sank sie auch um 4 %, aber freie Zeit, Lebenserwartung und Zufriedenheit (6,8 → 7,1) stiegen.\n\n*Entscheidung:* Der Bericht soll auch andere Kennzahlen enthalten, zum Beispiel Arbeitslosigkeit, Einkommensverteilung, Lebenserwartung, Zufriedenheit und CO₂. Schwerer wiegt für mich, dass die eine Zahl zu wenig sagt. Der gleiche Rückgang von 4 % steht in Arvia für Jobverlust und in Belmar für freiwillig kürzere Arbeit. Diesen Unterschied sieht man an der Zahl nicht.\n\n*Einwand:* Mehrere Kennzahlen können in verschiedene Richtungen zeigen. Dann ist kein klares Urteil möglich, und die Politik könnte sich die günstigste heraussuchen. Deshalb sollte man die Kennzahlen vorher festlegen und jedes Jahr alle berichten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Prüfungsaufgabe **„Arvia und Belmar: zwei Länder kaufen weniger“** ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Reales BIP | 3 / 3 | Alle Werte und beide Veränderungen (−4 %) stimmen. Du hast die Aussage widerlegt und erklärt, warum bei schwachem Absatz trotz höherer Ersparnisse nicht investiert wird. |\n| **B** HDI und CO₂ | 3 / 3 | Du hast erklärt, was der HDI misst und was ihm fehlt, beide Länder geprüft und −10 % sowie +8 % richtig berechnet. |\n| **C** Lebensqualität | 3 / 3 | Beide Vorstellungen sind richtig erschlossen, die Kennzahlen begründet und bei beiden eine Lücke genannt. |\n| **D** Bericht | 3 / 3 | Du hast Gründe dafür und dagegen mit dem Material belegt, sie gewichtet und einen Einwand genannt. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **B:** Du könntest den Grund für die verschiedenen Urteile noch ausdrücklicher sagen: Beim HDI ist ein höherer Wert günstig, beim CO₂-Ausstoß ein niedrigerer. Deshalb bedeutet es Verschiedenes, wenn in Belmar beide Werte steigen.\n- **D:** Auch die Entscheidung für nur eine Zahl wäre mit guter Begründung möglich gewesen. Den Satz „geht es allen besser“ hätte man dann aber streichen müssen.\n\nAls Nächstes schlage ich **„Wirtschafts-, Sozial- und Umweltstatistiken auswerten“** vor. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c9758fee-c686-5748-9c58-0cce21154b4a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c9758fee-c686-5748-9c58-0cce21154b4a",
+      "expectedStateVersion": 30,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c9758fee-c686-5748-9c58-0cce21154b4a",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "26ebbe6e-6512-520d-80a4-2e7e80f29f72"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 16.4
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschafts-, Sozial- und Umweltstatistiken auswerten\n\nHier geht es darum, was eine Zahl in einer Schlagzeile wirklich belegt: Wer hat sie erhoben, worauf bezieht sie sich und welcher Zeitraum wurde gewählt? Du kannst direkt mit der Aufgabe loslegen. Wenn du vorher eine Erklärung mit Beispiel möchtest, etwa zum Rechnen mit Indexzahlen, sag Bescheid.\n\n**Mehr Arbeitslose oder weniger?**\n\nDas Statistikamt von Modellland veröffentlicht diese Modelldaten. Es zählt alle Menschen, die sich arbeitslos gemeldet haben. Erwerbspersonen sind alle, die arbeiten oder Arbeit suchen.\n\n| Jahr | Arbeitslose | Erwerbspersonen | Lohnindex (2015 entspricht 100) |\n|---|---|---|---|\n| 2015 | 120 000 | 1 500 000 | 100 |\n| 2020 | 90 000 | 1 500 000 | 120 |\n| 2025 | 99 000 | 1 800 000 | 126 |\n\n**a)** Berechne, um wie viel Prozent sich die Zahl der Arbeitslosen von 2020 bis 2025 verändert hat. Berechne dann für beide Jahre den Anteil der Arbeitslosen an den Erwerbspersonen. Erkläre, warum die beiden Rechnungen einen verschiedenen Eindruck machen.\n\n**b)** Ein Artikel behauptet: „Von 2020 bis 2025 stiegen die Löhne um 6 %.“ Finde den Denkfehler und berechne den richtigen Wert. Gib an, ob man aus dem Index ablesen kann, wie viel Euro die Menschen verdienen.\n\n**c)** Eine Firma vermittelt Personal gegen Geld. Sie fragt 200 Betriebe, die alle schon ihre Kunden sind. Davon finden 150 zu wenig Personal. Die Firma schreibt: „Drei von vier Betrieben im Land finden zu wenig Personal.“ Beurteile, welche Aussage die Umfrage stützt und welche nicht.\n\n**d)** Jetzt rückwärts: Eine Zeitung titelt: „Zahl der Arbeitslosen bis 2025 um 17,5 % gesunken!“ Die Rechnung stimmt. Finde heraus, mit welchem Jahr die Zeitung vergleicht, und rechne nach. Schreib dann eine zweite Schlagzeile, die ebenfalls stimmt, aber den gegenteiligen Eindruck macht."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+      "expectedStateVersion": 31,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 32
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d76af11e-7fb3-5e81-a622-9f3642efedaf"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "26ebbe6e-6512-520d-80a4-2e7e80f29f72",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.8
+   }
+  }
+ ]
+}

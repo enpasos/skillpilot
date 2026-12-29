@@ -1,0 +1,851 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "0a5f1b1e-01d2-5809-ae66-bfecf1629ee0",
+ "label": "family-background-education-and-income",
+ "title": "Herkunft, Bildung, Einkommen",
+ "taskId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+ "contentSha256": "sha256:72a32af0d0286f17201a852f96dbba88cec2df6ac1e7fabb8c9c85d81a065acb",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "assessment family-background-education-and-income: 2 learner message(s) before the hand-in",
+  "pause Herkunft, Bildung, Einkommen: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 222,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/manual/walk-manual-transcript-222.json",
+   "finalSha256": "sha256:f2bce0725a333966c9daa432f289b1f9d4c892cdacf23154e3371c4d3089b282",
+   "sha256": "sha256:5afc9385b4e1b526039f21c473542940997a6b6eea15ae9ffc9d4535aa960335",
+   "bytes": 834834,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 169,
+   "firstGoalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 168
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+     "completed": true,
+     "turn": 171,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 174,
+   "conversation": 27,
+   "stoppedAtGoalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 175,
+   "newLearningSession": true,
+   "resumedAtGoalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2e72653fa7a6dc5bafd50b2de99cd9d4288328116c01763ca459d2a261774de6",
+    "rubricRevision": "sha256:af5eb267581808ff5020a9198e0ee990f3d92c9abb705acf6872ae583b90e9f8",
+    "fingerprint": "sha256:90463430868b1e88b7c8b98a25c9ca3de78fd28214719b9cc99196e8522673ce",
+    "passedAt": "2026-12-28T22:36:40.181204Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 173,
+   "taskCoverage": 1,
+   "handedInTurn": 176,
+   "evaluatedInTurn": 176,
+   "learnerMessagesBeforeHandIn": 2,
+   "savedInTurn": 176,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 176,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:2e72653fa7a6dc5bafd50b2de99cd9d4288328116c01763ca459d2a261774de6",
+    "rubricRevision": "sha256:af5eb267581808ff5020a9198e0ee990f3d92c9abb705acf6872ae583b90e9f8",
+    "fingerprint": "sha256:90463430868b1e88b7c8b98a25c9ca3de78fd28214719b9cc99196e8522673ce",
+    "passedAt": "2026-12-28T22:36:40.181204Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+   "toTitle": "Vorstellungen sozialer Gerechtigkeit anwenden",
+   "to": {
+    "block": "ideas-of-fairness",
+    "unitId": "4ea0b7ac-ac50-5682-a124-f65763d2157e"
+   },
+   "turn": 177,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 168,
+   "goalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 173,
+   "goalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 177,
+   "goalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:34:52.679Z",
+   "endedAt": "2026-12-28T22:35:59.863Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:36:00.613Z",
+   "endedAt": "2026-12-28T22:37:02.980Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b": "Ungleiche Bildungs- und Einkommenschancen erklären",
+  "a3d25c4f-76b8-53af-b09e-9977f25a088e": "Studienbeginn und Einkommen in Modellland",
+  "577f0e2d-643a-5a0c-833b-301622a6cb00": "Vorstellungen sozialer Gerechtigkeit anwenden",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat",
+  "c7341b02-3da3-50f8-a750-5d10ed7c9958": "Umlage und Kapitaldeckung vergleichen"
+ },
+ "cost": {
+  "coachUsd": 0.4862,
+  "learnerUsd": 0.0728,
+  "totalUsd": 0.559
+ },
+ "startedAt": "2026-12-28T22:34:52.679Z",
+ "finishedAt": "2026-12-28T22:37:02.980Z",
+ "transcript": [
+  {
+   "index": 168,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ungleiche Bildungs- und Einkommenschancen erklären**\n\n**Worum es geht:** Schätzungsweise 78 von 100 jungen Menschen mit mindestens einem Elternteil mit Hochschulabschluss begannen ein Studium, sonst nur 25 von 100 (DZHW, Jahrgang 2021/22). Liegt das an den Eltern?\n\nDrei Ideen helfen dabei:\n- **Zusammenhang ist nicht gleich Ursache.** Die Wirkung kann andersherum laufen, oder ein drittes Merkmal wie der Wohnort steckt dahinter.\n- **Gleiches mit Gleichem vergleichen:** Bleibt ein Abstand zwischen Gruppen, die sich in einem Merkmal nicht unterscheiden, erklärt dieses Merkmal ihn nicht allein.\n- **Das Los nutzen:** Wird etwas zufällig zugeteilt, lässt sich seine Wirkung viel besser abschätzen.\n\nProbier es direkt aus. Wenn du lieber erst eine ausführlichere Erklärung möchtest, sag Bescheid.\n\n### Zwei Stadtteile, zwei Aussichten\n\nAlle Angaben sind erfundene Modelldaten. In Modellstadt bewerben sich Jugendliche aus den Stadtteilen Nord und Süd um Ausbildungsplätze. Die Tabelle zählt Bewerbungen und Einladungen zum Gespräch.\n\n| Stadtteil | gute Noten: Bewerbungen | gute Noten: Einladungen | andere Noten: Bewerbungen | andere Noten: Einladungen |\n|---|---|---|---|---|\n| Nord | 40 | 20 | 160 | 32 |\n| Süd | 120 | 84 | 80 | 24 |\n\nInnerhalb jeder Notengruppe kommt jede einzelne Note in beiden Stadtteilen mit demselben Anteil vor.\n\nEin Verein macht einen Test. Er verschickt 400 erfundene Bewerbungen mit gleichem Inhalt. Das Los entscheidet, ob als Adresse Nord oder Süd darauf steht. Mit der Adresse Nord gibt es auf 200 Bewerbungen 60 Einladungen, mit der Adresse Süd auf 200 Bewerbungen 90.\n\n**a)** Berechne für jeden Stadtteil, wie viel Prozent aller Bewerbungen in der Tabelle zu einer Einladung führten. Beschreibe den Zusammenhang in einem Satz, ohne eine Ursache zu behaupten.\n\n**b)** Ein Betrieb sagt: „Der Unterschied liegt nur an den Noten.“ Prüfe das mit der Tabelle.\n\n**c)** Berechne die beiden Anteile im Test des Vereins. Erkläre, warum der Test mehr über die Rolle der Adresse aussagt als die Tabelle und wann das Ergebnis für Diskriminierung spricht. Nenne eine Frage, die der Test offen lässt.\n\n**d)** Jetzt rückwärts: Familien in Süd verdienen im Durchschnitt doppelt so viel wie Familien in Nord. Ihr Nettovermögen ist im Durchschnitt aber achtmal so hoch. Erschließe zwei Ursachen, die den größeren Abstand beim Vermögen erklären können. Erkläre dann in zwei Schritten, wie Ungleichheit zu ungleichem politischem Einfluss führen kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+      "expectedStateVersion": 104,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 105
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "577f0e2d-643a-5a0c-833b-301622a6cb00"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 169,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ungleiche Bildungs- und Einkommenschancen erklären\n\n**Zuerst zur Wahl:** 1 Lernkarte aus diesem Halbjahr ist fällig. Möchtest du die kurz üben, oder machen wir direkt mit dem Lernziel weiter?\n\nFür das Lernziel ist hier der Einstieg. Das Forschungsinstitut DZHW schätzt für den Jahrgang 2021/22 in Deutschland, wie viele von 100 jungen Menschen ein Studium begannen:\n\n| Herkunft | Studienbeginn |\n|---|---|\n| mindestens ein Elternteil mit Hochschulabschluss | 78 von 100 |\n| sonst | 25 von 100 |\n\nDas sind 53 Prozentpunkte Abstand. **Liegt das an den Eltern?**\n\nWenn du weitermachen willst, schreib mir deine erste Idee: Wie könnte dieser Abstand zustande kommen, und ist damit schon bewiesen, dass der Abschluss der Eltern die Ursache ist? Falls du an diesem Ziel schon gearbeitet hast, sag mir auch kurz, was du schon gelöst hast. Und wenn du lieber erst eine Erklärung möchtest, bekommst du sie."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 105,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "577f0e2d-643a-5a0c-833b-301622a6cb00"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 170,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Weiter mit dem Lernziel: Ich vermute, dass Eltern mit Studium öfter mehr Geld haben, besser beim Lernen helfen können und ein Studium für selbstverständlich halten. Bewiesen ist die Ursache damit aber noch nicht, weil die Tabelle nur einen Zusammenhang zeigt und z. B. auch Einkommen, Wohnort oder Schulform dahinterstecken könnten.",
+   "coach": [
+    "Das ist gut. Du nennst drei plausible Wege (Geld, Hilfe beim Lernen, Erwartungen) und trennst klar zwischen Zusammenhang und Ursache.\n\nEine Feinheit: Das Einkommen kann selbst **ein Weg** sein, über den der Elternabschluss wirkt (Studium, dann höheres Einkommen, dann leichter finanzierbares Studium der Kinder). Der Wohnort kann dagegen eher ein **drittes Merkmal** sein, das unabhängig davon mitwirkt.\n\nJetzt prüfst du das an Zahlen.\n\n**1. Bildung und Einkommen**\nMedianlohn brutto im Monat, Vollzeitbeschäftigte in Deutschland (abgegrenzte Gruppe), Ende 2025, Bundesagentur für Arbeit:\n\n| Abschluss | Medianlohn |\n|---|---|\n| anerkannter Berufsabschluss | 4.069 € |\n| Hochschulabschluss | 6.146 € |\n\nBeschreibe den Unterschied mit einer Zahl. Erkläre dann, wie Herkunft, Bildung und Einkommen über zwei Generationen zusammenhängen können. Darf man daraus schließen, dass *jede* Person mit Studium mehr verdient?\n\n**2. Liegt es nur am Geld?**\nErfundene Modelldaten, Anteil der Jugendlichen mit Studienbeginn:\n\n| Familieneinkommen | Eltern mit Studium | Eltern ohne Studium |\n|---|---|---|\n| hoch | 80 % | 50 % |\n| niedrig | 60 % | 20 % |\n\nWas sagen diese Zahlen darüber, ob das Familieneinkommen den Abstand erklärt? Und was bleibt trotzdem offen?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 3.6
+   }
+  },
+  {
+   "index": 171,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Bildung und Einkommen**\n6.146 € − 4.069 € = 2.077 € im Monat. 2.077 / 4.069 ≈ 0,51, also liegt der Medianlohn mit Hochschulabschluss rund 51 % höher. Probe: 4.069 · 1,51 ≈ 6.144 €, passt.\n\nÜber zwei Generationen: Eltern mit Studium verdienen im Mittel mehr und können Nachhilfe oder die Studienzeit leichter bezahlen. Ihre Kinder studieren dann öfter und verdienen später selbst eher mehr, sodass sich der Vorteil weitergeben kann.\n\nFür *jede* Person darf man das nicht schließen. Der Median ist nur der mittlere Wert einer Gruppe, und manche mit Berufsabschluss verdienen mehr als manche mit Studium. Außerdem gilt die Zahl nur für die abgegrenzte Gruppe der Vollzeitbeschäftigten.\n\n**2. Liegt es nur am Geld?**\nBei gleichem Einkommen bleibt ein Abstand zwischen den Elterngruppen:\n- hohes Einkommen: 80 − 50 = 30 Prozentpunkte\n- niedriges Einkommen: 60 − 20 = 40 Prozentpunkte\n\nDas Einkommen spielt auch eine Rolle: mit Studium der Eltern 80 − 60 = 20 Punkte, ohne 80 − 60 gerechnet nicht, sondern 50 − 20 = 30 Punkte. Also erklärt das Geld den Abstand nicht allein.\n\nOffen bleibt, was hinter dem Rest steckt, etwa Hilfe beim Lernen, Erwartungen, Schulform oder Wohnort. Bewiesen ist damit keine Ursache, und weil die Daten erfunden sind, sagen sie auch nichts darüber, wie groß die Unterschiede in Deutschland wirklich sind.",
+   "coach": [
+    "**Richtig, dieses Lernziel hast du nach meiner Einschätzung erreicht. Es ist gespeichert.**\n\n- **Bildung und Einkommen:** Die 2.077 € bzw. rund 51 % stimmen. Du hast die Kette über zwei Generationen schlüssig erklärt und vorsichtig mit „kann“ formuliert.\n- **Median:** Er beschreibt eine Gruppe und sagt nichts Sicheres über eine einzelne Person.\n- **Einkommensvergleich:** Auch bei gleichem Einkommen bleiben 30 bzw. 40 Prozentpunkte Abstand. Das Einkommen erklärt ihn also nicht allein. Zugleich hängt der Studienbeginn auch bei gleichem Elternabschluss mit dem Einkommen zusammen (20 bzw. 30 Punkte).\n- **Grenzen:** Du hast richtig erkannt, dass die Ursache offen bleibt und erfundene Daten nichts über die wirkliche Größe in Deutschland sagen.\n\nAls Nächstes ist 1 Lernkarte aus diesem Halbjahr fällig. Danach folgt die Abschlussaufgabe „Studienbeginn und Einkommen in Modellland“.\n\nMöchtest du mit der Karte weitermachen, oder hast du erst noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+      "expectedStateVersion": 105,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ae91ad7d-82cb-58e2-bf01-5ef6d9fe445b",
+      "savedMastery": 1,
+      "stateVersion": 106,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "a3d25c4f-76b8-53af-b09e-9977f25a088e"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 6.8
+   }
+  },
+  {
+   "index": 172,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Kartenübung ist gestartet, es ist 1 Karte fällig. Bearbeite und bewerte sie direkt im Kartenfenster.\n\nWenn du fertig bist, schreib „weiter“. Dann geht es mit der Abschlussaufgabe „Studienbeginn und Einkommen in Modellland“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 106,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 106,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.9,
+    "learner": 2
+   }
+  },
+  {
+   "index": 173,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Studienbeginn und Einkommen in Modellland\n\nDas ist eine Prüfungsaufgabe mit höchstens **12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Bewertet und besprochen wird erst danach.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Material 1: Studienbeginn**\n\nEine erfundene Studie begleitet 1 000 junge Menschen nach dem Schulabschluss.\n\n| Bildung der Eltern | gute Noten: Personen | davon Studium begonnen | andere Noten: Personen | davon Studium begonnen |\n|---|---|---|---|---|\n| mindestens ein Elternteil hat studiert | 300 | 240 | 100 | 40 |\n| kein Elternteil hat studiert | 200 | 120 | 400 | 60 |\n\n**Material 2: Einkommen**\n\nEine zweite erfundene Studie befragt 1 000 andere Menschen. Alle sind 35 Jahre alt und arbeiten Vollzeit. Die Noten stammen aus ihrer Schulzeit. Angegeben ist das durchschnittliche Bruttoeinkommen im Monat.\n\n| Abschluss | gute Noten: Personen | gute Noten: Einkommen | andere Noten: Personen | andere Noten: Einkommen | alle: Einkommen |\n|---|---|---|---|---|---|\n| Studium | 400 | 4 600 Euro | 100 | 4 100 Euro | 4 500 Euro |\n| Berufsausbildung | 100 | 4 000 Euro | 400 | 3 500 Euro | 3 600 Euro |\n\nIn beiden Studien gilt: Innerhalb jeder Notengruppe kommt jede einzelne Note in den verglichenen Gruppen mit demselben Anteil vor.\n\n**Material 3: Das Programm Startklar**\n\nStartklar bietet Beratung zum Studium. Es richtet sich an junge Menschen, deren Eltern nicht studiert haben. Im ersten Jahr konnte sich jeder von ihnen anmelden, und alle Angemeldeten durften teilnehmen. Im zweiten Jahr meldeten sich 400 an. Es gab nur 200 Plätze, und das Los entschied. Programm und Jahrgänge waren in beiden Jahren sonst gleich.\n\n| Jahr | Gruppe | Personen | davon Studium begonnen |\n|---|---|---|---|\n| erstes | teilgenommen | 200 | 140 |\n| erstes | nicht angemeldet | 800 | 200 |\n| zweites | angemeldet, Platz gelost, teilgenommen | 200 | 140 |\n| zweites | angemeldet, keinen Platz gelost | 200 | 120 |\n\n**Aufgaben**\n\n**A.** Berechne aus Material 1 für beide Herkunftsgruppen, wie viel Prozent aller jungen Menschen der Gruppe ein Studium begannen. Berechne aus der letzten Spalte von Material 2, um wie viel Prozent das Einkommen mit Studium über dem Einkommen mit Berufsausbildung liegt. Fasse beide Befunde in je einem Satz zusammen, ohne eine Ursache zu behaupten. Lässt sich aus den beiden Materialien auch angeben, wie viel die jungen Menschen der beiden Herkunftsgruppen später verdienen? Begründe deine Antwort.\n\n**B.** Betrachte in Material 1 nur die jungen Menschen mit guten Noten. Berechne für beide Herkunftsgruppen, wie viel Prozent von ihnen ein Studium begannen. Erkläre zwei mögliche Ursachen für diesen Unterschied. Führe jede in mindestens zwei Schritten von der Familie zum Studienbeginn. Begründe außerdem, warum Hilfe beim Lernen, die zu besseren Noten führt, gerade diesen Unterschied nicht erklärt.\n\n**C.** In einem Kommentar zu Material 2 steht: „Der ganze Abstand beim Einkommen kommt vom Studium.“ Beurteile diese Behauptung mit den Zahlen aus Material 2 und erkläre, welche Rolle die Schulnoten spielen. Kannst du sicher sein, dass das Studium den Abstand bei gleichen Noten verursacht? Begründe deine Antwort. Nenne dazu ein weiteres Merkmal, das nicht im Material steht, und erkläre in einem Satz, wie es zum Abstand beitragen könnte.\n\n**D.** Berechne aus Material 3 für jedes der beiden Jahre den Abstand beim Studienbeginn zwischen den beiden Gruppen in Prozentpunkten. Erkläre, wie die Auswahl der Gruppen zu den unterschiedlichen Abständen beigetragen haben könnte. Entscheide, welcher Abstand die Wirkung von Startklar für die Angemeldeten besser schätzt, und begründe das mit der Auswahl der Vergleichsgruppe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 107,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "a3d25c4f-76b8-53af-b09e-9977f25a088e"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 108
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "577f0e2d-643a-5a0c-833b-301622a6cb00"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 174,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Die Prüfung wurde nicht abgegeben und deshalb auch nicht bewertet.\n\nZum Weitermachen wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls die jetzige Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 175,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Studienbeginn und Einkommen in Modellland\n\nDas ist eine Prüfung mit maximal **12 Punkten**. Bearbeite alle Teile A bis D selbstständig und gib sie zusammen in einer Abgabe ab. Vorher gebe ich keine Hinweise und prüfe auch keine Teillösungen.\n\n---\n\n*Alle Angaben sind erfundene Modelldaten.*\n\n### Material 1: Studienbeginn\n\nEine erfundene Studie begleitet 1.000 junge Menschen nach dem Schulabschluss.\n\n| Bildung der Eltern | gute Noten: Personen | davon Studium begonnen | andere Noten: Personen | davon Studium begonnen |\n|---|---|---|---|---|\n| mindestens ein Elternteil hat studiert | 300 | 240 | 100 | 40 |\n| kein Elternteil hat studiert | 200 | 120 | 400 | 60 |\n\n### Material 2: Einkommen\n\nEine zweite erfundene Studie befragt 1.000 andere Menschen. Alle sind 35 Jahre alt und arbeiten Vollzeit. Die Noten stammen aus ihrer Schulzeit. Angegeben ist das durchschnittliche Bruttoeinkommen im Monat.\n\n| Abschluss | gute Noten: Personen | gute Noten: Einkommen | andere Noten: Personen | andere Noten: Einkommen | alle: Einkommen |\n|---|---|---|---|---|---|\n| Studium | 400 | 4.600 Euro | 100 | 4.100 Euro | 4.500 Euro |\n| Berufsausbildung | 100 | 4.000 Euro | 400 | 3.500 Euro | 3.600 Euro |\n\nIn beiden Studien gilt: Innerhalb jeder Notengruppe kommt jede einzelne Note in den verglichenen Gruppen mit demselben Anteil vor.\n\n### Material 3: Das Programm Startklar\n\nStartklar bietet Beratung zum Studium. Es richtet sich an junge Menschen, deren Eltern nicht studiert haben. Im ersten Jahr konnte sich jeder von ihnen anmelden, und alle Angemeldeten durften teilnehmen. Im zweiten Jahr meldeten sich 400 an. Es gab nur 200 Plätze, und das Los entschied. Programm und Jahrgänge waren in beiden Jahren sonst gleich.\n\n| Jahr | Gruppe | Personen | davon Studium begonnen |\n|---|---|---|---|\n| erstes | teilgenommen | 200 | 140 |\n| erstes | nicht angemeldet | 800 | 200 |\n| zweites | angemeldet, Platz gelost, teilgenommen | 200 | 140 |\n| zweites | angemeldet, keinen Platz gelost | 200 | 120 |\n\n---\n\n### Aufgaben\n\n**A.** Berechne aus Material 1 für beide Herkunftsgruppen, wie viel Prozent aller jungen Menschen der Gruppe ein Studium begannen. Berechne aus der letzten Spalte von Material 2, um wie viel Prozent das Einkommen mit Studium über dem Einkommen mit Berufsausbildung liegt. Fasse beide Befunde in je einem Satz zusammen, ohne eine Ursache zu behaupten. Lässt sich aus den beiden Materialien auch angeben, wie viel die jungen Menschen der beiden Herkunftsgruppen später verdienen? Begründe deine Antwort.\n\n**B.** Betrachte in Material 1 nur die jungen Menschen mit guten Noten. Berechne für beide Herkunftsgruppen, wie viel Prozent von ihnen ein Studium begannen. Erkläre zwei mögliche Ursachen für diesen Unterschied. Führe jede in mindestens zwei Schritten von der Familie zum Studienbeginn. Begründe außerdem, warum Hilfe beim Lernen, die zu besseren Noten führt, gerade diesen Unterschied nicht erklärt.\n\n**C.** In einem Kommentar zu Material 2 steht: „Der ganze Abstand beim Einkommen kommt vom Studium.“ Beurteile diese Behauptung mit den Zahlen aus Material 2 und erkläre, welche Rolle die Schulnoten spielen. Kannst du sicher sein, dass das Studium den Abstand bei gleichen Noten verursacht? Begründe deine Antwort. Nenne dazu ein weiteres Merkmal, das nicht im Material steht, und erkläre in einem Satz, wie es zum Abstand beitragen könnte.\n\n**D.** Berechne aus Material 3 für jedes der beiden Jahre den Abstand beim Studienbeginn zwischen den beiden Gruppen in Prozentpunkten. Erkläre, wie die Auswahl der Gruppen zu den unterschiedlichen Abständen beigetragen haben könnte. Entscheide, welcher Abstand die Wirkung von Startklar für die Angemeldeten besser schätzt, und begründe das mit der Auswahl der Vergleichsgruppe.\n\n---\n\nSchick mir deine Lösung, wenn du mit allen Teilen fertig bist. Falls du nicht weiterkommst, kannst du auch den Stand abgeben, den du hast, oder die Prüfung ohne Bewertung verlassen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "577f0e2d-643a-5a0c-833b-301622a6cb00"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5
+   }
+  },
+  {
+   "index": 176,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nEltern studiert: (240 + 40) / (300 + 100) = 280/400 = **70 %**\nEltern nicht studiert: (120 + 60) / (200 + 400) = 180/600 = **30 %**\nEinkommen: 4.500 / 3.600 = 1,25, also **25 % mehr** mit Studium.\n\n- Von den jungen Menschen mit mindestens einem studierten Elternteil begannen 70 % ein Studium, von denen ohne studierte Eltern 30 %.\n- Die befragten 35-Jährigen in Vollzeit mit Studium verdienen im Durchschnitt 25 % mehr als die mit Berufsausbildung.\n\nWie viel die beiden Herkunftsgruppen später verdienen, lässt sich **nicht** angeben. Material 2 befragt andere Personen und erfasst die Bildung der Eltern nicht. Man müsste annehmen, dass sich ein Studium für beide Herkunftsgruppen gleich auszahlt und die Zahlen übertragbar sind, und das zeigen die Materialien nicht. Außerdem weiß man nicht, wer das Studium abschließt und wer Vollzeit arbeitet.\n\n**B.**\nEltern studiert: 240/300 = **80 %**\nEltern nicht studiert: 120/200 = **60 %**\nDer Unterschied ist 20 Prozentpunkte.\n\n1. Geld: Eltern ohne Studium verdienen vielleicht im Schnitt weniger → sie können das Kind während des Studiums weniger unterstützen → das Kind scheut Kosten und Schulden und will lieber gleich Geld verdienen → es beginnt seltener ein Studium.\n2. Information: Studierte Eltern kennen Bewerbung, Fächer und Finanzierung → sie können ihr Kind beraten → das Kind ist weniger unsicher und traut sich das Studium eher zu → es beginnt häufiger eines.\n\nLernhilfe erklärt diesen Unterschied nicht, weil hier nur Personen mit guten Noten verglichen werden und die einzelnen Noten in beiden Gruppen gleich verteilt sind. Besseren Noten durch Hilfe kann höchstens erklären, warum mehr Kinder von Studierten überhaupt gute Noten haben (300/400 = 75 % gegenüber 200/600 = 33 %).\n\n**C.**\nAbstand insgesamt: 4.500 − 3.600 = 900 Euro\nGute Noten: 4.600 − 4.000 = 600 Euro\nAndere Noten: 4.100 − 3.500 = 600 Euro\n\nDie Behauptung ist **falsch**. Bei gleichen Noten beträgt der Abstand nur 600 Euro. Die übrigen 300 Euro kommen daher, dass unter den Studierten viel mehr gute Noten haben (400/500 = 80 %) als unter denen mit Ausbildung (100/500 = 20 %). Gute Noten gehen bei gleichem Abschluss mit 500 Euro mehr einher. Probe: (0,8 − 0,2) · 500 = 300.\n\nSicher sein, dass das Studium die 600 Euro verursacht, kann ich nicht, weil sich die Gruppen auch sonst unterscheiden können. Ein Beispiel ist der Ehrgeiz: Wer ehrgeiziger ist, studiert vielleicht eher und verhandelt auch im Beruf öfter um mehr Gehalt oder eine Beförderung, sodass ein Teil des Abstands daran läge.\n\n**D.**\nErstes Jahr: 140/200 = 70 %, 200/800 = 25 %, Abstand **45 Prozentpunkte**\nZweites Jahr: 140/200 = 70 %, 120/200 = 60 %, Abstand **10 Prozentpunkte**\n\nIm ersten Jahr haben sich die Leute selbst angemeldet. Wer sich anmeldet, interessiert sich vermutlich schon stärker für ein Studium und hätte auch ohne Startklar öfter eines begonnen. Der Abstand von 45 Punkten vermischt also diesen Unterschied mit der Wirkung des Programms. Dazu passt, dass im zweiten Jahr die Angemeldeten ohne Platz schon auf 60 % kommen.\n\nDie **10 Prozentpunkte** schätzen die Wirkung besser. Beide Gruppen hatten sich angemeldet, und nur das Los entschied, deshalb sind sie im Durchschnitt vergleichbar, auch beim Interesse. Das gilt aber nur für Angemeldete, nicht für die, die sich gar nicht anmelden würden. Bei je 200 Personen kann auch etwas Zufall dabei sein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten.** Nach meiner Bewertung ist „Studienbeginn und Einkommen in Modellland“ damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3/3 | 70 %, 30 % und 25 % stimmen. Beide Sätze behaupten keine Ursache. Du begründest sauber, warum sich kein späteres Einkommen je Herkunftsgruppe ableiten lässt: andere Personen, Bildung der Eltern nicht erfasst. |\n| **B** | 3/3 | 80 % und 60 % stimmen. Geld und Information führen jeweils in mehreren Schritten von der Familie zum Studienbeginn. Richtig erkannt: Lernhilfe wirkt über die Noten, und diese sind in den verglichenen Gruppen gleich verteilt. |\n| **C** | 3/3 | Du vergleichst bei gleichen Noten (600 statt 900 Euro) und zerlegst die übrigen 300 Euro mit einer Probe. Du hältst auch die 600 Euro nicht für gesichert und nennst mit dem Ehrgeiz ein passendes Merkmal samt Wirkungsweg. |\n| **D** | 3/3 | 45 und 10 Prozentpunkte stimmen. Du erklärst die Verzerrung durch Selbstanmeldung, nennst das Los als Grund für die Vergleichbarkeit und begrenzt die Aussage auf die Angemeldeten. |\n\n**Zum Vergleich mit der Musterlösung:** Sie geht im Kern denselben Weg. Als weitere Merkmale in C nennt sie den Ort des Aufwachsens oder Kontakte der Familie, dein Ehrgeiz-Beispiel ist genauso gültig. Zu A ergänzt sie, dass jemand ohne Studienbeginn nicht automatisch eine Berufsausbildung abschließt.\n\nAls Nächstes käme **„Vorstellungen sozialer Gerechtigkeit anwenden“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+      "expectedStateVersion": 108,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a3d25c4f-76b8-53af-b09e-9977f25a088e",
+      "savedMastery": 1,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "577f0e2d-643a-5a0c-833b-301622a6cb00"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 15.2
+   }
+  },
+  {
+   "index": 177,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Vorstellungen sozialer Gerechtigkeit anwenden\n\n**Ein Beispiel:** Mira, Jonas und Elif haben eine Fahrradwerkstatt betrieben und 1.200 Euro Gewinn gemacht.\n\n- Mira hat 60 Stunden gearbeitet, Jonas 40 und Elif 20.\n- Jonas braucht 300 Euro für eine Brille, Elif 900 Euro für ein Hörgerät. Mira braucht nichts Besonderes.\n- Nur Mira konnte vorher einen Reparaturkurs besuchen. Der nächste Kurs steht allen offen, kostet aber 600 Euro je Person. Jonas und Elif haben dafür kein eigenes Geld.\n\n| Grundsatz | Worauf er schaut | Mira | Jonas | Elif |\n|---|---|---|---|---|\n| **Leistung** | Beitrag (hier Arbeitsstunden) | 600 € | 400 € | 200 € |\n| **Bedarf** | was jemandem Wichtiges fehlt | 0 € | 300 € | 900 € |\n| **Gleichheit** | jede Person zählt gleich | 400 € | 400 € | 400 € |\n| **Chancen** | faire Startbedingungen | 0 € | 600 € | 600 € |\n\nDie Tatsachen sind immer dieselben, aber jeder Grundsatz hält ein anderes Merkmal für entscheidend. Welches zählen soll, ist eine Wertfrage, die man nicht allein durch Rechnen lösen kann.\n\n---\n\n**Jetzt du: Wer bekommt die freie Wohnung?**\n\nEine Wohnungsgenossenschaft vermietet Wohnungen an ihre Mitglieder. Ihr gehören mehrere Häuser. Eine Wohnung ist frei. Drei Mitglieder bewerben sich.\n\n- **Nadja** hat 200 Stunden an den Häusern mitgearbeitet. Ihre jetzige Wohnung ist trocken und groß genug.\n- **Paul** hat 40 Stunden mitgearbeitet. Er wohnt mit zwei Kindern in einem Zimmer mit Schimmel.\n- **Samira** hat noch nicht mitgearbeitet. Sie hat eine Ausbildungsstelle in der Stadt. Ohne Wohnung am Ort kann sie die Stelle nicht antreten, weil der Weg zu weit ist.\n\n**a)** Wer bekommt die Wohnung nach Leistung, wer nach Bedarf und wer nach Chancen? Nenne jeweils die Angabe, die entscheidet. Beschreibe dann, wie man nach dem Grundsatz der Gleichheit vorgehen könnte.\n\n**b)** Erkläre, warum Leistung und Bedarf zu verschiedenen Urteilen führen, obwohl alle dieselben Angaben kennen.\n\n**c)** Der Vorstand gibt Samira den Vorrang. Ein Mitglied widerspricht: „Dann hat Nadjas Einsatz gar nicht gezählt.“ Auf welchen Grundsatz stützt sich der Widerspruch? Welche Angabe im Fall müsste anders sein, damit auch dieser Grundsatz für Samira spricht?\n\n**d)** Künftig soll gelten: „Bewerben kann sich nur, wer montags um 10 Uhr persönlich ins Büro kommt.“ Der Vorstand sagt: „Die Regel ist für alle gleich, also benachteiligt sie niemanden.“ Finde den Denkfehler und schlage eine bessere Regel vor.\n\nAntworte in deinen eigenen Worten. Wenn dir am Beispiel etwas unklar ist, frag gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+      "expectedStateVersion": 109,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 110
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c7341b02-3da3-50f8-a750-5d10ed7c9958"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "577f0e2d-643a-5a0c-833b-301622a6cb00",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 1.6
+   }
+  }
+ ]
+}

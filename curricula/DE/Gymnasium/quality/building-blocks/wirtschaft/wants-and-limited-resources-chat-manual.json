@@ -1,0 +1,1040 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "425852e0-66f9-5752-a7e3-11fa9036a387",
+ "label": "wants-and-limited-resources",
+ "title": "Wünsche und knappe Mittel",
+ "taskId": "12f4f939-787f-5bcc-9d2a-481727f3b6fd",
+ "contentSha256": "sha256:d6baa80260b0d7b087737d9a8931ced2b4d69339838e07f5f8409ee08f16dfb1",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:d01469ef5e72c94e675e5bb0fadf45349b05e802e288aede56116792a0b2a54a"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "8",
+  "focus": "Klasse 8",
+  "blocks": 15,
+  "sequence": [
+   "wants-and-limited-resources",
+   "the-cost-of-a-choice",
+   "what-makes-something-money",
+   "paying-by-cash-card-or-phone",
+   "a-month-on-a-fixed-budget",
+   "saving-and-investing",
+   "protecting-against-financial-risks",
+   "borrowing-and-debt",
+   "who-to-trust-when-shopping",
+   "what-product-labels-tell-us",
+   "why-we-need-laws",
+   "when-a-purchase-is-legally-binding",
+   "when-goods-are-faulty",
+   "the-law-online",
+   "buying-online"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 177,
+  "conversations": 30,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-8/manual/walk-manual-transcript-177.json",
+   "finalSha256": "sha256:b2d0fffea3147f0d47d2b58ac9929cf2799346d9e6466af22f2072212d2559f8",
+   "sha256": "sha256:25dab4a60b2eb46a06054467699c891913d0b86ec406e3e608e1d610e9e62ed0",
+   "bytes": 612573,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 1,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "91fab439-a933-5e20-95e0-4e2f78212ba7",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 5,
+   "conversation": 1,
+   "stoppedAtGoalId": "91fab439-a933-5e20-95e0-4e2f78212ba7",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 6,
+   "newLearningSession": true,
+   "resumedAtGoalId": "91fab439-a933-5e20-95e0-4e2f78212ba7",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "12f4f939-787f-5bcc-9d2a-481727f3b6fd",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f9bb74222ddef1c6cfdc221a4ed199e790a9783509a1682a1724b7a0f65b4add",
+    "rubricRevision": "sha256:5b6cf6d2081d25787c12f7b74ee12ebc89ee3315b86e11745c90ab8366d88631",
+    "fingerprint": "sha256:f181c46dc47e6c886c4001a437ab90e960bbbc9faaa602a73179896a7b8fbcbc",
+    "passedAt": "2026-12-28T21:17:59.198252Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 9,
+   "taskCoverage": 1,
+   "handedInTurn": 10,
+   "evaluatedInTurn": 10,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 10,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 10,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:f9bb74222ddef1c6cfdc221a4ed199e790a9783509a1682a1724b7a0f65b4add",
+    "rubricRevision": "sha256:5b6cf6d2081d25787c12f7b74ee12ebc89ee3315b86e11745c90ab8366d88631",
+    "fingerprint": "sha256:f181c46dc47e6c886c4001a437ab90e960bbbc9faaa602a73179896a7b8fbcbc",
+    "passedAt": "2026-12-28T21:17:59.198252Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+   "toTitle": "Opportunitätskosten bestimmen",
+   "to": {
+    "block": "the-cost-of-a-choice",
+    "unitId": "05abda30-d022-59d4-bd8e-7e66aed53769"
+   },
+   "turn": 11,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 4,
+   "goalId": "91fab439-a933-5e20-95e0-4e2f78212ba7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 9,
+   "goalId": "12f4f939-787f-5bcc-9d2a-481727f3b6fd",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 11,
+   "goalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:15:36.128Z",
+   "endedAt": "2026-12-28T21:16:44.322Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:16:44.930Z",
+   "endedAt": "2026-12-28T21:18:16.243Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "28b52e20-7b05-5fb2-9156-5303dfd3c218": "Bedürfnisse, Güter und Knappheit unterscheiden",
+  "91fab439-a933-5e20-95e0-4e2f78212ba7": "Nach dem ökonomischen Prinzip entscheiden",
+  "12f4f939-787f-5bcc-9d2a-481727f3b6fd": "Das Klassenfest",
+  "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb": "Opportunitätskosten bestimmen",
+  "caf3ceaa-b376-519e-bc36-c3f819082402": "Konsumdaten grafisch darstellen und interpretieren",
+  "1d50c57f-14f2-50f3-8fe7-d102ffcb1099": "Lernkarten - Grundbegriffe des Wirtschaftens",
+  "8c3ebc36-22e6-5c9d-a921-e8b3e679261c": "Zeit im Haushalt planen"
+ },
+ "cost": {
+  "coachUsd": 0.5573,
+  "learnerUsd": 0.0825,
+  "totalUsd": 0.6398
+ },
+ "startedAt": "2026-12-28T21:15:36.128Z",
+ "finishedAt": "2026-12-28T21:18:16.243Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Bedürfnisse, Güter und Knappheit unterscheiden\n\nAm Ende kannst du Wünsche von den Dingen und Leistungen unterscheiden, die sie erfüllen, und erklären, warum man auswählen muss. Dazu ein Beispiel:\n\n**Emil (14) ist auf dem Stadtfest und hat 12 Euro dabei.**\n- Er ist hungrig und möchte Nudeln für 5 Euro.\n- Seine Freunde gehen an die Kletterwand. Eine Runde mit Trainerin kostet 6 Euro.\n- Außerdem gefällt ihm eine Mütze für 9 Euro.\n\n**Was würdest du Emil raten, und warum?** Überlege dabei auch, was ihm eigentlich jeweils *fehlt*, wenn er sich Nudeln, Klettern oder die Mütze wünscht.\n\nSchreib einfach deine erste Idee, sie muss nicht perfekt sein. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "28b52e20-7b05-5fb2-9156-5303dfd3c218"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 9
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "caf3ceaa-b376-519e-bc36-c3f819082402"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde Emil raten, für 5 Euro Nudeln zu essen und für 6 Euro zu klettern. Das sind zusammen 11 Euro, also bleibt ihm 1 Euro übrig. Alles drei geht nicht, weil 5 + 6 + 9 = 20 Euro wären und er nur 12 hat.\n\nBei den Nudeln fehlt ihm Essen, weil er Hunger hat. Beim Klettern will er eher Spaß haben und mit seinen Freunden zusammen sein. Bei der Mütze geht es vielleicht darum, gut auszusehen, oder um Wärme.",
+   "coach": [
+    "Das ist gut begründet. Deine Rechnung stimmt, und du hast erkannt, dass 12 Euro nicht für alles reichen. Wählt Emil Nudeln und Klettern, **verzichtet er auf die Mütze**. Auch dein „vielleicht Aussehen, vielleicht Wärme“ ist treffend, denn **es zählt der Grund, nicht die Sache**.\n\nDazu die passenden Begriffe:\n\n- Ein **Bedürfnis** ist das Gefühl, dass etwas fehlt, und der Wunsch, das zu ändern:\n  - **Grundbedürfnis:** was man zum Leben braucht (satt werden, nicht frieren)\n  - **soziales Bedürfnis:** dazugehören, anerkannt sein (bei den Freunden sein)\n  - **weiteres Bedürfnis:** was das Leben schöner oder spannender macht (Spaß)\n- Ein **Gut** ist das, was ein Bedürfnis erfüllt. Ein **Sachgut** kann man anfassen (Nudeln, Mütze). Bei einer **Dienstleistung** tut jemand etwas für dich (die Trainerin).\n- Ein **freies Gut** reicht für alle, ohne dass jemand verzichten muss, zum Beispiel die Luft auf dem Fest.\n- **Knappheit** heißt, dass die Mittel, etwa das Geld, nicht für alle Wünsche reichen.\n\nProbier das jetzt an einem neuen Fall aus.\n\n### Junas voller Nachmittag\n\nJuna (13) ist neu in der Stadt. Heute Nachmittag hat sie **240 Minuten** Zeit und **10 Euro**. Sie hat vier Wünsche. Der Weg ist in jeder Zeitangabe schon enthalten. Zwei Dinge gleichzeitig gehen nicht.\n\n| Wunsch | Junas Grund | Geld | Zeit |\n|---|---|---|---|\n| Suppe am Kiosk essen | „Ich habe seit gestern Abend nichts gegessen.“ | 4 Euro | 30 Minuten |\n| Noor im Park treffen | „Ich möchte hier Freunde finden.“ | 0 Euro | 120 Minuten |\n| einen Comic kaufen | „Ich will wissen, wie die Geschichte weitergeht.“ | 7 Euro | 60 Minuten |\n| Trommelstunde bei einem Lehrer | „Das macht mir bestimmt Spaß.“ | 5 Euro | 120 Minuten |\n\n**a)** Ordne jedem Wunsch eine Bedürfnisgruppe zu. Bestimme bei Suppe, Comic und Trommelstunde, ob es ein Sachgut oder eine Dienstleistung ist. Nenne ein freies Gut, das Juna im Park nutzt.\n\n**b)** Zeige mit zwei Rechnungen, dass weder das Geld noch die Zeit für alles reicht. Nenne eine Auswahl, die möglich ist, und sag, worauf Juna dann verzichtet.\n\n**c)** Junas Tante schenkt ihr 6 Euro dazu. Ihr Bruder sagt: „Jetzt musst du nichts mehr auswählen.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Zwei Menschen kaufen die gleiche Regenjacke. Bei dem einen steckt ein Grundbedürfnis dahinter, bei dem anderen ein soziales Bedürfnis. Erfinde für beide einen passenden Grund."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Suppe: Grundbedürfnis (sie hat lange nichts gegessen), Sachgut\n- Noor treffen: soziales Bedürfnis (sie will Freunde finden)\n- Comic: weiteres Bedürfnis (Neugier und Unterhaltung), Sachgut\n- Trommelstunde: weiteres Bedürfnis (Spaß), Dienstleistung, weil der Lehrer etwas für sie tut\n\nEin freies Gut im Park ist die Luft, die sie atmet.\n\n**b)**\n- Geld: 4 + 0 + 7 + 5 = 16 Euro, sie hat aber nur 10 Euro.\n- Zeit: 30 + 120 + 60 + 120 = 330 Minuten, sie hat aber nur 240.\n\nMöglich ist zum Beispiel Suppe und Noor treffen: 4 Euro und 150 Minuten. Dann verzichtet sie auf den Comic und die Trommelstunde. Es bleiben 6 Euro und 90 Minuten übrig. Der Comic würde zeitlich noch passen (210 Minuten), aber 4 + 7 = 11 Euro ist zu teuer. Die Trommelstunde wäre bezahlbar (9 Euro), aber mit 270 Minuten zu lang.\n\n**c)** Mit 10 + 6 = 16 Euro reicht das Geld jetzt genau für alles. Der Bruder vergisst aber die Zeit: Sie braucht immer noch 330 Minuten und hat nur 240, es fehlen also 90 Minuten. Sie muss weiterhin auswählen, weil auch Zeit knapp ist.\n\n**d)**\n- Person 1 (Grundbedürfnis): „Ich fahre jeden Tag mit dem Rad zur Schule und will bei Regen nicht nass werden und frieren.“\n- Person 2 (soziales Bedürfnis): „In meiner Wandergruppe haben alle diese Jacke, und ich will dazugehören.“",
+   "coach": [
+    "Sehr gut gelöst, alle vier Teile stimmen.\n\n- **Bedürfnisse und Güter:** Du hast nach Junas Gründen geordnet, Sachgut und Dienstleistung richtig unterschieden und mit der Luft ein freies Gut genannt.\n- **Auswählen:** Deine Rechnungen für Geld und Zeit sind richtig. Du hast auch geprüft, warum Comic oder Trommelstunde nicht mehr dazupassen.\n- **Denkfehler:** Genau, mehr Geld löst die Zeitknappheit nicht.\n- **Regenjacke:** Dieselbe Sache, zwei verschiedene Gründe und damit zwei verschiedene Bedürfnisse.\n\nAus meiner Sicht beherrschst du das Lernziel **„Bedürfnisse, Güter und Knappheit unterscheiden“**, und es ist gespeichert.\n\nZu dieser Einheit ist jetzt **1 Karteikarte fällig**. Danach wäre „Nach dem ökonomischen Prinzip entscheiden“ das nächste Thema.\n\nIst es okay, wenn wir mit der Karte weitermachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "28b52e20-7b05-5fb2-9156-5303dfd3c218",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "91fab439-a933-5e20-95e0-4e2f78212ba7"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 8.7
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Die Karteikarten-Übung ist gestartet, mit **1 fälligen Karte**. Beantworte und bewerte sie direkt in der Kartenansicht. Wenn du fertig bist, schreib wieder **„weiter“**, dann machen wir mit „Nach dem ökonomischen Prinzip entscheiden“ weiter.\n\nFalls bei dir keine Karte erscheint, sag mir Bescheid. Dann kannst du auch direkt mit dem neuen Thema anfangen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1d50c57f-14f2-50f3-8fe7-d102ffcb1099",
+      "practiceScopeId": "economics-j8",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 10,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.6,
+    "learner": 2
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Nach dem ökonomischen Prinzip entscheiden\n\nDu weißt jetzt, dass Geld und Zeit knapp sind. Nun geht es darum, wie man mit knappen Mitteln klug entscheidet. Probier es an diesem Fall:\n\n**Tarek besorgt Sticker für seine Tischtennisgruppe.** Beide Angebote sind gleich gut gedruckt.\n- **Laden:** 10 Sticker kosten 5 Euro, also 0,50 Euro pro Sticker.\n- **Onlineshop:** 0,30 Euro pro Sticker, dazu einmal 9 Euro Versand.\n\nÜberlege dir zwei Situationen:\n\n1. Die Gruppe braucht **genau 60 Sticker**. Wo sollte Tarek bestellen?\n2. Die Gruppe darf **höchstens 15 Euro** ausgeben und will möglichst viele Sticker. Wo sollte er jetzt kaufen?\n\n**Rechne beides aus und begründe.** Fällt dir dabei auf, was in den beiden Situationen jeweils von vornherein feststeht?\n\nWenn du möchtest, erkläre ich dir das Prinzip auch zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "91fab439-a933-5e20-95e0-4e2f78212ba7"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "91fab439-a933-5e20-95e0-4e2f78212ba7",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91fab439-a933-5e20-95e0-4e2f78212ba7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91fab439-a933-5e20-95e0-4e2f78212ba7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) wieder mit „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91fab439-a933-5e20-95e0-4e2f78212ba7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Nach dem ökonomischen Prinzip entscheiden\n\nDu lernst dabei, in Alltagssituationen zu erkennen, was schon feststeht, und damit eine Entscheidung zu begründen.\n\n**Ein Beispiel:** Tarek soll für seine Tischtennisgruppe Sticker besorgen. Beide Angebote sind gleich gut gedruckt:\n\n- **Laden:** 10 Sticker kosten 5 €.\n- **Onlineshop:** 0,30 € je Sticker, dazu einmal 9 € Versand.\n\n**Überleg mal:** Welches Angebot ist besser, wenn\n\n1. die Gruppe genau 60 Sticker braucht?\n2. die Gruppe höchstens 15 € ausgeben darf?\n\nRechne beide Fälle aus und sag jeweils, was vorgegeben ist. Ein erster Versuch reicht. Wenn dir das Minimal- und Maximalprinzip noch neu sind, erkläre ich sie dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "91fab439-a933-5e20-95e0-4e2f78212ba7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "91fab439-a933-5e20-95e0-4e2f78212ba7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Fall 1: Die Gruppe braucht genau 60 Sticker**\n- Laden: 60 : 10 = 6 Päckchen, 6 · 5 € = 30 €\n- Onlineshop: 60 · 0,30 € + 9 € = 18 € + 9 € = 27 €\n\nDer **Onlineshop** ist besser, weil er 3 € billiger ist. Vorgegeben ist das Ziel (60 Sticker), und man will dafür möglichst wenig Geld ausgeben. Ich glaube, das ist das Minimalprinzip.\n\n**Fall 2: Höchstens 15 €**\n- Laden: 15 € : 5 € = 3 Päckchen, also 30 Sticker\n- Onlineshop: 15 € − 9 € = 6 €, 6 € : 0,30 € = 20 Sticker\n\nDer **Laden** ist besser, weil man 10 Sticker mehr bekommt. Vorgegeben ist das Geld (15 €), und man will damit möglichst viele Sticker bekommen. Das müsste das Maximalprinzip sein.\n\nKurze Probe: 20 · 0,30 € + 9 € = 15 €, das passt.",
+   "coach": [
+    "**Beides richtig, du hast das Ziel sicher erreicht und es ist als gemeistert gespeichert.**\n\n- **60 Sticker:** Das Ziel steht fest, du suchst die geringsten Kosten (27 € statt 30 €). Das ist das **Minimalprinzip**.\n- **15 €:** Die Mittel stehen fest, du suchst die meisten Sticker (30 statt 20). Das ist das **Maximalprinzip**. Deine Vermutungen stimmen also beide.\n\nStark ist auch deine Probe beim Onlineshop. Und du siehst an deinen Ergebnissen: Dasselbe Angebot ist nicht immer das bessere. Es kommt darauf an, was vorgegeben ist.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt „Das Klassenfest“, die Abschlussaufgabe, die du wie eine Klassenarbeit allein bearbeitest.\n\nMöchtest du jetzt mit der Lernkarte weitermachen, oder hast du noch Fragen zum ökonomischen Prinzip?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "91fab439-a933-5e20-95e0-4e2f78212ba7",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "91fab439-a933-5e20-95e0-4e2f78212ba7",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "12f4f939-787f-5bcc-9d2a-481727f3b6fd"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 4.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine Lernkarte ist bereit. Bearbeite sie direkt in der Kartenansicht: erst selbst antworten, dann aufdecken und dich bewerten.\n\nWenn du fertig bist, schreib einfach „weiter“. Dann geht es mit „Das Klassenfest“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "1d50c57f-14f2-50f3-8fe7-d102ffcb1099",
+      "practiceScopeId": "economics-j8",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 13,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Das Klassenfest\n\nDas ist eine Abschlussaufgabe und läuft wie eine Klassenarbeit. Du bearbeitest alle Teile allein und gibst **einmal alles zusammen** ab. Hinweise oder Rückmeldungen gibt es erst nach der Bewertung. Höchstpunktzahl: **12 Punkte**.\n\n---\n\nEine erfundene Klasse plant ein Fest.\n\n**Die Wunschliste.** In der Klassenkasse sind 150 Euro. Mehr Geld kommt nicht dazu. Die Preise stehen fest, und jeden Wunsch gibt es nur ganz oder gar nicht.\n\n| Wunsch | Grund der Klasse | Kosten |\n|---|---|---|\n| fertige Suppe für alle | „Nach dem Unterricht haben alle Hunger.“ | 60 Euro |\n| gleiche T-Shirts | „Dann sieht jeder, dass wir zusammengehören.“ | 110 Euro |\n| Auftritt eines Zauberers | „Wir wollen staunen und lachen.“ | 90 Euro |\n\nDie T-Shirts sind schon bestellt, aber noch nicht bezahlt. Sagt die Klasse die Bestellung ab, zahlt sie dafür 20 Euro und bekommt keine T-Shirts.\n\nOskar sagt: „Wenn wir nur klug auswählen, muss kein Wunsch offen bleiben.“\n\nSaft, Musik und Lampions bezahlt der Förderverein. Das ist ein Verein, der die Schule unterstützt. Die Klassenkasse wird dafür nicht gebraucht.\n\n**Der Saft.** Der Förderverein gibt für Saft höchstens 36 Euro. Dafür will die Klasse möglichst viele Liter bekommen. Der Laden verkauft nur ganze Kisten. Die Klasse kauft nur eine der beiden Sorten. Beide schmecken allen gleich gut.\n\n| Sorte | Inhalt einer Kiste | Preis einer Kiste |\n|---|---|---|\n| Apfel | 9 Liter | 12 Euro |\n| Traube | 20 Liter | 25 Euro |\n\nLotte sagt: „Traube kostet je Liter weniger. Also bekommen wir mit Traube den meisten Saft für unser Geld.“\n\n**Die Musik.** Das Programm ist beschlossen: 3 Stunden Karaoke mit einer Musikanlage und zwei Mikrofonen. Anlage und Mikrofone müssen vom selben Verleih kommen, sonst passen sie nicht zusammen. Der Förderverein will dafür möglichst wenig bezahlen. Alle Anlagen klingen gleich gut.\n\n| Verleih | Angebot |\n|---|---|\n| Nord | 12 Euro je Stunde für die Anlage mit einem Mikrofon, zweites Mikrofon einmalig 6 Euro |\n| Süd | 30 Euro für den ganzen Tag, Anlage mit einem Mikrofon, ein zweites gibt es nicht |\n| West | 45 Euro für den ganzen Tag, Anlage mit zwei Mikrofonen |\n\n**Die Lampions.** Der Laden hat noch zwei Sets mit den gleichen Lampions. Im kleinen Set sind 20 Lampions für 15 Euro. Im großen Set sind 32 Lampions für 24 Euro. Die Klasse kauft genau eines der beiden Sets. Edda gibt den Auftrag: „Besorgt möglichst viele Lampions für möglichst wenig Geld!“\n\n---\n\n### Aufgaben\n\n**A.** Nenne zu jedem Gut auf der Wunschliste das Bedürfnis, das es erfüllt. Gib bei Suppe, T-Shirts und Auftritt an, ob es ein Sachgut oder eine Dienstleistung ist. Prüfe Oskars Behauptung mit den Beträgen. Welche Wünsche bleiben offen, wenn die Klasse die T-Shirts behält? Welche Wünsche sind nach der Absage einzeln bezahlbar, und reicht das Geld auch für beide zusammen? Gib an, worauf die Klasse bei jeder Wahl verzichtet. Lassen sich durch die Absage mehr Wünsche erfüllen?\n\n**B.** Bestimme, was beim Saft vorgegeben ist, und nenne das passende Prinzip. Prüfe mit einer Rechnung, ob Lottes Aussage über den Preis je Liter stimmt. Beurteile danach mit einer weiteren Rechnung, ob ihre Folgerung stimmt, und erkläre, woran das liegt.\n\n**C.** Bestimme, was bei der Musik vorgegeben ist, und nenne das passende Prinzip. Entscheide, welchen Verleih die Klasse nehmen soll, und begründe deine Wahl gegenüber den beiden anderen Angeboten. Gib außerdem an, welcher Verleih richtig wäre, wenn im Programm nur ein Mikrofon vorgesehen wäre.\n\n**D.** Erkläre an den beiden Sets, warum Eddas Auftrag nicht zu einer klaren Entscheidung führt. Arbeite dann rückwärts und schreibe zwei bessere Aufträge. Der erste gibt ein Ziel fest vor, und nach ihm ist das kleine Set die richtige Wahl. Der zweite gibt ein Budget fest vor, und nach ihm ist das große Set die richtige Wahl. Begründe beide Male kurz, warum das Set passt, und nenne das Prinzip."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "12f4f939-787f-5bcc-9d2a-481727f3b6fd"
+       ],
+       "offered": 9
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "12f4f939-787f-5bcc-9d2a-481727f3b6fd",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 15
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "12f4f939-787f-5bcc-9d2a-481727f3b6fd",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "12f4f939-787f-5bcc-9d2a-481727f3b6fd",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17.9,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wunschliste**\n\n| Gut | Bedürfnis | Art |\n|---|---|---|\n| Suppe | Hunger stillen | Sachgut |\n| T-Shirts | Zugehörigkeit zur Gruppe | Sachgut |\n| Zauberer-Auftritt | Unterhaltung (staunen und lachen) | Dienstleistung |\n\n**Oskars Behauptung:** 60 € + 110 € + 90 € = 260 €. In der Kasse sind aber nur 150 €, es fehlen 110 €. Also können auch bei klugem Auswählen nicht alle Wünsche erfüllt werden. Oskar hat nicht recht.\n\n**T-Shirts behalten:** 150 € − 110 € = 40 €. Suppe (60 €) und Zauberer (90 €) bleiben beide offen.\n\n**T-Shirts absagen:** 150 € − 20 € = 130 €. Die Suppe (60 €) ist einzeln bezahlbar und der Zauberer (90 €) auch. Beide zusammen kosten 150 €, das reicht nicht (20 € fehlen).\n\n**Verzicht bei jeder Wahl:**\n- T-Shirts behalten: Verzicht auf Suppe und Zauberer (40 € übrig)\n- Absagen und Suppe: Verzicht auf T-Shirts und Zauberer (70 € übrig)\n- Absagen und Zauberer: Verzicht auf T-Shirts und Suppe (40 € übrig)\n\nDurch die Absage lassen sich **nicht mehr** Wünsche erfüllen. Es bleibt bei höchstens einem, man kann nur anders wählen.\n\n**B. Saft**\n\nVorgegeben sind die Mittel (höchstens 36 €), gesucht sind möglichst viele Liter. Das ist das **Maximalprinzip**.\n\n- Preis je Liter: Apfel 12 € : 9 = etwa 1,33 €, Traube 25 € : 20 = 1,25 €. Lottes Aussage zum Literpreis stimmt.\n- Für 36 €: Apfel 3 Kisten = 36 €, also 27 Liter. Traube nur 1 Kiste = 25 €, also 20 Liter (2 Kisten wären 50 € und damit zu teuer).\n\nLottes Folgerung ist **falsch**, mit Apfel gibt es 7 Liter mehr. Das liegt daran, dass es nur ganze Kisten gibt. Bei Traube bleiben 11 € übrig, die man nicht nutzen kann, weil sie für eine zweite Kiste nicht reichen.\n\n**C. Musik**\n\nVorgegeben ist das Ziel (3 Stunden Karaoke mit Anlage und zwei Mikrofonen), die Kosten sollen möglichst klein sein. Das ist das **Minimalprinzip**.\n\n- Nord: 3 · 12 € + 6 € = 42 €\n- Süd: 30 €, aber nur ein Mikrofon\n- West: 45 €\n\nDie Klasse soll **Nord** nehmen. Süd ist zwar billiger, erfüllt aber das Ziel nicht, und ein Mikrofon von woanders würde nicht passen. West erfüllt das Ziel, ist aber 3 € teurer.\n\n**Nur ein Mikrofon:** Nord 3 · 12 € = 36 €, Süd 30 €, West 45 €. Dann wäre **Süd** richtig.\n\n**D. Lampions**\n\nEdda verlangt gleichzeitig möglichst viele Lampions und möglichst wenig Geld, es ist also nichts fest vorgegeben. Das kleine Set ist billiger (15 €), hat aber weniger Lampions (20). Das große hat mehr (32), kostet aber mehr (24 €). Auch der Stückpreis hilft nicht, denn beide Male sind es 0,75 € je Lampion (15 : 20 und 24 : 32).\n\n**Auftrag 1:** „Besorgt mindestens 20 Lampions und gebt dafür möglichst wenig Geld aus.“\nBeide Sets reichen, aber das **kleine** kostet nur 15 € statt 24 €. Das ist das **Minimalprinzip**.\n\n**Auftrag 2:** „Ihr dürft höchstens 24 € ausgeben. Besorgt dafür möglichst viele Lampions.“\nBeide Sets sind bezahlbar, aber das **große** hat 32 statt 20 Lampions. Das ist das **Maximalprinzip**.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten. Sehr stark!** Die Aufgabe „Das Klassenfest“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Wunschliste | 3 / 3 | Bedürfnisse und Güterarten stimmen. Du hast mit Beträgen belegt, dass höchstens ein Wunsch erfüllbar ist, und den Verzicht bei jeder Wahl genannt. |\n| **B** Saft | 3 / 3 | Maximalprinzip erkannt, Literpreise bestätigt und Lottes Folgerung mit 27 gegen 20 Liter widerlegt. Der Grund stimmt auch: Es gibt nur ganze Kisten. |\n| **C** Musik | 3 / 3 | Minimalprinzip erkannt, Süd ausgeschlossen, weil das Ziel nicht erreicht wird, dann Nord mit West verglichen. Auch der Fall mit einem Mikrofon stimmt. |\n| **D** Lampions | 3 / 3 | Du hast erklärt, warum Eddas Auftrag nicht entscheidbar ist, und zwei passende Aufträge mit dem richtigen Prinzip formuliert. |\n\n**Im Vergleich zur Musterlösung**\n- Dein Weg entspricht ihr in allen Teilen.\n- Mit dem Stückpreis von 0,75 € bei beiden Lampion-Sets bist du sogar über sie hinausgegangen.\n- Eine Ergänzung zu A: Hunger stillen ist ein **Grundbedürfnis**, Zugehörigkeit ein **soziales Bedürfnis**. Verlangt war diese Einordnung nicht.\n\nAls Nächstes käme **„Opportunitätskosten bestimmen“**: Was entgeht dir, wenn du dich für eine Möglichkeit entscheidest?\n\nSollen wir damit weitermachen, oder hast du noch Fragen zum Klassenfest?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "12f4f939-787f-5bcc-9d2a-481727f3b6fd",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "12f4f939-787f-5bcc-9d2a-481727f3b6fd",
+      "expectedStateVersion": 15,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "12f4f939-787f-5bcc-9d2a-481727f3b6fd",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 14
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Opportunitätskosten bestimmen\n\nDamit beginnt die Einheit „Was eine Entscheidung kostet“. Manches kostet nämlich mehr als nur den Preis auf dem Schild.\n\n**Ein Beispiel:** Nuri (14) hat am Freitagnachmittag 3 Stunden Zeit. Jede der drei Möglichkeiten füllt den ganzen Nachmittag:\n\n- **Freibad** mit Freunden, Eintritt 4 €\n- **Gartenarbeit** bei einer Bekannten: Er bekommt 18 €, der Bus dorthin kostet 2 €.\n- **Film** zu Hause\n\nNuri spart auf ein Zelt, und das Geld dafür ist ihm wichtiger als die Entspannung beim Film. Er geht trotzdem ins Freibad.\n\n**Was meinst du: Was kostet ihn das Freibad wirklich?** Worauf verzichtet er, und warum gerade darauf?\n\nSag einfach deine erste Idee. Wenn dir der Begriff „Opportunitätskosten“ noch neu ist, erkläre ich ihn dir auch gern zuerst."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+      "expectedStateVersion": 16,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 17
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8c3ebc36-22e6-5c9d-a921-e8b3e679261c"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b2f89f2e-bc13-583a-8e92-5f963e5e7bbb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.6
+   }
+  }
+ ]
+}

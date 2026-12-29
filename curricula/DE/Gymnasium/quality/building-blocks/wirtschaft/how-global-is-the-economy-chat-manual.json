@@ -1,0 +1,1114 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "80f489d9-b766-59c0-8255-6ff81639748e",
+ "label": "how-global-is-the-economy",
+ "title": "Wie global die Wirtschaft ist",
+ "taskId": "98c2d359-7fd1-5c1b-a250-5cca80afc5d4",
+ "contentSha256": "sha256:6a0013b0a3b619a3b74e82ec01668703c69c2b4ca822174db5e278898c87182b",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 267,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/manual/walk-manual-transcript-267.json",
+   "finalSha256": "sha256:4df45c3022da58668b614f011f814de0ab5c7053638ed9c399595ff677f6a724",
+   "sha256": "sha256:8b897fad4f124e26c343a537ae815fc115577a28dff3d1ad827c77b9f239a978",
+   "bytes": 1120400,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+   "chosenBy": "learner by a plain request to continue",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+     "completed": true,
+     "turn": 2,
+     "conversation": 1,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "1582ec45-1655-5f7c-a2bd-a3fc00e583fa",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "3e26fb9e-634c-5454-b11f-1d925201182c",
+     "completed": true,
+     "turn": 11,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "1582ec45-1655-5f7c-a2bd-a3fc00e583fa",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "1582ec45-1655-5f7c-a2bd-a3fc00e583fa",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "98c2d359-7fd1-5c1b-a250-5cca80afc5d4",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:dfd89d62974b484cff3361f5347ec04f9d0c478e29c64fe7b026d418b0cc807c",
+    "rubricRevision": "sha256:a5dab0002b99d690b0bfcfee831f48c6a79981c4057cf3768b0f70e36611c0a2",
+    "fingerprint": "sha256:e387e24ad2f4a48a1de098a2ff4ea79e2b0a4dede4f085f76a66a93f8e475f18",
+    "passedAt": "2026-12-28T22:21:09.935021Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 12,
+   "taskCoverage": 1,
+   "handedInTurn": 13,
+   "evaluatedInTurn": 13,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 13,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 13,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:dfd89d62974b484cff3361f5347ec04f9d0c478e29c64fe7b026d418b0cc807c",
+    "rubricRevision": "sha256:a5dab0002b99d690b0bfcfee831f48c6a79981c4057cf3768b0f70e36611c0a2",
+    "fingerprint": "sha256:e387e24ad2f4a48a1de098a2ff4ea79e2b0a4dede4f085f76a66a93f8e475f18",
+    "passedAt": "2026-12-28T22:21:09.935021Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+   "toTitle": "Absolute und komparative Kostenvorteile bestimmen",
+   "to": {
+    "block": "the-gains-from-trade",
+    "unitId": "345d63c0-4f73-5b6e-80bf-563b13ce26bd"
+   },
+   "turn": 14,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+   "preparedStart": true,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 3,
+   "goalId": "1582ec45-1655-5f7c-a2bd-a3fc00e583fa",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 8,
+   "goalId": "3e26fb9e-634c-5454-b11f-1d925201182c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 12,
+   "goalId": "98c2d359-7fd1-5c1b-a250-5cca80afc5d4",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 14,
+   "goalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 20,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:17:19.245Z",
+   "endedAt": "2026-12-28T22:18:29.683Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:18:30.321Z",
+   "endedAt": "2026-12-28T22:21:25.343Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d": "Globalisierung mit Daten beschreiben und Ursachen zuordnen",
+  "1582ec45-1655-5f7c-a2bd-a3fc00e583fa": "Strategien transnationaler Unternehmen analysieren",
+  "3e26fb9e-634c-5454-b11f-1d925201182c": "Digitale Globalisierung erklären",
+  "98c2d359-7fd1-5c1b-a250-5cca80afc5d4": "Hörgeräte aus Tarsia",
+  "2af877c7-110c-52dc-9e5f-972246407df2": "Absolute und komparative Kostenvorteile bestimmen",
+  "09e58ea8-1920-5600-bd2b-cc1f199d051f": "Outsourcing und Offshoring unterscheiden"
+ },
+ "cost": {
+  "coachUsd": 0.8291,
+  "learnerUsd": 0.1659,
+  "totalUsd": 0.995
+ },
+ "startedAt": "2026-12-28T22:17:19.245Z",
+ "finishedAt": "2026-12-28T22:21:25.343Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Globalisierung mit Daten beschreiben und Ursachen zuordnen**\n\n„Die Globalisierung ist vorbei“, steht in einer Schlagzeile. Globalisierung heißt hier, dass sich die Länder über Handel und Kapital verflechten. Stützen die Daten diese Behauptung?\n\n**Weltweite Werte in Prozent des Welt-BIP**\n\n| Jahr | Warenexporte | Dienstleistungsexporte | Zuflüsse von Direktinvestitionen |\n|---|---|---|---|\n| 2005 | 21,1 | 5,0 | 1,9 |\n| 2019 | 21,3 | 6,8 | 1,7 |\n| 2025 | 22,2 | 8,1 | 1,3 |\n\n*Quellen: WTO, UNCTAD, Weltbank, Stand Dezember 2026. Die Dienstleistungen sind ohne Regierungsleistungen erfasst, ihr Wert für 2025 ist vorläufig.*\n\n- **BIP** (Bruttoinlandsprodukt): die gesamte Wertschöpfung eines Gebiets in einem Jahr.\n- **Direktinvestitionen:** Ein Unternehmen baut oder kauft im Ausland einen Betrieb (ganz oder teilweise), um dort dauerhaft mitzuentscheiden.\n\n**Dein erster Versuch:**\n1. Beschreibe für jeden der drei Ströme, wie er sich von 2005 bis 2025 entwickelt hat: Richtung und Größe der Veränderung.\n2. Was sagst du damit zur Schlagzeile?\n\nEs muss noch nicht perfekt sein. Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag einfach Bescheid. Danach geht es um die Frage, **warum** sich solche Ströme verändern."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d"
+       ],
+       "offered": 20
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 9,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+      "expectedStateVersion": 9,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 10
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "1582ec45-1655-5f7c-a2bd-a3fc00e583fa"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Die drei Ströme von 2005 bis 2025** (Anteile am Welt-BIP)\n\n| Strom | Veränderung in Prozentpunkten | relativ zum Ausgangswert | Richtung |\n|---|---|---|---|\n| Warenexporte | 22,2 − 21,1 = **+1,1** | 1,1 / 21,1 ≈ +5 % | leicht gestiegen, fast stabil (bis 2019 nur +0,2) |\n| Dienstleistungsexporte | 8,1 − 5,0 = **+3,1** | 3,1 / 5,0 = +62 % | deutlich gestiegen |\n| Direktinvestitionen (Zuflüsse) | 1,3 − 1,9 = **−0,6** | −0,6 / 1,9 ≈ −32 % | deutlich gesunken |\n\nKurze Probe: 21,1 · 1,05 ≈ 22,2, 5,0 · 1,62 = 8,1 und 1,9 · 0,68 ≈ 1,3. Passt.\n\n**2. Zur Schlagzeile**\n\nSo pauschal stützen die Daten sie nicht. Der Handel mit Waren ist im Verhältnis zum BIP nicht zurückgegangen, und der mit Dienstleistungen ist sogar stark gewachsen. Nur bei den Direktinvestitionen gibt es einen Rückgang, die Kapitalverflechtung wächst also anscheinend langsamer als die Wirtschaft.\n\nVorsichtig wäre ich aber, weil wir nur drei einzelne Jahre sehen. Direktinvestitionen schwanken, glaube ich, ziemlich stark, und der Wert für Dienstleistungen 2025 ist nur vorläufig. Außerdem heißt ein sinkender Anteil am BIP nicht unbedingt, dass der Betrag in Dollar gesunken ist.",
+   "coach": [
+    "**Sehr gut gelöst.** Deine Rechnungen stimmen, du trennst die drei Ströme sauber und beurteilst die Schlagzeile differenziert. Auch deine Vorbehalte sind berechtigt, besonders der Unterschied zwischen Anteil und Betrag.\n\nEine Präzisierung: Die Zuflüsse zeigen, was in **einem Jahr neu** investiert wurde. Ihr gesunkener Anteil heißt, dass die neuen Investitionen im Verhältnis zur Wirtschaft kleiner waren. Über den gesamten Bestand an Auslandsbeteiligungen sagt er nichts.\n\nJetzt geht es um die **Ursachen**. Die zeigen die Zahlen allein nicht, dafür brauchst du Informationen zum Fall.\n\n### Was Halmar im Ausland kauft und baut\n\nModelldaten für das Modellland Halmar in Milliarden Euro. Abflüsse von Direktinvestitionen sind hier Geld, mit dem Betriebe aus Halmar im Ausland Werke bauen oder kaufen.\n\n| Jahr | BIP | Warenimporte | Dienstleistungsimporte | Abflüsse von Direktinvestitionen |\n|---|---|---|---|---|\n| 2008 | 200 | 40 | 10 | 6 |\n| 2016 | 250 | 75 | 10 | 5 |\n| 2024 | 400 | 100 | 24 | 20 |\n\n**Zwei Meldungen:**\n- **2010:** Halmar und seine Nachbarländer schaffen untereinander alle Zölle auf Waren ab.\n- **2017:** Betriebe in Halmar können Rechenleistung über das Netz im Ausland mieten. Eigene Großrechner brauchen sie nicht mehr.\n\n**a)** Berechne für alle drei Ströme und alle drei Jahre den Anteil am BIP. Beschreibe, um wie viele Prozentpunkte sich der Anteil der Warenimporte von 2008 bis 2016 und von 2016 bis 2024 verändert hat.\n\n**b)** Ordne jeder Meldung den Strom und den Zeitraum zu, zu denen sie passt. Nenne die Art der Ursache und erkläre die mögliche Wirkung Schritt für Schritt.\n\n**c)** Tarek sagt: „Der Anteil der Warenimporte ist von 2016 bis 2024 gesunken. Also hat Halmar 2024 weniger Geld für Waren aus dem Ausland ausgegeben als 2016.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: Zum Anstieg der Direktinvestitionen von 2016 bis 2024 gibt es keine Meldung. Erfinde eine wirtschaftliche Ursache, die nach Zeitpunkt, Strom und Richtung passt. Erkläre, wie sie wirkt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 6.1
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Anteile am BIP** (Strom / BIP · 100)\n\n| Jahr | Warenimporte | Dienstleistungsimporte | Direktinvestitionen (Abflüsse) |\n|---|---|---|---|\n| 2008 | 40/200 = 20 % | 10/200 = 5 % | 6/200 = 3 % |\n| 2016 | 75/250 = 30 % | 10/250 = 4 % | 5/250 = 2 % |\n| 2024 | 100/400 = 25 % | 24/400 = 6 % | 20/400 = 5 % |\n\nWarenimporte: von 2008 bis 2016 **+10 Prozentpunkte**, von 2016 bis 2024 **−5 Prozentpunkte**.\n\n**b) Meldungen zuordnen**\n\n**2010, Zölle:** Warenimporte, Zeitraum 2008 bis 2016 (20 % → 30 %). Es ist eine politische Ursache (Handelspolitik).\nWirkung: Zölle fallen weg → Waren aus den Nachbarländern werden in Halmar billiger → Haushalte und Betriebe kaufen mehr davon → die Warenimporte steigen, und zwar stärker als das BIP.\n\n**2017, Rechenleistung:** Dienstleistungsimporte, Zeitraum 2016 bis 2024 (4 % → 6 %). Es ist eine technische Ursache.\nWirkung: Rechenleistung lässt sich über das Netz mieten → Betriebe mieten bei Anbietern im Ausland, statt eigene Großrechner zu kaufen → sie bezahlen eine Dienstleistung aus dem Ausland → die Dienstleistungsimporte steigen.\n\nOb die Meldungen den ganzen Anstieg erklären, kann man aus den Daten aber nicht sicher sagen. Sie passen nur dazu.\n\n**c) Tareks Denkfehler**\n\nEr verwechselt den Anteil mit dem Betrag. Die Warenimporte sind von 75 auf 100 Milliarden Euro **gestiegen** (+25). Der Anteil sinkt nur, weil das BIP stärker gewachsen ist: +60 % (250 → 400), die Warenimporte nur um etwa +33 % (75 → 100).\n\n**d) Erfundene Ursache für die Direktinvestitionen** (2 % → 5 %, von 5 auf 20 Milliarden Euro)\n\n2018 steigen in Halmar die Löhne stark, weil Fachkräfte knapp werden. In einem anderen Land sind gut ausgebildete Arbeitskräfte deutlich billiger.\nWirkung: Produzieren wird in Halmar teurer → Unternehmen vergleichen die Kosten je Stück → sie bauen oder kaufen Werke im Ausland, um dort günstiger zu produzieren → die Abflüsse von Direktinvestitionen steigen.\n\nDas ist eine wirtschaftliche Ursache (Kostenunterschiede). Sie gilt aber nur, wenn die Arbeit im Ausland nicht im gleichen Maß weniger produktiv ist.",
+   "coach": [
+    "**Alle vier Teile stimmen.** Nach meiner Einschätzung beherrschst du das Lernziel **„Globalisierung mit Daten beschreiben und Ursachen zuordnen“**, und das ist gespeichert.\n\n- **a)** Alle Anteile und beide Veränderungen in Prozentpunkten sind richtig.\n- **b)** Du hast Strom, Zeitraum und Art der Ursache passend zugeordnet und die Wirkung Schritt für Schritt begründet. Stark ist dein Zusatz, dass eine passende Meldung noch nicht beweist, dass sie den ganzen Anstieg erklärt.\n- **c)** Du hast den Denkfehler genau getroffen und mit den Wachstumsraten belegt: Das BIP wuchs um 60 %, die Warenimporte nur um etwa 33 %.\n- **d)** Deine Ursache passt nach Zeitpunkt, Strom und Richtung. Der Vorbehalt zur Produktivität ist wichtig: Entscheidend sind die Kosten je Stück, nicht der Lohn allein.\n\nAls Nächstes käme **„Strategien transnationaler Unternehmen analysieren“**: wo ein Unternehmen einkauft, produziert, verkauft und Gewinne versteuert, und was das für die beteiligten Länder bedeutet.\n\nIst es für dich okay, damit weiterzumachen, oder hast du noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d9ed9f51-b2c5-5efb-9310-c647cd2f4a7d",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1582ec45-1655-5f7c-a2bd-a3fc00e583fa"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Strategien transnationaler Unternehmen analysieren**\n\nEin **transnationales Unternehmen** hat eigene Firmen (Tochterfirmen) in mehreren Ländern und lenkt sie gemeinsam. Alle zusammen bilden den **Konzern**. Er wählt für jede Aufgabe einen Ort:\n\n- **Einkaufen:** etwa dort, wo es spezialisierte Zulieferer gibt.\n- **Produzieren:** Dabei zählen auch die Lohnkosten je Stück, Zölle, Transport und sichere Lieferung.\n- **Verkaufen:** dort, wo viele Kunden mit genug Einkommen sind.\n- **Gewinn versteuern:** Liefern sich Tochterfirmen gegenseitig etwas, setzt der Konzern dafür einen Preis fest, den **Verrechnungspreis**. Er beeinflusst, in welchem Land wie viel Gewinn erscheint.\n\nProbier es direkt an einem Fall. Wenn du vorher ein durchgerechnetes Beispiel möchtest, sag Bescheid.\n\n### Ein Zelt und vier Länder\n\nDer erfundene Konzern Trekvida verkauft im Jahr 100 000 Zelte. Alle Angaben sind Modelldaten. Im Modell versteuert jede Tochterfirma ihren Gewinn in ihrem Land.\n\n- **Land F:** Hier kauft Trekvida Stoff. Nur hier stellt eine Fabrik wasserdichten Stoff aus alten Netzen her.\n- **Land G:** Hier näht eine Tochterfirma die Zelte. Ein Zelt kostet sie insgesamt 60 Euro. Steuersatz: 20 %.\n- **Land H:** Hier verkauft eine Tochterfirma die Zelte an viele Campingfans, für 150 Euro je Stück. Neben dem Einkauf hat sie Kosten von 40 Euro je Zelt. Steuersatz: 30 %.\n- **Land I:** Hier hat eine Tochterfirma ein kleines Büro. Steuersatz: 5 %.\n- **Land J:** Hier könnte Trekvida ein Zelt für 52 Euro herstellen. Land H verlangt für Zelte aus Land J einen Zoll von 25 % auf den Einkaufspreis. Zelte aus Land G sind zollfrei.\n\nZwei Wege der Rechnung sind möglich. Die Zelte fahren immer direkt von G nach H.\n- **Weg eins:** G verkauft an H für 100 Euro je Zelt.\n- **Weg zwei:** G verkauft an I für 65 Euro je Zelt. I verkauft an H für 105 Euro je Zelt. Das Büro in I hat sonst keine Kosten.\n\n**a)** Nenne den Grund für den Einkauf in F und für den Verkauf in H. Begründe mit einer Rechnung, warum Trekvida in G und nicht in J nähen lässt. Nimm für den Zoll einen Einkaufspreis von 100 Euro an.\n\n**b)** Berechne für beide Wege den Gewinn und die Steuer der Tochterfirmen in G, H und I. Wie viel spart der Konzern mit Weg zwei?\n\n**c)** Ein Manager sagt: „Auf Weg zwei entsteht in Land I der höchste Gewinn. Also wird dort am meisten geleistet.“ Finde den Denkfehler. Erkläre dann, was Weg zwei für die Staaten G und I bedeutet.\n\n**d)** Jetzt rückwärts: Zwei Jahre später schließt Trekvida die Näherei in G und eröffnet eine in J. Die Herstellungskosten sind unverändert. Erschließe eine politische Entscheidung, die das erklärt. Nenne je eine Folge für G und J."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1582ec45-1655-5f7c-a2bd-a3fc00e583fa",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 12
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1582ec45-1655-5f7c-a2bd-a3fc00e583fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3e26fb9e-634c-5454-b11f-1d925201182c"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1582ec45-1655-5f7c-a2bd-a3fc00e583fa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Du hast heute das Lernziel zur Globalisierung mit Daten sehr gut abgeschlossen.\n\n**„Strategien transnationaler Unternehmen analysieren“** bleibt offen, und mit dem Zelt-Fall kannst du beim nächsten Mal einsteigen. Wenn du dann über skillpilot.com auf „Lernen starten“ klickst, bekommst du eine aktuelle Sitzung.\n\nBis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1582ec45-1655-5f7c-a2bd-a3fc00e583fa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.3
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Strategien transnationaler Unternehmen analysieren**\n\nEs geht darum, warum ein Konzern in verschiedenen Ländern einkauft, produziert, verkauft und Steuern zahlt, und was das für diese Länder bedeutet. Ein solches **transnationales Unternehmen** hat in mehreren Ländern eigene Tochterfirmen und lenkt sie gemeinsam.\n\n**Ein erfundenes Beispiel:** Der Konzern Lumeta stellt Fahrradlampen her.\n\n| Land | Was Lumeta dort tut |\n|---|---|\n| A | Chips einkaufen |\n| B | Lampen montieren |\n| C | Lampen verkaufen |\n| D | das Recht an der Marke verwalten |\n\nDer Verkauf findet in Land C statt, der größte Teil des Gewinns taucht aber in Land D auf, wo kaum jemand arbeitet.\n\n**Deine erste Vermutung:** Warum könnte Lumeta das so aufteilen? Und wie könnte der Gewinn von C nach D gelangen?\n\nDu musst noch nichts sicher wissen. Wenn dir das Thema neu ist, sag einfach „Erklär es mir“. Falls du zu diesem Lernziel schon Aufgaben gelöst hast, schreib mir kurz, welche, dann knüpfen wir dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1582ec45-1655-5f7c-a2bd-a3fc00e583fa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "3e26fb9e-634c-5454-b11f-1d925201182c"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1582ec45-1655-5f7c-a2bd-a3fc00e583fa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Lumeta nutzt in jedem Land das, was dort günstig ist, zum Beispiel billige Löhne in B und niedrige Steuern in D. Der Gewinn könnte nach D kommen, weil die Tochterfirma in C an die in D hohe Gebühren für die Nutzung der Marke zahlt und dadurch in C kaum Gewinn übrig bleibt.",
+   "coach": [
+    "**Deine Vermutung trifft den Kern.** Die hohe Gebühr erhöht die Kosten in C und wird in D zu Gewinn. Ein solcher Preis zwischen Firmen desselben Konzerns heißt **Verrechnungspreis**.\n\nZwei Ergänzungen zum Wort „günstig“:\n\n- **Nicht immer entscheidet der Preis.** Ein Konzern kauft vielleicht in A, weil es dort besonders fähige Zulieferer gibt, und verkauft in C, weil dort viele Kunden mit genug Einkommen leben.\n- **Beim Lohn zählt der Lohn je Stück.** Kostet eine Stunde 6 Euro und entstehen darin 6 Lampen, sind das 1 Euro je Lampe. Kostet sie nur 3 Euro, es entstehen aber nur 2 Lampen, sind es 1,50 Euro je Lampe.\n\nProbier das jetzt selbst an einem neuen Fall aus.\n\n### Ein Zelt und vier Länder\n\nDer erfundene Konzern Trekvida verkauft im Jahr $100\\,000$ Zelte. Alle Angaben sind Modelldaten.\n\n- **Land F:** Hier kauft Trekvida Stoff. Nur hier stellt eine Fabrik wasserdichten Stoff aus alten Netzen her.\n- **Land G:** Hier näht eine Tochterfirma die Zelte. Ein Zelt kostet sie insgesamt $60$ Euro. Steuersatz: $20\\,\\%$.\n- **Land H:** Hier verkauft eine Tochterfirma die Zelte an viele Campingfans, für $150$ Euro je Stück. Neben dem Einkauf hat sie Kosten von $40$ Euro je Zelt. Steuersatz: $30\\,\\%$.\n- **Land I:** Hier hat eine Tochterfirma ein kleines Büro. Steuersatz: $5\\,\\%$.\n- **Land J:** Hier könnte Trekvida ein Zelt für $52$ Euro herstellen. Land H verlangt für Zelte aus Land J einen Zoll von $25\\,\\%$ auf den Einkaufspreis. Zelte aus Land G sind zollfrei.\n\nZwei Wege der Rechnung sind möglich. Die Zelte fahren immer direkt von G nach H.\n\n- **Weg eins:** G verkauft an H für $100$ Euro je Zelt.\n- **Weg zwei:** G verkauft an I für $65$ Euro je Zelt. I verkauft an H für $105$ Euro je Zelt. Das Büro in I hat sonst keine Kosten.\n\n**a)** Nenne den Grund für den Einkauf in F und für den Verkauf in H. Begründe mit einer Rechnung, warum Trekvida in G und nicht in J nähen lässt. Nimm für den Zoll einen Einkaufspreis von $100$ Euro an.\n\n**b)** Berechne für beide Wege den Gewinn und die Steuer der Tochterfirmen in G, H und I. Wie viel spart der Konzern mit Weg zwei?\n\n**c)** Ein Manager sagt: „Auf Weg zwei entsteht in Land I der höchste Gewinn. Also wird dort am meisten geleistet.“ Finde den Denkfehler. Erkläre dann, was Weg zwei für die Staaten G und I bedeutet.\n\n**d)** Jetzt rückwärts: Zwei Jahre später schließt Trekvida die Näherei in G und eröffnet eine in J. Die Herstellungskosten sind unverändert. Erschließe eine politische Entscheidung, die das erklärt. Nenne je eine Folge für G und J.\n\nDu kannst alles auf einmal oder Teil für Teil bearbeiten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1582ec45-1655-5f7c-a2bd-a3fc00e583fa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** In F wird eingekauft, weil es nur dort den wasserdichten Stoff aus alten Netzen gibt. In H wird verkauft, weil es dort viele Campingfans gibt, also viel Nachfrage.\n\nWarum G statt J (Kosten je Zelt):\n- G: 60 € Herstellung, kein Zoll, also 60 €\n- J: 52 € Herstellung + 25 % von 100 € = 25 € Zoll, also 77 €\n\nJ ist zwar in der Herstellung 8 € billiger, mit Zoll aber 17 € teurer. Deshalb näht Trekvida in G.\n\n**b)** Gewinn = (Preis − Kosten) · 100.000 Zelte\n\n| | Gewinn Weg eins | Steuer Weg eins | Gewinn Weg zwei | Steuer Weg zwei |\n|---|---|---|---|---|\n| G (20 %) | (100 − 60): 4.000.000 € | 800.000 € | (65 − 60): 500.000 € | 100.000 € |\n| I (5 %) | 0 € | 0 € | (105 − 65): 4.000.000 € | 200.000 € |\n| H (30 %) | (150 − 100 − 40): 1.000.000 € | 300.000 € | (150 − 105 − 40): 500.000 € | 150.000 € |\n| Summe | 5.000.000 € | 1.100.000 € | 5.000.000 € | 450.000 € |\n\nDer Konzern spart mit Weg zwei 650.000 € Steuern. Probe: Der Gesamtgewinn ist auf beiden Wegen gleich, (150 − 60 − 40) · 100.000 = 5 Mio. €.\n\n**c)** Der Denkfehler ist, Gewinn mit Leistung gleichzusetzen. In I wird nichts hergestellt, und die Zelte kommen dort nicht einmal an. Der hohe Gewinn entsteht nur durch die Verrechnungspreise, die der Konzern selbst festlegt: I kauft billig ein und verkauft teuer weiter.\n\nFür G heißt das, dass dort zwar genäht wird, der Staat aber nur 100.000 € statt 800.000 € Steuern bekommt, also 700.000 € weniger. Damit fehlt z. B. Geld für Straßen oder Schulen. Der Staat I bekommt 200.000 € Steuern, obwohl dort nur ein kleines Büro ist. Er gewinnt aber viel weniger, als G verliert. (H verliert übrigens auch 150.000 €.)\n\n**d)** Land H hat vermutlich den Zoll auf Zelte aus J abgeschafft oder stark gesenkt, zum Beispiel durch ein Handelsabkommen. Bei einem Einkaufspreis von 100 € lohnt sich J, wenn 52 € + Zoll < 60 € ist, also bei einem Zoll unter 8 € bzw. unter 8 %.\n\n- Folge für G: Arbeitsplätze in der Näherei fallen weg, und der Staat verliert Steuereinnahmen.\n- Folge für J: Es entstehen neue Arbeitsplätze und Einkommen. Wie viel Steuer J bekommt, hängt aber wieder davon ab, welchen Verrechnungspreis der Konzern ansetzt.",
+   "coach": [
+    "**Stark gelöst, alle vier Teile stimmen. Das Lernziel „Strategien transnationaler Unternehmen analysieren“ ist damit nach meiner Einschätzung erreicht und gespeichert.** ✅\n\n- **a)** Du hast beide Standorte aus dem Fall begründet und mit 60 € gegen 77 € gezeigt, dass wegen des Zolls nicht die Herstellungskosten allein entscheiden.\n- **b)** Alle Gewinne und Steuern sind richtig, auch die Ersparnis von 650.000 €. Deine Probe mit dem gleichen Gesamtgewinn zeigt, dass Weg zwei den Gewinn nur anders verteilt.\n- **c)** Du trennst klar, wo etwas geleistet wird und wo der Gewinn versteuert wird. Dass G mehr verliert, als I gewinnt, und auch H Einnahmen einbüßt, ist genau beobachtet.\n- **d)** Deine Erklärung mit dem gesenkten Zoll passt, und die Grenze von 8 % hast du sauber hergeleitet.\n\nAls Nächstes schlage ich **„Digitale Globalisierung erklären“** vor: wie Daten, Dienstleistungen und Plattformen die weltweite Verflechtung verändern.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Konzernstrategien?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1582ec45-1655-5f7c-a2bd-a3fc00e583fa",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1582ec45-1655-5f7c-a2bd-a3fc00e583fa",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "3e26fb9e-634c-5454-b11f-1d925201182c"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 11.4
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Digitale Globalisierung erklären**\n\nIn der letzten Einheit ging es um Waren und Konzerne. Jetzt geht es um die Frage, was über Grenzen fließt, wenn gar kein Lastwagen und kein Schiff nötig ist.\n\n**Stell dir vor:** Eine Bäckerei in Leipzig braucht ein Logo. Auf einer erfundenen Online-Plattform mit Sitz in einem dritten Land findet sie die Grafikerin Ana in Porto. Die Bäckerei zahlt über die Plattform, und zwei Tage später ist die Datei da. Die Plattform behält einen Teil des Geldes als Gebühr.\n\n**Deine erste Vermutung:**\n1. Was überquert bei diesem Auftrag alles eine Grenze?\n2. Was wäre ohne die Plattform anders?\n\nSammle einfach, was dir einfällt. Wenn du lieber erst eine Erklärung möchtest, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "3e26fb9e-634c-5454-b11f-1d925201182c",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 14
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "3e26fb9e-634c-5454-b11f-1d925201182c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2af877c7-110c-52dc-9e5f-972246407df2"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e26fb9e-634c-5454-b11f-1d925201182c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.6,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Über die Grenzen gehen die Auftragsbeschreibung, die fertige Logodatei (also Anas Dienstleistung), das Geld, persönliche Daten beider Seiten und die Gebühr an die Plattform im dritten Land. Ohne die Plattform hätte die Bäckerei Ana vermutlich gar nicht gefunden und ihr auch nicht so leicht vertraut und sie bezahlt, dafür bekäme Ana den ganzen Betrag.",
+   "coach": [
+    "**Ein sehr guter Start.** Du hast Dienstleistung, Geld und Daten auseinandergehalten. Auch die Kehrseite der Plattform hast du gesehen: Sie bringt Fremde zusammen und schafft Vertrauen, kostet Ana aber einen Teil ihrer Einnahmen. Die Vermittlung ist dabei selbst eine Dienstleistung über die Grenze.\n\nUntersuche das jetzt genauer an einem neuen Fall.\n\n### Gitarrenstunde über die Grenze\n\nDie erfundene Plattform Tonraum hat ihren Sitz in Land K. Sie vermittelt Musikunterricht per Video. Alle Angaben sind Modelldaten.\n\n- Davit gibt von Land A aus Gitarrenstunden für Lernende in Land B. Eine Stunde kostet $30$ Euro. In einem Monat gibt er $40$ Stunden. Er zahlt Tonraum $20\\,\\%$ seiner Einnahmen als Gebühr.\n- Eine Schülerin in Land B bestellt über Tonraum Gitarrensaiten für $12$ Euro. Ein Laden in Land C schickt sie mit der Post.\n- Die App nimmt auf, wie die Lernenden üben. Die Aufnahmen gehen an Rechner in Land K. Niemand zahlt dafür.\n\n**a)** Ordne die Gitarrenstunden, die Saiten und die Aufnahmen ein: Warenhandel, digital erbrachte Dienstleistung oder Datenstrom ohne Preis. Nenne jeweils, aus welchem Land in welches Land der Strom fließt.\n\n**b)** Berechne, wie viel die Lernenden im Monat für Davits Stunden zahlen, wie viel Tonraum davon bekommt und wie viel Davit bleibt. Hier überschreiten zwei Dienstleistungen eine Grenze. Nenne für beide Verkäufer und Käufer.\n\n**c)** Jana sagt: „Für die Aufnahmen zahlt niemand etwas. Also sind sie wirtschaftlich bedeutungslos.“ Finde den Denkfehler.\n\n**d)** Jetzt rückwärts: In einem Monat sinkt die Zahl aller Stunden von Land A nach Land B von $900$ auf $300$. Preis und Gebühr sind gleich, und die Lernenden wünschen sich weiter Unterricht. Erschließe eine mögliche politische und eine mögliche technische Ursache. Erkläre jeweils, was an dem Geschäft nicht mehr funktioniert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e26fb9e-634c-5454-b11f-1d925201182c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Einordnung**\n- Gitarrenstunden: digital erbrachte Dienstleistung, von A nach B (das Geld fließt von B nach A).\n- Saiten: Warenhandel, von C nach B. Sie werden zwar online bestellt, kommen aber mit der Post.\n- Aufnahmen: Datenstrom ohne Preis, von B nach K.\n\n**b) Rechnung pro Monat**\n- Lernende zahlen: 40 · 30 € = 1.200 €\n- Tonraum bekommt: 20 % von 1.200 € = 240 €\n- Davit bleibt: 1.200 € − 240 € = 960 € (Probe: 960 + 240 = 1.200)\n\nDie beiden Dienstleistungen:\n1. Unterricht: Verkäufer ist Davit (A), Käufer sind die Lernenden (B).\n2. Vermittlung: Verkäufer ist Tonraum (K), Käufer ist Davit (A).\n\n**c) Denkfehler**\nJana setzt \"kein Preis\" mit \"kein Wert\" gleich. Tonraum kann die Aufnahmen nutzen, um die App zu verbessern, ein Übungsprogramm mit KI zu trainieren oder passende Werbung zu verkaufen. Damit könnte die Plattform später Geld verdienen. Die Lernenden geben also etwas Wertvolles her, ohne dafür bezahlt zu werden, und in der Handelsstatistik taucht das vermutlich kaum auf.\n\n**d) Rückwärts**\n- Politisch: Land B verbietet z. B., dass Aufnahmen seiner Bürger ins Ausland übertragen werden, und Tonraum kann die App dort nur noch eingeschränkt anbieten. Dann funktioniert die Vermittlung über die Grenze nicht mehr richtig, obwohl Lehrer und Lernende weiter wollen. Möglich wäre auch, dass Zahlungen von B nach A gesperrt werden, sodass die Lehrer nicht mehr bezahlt werden können.\n- Technisch: In A wird das Internet schlechter, z. B. weil ein wichtiges Kabel beschädigt ist. Dann ruckelt das Video oder bricht ab, und man kann Rhythmus und Klang nicht mehr beurteilen. Die Stunde lässt sich also nicht mehr erbringen.",
+   "coach": [
+    "**Das ist durchweg richtig und gut begründet.**\n\n- **a) und b):** Du ordnest danach ein, *was auf welchem Weg* geliefert wird, und trennst Davits Unterricht sauber von Tonraums Vermittlung.\n- **c):** Die Aufnahmen haben einen Wert, auch wenn kein Preis dafür gezahlt wird.\n- **d):** Beide Ursachen leuchten ein. Am direktesten passt beim politischen Fall deine Zahlungssperre, weil damit klar ein Schritt des Geschäfts ausfällt.\n\nFür das Lernziel möchte ich noch genauer sehen, wie Plattformen die weltweite Verflechtung **im Großen** verändern. Am Logo-Beispiel hast du schon das Finden, das Vertrauen und das Bezahlen genannt. Geh jetzt einen Schritt weiter:\n\n**Einige Jahre später** unterrichten auf Tonraum Lehrkräfte aus sehr vielen Ländern, und sehr viele Lernende suchen dort. Davit hat inzwischen 200 gute Bewertungen. Nun erhöht Tonraum die Gebühr von $20\\,\\%$ auf $30\\,\\%$.\n\n1. Warum ist Tonraum so groß geworden? Erkläre, wie die Zahl der Lehrkräfte und die Zahl der Lernenden zusammenhängen.\n2. Warum bleibt Davit vielleicht trotz der höheren Gebühr?\n3. Was ändert sich durch Tonraum für eine Gitarrenlehrerin in Land B, die bisher nur in ihrer Stadt unterrichtet hat?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "3e26fb9e-634c-5454-b11f-1d925201182c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.3,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Warum Tonraum so groß geworden ist**\nDie beiden Seiten ziehen sich gegenseitig an. Je mehr Lehrkräfte da sind, desto mehr Auswahl haben die Lernenden (Instrument, Stil, Sprache, Uhrzeit, Preis), also kommen mehr Lernende. Je mehr Lernende da sind, desto eher finden Lehrkräfte Schüler, also kommen wieder mehr Lehrkräfte. Das verstärkt sich von selbst (ich glaube, das heißt Netzwerkeffekt). Weil per Video unterrichtet wird, geht das über viele Länder hinweg, und eine weitere Stunde zu vermitteln kostet Tonraum wahrscheinlich kaum etwas.\n\n**2. Warum Davit vielleicht bleibt**\nEr zahlt jetzt mehr: Bei 40 Stunden zu 30 € sind es 30 % von 1.200 € = 360 € statt 240 €. Ihm bleiben 840 € statt 960 €, also 120 € weniger.\nTrotzdem bleibt er vielleicht, weil auf Tonraum die meisten Lernenden suchen und er seine 200 guten Bewertungen nicht mitnehmen kann. Bei einer anderen Plattform müsste er wieder bei null anfangen und hätte vermutlich erst mal weniger Schüler. Solange er dort weniger als 840 € übrig hätte, lohnt sich der Wechsel nicht. Dadurch hat Tonraum Macht und kann die Gebühr erhöhen.\n\n**3. Die Gitarrenlehrerin in Land B**\nSie bekommt Konkurrenz aus vielen Ländern, auch von Lehrkräften wie Davit, die vielleicht günstiger sind, weil bei ihnen das Leben weniger kostet. Dadurch könnten ihre Preise sinken oder Schüler wegbleiben. Sie hat aber auch eine Chance: Sie kann selbst über ihre Stadt hinaus und ins Ausland unterrichten, zum Beispiel mit einer Spezialität. Außerdem hat sie den Vorteil, dass sie Präsenzunterricht anbieten kann, was per Video nicht geht.",
+   "coach": [
+    "**Alle drei Antworten sitzen. „Digitale Globalisierung erklären“ ist damit nach meiner Einschätzung erreicht und gespeichert.** ✅\n\n1. Ja, das ist der **Netzwerkeffekt**. Du hast erklärt, dass er in beide Richtungen wirkt und sich selbst verstärkt.\n2. Deine Rechnung stimmt: 120 € weniger für Davit. Weil er Bewertungen und Kundschaft nicht mitnehmen kann, ist er abhängig, und das gibt Tonraum Macht.\n3. Du siehst beides, den weltweiten Wettbewerb und die neue Exportchance, und auch die Grenze beim Präsenzunterricht.\n\nAls Nächstes schlage ich die Abschlussaufgabe dieser Einheit vor: **„Hörgeräte aus Tarsia“**. Das ist eine Prüfung. Du bearbeitest sie allein und ohne Hinweise, gibst alles auf einmal ab und bekommst danach die Bewertung.\n\nMöchtest du sie jetzt angehen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "3e26fb9e-634c-5454-b11f-1d925201182c",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "3e26fb9e-634c-5454-b11f-1d925201182c",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "98c2d359-7fd1-5c1b-a250-5cca80afc5d4"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Hörgeräte aus Tarsia**\n\nDas ist eine Prüfung mit höchstens **12 Punkten**. Bearbeite alle Aufgaben allein und gib sie **zusammen in einer Abgabe** ab. Hinweise oder Rückmeldungen gibt es erst danach.\n\n---\n\nAlle Länder, Unternehmen und Zahlen sind erfunden.\n\n## Material eins: Tarsia und die Welt\n\nAlle Angaben sind Milliarden Euro im Jahr. Zuflüsse von Direktinvestitionen sind hier Geld, mit dem ausländische Unternehmen in Tarsia Betriebe bauen oder kaufen.\n\n| Jahr | BIP | Warenexporte | Dienstleistungsexporte | davon digital erbracht | Zuflüsse von Direktinvestitionen |\n|---|---|---|---|---|---|\n| 2010 | $500$ | $150$ | $30$ | $12$ | $15$ |\n| 2017 | $600$ | $210$ | $42$ | $21$ | $24$ |\n| 2024 | $800$ | $216$ | $80$ | $60$ | $12$ |\n\nVier Meldungen:\n\n- **Meldung Hafen (2012):** Tarsias größter Hafen bekommt neue Kräne. Ein Schiff ist jetzt in einem Tag beladen statt in fünf Tagen.\n- **Meldung Zoll (2018):** Großland ist der wichtigste Kunde für Waren aus Tarsia. Es erhebt auf diese Waren neu einen Zoll von $20\\,\\%$.\n- **Meldung Kabel (2019):** Ein neues Seekabel macht Tarsias Datenverbindung ins Ausland zehnmal so schnell.\n- **Meldung Zinsen (2021):** Im Ausland steigen die Zinsen für Kredite an Unternehmen von $2\\,\\%$ auf $6\\,\\%$.\n\n## Material zwei: der Konzern Orthelia im Jahr 2024\n\n| Land | Rolle | Angaben |\n|---|---|---|\n| Ostrell | fremder Zulieferer verkauft Orthelia die Mikrofone | von $1\\,000$ Mikrofonen sind $2$ defekt, bei anderen Zulieferern sind es zum gleichen Preis $30$ |\n| Tarsia | Tochterfirma stellt Hörgeräte her, $900$ Beschäftigte | $12$ Euro Lohn je Arbeitsstunde, $4$ Geräte je Arbeitsstunde |\n| Rondal | kein Standort, wurde nur geprüft | $8$ Euro Lohn je Arbeitsstunde, $2$ Geräte je Arbeitsstunde |\n| Großland | Tochterfirma verkauft die Geräte an Kunden | $5$ Millionen Menschen mit Hörverlust, Krankenkassen zahlen den größten Teil des Preises, Umsatz $80$ Millionen Euro, alle Kosten außer der Lizenzgebühr $60$ Millionen Euro, Steuersatz $25\\,\\%$, gezahlte Steuer $1$ Million Euro |\n| Isola | Tochterfirma besitzt die Patente, $6$ Beschäftigte | Steuersatz $10\\,\\%$, einzige Einnahme ist die Lizenzgebühr aus Großland, im Modell keine Kosten |\n\nWer ein Patent besitzt, kann anderen verbieten, die Erfindung zu nutzen, oder es ihnen gegen eine Gebühr erlauben. Die Tochterfirma in Großland zahlt der Tochterfirma in Isola eine Lizenzgebühr, damit sie die Patente nutzen darf. Jede Tochterfirma versteuert ihren Gewinn in ihrem Land.\n\n## Material drei: die Plattform Klarton\n\nKlarton hat den Sitz in Kelden. Die Plattform verbindet Hörakustik-Betriebe in Tarsia mit Kunden in Großland. Kunden können die Betriebe bewerten und sicher bezahlen. Drei Vorgänge kommen häufig vor:\n\n- **Einstellung:** Ein Betrieb in Tarsia stellt das Hörgerät eines Kunden in Großland über das Netz neu ein. Der Kunde zahlt dafür $50$ Euro.\n- **Batterien:** Ein Kunde in Großland bestellt über Klarton Batterien bei einem Betrieb in Tarsia. Das Paket kommt mit dem Schiff.\n- **Hörprofil:** Die App sendet Angaben darüber, wann und wo Kunden schlecht hören, an Rechner in Kelden. Niemand zahlt dafür.\n\n| Jahr | Kunden bei Klarton | Betriebe bei Klarton | Gebühr, die Betriebe an Klarton zahlen |\n|---|---|---|---|\n| 2020 | $4\\,000$ | $100$ | $10\\,\\%$ |\n| 2024 | $90\\,000$ | $1\\,500$ | $30\\,\\%$ |\n\nDie Plattform Leiseton bietet 2024 das Gleiche an. Sie verlangt nur $5\\,\\%$ Gebühr und hat $2\\,000$ Kunden.\n\nKlarton wirbt: „Dank Klarton kann auch der kleinste Betrieb Kunden im Ausland erreichen. Er ist damit von niemandem mehr abhängig.“\n\n---\n\n## Aufgaben\n\n**A.** Eine Ministerin sagt: „Unsere Dienstleistungsexporte sind seit 2017 stark gestiegen, die digital erbrachten ebenso wie alle übrigen. Auch die Warenexporte sind höher. Tarsia ist also 2024 in jeder Hinsicht enger mit der Welt verflochten als 2017.“ Berechne für 2017 und für 2024, wie groß Warenexporte und Dienstleistungsexporte jeweils im Verhältnis zum BIP waren. Begründe ohne weitere Rechnung, ob der Anteil der Zuflüsse von Direktinvestitionen am BIP in dieser Zeit stieg oder sank. Prüfe mit einer Rechnung, ob auch die Dienstleistungsexporte gestiegen sind, die nicht digital erbracht wurden. Beurteile dann die Aussage der Ministerin: Was daran stimmt, was stimmt nicht, und warum?\n\n**B.** Ordne den Warenexporten, den Dienstleistungsexporten und den Zuflüssen von Direktinvestitionen für 2017 bis 2024 je eine passende Meldung zu. Nenne jeweils die Art der Ursache. Erkläre in zwei Schritten, wie das Ereignis zur beobachteten Entwicklung des Stroms beigetragen haben könnte. Eine Meldung bleibt übrig. Begründe, warum sie keinen neuen Auslöser in diesem Zeitraum beschreibt, und nenne die frühere Entwicklung in der Tabelle, zu der sie passt.\n\n**C.** Begründe mit je einer Angabe aus dem Material, warum Orthelia die Mikrofone in Ostrell einkauft, die Hörgeräte in Tarsia statt in Rondal herstellt und sie in Großland verkauft. Stütze den Grund für Tarsia auf eine Rechnung. Eine Zeitung in Großland schreibt: „Orthelia hat bei uns nur $1$ Million Euro Steuern gezahlt. Das Geschäft läuft hier also schlecht.“ Erschließe aus der gezahlten Steuer, welchen Gewinn die Tochterfirma in Großland versteuert hat und wie hoch die Lizenzgebühr war. Erkläre, warum der Konzern so vorgeht und was das für die Steuereinnahmen von Großland und von Isola bedeutet. Beurteile damit den Schluss der Zeitung. Nenne außerdem eine Folge, die Orthelias Produktion für Tarsia hat.\n\n**D.** Beschreibe für Einstellung, Batterien und Hörprofil, was auf welchem Weg aus welchem Land in welches Land geht. Ordne jeden Vorgang danach ein: Warenhandel, digital erbrachte Dienstleistung oder Datenstrom ohne Preis. Beurteile dann beide Sätze der Werbung. Erkläre dazu, wodurch die Plattform kleinen Betrieben den Verkauf ins Ausland erleichtert. Begründe mit den Angaben für 2024, warum Klarton für viele Betriebe attraktiv sein kann, obwohl die Gebühr gestiegen ist und Leiseton weniger verlangt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "98c2d359-7fd1-5c1b-a250-5cca80afc5d4",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 16
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "98c2d359-7fd1-5c1b-a250-5cca80afc5d4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2af877c7-110c-52dc-9e5f-972246407df2"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "98c2d359-7fd1-5c1b-a250-5cca80afc5d4",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ministerin**\n\n| Anteil am BIP | 2017 | 2024 |\n|---|---|---|\n| Warenexporte | 210 / 600 = 35 % | 216 / 800 = 27 % |\n| Dienstleistungsexporte | 42 / 600 = 7 % | 80 / 800 = 10 % |\n\n- **Direktinvestitionen:** Ihr Anteil am BIP ist gesunken. Die Zuflüsse haben sich von 24 auf 12 halbiert, während das BIP gestiegen ist. Der Zähler wird also kleiner und der Nenner größer.\n- **Nicht digital erbrachte Dienstleistungen:** 2017 waren es 42 − 21 = 21 Mrd. €, 2024 nur 80 − 60 = 20 Mrd. €. Sie sind leicht gesunken.\n\n**Urteil:** Richtig ist, dass die Dienstleistungsexporte insgesamt stark gestiegen sind, auch im Verhältnis zum BIP, und zwar durch die digital erbrachten. Die Warenexporte sind auch in Euro höher (+6 Mrd. €). Falsch ist, dass die übrigen Dienstleistungen gestiegen seien. Falsch ist auch „in jeder Hinsicht“, denn die Warenexporte haben gemessen am BIP an Gewicht verloren und die Zuflüsse von Direktinvestitionen sind gesunken. Die Verflechtung hat sich eher verschoben, hin zu digitalen Dienstleistungen.\n\n**B. Meldungen**\n\n- **Warenexporte: Zoll 2018 (politische Ursache).** Durch den Zoll werden Waren aus Tarsia in Großland teurer. Deshalb wird dort weniger davon nachgefragt, und weil Großland der wichtigste Kunde ist, wachsen Tarsias Warenexporte kaum noch.\n- **Dienstleistungsexporte: Kabel 2019 (technische Ursache).** Die Datenverbindung wird viel schneller. Dadurch lassen sich mehr Dienstleistungen über das Netz ins Ausland erbringen, und die digitalen Exporte steigen von 21 auf 60.\n- **Direktinvestitionen: Zinsen 2021 (wirtschaftliche Ursache).** Kredite werden für ausländische Unternehmen teurer. Deshalb lohnen sich weniger Vorhaben, und sie bauen oder kaufen weniger Betriebe in Tarsia.\n- **Übrig: Hafen 2012.** Die Kräne kamen schon vor 2017, sind also kein neuer Auslöser für 2017 bis 2024. Die Meldung passt zum Anstieg der Warenexporte von 150 (2010) auf 210 (2017), weil schnelleres Beladen den Transport billiger und schneller macht.\n\n**C. Orthelia**\n\n- **Ostrell (Qualität):** Nur 2 von 1.000 Mikrofonen sind defekt (0,2 %) statt 30 (3 %), bei gleichem Preis.\n- **Tarsia statt Rondal (Lohn je Stück):** Tarsia 12 € / 4 = 3 € je Gerät, Rondal 8 € / 2 = 4 € je Gerät. Trotz höherem Stundenlohn ist Tarsia günstiger.\n- **Großland (Nachfrage):** 5 Millionen Menschen mit Hörverlust, und die Kassen zahlen den größten Teil des Preises.\n\n**Steuer:**\n- Versteuerter Gewinn: 1 Mio. € / 0,25 = 4 Mio. €\n- Gewinn vor Lizenzgebühr: 80 − 60 = 20 Mio. €\n- Lizenzgebühr: 20 − 4 = 16 Mio. €\n- Steuer in Isola: 10 % von 16 Mio. € = 1,6 Mio. €\n- Ohne Lizenzgebühr hätte Großland 25 % von 20 = 5 Mio. € bekommen.\n\nDer Konzern verschiebt mit der Lizenzgebühr (einem Verrechnungspreis) Gewinn in das Land mit dem niedrigeren Steuersatz. Er zahlt so zusammen 2,6 statt 5 Mio. € Steuern und spart 2,4 Mio. €. Großland verliert 4 Mio. € Einnahmen, Isola bekommt 1,6 Mio. €, obwohl dort nur 6 Leute arbeiten.\n\n**Zeitung:** Der Schluss ist falsch. Das Geschäft bringt in Großland vor der Lizenzgebühr 20 Mio. € Gewinn. Die niedrige Steuer liegt an der Verschiebung nach Isola, nicht an schlechtem Geschäft.\n\n**Folge für Tarsia:** Es gibt dort 900 Arbeitsplätze und damit Einkommen. Allerdings hängen diese auch von Entscheidungen des Konzerns ab.\n\n**D. Klarton**\n\n| Vorgang | Was geht wie wohin | Einordnung |\n|---|---|---|\n| Einstellung | Die Leistung geht über das Netz von Tarsia nach Großland, 50 € fließen von Großland nach Tarsia. | digital erbrachte Dienstleistung |\n| Batterien | Das Paket geht mit dem Schiff von Tarsia nach Großland, das Geld umgekehrt. Nur die Bestellung läuft digital. | Warenhandel |\n| Hörprofil | Angaben gehen über das Netz von Großland nach Kelden, ohne Bezahlung. | Datenstrom ohne Preis |\n\n**Satz 1** („auch der kleinste Betrieb kann Kunden im Ausland erreichen“) stimmt weitgehend. Klarton bringt Betriebe und Kunden zusammen, ohne dass der Betrieb in Großland selbst werben oder eine Filiale haben muss. Bewertungen schaffen Vertrauen und die Bezahlung ist sicher. Eine Garantie auf Kunden ist das aber nicht, und bei 1.500 Betrieben gibt es auch Konkurrenz.\n\n**Satz 2** („von niemandem mehr abhängig“) ist falsch. Die Betriebe hängen jetzt von Klarton ab. Die Gebühr stieg von 10 % auf 30 %, und Bewertungen und Kundschaft kann man vermutlich nicht mitnehmen.\n\n**Warum trotzdem attraktiv:**\n- Klarton hat 90.000 Kunden, Leiseton nur 2.000, also 45-mal so viele.\n- Bei Klarton kommen im Schnitt 90.000 / 1.500 = 60 Kunden auf einen Betrieb (2020: 4.000 / 100 = 40).\n- Von 50 € bleiben bei Klarton 35 €, bei Leiseton 47,50 €. Klarton lohnt sich also schon, wenn man dort mehr als etwa 1,36-mal so viele Aufträge bekommt (47,50 / 35).\n\nDurch den Netzwerkeffekt (viele Kunden ziehen Betriebe an und umgekehrt) ist das gut möglich. Sicher ist es nicht, weil man nicht weiß, wie viele Betriebe bei Leiseton sind. Ein Betrieb könnte auch beide Plattformen nutzen, falls das erlaubt ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfung bestanden: 12 von 12 Punkten 🎉\n\n**„Hörgeräte aus Tarsia“ ist damit nach meiner Bewertung gemeistert und gespeichert.**\n\n| Aufgabe | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Verflechtungsdaten | 3 / 3 | Alle Anteile stimmen, die Direktinvestitionen sind ohne Rechnung sauber begründet, und du hast den leichten Rückgang der nicht digitalen Dienstleistungen gezeigt. Dein Urteil trennt Eurobeträge von Anteilen am BIP. |\n| **B** Ursachen | 3 / 3 | Jede Meldung passt, mit Art der Ursache und nachvollziehbarer Wirkung. Die Hafenkräne ordnest du richtig dem früheren Anstieg zu. |\n| **C** Orthelia | 3 / 3 | Die Standortgründe sind belegt, 4 Mio. € Gewinn und 16 Mio. € Lizenzgebühr korrekt erschlossen. Der Schluss der Zeitung ist überzeugend widerlegt. |\n| **D** Klarton | 3 / 3 | Alle drei Vorgänge sind richtig eingeordnet und beide Werbesätze differenziert beurteilt. Der Vergleich 35 € gegen 47,50 € geht über das Verlangte hinaus. |\n\n**Zum Vergleich mit der Musterlösung** zwei Feinheiten, die keine Punkte kosten:\n\n- **Tarsia oder Rondal:** Die 3 € gegen 4 € je Gerät sprechen für Tarsia, sind aber nur die *Lohnkosten*. Für einen vollständigen Kostenvergleich bräuchte man zum Beispiel auch die Zölle bei der Einfuhr nach Großland.\n- **Lizenzgebühr:** Sie erklärt, warum in Großland so wenig Gewinn versteuert wird. Ob ihre Höhe angemessen ist, lässt sich aus dem Material nicht entscheiden.\n\nAls Nächstes schlage ich **„Absolute und komparative Kostenvorteile bestimmen“** vor. Dabei geht es darum, warum sich Handel auch für ein Land lohnen kann, das alles günstiger herstellt als sein Partner.\n\nWollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "98c2d359-7fd1-5c1b-a250-5cca80afc5d4",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "98c2d359-7fd1-5c1b-a250-5cca80afc5d4",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "98c2d359-7fd1-5c1b-a250-5cca80afc5d4",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2af877c7-110c-52dc-9e5f-972246407df2"
+       ],
+       "offered": 20
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 22.1
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Absolute und komparative Kostenvorteile bestimmen**\n\nDamit beginnt eine neue Einheit: **Warum sich Handel lohnt.**\n\n**Stell dir vor:** Zwei Modellländer stellen Stühle und Wolldecken her.\n\n| Arbeitsstunden je Stück | Nordia | Suvia |\n|---|---|---|\n| Stuhl | $4$ | $12$ |\n| Decke | $2$ | $3$ |\n\nNordia braucht für beide Güter weniger Arbeit als Suvia. Trotzdem kauft Nordia seine Decken in Suvia.\n\n**Deine erste Vermutung:** Warum könnte sich das für Nordia lohnen?\n\nEin Tipp zum Einstieg, weil du Opportunitätskosten schon kennst: Überlege, worauf jedes Land *verzichtet*, wenn es einen Stuhl baut. Wenn du lieber erst eine Erklärung möchtest, sag „Erklär es mir“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 18
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "09e58ea8-1920-5600-bd2b-cc1f199d051f"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2af877c7-110c-52dc-9e5f-972246407df2",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 6.9,
+    "learner": 1.5
+   }
+  }
+ ]
+}

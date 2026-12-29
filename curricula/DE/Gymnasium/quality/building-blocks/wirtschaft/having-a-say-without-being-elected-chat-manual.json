@@ -1,0 +1,897 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "59fe87cd-68c6-5a4f-8549-72917206ee7b",
+ "label": "having-a-say-without-being-elected",
+ "title": "Mitreden, ohne gewählt zu sein",
+ "taskId": "67a73ba8-261a-5a8d-a630-c662bef92ab0",
+ "contentSha256": "sha256:4ea43f34a1a06fc09456f18cc2b161715f999ac3821eb029088cc7a0a32941bf",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "common-rules-despite-mistrust",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 216,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/manual/walk-manual-transcript-216.json",
+   "finalSha256": "sha256:534e017523b041d3995198eb533574cea9d50e12b6ec4ffbd3d612a44fcf60ac",
+   "sha256": "sha256:43411c6b20e67120ae139f6e7681421c0262d7488b4db6c82990a5f60815153c",
+   "bytes": 915301,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 152,
+   "firstGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 151
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+     "completed": true,
+     "turn": 158,
+     "conversation": 28,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 154,
+   "conversation": 27,
+   "stoppedAtGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 28,
+   "turn": 155,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "67a73ba8-261a-5a8d-a630-c662bef92ab0",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3a647716f327637514ff16861e555359ebf871382ff9dfdd4bcbae1050971303",
+    "rubricRevision": "sha256:de621098c238f744c6c85b3e81878109663748961f582f7162329008cf0961dc",
+    "fingerprint": "sha256:3059d39e17418bdf465bab6659caf5b6e0cc38e828abeb2834ff4616124f4e75",
+    "passedAt": "2026-12-28T23:08:40.258994Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 160,
+   "taskCoverage": 1,
+   "handedInTurn": 161,
+   "evaluatedInTurn": 161,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 161,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 161,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3a647716f327637514ff16861e555359ebf871382ff9dfdd4bcbae1050971303",
+    "rubricRevision": "sha256:de621098c238f744c6c85b3e81878109663748961f582f7162329008cf0961dc",
+    "fingerprint": "sha256:3059d39e17418bdf465bab6659caf5b6e0cc38e828abeb2834ff4616124f4e75",
+    "passedAt": "2026-12-28T23:08:40.258994Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+   "toTitle": "Bedingungen für das Aufholen eines Landes begründen",
+   "to": {
+    "block": "why-some-countries-catch-up",
+    "unitId": "2d2aaafb-0eda-5b28-9175-3ad57d2fe7a9"
+   },
+   "turn": 162,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 151,
+   "goalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "cardsDueAtOffer": 1
+  },
+  {
+   "turn": 160,
+   "goalId": "67a73ba8-261a-5a8d-a630-c662bef92ab0",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 162,
+   "goalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 27,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:06:24.960Z",
+   "endedAt": "2026-12-28T23:06:50.994Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 28,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:06:51.858Z",
+   "endedAt": "2026-12-28T23:09:01.973Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8": "Den Einfluss von Nichtregierungsorganisationen beurteilen",
+  "67a73ba8-261a-5a8d-a630-c662bef92ab0": "Lumit aus Toruna",
+  "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850": "Bedingungen für das Aufholen eines Landes begründen",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung",
+  "6de44afa-7f91-5fa4-9292-ec06e86e97a4": "Folgen der Abwanderung von Fachkräften analysieren"
+ },
+ "cost": {
+  "coachUsd": 0.6088,
+  "learnerUsd": 0.1037,
+  "totalUsd": 0.7125
+ },
+ "startedAt": "2026-12-28T23:06:24.960Z",
+ "finishedAt": "2026-12-28T23:09:01.973Z",
+ "transcript": [
+  {
+   "index": 151,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Einfluss von Nichtregierungsorganisationen beurteilen\n\nIn dieser Einheit ist 1 Lernkarte fällig. Du kannst sie zuerst bearbeiten oder gleich hier weitermachen.\n\n**Die Frage dahinter:** Wie kann jemand die Regeln der Weltwirtschaft verändern, der gar nicht mit abstimmen darf?\n\n**Ein Fall:** Im Jahr 2001 sind wichtige Medikamente für viele Kranke in armen Ländern zu teuer. Oft liegt darauf ein **Patent**: Wo es gilt, kann der Inhaber anderen die Herstellung verbieten. Ein Abkommen der Welthandelsorganisation (WTO) schützt solche Patente. Mit einer **Zwangslizenz** kann ein Staat die Herstellung trotzdem ohne Zustimmung des Inhabers erlauben. Wie weit er dabei gehen darf, ist umstritten.\n\nÄrzte ohne Grenzen und Oxfam werben öffentlich für bezahlbare Medikamente. Beide sind **Nichtregierungsorganisationen (NGOs)**, sie vertreten also gemeinsame Anliegen unabhängig vom Staat und ohne Gewinnabsicht. Entscheiden können in der WTO aber nur die Mitgliedstaaten.\n\n**Deine erste Idee:** Wie könnten die beiden NGOs trotzdem Einfluss auf die Regeln nehmen? Nenne ein oder zwei Wege und erkläre, warum eine Regierung darauf reagieren sollte. Eine Vermutung reicht, und wenn du lieber zuerst eine Erklärung möchtest, bekommst du sie."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+      "expectedStateVersion": 93,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 94
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 27,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Einfluss von Nichtregierungsorganisationen beurteilen\n\nEs gehört zum Abschnitt „Mitreden, ohne gewählt zu sein“. Die Leitfrage: **Wie kann jemand Regeln der Weltwirtschaft verändern, der gar nicht abstimmen darf?**\n\nWie möchtest du weitermachen?\n\n1. **Lernkarten:** In dieser Einheit ist 1 Lernkarte fällig.\n2. **Direkt zum Lernziel:** Wir starten mit einem Fall aus dem Jahr 2001, dem Streit um bezahlbare Medikamente und Patente. Ich kann ihn dir erklären, oder du sagst zuerst, mit welchen Mitteln eine NGO wie Ärzte ohne Grenzen dort Druck machen könnte.\n\nFalls du an diesem Ziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast. Frühere Gespräche kann ich nicht sehen."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Direkt zum Lernziel. Meine erste Idee: Ärzte ohne Grenzen kann mit Kampagnen und Medienberichten öffentlichen Druck auf Pharmafirmen und Regierungen machen und außerdem ärmere Länder fachlich beraten, damit sie in den Verhandlungen über die Patentregeln stärker auftreten können.",
+   "coach": [
+    "Ein guter Start. Du nennst zwei verschiedene Mittel: **öffentlichen Druck** durch Kampagnen und **Fachwissen** für Staaten, die wenige eigene Fachleute haben.\n\nWichtig dabei: Eine NGO kann die Regel nicht selbst ändern. Sie wirkt nur **über andere**, die entscheiden oder handeln. Im November 2001 bekräftigten in Doha die WTO-Mitglieder, dass sie Zwangslizenzen erteilen dürfen, also die Herstellung eines patentierten Medikaments auch ohne Zustimmung des Inhabers erlauben. Dass NGOs dafür geworben haben, beweist aber noch nicht, dass es *an ihnen* lag.\n\nPrüf das jetzt selbst an einem neuen Fall.\n\n**Das Abkommen, das nie kam**\n\nDie OECD ist ein Zusammenschluss vor allem wohlhabender Staaten. Ab Mai 1995 verhandelten ihre Mitglieder über ein Abkommen. Es sollte ausländische Investoren schützen, also zum Beispiel Firmen, die in einem anderen Land eine Fabrik bauen.\n\n- Anfang 1997 wurde ein vertraulicher Entwurf öffentlich.\n- NGOs warnten: Ausländische Investoren könnten gegen Umweltauflagen oder Arbeitsschutz klagen.\n- Die Regierungen waren sich über die Regeln und mögliche Ausnahmen uneinig.\n- Am 14. Oktober 1998 kündigte Frankreich seinen Rückzug an. Es verwies auf Einwände aus der französischen Zivilgesellschaft, also von Bürgern und ihren Vereinigungen.\n- Im Dezember 1998 endeten die Gespräche ohne Abkommen.\n\n**a)** Nenne ein Mittel, das die NGOs hier nutzten. Erkläre in drei Schritten, wie daraus Druck auf eine gewählte Regierung entstehen kann.\n\n**b)** Jemand sagt: „Erst warnten die NGOs, dann scheiterte das Abkommen. Also haben die NGOs es zu Fall gebracht.“ Erkläre den Denkfehler. Nenne eine Angabe, die für einen Einfluss der NGOs spricht, und eine, die gegen eine alleinige Wirkung spricht.\n\nDanach schauen wir noch darauf, wann so ein Einfluss gerechtfertigt ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 3.2
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 27,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Dein aktives Lernziel habe ich noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen willst, starte auf skillpilot.com über „Lernen starten“, falls diese Sitzung dann abgelaufen ist (sie gilt 24 Stunden). Frühere Gespräche kann ich nicht sehen. Sag mir dann kurz, was du schon bearbeitet hast: deine erste Idee zu Kampagnen und Fachberatung und dass der Fall zum OECD-Abkommen noch offen ist.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.1
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 28,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Einfluss von Nichtregierungsorganisationen beurteilen\n\n**1 Lernkarte** dieser Einheit ist fällig. Du kannst sie zuerst machen oder direkt mit dem Thema weitermachen.\n\n**Zum Thema:** 2001 sind wichtige Medikamente für viele Kranke in armen Ländern zu teuer, oft wegen Patenten. Organisationen wie Ärzte ohne Grenzen und Oxfam werben öffentlich für bezahlbare Medikamente. Über die Regeln entscheiden aber die Mitgliedstaaten der Welthandelsorganisation (WTO), nicht die NGOs.\n\n**Wie könnte eine NGO trotzdem eine solche Regel verändern, obwohl sie nicht abstimmen darf?**\n\nSchreib einfach deine erste Idee, sie muss nicht perfekt sein. Wenn du lieber erst eine Erklärung möchtest, sag „erklär es mir“. Für die Lernkarte sag „Karten“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 94,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Die NGO kann mit Kampagnen und Medienberichten öffentlichen Druck auf die Regierungen der WTO-Mitgliedstaaten machen, die dann selbst anders verhandeln und abstimmen. Außerdem könnte sie ärmere Länder mit Fachwissen und Vorschlägen beraten, damit diese ihre Position besser durchsetzen können.",
+   "coach": [
+    "Das ist eine starke erste Idee. Du hast zwei verschiedene Wege genannt und bei beiden erklärt, wie sie wirken:\n\n- **Öffentlicher Druck:** Kampagnen und Medienberichte wirken auf die Regierungen, und diese verhandeln dann anders. Das funktioniert vor allem, weil Regierungen um Wählerstimmen fürchten müssen.\n- **Fachwissen:** Beratung stärkt Länder, die selbst wenige Fachleute haben.\n\nWichtig ist, dass du den Umweg erkannt hast: Die NGO entscheidet nicht selbst, sondern wirkt über die Staaten.\n\nOb sie damit wirklich etwas **bewirkt**, ist eine andere Frage. Dazu ein neuer Fall:\n\n**Das Abkommen, das nie kam**\n\nDie OECD ist ein Zusammenschluss vor allem wohlhabender Staaten. Ab Mai 1995 verhandelten ihre Mitglieder über ein Abkommen. Es sollte ausländische Investoren schützen, also zum Beispiel Firmen, die in einem anderen Land eine Fabrik bauen.\n\n- Anfang 1997 wurde ein vertraulicher Entwurf öffentlich.\n- NGOs warnten: Ausländische Investoren könnten gegen Umweltauflagen oder Arbeitsschutz klagen.\n- Die Regierungen waren sich über die Regeln und mögliche Ausnahmen uneinig.\n- Am 14. Oktober 1998 kündigte Frankreich seinen Rückzug an. Es verwies auf Einwände aus der französischen Zivilgesellschaft, also von Bürgern und ihren Vereinigungen.\n- Im Dezember 1998 endeten die Gespräche ohne Abkommen.\n\n**1.** Jemand sagt: „Erst warnten die NGOs, dann scheiterte das Abkommen. Also haben die NGOs es zu Fall gebracht.“ Erkläre den Denkfehler. Nenne eine Angabe, die für einen Einfluss der NGOs spricht, und eine, die gegen eine alleinige Wirkung spricht.\n\n**2.** Eine Forscherin kommt zu dem Urteil, dass das Abkommen auch ohne die NGOs gescheitert wäre. Beschreibe einen Fund in alten Protokollen, der dieses Urteil stützen würde.\n\nDanach schauen wir noch, wodurch der Einfluss von NGOs gerechtfertigt sein kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1.** Der Denkfehler ist, aus der zeitlichen Reihenfolge auf die Ursache zu schließen. Dass etwas *nach* der Warnung passiert, heißt noch nicht, dass es *wegen* der Warnung passiert ist.\n\n- **Dafür spricht:** Frankreich hat beim Rückzug am 14. Oktober 1998 selbst auf Einwände aus der Zivilgesellschaft verwiesen. Dazu gehören vermutlich auch NGOs.\n- **Gegen eine alleinige Wirkung:** Die Regierungen waren sich über die Regeln und Ausnahmen uneinig. Daran hätten die Gespräche auch ohne NGOs scheitern können.\n\nAußerdem ist eine genannte Begründung nicht unbedingt der wahre Grund. Eine Regierung kann sich auf die Öffentlichkeit berufen, obwohl sie ohnehin aussteigen wollte.\n\n**2.** Ein passender Fund wäre ein Protokoll von 1996, also aus der Zeit, bevor der Entwurf öffentlich wurde und die NGOs warnten. Darin steht, dass Frankreich und andere Staaten bei zentralen Ausnahmen unvereinbare Positionen haben und ohne diese nicht unterschreiben werden, und dass keine Seite nachgeben will. Wenn diese Streitpunkte dann bis Dezember 1998 unverändert geblieben sind, spricht das dafür, dass das Abkommen auch ohne die NGOs gescheitert wäre.",
+   "coach": [
+    "Beides sitzt sehr gut.\n\n- **Zu 1:** Du trennst zeitliche Folge und Ursache und nennst Belege für beide Seiten. Besonders gut ist dein Zusatz, dass eine öffentlich genannte Begründung nicht der wahre Grund sein muss.\n- **Zu 2:** Dein Fund passt, weil er von *vor* der NGO-Warnung stammt und den Streit als unlösbar zeigt. Du prüfst auch, ob der Streit bis zum Ende bestehen blieb.\n\nJetzt fehlt noch die Frage, **wodurch** der Einfluss gerechtfertigt sein kann. Dazu ein erfundener Fall:\n\nZu einem neuen Abkommen wollen zwei NGOs angehört werden.\n\n- **Klarfeld** hat 40 000 Mitglieder, die den Vorstand wählen. Alle Geldgeber stehen im Internet. Klarfeld sagt, es spreche für Beschäftigte im Ausland, hat sie aber nie gefragt.\n- **Weitblick** besteht aus 15 Fachleuten. Ihre Gutachten sind genau belegt. Den größten Geldgeber nennt Weitblick nicht.\n\n**Wessen Einfluss lässt sich besser rechtfertigen?** Vergleiche beide nach zwei Kriterien und begründe, welches davon hier schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.2,
+    "learner": 4.9
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 28,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich vergleiche nach **Repräsentation/Rechenschaft** und **Sachkompetenz mit Transparenz**.\n\n**Repräsentation und Rechenschaft:**\n- Klarfeld ist hier stärker. 40 000 Mitglieder wählen den Vorstand, er muss sich also vor ihnen verantworten.\n- Das gilt aber nur für die Mitglieder. Die Beschäftigten im Ausland wurden nie gefragt und haben Klarfeld nicht beauftragt. Für sie zu sprechen, ist deshalb nicht gerechtfertigt.\n- Weitblick mit 15 Fachleuten vertritt niemanden durch Wahl.\n\n**Sachkompetenz und Transparenz:**\n- Weitblick liefert genau belegte Gutachten, die man nachprüfen kann. Das spricht für die Qualität der Argumente.\n- Weil der größte Geldgeber fehlt, kann man aber nicht erkennen, ob Interessen dahinterstehen, zum Beispiel bei der Auswahl der Fragen oder Daten.\n- Klarfeld legt alle Geldgeber offen. Über Klarfelds Fachwissen erfahren wir nichts.\n\n**Gewichtung und Urteil:** Ich halte hier die Repräsentation mit Rechenschaft für wichtiger, weil beide angehört werden wollen und es bei einem Abkommen darum geht, wessen Interessen berücksichtigt werden. Deshalb lässt sich Klarfelds Einfluss eher rechtfertigen, aber nur als Stimme der eigenen Mitglieder. Für die Beschäftigten im Ausland müsste Klarfeld diese erst befragen oder beteiligen.\n\nGinge es nur um eine technische Frage, etwa welche Folgen eine Klausel hat, könnte Weitblick wichtiger sein. Dann müsste Weitblick aber den Geldgeber nennen.",
+   "coach": [
+    "Dein Urteil ist überzeugend. Du unterscheidest, für wen Klarfeld sprechen darf (die Mitglieder) und für wen nicht (die Beschäftigten im Ausland). Du begründest deine Gewichtung und sagst, wann sie anders ausfallen könnte.\n\nEin möglicher Zusatz: Gewählte Vorstände und offene Geldgeber sagen noch nichts darüber, ob die Argumente **stimmen**. Auch Klarfelds Angaben müsste man nachprüfen.\n\n**„Den Einfluss von Nichtregierungsorganisationen beurteilen“ hast du aus meiner Sicht gemeistert, und das ist gespeichert.** Du hast die Mittel der NGOs erklärt, ihre Wirkung kritisch geprüft und die Rechtfertigung abgewogen.\n\n**1 Lernkarte** dieser Einheit ist fällig, die würde ich dir zuerst anbieten. Danach käme die Prüfungsaufgabe **„Lumit aus Toruna“** zu NGOs und einem Handelsabkommen.\n\nIst es für dich okay, so weiterzumachen, oder hast du noch Fragen zum Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+      "expectedStateVersion": 94,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9b8e9340-22f1-5bef-9590-c7f38ce7cfa8",
+      "savedMastery": 1,
+      "stateVersion": 95,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "67a73ba8-261a-5a8d-a630-c662bef92ab0"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 6.5
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dann zuerst die Karte: Ich habe das Lernkarten-Training zum Halbjahr Q3 gestartet, dort ist **1 Karte** fällig. Beantworte und bewerte sie direkt in der Kartenansicht.\n\nWenn du fertig bist, schreib wieder „weiter“, dann geht es mit der Prüfungsaufgabe **„Lumit aus Toruna“** weiter. Falls bei dir keine Kartenansicht erscheint, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "economics-q3",
+      "expectedStateVersion": 95,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 95,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Lumit aus Toruna\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle vier Teile selbstständig und gib sie **zusammen in einer Antwort** ab. Vorher prüfe und kommentiere ich nichts.\n\n---\n\nAlle Namen und Zahlen sind erfundene Modelldaten. Als ausgebeutet gelten hier Menschen in Kinderarbeit oder Zwangsarbeit.\n\n## Vom Bericht zum Abkommen\n\nLumit ist ein Mineral für Lampen. Viel davon kommt aus dem Land Toruna. Die NGO Stollenlicht hat ihren Sitz in einem Land, das Lumit kauft.\n\n- **Jahr 1:** Stollenlicht veröffentlicht einen Bericht mit Fotos. Er zeigt, dass in vielen Lumitgruben Torunas Menschen ausgebeutet werden.\n- **Jahr 2:** Stollenlicht ruft dazu auf, bei Lampenherstellern nach der Herkunft des Lumits zu fragen. Tausende Kunden machen mit. Außerdem verklagt die NGO den größten Importeur. Das Gericht verpflichtet ihn, seine Lieferanten zu nennen.\n- **Jahr 3:** Stollenlicht erklärt kleinen Staaten, die keine Fachleute für Bergbau haben, wie man Gruben prüft. Die Regierung von Toruna will den Lumithandel ohnehin stärker kontrollieren, weil ihr durch Schmuggel Steuern entgehen. Am Jahresende beschließen die Regierungen von zwölf Staaten ein Abkommen, darunter Toruna und Belmar.\n\n## Das Abkommen\n\nSeit Beginn von Jahr 4 darf Lumit aus den zwölf Staaten nur noch mit Zertifikat ausgeführt werden. Das Zertifikat stellt die Behörde des Ausfuhrlandes aus. Es soll bestätigen, dass das Lumit aus einer Grube dieses Landes stammt, in der niemand ausgebeutet wird. Für andere Rohstoffe gilt das Abkommen nicht.\n\n## Daten aus Toruna\n\n| Ausgebeutete Menschen | Jahr 3 | Jahr 6 |\n|---|---|---|\n| in Lumitgruben | 8 000 | 3 000 |\n| in Kupfergruben | 4 000 | 6 000 |\n\nViele Kupfergruben liegen in denselben Tälern wie die Lumitgruben. Gezählt wurde an je einem Stichtag in Jahr 3 und Jahr 6. An jedem dieser Tage wurde jede ausgebeutete Person in Torunas Gruben genau einmal gezählt, entweder bei Lumit oder bei Kupfer.\n\n## Daten aus Belmar im Jahr 6\n\n| Lumit | Menge in Tonnen |\n|---|---|\n| in Belmar gefördert | 100 |\n| als Einfuhr gemeldet | 0 |\n| mit Zertifikat aus Belmar ausgeführt | 160 |\n\nEine unabhängige Stelle hat die geförderte Menge gemessen. Weitere Gruben und alte Vorräte gibt es in Belmar nicht. Kein Lumit wurde zweimal ausgeführt.\n\n## Über Stollenlicht\n\n- Die Mitglieder wählen den Vorstand alle zwei Jahre.\n- Eine Universität hat die Angaben im Bericht geprüft und bestätigt.\n- 30 % des Geldes kommen von einer Firma, die Lampen ohne Lumit verkauft. Das wurde erst im Jahr 4 bekannt.\n- Die Gewerkschaft der Grubenarbeiter in Toruna sagt: „Uns hat vor dem Abkommen niemand gefragt. Wir wollten auch Hilfe für alle, deren Grube schließt.“\n\n## Aufgaben\n\n**A.** Wähle zwei verschiedene Mittel, die Stollenlicht auf dem Weg zum Abkommen nutzte. Erkläre bei jedem, auf wen es zuerst wirkt und wie daraus ein Grund für Regierungen werden kann, dem Abkommen zuzustimmen. Beurteile dann, wie gut das Material belegt, dass Stollenlicht zum Abkommen beigetragen hat. Nenne außerdem eine Angabe aus dem Material, die auf eine andere Ursache hinweist.\n\n**B.** Stollenlicht schreibt: „In den Lumitgruben werden 5 000 Menschen weniger ausgebeutet. Das Zertifikat hat also 5 000 Menschen aus der Ausbeutung befreit.“ Berechne, wie sich die Zahl der Ausgebeuteten in beiden Arten von Gruben zusammen verändert hat. Beurteile die Behauptung. Erkläre, was die Zahlen darüber aussagen, wie viele Menschen durch das Zertifikat der Ausbeutung entkamen. Erkläre auch, wie das Abkommen zur Entwicklung in den Kupfergruben beigetragen haben kann. Nenne eine fehlende Angabe, mit der du die Wirkung sicherer beurteilen könntest.\n\n**C.** Schließe von den Daten aus Belmar auf die Ursache: Was muss mit einem Teil des ausgeführten Lumits geschehen sein? Gib an, um wie viele Tonnen es mindestens geht. Erkläre danach, warum Stollenlicht diesen Missstand nicht selbst beenden kann und wie die NGO mit einem ihrer Mittel trotzdem dazu beitragen kann, dass er endet.\n\n**D.** Der Bergbauverband von Toruna sagt: „Kein Volk hat Stollenlicht gewählt. Also durfte die Organisation auf das Abkommen keinen Einfluss nehmen.“ Prüfe diesen Schluss. Beurteile dann selbst, ob der Einfluss von Stollenlicht gerechtfertigt war. Stelle dazu einen Grund dafür und einen Grund dagegen aus dem Material einander gegenüber und begründe, welcher schwerer wiegt. Nenne zum Schluss eine Änderung bei Stollenlicht, durch die sich ihr Einfluss künftig besser rechtfertigen ließe."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 96,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "67a73ba8-261a-5a8d-a630-c662bef92ab0"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "67a73ba8-261a-5a8d-a630-c662bef92ab0",
+      "expectedStateVersion": 96,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 97
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 97,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "67a73ba8-261a-5a8d-a630-c662bef92ab0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "67a73ba8-261a-5a8d-a630-c662bef92ab0",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.6,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Mittel und Beitrag**\n\n*1. Kundenkampagne (Jahr 2)*\n- Sie wirkt zuerst auf die Kunden, die dann bei den Lampenherstellern nach der Herkunft fragen.\n- Die Hersteller fürchten um Ruf und Absatz und wollen einen verlässlichen Herkunftsnachweis.\n- Sie und die Öffentlichkeit drängen die Regierungen, eine einheitliche Regel zu schaffen. Für Regierungen wird das ein Grund zuzustimmen, weil sie Wähler nicht verärgern und ihrer Wirtschaft den Absatz sichern wollen.\n\n*2. Fachberatung (Jahr 3)*\n- Sie wirkt zuerst auf die Regierungen kleiner Staaten ohne Bergbaufachleute.\n- Diese lernen, wie man Gruben prüft. Damit erscheint ihnen das Abkommen umsetzbar und bezahlbarer, und sie können eher zustimmen.\n\n*Wie gut ist der Beitrag belegt?* Nur mäßig. Die Reihenfolge (Bericht, Kampagne, Beratung, dann Abkommen) passt, und es gibt einen plausiblen Wirkungsweg. Tausende haben mitgemacht. Die zeitliche Folge beweist aber keine Ursache. Es fehlt zum Beispiel eine Aussage von Regierungen oder ein Protokoll, dass sie wegen Stollenlicht zugestimmt oder ihre Haltung geändert haben.\n\n*Andere Ursache:* Toruna wollte den Handel ohnehin stärker kontrollieren, weil durch Schmuggel Steuern entgehen.\n\n**B. Die Behauptung**\n\n- Jahr 3: 8 000 + 4 000 = 12 000\n- Jahr 6: 3 000 + 6 000 = 9 000\n- Veränderung: 9 000 − 12 000 = **−3 000** (−25 %)\n\nProbe: Lumit −5 000, Kupfer +2 000, zusammen −3 000.\n\nDie Behauptung ist nicht haltbar. Dass in Lumitgruben 5 000 weniger gezählt wurden, stimmt. Das heißt aber nicht, dass diese Menschen befreit sind. Insgesamt sind es nur 3 000 weniger.\n\nAuch diese 3 000 kann man nicht einfach dem Zertifikat zurechnen. Die Zahlen sind nur Bestände an zwei Stichtagen. Sie zeigen nicht, wer wohin gegangen ist. Es können viel mehr Personen ausgeschieden und andere neu dazugekommen sein. Außerdem können andere Ursachen gewirkt haben, etwa Torunas eigene Kontrollen oder eine veränderte Nachfrage. Wie viele Menschen durch das Zertifikat entkamen, lässt sich aus den Daten also **nicht bestimmen**.\n\n*Kupfer:* Das Abkommen gilt nur für Lumit. Ausbeuter können Arbeiter oder Betriebe in die unkontrollierten Kupfergruben in denselben Tälern verlegt haben. Oder Familien, deren Lumitgrube schloss, mussten aus Not dort arbeiten. Das ist möglich, aber nicht bewiesen.\n\n*Fehlende Angabe:* Wo die 8 000 Menschen aus Jahr 3 im Jahr 6 sind (Verfolgung der einzelnen Personen). So sähe man, wer frei ist und wer nur zum Kupfer gewechselt hat. Ein Vergleich mit einem ähnlichen Land ohne Abkommen würde außerdem helfen.\n\n**C. Belmar**\n\n160 t ausgeführt − 100 t gefördert = **60 t**\n\nEs gibt keine gemeldete Einfuhr, keine alten Vorräte, keine weiteren Gruben und keine doppelte Ausfuhr. Also müssen **mindestens 60 t** unangemeldet ins Land gekommen sein (Schmuggel) und zu Unrecht ein Zertifikat aus Belmar bekommen haben. Falls nicht die ganzen 100 t ausgeführt wurden, ist es noch mehr. Woher die 60 t stammen und ob dort ausgebeutet wird, sagen die Daten nicht.\n\nStollenlicht kann das nicht selbst beenden, weil nur die Behörden Zertifikate ausstellen, Grenzen kontrollieren und Verstöße bestrafen dürfen. Die NGO kann aber die Zahlen in einem Bericht veröffentlichen. Der öffentliche Druck und Nachfragen der anderen Abkommensstaaten können Belmar dann dazu bringen, die Behörde zu kontrollieren und die Einfuhren zu prüfen.\n\n**D. Rechtfertigung**\n\n*Der Schluss des Verbands:* Er ist nicht gültig. Er setzt voraus, dass nur Einfluss nehmen darf, wer von einem Volk gewählt wurde. Dann dürfte auch der Bergbauverband selbst nicht mitreden. Stollenlicht hat nichts beschlossen, das haben die Regierungen getan. Richtig ist nur, dass die fehlende Wahl keine Entscheidungsmacht begründet.\n\n*Dafür:* Eine Universität hat die Angaben im Bericht geprüft und bestätigt. Der Einfluss beruht also auf nachprüfbaren Tatsachen.\n\n*Dagegen:* Die Grubenarbeiter in Toruna wurden nicht gefragt, obwohl sie am stärksten betroffen sind, und ihr Wunsch nach Hilfe bei Grubenschließungen fehlte. Dazu kommt, dass die 30 % von einer Firma mit eigenem Interesse erst in Jahr 4 bekannt wurden.\n\n*Urteil:* Ich halte den Einfluss beim Aufdecken und Informieren für gerechtfertigt, bei der Gestaltung der Lösung aber nur eingeschränkt. Für den Einfluss auf das Abkommen wiegt der Grund dagegen schwerer. Ein richtiger Bericht zeigt, dass es ein Problem gibt, aber nicht, welche Lösung den Betroffenen hilft. Gerade sie tragen die Folgen. Die Wahl durch die Mitglieder ändert daran nichts, weil die Arbeiter darüber nicht mitbestimmen.\n\n*Änderung:* Stollenlicht sollte die Gewerkschaft der Grubenarbeiter vor Forderungen verbindlich beteiligen, zum Beispiel mit Sitz in einem Beirat, und alle größeren Geldgeber von sich aus offenlegen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# 12 von 12 Punkten: bestanden\n\nEine sehr starke Arbeit. **„Lumit aus Toruna“ ist aus meiner Sicht gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Mittel und Beitrag | 3 / 3 | Zwei Wirkungsketten bis zur Regierung, vorsichtiges Urteil zur Beleglage, Torunas Steuerinteresse als andere Ursache |\n| **B** Wirkung in den Daten | 3 / 3 | Rückgang um 3 000 richtig berechnet, Bestände nicht mit Befreiten verwechselt, Verlagerung zum Kupfer erklärt, fehlende Angabe genannt |\n| **C** Belmar | 3 / 3 | Mindestens 60 t sauber hergeleitet, Grenzen der NGO und ein passendes Mittel erklärt |\n| **D** Rechtfertigung | 3 / 3 | Schluss des Verbands zurückgewiesen, Gründe abgewogen und gewichtet, konkrete Änderung |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Auch die Klage wäre möglich gewesen: Der Importeur muss Lieferanten nennen, sodass weitere Missstände aufgedeckt werden können. Für die Beratung spricht außerdem, dass sie genau die Prüfungen betraf, die man für das Zertifikat braucht. Damit hättest du den Beitrag noch gezielter belegen können.\n- **B:** Zur Verlagerung lässt sich die Kette noch genauer ziehen: Kontrollen erschweren den *Verkauf* von Lumit aus Gruben mit Ausbeutung, deshalb weichen Betreiber auf Kupfer aus.\n- **C:** Als Druckmittel nennt die Lösung auch Käufer, die wegen Zweifeln am Zertifikat zu anderen Lieferanten wechseln könnten. Dein Weg über die anderen Abkommensstaaten ist ebenso gut.\n- **D:** Beide Urteile sind möglich. Deine Unterscheidung zwischen *Aufdecken* und *Gestalten der Lösung* ist besonders differenziert.\n\nAls Nächstes käme **„Bedingungen für das Aufholen eines Landes begründen“**. Ist es für dich okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "67a73ba8-261a-5a8d-a630-c662bef92ab0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "67a73ba8-261a-5a8d-a630-c662bef92ab0",
+      "expectedStateVersion": 97,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "67a73ba8-261a-5a8d-a630-c662bef92ab0",
+      "savedMastery": 1,
+      "stateVersion": 98,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19,
+    "learner": 19.9
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 28,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Bedingungen für das Aufholen eines Landes begründen\n\nHier geht es um die Frage, ob ein ärmeres Land zu einem reicheren aufschließt und was das begünstigen kann. Du kannst es direkt an einem Fall versuchen. Falls dir das neu ist, sag „erklär es mir“, dann gehe ich es zuerst an einem Beispiel mit dir durch.\n\n## Sova und Maruna: erst näher, dann weiter weg?\n\nDiesmal ist das reichere Land ein Schwellenland. Verglichen wird das Entwicklungsland Sova mit dem Schwellenland Maruna. Alle Angaben sind Modelldaten.\n\n| Reales Einkommen je Einwohner in internationalen Dollar | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Sova | 1 500 | 2 800 | 3 600 |\n| Maruna | 6 000 | 8 000 | 12 000 |\n\n| Angaben zu Sova | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Investitionen, Anteil am BIP | 15 % | 24 % | 16 % |\n| Exporte, Anteil am BIP | 10 % | 22 % | 22 % |\n| Schuljahre der Erwachsenen | 4 | 6 | 6 |\n| Betriebe, von denen Bestechungsgeld verlangt wurde | 35 % | 15 % | 40 % |\n\n**a)** Berechne für alle drei Jahre, wie viel Prozent von Marunas Einkommen Sova erreicht. Gib an, in welchem Jahrzehnt Sova aufholte.\n\n**b)** Begründe mit einer wirtschaftlichen und einer sozialen Angabe, was das Aufholen von Sova begünstigt haben kann. Schreib zu jeder Angabe eine Wirkungskette bis zum Einkommen je Einwohner.\n\n**c)** Jetzt rückwärts: Sieh dir die Entwicklung von 2015 bis 2025 an. Erschließe aus der Tabelle eine mögliche Ursachenkette, die mit der politischen Angabe beginnt. Prüfe dann den Anteil der Exporte: Was kann er zu dieser Entwicklung sagen, und was lässt er offen? Nenne einen Grund, warum deine Kette noch kein Beweis ist.\n\n**d)** Eine Zeitung schreibt: „Von 2005 bis 2015 wuchs der Abstand zwischen den Ländern von 4 500 auf 5 200 Dollar. Also fiel Sova zurück.“ Finde den Denkfehler."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+      "expectedStateVersion": 98,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 99
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 99,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "6de44afa-7f91-5fa4-9292-ec06e86e97a4"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5c9a39f6-0dc6-52b9-9b9e-2b03afb96850",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.5,
+    "learner": 1.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,641 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "5a388c3e-680c-5d10-8449-d466bfe40c55",
+ "label": "europe-s-single-market",
+ "title": "Europa als gemeinsamer Markt",
+ "taskId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+ "contentSha256": "sha256:d6eb8199fe331bf59bfb36d7df16ead18315755ea3440d947a9c7f50e811f03a",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [
+  "pause Europa als gemeinsamer Markt: it fell at the closing task, because the goal was stored before the pause could fall"
+ ],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:ec2a2c3d741c23448a2adbc4906010795e1eaab6678dac17aa1816357ffef8ed"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "10",
+  "focus": "Klasse 10",
+  "blocks": 17,
+  "sequence": [
+   "the-circular-flow-of-income",
+   "markets-planning-and-social-protection",
+   "sharing-the-cost-of-risk",
+   "how-the-government-raises-money",
+   "ups-and-downs-in-the-economy",
+   "when-money-buys-less",
+   "when-should-the-government-intervene",
+   "why-goods-travel-the-world",
+   "sustainability-in-practice",
+   "europe-s-single-market",
+   "a-shared-currency",
+   "what-fair-trade-can-achieve",
+   "solving-a-legal-case",
+   "compensation-and-punishment",
+   "public-law-in-everyday-life",
+   "young-people-in-court",
+   "a-project-of-your-own"
+  ],
+  "leftOpen": [
+   "Abschluss 3: Eine Maschine für die Großküche"
+  ],
+  "status": "complete",
+  "turns": 159,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-10/autopilot/walk-autopilot-transcript-159.json",
+   "finalSha256": "sha256:0fd902afc5d07e29fa0fc12923ad8460f13607b92359a2fb3dcdc236fba9a18f",
+   "sha256": "sha256:27ac18b032b9086569352834d7ff57a7a887c43961b3ec00b30564886fedb0e0",
+   "bytes": 601313,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 28,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 86,
+   "firstGoalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+   "chosenBy": "backend",
+   "startedInTurn": 85
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+     "completed": true,
+     "turn": 88,
+     "conversation": 19,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 89,
+   "conversation": 19,
+   "stoppedAtGoalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 20,
+   "turn": 90,
+   "newLearningSession": true,
+   "resumedAtGoalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3df09bf9ae7b443be67f939a968cc9740f0b92763d669a196fe27f86e42aa5c6",
+    "rubricRevision": "sha256:acaabaf3043e27f1acdb25928d16db618fcca3984d224c50f4d0bb990140a768",
+    "fingerprint": "sha256:ad6a3fde91f5c97861c9dff6cb868cf1e888f42f8855795fdaf5c270e7ae659f",
+    "passedAt": "2026-12-28T21:37:54.432185Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 90,
+   "taskCoverage": 1,
+   "handedInTurn": 91,
+   "evaluatedInTurn": 91,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 91,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 91,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:3df09bf9ae7b443be67f939a968cc9740f0b92763d669a196fe27f86e42aa5c6",
+    "rubricRevision": "sha256:acaabaf3043e27f1acdb25928d16db618fcca3984d224c50f4d0bb990140a768",
+    "fingerprint": "sha256:ad6a3fde91f5c97861c9dff6cb868cf1e888f42f8855795fdaf5c270e7ae659f",
+    "passedAt": "2026-12-28T21:37:54.432185Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+   "toTitle": "Vorteile und Nachteile des Euro beschreiben",
+   "to": {
+    "block": "a-shared-currency",
+    "unitId": "b156eedc-700c-5ba2-ab88-22e2952158df"
+   },
+   "turn": 91,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 85,
+   "goalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 88,
+   "goalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 91,
+   "goalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 19,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:36:39.062Z",
+   "endedAt": "2026-12-28T21:37:16.054Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 20,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:37:16.609Z",
+   "endedAt": "2026-12-28T21:38:02.284Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8dca75c9-ec49-5e83-8af2-44cca70efd7f": "Die vier Freiheiten des EU-Binnenmarkts anwenden",
+  "af5d398c-97c1-5d0c-bf28-806bf78ead39": "Eine Tischlerei nahe der Grenze",
+  "c099f0ac-9983-5237-ab73-9d80b2da4aae": "Vorteile und Nachteile des Euro beschreiben",
+  "5e913139-79e9-5ae3-8ce2-2e5bfef7b957": "Heiße Schokolade in der Eishalle: Welcher Becher?"
+ },
+ "cost": {
+  "coachUsd": 0.372,
+  "learnerUsd": 0.0875,
+  "totalUsd": 0.4595
+ },
+ "startedAt": "2026-12-28T21:36:39.062Z",
+ "finishedAt": "2026-12-28T21:38:02.284Z",
+ "transcript": [
+  {
+   "index": 85,
+   "conversation": 18,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Folgen und Dimensionen**\n\n- **Folge 1 (weniger Becher im Bach): ökologisch.** Es geht um den Schutz des Gewässers und der Lebewesen darin.\n- **Folge 2 (höhere Ausgaben): ökonomisch.** Es geht um die Kosten der Eishalle.\n- **Folge 3 (Kopfschmerzen beim Spülen): sozial.** Es geht um Gesundheit und Arbeitsbedingungen.\n- **Folge 4:** Weniger Müll ist ökologisch, die niedrigeren Müllgebühren sind ökonomisch.\n- **Soziale Folge bei der Herstellung:** In der Becherfabrik könnten Beschäftigte für niedrige Löhne lange arbeiten oder gesundheitsschädlichen Dämpfen ausgesetzt sein.\n\n**B. Erster Winter (6 000 Getränke, 500 Mehrwegbecher)**\n\n| | Mehrweg | Einweg |\n|---|---|---|\n| Energie | 500 · 1,5 + 6 000 · 0,05 = 1 050 kWh | 6 000 · 0,15 = 900 kWh |\n| Rohstoffe | 500 · 60 = 30 000 g = 30 kg | 6 000 · 12 = 72 000 g = 72 kg |\n| Treibhausgase | 500 · 300 + 6 000 · 9 = 204 000 g = 204 kg | 6 000 · 24 = 144 000 g = 144 kg |\n\nDie Aussage stimmt so nicht. Mehrweg war nur bei den Rohstoffen besser. Bei Energie (150 kWh mehr) und Treibhausgasen (60 kg mehr) war es schlechter.\n\nJeder Becher wurde im Schnitt nur 6 000 : 500 = 12-mal benutzt. Der Aufwand für die Herstellung verteilt sich also auf zu wenige Nutzungen.\n\nGleichstand bei den Treibhausgasen:\n24n = 300 + 9n\n15n = 300\nn = 20 Nutzungen\n\nProbe: 20 · 24 = 480 g und 300 + 20 · 9 = 480 g. Passt. 12 Nutzungen sind also zu wenig.\n\n**C. Zweiter Winter**\n\n- Spülen: 6 000 · 9 g = 54 kg\n- Für die Becher bleiben 84 − 54 = 30 kg\n- Anzahl Becher: 30 000 g : 300 g = **100 Becher**\n- Nutzungen: 6 000 : 100 = **60 je Becher**\n\nJe Getränk sind es jetzt 84 000 : 6 000 = 14 g, im ersten Winter waren es 204 000 : 6 000 = 34 g. Das Spülen ist mit 9 g gleich geblieben. Die 300 g Herstellung verteilen sich aber auf 60 statt 12 Nutzungen, also 5 g statt 25 g je Getränk.\n\n**Behauptung des Mitarbeiters:** Sie ist falsch. Beim Recyceln wird nur das Material verwertet, der Becher selbst ist weg, und ein Ersatz muss sofort hergestellt werden. Recycling kann dabei einen Teil der neuen Rohstoffe sparen, aber keinen ganzen Becher.\n\nBeim Weiterbenutzen braucht man Ersatz erst, wenn ein Becher verloren geht oder unbrauchbar ist. Im zweiten Winter waren das im Schnitt 60 Nutzungen, also 100 Becher für 6 000 Getränke. Würde man sie zum Beispiel schon nach 30 Nutzungen recyceln (meine Annahme), bräuchte man nach 30 Getränken je Becher Ersatz, insgesamt also 200 Becher.\n\n**D. Dritter Winter**\n\nIch nehme an, dass er so läuft wie der zweite.\n\n**Der Satz des Vorstandsmitglieds** reicht nicht. Treibhausgase sind nur ein Teil der ökologischen Dimension. Energie, Rohstoffe und Müll gehören auch dazu, und die ökonomische und die soziale Dimension fehlen ganz.\n\n**Ich entscheide mich für das Mehrwegsystem.**\n\n- **Grund für Einweg (ökonomisch):** Es kostet 600 € statt 1 100 €. Die gesparten 500 € könnten den Eintritt für Schulklassen senken.\n- **Grund für Mehrweg (ökologisch):** Es entstehen 84 kg statt 144 kg Treibhausgase. Außerdem braucht man nur 100 · 60 g = 6 kg statt 72 kg Rohstoffe und 100 · 1,5 + 6 000 · 0,05 = 450 kWh statt 900 kWh Energie.\n\nDer ökologische Grund wiegt für mich schwerer. Der Unterschied ist groß (60 kg und damit gut 40 % weniger Treibhausgase, über 90 % weniger Rohstoffe). Die Mehrkosten sind dagegen nur etwa 500 € : 6 000 = 8,3 Cent je Getränk und lassen sich auffangen. Das gilt aber nur, wenn die Becher oft genug benutzt werden, für die Treibhausgase mehr als 20-mal.\n\n**Maßnahme gegen den Kostennachteil:** 10 Cent Aufschlag je Getränk. Das bringt bei 6 000 Getränken 600 € und deckt die 500 € Mehrkosten, sodass der Eintritt für Schulklassen trotzdem sinken kann, wenn dafür anderswo Geld gespart wird oder die restlichen 100 € dafür genutzt werden.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Ergebnis: 12 von 12 Punkten, bestanden 🎉\n\n**Die Prüfung ist nach meiner Einschätzung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** | 3/3 | Alle Folgen sind richtig zugeordnet und begründet, Folge 4 hat beide Dimensionen, und die soziale Folge bei der Herstellung passt. |\n| **B** | 3/3 | Deine Werte stimmen alle. Du hast die Aussage mit nur 12 Nutzungen widerlegt und den Gleichstand bei 20 Nutzungen berechnet. |\n| **C** | 3/3 | 100 Becher und 60 Nutzungen sind richtig. Du hast klar erklärt, warum frühes Recycling früher Ersatz nötig macht, und das mit einem Zahlenbeispiel belegt. |\n| **D** | 3/3 | Du hast den zu engen Satz kritisiert, zwei belegte Gründe gegeneinander abgewogen und eine Maßnahme genannt. |\n\n**Vergleich mit der Musterlösung:** Sie kommt auf dieselben Ergebnisse und entscheidet sich im Beispiel ebenfalls für Mehrweg. Einweg wäre mit guter Begründung genauso richtig gewesen.\n\n**Zwei Anregungen ohne Punktabzug:**\n- **Aushilfe:** Auch Hitze und Lärm beim Spülen sind ein Nachteil von Mehrweg. Ein Lüfter, Gehörschutz oder kürzere Schichten würden helfen.\n- **Aufschlag:** Deine Rechnung mit 600 € setzt voraus, dass trotz 10 Cent Aufpreis weiter 6 000 Getränke verkauft werden.\n\nAls Nächstes wäre **„Die vier Freiheiten des EU-Binnenmarkts anwenden“** dran. Ist es okay, damit weiterzumachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5e913139-79e9-5ae3-8ce2-2e5bfef7b957",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5e913139-79e9-5ae3-8ce2-2e5bfef7b957",
+      "expectedStateVersion": 37,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5e913139-79e9-5ae3-8ce2-2e5bfef7b957",
+      "savedMastery": 1,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 20.6
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 19,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die vier Freiheiten des EU-Binnenmarkts anwenden\n\n**Alicja ist Friseurin und Polin. Sie will in Köln einen eigenen Salon eröffnen. Darf sie das?**\n\nDie Länder der Europäischen Union bilden einen gemeinsamen Markt, den **Binnenmarkt**. Darin können sich vier Dinge grundsätzlich frei über die Grenzen bewegen:\n\n- **Waren**\n- **Personen**\n- **Dienstleistungen**\n- **Kapital**\n\nBei jedem Fall hilft die Frage: **Was geht hier eigentlich über die Grenze?**\n\n**Was meinst du:** Darf Alicja den Salon eröffnen, und welche der vier Freiheiten passt dazu? Begründe kurz. Eine erste Vermutung reicht.\n\nWenn dir die Freiheiten noch neu sind, sag einfach „Erklär mal“, dann gehen wir sie zuerst an Beispielen durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 38,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c099f0ac-9983-5237-ab73-9d80b2da4aae"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 87,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, ja: Alicja ist EU-Bürgerin und darf sich deshalb auch in Deutschland selbstständig machen. Ich würde das zur Personenfreiheit zählen, weil sie selbst über die Grenze geht und nicht nur eine Ware oder Geld.",
+   "coach": [
+    "**Ja, genau.** Als Polin darf Alicja in Köln einen Salon eröffnen, und deine Begründung zur **Personenfreiheit** trifft den Kern. Wer dauerhaft einen Betrieb in einem anderen EU-Land führt, nutzt die sogenannte **Niederlassungsfreiheit**.\n\nEine Ergänzung: Frei heißt nicht regellos. Für Alicja gelten dieselben Regeln wie für Deutsche. Wer den Salon fachlich leitet, muss zum Beispiel nachweisen, dass er das Handwerk kann. Dafür kann sie ihre Ausbildung und Erfahrung aus Polen prüfen lassen.\n\nJetzt bist du mit allen vier Freiheiten dran.\n\n### Ein Festival, fünf Länder\n\nDas erfundene Festival *Klangwiese* findet in Trier statt. Vier Dinge sind geplant:\n\n- **Fall 1:** Das Festival kauft Regenponchos bei einem Hersteller in Portugal.\n- **Fall 2:** Eine Lichtfirma aus Frankreich baut 3 Tage lang die Scheinwerfer auf und bedient sie. Danach fährt das Team zurück.\n- **Fall 3:** Ilinca ist Tontechnikerin aus Rumänien. Sie zieht nach Trier und wird beim Festival fest angestellt.\n- **Fall 4:** Eine Bank in Luxemburg leiht dem Festival 20 000 Euro für eine neue Bühne.\n\n**a)** Ordne jedem Fall eine der vier Freiheiten zu. Begründe jeweils, was über die Grenze geht.\n\n**b)** Die französische Firma ist günstiger als die Lichtfirma aus Trier und hat modernere Scheinwerfer. Nenne zu Fall 2 einen Vorteil und ein Problem für verschiedene Gruppen, jeweils mit Grund. Entscheide dann, was für die Stadt Trier schwerer wiegt, und begründe es.\n\n**c)** Der Kassierer sagt: „Für die Ponchos geht Geld nach Portugal. Also ist Fall 1 freier Kapitalverkehr.“ Finde den Denkfehler. Jetzt rückwärts: Ändere Fall 2 so, dass er zur Freiheit der Personen gehört.\n\nStichworte mit kurzer Begründung reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 88,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Fall 1: Warenverkehr.** Die Ponchos sind Sachen und kommen von Portugal nach Deutschland.\n- **Fall 2: Dienstleistungsfreiheit.** Die Firma erbringt für kurze Zeit eine Leistung in Deutschland (aufbauen und bedienen) und fährt dann zurück. Sie zieht nicht um.\n- **Fall 3: Personenfreiheit** (Arbeitnehmerfreizügigkeit). Ilinca zieht selbst nach Trier und arbeitet dort fest angestellt.\n- **Fall 4: Kapitalverkehr.** Geld geht als Kredit von Luxemburg nach Deutschland. Es ist keine Bezahlung für eine Ware, sondern wird geliehen und später zurückgezahlt.\n\n**b)**\n- **Vorteil:** Das Festival und auch die Besucher profitieren. Das Festival spart Geld und bekommt modernere Scheinwerfer, dadurch wird die Show besser oder die Tickets können günstiger bleiben.\n- **Problem:** Die Lichtfirma aus Trier und ihre Beschäftigten verlieren den Auftrag. Dann haben sie weniger Einnahmen, und vielleicht sind Arbeitsplätze in Gefahr.\n- **Entscheidung:** Für die Stadt Trier wiegt meiner Meinung nach das Problem schwerer, weil Einkommen und Steuern eher vor Ort bleiben, wenn die Trierer Firma den Auftrag bekommt. Allerdings ist es nur ein Auftrag für 3 Tage. Wenn das Festival durch das gesparte Geld wachsen kann und mehr Gäste in die Stadt bringt, könnte es auch anders aussehen. Außerdem können Trierer Firmen selbst Aufträge in Frankreich annehmen.\n\n**c)**\n- **Denkfehler:** Dass Geld fließt, macht es noch nicht zum Kapitalverkehr, denn bezahlt wird ja fast immer. Entscheidend ist, worum es geht: Hier wird eine Ware gekauft, und das Geld ist nur die Bezahlung dafür. Beim Kapitalverkehr wird Geld selbst angelegt oder verliehen, wie in Fall 4.\n- **Fall 2 geändert:** Eine Lichttechnikerin aus Frankreich zieht nach Trier und wird beim Festival fest angestellt. Dann kommt nicht nur für 3 Tage eine Leistung über die Grenze, sondern die Person selbst, um hier zu arbeiten.",
+   "coach": [
+    "**Sehr gut gelöst.** In meiner Einschätzung beherrschst du das Lernziel „Die vier Freiheiten des EU-Binnenmarkts anwenden“, und es ist als gemeistert gespeichert.\n\n- **a)** Alle vier Fälle sind richtig zugeordnet. Stark ist, dass du immer gesagt hast, was über die Grenze geht.\n- **b)** Du hast Vorteil und Problem verschiedenen Gruppen zugeordnet und dein Urteil begründet. Besonders gut: Du hast auch gesagt, unter welchen Umständen es anders ausfallen könnte.\n- **c)** Du hast den Denkfehler genau erkannt: Bezahlen für eine Ware ist kein Kapitalverkehr. Deine Änderung macht aus der Dienstleistung einen Fall der Personenfreiheit.\n\nAls Nächstes käme die Abschlussaufgabe **„Eine Tischlerei nahe der Grenze“**. Das ist eine Prüfung: Du bearbeitest alle Teile allein und gibst sie einmal ab, ohne Hilfen zwischendurch.\n\n**Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du vorher noch Fragen zu den vier Freiheiten klären?**"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+      "expectedStateVersion": 38,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8dca75c9-ec49-5e83-8af2-44cca70efd7f",
+      "savedMastery": 1,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5,
+    "learner": 7.1
+   }
+  },
+  {
+   "index": 89,
+   "conversation": 19,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar. Dein Fortschritt zu den vier Freiheiten ist gespeichert, und die Prüfung hast du noch nicht begonnen.\n\nWenn du weitermachen möchtest und diese Sitzung abgelaufen ist (sie gilt 24 Stunden), starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 90,
+   "conversation": 20,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Tischlerei nahe der Grenze\n\nDas ist eine Prüfung wie eine Klassenarbeit mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie zusammen in einem Mal ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\n## Eine Tischlerei nahe der Grenze\n\n*Alle Betriebe, Orte, Regeln und Zahlen sind erfunden.*\n\nFrau Holm führt eine Tischlerei in Grenzau. Der Ort liegt in Deutschland, nahe der Grenze zu den Niederlanden.\n\n### Vier Fälle\n\n- **Fall 1:** Frau Holm bestellt Türgriffe bei einem Hersteller in den Niederlanden. Das Geld überweist sie auf sein Konto dort.\n- **Fall 2:** Femke ist Tischlerin und bei Frau Holm fest angestellt. Sie wohnt in den Niederlanden und fährt jeden Morgen über die Grenze zur Arbeit.\n- **Fall 3:** Frau Holm schleift mit ihrem Team 2 Wochen lang die Holzböden einer Schule in den Niederlanden ab. Danach fahren alle zurück nach Grenzau.\n- **Fall 4:** Eine Firma aus Belgien gibt der Tischlerei 30 000 Euro für eine neue Säge. Dafür bekommt sie jedes Jahr einen Teil des Gewinns. Gewinn ist, was nach Abzug aller Kosten übrig bleibt.\n\n### Zwei Regeln\n\nDie Gemeinde, in der die Schule steht, plant zwei Regeln für das Abschleifen von Böden.\n\n- **Regel Staub:** Alle Betriebe müssen den Holzstaub absaugen, damit niemand ihn einatmet.\n- **Regel Gebühr:** Betriebe aus anderen EU-Ländern zahlen 300 Euro je Auftrag. Betriebe aus den Niederlanden zahlen nichts.\n\n### Zahlen der Tischlerei\n\n| | vor 2 Jahren | heute |\n|---|---|---|\n| Preis einer einfachen Tür bei Holm | 400 Euro | 340 Euro |\n| im Jahr verkaufte einfache Türen in Grenzau, Holm und Baumarkt zusammen | 200 | 260 |\n| davon von Holm verkauft | 120 | 90 |\n| Einnahmen aus Aufträgen in den Niederlanden im Jahr | 20 000 Euro | 60 000 Euro |\n\n### Was man in Grenzau noch weiß\n\n- Türen gab und gibt es im Ort nur bei Holm und in einem Baumarkt. Vor 2 Jahren hatte der Baumarkt nur wenige Modelle, alle aus Deutschland. Heute hat er viele Modelle, und auf den meisten Kartons stehen Hersteller aus Dänemark und Tschechien.\n- Kein Betrieb aus einem anderen Land hat in Grenzau eröffnet oder dort gearbeitet. Holz und Löhne kosten Frau Holm so viel wie vor 2 Jahren.\n- 2 Beschäftigte der Tischlerei bauen nur Türen. Für sie gibt es heute weniger Arbeit.\n- Fast alle Aufträge in den Niederlanden kommen von einem einzigen Kunden. Das Team ist dafür 14 Wochen im Jahr unterwegs.\n\n---\n\n## Aufgaben\n\n**A.** Ordne jedem der vier Fälle eine der vier Freiheiten des Binnenmarkts zu. Begründe jede Zuordnung mit einer Angabe aus dem Fall. Nenne außerdem einen Vorteil und einen Nachteil, den Fall 4 für die Tischlerei hat.\n\n**B.** Ein Kollege sagt zu Frau Holm: „Im Binnenmarkt ist der Verkehr frei. Also darf die Gemeinde keine der beiden Regeln einführen.“ Beurteile diese Behauptung für jede der beiden Regeln einzeln. Erkläre, unter welcher Bedingung die Gemeinde das Absaugen verlangen darf und was die Gebühr von der Staubregel unterscheidet. Nenne außerdem einen Vorteil für die Tischlerei, wenn beim Holzstaub in allen EU-Ländern dieselbe Regel gelten würde.\n\n**C.** Frau Holm verkauft heute weniger Türen und verlangt weniger Geld für jede Tür. Erschließe, welche Ursache das Material dafür nahelegt, und nenne die Freiheit, die dahintersteckt. Erkläre in drei Schritten, wie diese Ursache zu Holms niedrigerem Preis führen kann. Nenne eine Gruppe in Grenzau, die von der Entwicklung einen Vorteil hat, und belege ihn mit der Tabelle. Berechne aus Stückpreis und verkaufter Stückzahl, wie viel Holm vor 2 Jahren und heute im Jahr mit einfachen Türen einnahm.\n\n**D.** Wäge für die Tischlerei Holm einen Vorteil und ein Problem des Binnenmarkts gegeneinander ab. Stütze beide auf eine Angabe aus dem Material und erkläre, wie sie mit dem Binnenmarkt zusammenhängen. Begründe, welche Seite schwerer wiegt oder warum die Angaben für eine Entscheidung nicht ausreichen. Nenne eine fehlende Angabe, die für dein Urteil den Ausschlag geben könnte."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 39,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "c099f0ac-9983-5237-ab73-9d80b2da4aae"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3
+   }
+  },
+  {
+   "index": 91,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die vier Fälle**\n\n- **Fall 1: freier Warenverkehr.** Frau Holm kauft Türgriffe, also Sachen, die aus den Niederlanden nach Deutschland kommen. Die Überweisung ist nur die Bezahlung dafür.\n- **Fall 2: freier Personenverkehr (Arbeitnehmer).** Femke wohnt in den Niederlanden und darf in Deutschland fest angestellt arbeiten.\n- **Fall 3: freier Dienstleistungsverkehr.** Die Tischlerei ist selbstständig für 2 Wochen in den Niederlanden, schleift dort Böden und fährt dann zurück.\n- **Fall 4: freier Kapitalverkehr.** Die belgische Firma gibt 30 000 Euro Geld und bekommt dafür einen Teil des Gewinns.\n\nVorteil von Fall 4: Frau Holm kann die neue Säge kaufen, ohne das ganze Geld selbst zu haben.\nNachteil: Sie muss jedes Jahr einen Teil des Gewinns abgeben, ihr bleibt also weniger.\n\n**B. Die zwei Regeln**\n\nDie Behauptung ist so pauschal falsch. „Frei“ heißt nicht, dass es gar keine Regeln geben darf.\n\n- **Regel Staub:** Die darf die Gemeinde einführen, wenn sie für alle Betriebe gleich gilt (deutsche, niederländische und andere), einem wichtigen Zweck wie dem Gesundheitsschutz dient und nicht strenger ist als nötig. Hier gilt sie für alle und schützt davor, Staub einzuatmen.\n- **Regel Gebühr:** Die ist nicht erlaubt. Sie trifft nur Betriebe aus anderen EU-Ländern, die Niederländer zahlen nichts. Holm aus Deutschland müsste 300 Euro je Auftrag zahlen. Das benachteiligt Betriebe wegen ihrer Herkunft und hat keinen erkennbaren Schutzzweck.\n\nVorteil einer gleichen EU-Regel: Holm bräuchte nur eine Absaugausrüstung und müsste nur eine Vorschrift kennen, egal ob sie in Deutschland oder den Niederlanden arbeitet.\n\n**C. Türen**\n\nNaheliegende Ursache: mehr Konkurrenz durch Türen aus Dänemark und Tschechien im Baumarkt. Dahinter steckt der freie Warenverkehr.\n\n1. Hersteller aus anderen EU-Ländern können ihre Türen ohne Zölle nach Deutschland verkaufen.\n2. Der Baumarkt hat dadurch viel mehr Modelle, vermutlich auch günstigere (die Preise dort stehen nicht im Material).\n3. Kunden wechseln zum Baumarkt, und Holm muss billiger werden, um nicht noch mehr Kunden zu verlieren.\n\nEigene Kosten und ausländische Betriebe im Ort scheiden als Erklärung aus, weil Holz und Löhne gleich viel kosten und kein solcher Betrieb dort gearbeitet hat.\n\nVorteil haben die Türkäufer in Grenzau: Bei Holm zahlen sie 340 statt 400 Euro, also 60 Euro weniger, und es werden insgesamt 260 statt 200 Türen gekauft.\n\nEinnahmen von Holm mit Türen:\n- vor 2 Jahren: 120 · 400 = 48 000 Euro\n- heute: 90 · 340 = 30 600 Euro\n- Unterschied: 17 400 Euro weniger\n\n**D. Abwägung**\n\n**Vorteil:** Holm kann in den Niederlanden arbeiten (Dienstleistungsfreiheit). Die Einnahmen dort sind von 20 000 auf 60 000 Euro gestiegen, also um 40 000 Euro.\n\n**Problem:** Durch die Waren aus anderen EU-Ländern (Warenverkehr) gibt es mehr Konkurrenz. Die Türeinnahmen sind um 17 400 Euro gesunken, und die 2 Beschäftigten, die nur Türen bauen, haben weniger Arbeit.\n\n**Urteil:** Bei den Einnahmen wiegt der Vorteil schwerer, denn 40 000 − 17 400 = 22 600 Euro mehr. Ob es sich für die Tischlerei wirklich lohnt, kann man damit aber nicht entscheiden. Einnahmen sind kein Gewinn, und bei 14 Wochen unterwegs entstehen wahrscheinlich Kosten für Fahrt und Unterkunft. Außerdem kommen fast alle Aufträge von einem Kunden. Springt er ab, fällt der Vorteil fast ganz weg.\n\n**Fehlende Angabe:** Wie viel Gewinn bleibt von den 60 000 Euro nach allen Kosten, verglichen mit dem verlorenen Gewinn bei den Türen? Wichtig wäre auch, ob der Kunde nächstes Jahr wieder bestellt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden** (nötig waren 10). Damit ist „Eine Tischlerei nahe der Grenze“ nach meiner Bewertung gemeistert und gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Vier Fälle | 3/3 | Alle vier Freiheiten stimmen und sind aus dem Fall begründet, mit Vor- und Nachteil zu Fall 4. Dass die Überweisung in Fall 1 nur die Bezahlung ist, hast du richtig erkannt. |\n| **B** Zwei Regeln | 3/3 | Du hast beide Regeln getrennt geprüft. Bei der Staubregel hast du nicht nur „gilt für alle“ angeführt, sondern auch den Gesundheitsschutz und dass sie nicht strenger als nötig sein darf. |\n| **C** Türen | 3/3 | Ursache, Freiheit, Wirkungskette, Vorteil für die Käufer und beide Rechnungen (48 000 und 30 600 Euro) stimmen. Andere Erklärungen hast du begründet ausgeschlossen. |\n| **D** Abwägung | 3/3 | Du hast beide Seiten belegt und gewichtet. Stark ist die Trennung von Einnahmen und Gewinn und der Hinweis auf die Abhängigkeit von einem Kunden. |\n\n**Zum Vergleich mit der Musterlösung** (Feinheiten ohne Punktabzug):\n\n- **C:** Die Zahlen passen zur Erklärung „Konkurrenz“, beweisen sie aber nicht. Dein dritter Schritt („Holm muss billiger werden“) klingt etwas sicherer, als das Material erlaubt. Besser wäre: „Holm könnte den Preis gesenkt haben, um Kunden zu halten.“\n- **C:** Auch der Baumarkt wäre als Gewinner der Entwicklung richtig gewesen: Er verkaufte erst 200 − 120 = 80 Türen und jetzt 260 − 90 = 170.\n- **D:** Die Musterlösung lässt drei Urteile gelten: Der Vorteil überwiegt, die Abhängigkeit überwiegt oder die Frage bleibt offen. Entscheidend ist die Begründung.\n\nAls Nächstes käme **„Vorteile und Nachteile des Euro beschreiben“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+      "expectedStateVersion": 39,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "af5d398c-97c1-5d0c-bf28-806bf78ead39",
+      "savedMastery": 1,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c099f0ac-9983-5237-ab73-9d80b2da4aae",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.1,
+    "learner": 14
+   }
+  }
+ ]
+}

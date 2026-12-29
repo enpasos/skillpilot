@@ -2732,9 +2732,11 @@ const materialRegistrySuccessor = readJson<RegistryAppend>(
   }
   assert.equal(raw, JSON.stringify(registry, null, 2) + '\n')
   // Undo the course additions on this local copy before replaying Path A.
-  assert(registry.goalExercises)
+  assert(registry.goalExercises && registry.goalLessons, 'the registry names exercises and lessons')
   // Lessons and the exercises beside them grow with every block. They are teaching texts and touch no planning release.
-  assert(registry.goalLessons?.every(path => /^DE\/Gymnasium\/materials\/(?:biologie|chemie|mathematik|physics)\/lessons\/[a-z0-9-]+\.json$/u.test(path)))
+  assert.deepEqual(registry.goalLessons.filter(path =>
+    !/^DE\/Gymnasium\/materials\/(?:biologie|chemie|mathematik|physics|wirtschaft)\/lessons\/[a-z0-9-]+\.json$/u.test(path)), [],
+  'a lesson file outside the lesson folders of the subjects')
   const besideLessons = new Set(registry.goalLessons.map(path => path.replace('/lessons/', '/')))
   besideLessons.delete('DE/Gymnasium/materials/mathematik/winnings-and-success-counts.json')
   registry.goalExercises = registry.goalExercises.filter(path => !besideLessons.has(path))

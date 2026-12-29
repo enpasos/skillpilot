@@ -1,0 +1,765 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "c9668068-a0bb-584b-8fb0-df5b9f096a49",
+ "label": "choosing-the-right-rules",
+ "title": "Die passende Regel finden",
+ "taskId": "42830e6b-58bc-5644-a599-a47c271173ea",
+ "contentSha256": "sha256:07ad086d61e1f504f0a50a6f8b9509ff0a51d401a141dd49b7a4d8292f7029eb",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:99d03aa4aedb56bbeecc6828dcc38f0a4d635608029d2fa9bd2d8908b9f5164f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 15,
+  "sequence": [
+   "when-everyone-spends-less",
+   "gross-domestic-product",
+   "measuring-prosperity",
+   "checking-figures-and-headlines",
+   "costs-borne-by-others",
+   "goods-that-benefit-everyone",
+   "when-anyone-can-use-a-resource",
+   "when-one-side-knows-more",
+   "when-firms-join-forces",
+   "choosing-the-right-rules",
+   "production-and-the-environment",
+   "routes-to-a-sustainable-economy",
+   "prices-and-rules-in-environmental-policy"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 190,
+  "conversations": 29,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e2/manual/walk-manual-transcript-190.json",
+   "finalSha256": "sha256:95406be0b914050c874dfbe8febace8689fbe3350dc81fc05d01034d4fdc723c",
+   "sha256": "sha256:8315fd821764d2dc0ae9b89b68dfc176e91fdc5d63d787bc9d89055c72e0ec3e",
+   "bytes": 662389,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 113,
+   "firstGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 112
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+     "completed": true,
+     "turn": 117,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 115,
+   "conversation": 20,
+   "stoppedAtGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 21,
+   "turn": 116,
+   "newLearningSession": true,
+   "resumedAtGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "42830e6b-58bc-5644-a599-a47c271173ea",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:788e7587a053bc2f5db74b50d654964d39d680165e8e7d3a265c1492c6f8dcb5",
+    "rubricRevision": "sha256:b79b9a89cce645ba4d7639f225a81ec0197d907e4d9f0c0448796e5554a0a3bd",
+    "fingerprint": "sha256:9d7f797a404d659534add29547088b8f6e1e8dd83145e2b784cfd698fbdb7e92",
+    "passedAt": "2026-12-28T22:00:11.759126Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 118,
+   "taskCoverage": 1,
+   "handedInTurn": 119,
+   "evaluatedInTurn": 119,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 119,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 119,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:788e7587a053bc2f5db74b50d654964d39d680165e8e7d3a265c1492c6f8dcb5",
+    "rubricRevision": "sha256:b79b9a89cce645ba4d7639f225a81ec0197d907e4d9f0c0448796e5554a0a3bd",
+    "fingerprint": "sha256:9d7f797a404d659534add29547088b8f6e1e8dd83145e2b784cfd698fbdb7e92",
+    "passedAt": "2026-12-28T22:00:11.759126Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+   "toTitle": "Wirtschaftliche Informationen gezielt recherchieren",
+   "to": {
+    "block": "investigating-your-own-question",
+    "unitId": "85ce2360-058e-5711-8b6c-a8798626936f"
+   },
+   "turn": 120,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 112,
+   "goalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 118,
+   "goalId": "42830e6b-58bc-5644-a599-a47c271173ea",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 7,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 120,
+   "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 6,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 20,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:58:24.584Z",
+   "endedAt": "2026-12-28T21:58:44.349Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 21,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:58:44.997Z",
+   "endedAt": "2026-12-28T22:00:29.654Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "73943ad7-567c-5fd9-97e6-49723fa2f8ca": "Regeln gegen Marktversagen verbinden und abschätzen",
+  "42830e6b-58bc-5644-a599-a47c271173ea": "Krabben aus der Modellbucht",
+  "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6": "Wirtschaftliche Informationen gezielt recherchieren",
+  "80c92945-155b-56ea-8aa2-46ee72852303": "Umweltwirkungen der Produktion ordnen"
+ },
+ "cost": {
+  "coachUsd": 0.4721,
+  "learnerUsd": 0.0886,
+  "totalUsd": 0.5607
+ },
+ "startedAt": "2026-12-28T21:58:24.584Z",
+ "finishedAt": "2026-12-28T22:00:29.654Z",
+ "transcript": [
+  {
+   "index": 112,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Regeln gegen Marktversagen verbinden und abschätzen**\n\nManchmal hat ein Markt zwei Probleme gleichzeitig. Dann reicht eine einzelne Regel oft nicht. Du lernst hier, zwei Regeln passend zu kombinieren und abzuschätzen, was sie bewirken, was sie kosten und wo der Staat dabei Fehler machen kann. Die beiden Ursachen kennst du schon: externe Effekte und Informationsasymmetrie.\n\nProbier es direkt an diesem Fall:\n\n### Rauch über dem Modelltal\n\nIm Modelltal heizen viele Haushalte mit Holzpellets. Jedes Jahr werden 1 000 Tonnen verkauft. Diese Menge bleibt im Modell immer gleich. Alle Zahlen sind erfunden.\n\nEs gibt feuchte und trockene Pellets. Im Sack sehen sie gleich aus. Nur die Händler wissen, welche Sorte sie verkaufen. Feuchte Pellets rauchen stark. Das schadet den Nachbarn im Wert von 40 Euro je Tonne. Trockene Pellets schaden ihnen nicht. Trockene Pellets kosten die Händler 60 Euro mehr je Tonne. Sie geben auch mehr Wärme. Das ist den Käufern 30 Euro mehr je Tonne wert. Bisher werden nur feuchte Pellets verkauft.\n\nDer Gemeinderat plant zwei Regeln:\n- eine Abgabe von 40 Euro je Tonne feuchter Pellets\n- eine Pflicht, die geprüfte Feuchte auf jeden Sack zu drucken\n\n**a)** Nenne die beiden Ursachen des Marktversagens mit dem Fachbegriff. Ordne jeder Ursache die Regel zu, die an ihr ansetzt.\n\n**b)** Zeige mit Zahlen, dass jede Regel allein die Händler nicht zum Umstellen bringt, beide zusammen aber schon.\n\n**c)** Die Kontrolle beider Regeln kostet 6 000 Euro im Jahr. Berechne, welcher Vorteil für alle zusammen im Jahr bleibt. Ein Ratsmitglied will lieber lückenlose Kontrollen für 15 000 Euro im Jahr: „Der Markt hat versagt, da kann Kontrolle nie zu teuer sein.“ Finde den Denkfehler. Nimm an, dass schon die billigere Kontrolle alle Händler zum Umstellen bringt.\n\n**d)** Jetzt rückwärts: Im Nachbartal gelten dieselben Kosten, Werte und Schäden. Auch dort gibt es eine Abgabe auf feuchte Pellets. Käufer erkennen trockene Pellets am verlässlichen Aufdruck und bieten dafür 30 Euro mehr je Tonne. Die Händler stellen um, sobald dieser Aufpreis ihre verbleibenden Mehrkosten übersteigt. Trotzdem verkaufen alle Händler weiter feuchte Pellets. Erschließe, was du über die Höhe der Abgabe dort sagen kannst. Nenne einen möglichen Grund, warum die Gemeinde sie so festgelegt hat.\n\nSchick mir deine Lösung. Wenn du lieber zuerst eine Erklärung am Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+      "expectedStateVersion": 68,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 69
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 20,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Regeln gegen Marktversagen verbinden und abschätzen\n\nExterne Effekte und Informationsasymmetrien kennst du schon. Jetzt treffen beide in **einem** Fall zusammen.\n\n**Der Fall:** Anouk kauft eine Jeans. Flussabwärts der Färberei sterben in einer Fischzucht Fische am Abwasser. Es gäbe eine saubere Färbung, aber niemand nutzt sie. Alle Zahlen sind erfunden und gelten je Jeans.\n\n| Angaben in Euro | gewöhnlich | sauber |\n|---|---|---|\n| Kosten der Hersteller | 20 | 28 |\n| Schaden der Fischzucht | 6 | 0 |\n| Wert für Käufer | 40 | 45 |\n\nDie saubere Jeans ist den Käufern mehr wert, weil gewöhnliche Farbe die Haut reizt. Im Laden sehen aber beide gleich aus. Im Modell deckt der Preis genau die Kosten, und die Zahl der Käufe bleibt gleich.\n\n**Deine erste Idee:** Warum stellt kein Hersteller um, und was könnte der Staat dagegen tun?\n\nEine Vermutung reicht völlig. Wenn du lieber erst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Kein Hersteller stellt um, weil die saubere Färbung 28 statt 20 Euro kostet und die Käufer im Laden den Unterschied nicht sehen, also nicht mehr zahlen. Der Staat könnte ein Siegel vorschreiben, damit man die saubere Jeans erkennt, und die schmutzige Färbung mit einer Abgabe für den Schaden an der Fischzucht belegen.",
+   "coach": [
+    "Das ist ein guter Ansatz: Du hast **beide Ursachen** gefunden und jeder eine passende Regel zugeordnet.\n\n- **Externe Kosten:** Den Schaden der Fischzucht bezahlt kein Hersteller. Daran setzt deine Abgabe an.\n- **Informationsasymmetrie:** Die Käufer erkennen die saubere Färbung nicht. Daran setzt dein Siegel an. Damit man ihm trauen kann, muss es auch geprüft werden.\n\n**Jetzt mit Zahlen:** Nimm eine Abgabe in Höhe des Schadens an, also 6 Euro je gewöhnliche Jeans.\n\n1. Stellen die Hersteller um, wenn es **nur das Siegel** gibt?\n2. Und wenn es **nur die Abgabe** gibt?\n3. Was passiert, wenn **beides** gilt?\n\nVergleiche jeweils, wie viel die saubere Jeans die Hersteller mehr kostet und wie viel die Käufer höchstens mehr zahlen würden. Schreib deinen Rechenweg kurz dazu."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 20,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 21,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Regeln gegen Marktversagen verbinden und abschätzen**\n\nEs geht darum: Hat ein Markt **zwei** Probleme gleichzeitig, reicht eine Regel oft nicht. Du suchst zu jeder Ursache die passende Regel und prüfst dann, ob sich der Eingriff lohnt und was der Staat dabei falsch machen kann.\n\n### Rauch über dem Modelltal\n\nIm Modelltal heizen viele Haushalte mit Holzpellets. Jedes Jahr werden 1 000 Tonnen verkauft. Diese Menge bleibt im Modell immer gleich. Alle Zahlen sind erfunden.\n\nEs gibt feuchte und trockene Pellets. Im Sack sehen sie gleich aus. Nur die Händler wissen, welche Sorte sie verkaufen. Feuchte Pellets rauchen stark. Das schadet den Nachbarn im Wert von 40 Euro je Tonne. Trockene Pellets schaden ihnen nicht. Trockene Pellets kosten die Händler 60 Euro mehr je Tonne. Sie geben auch mehr Wärme. Das ist den Käufern 30 Euro mehr je Tonne wert. Bisher werden nur feuchte Pellets verkauft.\n\nDer Gemeinderat plant zwei Regeln:\n- eine Abgabe von 40 Euro je Tonne feuchter Pellets\n- eine Pflicht, die geprüfte Feuchte auf jeden Sack zu drucken\n\n**a)** Nenne die beiden Ursachen des Marktversagens mit dem Fachbegriff. Ordne jeder Ursache die Regel zu, die an ihr ansetzt.\n\n**b)** Zeige mit Zahlen, dass jede Regel allein die Händler nicht zum Umstellen bringt, beide zusammen aber schon.\n\n**c)** Die Kontrolle beider Regeln kostet 6 000 Euro im Jahr. Berechne, welcher Vorteil für alle zusammen im Jahr bleibt. Ein Ratsmitglied will lieber lückenlose Kontrollen für 15 000 Euro im Jahr: „Der Markt hat versagt, da kann Kontrolle nie zu teuer sein.“ Finde den Denkfehler. Nimm an, dass schon die billigere Kontrolle alle Händler zum Umstellen bringt.\n\n**d)** Jetzt rückwärts: Im Nachbartal gelten dieselben Kosten, Werte und Schäden. Auch dort gibt es eine Abgabe auf feuchte Pellets. Käufer erkennen trockene Pellets am verlässlichen Aufdruck und bieten dafür 30 Euro mehr je Tonne. Die Händler stellen um, sobald dieser Aufpreis ihre verbleibenden Mehrkosten übersteigt. Trotzdem verkaufen alle Händler weiter feuchte Pellets. Erschließe, was du über die Höhe der Abgabe dort sagen kannst. Nenne einen möglichen Grund, warum die Gemeinde sie so festgelegt hat.\n\nDu kannst direkt loslegen, auch Teil für Teil. Möchtest du lieber erst ein erklärtes Beispiel (eine Jeans mit sauberer Färbung), dann sag einfach Bescheid. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6
+   }
+  },
+  {
+   "index": 117,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ursachen und Regeln**\n- **Negativer externer Effekt:** Der Rauch schadet den Nachbarn mit 40 € je Tonne, und das steht nicht im Preis. Dazu passt die **Abgabe**.\n- **Asymmetrische Information:** Nur die Händler wissen, ob die Pellets feucht sind. Dazu passt die **Pflicht zum Feuchte-Aufdruck**.\n\n**b) Umstellen lohnt sich, wenn der Vorteil größer ist als die Mehrkosten von 60 € je Tonne**\n- Nur Abgabe: Die Händler sparen 40 €, bekommen aber keinen Aufpreis, weil die Käufer nichts erkennen. 40 < 60, also stellen sie nicht um.\n- Nur Aufdruck: Der Aufpreis ist 30 €. 30 < 60, also stellen sie nicht um.\n- Beides: 40 + 30 = 70 > 60. Sie stellen um, mit 10 € Vorteil je Tonne.\n\n**c) Vorteil für alle zusammen**\n- Je Tonne: 30 € mehr Wärme + 40 € vermiedener Schaden − 60 € Mehrkosten = 10 €\n- Im Jahr: 1 000 · 10 € = 10 000 €\n- Abzüglich Kontrolle: 10 000 € − 6 000 € = **4 000 €**\n\nDie Abgabe zähle ich nicht mit, weil nach dem Umstellen niemand mehr feuchte Pellets verkauft und sie auch sonst nur Geld vom Händler zum Staat verschieben würde.\n\nBei 15 000 € wäre das Ergebnis 10 000 € − 15 000 € = **−5 000 €**. Der Denkfehler ist: Dass der Markt versagt, heißt noch nicht, dass jeder Eingriff sich lohnt. Die Kontrolle kann mehr kosten, als sie bringt, und dann macht der Staat es schlechter als vorher. Lückenlos bringt hier auch nichts zusätzlich, weil schon die billige Kontrolle reicht.\n\n**d) Abgabe im Nachbartal**\nMit Abgabe t bleiben Mehrkosten von 60 − t. Umgestellt wird, wenn 30 > 60 − t, also t > 30. Weil niemand umstellt, ist die Abgabe **höchstens 30 € je Tonne**. Sie liegt damit unter dem Schaden von 40 €.\n\nEin möglicher Grund: Die Händler haben Druck auf den Gemeinderat gemacht, oder der Rat wollte das Heizen für die Haushalte nicht verteuern und hat die Abgabe deshalb niedrig angesetzt.",
+   "coach": [
+    "**Sehr gut gelöst, alle vier Teile stimmen.** Ich sehe das Lernziel „Regeln gegen Marktversagen verbinden und abschätzen“ als erreicht an, und das ist gespeichert.\n\n- **a) und b):** Du hast jeder Ursache die passende Regel zugeordnet und mit Zahlen gezeigt, dass erst beide zusammen reichen (70 € > 60 €).\n- **c):** Der Vorteil von 4 000 € stimmt. Stark ist, dass du die Abgabe als bloße Umverteilung erkannt und nicht mitgerechnet hast.\n- **d):** „Höchstens 30 €“ ist genau richtig, denn bei genau 30 € übersteigt der Aufpreis die Mehrkosten noch nicht. Auch dein möglicher Grund passt.\n\nAls Nächstes steht die Aufgabe **„Krabben aus der Modellbucht“** an. Das ist eine Prüfungsaufgabe, die du allein bearbeitest und am Stück abgibst.\n\nSollen wir damit weitermachen, oder hast du noch Fragen zu diesem Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+      "expectedStateVersion": 69,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "73943ad7-567c-5fd9-97e6-49723fa2f8ca",
+      "savedMastery": 1,
+      "stateVersion": 70,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 9.7
+   }
+  },
+  {
+   "index": 118,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Krabben aus der Modellbucht**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Du bearbeitest sie allein und gibst alle Teile A bis D zusammen **einmal** ab. Vor der Abgabe gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Der Fall\n\nIn der Modellbucht darf jeder so oft Krabben fischen, wie er will. Im Jahr gibt es 1 000 Fangfahrten. Jede Fahrt lässt den anderen Krabbenbooten weniger Krabben übrig. Das kostet diese Boote zusammen 150 Euro je Fahrt. In gewöhnlichen Netzen sterben außerdem junge Schollen, die niemand fangen wollte. Das heißt Beifang. Den Schollenfischern entgehen dadurch später 250 Euro je Fahrt. Niemand bekommt einen Ausgleich.\n\nAus einem Schonnetz können die jungen Schollen entkommen. Es kostet den Kapitän 200 Euro mehr je Fahrt. Ein Teil der Käufer würde für Krabben aus Schonnetzen so viel mehr bezahlen, dass diese Mehrkosten gedeckt sind. Die Krabben sehen aber gleich aus. Welches Netz im Wasser war, weiß nur der Kapitän. Ohne Regel benutzt niemand das Schonnetz.\n\n### Die Modellrechnung\n\nDie Fischereibehörde untersucht zwei Regeln.\n- **Abgabe:** Die Behörde erhebt für jede Fahrt eine Abgabe von 150 Euro, unabhängig vom Netz. Dafür zählt die Behörde die Abfahrten im Hafen.\n- **Siegel:** Es kennzeichnet Krabben aus Schonnetzen. Dafür fahren Prüfer unangekündigt auf einzelnen Fahrten mit.\n\n| Angaben für ein Jahr | keine Regel | nur Abgabe | nur Siegel | beide Regeln |\n|---|---|---|---|---|\n| Fahrten mit gewöhnlichem Netz | 1 000 | 800 | 600 | 400 |\n| Fahrten mit Schonnetz | 0 | 0 | 400 | 400 |\n| Schaden für andere in Euro | 400 000 | 320 000 | 300 000 | 220 000 |\n| Einbußen in Euro | 0 | 15 000 | 0 | 15 000 |\n| Kontrollkosten in Euro | 0 | 5 000 | 45 000 | 50 000 |\n\nDie Einbußen entstehen, weil Fahrten wegfallen, die Krabbenfischern und Käufern einen Vorteil gebracht hätten. Die gezahlte Abgabe gehört nicht dazu, denn das Geld bekommt die Gemeinde. Bei verlässlichem Siegel zahlen die interessierten Käufer genau so viel mehr, wie ihnen der Fang aus dem Schonnetz zusätzlich wert ist. Das deckt die Mehrkosten des Netzes genau. Für diese Fahrten nimmt das Modell an, dass die Kapitäne das Schonnetz wählen.\n\n### Ein Jahr später\n\nBeide Regeln gelten. Die Behörde hat in diesem Jahr 5 000 Euro für Kontrollen ausgegeben. Es gab 800 Fahrten. Die Kapitäne haben für alle ein Schonnetz gemeldet und alle Krabben mit Siegel verkauft. Ein Forschungsteam hat 40 zufällig gewählte Fahrten untersucht. Nur bei 10 davon war ein Schonnetz im Wasser. Das Team hat sein Ergebnis veröffentlicht. Seitdem bieten Käufer für den Fang einer Fahrt mit Siegel nur noch 50 Euro mehr als für den gleichen Fang ohne Siegel. Vorher boten sie 200 Euro mehr.\n\n### Der Streit um Kameras\n\nKünftig könnte eine Kamera auf jedem Boot jede Fahrt filmen. Verglichen mit der Spalte „beide Regeln“ gäbe es dann 120 Fahrten mehr mit Schonnetz und 120 weniger mit gewöhnlichem Netz. Der Schaden für andere läge bei 190 000 Euro im Jahr. Die gesamten Kontrollkosten lägen bei 130 000 Euro im Jahr. Die Einbußen blieben gleich.\n\n- **Ein Ratsmitglied:** „Der Markt hat in der Bucht versagt. Also ist mehr Kontrolle immer besser.“\n- **Eine Forscherin:** „Den Schaden durch Beifang können wir nur schätzen. Erholen sich die Schollen nicht mehr, liegt er bei 750 Euro statt 250 Euro je Fahrt.“\n- **Ein Matrose:** „Die Kamera filmt uns den ganzen Arbeitstag. Das greift in unsere Freiheit ein.“\n\n---\n\n### Aufgaben\n\n**A.** Das Marktversagen in der Bucht hat zwei Ursachen. Die eine liegt bei den Folgen der Fahrten, die andere beim Verkauf der Krabben. Nenne beide mit dem Fachbegriff. Erkläre für jede in zwei Schritten, warum sie ohne Regel zu einem schlechteren Ergebnis führt, als möglich wäre. Gib außerdem an, wer den Schaden einer Fahrt mit gewöhnlichem Netz trägt und wie hoch er insgesamt je Fahrt ist.\n\n**B.** Berechne für „nur Abgabe“, „nur Siegel“ und „beide Regeln“, um wie viel Euro der Schaden gegenüber „keine Regel“ sinkt und wie viel davon nach Abzug der Einbußen und der Kontrollkosten übrig bleibt. Erkläre dann mit den Zahlen der Fahrten, welche Entscheidung der Kapitäne die Abgabe verändert und welche das Siegel verändert. Begründe jeweils, warum das so ist. Folgere daraus, warum sich die beiden Regeln ergänzen.\n\n**C.** Schließe aus den Angaben unter „Ein Jahr später“ auf die Ursache: Welchen Fehler hat die Behörde bei der Umsetzung gemacht? Belege ihn mit zwei Angaben. Erkläre dann in zwei Schritten, warum dieser Fehler am Ende auch ehrliche Kapitäne dazu bringt, das Schonnetz aufzugeben. Berechne für die 40 untersuchten Fahrten beide Anteile in Prozent: Bei welchem Anteil war tatsächlich ein Schonnetz im Wasser? Für welchen Anteil war eines gemeldet?\n\n**D.** Beurteile den Schluss des Ratsmitglieds. Vergleiche dazu den zusätzlichen Nutzen der Kameras mit ihren zusätzlichen Kosten gegenüber der Spalte „beide Regeln“. Entscheide danach selbst, ob die Behörde die Kameras einführen soll. Begründe deine Entscheidung mit zwei Gründen, die sich auf das Material stützen. Nenne zum Schluss einen Einwand gegen deine Entscheidung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "42830e6b-58bc-5644-a599-a47c271173ea",
+      "expectedStateVersion": 70,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 71
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 71,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "42830e6b-58bc-5644-a599-a47c271173ea",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "42830e6b-58bc-5644-a599-a47c271173ea",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.3,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 119,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zwei Ursachen**\n\n**1. Negative externe Effekte** (bei den Fangfahrten, hier auch ein Allmendeproblem)\n- Schritt 1: Der Kapitän rechnet nur mit seinen eigenen Kosten und Erlösen. Die Schäden für andere muss er nicht bezahlen.\n- Schritt 2: Deshalb finden auch Fahrten statt, und zwar mit dem gewöhnlichen Netz, deren Schaden für andere größer ist als der Vorteil. Es wird zu viel und zu schädlich gefischt.\n\n**2. Asymmetrische Information** (beim Verkauf)\n- Schritt 1: Nur der Kapitän weiß, welches Netz im Wasser war. Die Käufer können es den Krabben nicht ansehen.\n- Schritt 2: Deshalb zahlen sie keinen Aufpreis, der Kapitän bliebe auf den 200 € Mehrkosten sitzen und nimmt das gewöhnliche Netz. Das Schonnetz verschwindet, obwohl ein Teil der Käufer es bezahlen würde und die Schollen geschont würden.\n\n**Schaden je Fahrt mit gewöhnlichem Netz:** 150 € (andere Krabbenboote) + 250 € (Schollenfischer) = **400 €**. Probe: 1 000 · 400 € = 400 000 €, wie in der Tabelle.\n\n**B. Die drei Regelungen**\n\n| Regel | Schaden sinkt um | minus Einbußen und Kontrolle | bleibt |\n|---|---|---|---|\n| nur Abgabe | 400 000 − 320 000 = 80 000 € | − 15 000 − 5 000 | **60 000 €** |\n| nur Siegel | 400 000 − 300 000 = 100 000 € | − 0 − 45 000 | **55 000 €** |\n| beide | 400 000 − 220 000 = 180 000 € | − 15 000 − 50 000 | **115 000 €** |\n\n- **Die Abgabe** verändert, **ob** gefahren wird: 800 statt 1 000 Fahrten. Sie verteuert jede Fahrt um 150 €, also fallen Fahrten weg, die weniger als das einbringen. Die Netzwahl ändert sie nicht (0 Schonnetze), weil sie bei beiden Netzen gleich hoch ist.\n- **Das Siegel** verändert, **womit** gefahren wird: 400 Fahrten mit Schonnetz. Die Käufer erkennen den Unterschied und der Aufpreis deckt die 200 €. Die Zahl der Fahrten bleibt bei 1 000, weil sich Mehrkosten und Aufpreis ausgleichen und das Fahren dadurch weder teurer noch lohnender wird.\n- **Ergänzung:** Jede Regel setzt an einer anderen Entscheidung an. Zusammen gibt es weniger Fahrten und einen Teil davon mit Schonnetz.\n\n**C. Ein Jahr später**\n\n**Fehler:** Die Behörde hat das Siegel nicht ausreichend kontrolliert.\n- Beleg 1: Sie hat nur 5 000 € für Kontrollen ausgegeben statt der vorgesehenen 50 000 €. 5 000 € sind genau der Betrag für die Abgabe allein.\n- Beleg 2: Alle Fahrten waren mit Schonnetz gemeldet, aber bei 30 der 40 untersuchten Fahrten war keines im Wasser.\n\n**Folge in zwei Schritten:**\n1. Ohne Kontrolle lohnt es sich zu schummeln: Man meldet ein Schonnetz, spart die 200 € und bekommt trotzdem den Aufpreis.\n2. Als das bekannt wird, trauen die Käufer dem Siegel nicht mehr und bieten nur noch 50 € mehr. Ein ehrlicher Kapitän hat aber weiter 200 € Mehrkosten und verliert 150 € je Fahrt. Also gibt auch er das Schonnetz auf.\n\n**Anteile:** tatsächlich Schonnetz: 10 / 40 = **25 %**. Gemeldet: 40 / 40 = **100 %**.\n\n**D. Kameras**\n\n- Zusätzlicher Nutzen: 220 000 − 190 000 = 30 000 € (Probe: 120 · 250 €)\n- Zusätzliche Kosten: 130 000 − 50 000 = 80 000 €\n- Die Einbußen bleiben gleich. Ergebnis: 30 000 − 80 000 = **−50 000 €**\n\nDer Schluss des Ratsmitglieds ist falsch. Dass der Markt versagt, heißt nicht, dass jede zusätzliche Kontrolle sich lohnt. Hier kostet sie mehr, als sie bringt.\n\n**Meine Entscheidung: keine Kameras.**\n1. Mit den Modellzahlen kosten sie 50 000 € mehr, als sie nutzen.\n2. Die Kamera filmt den ganzen Arbeitstag und greift in die Freiheit der Matrosen ein. Mit den unangekündigten Prüfern gibt es ein milderes Mittel. Die Behörde muss es aber auch wirklich bezahlen und einsetzen, anders als im ersten Jahr.\n\n**Einwand:** Wenn die Forscherin recht hat und sich die Schollen nicht mehr erholen, ist der Nutzen 120 · 750 € = 90 000 €. Dann lägen die Kameras mit 10 000 € im Plus, und der Schaden wäre womöglich nicht mehr rückgängig zu machen. Meine Entscheidung hängt also an dieser unsicheren Schätzung.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Krabben aus der Modellbucht“ ist nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Ursachen | 3 / 3 | Beide Ursachen mit Fachbegriff und in zwei Schritten erklärt, beide Geschädigten und die 400 € je Fahrt genannt. |\n| **B** Regeln | 3 / 3 | Alle sechs Werte stimmen. Du hast klar getrennt: Die Abgabe verändert, *ob* gefahren wird, das Siegel, *womit*. |\n| **C** Umsetzungsfehler | 3 / 3 | Fehlende Kontrolle doppelt belegt, die Folge für ehrliche Kapitäne mit 150 € Verlust gezeigt, 25 % und 100 % richtig. |\n| **D** Kameras | 3 / 3 | Ratsmitglied mit 30 000 € gegen 80 000 € widerlegt, Entscheidung begründet, starker Einwand. |\n\n**Zwei Feinheiten aus der Musterlösung, ohne Punktabzug:**\n- **Zu A:** Entscheidend ist, dass der Schaden für andere größer ist als der Vorteil für **Kapitän und Käufer zusammen**. Du hast nur „der Vorteil“ geschrieben.\n- **Zu B:** Selbst mit beiden Regeln bleibt bei den Schollenfischern ein Schaden von 400 · 250 € = 100 000 € im Jahr. Die Abgabe von 150 € deckt nur den Schaden der anderen Krabbenboote ab.\n\n**Zu D:** Laut Musterlösung wäre auch die Entscheidung *für* die Kameras vertretbar, etwa mit dem unsicheren Beifangschaden. Deine Rechnung mit 750 € (90 000 € Nutzen gegen 80 000 € Kosten) zeigt genau, wo das Urteil kippt.\n\nAls Nächstes wäre **„Wirtschaftliche Informationen gezielt recherchieren“** dran. Sollen wir damit weitermachen, oder möchtest du noch bei dieser Aufgabe bleiben und Fragen stellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "42830e6b-58bc-5644-a599-a47c271173ea",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "42830e6b-58bc-5644-a599-a47c271173ea",
+      "expectedStateVersion": 71,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "42830e6b-58bc-5644-a599-a47c271173ea",
+      "savedMastery": 1,
+      "stateVersion": 72,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.2,
+    "learner": 21
+   }
+  },
+  {
+   "index": 120,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Wirtschaftliche Informationen gezielt recherchieren**\n\nDer Kern: **Erst eine Liste, dann die Suche.** Überlege, welche Zahl du brauchst und wer so etwas zählt. Prüfe bei jedem Fund **Gebiet, Zeitraum und Zähleinheit** (was genau wird gezählt?). Halte fest, woher er stammt und was er zur Antwort beiträgt.\n\n### Wie haben sich die Übernachtungszahlen verändert?\n\nDiese Aufgabe löst du mit einer echten Suche im Internet. Die Frage lautet: „Um wie viel Prozent änderte sich die Zahl der Übernachtungen von 2023 auf 2024 in Hamburg und in Berlin?“\n\n**a)** Schreib vor der Suche auf, welche Zahlen du brauchst. Überlege, welche Stelle solche Zahlen für eine Stadt oder ein Bundesland sammelt.\n\n**b)** Formuliere zwei gezielte Suchanfragen und suche damit in amtlichen Quellen. Gib für jede Stadt Herausgeber, Titel, direkten Link und Abrufdatum an. Übernimm die Tabellenzeile oder Textstelle mit den Jahreswerten für 2023 und 2024 samt Einheit. Nenne die erfassten Betriebe und erkläre, wozu du die Werte brauchst. Berechne für jede Stadt die Änderung in Prozent. Teile dafür den Unterschied durch den Wert von 2023.\n\n**c)** Kim findet diesen erfundenen Treffer: „Reiseportal, August 2024: Auf unserem Portal gab es 20 % mehr Buchungen für Berlin als im Juli.“ Kim sagt: „Damit habe ich die Antwort für Berlin.“ Finde den Denkfehler. Nenne drei Punkte, die nicht zur Frage passen.\n\n**d)** Führe deine Ergebnisse in einer digitalen Präsentation mit drei Folien zusammen. Schreib im Chat für jede Folie, welche Aussage und welche Quellen darauf stehen.\n\nFang gern mit **a)** an, bevor du suchst. Wenn du vorher ein erklärtes Beispiel möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+      "expectedStateVersion": 72,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 73
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "80c92945-155b-56ea-8aa2-46ee72852303"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 1.9
+   }
+  }
+ ]
+}

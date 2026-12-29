@@ -1,0 +1,907 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "538b30c3-2e1a-56c3-bcb4-9ccf8a449569",
+ "label": "when-a-product-becomes-profitable",
+ "title": "Ab wann sich ein Produkt lohnt",
+ "taskId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+ "contentSha256": "sha256:e03c5d1da0e6e385a43ed40ddd5e3d03bc5a55811ad1dc3bf748807ea83412a5",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "how-much-power-sellers-have",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 191,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/autopilot/walk-autopilot-transcript-191.json",
+   "finalSha256": "sha256:0233e66bd5d6a60c6b80f3ff0550e22c6b3516a6ed5b20e9c8426af038566aa4",
+   "sha256": "sha256:6ab692b50bb2d96ed5bdf13e1dfad3bb682139888423da75b7e5928daeb08ffd",
+   "bytes": 704348,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 126,
+   "firstGoalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+   "chosenBy": "backend",
+   "startedInTurn": 125
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+     "completed": true,
+     "turn": 128,
+     "conversation": 20,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "053f1522-31a7-583f-85f5-366ed724d3c5",
+     "completed": true,
+     "turn": 132,
+     "conversation": 21,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 129,
+   "conversation": 20,
+   "stoppedAtGoalId": "053f1522-31a7-583f-85f5-366ed724d3c5",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 21,
+   "turn": 130,
+   "newLearningSession": true,
+   "resumedAtGoalId": "053f1522-31a7-583f-85f5-366ed724d3c5",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:29c4245f1fc148dcc22a124d53e141714e8810e85199eb737081653c5325b82c",
+    "rubricRevision": "sha256:5e06fcb6a9207008dfd2934b64e770349c7cb8c430e43e27f95187788e0114b9",
+    "fingerprint": "sha256:bcd97259032f8fb606817c3ec06913aced2698c57cca51c354ac0296c789ade3",
+    "passedAt": "2026-12-28T22:06:23.833383Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 134,
+   "taskCoverage": 1,
+   "handedInTurn": 135,
+   "evaluatedInTurn": 135,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 135,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 135,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:29c4245f1fc148dcc22a124d53e141714e8810e85199eb737081653c5325b82c",
+    "rubricRevision": "sha256:5e06fcb6a9207008dfd2934b64e770349c7cb8c430e43e27f95187788e0114b9",
+    "fingerprint": "sha256:bcd97259032f8fb606817c3ec06913aced2698c57cca51c354ac0296c789ade3",
+    "passedAt": "2026-12-28T22:06:23.833383Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+   "toTitle": "Rechtsformen von Unternehmen vergleichen",
+   "to": {
+    "block": "business-structures-and-liability",
+    "unitId": "fc5d5b2c-a462-5b56-9c4c-999723a48c2a"
+   },
+   "turn": 135,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 125,
+   "goalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 128,
+   "goalId": "053f1522-31a7-583f-85f5-366ed724d3c5",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 134,
+   "goalId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 5
+  },
+  {
+   "turn": 135,
+   "goalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 20,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:04:10.048Z",
+   "endedAt": "2026-12-28T22:04:48.364Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 21,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:04:48.967Z",
+   "endedAt": "2026-12-28T22:06:30.346Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9ca61b5a-65bd-507f-b6d2-567bd58844ac": "Stückkosten und Größenvorteile bestimmen",
+  "053f1522-31a7-583f-85f5-366ed724d3c5": "Gewinnschwelle berechnen und Gewinnänderungen erklären",
+  "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e": "Seifenmanufaktur Blasenreich: zwei Maschinen, ein Großauftrag",
+  "cae7e3b6-7498-569b-bea5-e078888e1c23": "Rechtsformen von Unternehmen vergleichen",
+  "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0": "Drei Lohnmodelle für ein Callcenter",
+  "f41db3fe-e59f-58d4-bd7e-82ebb9241f79": "Die Inselfähre und die neue Brücke",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung"
+ },
+ "cost": {
+  "coachUsd": 0.5399,
+  "learnerUsd": 0.1115,
+  "totalUsd": 0.6514
+ },
+ "startedAt": "2026-12-28T22:04:10.048Z",
+ "finishedAt": "2026-12-28T22:06:30.346Z",
+ "transcript": [
+  {
+   "index": 125,
+   "conversation": 19,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Monatseinkommen je Person (100 Stunden)**\n\n| Modell | Rechnung | ruhig | voll | Unterschied |\n|---|---|---|---|---|\n| Fest | 100 · 17 € | 1 700 € | 1 700 € | 0 € |\n| Prämie | 1 500 € + Gespräche · 0,75 € | 1 500 + 150 = 1 650 € | 1 500 + 300 = 1 800 € | 150 € |\n| Anteil | 1 500 € + 20 % des Gewinns : 40 | 1 500 + 40 = 1 540 € | 1 500 + 400 = 1 900 € | 360 € |\n\nReihenfolge von der kleinsten Schwankung an: **Fest, Prämie, Anteil**.\n\n- **Fest:** Das Risiko trägt der Betrieb. Er zahlt auch im ruhigen Monat 1 700 € je Person, obwohl der Gewinn niedrig ist.\n- **Anteil:** Die Beschäftigten tragen einen Teil des Risikos, weil ihr Zuschlag mit dem Gewinn sinkt (40 statt 400 €), obwohl sie die Zahl der Anrufe nicht beeinflussen können. Der Grundlohn ist sicher, den Rest des Risikos trägt also der Betrieb.\n\n**B. Test**\n\n- Fest: 3 600 : 4 000 = **90 % gelöst**\n- Prämie: 3 000 : 5 000 = **60 % gelöst**\n\nSo kann der Unterschied entstanden sein:\n1. Die Prämie bezahlt jedes beendete Gespräch, egal ob die Frage gelöst ist. Das regt dazu an, Gespräche schnell zu beenden und gleich das nächste anzunehmen.\n2. Dadurch bleibt weniger Zeit für schwierige Fragen. Mehr Fragen bleiben offen (2 000 statt 400), und diese Leute müssen noch einmal anrufen.\n\nUrteil: Richtig ist nur, dass 25 % mehr Gespräche beendet wurden (5 000 statt 4 000). Den Anrufern wurde aber nicht besser geholfen, denn es wurden sogar weniger Fragen gelöst (3 000 statt 3 600, also 600 weniger). „Mehr Leistung“ stimmt nur, wenn man Leistung als Zahl der Gespräche misst. Außerdem waren es nur je zehn Personen und ein Monat.\n\n**C. Nord und Süd**\n\nAn jedem Standort gehen vom zusätzlichen Gewinn insgesamt 20 % · 200 € = **40 €** an die Beschäftigten.\n\n- Nord: 40 € : 1 € = **40 Beschäftigte**\n- Süd: 40 € : 10 € = **4 Beschäftigte**\n\nIn Süd bekommt man für dieselbe Mühe 10 € statt 1 € selbst, der Einsatz lohnt sich also eher. In Nord geht fast alles an die anderen (39 von 40 €), und umgekehrt bekommt man auch etwas, wenn sich nur die Kollegen anstrengen (Trittbrettfahren). In einem Team von 4 merkt man vermutlich auch eher, wer sich zurückhält. Das passt zum Verhalten, beweist aber nicht, dass es die einzige Ursache ist.\n\n**D. Entscheidung: Modell Fest**\n\n- **Sicht der Beschäftigten (für Fest):** Das Einkommen ist sicher. Im ruhigen Monat gibt es 1 700 € statt nur 1 540 € beim Anteil, und auf die Zahl der Anrufe haben sie keinen Einfluss.\n- **Sicht des Betriebs (für Anteil):** Die Lohnkosten passen sich dem Gewinn an. Im ruhigen Monat zahlt er für 40 Personen 40 · 1 540 = 61 600 € statt 68 000 €, spart also 6 400 €. Im vollen Monat zahlt er allerdings 76 000 € statt 68 000 €.\n\nIch gewichte den Grund der Beschäftigten höher. Sie können das Risiko kaum beeinflussen und mit kleinem Einkommen schlechter tragen. Der Vorteil für den Betrieb gilt nur in ruhigen Monaten, und bei 40 Personen ist der Anreiz durch den Anteil schwach (wie in Nord: von 200 € mehr Gewinn nur 1 € für einen selbst). Die Prämie scheidet für mich aus, weil im Test weniger Fragen gelöst wurden.\n\n**Bedingung für ein anderes Modell:** Wenn in Modellstadt in kleinen Teams von etwa 4 Personen gearbeitet würde und jedes Team am eigenen Gewinn beteiligt wäre, sodass sich der eigene Einsatz spürbar lohnt, würde ich **Modell Anteil** wählen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten: bestanden.** Die Prüfung „Drei Lohnmodelle für ein Callcenter“ ist nach meiner Bewertung gemeistert und gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Alle sechs Einkommen und die Reihenfolge stimmen. Beim Risiko sagst du richtig, dass der Betrieb es bei „Fest“ trägt und bei „Anteil“ auf beide Seiten verteilt ist. |\n| **B** | 3 / 3 | 90 % und 60 % stimmen, die Wirkung der Prämie ist in zwei Schritten erklärt, und die Behauptung ist differenziert beurteilt. |\n| **C** | 3 / 3 | 40 € je Standort, 40 und 4 Beschäftigte. Gut ist auch dein Vorbehalt, dass die Rechnung die Ursache nicht beweist. |\n| **D** | 3 / 3 | Du stellst zwei Gründe für verschiedene Modelle gegenüber, gewichtest sie und nennst eine Bedingung mit dem passenden anderen Modell. |\n\n**Vergleich mit der Musterlösung**\n- **Zu B:** Die Musterlösung nennt einen weiteren Vorbehalt. Wir wissen nicht, wie die Personen den Gruppen zugeteilt wurden. War eine Gruppe erfahrener, könnte das den Unterschied mit erklären. Außerdem sagt der Test nichts über andere Prämien, etwa eine Prämie je *gelöster* Frage.\n- **Zu D:** „Modell Fest“ ist nur eines von mehreren möglichen Urteilen. Auch „Anteil“ oder „Prämie“ lassen sich gut begründen. Wer etwa den Lohnkosten in gewinnschwachen Monaten mehr Gewicht gibt, kommt zu „Anteil“.\n\nAls Nächstes folgt das Lernziel **„Stückkosten und Größenvorteile bestimmen“**. Ist es für dich in Ordnung weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0",
+      "expectedStateVersion": 63,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ccedd294-976f-5d3d-8d4b-84cdd4fb5ba0",
+      "savedMastery": 1,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.2,
+    "learner": 16.6
+   }
+  },
+  {
+   "index": 126,
+   "conversation": 20,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Stückkosten und Größenvorteile bestimmen\n\nEs gehört zum Abschnitt „Ab wann sich ein Produkt lohnt“ und knüpft an Umsatz, Kosten und Gewinn an.\n\n**Ein Rätsel zum Einstieg:** Selma bindet Notizbücher. Im Januar kostet sie jedes Buch 15 €, im März nur noch 6 €. Papier und Miete sind aber nicht billiger geworden.\n\nDazu diese Angaben:\n- Werkstatt und Maschine kosten **1 200 € im Monat**, auch wenn Selma kein einziges Buch bindet.\n- Papier und Karton kosten **3 € je Buch**.\n- Im Januar bindet sie **100 Bücher**, im März **400 Bücher**.\n\n**Was meinst du: Wie kann ein Buch im März so viel weniger kosten?** Rechne gern nach und erkläre es in deinen Worten. Eine erste Vermutung reicht auch.\n\nWenn dir das Thema neu ist, sag einfach „Erklär es mir“, dann gehen wir es gemeinsam an einem Beispiel durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 127,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, es liegt an den 1 200 € für Werkstatt und Maschine, weil die sich im März auf mehr Bücher verteilen. Januar: 1 200 € : 100 = 12 €, plus 3 € Papier sind 15 €. März: 1 200 € : 400 = 3 €, plus 3 € sind 6 €, das passt genau zu den Angaben.",
+   "coach": [
+    "**Genau richtig, und sauber nachgerechnet.** Die 1 200 € bleiben gleich, verteilen sich aber auf mehr Bücher. Deshalb sinkt ihr Anteil je Buch von 12 € auf 3 €, während das Papier weiter 3 € je Buch kostet. Solche Kosten, die auch ohne Produktion anfallen, heißen **fixe Kosten**. Kosten, die insgesamt mit der Menge wachsen, heißen **variable Kosten**.\n\nJetzt probier es an einem neuen Fall, bei dem nicht alles so glatt läuft.\n\n**Apfelsaft in großen und kleinen Mengen**\n\nDie erfundene Safterei Goldapfel füllt Apfelsaft in Flaschen. Im Monat zahlt sie 2 400 € für die Presse und 600 € für das Lager. Je Flasche kosten die Äpfel 0,80 €. Glas und Etikett kosten zusammen 0,40 € je Flasche.\n\n**a)** Ordne die Kosten in fixe und variable Kosten. Berechne Gesamtkosten und Stückkosten für 2 000 und für 5 000 Flaschen im Monat.\n\n**b)** Jonna sagt: „Wenn wir statt 2 000 Flaschen 4 000 Flaschen füllen, halbieren sich die Stückkosten.“ Prüfe das mit einer Rechnung und erkläre ihren Denkfehler.\n\n**c)** Jetzt rückwärts: Im Oktober füllt die Safterei 6 000 Flaschen. Die Stückkosten betragen 1,90 €. Die Fixkosten sind so hoch wie immer. Berechne, wie hoch die variablen Kosten je Flasche im Durchschnitt waren. Nenne eine mögliche Ursache für die Veränderung.\n\n**d)** Modelldaten für vier Betriebe, die so viel füllen, wie sie können:\n\n| Flaschen im Monat | Stückkosten |\n|---|---|\n| 5 000 | 1,80 € |\n| 20 000 | 1,30 € |\n| 40 000 | 1,10 € |\n| 80 000 | 1,10 € |\n\nAlle Kunden der Region kaufen zusammen 80 000 Flaschen im Monat. Bestimme die *mindestoptimale Betriebsgröße*, also die kleinste Größe mit den niedrigsten Stückkosten. Erkläre, warum kleine Saftereien einen Anreiz haben, sich zusammenzuschließen.\n\nSchick mir deine Lösungen mit Rechenweg, gern alle zusammen oder Schritt für Schritt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 128,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Fix sind die Presse und das Lager: 2 400 € + 600 € = 3 000 € im Monat. Variabel sind Äpfel, Glas und Etikett: 0,80 € + 0,40 € = 1,20 € je Flasche.\n\n- 2 000 Flaschen: 3 000 € + 2 000 · 1,20 € = 5 400 €, also 5 400 € : 2 000 = **2,70 €** je Flasche\n- 5 000 Flaschen: 3 000 € + 5 000 · 1,20 € = 9 000 €, also 9 000 € : 5 000 = **1,80 €** je Flasche\n\n**b)** Bei 4 000 Flaschen: 3 000 € + 4 800 € = 7 800 €, also 1,95 € je Flasche. Die Hälfte von 2,70 € wäre 1,35 €, Jonna liegt also falsch. Halbiert wird nur der Fixkostenanteil (von 1,50 € auf 0,75 €). Die 1,20 € variable Kosten fallen bei jeder Flasche weiter an.\n\n**c)** Gesamtkosten: 6 000 · 1,90 € = 11 400 €. Minus 3 000 € Fixkosten bleiben 8 400 € variable Kosten, also 8 400 € : 6 000 = **1,40 €** je Flasche. Das sind 0,20 € mehr als vorher. Eine mögliche Ursache wäre, dass die Äpfel nach einer schlechten Ernte teurer geworden sind.\nProbe: 1,40 € + 3 000 € : 6 000 = 1,40 € + 0,50 € = 1,90 €.\n\n**d)** Die mindestoptimale Betriebsgröße ist **40 000 Flaschen** im Monat. Dort werden 1,10 € erreicht, und bei 80 000 wird es nicht mehr billiger.\nEine kleine Safterei mit 5 000 Flaschen hat Stückkosten von 1,80 €, also 0,70 € mehr als ein großer Betrieb. Sie kann beim Preis schlecht mithalten. Wenn sich mehrere zusammenschließen, z. B. acht kleine zu 40 000 Flaschen, und nur noch eine gemeinsame große Anlage nutzen, verteilen sich die Fixkosten auf mehr Flaschen. Bei 80 000 Flaschen Nachfrage wäre dann aber nur Platz für zwei Betriebe dieser Mindestgröße.",
+   "coach": [
+    "**Alle vier Teile sind richtig. Das Lernziel „Stückkosten und Größenvorteile bestimmen“ ist damit geschafft und gespeichert.**\n\n- **a) und b):** Du hast fixe und variable Kosten sauber getrennt und Jonnas Denkfehler genau erkannt: Nur der Fixkostenanteil halbiert sich.\n- **c):** Dein Rückwärtsrechnen mit Probe stimmt. Daran sieht man auch, dass die Stückkosten nicht allein von der Menge abhängen, sondern auch von den variablen Kosten.\n- **d):** 40 000 Flaschen ist richtig. Besonders gut ist dein Zusatz, dass sich die Fixkosten erst durch eine gemeinsam genutzte Anlage besser verteilen.\n\nEine kleine Ergänzung zu d): Ob die große Anlage 1,10 € erreicht, hängt auch davon ab, dass die Flaschen wirklich alle verkauft werden.\n\nAls Nächstes kommt **„Gewinnschwelle berechnen und Gewinnänderungen erklären“**, also die Frage, ab welcher Menge sich ein Produkt lohnt. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Stückkosten?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+      "expectedStateVersion": 64,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9ca61b5a-65bd-507f-b6d2-567bd58844ac",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "053f1522-31a7-583f-85f5-366ed724d3c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "053f1522-31a7-583f-85f5-366ed724d3c5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 8.2
+   }
+  },
+  {
+   "index": 129,
+   "conversation": 20,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Fortschritt ist gespeichert. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "053f1522-31a7-583f-85f5-366ed724d3c5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 130,
+   "conversation": 21,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Gewinnschwelle berechnen und Gewinnänderungen erklären\n\nDie Leitfrage ist: **Ab wie vielen verkauften Stück lohnt sich ein Produkt, und was verschiebt diese Grenze?**\n\nEin Beispiel zum Einstieg: Jonas verkauft auf Märkten selbst gegossene Kerzen für **12 €** das Stück. Wachs, Docht und Glas kosten ihn **4 €** je Kerze. Seine Standmiete beträgt **240 €** im Monat, egal wie viele Kerzen er verkauft.\n\n**Wie würdest du herausfinden, ab welcher Stückzahl er Gewinn macht?** Eine erste Idee reicht, auch wenn sie noch unfertig ist.\n\nWenn dir das Thema neu ist, sag einfach „erklär es mir“. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast, dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "053f1522-31a7-583f-85f5-366ed724d3c5",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "053f1522-31a7-583f-85f5-366ed724d3c5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7
+   }
+  },
+  {
+   "index": 131,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde schauen, was an jeder Kerze übrig bleibt: 12 € − 4 € = 8 €. Davon muss erst die Standmiete bezahlt werden, also 240 € : 8 € = 30 Kerzen. Ab der 31. Kerze macht er dann Gewinn, bei genau 30 ist er bei null (Probe: 30 · 12 € = 360 € und 240 € + 30 · 4 € = 360 €).",
+   "coach": [
+    "Richtig, und gut begründet. Du hast den Betrag, der je Kerze übrig bleibt (den **Deckungsbeitrag je Stück**), sauber genutzt und mit der Probe bestätigt.\n\nJetzt ändert sich etwas. Jonas verkauft in jedem Fall **50 Kerzen** im Monat. Ausgangslage wie bisher: Preis 12 €, variable Kosten 4 € je Kerze, Standmiete 240 €.\n\nUntersuche diese drei Änderungen **einzeln**, die anderen Werte bleiben jeweils wie am Anfang:\n\n1. Die Standmiete steigt auf **320 €**.\n2. Wachs wird teurer: Die variablen Kosten steigen auf **5 €** je Kerze.\n3. Jonas senkt den Preis auf **10 €**.\n\nBerechne jeweils die **neue Gewinnschwelle** und den **neuen Gewinn**, und erkläre in ein bis zwei Sätzen, **warum** sich beides so verändert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "053f1522-31a7-583f-85f5-366ed724d3c5",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 132,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ausgangslage zum Vergleich: Deckungsbeitrag 8 € je Kerze, Gewinnschwelle 30 Stück, Gewinn bei 50 Kerzen 50 · 8 € − 240 € = 160 €.\n\n**1. Standmiete 320 €**\n- Gewinnschwelle: 320 € : 8 € = 40 Kerzen\n- Gewinn: 50 · 8 € − 320 € = 80 €\n- Warum: Der Deckungsbeitrag je Kerze bleibt gleich, aber es müssen 80 € mehr Fixkosten gedeckt werden. Dafür braucht er 10 Kerzen mehr, und der Gewinn sinkt genau um die 80 €.\n\n**2. Variable Kosten 5 €**\n- Deckungsbeitrag: 12 € − 5 € = 7 €\n- Gewinnschwelle: 240 € : 7 € ≈ 34,3, also macht er ab der 35. Kerze Gewinn (bei 34: 238 € − 240 € = −2 €, bei 35: 245 € − 240 € = +5 €)\n- Gewinn: 50 · 7 € − 240 € = 110 €\n- Warum: Von jeder Kerze bleibt 1 € weniger übrig, deshalb braucht er mehr Kerzen für die Miete. Bei 50 Kerzen fehlen ihm 50 € Gewinn.\n\n**3. Preis 10 €**\n- Deckungsbeitrag: 10 € − 4 € = 6 €\n- Gewinnschwelle: 240 € : 6 € = 40 Kerzen\n- Gewinn: 50 · 6 € − 240 € = 60 €\n- Warum: Von jeder Kerze bleiben 2 € weniger, also steigt die Schwelle, und bei 50 Kerzen sinkt der Gewinn um 50 · 2 € = 100 €.\n\nMir fällt auf, dass 1 und 3 dieselbe Gewinnschwelle haben, aber nicht denselben Gewinn (80 € und 60 €). Das liegt wohl daran, dass über der Schwelle jede weitere Kerze bei 1 noch 8 € bringt und bei 3 nur 6 €: 10 · 8 € = 80 € und 10 · 6 € = 60 €.",
+   "coach": [
+    "Alles richtig, auch die Erklärungen:\n\n- **Höhere Fixkosten:** Es ist mehr zu decken, der Deckungsbeitrag bleibt gleich. Die Schwelle steigt, und der Gewinn sinkt genau um die 80 € Mehrkosten.\n- **Höhere variable Kosten und niedrigerer Preis:** Beide senken den Deckungsbeitrag je Kerze. Bei den variablen Kosten hast du korrekt auf 35 Kerzen aufgerundet.\n\nDeine Beobachtung zu 1 und 3 stimmt: **Gleiche Gewinnschwelle heißt nicht gleicher Gewinn.** Oberhalb der Schwelle bestimmt der Deckungsbeitrag, wie schnell der Gewinn wächst.\n\nNach meiner Einschätzung beherrschst du das Lernziel **„Gewinnschwelle berechnen und Gewinnänderungen erklären“**, und es ist so gespeichert.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach könnten wir zum Beispiel mit **„Rechtsformen von Unternehmen vergleichen“** weitermachen.\n\n**Wollen wir so weitermachen, oder hast du noch Fragen zur Gewinnschwelle?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "053f1522-31a7-583f-85f5-366ed724d3c5",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "053f1522-31a7-583f-85f5-366ed724d3c5",
+      "savedMastery": 1,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 6.9
+   }
+  },
+  {
+   "index": 133,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**1 Lernkarte** aus dieser Einheit ist fällig. Übe sie im Kartenfenster und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "economics-e1",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 66,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 134,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe die nächste Aufgabe geladen, hier ist sie.\n\nDein aktives Lernziel: Seifenmanufaktur Blasenreich: zwei Maschinen, ein Großauftrag\n\nDas ist eine **Prüfung mit maximal 12 Punkten**, die SkillPilot automatisch als nächsten Schritt ausgewählt hat. Bearbeite alle Teile selbstständig und gib sie **einmal gesammelt** ab. Hilfen und Rückmeldungen gibt es erst danach. Wenn du lieber erst „Rechtsformen von Unternehmen vergleichen“ lernen möchtest, wie vorhin vorgeschlagen, sag es einfach.\n\n---\n\nAlle Angaben sind erfunden.\n\n**Material: Zwei Maschinen**\n\nMilla und Tjark gründen die Seifenmanufaktur Blasenreich. Sie wollen eine von zwei Maschinen leasen, also gegen eine feste Monatsrate mieten.\n\n| Kosten | Handpresse | Automat |\n|---|---|---|\n| Miete der Werkstatt im Monat | \\(1\\,800\\) Euro | \\(1\\,800\\) Euro |\n| Leasingrate der Maschine im Monat | \\(600\\) Euro | \\(4\\,200\\) Euro |\n| Rohstoffe je Seife | \\(1{,}00\\) Euro | \\(1{,}00\\) Euro |\n| Verpackung je Seife | \\(0{,}20\\) Euro | \\(0{,}20\\) Euro |\n| Lohn je Seife | \\(1{,}30\\) Euro | \\(0{,}30\\) Euro |\n\nJede Seife wird für \\(4{,}50\\) Euro verkauft. Alle hergestellten Seifen werden verkauft. Beide Maschinen schaffen in normaler Arbeitszeit bis zu \\(6\\,000\\) Seifen im Monat. Bis dahin gelten die Kosten der Tabelle.\n\n**Material: Ein Jahr später**\n\nBlasenreich hat den Automaten geleast und verkauft jeden Monat \\(5\\,000\\) Seifen. Nun ändert sich genau eine Angabe der Tabelle: entweder die Leasingrate oder die Rohstoffkosten je Seife. Der Verkaufspreis und die verkaufte Menge bleiben gleich. Danach liegt die Gewinnschwelle bei \\(2\\,400\\) Seifen im Monat. Der Gewinn beträgt jetzt \\(6\\,500\\) Euro im Monat.\n\n**Material: Der Großauftrag**\n\nFür diesen Abschnitt gelten wieder der Verkaufspreis von \\(4{,}50\\) Euro und alle Angaben der Tabelle. Blasenreich arbeitet mit dem Automaten und verkauft in einem Monat schon \\(6\\,000\\) Seifen. Ein Hotel möchte in diesem Monat zusätzlich \\(2\\,000\\) Seifen zum gleichen Preis kaufen. Dafür ist eine Nachtschicht nötig. Bei diesen zusätzlichen Seifen beträgt der Lohn \\(2{,}30\\) Euro je Seife statt \\(0{,}30\\) Euro. Alle anderen Angaben bleiben gleich.\n\n**Aufgaben**\n\n**A.** Berechne für beide Maschinen die monatlichen Gesamtkosten und die Stückkosten bei \\(3\\,000\\) und bei \\(6\\,000\\) Seifen. Zeige deinen Rechenweg. Erkläre, warum die Stückkosten mit der Menge sinken und warum sie bei einer der beiden Maschinen stärker sinken. Gib an, um wie viel Euro je Seife sie bei jeder Maschine sinken.\n\n**B.** Milla sagt: „Wir nehmen die Maschine mit der niedrigeren Gewinnschwelle. Sie bringt dann bei jeder Menge den höheren Gewinn.“ Berechne für beide Maschinen die Gewinnschwelle. Prüfe dann Millas zweiten Satz: Vergleiche die Gewinne beider Maschinen bei einer passenden Menge bis \\(6\\,000\\) Seifen, die du selbst wählst. Erkläre dein Ergebnis mit dem Deckungsbeitrag je Seife.\n\n**C.** Nutze das Material „Ein Jahr später“. Tjark vermutet: „Die Leasingrate ist um \\(1\\,200\\) Euro gestiegen. Das passt zur neuen Gewinnschwelle.“ Prüfe mit der Gewinnschwelle und dem Gewinn, ob eine Änderung der Leasingrate beide Werte erklären kann. Erschließe, welche Angabe sich geändert hat und um wie viel Euro. Blasenreich verkauft weiter \\(5\\,000\\) Seifen im Monat. Berechne den Preis, bei dem der Gewinn wieder so hoch ist wie vor der Kostenänderung. Erkläre mit dem Deckungsbeitrag je Seife, wie hoch dann der Gewinn ist und wo die Gewinnschwelle liegt.\n\n**D.** Nutze das Material „Der Großauftrag“. Tjark sagt: „Mehr Menge bedeutet immer niedrigere Stückkosten. Bei \\(8\\,000\\) Seifen kostet uns jede nur noch \\(2{,}25\\) Euro. Allein deshalb lohnt sich der Auftrag.“ Berechne die Stückkosten bei \\(8\\,000\\) Seifen und erkläre, warum sie sich gegenüber \\(6\\,000\\) Seifen so verändern. Beurteile dann mit einer Rechnung, wie sich der Auftrag auf den Gewinn dieses Monats auswirkt, und gib die Änderung in Euro an. Nenne außerdem einen Gesichtspunkt, den deine Rechnung weglässt und der für die Entscheidung wichtig sein kann."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 67,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 5
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+      "expectedStateVersion": 67,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 68
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 68,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 26.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 135,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gesamtkosten und Stückkosten**\n\nHandpresse: Fixkosten 1 800 + 600 = 2 400 €, variable Kosten 1,00 + 0,20 + 1,30 = 2,50 € je Seife.\nAutomat: Fixkosten 1 800 + 4 200 = 6 000 €, variable Kosten 1,00 + 0,20 + 0,30 = 1,50 € je Seife.\n\n| Maschine | Menge | Gesamtkosten | Stückkosten |\n|---|---|---|---|\n| Handpresse | 3 000 | 2 400 + 3 000 · 2,50 = 9 900 € | 3,30 € |\n| Handpresse | 6 000 | 2 400 + 6 000 · 2,50 = 17 400 € | 2,90 € |\n| Automat | 3 000 | 6 000 + 3 000 · 1,50 = 10 500 € | 3,50 € |\n| Automat | 6 000 | 6 000 + 6 000 · 1,50 = 15 000 € | 2,50 € |\n\nDie Stückkosten sinken bei der Handpresse um 0,40 € und beim Automaten um 1,00 €.\n\nSie sinken, weil sich die Fixkosten auf mehr Seifen verteilen, während die variablen Kosten je Seife gleich bleiben. Beim Automaten sinken sie stärker, weil er höhere Fixkosten hat: Der Fixkostenanteil fällt von 2,00 € auf 1,00 €, bei der Handpresse nur von 0,80 € auf 0,40 €.\n\n**B. Gewinnschwellen und Millas Satz**\n\n- Handpresse: Deckungsbeitrag 4,50 − 2,50 = 2,00 €, Gewinnschwelle 2 400 : 2 = 1 200 Seifen\n- Automat: Deckungsbeitrag 4,50 − 1,50 = 3,00 €, Gewinnschwelle 6 000 : 3 = 2 000 Seifen\n\nDie Handpresse hat die niedrigere Schwelle. Test bei 6 000 Seifen:\n- Handpresse: 6 000 · 2 − 2 400 = 9 600 €\n- Automat: 6 000 · 3 − 6 000 = 12 000 €\n\nMillas zweiter Satz ist also falsch. Der Automat bringt je Seife 1 € mehr Deckungsbeitrag und holt damit seine 3 600 € höheren Fixkosten ab 3 600 Seifen auf. Darunter ist die Handpresse besser, darüber der Automat.\n\n**C. Ein Jahr später**\n\nVorher (Automat, 5 000 Seifen): 5 000 · 3 − 6 000 = 9 000 € Gewinn.\n\nTjarks Vermutung: Bei 1 200 € höherer Leasingrate wären die Fixkosten 7 200 €. Die Schwelle wäre 7 200 : 3 = 2 400, das passt. Der Gewinn wäre aber 15 000 − 7 200 = 7 800 € und nicht 6 500 €. Eine Änderung der Leasingrate kann also nicht beide Werte erklären.\n\nAlso haben sich die Rohstoffkosten geändert. Die Fixkosten bleiben 6 000 €, der neue Deckungsbeitrag ist 6 000 : 2 400 = 2,50 €. Probe: 5 000 · 2,50 − 6 000 = 6 500 €, das passt. Die Rohstoffe sind um 0,50 € gestiegen, von 1,00 € auf 1,50 € je Seife.\n\nNeuer Preis: Für 9 000 € Gewinn braucht man (9 000 + 6 000) : 5 000 = 3,00 € Deckungsbeitrag. Die variablen Kosten sind jetzt 2,00 €, der Preis muss also 5,00 € sein.\nDer Deckungsbeitrag ist dann wieder so hoch wie ursprünglich, bei gleichen Fixkosten und gleicher Menge. Deshalb ist der Gewinn wieder 9 000 € und die Gewinnschwelle wieder 6 000 : 3 = 2 000 Seifen.\n\n**D. Großauftrag**\n\nVariable Kosten der Zusatzseifen: 1,00 + 0,20 + 2,30 = 3,50 €.\nGesamtkosten bei 8 000: 15 000 + 2 000 · 3,50 = 22 000 €. Stückkosten: 22 000 : 8 000 = **2,75 €**.\n\nTjarks 2,25 € stimmen nicht, denn er hat offenbar den Nachtlohn vergessen: (6 000 + 8 000 · 1,50) : 8 000 = 2,25. Gegenüber 6 000 Seifen steigen die Stückkosten von 2,50 € auf 2,75 €. Der Fixkostenanteil sinkt zwar von 1,00 € auf 0,75 €, die durchschnittlichen variablen Kosten steigen aber von 1,50 € auf 2,00 €.\n\nGewinnänderung: 2 000 · (4,50 − 3,50) = **+2 000 €**.\nProbe: vorher 12 000 €, nachher 8 000 · 4,50 − 22 000 = 14 000 €.\n\nDer Auftrag lohnt sich in diesem Monat also, obwohl die Stückkosten steigen. Entscheidend ist, dass jede Zusatzseife noch 1 € Deckungsbeitrag bringt, nicht die Höhe der Stückkosten.\n\nWeggelassen hat meine Rechnung zum Beispiel die Belastung der Beschäftigten durch die Nachtschicht und ob sich überhaupt genug Leute dafür finden. Dadurch könnten auch Fehler oder Ausfälle entstehen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden.** Nach meiner Einschätzung beherrschst du diese Aufgabe, und sie ist so gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Kosten und Stückkosten | 3 / 3 | Alle vier Werte stimmen. Du hast das Sinken mit der Verteilung der Fixkosten erklärt und den Rückgang mit 0,40 € und 1,00 € angegeben. |\n| **B** Gewinnschwellen | 3 / 3 | Die Schwellen 1 200 und 2 000 stimmen, und Millas Satz hast du mit 9 600 € gegen 12 000 € widerlegt. |\n| **C** Ein Jahr später | 3 / 3 | Du hast die Leasingrate über den Gewinn ausgeschlossen (7 800 € statt 6 500 €), die Rohstoffe mit +0,50 € bestimmt und den Preis von 5,00 € samt Gewinn und Schwelle begründet. |\n| **D** Großauftrag | 3 / 3 | Die Stückkosten von 2,75 €, das Gewinnplus von 2 000 € und ein Gesichtspunkt außerhalb der Rechnung sind da. |\n\n**Zum Vergleich mit der Musterlösung:** Deine Wege decken sich im Kern mit ihr. In B hast du zusätzlich gesagt, dass die Handpresse unter 3 600 Seifen besser ist und der Automat darüber. Damit ist klar, wann welche Maschine vorn liegt.\n\nIn D liegt der wichtigste Gedanke: **Steigende Stückkosten und steigender Gewinn passen zusammen**, solange jede zusätzliche Seife mehr einbringt, als sie kostet. Als weitere Gesichtspunkte nennt die Musterlösung den Verschleiß der Maschine und mögliche Folgeaufträge des Hotels.\n\nAls Nächstes steht **„Rechtsformen von Unternehmen vergleichen“** an. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+      "expectedStateVersion": 68,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6ebafd1c-637e-5e0c-83b5-ab43d8bc9b4e",
+      "savedMastery": 1,
+      "stateVersion": 69,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "cae7e3b6-7498-569b-bea5-e078888e1c23",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 16.5
+   }
+  }
+ ]
+}

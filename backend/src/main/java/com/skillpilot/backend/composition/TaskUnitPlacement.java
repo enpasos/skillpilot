@@ -3,6 +3,7 @@ package com.skillpilot.backend.composition;
 import com.skillpilot.backend.completion.CompletionProfileCompiler;
 import com.skillpilot.backend.landscape.LearningGoal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -67,23 +68,27 @@ public final class TaskUnitPlacement {
     private TaskUnitPlacement() {}
 
     /** The subjects whose course without a Land is compiled, as they stand in its section and view IDs. */
-    private static final Set<String> NATIONAL_SUBJECTS = Set.of("math", "physics", "chemistry", "biology");
+    private static final Set<String> NATIONAL_SUBJECTS = Set.of("math", "physics", "chemistry", "biology", "economics");
 
     /**
-     * In the national courses the Q4 review and Abitur collections revisit earlier work by design.
-     * Match both levels of the generated course structure and every participating profile. A task in a
-     * Land or a free extension can have identical prerequisites without having this scheduled place.
+     * Two collections of the national courses revisit earlier work by design: the final paper after grade 10 and in Q4
+     * the review with the Abitur problems. Match both levels of the generated course structure and every participating
+     * profile. A task in a Land or a free extension can have identical prerequisites without having this scheduled
+     * place. Mathematics writes its final paper as one task that examines no single goal, so it stays without this rule.
      */
     private static boolean scheduledReview(Object viewId, List<String> chain) {
-        if (chain.size() < 2 || !(viewId instanceof String id) || !chain.get(1).endsWith("-q4")) return false;
-        String subject = chain.get(1).substring(0, chain.get(1).length() - "-q4".length());
-        if (!NATIONAL_SUBJECTS.contains(subject)
-                || !List.of(subject + "-q4-review", subject + "-abitur").contains(chain.getFirst())) return false;
-        String[] profiles = id.startsWith("merged:") ? id.substring(7).split("\\+", -1) : new String[]{id};
-        for (String profile : profiles) {
-            if (!profile.matches("de-de-gym-(?:sekii-)?" + subject + "-(?:gk|lk)")) return false;
+        if (chain.size() < 2 || !(viewId instanceof String id)) return false;
+        String group = chain.getFirst();
+        String term = chain.get(1);
+        for (String subject : NATIONAL_SUBJECTS) {
+            boolean finalPaper = term.equals(subject + "-j10") && group.equals(subject + "-j10-paper");
+            if (!finalPaper && !(term.equals(subject + "-q4")
+                    && List.of(subject + "-q4-review", subject + "-abitur").contains(group))) continue;
+            String national = "de-de-gym-(?:sekii-)?" + subject + "-(?:gk|lk)" + (finalPaper ? "|de-de-gym-seki-" + subject : "");
+            String[] profiles = id.startsWith("merged:") ? id.substring(7).split("\\+", -1) : new String[]{id};
+            return Arrays.stream(profiles).allMatch(profile -> profile.matches(national));
         }
-        return true;
+        return false;
     }
 
     /** The kind of an atomic goal, as the app's {@code UnitGraph.kind}: the first predicate that holds. */
@@ -305,7 +310,7 @@ public final class TaskUnitPlacement {
                 placements.add(new Placement(task, section, Outcome.PLACED, null));
                 continue;
             } else if (scheduledReview(view.get("viewId"), own)) {
-                // Earlier versions moved this task from Q4 into the unit it revisits.
+                // Earlier versions moved this task into the unit it revisits.
                 restored.add(new Placement(task, unit, Outcome.MOVES, section));
                 placements.add(new Placement(task, section, Outcome.PLACED, null));
                 continue;

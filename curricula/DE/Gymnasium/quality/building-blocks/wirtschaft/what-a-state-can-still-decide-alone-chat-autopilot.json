@@ -1,0 +1,763 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "ebddd24a-f5bc-5e60-810d-bcec32c11f70",
+ "label": "what-a-state-can-still-decide-alone",
+ "title": "Was ein Staat noch allein entscheidet",
+ "taskId": "59bd777d-0206-5e77-9680-c500302ca6a3",
+ "contentSha256": "sha256:7b42479230a50de44528555471712d0d97c332d8d82da6948773f80210bb69e8",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "common-rules-despite-mistrust",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 186,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/autopilot/walk-autopilot-transcript-186.json",
+   "finalSha256": "sha256:474c6605d9c9cde918242c72b462702bca12d2b6c08062b200841bde2d26fda2",
+   "sha256": "sha256:cb4b16bb3f4ca62f35c2b09e2d5872b1c20f93d974a851eda5d2e3210ec6150c",
+   "bytes": 771572,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 4,
+   "conversation": 1,
+   "stoppedAtGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 5,
+   "newLearningSession": true,
+   "resumedAtGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "59bd777d-0206-5e77-9680-c500302ca6a3",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:61c1a1d7aeed0678eb8810580245c81243464ff24e8f5f4211194a364d6e9cbd",
+    "rubricRevision": "sha256:1fe7f8971690b422f6750426ca0dbca5ab9d3f8eedd247da085e2b16aa187adb",
+    "fingerprint": "sha256:61e6b7f95a58c9aa6bf78701ffa67551eb22b0be3fe8005e73cbdae60d093e63",
+    "passedAt": "2026-12-28T22:28:40.282172Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:61c1a1d7aeed0678eb8810580245c81243464ff24e8f5f4211194a364d6e9cbd",
+    "rubricRevision": "sha256:1fe7f8971690b422f6750426ca0dbca5ab9d3f8eedd247da085e2b16aa187adb",
+    "fingerprint": "sha256:61e6b7f95a58c9aa6bf78701ffa67551eb22b0be3fe8005e73cbdae60d093e63",
+    "passedAt": "2026-12-28T22:28:40.282172Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+   "toTitle": "Handelsmuster mit der Faktorproportionentheorie erklären",
+   "to": {
+    "block": "newer-theories-of-trade",
+    "unitId": "60c5f221-7d90-5f0a-bce0-26217dcdb734"
+   },
+   "turn": 9,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 7,
+   "goalId": "59bd777d-0206-5e77-9680-c500302ca6a3",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:26:15.378Z",
+   "endedAt": "2026-12-28T22:27:01.430Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:27:02.182Z",
+   "endedAt": "2026-12-28T22:28:48.171Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "0d462630-d32f-5093-96b5-7661bd5acd40": "Den Spielraum nationaler Wirtschaftspolitik beurteilen",
+  "59bd777d-0206-5e77-9680-c500302ca6a3": "Arvenia plant drei Reformen",
+  "575c08d4-204f-5f78-8f2f-1994db6f19ee": "Handelsmuster mit der Faktorproportionentheorie erklären",
+  "648224f4-cc8f-5f41-9cae-6d783cd1ae77": "Hindernisse für Binnenmarktabkommen erklären und Lösungen beurteilen",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung",
+  "mem_de_gym_economics_business_law": "Lernkarten - Verträge und Wirtschaftsrecht"
+ },
+ "cost": {
+  "coachUsd": 0.5178,
+  "learnerUsd": 0.0851,
+  "totalUsd": 0.6029
+ },
+ "startedAt": "2026-12-28T22:26:15.378Z",
+ "finishedAt": "2026-12-28T22:28:48.171Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit sind 7 Lernkarten fällig. Übe sie jetzt in der Kartenansicht (dieser Stapel zeigt 6 davon) und schreib mir danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 7,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "648224f4-cc8f-5f41-9cae-6d783cd1ae77"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "economics-q3",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 8,
+      "dueCards": 6
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 6,
+    "storedRatings": 6,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "0d462630-d32f-5093-96b5-7661bd5acd40",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist noch 1 Lernkarte fällig. Übe sie in der Kartenansicht und schreib mir dann „weiter“. Danach geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "648224f4-cc8f-5f41-9cae-6d783cd1ae77"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_business_law",
+      "practiceScopeId": "economics-q3",
+      "expectedStateVersion": 14,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 14,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "0d462630-d32f-5093-96b5-7661bd5acd40",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Den Spielraum nationaler Wirtschaftspolitik beurteilen\n\nDie Frage dahinter: **Was kann ein EU-Staat noch allein entscheiden, und erreicht er damit auch, was er will?**\n\nEin Beispiel mit Modelldaten: Das erfundene EU-Land **Nordau** will das Kindergeld erhöhen.\n\n- Kosten: 2 Milliarden Euro im Jahr, nur mit Krediten bezahlt\n- Bruttoinlandsprodukt (BIP): 200 Milliarden Euro\n- bisheriges Defizit des gesamten Staates: 5 Milliarden Euro\n- Nebenziel: Das Geld soll auch heimische Betriebe beleben.\n\n**Was meinst du: Wie frei ist Nordau bei diesem Plan? Was könnte ihn begrenzen?**\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, sag „erklär mir das“, dann gehen wir das Beispiel gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "648224f4-cc8f-5f41-9cae-6d783cd1ae77"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, Nordau darf das Kindergeld grundsätzlich selbst beschließen, weil Sozialpolitik Sache der Staaten ist, aber die EU-Schuldenregeln (3 % Defizit vom BIP) könnten begrenzen, denn mit den 2 Milliarden wären es 7 von 200, also 3,5 %. Außerdem fließt vielleicht ein Teil des Geldes in Importe, sodass heimische Betriebe weniger davon haben als gedacht.",
+   "coach": [
+    "Sehr gut, du trennst schon zwei Dinge: was Nordau **darf** und was der Plan **bewirkt**. Auch deine Rechnung stimmt.\n\nEine Präzisierung: Die 3 % sind ein **Referenzwert**, kein automatisches Verbot. Liegt das Defizit darüber, kann die EU ein Defizitverfahren eröffnen und verlangen, dass Nordau es senkt.\n\nJetzt wendest du das selbst auf einen neuen Fall an. Dabei kommt noch ein Punkt dazu: wie Betriebe auf eine Maßnahme reagieren.\n\n### Kestria will mehr Arbeitsplätze und längeres Arbeitslosengeld\n\nDas erfundene EU-Land Kestria hat zwei Pläne. Alle Zahlen zu Kestria sind Modelldaten.\n\n**Plan Mehrwertsteuer.** Der Normalsatz soll von 17 % auf 13 % sinken, damit heimische Betriebe mehr verkaufen und Leute einstellen. Jeder Prozentpunkt weniger lässt den Haushalten im Jahr 450 Millionen Euro mehr. Von jedem zusätzlichen Euro geben sie 30 Cent für heimische und 60 Cent für importierte Güter aus. Den Rest sparen sie.\n\n**Plan Arbeitslosengeld.** Das Arbeitslosengeld soll länger gezahlt werden. Dafür sollen alle Betriebe je Arbeitsstunde 1 Euro mehr Beitrag zahlen. Eine Fabrik für Autoteile verkauft fast alles ins Ausland und hat ein zweites Werk im Nachbarland. Ein Pflegeheim versorgt Menschen aus dem Ort.\n\n**Gemeinsame Regeln** (vereinfacht, Stand Ende 2026): Der Normalsatz der Mehrwertsteuer muss in der EU mindestens 15 % betragen. Dauer des Arbeitslosengeldes und Höhe der Beiträge legt jeder Staat selbst fest.\n\n**a)** Prüfe für beide Pläne, ob eine gemeinsame Regel sie begrenzt. Gib an, wie weit Kestria die Mehrwertsteuer höchstens senken darf.\n\n**b)** Rechne mit der stärksten erlaubten Senkung. Berechne, wie viel mehr die Haushalte für heimische und wie viel mehr sie für importierte Güter ausgeben. Erkläre, was das für die erhofften Arbeitsplätze bedeutet.\n\n**c)** Die Fabrik kündigt an, Arbeit ins Nachbarland zu verlegen. Eine Zeitung schreibt: „Die EU verbietet Kestria also den höheren Beitrag.“ Finde den Denkfehler. Erkläre auch, warum das Pflegeheim anders reagiert als die Fabrik.\n\n**d)** Jetzt rückwärts: Kestria ändert den Plan. Danach gibt der Plan der Fabrik keinen zusätzlichen Grund mehr abzuwandern, und das Arbeitslosengeld wird trotzdem länger gezahlt. Nenne eine mögliche Änderung und ihren Nachteil. Beurteile, ob der größere Spielraum diesen Nachteil wert ist.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, falls deine Lernsitzung dann abgelaufen ist (sie gilt 24 Stunden).\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Den Spielraum nationaler Wirtschaftspolitik beurteilen\n\nEs geht darum, **was ein EU-Staat noch allein entscheidet** und was er damit tatsächlich erreicht. Am Ende kannst du das an einem geplanten Gesetz beurteilen.\n\n**Unser Fall** (erfundenes Land, Modelldaten): Das EU-Land Nordau will das Kindergeld um 2 Milliarden Euro im Jahr erhöhen und das **nur mit Krediten** bezahlen.\n\n- BIP: 200 Milliarden Euro\n- bisheriges Defizit des Gesamtstaats: 5 Milliarden Euro\n- EU-Referenzwert für das Defizit: 3 % des BIP\n\n**Wie frei ist Nordau bei diesem Plan?** Überlege, ob es eine gemeinsame Regel gibt, die hier eine Grenze setzt, und ob das Geld auch dort wirkt, wo Nordau es haben will.\n\nSchreib einfach deine erste Idee, eine grobe Vermutung reicht. Falls du an diesem Ziel schon früher gearbeitet hast (das kann ich hier nicht sehen), sag mir, was du bereits gelöst hast. Wenn dir das Thema neu ist, erkläre ich es dir zuerst."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "648224f4-cc8f-5f41-9cae-6d783cd1ae77"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Vermutung: Über das Kindergeld selbst darf Nordau allein entscheiden, aber beim Finanzieren über Kredite gibt es eine Grenze: Das Defizit würde auf 5 + 2 = 7 Mrd. € steigen, also 3,5 % vom BIP, und damit über den 3 % (6 Mrd. €) liegen. Außerdem geben die Familien einen Teil des Geldes wahrscheinlich für Importe aus, sodass nicht die ganze Wirkung in Nordau ankommt.",
+   "coach": [
+    "**Das trifft zwei wichtige Punkte.** Du trennst, was Nordau selbst entscheidet, von der gemeinsamen Grenze, und deine Rechnung stimmt: 7 Mrd. € sind 3,5 % des BIP. Über dem Referenzwert *kann* die EU ein Defizitverfahren eröffnen und verlangen, das Defizit zu senken. Auch der Gedanke mit den Importen ist richtig: Ein Teil der zusätzlichen Nachfrage fließt ins Ausland, den Familien hilft das Geld trotzdem.\n\nOffen ist noch, wie **Betriebe** auf nationale Politik reagieren und wie du den Spielraum **insgesamt abwägst**. Probier das an einem neuen Fall.\n\n### Kestria will mehr Arbeitsplätze und längeres Arbeitslosengeld\n\nDas erfundene EU-Land Kestria hat zwei Pläne. Alle Zahlen sind Modelldaten.\n\n**Plan Mehrwertsteuer:** Der Normalsatz soll von 17 % auf 13 % sinken, damit heimische Betriebe mehr verkaufen und Leute einstellen. Jeder Prozentpunkt weniger lässt den Haushalten im Jahr 450 Millionen Euro mehr. Von jedem zusätzlichen Euro geben sie 30 Cent für heimische und 60 Cent für importierte Güter aus. Den Rest sparen sie.\n\n**Plan Arbeitslosengeld:** Das Arbeitslosengeld soll länger gezahlt werden. Dafür sollen alle Betriebe je Arbeitsstunde 1 Euro mehr Beitrag zahlen. Eine Fabrik für Autoteile verkauft fast alles ins Ausland und hat ein zweites Werk im Nachbarland. Ein Pflegeheim versorgt Menschen aus dem Ort.\n\n**Gemeinsame Regeln** (vereinfacht, Stand Ende 2026): Der Normalsatz der Mehrwertsteuer muss in der EU mindestens 15 % betragen. Dauer des Arbeitslosengeldes und Höhe der Beiträge legt jeder Staat selbst fest.\n\n**a)** Prüfe für beide Pläne, ob eine gemeinsame Regel sie begrenzt. Gib an, wie weit Kestria die Mehrwertsteuer höchstens senken darf.\n\n**b)** Rechne mit der stärksten erlaubten Senkung. Berechne, wie viel mehr die Haushalte für heimische und wie viel mehr sie für importierte Güter ausgeben. Erkläre, was das für die erhofften Arbeitsplätze bedeutet.\n\n**c)** Die Fabrik kündigt an, Arbeit ins Nachbarland zu verlegen. Eine Zeitung schreibt: „Die EU verbietet Kestria also den höheren Beitrag.“ Finde den Denkfehler. Erkläre auch, warum das Pflegeheim anders reagiert als die Fabrik.\n\n**d)** Jetzt rückwärts: Kestria ändert den Plan. Danach gibt der Plan der Fabrik keinen zusätzlichen Grund mehr abzuwandern, und das Arbeitslosengeld wird trotzdem länger gezahlt. Nenne eine mögliche Änderung und ihren Nachteil. Beurteile, ob der größere Spielraum diesen Nachteil wert ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Mehrwertsteuer:** Hier gibt es eine gemeinsame Grenze, nämlich mindestens 15 %. Die geplanten 13 % sind nicht erlaubt. Kestria darf höchstens um 17 − 15 = **2 Prozentpunkte** senken.\n- **Arbeitslosengeld:** Dauer und Beitragshöhe legt jeder Staat selbst fest, also begrenzt keine gemeinsame Regel diesen Plan.\n\n**b)**\n- Entlastung: 2 · 450 Mio. € = 900 Mio. € im Jahr\n- Heimische Güter: 0,30 · 900 = **270 Mio. €**\n- Importgüter: 0,60 · 900 = **540 Mio. €**\n- Gespart: 90 Mio. € (Probe: 270 + 540 + 90 = 900)\n\nFür die Arbeitsplätze heißt das, dass nur 30 % der Entlastung bei heimischen Betrieben ankommen und doppelt so viel ins Ausland fließt. Es können Stellen entstehen, aber vermutlich viel weniger als erhofft, während dem Staat die Steuereinnahmen fehlen. Dabei nehme ich an, dass die Händler die Senkung ganz an die Kunden weitergeben.\n\n**c)** Der Denkfehler ist, ein rechtliches Verbot mit einer wirtschaftlichen Folge zu verwechseln. Kestria *darf* den Beitrag erhöhen. Aber im Binnenmarkt darf die Fabrik auch ihre Produktion verlegen, und darauf muss Kestria Rücksicht nehmen.\n\nDie Fabrik steht im internationalen Wettbewerb, kann höhere Kosten schlecht auf die Preise aufschlagen und hat schon ein zweites Werk im Ausland. Das Pflegeheim muss seine Leistung vor Ort erbringen und kann nicht abwandern. Es wird eher die Preise erhöhen oder beim Personal sparen.\n\n**d)** Änderung: Das längere Arbeitslosengeld wird nicht über den Beitrag der Betriebe bezahlt, sondern über eine höhere Einkommensteuer. Dann steigen die Arbeitskosten der Fabrik durch den Plan nicht, solange die Beschäftigten nicht als Ausgleich höhere Löhne durchsetzen.\n\nNachteil: Die Haushalte haben weniger Netto und kaufen weniger, was auch heimische Betriebe wie Läden oder Handwerker trifft.\n\nUrteil: Ich finde, der Nachteil ist es wert. Die Fabrik hat keinen neuen Grund zu gehen, und die Arbeitslosen bekommen länger Geld, das sie zum Teil wieder ausgeben. Das gleicht den Nachfrageverlust etwas aus. Außerdem kann die Einkommensteuer so gestaltet werden, dass höhere Einkommen mehr tragen. Anders würde ich urteilen, wenn die Steuerbelastung schon sehr hoch wäre und dadurch Fachkräfte abwandern.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gute Lösung. In meiner Einschätzung beherrschst du das Ziel „Den Spielraum nationaler Wirtschaftspolitik beurteilen“, und das ist jetzt gespeichert.**\n\n- **a) Richtig:** Die Mehrwertsteuer darf höchstens um 2 Prozentpunkte sinken. Beim Arbeitslosengeld setzt keine gemeinsame Regel eine Grenze.\n- **b) Richtig und gut mitgedacht:** 270 Mio. € fürs Inland, 540 Mio. € für Importe. Stark ist, dass du die Annahme der vollen Preisweitergabe offenlegst. Geben die Händler nur einen Teil weiter, ist die Wirkung in dieser ersten Runde noch kleiner.\n- **c) Der Kern stimmt:** Erlaubt heißt nicht folgenlos. Auch dein Vergleich zwischen Fabrik (kann ausweichen) und Pflegeheim (an den Ort gebunden) trägt.\n- **d) Schlüssig abgewogen:** Du nennst Änderung, Nachteil, Urteil und sogar die Bedingung, unter der du anders entscheiden würdest. Gut ist auch der Vorbehalt, dass höhere Lohnforderungen die Arbeitskosten doch steigen lassen könnten.\n\nAls Nächstes steht die Prüfungsaufgabe **„Arvenia plant drei Reformen“** an (12 Punkte). Du bearbeitest sie allein und gibst sie einmal vollständig ab, bewertet wird danach.\n\n**Möchtest du damit weitermachen, oder hast du erst noch Fragen zum bisherigen Thema?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+      "expectedStateVersion": 15,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0d462630-d32f-5093-96b5-7661bd5acd40",
+      "savedMastery": 1,
+      "stateVersion": 16,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "59bd777d-0206-5e77-9680-c500302ca6a3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59bd777d-0206-5e77-9680-c500302ca6a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6,
+    "learner": 11.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Arvenia plant drei Reformen\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile (A–D) allein und gib sie in einer Nachricht vollständig ab. Bewertet und besprochen wird erst danach.\n\n---\n\nArvenia und Dorvia sind erfundene Nachbarländer in der EU. Alle Zahlen zu ihnen sind Modelldaten. Arvenias BIP beträgt 80 Milliarden Euro. Prüfe jeden Plan einzeln, so als käme nur er zum heutigen Stand hinzu. Das BIP bleibt dabei gleich.\n\n**Plan Steuer.** Die Gewinnsteuer soll von 15 % auf 20 % steigen. So viel Gewinn wird heute in Arvenia versteuert:\n\n| Branche | Gewinn in Milliarden Euro | Merkmale |\n|---|---|---|\n| Software | 2,5 | Kunden weltweit, gemietete Büros |\n| Handel, Handwerk, Wasserkraft | 5,5 | Kunden oder Anlagen in Arvenia |\n\n**Plan Rente.** Menschen mit kleiner Rente sollen einen Zuschlag bekommen. Er kostet 1 Milliarde Euro im Jahr und wird ganz mit neuen Krediten bezahlt. Das Defizit des Zentralstaats beträgt heute 1 Milliarde Euro. Gemeinden und Sozialversicherungen haben zusammen ein Defizit von 0,6 Milliarden Euro. Der Zuschlag hat zwei Ziele:\n- Ziel Rentner: Menschen mit kleiner Rente können sich mehr kaufen.\n- Ziel Betriebe: Mindestens die Hälfte des Zuschlags wird für Güter ausgegeben, die im Inland hergestellt sind.\n\nDer Finanzminister sagt: „Mit dem Zuschlag hat der Zentralstaat 2 Milliarden Euro Defizit. Das sind 2,5 % des BIP. Also ist alles in Ordnung.“\n\n**Erfahrung in Dorvia.** Dorvia zahlt seit einem Jahr einen solchen Zuschlag mit denselben zwei Zielen. Er kostet dort 1 000 Millionen Euro im Jahr. Die Tabelle zeigt, was die Empfänger mit diesem Geld zusätzlich gekauft haben. Was sie nicht ausgegeben haben, haben sie gespart.\n\n| Verwendung des Zuschlags | Millionen Euro |\n|---|---|\n| zusätzliche Käufe der Empfänger | 900 |\n| davon importierte Güter | 600 |\n| davon im Inland hergestellte Güter | 300 |\n\nFür Arvenia gilt im Modell: Von jedem ausgezahlten Zuschlag kaufen und sparen die Empfänger dieselben Anteile wie in Dorvia. Vergleiche nur die erste Runde. Zähle dazu die Ausgaben für im Inland hergestellte Güter und für im Inland erbrachte Dienste. Spätere Ausgaben aus den Einnahmen bleiben außer Betracht.\n\n**Plan Mindestlohn.** Der Mindestlohn soll von 10 auf 12 Euro je Stunde steigen. 100 000 Beschäftigte verdienen heute genau 10 Euro. Wer davon weiterhin 150 Stunden im Monat arbeitet, hätte 300 Euro brutto mehr im Monat. 70 000 dieser Beschäftigten arbeiten in Läden, Pflegeheimen und Gaststätten für Kunden am Ort. 30 000 arbeiten in Fabriken, die fast alles ins Ausland verkaufen. In Dorvia beträgt der Mindestlohn 9 Euro. Beschäftigte stellen dort je Stunde gleich viel her.\n\n**Regelauszug** (vereinfacht, Stand Ende 2026)\n- Defizit: Der EU-Referenzwert beträgt 3 % des BIP. Es zählen Zentralstaat, Gemeinden und Sozialversicherungen zusammen. Liegt das Defizit darüber, kann die EU ein Verfahren eröffnen und verlangen, dass das Land es senkt.\n- Gewinnsteuer: Für bestimmte große Unternehmensgruppen wird die Steuerbelastung für jedes Steuergebiet nach gemeinsamen Regeln berechnet. Dafür gilt grundsätzlich eine Untergrenze von 15 %. Den nationalen Gewinnsteuersatz legt jeder Staat selbst fest.\n- Renten und Mindestlohn: Die Höhe legt jeder Staat selbst fest.\n\n---\n\n**A.** Prüfe mit dem Regelauszug, ob eine gemeinsame Regel dem Plan Steuer und dem Plan Rente eine Grenze setzt. Prüfe dazu die Rechnung des Finanzministers. Zeige, wie sich das Gesamtdefizit durch den Zuschlag ändert, und gib die neue Defizitquote an. Erkläre, was das Ergebnis für den geplanten Zuschlag bedeutet.\n\n**B.** Ein Verband behauptet: „In einem offenen Land bringt eine höhere Gewinnsteuer dem Staat am Ende immer weniger Geld.“ Berechne, wie viel Gewinn höchstens aus Arvenia verschwinden darf, ohne dass der Staat nach der Erhöhung weniger einnimmt als heute. Beurteile mit diesem Ergebnis und mit den Merkmalen der Branchen die Behauptung.\n\n**C.** Dorvias Regierung erklärt, warum die Empfänger so wenig für heimische Güter ausgegeben haben: „Die Leute haben das Geld gespart.“ Prüfe diese Erklärung, indem du die Ersparnis mit den Ausgaben für Importe vergleichst. Erkläre in zwei Schritten, wie die wichtigere Ursache auf die Nachfrage bei heimischen Herstellern wirkt. Schlage für Arvenia eine gleich teure Änderung vor, die Menschen mit kleiner Rente weiterhin hilft. Zeige mit einer Rechnung, dass damit in der ersten Runde mehr Geld für heimische Güter und Dienste ausgegeben wird als beim ursprünglichen Plan. Gib außerdem an, welches der beiden Ziele der Zuschlag in Dorvia erreicht hat.\n\n**D.** Eine Abgeordnete sagt: „Die Höhe des Mindestlohns legt jeder Staat selbst fest. Also hat Arvenia hier vollen Spielraum.“ Beurteile diesen Schluss. Unterscheide dabei, was Arvenia darf und welche wirtschaftlichen Folgen seinen Spielraum begrenzen können. Entscheide dann, ob Arvenia den Mindestlohn sofort und allein auf 12 Euro erhöhen soll. Wäge einen Grund für die sofortige Erhöhung und einen Grund dagegen ab. Stütze beide auf das Material. Nenne zum Schluss einen Einwand gegen deine Entscheidung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59bd777d-0206-5e77-9680-c500302ca6a3",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Gemeinsame Regeln**\n\n**Plan Steuer:** Den Gewinnsteuersatz legt Arvenia selbst fest. Die Untergrenze von 15 % für große Unternehmensgruppen ist mit 20 % eingehalten. Keine gemeinsame Regel begrenzt den Plan.\n\n**Plan Rente:** Die Höhe des Zuschlags darf Arvenia selbst festlegen, aber für die Finanzierung mit Krediten gilt der Referenzwert. Der Minister rechnet falsch, weil er nur den Zentralstaat zählt. Gemeinden und Sozialversicherungen gehören dazu.\n- Heute: 1 + 0,6 = 1,6 Mrd. €, also 1,6 / 80 = 2 %\n- Mit Zuschlag: 1,6 + 1 = 2,6 Mrd. €, also 2,6 / 80 = **3,25 %**\n- Grenze: 3 % von 80 = 2,4 Mrd. €, also 0,2 Mrd. € darüber\n\nDer Zuschlag ist damit nicht automatisch verboten. Die EU kann aber ein Verfahren eröffnen und verlangen, das Defizit zu senken. Ohne Überschreitung wären nur 0,8 Mrd. € neue Kredite möglich, den Rest müsste Arvenia anders finanzieren.\n\n**B. Gewinnsteuer**\n\n- Einnahmen heute: (2,5 + 5,5) · 0,15 = 1,2 Mrd. €\n- Nötiger Gewinn bei 20 %: 1,2 / 0,20 = 6 Mrd. €\n- Es dürfen also höchstens 8 − 6 = **2 Mrd. €** verschwinden (25 %).\n\nDie Behauptung stimmt so allgemein nicht. Solange weniger als 2 Mrd. € verschwinden, nimmt der Staat mehr ein. Das Risiko liegt vor allem bei der Software (2,5 Mrd. €), weil sie weltweite Kunden und nur gemietete Büros hat. Ginge dieser Gewinn ganz weg, blieben 5,5 · 0,2 = 1,1 Mrd. €, also 0,1 Mrd. € weniger als heute. Handel, Handwerk und Wasserkraft sind an Kunden oder Anlagen im Land gebunden und können schlecht ausweichen. Ob die Einnahmen sinken, hängt also davon ab, wie viel tatsächlich abwandert.\n\n**C. Zuschlag**\n\nGespart wurden 1 000 − 900 = 100 Mio. €, für Importe gingen 600 Mio. € drauf, also sechsmal so viel. Das Sparen ist nicht der Hauptgrund, sondern die Importe.\n\nWirkung in zwei Schritten:\n1. Die Empfänger kaufen mit dem Zuschlag überwiegend importierte Güter, das Geld fließt an Hersteller im Ausland.\n2. Bei heimischen Herstellern kommen nur 300 Mio. € zusätzliche Nachfrage an, deshalb steigen Produktion und Beschäftigung dort nur wenig.\n\n**Änderung für Arvenia:** 500 Mio. € werden als Geld ausgezahlt und 500 Mio. € als Gutscheine für Dienste, die im Inland erbracht werden (z. B. Haushaltshilfe, Handwerk, Nahverkehr). Die Kosten bleiben bei 1 Mrd. €.\n- Ursprünglich: 0,3 · 1 000 = 300 Mio. €\n- Neu: 0,3 · 500 + 500 = **650 Mio. €**\n\nDabei nehme ich an, dass die Gutscheine voll eingelöst werden und zusätzliche Käufe sind. Ersetzt die Hälfte nur Ausgaben, die man sowieso gehabt hätte, werden 250 Mio. € frei, von denen wieder 30 % im Inland landen: 150 + 250 + 75 = 475 Mio. €. Das ist immer noch mehr als 300. Nachteile wären der Verwaltungsaufwand und weniger Wahlfreiheit für die Rentner.\n\n**Ziele in Dorvia:** Das Ziel Rentner wurde erreicht (900 Mio. € zusätzliche Käufe). Das Ziel Betriebe wurde verfehlt, denn 30 % sind weniger als die Hälfte.\n\n**D. Mindestlohn**\n\nDer Schluss ist nur rechtlich richtig. Arvenia *darf* die Höhe selbst festlegen, wirtschaftlich ist der Spielraum aber nicht unbegrenzt. In den Fabriken liegt der Mindestlohn heute schon etwa 11 % über dem in Dorvia (10 statt 9 €), danach wären es etwa 33 %, bei gleicher Leistung je Stunde. Die Fabriken könnten verlagern, Stellen abbauen oder weniger investieren. Läden, Pflegeheime und Gaststätten können kaum abwandern, könnten aber die Preise erhöhen oder Stunden kürzen.\n\n**Entscheidung:** Nicht sofort und allein auf 12 €, sondern in Schritten, zuerst auf 11 €, und dann die Beschäftigung prüfen.\n- **Dafür** (sofort) spricht: 100 000 Menschen mit niedrigem Lohn hätten bei 150 Stunden 300 € brutto mehr im Monat. 70 000 arbeiten für Kunden am Ort, wo die Abwanderungsgefahr klein ist.\n- **Dagegen** spricht: 30 000 Stellen in Exportfabriken stehen im direkten Wettbewerb, und der Abstand zu Dorvia würde sich auf einen Schlag stark vergrößern.\n\nMir wiegt der Grund dagegen schwerer, weil eine einmal verlagerte Produktion kaum zurückkommt, während man den zweiten Schritt nachholen kann.\n\n**Einwand:** Die Mehrheit (70 000) arbeitet ortsgebunden und müsste wegen der Fabriken auf einen Teil der Erhöhung warten. Außerdem zahlt Dorvia schon heute weniger, ohne dass das Material eine Abwanderung zeigt. Die Gefahr könnte also überschätzt sein.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** In meiner Einschätzung beherrschst du „Arvenia plant drei Reformen“, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Gemeinsame Regeln | 3/3 | Untergrenze richtig gelesen, Gesamtdefizit von 1,6 auf 2,6 Mrd. € (3,25 %), mögliches Verfahren von einem Verbot unterschieden |\n| **B** Gewinnsteuer | 3/3 | Schwelle von 2 Mrd. € berechnet, das „immer“ widerlegt, mit den Branchenmerkmalen begründet |\n| **C** Zuschlag | 3/3 | Importe als wichtigere Ursache erkannt, gleich teure Änderung mit 650 statt 300 Mio. €, beide Ziele richtig beurteilt |\n| **D** Mindestlohn | 3/3 | Recht und wirtschaftliche Folgen getrennt, abgewogen, Einwand genannt |\n\n**Im Vergleich zur Musterlösung**\n- **A:** Der Minister rechnet für den Zentralstaat richtig (2,5 %). Falsch ist seine Bezugsgröße. Das hast du erklärt, „er rechnet falsch“ ist nur etwas zu pauschal.\n- **B:** Du kannst noch zuspitzen: Bei sonst gleichen Gewinnen müssten 80 % des Softwaregewinns verschwinden, bevor der Staat nichts mehr dazugewinnt.\n- **C:** Die Musterlösung bezahlt mit 500 Mio. € kostenlose Haushaltshilfe statt Gutscheine und kommt ebenfalls auf 650 Mio. €. Deine Prüfung, was bei ersetzten Ausgaben passiert, geht darüber hinaus.\n- **D:** Die Musterlösung entscheidet sich beispielhaft für die sofortige Erhöhung, lässt aber Schritte ausdrücklich gleichwertig gelten. Merke dir: Der niedrigere Mindestlohn in Dorvia allein beweist noch nicht, dass sich eine Verlagerung lohnt. Dafür zählen die Gesamtkosten.\n\nAls nächstes Thema steht **„Handelsmuster mit der Faktorproportionentheorie erklären“** an.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "59bd777d-0206-5e77-9680-c500302ca6a3",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "59bd777d-0206-5e77-9680-c500302ca6a3",
+      "expectedStateVersion": 16,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "59bd777d-0206-5e77-9680-c500302ca6a3",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "575c08d4-204f-5f78-8f2f-1994db6f19ee",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 20.2,
+    "learner": 23.1
+   }
+  }
+ ]
+}

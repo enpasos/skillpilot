@@ -1,0 +1,940 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "0d5b7948-4e59-5558-b221-ac16f2a51569",
+ "label": "how-much-should-the-state-intervene",
+ "title": "Wie viel Staat braucht der Markt",
+ "taskId": "dfad18af-196d-5095-8a57-64252d26991a",
+ "contentSha256": "sha256:26baf34862c9ccec743a2864b12c6ce1b2c6cf44d9e84466ebbb53d90b026530",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:02de1b70819ad1e9a129b83dc818226634289e0824740fbc7a9932ee76760ac5"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q1-gk",
+  "focus": "Halbjahr Q1",
+  "blocks": 17,
+  "sequence": [
+   "views-on-the-role-of-the-state",
+   "the-social-market-economy",
+   "protecting-competition",
+   "digital-markets",
+   "how-much-should-the-state-intervene",
+   "when-business-objectives-conflict",
+   "reading-a-balance-sheet",
+   "working-out-profit",
+   "interpreting-financial-ratios",
+   "how-taxes-are-levied",
+   "the-federal-budget",
+   "the-tax-debate",
+   "measuring-inequality",
+   "family-background-education-and-income",
+   "ideas-of-fairness",
+   "pensions-and-health-insurance-under-pressure",
+   "reforming-the-welfare-state"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 194,
+  "conversations": 34,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q1-gk/autopilot/walk-autopilot-transcript-194.json",
+   "finalSha256": "sha256:b083b6a52019e6f39e10b25a4166853a4b62a8099b178e5bf1eff0c7080f8b82",
+   "sha256": "sha256:c827be8bd430d8d7a599e6b1fb5296151d97ead0b18b8499a3bebaec3d5c5c0e",
+   "bytes": 714969,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 44,
+   "firstGoalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+   "chosenBy": "backend",
+   "startedInTurn": 43
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+     "completed": true,
+     "turn": 46,
+     "conversation": 9,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+     "completed": true,
+     "turn": 54,
+     "conversation": 10,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 47,
+   "conversation": 9,
+   "stoppedAtGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 10,
+   "turn": 48,
+   "newLearningSession": true,
+   "resumedAtGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "dfad18af-196d-5095-8a57-64252d26991a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:74d34134c42151b63ba345edb4f55d42bf831f48f7fcc6a679a3b16d5d3d220e",
+    "rubricRevision": "sha256:091cbd42a709e289246de5d1dbdf0a42d41e06e3258da6159589206f4d74d180",
+    "fingerprint": "sha256:5ecf3b46ccda1b243e31794d6d852f103c3a4f15c03b4ae0e5c26e3b0b8755eb",
+    "passedAt": "2026-12-28T22:08:23.263441Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 55,
+   "taskCoverage": 1,
+   "handedInTurn": 56,
+   "evaluatedInTurn": 56,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 56,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 56,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:74d34134c42151b63ba345edb4f55d42bf831f48f7fcc6a679a3b16d5d3d220e",
+    "rubricRevision": "sha256:091cbd42a709e289246de5d1dbdf0a42d41e06e3258da6159589206f4d74d180",
+    "fingerprint": "sha256:5ecf3b46ccda1b243e31794d6d852f103c3a4f15c03b4ae0e5c26e3b0b8755eb",
+    "passedAt": "2026-12-28T22:08:23.263441Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+   "toTitle": "Unternehmensziele aus Sicht verschiedener Interessengruppen untersuchen",
+   "to": {
+    "block": "when-business-objectives-conflict",
+    "unitId": "d058860d-a352-5f4f-9601-a6c6afb09291"
+   },
+   "turn": 56,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 43,
+   "goalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 46,
+   "goalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 54,
+   "goalId": "dfad18af-196d-5095-8a57-64252d26991a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 56,
+   "goalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 9,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:05:25.045Z",
+   "endedAt": "2026-12-28T22:06:15.387Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:06:15.973Z",
+   "endedAt": "2026-12-28T22:08:29.784Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "72484041-560f-5ff2-a565-f2edf7464fec": "Ordnungs- und Prozesspolitik zuordnen",
+  "4552c393-5d49-53a7-ad03-fe80b8b63d2f": "Einen Eingriff aus zwei Leitbildern beurteilen",
+  "dfad18af-196d-5095-8a57-64252d26991a": "Soll der Staat bei einem Chiphersteller einsteigen?",
+  "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2": "Unternehmensziele aus Sicht verschiedener Interessengruppen untersuchen",
+  "78c46851-3025-57b0-a0fb-c5634516daf7": "Ferienwohnungen an der Modellküste",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.5953,
+  "learnerUsd": 0.1541,
+  "totalUsd": 0.7494
+ },
+ "startedAt": "2026-12-28T22:05:25.045Z",
+ "finishedAt": "2026-12-28T22:08:29.784Z",
+ "transcript": [
+  {
+   "index": 43,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Wie sich beide Seiten zu Kojenfund ziehen**\n\n1. **Vermieter ziehen Reisende an:** Kojenfund hat 4 000 Wohnungen (Deichbett 500). Reisende haben dort mehr Auswahl und finden eher etwas Passendes.\n2. **Reisende ziehen Vermieter an:** Kojenfund hat 200 000 Besuche im Monat (Deichbett 10 000). Vermieter haben dort bessere Chancen, gebucht zu werden.\n\nDer Netzwerkeffekt ist **indirekt**, weil jeweils eine Gruppe davon profitiert, dass die *andere* Gruppe groß ist.\n\n**B. Wechsel des Vermieters**\n\nBuchungen je Wohnung und Monat:\n- Kojenfund: 6 000 / 4 000 = 1,5\n- Deichbett: 200 / 500 = 0,4\n\nWas ihm bleibt:\n- Vorher: 1,5 · 400 € = 600 €, davon 15 % = 90 € Provision, also **510 €**\n- Nachher: 0,4 · 400 € = 160 €, davon 8 % = 12,80 € Provision, also **147,20 €**\n\nIhm fehlen nach dem Wechsel 362,80 € im Monat. Die Behauptung ist also nicht haltbar: Der Wechsel geht technisch leicht, lohnt sich aber nicht, weil die niedrigere Provision die fehlenden Buchungen bei Weitem nicht ausgleicht. Dass Kojenfund fast die doppelte Provision verlangen kann und trotzdem 4 000 Wohnungen hat, spricht für Marktmacht.\n\n**C. Buchungen und Einnahmen**\n\n| | Kojenfund | Deichbett |\n|---|---|---|\n| Buchungen je 100 Besuche | 6 000 / 200 000 · 100 = **3** | 200 / 10 000 · 100 = **2** |\n| Buchungsumsatz | 6 000 · 400 € = 2 400 000 € | 200 · 400 € = 80 000 € |\n| Provisionseinnahmen | 15 % = **360 000 €** | 8 % = **6 400 €** |\n\n- **Ursache in den Daten:** Kojenfund sieht viel mehr Suchen und Buchungen und lernt daraus besser, was zu wem passt. So kann es passende Wohnungen zuerst zeigen, und mehr Besuche enden mit einer Buchung.\n- **Ursache in den Einnahmen:** Von 360 000 € kann Kojenfund leicht die 60 000 € für das gute Suchprogramm bezahlen, Deichbett mit 6 400 € nicht. Mit dem besseren Programm finden Reisende schneller das Richtige und buchen öfter.\n\nDas sind mögliche Ursachen, bewiesen sind sie durch die Zahlen nicht. Auch die größere Auswahl kann eine Rolle spielen.\n\n**D. Beurteilung**\n\nDer Schluss des Vermieters stimmt so nicht. Dass eine Regel Kojenfund Geld kostet, heißt noch nicht, dass ein anderer Anbieter besser mithalten kann.\n\n**Regel Preisklausel** setzt an einer **Ursache** an. Bisher darf ein Vermieter bei Deichbett nicht günstiger sein, obwohl er dort weniger Provision zahlt. Reisende haben also keinen Preisgrund, zu Deichbett zu gehen. Ohne Klausel geht das: Bei Kojenfund bleiben von 400 € nach 15 % noch 340 €. Bei Deichbett könnte er 370 € verlangen und behielte nach 8 % noch 340,40 €. Der Gast spart 30 €. Deichbett kann so Reisende gewinnen, diese ziehen wieder Vermieter an, und der Netzwerkeffekt kann auch dort in Gang kommen.\n\n**Regel Provision** trifft eher eine **Folge**: Die hohe Provision ist möglich, *weil* Kojenfund so stark ist. Der Vermieter hätte zwar sofort mehr (600 − 60 = 540 € statt 510 €). Kojenfund nimmt aber immer noch 240 000 € ein und kann das Suchprogramm weiter bezahlen. Für Deichbett wird es sogar schwerer, weil sein Vorteil bei der Provision von 7 auf 2 Prozentpunkte schrumpft und die Klausel bleibt.\n\n**Entscheidung:** Ich würde die **Regel Preisklausel** einführen. Den Ausschlag gibt für mich, dass sie Deichbett erst die Möglichkeit gibt, mit seiner niedrigeren Provision um Reisende zu werben. Das Ziel ist ja mehr Wettbewerb und nicht nur eine Entlastung der Vermieter.\n\n**Grenze/Nebenfolge:** Kojenfund entscheidet selbst, welche Wohnungen zuerst erscheinen. Es könnte Wohnungen, die anderswo billiger sind, weiter nach hinten setzen. Dann trauen sich Vermieter nicht, die Preise zu senken. Außerdem bleibt der Vorsprung bei Daten und Suchprogramm bestehen, und die Provision sinkt nicht sofort.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Ferienwohnungen an der Modellküste“ ist damit nach meiner Bewertung gemeistert und gespeichert. Sehr starke Arbeit.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Netzwerkeffekt | 3 / 3 | Beide Richtungen mit Grund und Tabellenwert, „indirekt“ sauber begründet |\n| **B** Behauptung zum Wechsel | 3 / 3 | 510 € gegenüber 147,20 € richtig berechnet und klar gefolgert: leicht zu wechseln heißt nicht, dass es sich lohnt |\n| **C** Ursachen | 3 / 3 | 3 und 2 Buchungen je 100 Besuche, 360 000 € und 6 400 €, dazu zwei vollständige Wirkungsketten |\n| **D** Urteil über die Regeln | 3 / 3 | Fehlschluss zurückgewiesen, beide Regeln als Ursache oder Folge eingeordnet, Entscheidung begründet, Nebenfolge genannt |\n\n**Besonders gut** war in C dein Hinweis, dass die Zahlen die Ursachen nicht beweisen. In D hast du mit dem 370-€-Beispiel konkret gezeigt, warum ohne Klausel alle außer Kojenfund etwas gewinnen können.\n\n**Zum Vergleich mit der Musterlösung:** Sie argumentiert im Kern wie du und nennt zusätzlich:\n- **Eine andere Nebenfolge:** Reisende könnten bei Kojenfund suchen und dann billiger bei Deichbett buchen. Kojenfund bezahlt dann die gute Suche, bekommt aber keine Provision.\n- **Das Gegenurteil:** Auch der Provisionsdeckel wäre vertretbar, etwa wenn Reisende Preisunterschiede selten bemerken und Kojenfund seinen Vorsprung vor allem durch weitere Investitionen ausbaut.\n\nAls Nächstes käme das Lernziel **„Ordnungs- und Prozesspolitik zuordnen“**. **Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung klären?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "78c46851-3025-57b0-a0fb-c5634516daf7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "78c46851-3025-57b0-a0fb-c5634516daf7",
+      "expectedStateVersion": 25,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "78c46851-3025-57b0-a0fb-c5634516daf7",
+      "savedMastery": 1,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 18.9
+   }
+  },
+  {
+   "index": 44,
+   "conversation": 9,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Ordnungs- und Prozesspolitik zuordnen\n\nEs geht um die Frage, wie viel Staat der Markt braucht. Heute lernst du, an einem Gesetz zu erkennen, **ob der Staat Spielregeln setzt oder selbst ins Spielgeschehen eingreift**.\n\nEin Beispiel: Tischlerin Ayla hat zwei Probleme. Ihre Holzhändler sprechen die Preise ab, und kaum jemand bestellt Möbel, weil die Haushalte aus Sorge um ihre Arbeit sparen.\n\n- **Ordnungspolitik** setzt die Regeln des Marktes. Ein Verbot von Preisabsprachen ist so eine Regel. Innerhalb der Regeln entscheiden Betriebe und Kunden selbst.\n- **Prozesspolitik** beeinflusst Nachfrage, Produktion oder Einkommen direkt. Ein Zuschuss von 200 Euro beim Möbelkauf soll zum Beispiel die Bestellungen ankurbeln.\n\nZum **Leitbild**, also der Vorstellung davon, was der Staat tun soll, kommst du über die Frage: *Welche Gefahr soll das Instrument abwenden?*\n\n- **klassisch liberal:** Der Staat behindert freie Entscheidungen.\n- **ordoliberal:** Private Macht schaltet den Wettbewerb aus.\n- **keynesianisch:** In der Krise fehlt Nachfrage.\n\nEntscheidend ist, was ein Instrument bewirken soll. Dass es in einem Gesetz steht, macht es noch nicht zur Ordnungspolitik.\n\n**Deine erste Idee:** In Modellland stehen viele Bauarbeiter ohne Aufträge da, weil Haushalte und Betriebe kaum noch investieren. Die Regierung lässt deshalb jetzt zusätzlich Schulen sanieren. Ist das Ordnungs- oder Prozesspolitik, welches Leitbild passt, und warum?\n\nDu kannst auch erst nachfragen. Falls du an diesem Lernziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 26,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.9
+   }
+  },
+  {
+   "index": 45,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde sagen, das ist Prozesspolitik, weil der Staat mit den Schulsanierungen selbst Nachfrage schafft, statt nur Regeln zu setzen. Das passt zum keynesianischen Leitbild, denn in der Krise fehlt private Nachfrage und die Bauarbeiter sollen wieder Aufträge bekommen.",
+   "coach": [
+    "Genau richtig, und gut begründet: Du hast am **Zweck** angesetzt (der Staat schafft selbst Nachfrage) und das Leitbild aus der **Gefahr** abgeleitet (fehlende private Nachfrage in der Krise).\n\nJetzt kommen die anderen Fälle dazu. Bearbeite die Aufgabe selbstständig, gern auch in Stichpunkten.\n\n### Leere Zimmer im Modellland\n\nIm Modellland sparen die Haushalte, weil sie um ihre Arbeit fürchten. Auch viele Hotelzimmer bleiben leer. Das Parlament beschließt vier Gesetze.\n\n- **Gutschein:** Sechs Monate lang bekommt jeder Haushalt 100 Euro für eine Übernachtung im eigenen Land.\n- **Plattform:** Eine große Buchungsplattform hat den Hotels bisher verboten, ihre Zimmer anderswo billiger anzubieten. Solche Verbote sind ab jetzt auf Dauer untersagt.\n- **Eröffnung:** Wer ein Hotel eröffnen wollte, musste bisher einem Amt beweisen, dass der Ort ein weiteres Hotel braucht. Diese Pflicht fällt auf Dauer weg.\n- **Heizkosten:** Das Hotel Morgenwind hat sich mit einem teuren Umbau übernommen. Der Staat bezahlt ihm einen Winter lang die Heizkosten.\n\n**a)** Bestimme für Gutschein, Plattform und Eröffnung, ob es sich um Ordnungs- oder Prozesspolitik handelt. Nenne jeweils das Leitbild, das am besten passt, und begründe es mit der Gefahr.\n\n**b)** Jemand sagt: „Der Gutschein ist Ordnungspolitik. Er steht in einem Gesetz und gilt für alle Haushalte.“ Finde den Denkfehler.\n\n**c)** Jemand sagt: „Das Gesetz Heizkosten ist Prozesspolitik. Also ist es keynesianisch.“ Prüfe beide Sätze.\n\n**d)** Jetzt rückwärts: In einer Rede heißt es: „Gefährlich sind nicht die leeren Zimmer. Gefährlich ist, dass wenige Große den Kleinen die Bedingungen diktieren. Dagegen brauchen wir einen Schiedsrichter und keinen Mitspieler.“ Erschließe das Leitbild. Erfinde ein passendes Instrument für den Hotelmarkt, das oben nicht vorkommt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 46,
+   "conversation": 9,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Gutschein:** Prozesspolitik, weil der Staat direkt die Nachfrage nach Übernachtungen anschiebt, und das nur befristet. Leitbild ist **keynesianisch**: Die Gefahr ist, dass in der Krise Nachfrage fehlt, weil die Haushalte aus Angst sparen.\n- **Plattform:** Ordnungspolitik, weil eine dauerhafte Regel gesetzt wird und Hotels und Kunden danach selbst entscheiden. Leitbild ist **ordoliberal**: Die Gefahr ist, dass eine große Plattform mit ihrer Macht den Wettbewerb ausschaltet.\n- **Eröffnung:** Ordnungspolitik, weil sich die Regel für den Marktzugang dauerhaft ändert. Leitbild ist **klassisch liberal**: Die Gefahr ist, dass der Staat bzw. das Amt die freie Entscheidung behindert, ein Hotel zu eröffnen. Es stärkt zwar auch den Wettbewerb, aber das Hindernis kommt hier vom Staat und nicht von privater Macht.\n\n**b)** Der Denkfehler ist, auf die Form zu schauen statt auf den Zweck. Ein Gesetz, das für alle gilt, kann trotzdem direkt in die Nachfrage eingreifen. Der Gutschein setzt keine Spielregel, sondern soll für sechs Monate die Buchungen ankurbeln. Also ist er Prozesspolitik.\n\n**c)**\n- Satz 1 stimmt: Der Staat greift direkt ein, weil er einem Betrieb Kosten abnimmt und so sein Einkommen stützt. Eine Regel für den Markt entsteht nicht.\n- Satz 2 stimmt nicht: Nicht jede Prozesspolitik ist keynesianisch. Keynesianisch wäre es, wenn die fehlende Nachfrage insgesamt bekämpft würde. Hier wird nur ein einzelnes Hotel gerettet, das sich mit seinem Umbau übernommen hat. Dadurch kommt kein Gast mehr. Ich würde das eher eine Einzelfallhilfe bzw. Subvention nennen, die zu keinem der drei Leitbilder richtig passt.\n\n**d)** Das Leitbild ist **ordoliberal**: Die Gefahr ist private Macht („wenige Große diktieren“), und der Staat soll Schiedsrichter sein, also Regeln durchsetzen, statt selbst mitzuspielen.\nMein Instrument: Große Hotelketten dürfen andere Hotels nicht übernehmen, wenn sie dadurch in einer Region marktbeherrschend würden. Eine Wettbewerbsbehörde prüft solche Übernahmen vorher und kann sie verbieten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Stark gelöst. Aus meiner Sicht beherrschst du das Lernziel, und es ist jetzt gespeichert.**\n\n- **a)** Alle drei Zuordnungen stimmen. Besonders gut: Bei der Eröffnung hast du staatliche Hindernisse (klassisch liberal) von privater Macht (ordoliberal) unterschieden, obwohl beide Male mehr Wettbewerb entsteht.\n- **b)** Richtig, der Zweck zählt, nicht die Form.\n- **c)** Beide Sätze hast du richtig geprüft. Eine Ergänzung: In der Krise gäbe es ein mögliches keynesianisches Argument für die Hilfe. Bleibt das Hotel offen, behalten die Beschäftigten ihren Lohn und geben ihn weiter aus. Bei nur einem Betrieb wirkt das allerdings wenig auf die gesamte Nachfrage.\n- **d)** Leitbild richtig erschlossen, und deine Übernahmekontrolle ist eine dauerhafte Regel gegen private Macht.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach folgt das Thema **„Einen Eingriff aus zwei Leitbildern beurteilen“**.\n\nWollen wir mit der Karte weitermachen, oder hast du noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+      "expectedStateVersion": 26,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "72484041-560f-5ff2-a565-f2edf7464fec",
+      "savedMastery": 1,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 9,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. „Ordnungs- und Prozesspolitik zuordnen“ ist gespeichert.\n\nWenn du später weitermachst und deine Lernsitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach erneut „Lernen starten“.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib mir danach „weiter“, dann geht es mit deinem Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 27,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2"
+       ],
+       "offered": 7
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-q1",
+      "expectedStateVersion": 27,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 27,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Einen Eingriff aus zwei Leitbildern beurteilen\n\nDie große Frage dahinter: **Wie viel Staat braucht der Markt?** Dafür ein konkreter Fall:\n\nAnfang 2009 steckt Deutschland in einer schweren Wirtschaftskrise. Der Staat zahlt die **Umweltprämie**: Wer ein altes Auto verschrotten lässt und ein neues kauft, bekommt 2 500 Euro.\n\n**War das richtig?** Was ist dein erster Gedanke? Nenne gern einen Grund dafür, einen dagegen und wen das jeweils trifft. Es muss noch nicht fertig sein.\n\nWenn du lieber erst eine Erklärung möchtest, wie die beiden Leitbilder (keynesianisch und ordoliberal) auf den Fall schauen, sag einfach Bescheid. Und falls du an diesem Lernziel schon gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 28,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2"
+       ],
+       "offered": 7
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein erster Gedanke: Eher richtig, weil die Prämie in der Krise schnell Nachfrage nach Autos schafft und so Jobs bei Herstellern, Zulieferern und Händlern sichert. Dagegen spricht, dass die Steuerzahler sie bezahlen und viele den Autokauf nur vorziehen, sodass später die Nachfrage fehlt und andere Branchen wie Werkstätten oder Gebrauchtwagenhändler leiden.",
+   "coach": [
+    "Ein starker Start. Du hast beide Seiten gesehen, auch die Betroffenen, die man leicht übersieht, etwa Werkstätten und Gebrauchtwagenhändler.\n\nZwei Dinge kannst du noch schärfen:\n\n- **Vorziehen ist nicht automatisch schlecht.** Wenn Käufe aus einem späteren, besseren Jahr in die Flaute wandern, kann genau das helfen.\n- **Die Maßstäbe der Leitbilder:** Keynesianisch fragt man: *Fehlt Nachfrage, und bringt der Eingriff sie zurück?* Ordoliberal fragt man: *Gelten gleiche Regeln für alle, und bleibt der Wettbewerb unverzerrt?* Dein „eher richtig“ gibt bisher der schnellen Hilfe mehr Gewicht. Warum sie schwerer wiegt als die gleiche Behandlung, ist noch offen.\n\nProbier das jetzt an einem neuen Fall:\n\n**Bäume pflanzen gegen die Krise**\n\n1933 sind in den USA viele Menschen arbeitslos. Die Regierung startet ein Arbeitsprogramm, das Civilian Conservation Corps. Junge Arbeitslose pflanzen Bäume und bauen Wege in Parks. Der größte Teil ihres Lohns geht an ihre Familien. Das Geld für seine Krisenprogramme leiht sich der Staat zum Teil. Keynes veröffentlicht sein Hauptwerk erst 1936, wir beurteilen das Programm also im Rückblick.\n\nZwei erfundene Stellungnahmen:\n\n- **Nord:** „Das geliehene Geld hätten auch Unternehmen bekommen können. Ohne das Programm wären Kredite billiger. Dann würden Betriebe investieren und Menschen dauerhaft einstellen.“\n- **Süd:** „Die Familien geben das Geld fast ganz aus, weil ihnen das Nötigste fehlt. Davon leben Bäcker und Schneider. Solange Kunden fehlen, investiert kein Betrieb, auch nicht mit billigem Kredit.“\n\n**a)** Ordne jede Stellungnahme einem Leitbild zu und begründe es. Über welchen Schritt streiten die beiden? Geht es dabei um eine Tatsache, eine Annahme oder einen Wert?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n\n- **Nord → ordoliberal (eher marktorientiert).** Nord will, dass nicht der Staat lenkt, wohin das Geld geht, sondern dass Betriebe über den Kreditmarkt selbst investieren. Leiht sich der Staat das Geld, verdrängt er sie, weil Kredite teurer werden. So entstünden laut Nord weniger dauerhafte Jobs.\n- **Süd → keynesianisch.** Süd sieht das Problem in der fehlenden Nachfrage. Die Familien geben den Lohn fast ganz aus, Bäcker und Schneider verdienen und geben wieder Geld aus. Ohne Kunden investiert auch bei billigem Kredit niemand.\n\n**Strittiger Schritt:** Würden die Betriebe bei billigerem Kredit wirklich investieren und Leute einstellen? Nord sagt ja, Süd sagt nein, solange die Kunden fehlen.\n\nIch würde das eine **Annahme** nennen, nämlich darüber, wie sich Unternehmen verhalten. Man könnte sie teilweise mit Tatsachen prüfen, z. B. ob die Zinsen durch die Staatsschulden überhaupt gestiegen sind und ob Betriebe freie Maschinen hatten. Ein Wert ist es nicht, denn beide wollen ja dasselbe, nämlich mehr Arbeitsplätze.",
+   "coach": [
+    "Das sitzt. Du hast beide Leitbilder begründet zugeordnet, den strittigen Schritt gefunden und ihn als Annahme erkannt. Gut ist auch deine Trennung: Ob die Zinsen gestiegen sind, lässt sich prüfen, und beim Ziel Arbeitsplätze sind sich beide einig. Werte kommen erst wieder ins Spiel, wenn man abwägt, *wie* man dieses Ziel erreichen darf und welche Nebenfolgen man in Kauf nimmt.\n\n**b)** Zeichne auf Papier eine Argumentationsskizze zur Frage **„War das Programm richtig?“**. Beschreibe sie so, dass man sie nachzeichnen kann: Was steht in jedem Kasten, wo steht er, und wohin führen die Pfeile?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**b)** Meine Skizze (Blatt quer):\n\n**Kasten 1, oben in der Mitte:** „War das Programm (Civilian Conservation Corps, 1933) richtig?“\n\n**Linke Spalte (dafür, keynesianisch):**\n- **Kasten 2:** „Viele Arbeitslose, es fehlt Nachfrage.“\n- darunter **Kasten 3:** „Staat stellt junge Leute ein, Lohn geht an die Familien.“\n- darunter **Kasten 4:** „Familien geben fast alles aus → Bäcker und Schneider verdienen → evtl. neue Jobs.“\n- darunter **Kasten 5:** „Junge Leute und Familien haben sofort Einkommen, dazu Bäume und Wege für alle.“\n\nPfeile: 2 → 3 → 4 → 5\n\n**Rechte Spalte (dagegen, ordoliberal):**\n- **Kasten 6:** „Staat leiht sich Geld.“\n- darunter **Kasten 7:** „Kredite werden teurer, Betriebe investieren weniger.“\n- darunter **Kasten 8:** „Weniger dauerhafte Jobs, spätere Steuerzahler tragen Schulden und Zinsen. Nur manche bekommen die Stellen.“\n\nPfeile: 6 → 7 → 8\n\n**Kasten 9, in der Mitte zwischen den Spalten:** „Annahme, um die gestritten wird: Würden Betriebe bei billigerem Kredit investieren, obwohl Kunden fehlen?“\nGestrichelte Pfeile von 9 zu Kasten 4 und Kasten 7.\n\n**Kasten 10, darunter in der Mitte:** „Werte: schnelle Hilfe in der Not gegen gleiche Regeln und wenig Belastung für später.“\nPfeile von 5 und 8 zu Kasten 10.\n\n**Kasten 11, ganz unten:** „Urteil: Eher richtig. Bei so hoher Arbeitslosigkeit wiegt die schnelle Hilfe für mich schwerer, weil Familien das Nötigste fehlt und sie nicht warten können. Die ungleiche Behandlung nehme ich in Kauf, wenn das Programm befristet ist.“\nPfeil von 10 zu 11.\n\n**Kasten 12, rechts neben dem Urteil:** „Anders würde ich urteilen, wenn Betriebe ausgelastet wären und wegen hoher Zinsen nicht investieren könnten.“\nPfeil von 12 zu 11.",
+   "coach": [
+    "Die Skizze lässt sich genau nachzeichnen. Frage, beide Gründe, strittige Annahme, Abwägung mit Kriterium und Urteil sind alle da. Besonders gut: Du hast die Annahme sichtbar mit genau den zwei Gliedern verbunden, die von ihr abhängen.\n\nEin Hinweis für später: Kasten 12 nennt die Bedingung, unter der dein Urteil **kippt**. Ein Einwand kann auch schon in der heutigen Lage gegen dich sprechen, etwa: „Befristet gemeinte Programme werden oft schwer wieder abgeschafft.“\n\n**c)** Jetzt rückwärts: In welcher Lage verliert Stellungnahme **Süd** ihren stärksten Grund? Beschreibe die Lage und erkläre, was dasselbe Programm dort bewirken würde."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.7,
+    "learner": 7.5
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**c)** Süds stärkster Grund ist, dass **Kunden fehlen** und deshalb auch billiger Kredit nichts bringt. Dieser Grund fällt weg, wenn die Wirtschaft **ausgelastet** ist: Die Auftragsbücher sind voll, die Maschinen laufen, es gibt kaum Arbeitslose, und Betriebe suchen Leute und wollen erweitern.\n\nDasselbe Programm würde dort Folgendes bewirken:\n\n1. Die Familien geben den Lohn immer noch aus, aber Bäcker und Schneider können kaum mehr herstellen. Die zusätzliche Nachfrage treibt dann vor allem die **Preise** hoch.\n2. Der Staat stellt junge Leute ein, die die Betriebe selbst brauchen. Es entstehen also kaum zusätzliche Jobs, sie werden nur **verschoben**.\n3. Der Staat leiht sich Geld, während auch die Betriebe Kredit wollen. Die Zinsen steigen eher, und private Investitionen werden **verdrängt**. Dann hätte Nord recht.\n\nKurz geprüft: Dass die Familien fast alles ausgeben, kann auch in dieser Lage stimmen. Daraus folgt dann aber nicht mehr, dass dadurch mehr produziert und eingestellt wird. Die Bäume und Wege hätte man zwar trotzdem, als Krisenhilfe wäre das Programm aber nicht mehr begründet.",
+   "coach": [
+    "Genau. Du hast nicht nur gesagt, dass Süd dann unrecht hat, sondern gezeigt, **welches Glied der Kette reißt**: Ausgegeben wird das Geld noch immer, nur folgt daraus keine zusätzliche Produktion mehr. Dasselbe Programm wirkt also anders, weil die Lage anders ist.\n\nJetzt der letzte Teil:\n\n**d)** Schreib einen argumentativen Text von **acht bis zehn Sätzen** zur Frage, ob das Programm richtig war. Vertritt zuerst beide Positionen so überzeugend wie möglich. Entscheide dann selbst, nenne dein Kriterium und einen Einwand.\n\nZeig dabei auch, was deine Gewichtung für die **Betroffenen** bedeutet: Wer gewinnt durch dein Urteil, und wer trägt den Preis?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.6,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**d)** Für das Programm spricht, dass 1933 viele Menschen arbeitslos waren und ihren Familien das Nötigste fehlte, während der Lohn sofort half und über Einkäufe auch Bäckern und Schneidern Aufträge brachte. Auf billigeren Kredit zu warten, hätte wenig genützt, denn ein Betrieb ohne Kunden stellt niemanden ein. Gegen das Programm spricht, dass der Staat mit geliehenem Geld Unternehmen Kredit wegnehmen kann, die damit dauerhafte Stellen schaffen könnten. Außerdem entscheidet dann der Staat, wer Arbeit bekommt, und spätere Steuerzahler müssen Schulden und Zinsen bezahlen. Ich halte das Programm trotzdem für richtig, und mein Kriterium ist, ob es in der konkreten Lage Menschen schnell aus der Not hilft, ohne viel private Beschäftigung zu verdrängen. Bei vielen Arbeitslosen und fehlenden Kunden ist diese Verdrängung aus meiner Sicht gering, deshalb wiegt die sofortige Hilfe für mich schwerer als die gleiche Behandlung aller. Gewinner sind vor allem die eingestellten jungen Leute, ihre Familien, die Geschäfte vor Ort und alle, die später die Parks nutzen. Den Preis tragen die künftigen Steuerzahler und möglicherweise Betriebe, für die Kredit teurer wird. Ein starker Einwand ist, dass Arbeitslose, die nicht ins Programm kommen, etwa Ältere oder Frauen, leer ausgehen, obwohl sie genauso in Not sein können. Deshalb gilt mein Urteil nur für ein befristetes Programm in der Krise, das eigentlich durch Hilfen für diese Gruppen ergänzt werden müsste.",
+   "coach": [
+    "**Dieses Lernziel ist aus meiner Sicht erreicht und gespeichert.**\n\nDas hast du selbstständig gezeigt:\n\n- **Zwei Leitbilder:** Du hast Nord und Süd begründet zugeordnet und die strittige Annahme zum Investitionsverhalten gefunden.\n- **Lage prüfen:** Du hast erklärt, warum dasselbe Programm bei ausgelasteter Wirtschaft eher Preise und Zinsen treibt, als Jobs zu schaffen.\n- **Eigenes Urteil:** Du hast ein klares Kriterium genannt und Gewinner, Kostenträger und Leergebliebene benannt. Dein Einwand zu Älteren und Frauen ist stark, weil er auch in der damaligen Lage gegen dein Urteil spricht.\n\nZum Weiterfeilen: „Ohne viel private Beschäftigung zu verdrängen“ trägt dein Urteil. Du schreibst richtig „aus meiner Sicht gering“, denn das bleibt eine Annahme. Mit Zinsdaten von damals ließe sie sich zumindest teilweise prüfen.\n\nAls Nächstes käme die Prüfungsaufgabe **„Soll der Staat bei einem Chiphersteller einsteigen?“**, die du allein bearbeitest und einmal vollständig abgibst. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zum jetzigen Thema bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+      "expectedStateVersion": 28,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4552c393-5d49-53a7-ad03-fe80b8b63d2f",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "dfad18af-196d-5095-8a57-64252d26991a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfad18af-196d-5095-8a57-64252d26991a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 7.8
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Soll der Staat bei einem Chiphersteller einsteigen?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab.\n\n---\n\nAlle Angaben zum Modellland sind erfunden.\n\n**Die Lage.** Im ganzen Modellland sparen Haushalte und Betriebe. Viele Fabriken haben zu wenige Aufträge, und die Arbeitslosigkeit steigt. Auch Chips für Maschinen und Autos werden weniger gekauft. Nur drei Unternehmen bieten sie an. Halvo verkauft 50 % aller Chips, Tarn 30 % und Ostrik 20 %. Eingeführt werden keine Chips. Wer neu anbieten will, braucht viele Jahre, bis eine Fabrik läuft.\n\nTarn und Ostrik haben in guten Jahren Geld zurückgelegt. Halvo hat fast alles in eine neue Fabrik gesteckt, die noch nicht fertig ist. Die Banken geben ihm keinen Kredit mehr. Ohne Hilfe muss Halvo schließen.\n\n**Drei Vorhaben.** Das Parlament berät drei Gesetze.\n\n- **Beteiligung:** Der Staat kauft einmalig neue Anteile an Halvo für 600 Millionen Euro. Danach gehören ihm 30 % des Unternehmens. Halvo bezahlt damit Rechnungen und baut die Fabrik fertig. Als Miteigentümer gewinnt der Staat, wenn der Wert von Halvo steigt. Sinkt der Wert, verliert er mit.\n- **Verträge:** Kein Chiphersteller darf seinen Kunden mehr verbieten, auch bei der Konkurrenz zu kaufen. Das gilt auf Dauer. Ein Wettbewerbsamt überwacht es. Das Amt untersteht der Regierung.\n- **Schulen:** Der Staat kauft ein Jahr lang zusätzlich Computer für Schulen. Er gibt dafür 400 Millionen Euro im Inland aus. Danach endet das Programm.\n\n**Modellrechnung zur Beteiligung.** Die beiden anderen Vorhaben sind nicht eingerechnet.\n\n| Beschäftigte | heute | in zwei Jahren ohne Beteiligung | in zwei Jahren mit Beteiligung |\n|---|---|---|---|\n| Halvo | 4 000 | 0 | 3 600 |\n| Tarn und Ostrik zusammen | 3 000 | 4 700 | 2 600 |\n\n**Ein echter Fall aus den USA.** Im August 2025 vereinbarte die Regierung der USA mit Intel den Kauf neuer Aktien für ≈ 8,9 Milliarden US-Dollar. Eine Aktie ist ein Anteil an einem Unternehmen. Der vereinbarte Anteil entsprach damals 9,9 % von Intel. Die Regierung wollte die heimische Chipfertigung stärken. Steigt der Wert der Aktien, gewinnt der Staat als Miteigentümer. Fällt er, trägt der Staat den Wertverlust seiner Anteile.\n\n---\n\n**A.** Ein Abgeordneter sagt: „Die Beteiligung ist Ordnungspolitik, denn der Staat bleibt auch nach der einmaligen Zahlung Miteigentümer.“ Bestimme für jedes der drei Vorhaben, ob es Ordnungs- oder Prozesspolitik ist, und begründe es mit seinem Zweck. Nenne für die Vorhaben Verträge und Schulen außerdem das Leitbild, zu dem sie am besten passen. Begründe es jeweils mit der Gefahr, gegen die das Vorhaben helfen soll. Beurteile zum Schluss in einem Satz den Einwand zum fortbestehenden Eigentum.\n\n**B.** Die Ministerin sagt: „Mit der Beteiligung gibt es in zwei Jahren bei den Chipherstellern zusammen 3 600 Stellen mehr als ohne.“ Berechne aus der Modellrechnung, wie viele Arbeitsplätze es in zwei Jahren bei allen drei Chipherstellern zusammen mit Beteiligung mehr gibt als ohne. Schließe dann von den Zahlen auf eine mögliche Ursache: Erkläre in zwei Schritten, warum Tarn und Ostrik zusammen in zwei Jahren ohne Beteiligung mehr Beschäftigte haben könnten als mit. Beurteile danach die Behauptung der Ministerin.\n\n**C.** Beurteile den vereinbarten Kauf der Intel-Aktien aus ordoliberaler und aus keynesianischer Sicht. Begründe das ordoliberale Urteil mit einer möglichen Folge für den Wettbewerb. Erkläre für das keynesianische Urteil, unter welcher Bedingung der Kauf die Nachfrage in der US-Wirtschaft sinnvoll stützen könnte und wie das geschehen könnte. Nenne eine konkrete Angabe, die im Intel-Text fehlt und mit der du prüfen könntest, ob in der US-Wirtschaft Nachfrage fehlte.\n\n**D.** Hältst du den vereinbarten Kauf der Intel-Aktien für vertretbar? Erkläre, ob für dich der Schutz des Wettbewerbs oder die Stützung der Nachfrage schwerer wiegt. Begründe das mit den möglichen Folgen für die Betroffenen auf beiden Seiten. Nenne zum Schluss eine Bedingung, unter der du anders entscheiden würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "dfad18af-196d-5095-8a57-64252d26991a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.5,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die drei Vorhaben**\n\n- **Beteiligung: Prozesspolitik.** Ihr Zweck ist, in der jetzigen Notlage ein bestimmtes Unternehmen zu retten, damit Halvo Rechnungen bezahlen und die Fabrik fertigbauen kann. Es ist ein einmaliger, gezielter Eingriff und keine Regel für alle.\n- **Verträge: Ordnungspolitik, passt zum ordoliberalen Leitbild.** Es wird dauerhaft eine Regel für alle Chiphersteller gesetzt. Die Gefahr ist Marktmacht: Bei nur drei Anbietern, von denen einer 50 % verkauft, können Exklusivverträge Kunden binden und Konkurrenten ausschließen.\n- **Schulen: Prozesspolitik, passt zum keynesianischen Leitbild.** Der Staat schafft befristet zusätzliche Nachfrage. Die Gefahr ist, dass allgemein gespart wird, Aufträge fehlen und die Arbeitslosigkeit weiter steigt.\n\n**Einwand des Abgeordneten:** Er überzeugt nicht, denn dass der Staat Miteigentümer *bleibt*, macht aus der Rettung eines einzelnen Unternehmens noch keine dauerhafte Spielregel für alle.\n\n**B. Die Modellrechnung**\n\n- Mit Beteiligung: 3 600 + 2 600 = 6 200\n- Ohne Beteiligung: 0 + 4 700 = 4 700\n- Unterschied: 6 200 − 4 700 = **1 500 Stellen**\n- Probe: Halvo +3 600, Tarn und Ostrik −2 100, zusammen +1 500.\n\nMögliche Ursache in zwei Schritten:\n1. Schließt Halvo, suchen seine Kunden neue Lieferanten. Weil nichts eingeführt wird, bleiben nur Tarn und Ostrik.\n2. Diese bekommen mehr Aufträge, bauen mit ihren Rücklagen die Produktion aus und stellen mehr Leute ein.\n\n**Behauptung der Ministerin:** Sie ist falsch. Sie zählt nur die 3 600 Stellen bei Halvo und lässt weg, dass es bei den anderen 2 100 weniger sind. Nach der Rechnung sind es nur 1 500 mehr, und auch das ist eine Modellrechnung ohne die beiden anderen Vorhaben.\n\n**C. Der Intel-Kauf**\n\n**Ordoliberal: kritisch.** Der Staat ist dann Miteigentümer eines Anbieters und macht zugleich die Regeln. Er könnte Intel bei Aufträgen, Fördergeld oder Vorschriften bevorzugen, weil er am Wert der Aktien mitverdient. Konkurrenten und neue Anbieter hätten dann schlechtere Chancen, auch wenn sie bessere Chips anbieten.\n\n**Keynesianisch: sinnvoll nur unter einer Bedingung.** In den USA müsste Nachfrage fehlen, und Intel müsste das Geld für *zusätzliche* Investitionen im Inland nutzen, die es sonst nicht gäbe. Dann bekämen Baufirmen und Maschinenhersteller Aufträge, deren Beschäftigte hätten Einkommen und würden wieder mehr ausgeben. Wird das Geld nur zum Schuldenbezahlen oder als Reserve genutzt, wirkt das kaum.\n\n**Fehlende Angabe:** die Kapazitätsauslastung der US-Industrie im August 2025 im Vergleich zu normalen Jahren (ergänzend die Arbeitslosenquote).\n\n**D. Mein Urteil**\n\nIch halte den Kauf nach den Angaben im Text **eher nicht für vertretbar**. Der Schutz des Wettbewerbs wiegt für mich schwerer, weil der Text nicht zeigt, dass Nachfrage fehlt, die Beteiligung aber nur einem Unternehmen hilft.\n\n- **Seite Wettbewerb:** Konkurrenten könnten Aufträge verlieren und deshalb Stellen abbauen. Kunden hätten auf Dauer vielleicht weniger Auswahl und höhere Preise. Die Steuerzahler tragen außerdem den Verlust, falls die Aktien fallen.\n- **Seite Stützung:** Ohne den Kauf könnten Beschäftigte bei Intel, Zulieferer und die Standortregionen Aufträge und Einkommen verlieren, und die heimische Chipfertigung würde vielleicht schwächer. Der Staat verpasst auch einen möglichen Gewinn.\n\n**Anders würde ich entscheiden,** wenn die Fabriken deutlich unterausgelastet wären, Intel ohne das Geld seine Investitionen streichen müsste, das Geld an zusätzliche Investitionen im Inland gebunden wäre und der Staat die Anteile nach einer festen Frist wieder verkaufen müsste.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (nötig waren 10). Die Prüfungsaufgabe ist aus meiner Sicht erreicht und gespeichert.\n\n| Teil | Punkte | Was trägt |\n|---|---|---|\n| **A** Vorhaben einordnen | 3 / 3 | Alle drei nach ihrem Zweck eingeordnet, beide Leitbilder mit der jeweiligen Gefahr begründet, Einwand zum Eigentum klar zurückgewiesen |\n| **B** Arbeitsplätze | 3 / 3 | 1 500 Stellen richtig berechnet, Ursache in zwei Schritten erklärt, Fehler der Ministerin benannt |\n| **C** Intel aus zwei Sichten | 3 / 3 | Mögliche Wettbewerbsfolge, Nachfragelücke als Bedingung mit Wirkungsweg, passende fehlende Angabe |\n| **D** Eigenes Urteil | 3 / 3 | Abwägung begründet, Folgen auf beiden Seiten, Bedingung für ein anderes Urteil |\n\n**Vergleich mit der Musterlösung**\n\n- **B:** Sie betont, dass die Tabelle nur Beschäftigtenzahlen zeigt. Ob Halvos Kunden wirklich zu Tarn und Ostrik wechseln, bleibt offen. Du hast das richtig als „mögliche Ursache“ formuliert, in Schritt 2 aber etwas bestimmter geschrieben („bekommen mehr Aufträge“).\n- **C:** Ein Wettbewerbsvorteil könnte etwa darin liegen, dass Intel neue Fabriken leichter finanzieren kann als die Konkurrenz. Das ergänzt deinen Punkt zur Bevorzugung durch den Staat. Ob es tatsächlich Nachteile gab, sagt der Text nicht.\n- **D:** Die Musterlösung lässt Ja und Nein gelten. Noch stärker wäre dein Text mit einem ausdrücklichen Vergleich, etwa: „Der Nachteil für Konkurrenten wiegt schwerer als die Stützung bei Intel, weil er dauern kann, während der Nachfrageeffekt nicht belegt ist.“\n\nAls Nächstes käme **„Unternehmensziele aus Sicht verschiedener Interessengruppen untersuchen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "dfad18af-196d-5095-8a57-64252d26991a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "dfad18af-196d-5095-8a57-64252d26991a",
+      "expectedStateVersion": 29,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "dfad18af-196d-5095-8a57-64252d26991a",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b215bd82-2b6b-5b00-8a0b-85c7ff249bc2",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18,
+    "learner": 19.1
+   }
+  }
+ ]
+}

@@ -1,0 +1,1059 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "6d3ac021-28a1-5272-8653-f7d8eb2097eb",
+ "label": "what-a-currency-area-needs",
+ "title": "Was ein Währungsraum braucht",
+ "taskId": "057b8984-9189-5af9-965b-ae1f5028d06a",
+ "contentSha256": "sha256:dc088d2d8714cc35dc8e646d3e8dd9035e5d0061ff6b0276b6a0ccfdb6894d9a",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "common-rules-despite-mistrust",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 216,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/manual/walk-manual-transcript-216.json",
+   "finalSha256": "sha256:534e017523b041d3995198eb533574cea9d50e12b6ec4ffbd3d612a44fcf60ac",
+   "sha256": "sha256:43411c6b20e67120ae139f6e7681421c0262d7488b4db6c82990a5f60815153c",
+   "bytes": 915301,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 51,
+   "firstGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 50
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+     "completed": true,
+     "turn": 54,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+     "completed": true,
+     "turn": 60,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 56,
+   "conversation": 11,
+   "stoppedAtGoalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 57,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "057b8984-9189-5af9-965b-ae1f5028d06a",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a17c69cfe3c6bfc7a0fef23689d2d022cd18f94dd5734bf3ae6c963a440c2574",
+    "rubricRevision": "sha256:d8f1956a993c9a7f52f3349b476a2ca49caa9d15b53f398e0b23a60debfc4cd8",
+    "fingerprint": "sha256:cc53e35a57915d1bda31ac09ab10148a5fffa31500e1afa92728d00c630bd287",
+    "passedAt": "2026-12-28T22:42:38.868102Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 62,
+   "taskCoverage": 1,
+   "handedInTurn": 63,
+   "evaluatedInTurn": 63,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 63,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 63,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:a17c69cfe3c6bfc7a0fef23689d2d022cd18f94dd5734bf3ae6c963a440c2574",
+    "rubricRevision": "sha256:d8f1956a993c9a7f52f3349b476a2ca49caa9d15b53f398e0b23a60debfc4cd8",
+    "fingerprint": "sha256:cc53e35a57915d1bda31ac09ab10148a5fffa31500e1afa92728d00c630bd287",
+    "passedAt": "2026-12-28T22:42:38.868102Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+   "toTitle": "Die EU als Antwort auf die Globalisierung beurteilen",
+   "to": {
+    "block": "europe-and-global-competition",
+    "unitId": "f84a9320-e430-535e-ad53-777d07a352c6"
+   },
+   "turn": 64,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 50,
+   "goalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 55,
+   "goalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 62,
+   "goalId": "057b8984-9189-5af9-965b-ae1f5028d06a",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 19,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 64,
+   "goalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 18,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:39:17.680Z",
+   "endedAt": "2026-12-28T22:40:34.849Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:40:35.875Z",
+   "endedAt": "2026-12-28T22:42:57.447Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8": "Die Theorie optimaler Währungsräume anwenden",
+  "b4a82d8d-6311-5575-b222-cbaf6ea90d32": "Finanzielle Ausgleichsmodelle im Euroraum beurteilen",
+  "057b8984-9189-5af9-965b-ae1f5028d06a": "Ein Währungsraum unter Druck",
+  "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c": "Die EU als Antwort auf die Globalisierung beurteilen",
+  "575c08d4-204f-5f78-8f2f-1994db6f19ee": "Handelsmuster mit der Faktorproportionentheorie erklären",
+  "mem_de_gym_economics_international_development": "Lernkarten - Weltwirtschaft, Europa und Entwicklung"
+ },
+ "cost": {
+  "coachUsd": 0.796,
+  "learnerUsd": 0.1524,
+  "totalUsd": 0.9484
+ },
+ "startedAt": "2026-12-28T22:39:17.680Z",
+ "finishedAt": "2026-12-28T22:42:57.447Z",
+ "transcript": [
+  {
+   "index": 50,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Theorie optimaler Währungsräume anwenden\n\nZuerst ein Fall: Das erfundene Euroland **Soleda** lebt vom Tourismus. Plötzlich bleiben viele Gäste weg, und 100 000 Menschen verlieren ihre Arbeit. In den anderen Euroländern läuft es gut, deshalb senkt die Europäische Zentralbank den Leitzins nicht. Eine eigene Währung, die abwerten könnte, hat Soleda auch nicht.\n\nSo ein plötzliches Ereignis, das die Länder unterschiedlich trifft, heißt **asymmetrischer Schock**. Die Theorie optimaler Währungsräume fragt, unter welchen Bedingungen sich eine gemeinsame Währung trotzdem lohnt.\n\n**Was meinst du: Was könnte die Krise in Soleda abfedern, wenn Zinssenkung und Abwertung wegfallen?** Nenne, was dir einfällt, und erkläre bei einer Idee, wie sie den Arbeitslosen hilft.\n\nEine erste Vermutung reicht. Wenn dir das Thema neu ist, erkläre ich dir zuerst die Bedingungen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+      "expectedStateVersion": 39,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 40
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Die Theorie optimaler Währungsräume anwenden**\n\nDu lernst, wann sich eine gemeinsame Währung für mehrere Länder lohnt, und beurteilst anhand von Daten, wie gut der Euroraum diese Bedingungen erfüllt.\n\n**Ein erfundener Fall:** Das Euroland Soleda lebt vom Tourismus. Plötzlich bleiben die Gäste weg, und 100 000 Menschen verlieren ihre Arbeit. Den anderen Euroländern geht es gut, deshalb senkt die Zentralbank den Leitzins nicht. Eine eigene Währung, die abwerten könnte, hat Soleda nicht.\n\nEine solche Krise, die die Länder eines Währungsraums unterschiedlich trifft, heißt **asymmetrischer Schock**.\n\n**Deine erste Idee:** Was könnte die Krise in Soleda trotzdem abfedern? Nenne ein oder zwei Möglichkeiten und erkläre kurz, wie sie wirken würden. Raten ist völlig in Ordnung.\n\nWenn dir das Thema noch neu ist, erkläre ich dir die Bedingungen auch zuerst. Falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 40,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Eine Idee wäre, dass Arbeitslose aus Soleda in andere Euroländer ziehen, wo es Jobs gibt. Dadurch sinkt die Arbeitslosigkeit in Soleda, und anderswo werden freie Stellen besetzt.\n\nAußerdem könnten die anderen Länder oder die EU Geld nach Soleda überweisen, z. B. für Arbeitslosengeld. Dann bricht die Nachfrage dort nicht so stark ein.",
+   "coach": [
+    "**Beides stimmt, und du hast jeweils die Wirkung erklärt:**\n\n- **Mobile Arbeitskräfte:** Wer wegzieht und anderswo Arbeit findet, entlastet Soledas Arbeitsmarkt und besetzt dort freie Stellen.\n- **Finanzieller Ausgleich:** Überweisungen ersetzen einen Teil der verlorenen Einkommen, sodass die Nachfrage weniger stark einbricht.\n\nNeben diesen beiden gibt es noch weitere Bedingungen. Probier in einem neuen Fall aus, wie weit du damit kommst.\n\n### Soll Morvia den Taler einführen?\n\nDas Modellland Morvia überlegt, der Taler-Union beizutreten. Das ist eine Währungsunion mit einem Leitzins für alle. Alle Angaben sind Modelldaten.\n\n- Morvia verkauft im Jahr Waren für 50 Milliarden Taler ins Ausland, davon für 30 Milliarden Taler in die Union.\n- Morvia lebt vom Holz, die Union lebt vom Maschinenbau.\n- In der letzten Holzkrise verloren in Morvia 40 000 Menschen ihre Arbeit. Von ihnen zogen 2 000 in die Union.\n- Die Löhne in Morvia sind durch lange Verträge festgelegt. In der Krise sanken sie nicht.\n\n**a)** Berechne, wie viel Prozent der Auslandsverkäufe in die Union gehen und wie viel Prozent der Betroffenen in die Union zogen. Ordne jede der vier Angaben einer Bedingung des optimalen Währungsraums zu.\n\n**b)** Angenommen, Löhne und Preise in Morvia wären beweglich. Erkläre mit einer Wirkungskette, wie das in einer Holzkrise helfen könnte. Nenne auch eine Nebenfolge.\n\n**c)** Jetzt rückwärts: Morvia ist seit zehn Jahren in der Union. Wieder bricht der Verkauf von Holz ein. Diesmal passt der gesenkte Leitzins der Union gut zu Morvia. Erschließe, was sich seit der letzten Krise geändert haben kann, und nenne die Bedingung.\n\n**d)** Ein Minister sagt vor dem Beitritt: „Die meisten unserer Auslandsverkäufe gehen in die Union. Also ist Morvia bereit für den Taler.“ Finde den Denkfehler und urteile selbst, wie weit Morvia die Bedingungen erfüllt.\n\nDu kannst alles auf einmal oder Schritt für Schritt lösen. Wenn du hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.2,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Anteil in die Union: 30 Mrd. / 50 Mrd. = 0,6 = **60 %**\n- Anteil der Weggezogenen: 2 000 / 40 000 = 0,05 = **5 %** (Probe: 5 % von 40 000 sind 2 000)\n\nZuordnung:\n- 60 % der Verkäufe in die Union: **Handelsverflechtung**. Sie ist hoch, also lohnt sich eine gemeinsame Währung eher, weil Wechselkursrisiko und Umtauschkosten wegfallen.\n- Holz gegenüber Maschinenbau: **ähnliche Wirtschaftsstruktur**. Die ist nicht erfüllt, also drohen asymmetrische Schocks.\n- Nur 5 % ziehen weg: **Mobilität der Arbeitskräfte**, hier gering.\n- Lange Lohnverträge: **Flexibilität von Löhnen und Preisen**, hier nicht gegeben.\n\n**b)** Holzkrise → weniger Nachfrage nach Holz → Löhne sinken → Produktionskosten sinken → Preise sinken → Morvias Waren werden im Ausland günstiger → es wird wieder mehr verkauft → weniger Arbeitslose.\n\nNebenfolge: Mit niedrigeren Löhnen können die Leute weniger kaufen, die Nachfrage im Inland sinkt also. Außerdem werden Kredite schwerer zurückzuzahlen, weil die Schulden gleich hoch bleiben.\n\n**c)** Wenn der gesenkte Leitzins gut zu Morvia passt, geht es wohl auch der restlichen Union schlecht. Der Schock ist dann nicht mehr asymmetrisch. Vielleicht sind sich die Wirtschaften ähnlicher geworden, z. B. weil Morvia jetzt auch Maschinen baut oder die Union stärker am Holz hängt. Das wäre die Bedingung **ähnliche bzw. breit gemischte Wirtschaftsstruktur**. Sicher ist das aber nicht, die Union könnte auch zufällig gleichzeitig aus einem anderen Grund in einer Krise sein.\n\n**d)** Der Denkfehler ist, dass der Minister von einer erfüllten Bedingung auf alle schließt. Viel Handel zeigt, dass der Nutzen des Talers groß sein kann, aber nicht, dass Morvia eine Krise ohne eigenen Zins und Wechselkurs verkraftet.\n\nMein Urteil: Morvia ist **noch nicht bereit**. Erfüllt ist nur die Handelsverflechtung. Struktur, Mobilität und Lohnflexibilität sprechen dagegen. Über einen finanziellen Ausgleich in der Union steht nichts da. Gäbe es einen, sähe das Urteil vielleicht günstiger aus.",
+   "coach": [
+    "**Das ist sehr gut gelöst.** Rechnungen und Zuordnungen stimmen, und dein Urteil unterscheidet klar zwischen dem Nutzen des Talers und der Fähigkeit, eine Krise zu verkraften.\n\n- Bei **b)** hängt die Kette an zwei Annahmen: Die Firmen geben die niedrigeren Kosten als niedrigere Preise weiter, und die Kundschaft kauft dann tatsächlich mehr.\n- Bei **c)** ist dein Vorbehalt richtig: Ein passender Leitzins allein beweist noch nicht, dass sich die Wirtschaftsstrukturen angeglichen haben.\n\nJetzt fehlt noch der Schritt vom Modellland zur Wirklichkeit.\n\n### Wie weit erfüllt der Euroraum die Bedingungen?\n\nAuch die US-Bundesstaaten teilen eine Währung, deshalb dienen sie hier als Vergleich.\n\n| Schätzung oder Messgröße | Europa | USA |\n|---|---|---|\n| Nettofortzug (Fortzüge minus Zuzüge) bei einem Beschäftigungsrückgang um 10 %, Anteil der Menschen im Erwerbsalter (2007 bis 2016) | rund 2 % (Euroraum) | rund 8 % |\n| Warenhandel innerhalb des Gebiets, Anteil am BIP (2023) | rund 25 % (ganze EU) | rund 35 % |\n\n*Quellen: OECD-Wirtschaftsbericht zum Euroraum 2021 (Arbeitsmobilität) und Danmarks Nationalbank, „Fewer barriers in the EU Single Market could increase Danish welfare“, Abbildung 3.*\n\n**Deine Aufgabe:**\n1. Beurteile anhand der Daten, wie weit der Euroraum die beiden Bedingungen erfüllt.\n2. Wie belastbar ist dein Urteil? Was zeigen diese Zahlen nicht?\n3. Was müsstest du noch wissen, um insgesamt zu entscheiden, ob der Euroraum ein optimaler Währungsraum ist?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 10.8
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Beurteilung**\n\n- **Mobilität:** 8 % / 2 % = 4. In den USA ziehen bei einem solchen Einbruch also netto etwa viermal so viele Menschen weg wie im Euroraum. Die Bedingung ist im Euroraum **nur schwach erfüllt**. Wegzug federt eine Krise wenig ab, die meisten Betroffenen bleiben.\n- **Handel:** 25 % gegenüber 35 %, das sind 10 Prozentpunkte weniger. 25 / 35 ≈ 0,71, Europa erreicht also rund 70 % des US-Werts. Die Bedingung ist **teilweise bis ziemlich gut erfüllt**: Der Handel untereinander ist bedeutend, aber weniger eng als in den USA.\n\n**2. Wie belastbar ist das?**\n\nDie Richtung halte ich für glaubwürdig, das genaue Ausmaß weniger.\n\n- Der Handelswert gilt für die **ganze EU**, nicht für den Euroraum.\n- Er zählt nur **Waren**, keine Dienstleistungen. Für ein Tourismusland wie Soleda fehlt damit Wichtiges.\n- Die Mobilitätsdaten stammen von **2007 bis 2016**, also aus der Zeit der Finanz- und Eurokrise. Heute kann es anders sein. Außerdem sind es Schätzungen.\n- Die USA sind nur ein Vergleich und kein Maßstab dafür, ab wann etwas „genug“ ist. Die Tabelle nennt keine Schwelle.\n- Die Zahlen sind Durchschnitte. Einzelne Euroländer können stark davon abweichen.\n\n**3. Was müsste ich noch wissen?**\n\n- Sind **Löhne und Preise** im Euroraum beweglich, sinken sie also in Krisen?\n- Wie viel **finanziellen Ausgleich** gibt es zwischen den Ländern, verglichen mit den USA?\n- Wie ähnlich und breit gemischt sind die **Wirtschaftsstrukturen**, und wie oft treffen Schocks die Länder unterschiedlich?\n- Vielleicht auch, ob **Kredite und Kapital** über Ländergrenzen fließen und so Verluste verteilen.\n\nInsgesamt würde ich aus diesen zwei Zahlen nur sagen: Bei der Mobilität hat der Euroraum eine deutliche Schwäche. Ob er insgesamt ein optimaler Währungsraum ist, kann ich damit noch nicht entscheiden. Dafür müsste man auch den Nutzen der gemeinsamen Währung gegen den Verlust des eigenen Zinses und Wechselkurses abwägen.",
+   "coach": [
+    "**Sehr gut, dieses Lernziel hast du erreicht, und es ist gespeichert.**\n\n- **Bedingungen erklärt:** Bei Soleda und Morvia hast du gezeigt, wie Mobilität, Ausgleich, Lohnflexibilität, Wirtschaftsstruktur und Handel wirken.\n- **Euroraum anhand von Daten beurteilt:** Du hast die Werte mit den USA verglichen und die Grenzen klar benannt, etwa EU statt Euroraum, nur Waren, alter Zeitraum und keine Schwelle.\n\nEine kleine Ergänzung: „Nur schwach erfüllt“ heißt hier schwach **im Vergleich mit den USA**. Die Mobilität hat bei der Anpassung durchaus geholfen, nur eben weniger.\n\nAls Nächstes passt **„Finanzielle Ausgleichsmodelle im Euroraum beurteilen“**. Das knüpft direkt an deine Idee mit den Überweisungen nach Soleda an.\n\nIst es für dich in Ordnung, damit weiterzumachen, oder möchtest du noch bei Fragen zum Währungsraum bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+      "expectedStateVersion": 40,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "44cfa33e-af3c-5ef8-8e1d-cf410b5bb8a8",
+      "savedMastery": 1,
+      "stateVersion": 41,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Finanzielle Ausgleichsmodelle im Euroraum beurteilen**\n\nDeine Idee mit den Überweisungen wird jetzt konkret: **Wie** soll man helfen, und wer bezahlt das am Ende?\n\n**Zurück nach Soleda:** Die Krise dauert an. Der Staat nimmt weniger Steuern ein und zahlt mehr Arbeitslosengeld, ihm fehlen 6 Milliarden Euro. Ohne Hilfe würde er Bauaufträge über die gesamten 6 Milliarden streichen. Helfen sollen Norava und Westan, zwei gleich große erfundene Euroländer.\n\n- **Modell Topf:** In jeder Modellrunde zahlt jedes der drei Länder zuerst 2 Milliarden Euro ein. Dann bricht in genau einem Land die Beschäftigung ein, und es bekommt sofort 6 Milliarden. Es muss nichts zurückzahlen.\n- **Modell Kredit:** Soleda leiht sich 4 Milliarden Euro und zahlt sie nach fünf Jahren zurück, dazu jedes Jahr 2 % Zinsen auf diesen Betrag. Dafür gelten Auflagen: Soleda muss sofort andere Ausgaben um 2 Milliarden kürzen.\n\n**Probier eine erste Einschätzung:**\n1. Wie wirken die beiden Modelle jetzt in der Krise?\n2. Was zahlt Soleda jeweils, und was zahlen die anderen?\n3. Wie könnte sich ein Land verhalten, das diese Regeln schon vor der nächsten Krise kennt?\n\nEin paar Stichworte genügen. Wenn du lieber zuerst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+      "expectedStateVersion": 41,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 42
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 1.5
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Wenn du weiterlernen möchtest, starte einfach auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Bis bald und eine schöne Zeit!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Finanzielle Ausgleichsmodelle im Euroraum beurteilen**\n\nEs geht darum, was Euroländer füreinander tun sollen, wenn eines in eine Krise gerät.\n\n**Der Fall** (alle Länder erfunden)\n\nNorava, Westan und Soleda sind gleich große Euroländer. Soleda steckt in der Krise: Der Staat nimmt weniger Steuern ein und zahlt mehr Arbeitslosengeld. Ihm fehlen 6 Milliarden Euro. Ohne Hilfe würde er Bauaufträge über die ganzen 6 Milliarden streichen.\n\n| | **Modell Topf** | **Modell Kredit** |\n|---|---|---|\n| **Ablauf** | In jeder Runde zahlt jedes der drei Länder vorab 2 Milliarden ein. Dann bricht in genau einem Land die Beschäftigung ein. | Soleda leiht sich 4 Milliarden. |\n| **Hilfe** | Das betroffene Land bekommt sofort 6 Milliarden. | 4 Milliarden als Kredit |\n| **Bedingungen** | keine Rückzahlung | Rückzahlung nach fünf Jahren, dazu jährlich 2 % Zinsen. Soleda muss sofort andere Ausgaben um 2 Milliarden kürzen. |\n\nAm Ende sollst du beide Modelle nach drei Gesichtspunkten beurteilen können: **Wirkung in der Krise, Anreize und Verteilung der Kosten**.\n\n**Dein erster Eindruck:** Welches Modell würdest du wählen, und warum? Eine vorläufige Vermutung reicht.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst am Beispiel. Falls du schon daran gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.4
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde spontan das Modell Topf wählen, weil Soleda sofort die vollen 6 Milliarden bekommt und keine Bauaufträge streichen muss. Allerdings könnte das dazu verleiten, weniger vorzusorgen, weil ja die anderen mitzahlen.",
+   "coach": [
+    "Das ist ein guter Start, du hast zwei der drei Gesichtspunkte angesprochen:\n\n- **Wirkung in der Krise:** Der Topf hilft sofort, und die Bauaufträge können bleiben. So behalten die Baufirmen Aufträge und die Beschäftigten ihr Einkommen.\n- **Anreize:** Wenn andere den Schaden mittragen, sorgt man vielleicht weniger vor. Das nennt man **Moral Hazard**.\n\nOffen sind noch der Kredit und die Frage, wer am Ende bezahlt. Rechne dafür selbst nach:\n\n1. **Topf:** Wie viel gewinnt Soleda in dieser Runde *netto*, und wer trägt das?\n2. **Kredit:** Wie viel zahlt Soleda über die fünf Jahre insgesamt zurück? Und wie viel mehr kann es in der Krise ausgeben als ohne Hilfe, wenn man die verlangte Kürzung berücksichtigt?\n3. **Weitergedacht:** Der Topf läuft viele Runden. Was ändert sich für die Kostenverteilung, wenn es abwechselnd verschiedene Länder trifft oder immer nur Soleda?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Topf:** Soleda bekommt 6 Mrd., hat aber selbst 2 Mrd. eingezahlt: 6 − 2 = **4 Mrd. netto**. Diese 4 Mrd. tragen Norava und Westan mit je 2 Mrd.\n\n**2. Kredit:**\n- Zinsen: 2 % von 4 Mrd. = 0,08 Mrd. pro Jahr, über 5 Jahre 0,4 Mrd.\n- Insgesamt zahlt Soleda 4 + 0,4 = **4,4 Mrd.** zurück.\n- Ohne Hilfe fehlen bei den Ausgaben 6 Mrd. Mit Kredit muss Soleda nur um 2 Mrd. kürzen, kann also **4 Mrd. mehr** ausgeben als ohne Hilfe. Die Bauaufträge könnten bleiben, wenn die 2 Mrd. woanders gekürzt werden. Diese Kürzung bremst aber trotzdem die Nachfrage.\n\n**3. Viele Runden:**\n- **Abwechselnd:** Trifft es in drei Runden jedes Land einmal, zahlt jedes 3 × 2 = 6 Mrd. ein und bekommt einmal 6 Mrd. zurück. Netto ist das null, der Topf wirkt also wie eine Versicherung.\n- **Immer Soleda:** Nach drei Runden hat Soleda 18 Mrd. bekommen und 6 Mrd. eingezahlt, also 12 Mrd. Gewinn. Norava und Westan verlieren je 6 Mrd. Dann ist es keine Versicherung mehr, sondern ein dauerhafter Transfer.",
+   "coach": [
+    "Alles richtig gerechnet. Stark ist auch, dass du beim Kredit die bremsende Wirkung der Kürzung mitdenkst und Versicherung von dauerhaftem Transfer unterscheidest.\n\nJetzt fehlt noch dein Urteil, dafür ein neuer Fall:\n\nIn **Soleda** bricht der Tourismus ein, weil ein Erdbeben die Küste zerstört. In **Westan** fehlt ebenfalls viel Geld, aber weil die Regierung jahrelang riskante Großprojekte auf Pump finanziert hat, die nun scheitern. Beiden stehen nur Topf oder Kredit zur Wahl.\n\n1. Welches Modell würdest du **für jeden der beiden Fälle** wählen?\n2. Welche **Anreize** setzt der Kredit mit seinen Auflagen, im Guten wie im Problematischen?\n3. Beim Kredit zahlt Soleda alles selbst zurück. Tragen Norava und Westan dabei wirklich **gar nichts**?\n4. Welches **Kriterium** gibt für dich den Ausschlag, und was nimmst du dafür in Kauf?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.8,
+    "learner": 7
+   }
+  },
+  {
+   "index": 60,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Welches Modell für welchen Fall?**\n- **Soleda (Erdbeben): Topf.** Die Regierung hat den Schock nicht verursacht, ein Erdbeben lässt sich auch durch solide Politik nicht verhindern. Hier passt der Versicherungsgedanke: Die volle Hilfe kommt sofort, und Soleda muss nicht mitten in der Krise kürzen.\n- **Westan (riskante Projekte): Kredit.** Beim Topf würden die anderen für die riskanten Entscheidungen zahlen (netto 4 Mrd.). Beim Kredit trägt Westan die Folgen selbst.\n\n**2. Anreize beim Kredit mit Auflagen**\n- **Gut:** Weil man zurückzahlen und kürzen muss, lohnt es sich, vorzusorgen und nicht leichtsinnig Schulden zu machen.\n- **Problematisch:** Die Kürzung von 2 Mrd. verschärft die Krise und kann Leute treffen, die nichts dafür können. Außerdem könnte eine Regierung aus Angst vor den Auflagen zu spät um Hilfe bitten. Und die Schulden werden noch höher.\n\n**3. Tragen Norava und Westan gar nichts?**\nDoch, zumindest ein Risiko, falls sie die Kreditgeber sind: Wenn Soleda nicht zurückzahlen kann, verlieren sie Geld. Und wenn 2 % weniger sind als das, was Soleda am Markt zahlen müsste, ist das ein versteckter Vorteil auf ihre Kosten. Sie könnten das Geld ja auch anders verwenden. Andererseits nützt es ihnen vielleicht auch, wenn Soleda stabil bleibt und weiter bei ihnen einkauft.\n\n**4. Mein Kriterium**\nDen Ausschlag gibt für mich die **Ursache der Krise**: unverschuldeter Schock → Topf, selbst verursacht → Kredit mit Auflagen. Damit gewichte ich die Anreize bei Westan höher als die schnelle Wirkung. Ich nehme in Kauf, dass sich Westans Krise durch die Kürzung vertiefen kann und auch die Bevölkerung darunter leidet. Schwierig ist außerdem, dass man in echten Fällen oft nicht sauber trennen kann, was Pech und was eigene Schuld ist.",
+   "coach": [
+    "Das ist ein überzeugendes Urteil. **Das Lernziel „Finanzielle Ausgleichsmodelle im Euroraum beurteilen“ ist damit gemeistert und gespeichert.**\n\n- **Ursache und Modell:** Du trennst den unverschuldeten vom selbst verursachten Schock und begründest damit deine Wahl.\n- **Anreize und Kosten:** Du siehst beide Seiten der Auflagen und erkennst, dass auch die Geldgeber ein Risiko und möglicherweise versteckte Kosten tragen.\n- **Abwägung:** Du sagst offen, was deine Lösung kostet und wo das Kriterium an Grenzen stößt.\n\nEine Ergänzung zum Weiterdenken: Zwischen Topf und Kredit gibt es auch Mischformen. Bei einem **Selbstbehalt** ersetzt der Topf nur einen Teil des Schadens. So bleibt auch bei Versicherungsschutz ein Anreiz zur Vorsorge.\n\nAls Nächstes ist **1 Karteikarte** dieser Einheit fällig. Danach wäre die Abschlussaufgabe **„Ein Währungsraum unter Druck“** an der Reihe.\n\nMöchtest du mit der Karte weitermachen, oder hast du noch Fragen zu den Ausgleichsmodellen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b4a82d8d-6311-5575-b222-cbaf6ea90d32",
+      "savedMastery": 1,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 19
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.9,
+    "learner": 8.4
+   }
+  },
+  {
+   "index": 61,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Karte zu **„Was ein Währungsraum braucht“** steht in der Lernkarten-Ansicht bereit. Beantworte und bewerte sie dort.\n\nSchreib danach **„weiter“**, dann machen wir mit dem nächsten Schritt weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_international_development",
+      "practiceScopeId": "6d3ac021-28a1-5272-8653-f7d8eb2097eb",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 43,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 62,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Ein Währungsraum unter Druck**\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile selbstständig und gib sie **zusammen in einer Abgabe** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts.\n\n---\n\n## Material 1: Echte Daten zum Euroraum und zu den USA\n\n| Zeile | Merkmal | Euroraum | USA |\n|---|---|---|---|\n| 1 | Anteil eines Beschäftigungseinbruchs, den Nettofortzug im ersten Jahr auffing (1977 bis 2018) | 12 % (elf Euroländer) | 28 % (Bundesstaaten) |\n| 2 | Reallöhne in einer Region, deren Arbeitslosenquote relativ um 1 % höher ist (1994 bis 2001) | rund 0,14 % niedriger | kein vergleichbarer Wert |\n| 3 | Warenhandel zwischen den Ländern oder Bundesstaaten, Anteil am BIP | rund 15 % (zwölf Euroländer, 2010) | rund 35 % (2023) |\n\nDie gemeinsame Geldpolitik im Euroraum begann 1999. Nettofortzug bedeutet Fortzüge abzüglich Zuzüge. Der Reallohn zeigt, wie viel man für seinen Lohn kaufen kann. „Relativ um 1 % höher“ heißt zum Beispiel: Die Quote beträgt 10,1 % statt 10 %.\n\nQuellen sind der OECD-Wirtschaftsbericht zum Euroraum 2021, Abschnitt zur Arbeitsmobilität, und die EZB-Studie *Real Wages and Local Unemployment in the Euro Area*, Tabelle 4. Die Handelszahlen stammen aus dem EZB-Beitrag zum Warenhandel des Euroraums vom März 2012, Fußnoten 1 und 3, und aus *Fewer barriers in the EU Single Market could increase Danish welfare* von Danmarks Nationalbank, Abbildung 3.\n\nEin Gast sagt in einer Diskussion: „In den USA ist die Bedingung der Mobilität erfüllt, im Euroraum nicht. Also sind die USA ein optimaler Währungsraum, und der Euroraum ist keiner.“\n\n## Material 2: Zwei Krisen (Modelldaten)\n\nTavia und Kelmar gehören zu einer Währungsunion. In der Krise sank die Zahl der Menschen mit Arbeit zunächst in jedem Land um 100 000. Im Modell ändert sich die Zahl der Menschen, die in einem Land arbeiten oder Arbeit suchen, nur durch den angegebenen Fortzug. Die Tabelle vergleicht den Stand vier Jahre später mit der Zeit vor der Krise.\n\n| | Tavia | Kelmar |\n|---|---|---|\n| Menschen mit Arbeit im Land | −90 000 | −20 000 |\n| fortgezogene Arbeitslose | 70 000 | 5 000 |\n| Löhne | 0 % | −8 % |\n| ins Ausland verkaufte Menge | 0 % | +12 % |\n\nEine Zeitung schreibt: „In beiden Ländern gibt es ähnlich viele zusätzliche Arbeitslose. Also haben sich beide Volkswirtschaften gleich gut erholt.“\n\n## Material 3: Zwei Modelle für einen Ausgleich (Modelldaten)\n\nRovia, Dalmar und Penta haben eine gemeinsame Währung. Sie wollen eines von zwei Modellen dauerhaft einführen.\n\n- **Modell Kasse:** Alle Beschäftigten zahlen einen festen Teil ihres Lohns in eine gemeinsame Arbeitslosenkasse. Wer seine Stelle verliert, bekommt daraus ab dem nächsten Monat Geld, solange die Person arbeitslos ist, höchstens ein Jahr lang. Jedes Land entscheidet selbst, wie viel es aus eigenen Mitteln für Weiterbildung und Vermittlung von Arbeitslosen ausgibt.\n- **Modell Aufbaufonds:** Steigt die Arbeitslosigkeit in einem Land stark, nehmen die drei Länder gemeinsam einen Kredit auf. Das Land beantragt Geld für Projekte, zum Beispiel für neue Bahnstrecken. Die anderen Länder prüfen jedes Projekt. Im Durchschnitt fließt das erste Geld nach 18 Monaten. Den Kredit zahlen später alle drei zurück: Rovia 50 %, Dalmar 30 % und Penta 20 %.\n\nDie Kasse wurde zehn Jahre lang erprobt. Alle Beträge stehen in Milliarden Euro.\n\n| Land | Beiträge Jahr 1 bis 5 | Auszahlungen Jahr 1 bis 5 | Beiträge Jahr 6 bis 10 | Auszahlungen Jahr 6 bis 10 |\n|---|---|---|---|---|\n| Rovia | 15 | 17 | 15 | 8 |\n| Dalmar | 10 | 4 | 10 | 13 |\n| Penta | 5 | 9 | 5 | 9 |\n\n---\n\n## Aufgaben\n\n**A.** Berechne aus Zeile 1 für beide Wirtschaftsräume, welcher Anteil des Einbruchs im ersten Jahr nicht durch Nettofortzug aufgefangen wurde. Beurteile damit die Aussage des Gastes. Urteile dann selbst, wie weit der Euroraum die Bedingungen eines optimalen Währungsraums erfüllt, und stütze dich dabei auf zwei Zeilen der Tabelle. Erkläre außerdem an einer Zeile, welche Grenze die Daten für dein Urteil haben.\n\n**B.** Berechne für Tavia und Kelmar, wie viele Menschen im jeweiligen Land vier Jahre später mehr arbeitslos sind als vor der Krise. Erschließe aus der Tabelle, welche Bedingung eines optimalen Währungsraums die Krise in welchem Land am ehesten abgefedert hat. Erkläre für jedes Land mit einer kurzen Wirkungskette, wie die Bedingung geholfen haben kann. Beurteile danach den Schluss der Zeitung.\n\n**C.** Berechne für jedes Land und für beide Zeiträume den Saldo der Kasse, also Auszahlungen minus Beiträge. Erkläre damit, bei welchen Ländern sich Geben und Nehmen abwechselten und bei welchem Land nicht. Schließe dann bei diesem Land von der Wirkung auf die Ursache: Nenne eine mögliche Ursache, die aus den Anreizen der Kasse folgt, und eine mögliche Ursache, die nichts mit diesen Anreizen zu tun hat. Beurteile damit, ob die Kasse für dieses Land sicher eine dauerhafte Umverteilung ist.\n\n**D.** Vergleiche Kasse und Aufbaufonds nach drei Kriterien: Wirkung in der Krise, Anreize und Verteilung der Kosten. Zeige für jedes Kriterium anhand von Material 3, wie sich die Modelle unterscheiden. Entscheide dich dann für ein Modell und begründe, welches Kriterium für dich am schwersten wiegt. Nenne zum Schluss einen Einwand gegen deine Entscheidung."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 19
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "057b8984-9189-5af9-965b-ae1f5028d06a",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 45
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "057b8984-9189-5af9-965b-ae1f5028d06a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "057b8984-9189-5af9-965b-ae1f5028d06a",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 22.3,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 63,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Mobilität und optimaler Währungsraum**\n\nNicht durch Nettofortzug aufgefangen wurden:\n- Euroraum: 100 % − 12 % = **88 %**\n- USA: 100 % − 28 % = **72 %**\n\n**Zum Gast:** Die Mobilität ist in den USA zwar mehr als doppelt so wirksam wie im Euroraum. Aber auch dort fängt der Fortzug im ersten Jahr den größten Teil nicht auf. „Erfüllt“ gegen „nicht erfüllt“ ist deshalb zu grob, es ist eher eine Frage des Grades. Außerdem ist Mobilität nur *eine* Bedingung. Aus ihr allein kann man nicht schließen, ob etwas ein optimaler Währungsraum ist.\n\n**Mein Urteil:** Der Euroraum erfüllt die Bedingungen nur teilweise und eher schwach.\n- Zeile 1: Die Mobilität federt wenig ab (12 %).\n- Zeile 2: Die Reallöhne reagieren kaum. Bei einer relativ um 1 % höheren Arbeitslosenquote sind sie nur rund 0,14 % niedriger.\n- Zeile 3 spricht zusätzlich dafür: Die Länder handeln weniger miteinander als die US-Bundesstaaten (15 % gegenüber 35 %). Ganz unbedeutend sind 15 % aber nicht.\n\n**Grenze der Daten:** Zeile 1 reicht von 1977 bis 2018, also zu einem großen Teil aus der Zeit vor der gemeinsamen Geldpolitik ab 1999. Als Durchschnitt zeigt sie nicht sicher, wie mobil die Menschen heute sind.\n\n**B. Zwei Krisen**\n\nZusätzliche Arbeitslose = verlorene Arbeitsplätze − fortgezogene Arbeitslose\n- Tavia: 90 000 − 70 000 = **20 000**\n- Kelmar: 20 000 − 5 000 = **15 000**\n\n**Tavia: Mobilität der Arbeitskräfte.** Arbeitslose ziehen in ein anderes Land der Union → sie finden dort Arbeit oder suchen dort → in Tavia sind weniger Menschen arbeitslos, und der Staat muss weniger Unterstützung zahlen.\n\n**Kelmar: Lohnflexibilität.** Die Löhne sinken um 8 % → die Produktion wird billiger, die Preise können sinken → ins Ausland wird 12 % mehr verkauft → es wird mehr produziert → von den 100 000 verlorenen Arbeitsplätzen sind 80 000 wieder ausgeglichen.\n\n**Zur Zeitung:** Der Schluss ist falsch. Die Arbeitslosenzahlen sind ähnlich, aber in Tavia fehlen noch 90 000 Beschäftigte, in Kelmar nur 20 000. Tavias Zahl sieht vor allem deshalb gut aus, weil Menschen weggezogen sind. Die Wirtschaft selbst hat sich kaum erholt (nur 10 000 Stellen wieder da, Verkäufe unverändert). Auch Kelmar hat einen Preis bezahlt: Niedrigere Löhne können die Kaufkraft senken.\n\n**C. Saldo der Kasse (Auszahlungen − Beiträge, in Mrd. €)**\n\n| Land | Jahr 1–5 | Jahr 6–10 | zusammen |\n|---|---|---|---|\n| Rovia | +2 | −7 | −5 |\n| Dalmar | −6 | +3 | −3 |\n| Penta | +4 | +4 | +8 |\n\nProbe: Jede Spalte ergibt zusammen null.\n\nBei **Rovia und Dalmar** wechseln Geben und Nehmen ab, das Vorzeichen dreht sich. **Penta** bekommt in beiden Zeiträumen mehr, als es einzahlt.\n\n- Mögliche Ursache aus den Anreizen: Penta gibt wenig für Weiterbildung und Vermittlung aus, weil es diese Kosten selbst trägt, die Kosten der Arbeitslosigkeit aber zum Teil die gemeinsame Kasse.\n- Mögliche Ursache ohne diese Anreize: Eine wichtige Branche in Penta schrumpft über viele Jahre, etwa weil sich die weltweite Nachfrage verändert hat.\n\n**Urteil:** Sicher ist eine dauerhafte Umverteilung nicht. In den zehn Jahren wurde umverteilt, aber zehn Jahre sind kurz, und die Tabelle zeigt nicht, warum Penta mehr bekommt oder ob das so bleibt.\n\n**D. Vergleich**\n\n| Kriterium | Kasse | Aufbaufonds |\n|---|---|---|\n| Wirkung in der Krise | Geld ab dem nächsten Monat, direkt an Arbeitslose, die weiter einkaufen können. Aber höchstens ein Jahr lang. | Erstes Geld im Schnitt nach 18 Monaten, also oft spät. Dafür bleiben Investitionen wie Bahnstrecken länger nützlich. |\n| Anreize | Gefahr von Moral Hazard: weniger eigene Ausgaben für Vermittlung und Weiterbildung. | Die anderen prüfen jedes Projekt, das bremst Verschwendung. Ein Land könnte aber auf gemeinsames Geld hoffen und weniger vorsorgen. |\n| Verteilung der Kosten | Beschäftigte zahlen laufend ein. Wer netto gewinnt, hängt von der Arbeitslosigkeit ab (Penta +8, Rovia −5, Dalmar −3). | Alle drei zahlen später nach festen Anteilen (50/30/20 %), egal wer das Geld bekommen hat. Bekäme Penta 10 Mrd., zahlte es davon ohne Zinsen nur 2 Mrd. zurück. |\n\n**Entscheidung: Kasse.** Am schwersten wiegt für mich die Wirkung in der Krise. Hilfe nach 18 Monaten kann zu spät kommen, wenn Einkommen und Nachfrage schon eingebrochen sind. Die Kasse hilft automatisch und ohne langen Antrag. Gegen die Fehlanreize würde ich zusätzlich verlangen, dass jedes Land einen Mindestbetrag für Vermittlung und Weiterbildung ausgibt. Das steht so nicht im Modell.\n\n**Einwand gegen meine Entscheidung:** Bei einer langen Strukturkrise endet das Geld nach einem Jahr, und die Kasse schafft keine neuen Arbeitsplätze. Außerdem könnten Beschäftigte in Rovia und Dalmar dauerhaft für Penta mitzahlen und das Modell irgendwann ablehnen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 12 von 12 Punkten, bestanden\n\nDie Prüfung **„Ein Währungsraum unter Druck“** ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Aufgabe | Punkte | Das hast du gezeigt |\n|---|---|---|\n| **A** | 3 / 3 | Restanteile 88 % und 72 % richtig. Du widerlegst das Entweder-oder des Gastes, urteilst abgestuft mit mehreren Zeilen und nennst eine Grenze (Daten auch aus der Zeit vor 1999). |\n| **B** | 3 / 3 | 20 000 und 15 000 richtig. Mobilität in Tavia und Lohnflexibilität in Kelmar sind mit Wirkungsketten erklärt, der Zeitungsschluss ist überzeugend widerlegt. |\n| **C** | 3 / 3 | Alle Salden stimmen, die Probe ist eine gute Idee. Du nennst beide Arten von Ursachen und lässt offen, ob die Umverteilung dauerhaft ist. |\n| **D** | 3 / 3 | Alle drei Kriterien verglichen, klar gewichtet und mit Einwand versehen. |\n\n## Im Vergleich mit der Musterlösung: noch etwas genauer\n\n- **A, Handel:** Schreib dazu, *warum* Handel zählt: Wer viel miteinander handelt, profitiert stärker davon, ohne Währungsumtausch zu zahlen. Außerdem stammen die 15 % und 35 % aus verschiedenen Jahren (2010 und 2023).\n- **B, Kelmar:** Die Tabelle belegt nicht, dass alle 80 000 wiedergewonnenen Stellen auf die Lohnsenkung zurückgehen. Vorsichtiger ist: Sie *kann einen Teil* erklären. Auch die Preise selbst stehen nicht in den Daten.\n- **C, Anreize:** Mach die Kette vollständig: weniger Vermittlung → spätere neue Stelle → längere Zahlungen aus der Kasse.\n- **D:** Die Musterlösung lässt beide Entscheidungen zu. Deine Idee mit dem Mindestbetrag für Vermittlung geht gezielt gegen die Schwäche der Kasse.\n\nAls Nächstes ist **„Die EU als Antwort auf die Globalisierung beurteilen“** vorgesehen.\n\nWollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "057b8984-9189-5af9-965b-ae1f5028d06a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "057b8984-9189-5af9-965b-ae1f5028d06a",
+      "expectedStateVersion": 45,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "057b8984-9189-5af9-965b-ae1f5028d06a",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 18
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 21.9,
+    "learner": 23.1
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Die EU als Antwort auf die Globalisierung beurteilen**\n\nJetzt führst du zusammen, was du schon kannst (Zölle, Regionalförderung, finanziellen Ausgleich), und fragst: Was kann ein Staat allein, und was sollte die EU gemeinsam regeln?\n\n**Der Fall** (erfunden)\n\nIn der Region Tilva im Euroland Sorland bauen 10 000 Menschen Wärmepumpen. Eine Pumpe aus Tilva kostet 5 000 Euro. Ein neuer Anbieter aus Land K außerhalb der EU verlangt nur 4 000 Euro. In Tilva sind 4 000 Arbeitsplätze in Gefahr.\n\nSorlands Regierung sagt: **„Wir schützen Tilva selbst und erheben einen eigenen Zoll auf Pumpen aus Land K.“**\n\n**Deine erste Einschätzung:** Kann Sorland das, und was könnte es allein oder gemeinsam mit den anderen EU-Staaten tun, um Tilva zu helfen? Ein paar Stichpunkte genügen.\n\nWenn du lieber zuerst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "575c08d4-204f-5f78-8f2f-1994db6f19ee"
+       ],
+       "offered": 17
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "fe4f0181-8cc2-5ddf-9e92-d65fc81c676c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.3,
+    "learner": 1.8
+   }
+  }
+ ]
+}

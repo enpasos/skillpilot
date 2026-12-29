@@ -1,0 +1,882 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "1298406e-23e1-5d2f-8165-d35bddeca6d0",
+ "label": "how-strongly-buyers-respond",
+ "title": "Wie stark Käufer reagieren",
+ "taskId": "ab9e583f-0814-52e9-872a-e87c2b245d8b",
+ "contentSha256": "sha256:4d1f9727743f5bdcc333d82efd441302ec0b600e2b7b4270f85ce500940e2343",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "how-much-power-sellers-have",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 201,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/manual/walk-manual-transcript-201.json",
+   "finalSha256": "sha256:2d92402412b7431b7cc8c61812485cde87aa65ec9ca3891f00239494e0196d33",
+   "sha256": "sha256:40b362a07880f02f8fad78adb6297374f54fecf4c25329daa50664a236888cba",
+   "bytes": 747492,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 77,
+   "firstGoalId": "c3512617-8522-5751-8660-5241a6379790",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 76
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "c3512617-8522-5751-8660-5241a6379790",
+     "completed": true,
+     "turn": 82,
+     "conversation": 12,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 79,
+   "conversation": 11,
+   "stoppedAtGoalId": "c3512617-8522-5751-8660-5241a6379790",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 12,
+   "turn": 80,
+   "newLearningSession": true,
+   "resumedAtGoalId": "c3512617-8522-5751-8660-5241a6379790",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "ab9e583f-0814-52e9-872a-e87c2b245d8b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5ada6eb0eb110f0d6d10f5da00bcebf210d2f14d3d7bc3c0bc26521dfd941209",
+    "rubricRevision": "sha256:f9b8e32f8927e9fd323237c282738ddbc8fc840017daacde343e7dbc260e5878",
+    "fingerprint": "sha256:94ec839441a235cb136c21abbd9c0a3fbd57a20a715a5b347199c87256c289b5",
+    "passedAt": "2026-12-28T21:53:03.204028Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 84,
+   "taskCoverage": 0.915,
+   "handedInTurn": 85,
+   "evaluatedInTurn": 85,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 85,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 85,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:5ada6eb0eb110f0d6d10f5da00bcebf210d2f14d3d7bc3c0bc26521dfd941209",
+    "rubricRevision": "sha256:f9b8e32f8927e9fd323237c282738ddbc8fc840017daacde343e7dbc260e5878",
+    "fingerprint": "sha256:94ec839441a235cb136c21abbd9c0a3fbd57a20a715a5b347199c87256c289b5",
+    "passedAt": "2026-12-28T21:53:03.204028Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+   "toTitle": "Spielraum der Anbieter bei Preis und Absatz ableiten",
+   "to": {
+    "block": "how-much-power-sellers-have",
+    "unitId": "43c3a93b-6e1f-5624-a5b3-5f5c0b7687e0"
+   },
+   "turn": 86,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 76,
+   "goalId": "c3512617-8522-5751-8660-5241a6379790",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 84,
+   "goalId": "ab9e583f-0814-52e9-872a-e87c2b245d8b",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 86,
+   "goalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 11,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:50:59.831Z",
+   "endedAt": "2026-12-28T21:51:29.081Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 12,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:51:29.777Z",
+   "endedAt": "2026-12-28T21:53:24.068Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "c3512617-8522-5751-8660-5241a6379790": "Nachfragereaktionen mit der Preiselastizität erklären",
+  "ab9e583f-0814-52e9-872a-e87c2b245d8b": "Streichhölzer und Kinokarten werden teurer",
+  "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7": "Spielraum der Anbieter bei Preis und Absatz ableiten",
+  "0746be0f-e98c-5062-8e22-5571f8439d4b": "Lernkarten - Elastizitäten",
+  "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6": "Staatliche Preiseingriffe darstellen und beurteilen"
+ },
+ "cost": {
+  "coachUsd": 0.5574,
+  "learnerUsd": 0.081,
+  "totalUsd": 0.6384
+ },
+ "startedAt": "2026-12-28T21:50:59.831Z",
+ "finishedAt": "2026-12-28T21:53:24.068Z",
+ "transcript": [
+  {
+   "index": 76,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Nachfragereaktionen mit der Preiselastizität erklären**\n\nBeim Honig und bei den Sträußen wusstest du, *dass* bei höherem Preis weniger gekauft wird. Jetzt geht es darum, *wie stark* die Käufer reagieren.\n\nIn Modellstadt steigt der Benzinpreis dauerhaft von 2,00 € auf 2,20 € je Liter (erfundene Zahlen). Alle Autofahrer zusammen kaufen:\n\n| Zeitpunkt | Liter pro Monat |\n|---|---|\n| vorher | 500 000 |\n| im ersten Monat danach | 485 000 |\n| einige Jahre später | 460 000 |\n\n**Die Idee:** Liter und Euro lassen sich nicht direkt vergleichen. Deshalb vergleicht man **prozentuale Änderungen**, jeweils bezogen auf den alten Wert:\n\n$$E=\\frac{\\text{Änderung der Menge in \\%}}{\\text{Änderung des Preises in \\%}}$$\n\nIm ersten Monat ist das −3 % / +10 % = **−0,3**. Die Menge reagiert also schwächer als der Preis. Man nennt die Nachfrage dann **unelastisch**. Ist der Betrag größer als 1, heißt sie **elastisch**.\n\n**Deine Idee dazu:** Welchen Wert hat E einige Jahre später, und warum reagieren die Autofahrer dann wohl anders als im ersten Monat?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "c3512617-8522-5751-8660-5241a6379790",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 61
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3512617-8522-5751-8660-5241a6379790",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3512617-8522-5751-8660-5241a6379790",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 77,
+   "conversation": 11,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Nachfragereaktionen mit der Preiselastizität erklären\n\nEs geht darum, **wie stark** Käufer auf einen neuen Preis reagieren. Ein Beispiel mit erfundenen Zahlen:\n\nIn Modellstadt steigt der Benzinpreis dauerhaft von 2,00 € auf 2,20 € je Liter. Alle Autofahrer zusammen kaufen:\n\n| Zeitpunkt | Liter im Monat |\n|---|---|\n| vor der Erhöhung | 500.000 |\n| im ersten Monat danach | 485.000 |\n| einige Jahre später | 460.000 |\n\n**Deine erste Idee:**\n1. Um wie viel Prozent ist der Preis gestiegen, und um wie viel Prozent ist die Menge im ersten Monat gesunken?\n2. Warum könnte die Reaktion nach einigen Jahren stärker sein?\n\nProbier es einfach, auch wenn du unsicher bist. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst. Und falls du zu diesem Ziel schon etwas gelöst hast, sag mir kurz, was."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3512617-8522-5751-8660-5241a6379790",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3512617-8522-5751-8660-5241a6379790",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 78,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Preis: (2,20 € − 2,00 €) / 2,00 € = 0,20 / 2,00 = **+10 %**.\nMenge im ersten Monat: (485.000 − 500.000) / 500.000 = −15.000 / 500.000 = **−3 %**.\nProbe: 3 % von 500.000 sind 15.000, das passt.\n\n2. Ich vermute, die Leute können kurzfristig kaum ausweichen, weil sie mit dem Auto zur Arbeit müssen. Nach einigen Jahren können sie sich ein sparsameres Auto oder ein E-Auto kaufen, umziehen oder auf Bus und Bahn umsteigen, deshalb sinkt die Menge stärker (auf 460.000, also −8 %).",
+   "coach": [
+    "Beides stimmt. Deine Rechnung ist sauber, und deine Begründung trifft den Kern: **Ausweichen braucht Zeit.**\n\n**Der nächste Schritt** ist, beide Prozentwerte ins Verhältnis zu setzen. Das ergibt die **Preiselastizität der Nachfrage**:\n\nE = prozentuale Änderung der Menge / prozentuale Änderung des Preises\n\n- Das Vorzeichen zeigt die Richtung: Minus heißt, Preis und Menge bewegen sich entgegengesetzt.\n- Ist der Betrag **kleiner als 1**, ist die Nachfrage **unelastisch**: Die Menge reagiert prozentual schwächer als der Preis.\n- Ist er **größer als 1**, ist sie **elastisch**. Bei genau 1 ist sie einheitselastisch.\n\nE gilt unter der Annahme, dass sich sonst nichts ändert, zum Beispiel Einkommen oder andere Preise.\n\n**Jetzt bist du dran: Walnüsse auf zwei Märkten**\n\nDer erfundene Nusshof Amsel verkauft Walnüsse auf zwei Märkten. Bisher kostet das Kilo überall 5,00 €.\n\n- **Stadtmarkt:** Fünf andere Stände verkaufen die gleichen Walnüsse für 5,00 €. Der Nusshof verlangt an einem Markttag 5,50 €, die anderen ändern ihren Preis nicht. Seine Menge sinkt von 200 auf 150 Kilo.\n- **Inselmarkt:** Hier ist der Nusshof der einzige Stand mit Walnüssen. Bei 5,00 € verkauft er 100 Kilo je Markttag. Für die betrachteten Änderungen gegenüber diesem Preis gilt im Modell eine Preiselastizität der Nachfrage von −0,4.\n\nSonst ändert sich nichts.\n\n**a)** Berechne für den Nusshof die Preiselastizität der Nachfrage auf dem Stadtmarkt. Deute sie in einem Satz.\n\n**b)** Berechne, wie viele Kilo der Nusshof auf dem Inselmarkt bei 5,50 € verkauft. Welcher der beiden Preise bringt auf dem jeweiligen Markt mehr Umsatz? Begründe deine Empfehlung mit den Umsätzen, der Mengenreaktion und den Ausweichmöglichkeiten.\n\n**c)** Ein Mitarbeiter sagt: „−0,4 heißt: Kostet das Kilo einen Euro mehr, werden 0,4 Kilo weniger verkauft.“ Erkläre den Denkfehler. Rechne danach rückwärts: Auf dem Inselmarkt sinkt die Menge nur wegen des Preises von 100 auf 94 Kilo. Um wie viel Prozent ist der Preis gestiegen, wenn die Elastizität −0,4 beträgt?\n\n**d)** Auch das Angebot reagiert. Die Preiselastizität des Angebots setzt die prozentuale Änderung der angebotenen Menge zur prozentualen Preisänderung ins Verhältnis. In einer Modellregion steigt der Preis je Kilo dauerhaft von 5,00 auf 6,00 €. Die folgenden Angebotsmengen zeigen allein die Reaktion auf diesen Preis. Alle Höfe zusammen boten vorher 10.000 Kilo im Jahr an. Im Jahr der Preiserhöhung sind es 10.200 Kilo, zehn Jahre später 13.000 Kilo im Jahr. Berechne beide Elastizitäten. Erkläre, warum sie positiv sind und warum die erste so klein ist.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3512617-8522-5751-8660-5241a6379790",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 79,
+   "conversation": 11,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Das Lernziel ist noch nicht als gemeistert gespeichert.\n\nWenn du weitermachen willst, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3512617-8522-5751-8660-5241a6379790",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.8
+   }
+  },
+  {
+   "index": 80,
+   "conversation": 12,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Nachfragereaktionen mit der Preiselastizität erklären**\n\nDie Leitfrage ist: Wie stark kaufen Menschen weniger, wenn etwas teurer wird, und warum?\n\nEin Beispiel mit erfundenen Zahlen: In Modellstadt steigt der Benzinpreis dauerhaft von **2,00 € auf 2,20 € je Liter**. Alle Autofahrer zusammen kaufen:\n\n| Zeitpunkt | Liter pro Monat |\n|---|---|\n| vor der Preiserhöhung | 500 000 |\n| im ersten Monat danach | 485 000 |\n| einige Jahre später | 460 000 |\n\nSonst ändert sich nichts, auch Einkommen und andere Preise bleiben gleich.\n\n**Was meinst du:** Warum sparen die Leute nach einigen Jahren mehr Benzin als im ersten Monat? Und wenn du magst: Wie würdest du messen, wie stark sie reagieren? Liter und Euro lassen sich ja nicht direkt vergleichen.\n\nEine erste Vermutung reicht. Wenn dir die Preiselastizität noch neu ist, sag einfach „erklär mal“, dann zeige ich sie dir an diesem Beispiel. Falls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c3512617-8522-5751-8660-5241a6379790",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3512617-8522-5751-8660-5241a6379790",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11
+   }
+  },
+  {
+   "index": 81,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, im ersten Monat können die Leute kaum ausweichen, aber über Jahre kaufen sie sparsamere Autos, ziehen um oder steigen auf Bus und Rad um; messen würde ich das mit prozentualen Änderungen (Menge in % durch Preis in %). Erklär mir die Preiselastizität gern an dem Beispiel.",
+   "coach": [
+    "Deine Vermutung passt genau: Im ersten Monat haben die Leute noch dasselbe Auto und denselben Arbeitsweg. **Ausweichen braucht Zeit.** Auch deine Messidee mit den Prozenten stimmt.\n\n**Die Preiselastizität der Nachfrage**\n\n$$E=\\frac{\\text{Änderung der Menge in \\%}}{\\text{Änderung des Preises in \\%}}$$\n\nJede prozentuale Änderung bezieht sich auf den **alten** Wert. Der Preis steigt um $0{,}20/2{,}00 = 10\\,\\%$.\n\n| Zeitraum | Änderung der Menge | Elastizität |\n|---|---|---|\n| erster Monat | $-15\\,000/500\\,000=-3\\,\\%$ | $E=-3\\,\\%/10\\,\\%=-0{,}3$ |\n| nach einigen Jahren | $-40\\,000/500\\,000=-8\\,\\%$ | $E=-8\\,\\%/10\\,\\%=-0{,}8$ |\n\n**So liest du den Wert**\n- **Das Minus** zeigt: Preis und Menge entwickeln sich in entgegengesetzte Richtungen.\n- **Betrag unter 1 (unelastisch):** Die Menge reagiert prozentual schwächer als der Preis.\n- **Betrag über 1 (elastisch):** Die Menge reagiert prozentual stärker.\n- **Betrag genau 1 (einheitselastisch):** Beide ändern sich prozentual gleich stark.\n\nDie Nachfrage ist hier also auch nach Jahren noch unelastisch, aber weniger stark als am Anfang. Das gilt unter der Modellannahme, dass sich nur der Preis ändert.\n\n**Jetzt bist du dran: Walnüsse auf zwei Märkten**\n\nDer erfundene Nusshof Amsel verkauft Walnüsse auf zwei Märkten. Bisher kostet das Kilo überall 5,00 €.\n\n- **Stadtmarkt:** Fünf andere Stände verkaufen die gleichen Walnüsse für 5,00 €. Der Nusshof verlangt an einem Markttag 5,50 €, die anderen ändern ihren Preis nicht. Seine Menge sinkt von 200 auf 150 Kilo.\n- **Inselmarkt:** Hier ist der Nusshof der einzige Stand mit Walnüssen. Bei 5,00 € verkauft er 100 Kilo je Markttag. Für die betrachteten Änderungen gegenüber diesem Preis gilt im Modell eine Preiselastizität der Nachfrage von $-0{,}4$.\n\nSonst ändert sich nichts.\n\n**a)** Berechne für den Nusshof die Preiselastizität der Nachfrage auf dem Stadtmarkt. Deute sie in einem Satz.\n\n**b)** Berechne, wie viele Kilo der Nusshof auf dem Inselmarkt bei 5,50 € verkauft. Welcher der beiden Preise bringt auf dem jeweiligen Markt mehr Umsatz (Preis mal Menge)? Begründe deine Empfehlung mit den Umsätzen, der Mengenreaktion und den Ausweichmöglichkeiten.\n\n**c)** Ein Mitarbeiter sagt: „$-0{,}4$ heißt: Kostet das Kilo einen Euro mehr, werden 0,4 Kilo weniger verkauft.“ Erkläre den Denkfehler. Rechne danach rückwärts: Auf dem Inselmarkt sinkt die Menge nur wegen des Preises von 100 auf 94 Kilo. Um wie viel Prozent ist der Preis gestiegen, wenn die Elastizität $-0{,}4$ beträgt?\n\nSchreib deinen Rechenweg dazu. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c3512617-8522-5751-8660-5241a6379790",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 82,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Preis: 0,50 / 5,00 = +10 %. Menge: (150 − 200) / 200 = −50 / 200 = −25 %.\nE = −25 % / 10 % = **−2,5**, also elastisch.\nDeutung: Die Menge sinkt prozentual 2,5-mal so stark, wie der Preis steigt, weil die Kunden einfach zum Nachbarstand gehen können.\n\n**b)** Inselmarkt: Mengenänderung = −0,4 · 10 % = −4 %, also 100 · 0,96 = **96 kg**.\n\nUmsätze:\n- Stadtmarkt: 5,00 € · 200 = 1000 €, bei 5,50 € · 150 = 825 € (175 € weniger)\n- Inselmarkt: 5,00 € · 100 = 500 €, bei 5,50 € · 96 = 528 € (28 € mehr)\n\nMeine Empfehlung: Auf dem Stadtmarkt bei 5,00 € bleiben, weil dort viele Kunden zu den fünf anderen Ständen wechseln und der höhere Preis den Mengenverlust nicht ausgleicht. Auf dem Inselmarkt 5,50 € nehmen, weil es keinen anderen Walnussstand gibt und die Menge nur wenig sinkt. Das bezieht sich nur auf den Umsatz, die Kosten kennen wir ja nicht.\n\n**c)** Der Fehler: Die Elastizität vergleicht Prozente und nicht Euro und Kilo. −0,4 heißt: Steigt der Preis um 1 %, sinkt die Menge um etwa 0,4 %. Beim Inselmarkt wäre 1 € mehr ein Plus von 20 %, also −8 % Menge, das sind 8 kg und nicht 0,4 kg (wenn der Wert auch für so eine große Änderung noch gilt).\n\nRückwärts: Mengenänderung (94 − 100) / 100 = −6 %.\n−0,4 = −6 % / Preisänderung, also Preisänderung = −6 % / −0,4 = **+15 %** (das wären 5,75 €).\nProbe: 15 % · (−0,4) = −6 % ✓",
+   "coach": [
+    "**Alles richtig, und das ganz ohne Hilfe.** Nach meiner Einschätzung beherrschst du das Lernziel „Nachfragereaktionen mit der Preiselastizität erklären“, und es ist gespeichert.\n\n- **a)** $E=-2{,}5$ stimmt, und du hast den Wert mit dem Ausweichen zum Nachbarstand erklärt.\n- **b)** 96 Kilo und alle Umsätze stimmen. Deine Empfehlungen sind gut begründet, und du hast richtig eingeschränkt, dass Umsatz noch nichts über den Gewinn sagt.\n- **c)** Du hast Prozente sauber von Euro und Kilo getrennt und richtig auf $+15\\,\\%$ zurückgerechnet. Stark ist auch dein Vorbehalt, dass $-0{,}4$ bei einem so großen Preissprung nicht mehr gelten muss.\n\nJetzt ist 1 Lernkarte dieser Einheit fällig. Danach wäre als Nächstes die Prüfungsaufgabe „Streichhölzer und Kinokarten werden teurer“ dran.\n\n**Möchtest du mit der Lernkarte weitermachen, oder hast du vorher noch Fragen zur Elastizität?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c3512617-8522-5751-8660-5241a6379790",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c3512617-8522-5751-8660-5241a6379790",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ab9e583f-0814-52e9-872a-e87c2b245d8b"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 83,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine fällige Lernkarte steht jetzt in der Lernkarten-Ansicht bereit. Deck die Antwort erst auf, wenn du selbst überlegt hast, und bewerte dich dann dort.\n\nWenn du fertig bist, schreib einfach „weiter“. Danach geht es mit der Prüfungsaufgabe „Streichhölzer und Kinokarten werden teurer“ weiter. Falls du keine Karte siehst, sag mir Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "0746be0f-e98c-5062-8e22-5571f8439d4b",
+      "practiceScopeId": "economics-e1",
+      "expectedStateVersion": 62,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 62,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.4,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 84,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Streichhölzer und Kinokarten werden teurer**\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Sie funktioniert wie eine Klassenarbeit: Du bearbeitest A bis D allein und gibst alles **einmal gemeinsam** ab. Hinweise oder Zwischenkontrollen gibt es vorher nicht.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n**Material: Zwei Preiserhöhungen in Modellstadt**\n\n| Gut | Preis vorher | Preis nachher | Menge im Monat vorher | Menge im Monat nachher |\n|---|---|---|---|---|\n| Streichhölzer, alle Läden zusammen | 0,20 € je Schachtel | 0,24 € je Schachtel | 40 000 Schachteln | 38 400 Schachteln |\n| Karten im Kino Lichthof | 10,00 € je Karte | 11,00 € je Karte | 6 000 Karten | 5 100 Karten |\n\nBei beiden Gütern änderte sich in dieser Zeit nur der Preis.\n\n- Alle Läden haben den Preis für Streichhölzer gleichzeitig erhöht. Ein Haushalt verbraucht nur wenige Schachteln im Jahr.\n- Das Kino Palast liegt zehn Minuten vom Lichthof entfernt. Es zeigt ähnliche Filme und verlangt weiter 10,00 €.\n- Viele Stammgäste des Lichthofs probieren gerade erst aus, ob ihnen das Palast oder ein Filmabend zu Hause genauso gut gefällt.\n- In sechs Monaten schließt das Palast für ein Jahr, weil es umgebaut wird.\n\n**Material: Das Kino im Nachbarort**\n\nDas Kino Rondell im Nachbarort erhöhte den Preis von 8,00 € auf 8,40 €. Im Monat davor verkaufte es 4 000 Karten, im Monat danach 4 320 Karten. Der Leiter sagt: „Unsere Preiselastizität der Nachfrage beträgt $+1{,}6$. Ein höherer Preis lockt bei uns also mehr Gäste an.“ Eine frühere Untersuchung, bei der sich nur der Preis änderte, ergab für das Rondell eine Preiselastizität von $-1{,}2$. Nimm an, dass dieser Wert noch gilt.\n\n**Aufgaben**\n\n**A.** Berechne für Streichhölzer und für Karten im Lichthof die Preiselastizität der Nachfrage. Deute jede Zahl für den beobachteten Preissprung in einem Satz und gib an, ob die Nachfrage elastisch oder unelastisch war. Sag, welche Käufer stärker reagiert haben. Nenne außerdem für jedes Gut eine Angabe aus dem Material, die zur Stärke der Reaktion passt.\n\n**B.** Vor der Preiserhöhung sagte die Leiterin des Lichthofs: „Bei 11,00 € nehmen wir sicher mehr ein als bisher, denn jede Karte bringt einen Euro mehr.“ Berechne, wie viele Karten der Lichthof bei 11,00 € im Monat mindestens verkaufen muss, damit sein Umsatz höher ist als vor der Erhöhung. Erkläre, wie der höhere Preis und die kleinere Menge zusammen auf den Umsatz wirken. Beurteile danach die Aussage der Leiterin mit den Verkaufszahlen. Gib außerdem an, um wie viel Euro sich der Umsatz im Monat geändert hat.\n\n**C.** Berechne mit der Elastizität $-1{,}2$, wie viele Karten das Rondell im Monat danach verkauft hätte, wenn sich nur der Preis geändert hätte. Um wie viele Karten liegt der tatsächliche Absatz über diesem Modellwert? Nenne einen möglichen Grund für den Unterschied. Beurteile damit die Aussage des Leiters und erkläre, gegen welche Annahme des Modells er verstößt.\n\n**D.** Der Lichthof legt seinen Preis für die nächsten achtzehn Monate fest. Sein Ziel ist in diesem Zeitraum ein möglichst hoher Umsatz. Soll er bei 11,00 € bleiben oder wieder 10,00 € verlangen? Begründe mit dem Material, wie die Gäste vor und während des Umbaus reagieren könnten. Nenne so einen Grund für jeden Preis. Unterscheide Beobachtung und Erwartung. Entscheide dich und begründe, welcher Grund über den gesamten Zeitraum schwerer wiegt. Nenne eine fehlende Information, die bei der Entscheidung helfen würde."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ab9e583f-0814-52e9-872a-e87c2b245d8b"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ab9e583f-0814-52e9-872a-e87c2b245d8b",
+      "expectedStateVersion": 63,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 64
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 64,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ab9e583f-0814-52e9-872a-e87c2b245d8b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ab9e583f-0814-52e9-872a-e87c2b245d8b",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 85,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\n*Streichhölzer:*\n- Preis: (0,24 − 0,20) / 0,20 = +20 %\n- Menge: (38 400 − 40 000) / 40 000 = −4 %\n- E = −4 % / 20 % = **−0,2**, also unelastisch.\n- Deutung: Beim Preissprung um 20 % sank die Menge nur um 4 %, also je 1 % Preisanstieg im Schnitt um 0,2 %.\n- Passende Angabe: Ein Haushalt braucht nur wenige Schachteln im Jahr, die Mehrausgabe fällt also kaum auf. Außerdem haben alle Läden erhöht, man kann nicht einfach woanders billiger kaufen.\n\n*Kinokarten Lichthof:*\n- Preis: 1,00 / 10,00 = +10 %\n- Menge: (5 100 − 6 000) / 6 000 = −15 %\n- E = −15 % / 10 % = **−1,5**, also elastisch.\n- Deutung: Beim Preissprung um 10 % sank die Menge um 15 %, also je 1 % Preisanstieg im Schnitt um 1,5 %.\n- Passende Angabe: Das Palast liegt nur zehn Minuten entfernt, zeigt ähnliche Filme und verlangt weiter 10 €.\n\nDie Kinobesucher haben also deutlich stärker reagiert als die Streichholzkäufer.\n\n**B.**\n- Umsatz vorher: 10 € · 6 000 = 60 000 €\n- Grenze bei 11 €: 60 000 / 11 = 5 454,5, also **mindestens 5 455 Karten** (5 455 · 11 = 60 005 €; bei 5 454 wären es nur 59 994 €).\n- Preiseffekt: 5 100 verkaufte Karten bringen je 1 € mehr, also +5 100 €.\n- Mengeneffekt: 900 Karten zu je 10 € fallen weg, also −9 000 €.\n- Zusammen: **−3 900 € im Monat**. Probe: 11 · 5 100 = 56 100 €, und 56 100 − 60 000 = −3 900 €.\n\nDie Leiterin hatte unrecht. Jede verkaufte Karte bringt zwar 1 € mehr, aber es wurden nur 5 100 statt der nötigen 5 455 verkauft.\n\n**C.**\n- Preis: 0,40 / 8,00 = +5 %\n- Modellmenge: −1,2 · 5 % = −6 %, also 4 000 · 0,94 = **3 760 Karten**\n- Tatsächlich: 4 320, also **560 Karten mehr** als im Modell.\n- Möglicher Grund: In dem Monat lief ein sehr beliebter neuer Film (oder das Wetter war schlecht). Das weiß ich nicht aus dem Material, es ist eine Vermutung.\n\nDer Leiter hat zwar richtig gerechnet (+8 % / +5 % = +1,6), aber der Wert ist keine Preiselastizität. Dafür darf sich nur der Preis ändern (Ceteris-paribus-Annahme). Hier hat sich offenbar noch etwas anderes geändert, das die Nachfrage erhöht hat. Dass der höhere Preis Gäste anlockt, folgt daraus nicht.\n\n**D.**\n*Beobachtung:* Bei 11 € wurden 5 100 statt 6 000 Karten verkauft, der Umsatz lag 3 900 € im Monat niedriger.\n\n*Erwartung für 10 € (vor allem die ersten 6 Monate):* Viele Stammgäste probieren noch aus. Gefällt ihnen das Palast oder der Filmabend zu Hause, könnten bei 11 € noch mehr wegbleiben. Die Nachfrage würde dann noch elastischer.\n\n*Erwartung für 11 € (die 12 Monate Umbau):* Das Palast ist zu, die wichtigste Ausweichmöglichkeit im Kino fällt weg. Die Nachfrage beim Lichthof dürfte weniger elastisch werden, und frühere Palast-Gäste könnten dazukommen.\n\n*Entscheidung:* **Bei 11 € bleiben.** Der Umbau dauert 12 der 18 Monate und wiegt für mich deshalb schwerer als die 6 Monate davor. Sicher ist das aber nicht: Verliert man in den ersten 6 Monaten je 3 900 €, sind das 23 400 €. Dann müssten 11 € während des Umbaus im Schnitt mindestens 1 950 € im Monat mehr bringen als 10 €. Ich erwarte das, weil auch Palast-Gäste kommen können, belegen kann ich es nicht.\n\n*Fehlende Information:* Wie viele der weggebliebenen Gäste sind ins Palast gegangen und wie viele bleiben zu Hause? Wenn die meisten ins Palast gegangen sind, spricht mehr für 11 €.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Ergebnis: 12 von 12 Punkten, bestanden** (nötig waren 10). Nach meiner Einschätzung beherrschst du „Streichhölzer und Kinokarten werden teurer“, und das Ergebnis ist gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Elastizitäten | 3 / 3 | $-0{,}2$ und $-1{,}5$ stimmen, mit richtiger Einordnung, Deutung, Vergleich und passenden Angaben aus dem Material. |\n| **B** Umsatz des Lichthofs | 3 / 3 | Mindestens 5 455 Karten, Preis- und Mengeneffekt sauber getrennt, Aussage widerlegt, Änderung von $-3\\,900$ € genannt. |\n| **C** Rondell | 3 / 3 | 3 760 Karten im Modell, 560 mehr in Wirklichkeit. Du hast den Verstoß gegen die Ceteris-paribus-Annahme erkannt. |\n| **D** Preisentscheidung | 3 / 3 | Ein Grund für jeden Preis, Beobachtung und Erwartung getrennt, Entscheidung nach Dauer abgewogen, fehlende Information genannt. |\n\n**Vergleich mit der Musterlösung**\n\n- **A bis C:** Deine Ergebnisse stimmen mit ihr überein. In B nennt sie zusätzlich, dass der Lichthof höchstens 545 Karten verlieren darf und trotzdem noch mehr einnimmt.\n- **D:** Ihr Beispielurteil ist, zu 10 € zurückzugehen, sie lässt aber auch dein Urteil gelten. Ihr Argument: Stammgäste könnten sich in den ersten sechs Monaten an Filmabende zu Hause gewöhnen und dann **auch während des Umbaus** wegbleiben.\n\nDieser Gedanke ist der stärkste Einwand gegen deine Entscheidung. Du hast die beiden Zeiträume getrennt gegeneinandergerechnet, aber was in den ersten Monaten passiert, kann in die späteren nachwirken. Deine offene Aussage, dass du den Mehrumsatz während des Umbaus nicht belegen kannst, war richtig.\n\nAls Nächstes käme „Spielraum der Anbieter bei Preis und Absatz ableiten“. **Ist es okay weiterzugehen, oder hast du noch Fragen zur Prüfungsaufgabe?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "ab9e583f-0814-52e9-872a-e87c2b245d8b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "ab9e583f-0814-52e9-872a-e87c2b245d8b",
+      "expectedStateVersion": 64,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "ab9e583f-0814-52e9-872a-e87c2b245d8b",
+      "savedMastery": 1,
+      "stateVersion": 65,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 18.5,
+    "learner": 16.5
+   }
+  },
+  {
+   "index": 86,
+   "conversation": 12,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "**Dein aktives Lernziel: Spielraum der Anbieter bei Preis und Absatz ableiten**\n\nBisher hast du gemessen, wie stark Käufer reagieren. Jetzt geht es darum, **warum ein Anbieter mehr verlangen kann als ein anderer**.\n\nZwei Kaffeestände haben gleiche Kosten und gleich guten Kaffee. Tarek steht auf dem Marktplatz neben einem zweiten Stand. Nele steht allein an einem Badesee. Beide erhöhen den Preis von 1 € auf 2 €, Tareks Nachbar bleibt bei 1 €. Die Zahlen sind erfunden und gelten für einen Tag.\n\n| Preis je Becher | Tarek verkauft | Nele verkauft |\n|---|---|---|\n| 1 € | 160 Becher | 160 Becher |\n| 2 € | 10 Becher | 120 Becher |\n\nNele behält viel mehr von ihrem **Absatz** (der verkauften Menge). Sie hat also mehr **Spielraum**.\n\n**Was meinst du:** Welche Umstände könnten diesen Unterschied erklären? Nenne gern so viele, wie dir einfallen. Und was könnte sich am See ändern, damit Neles Spielraum kleiner wird?\n\nEine erste Idee reicht. Wenn du es lieber zuerst erklärt haben möchtest, sag einfach „erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+      "expectedStateVersion": 65,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 66
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 66,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "2dea7d3c-cbac-5246-b0b1-6463c8e6dad6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+      "expectedStateVersion": 66,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "ec1e8644-bd6d-53ef-a154-9a6efb69e1c7",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 1.5
+   }
+  }
+ ]
+}

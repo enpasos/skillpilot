@@ -1,0 +1,903 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "25672797-2e73-5b2f-aa77-1f30618e113f",
+ "label": "climate-action-across-borders",
+ "title": "Klimaschutz als Aufgabe der Welt",
+ "taskId": "37fee069-6268-5953-a0c1-784051ecd703",
+ "contentSha256": "sha256:3f337ed9ab9e9312fc9e71782dfa45a15e30950dfdf739fa654279e2664b64c9",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:c329501a3d243b2f3a7897d495253d42b380784b5487fd93c27b95b1e9057e1c"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-gk",
+  "focus": "Halbjahr Q3",
+  "blocks": 22,
+  "sequence": [
+   "how-global-is-the-economy",
+   "the-gains-from-trade",
+   "production-sites-and-supply-chains",
+   "who-bears-the-cost-of-a-tariff",
+   "rules-for-world-trade",
+   "free-trade-or-protection",
+   "the-balance-of-payments",
+   "when-export-orders-fall",
+   "exchange-rates",
+   "fixed-or-floating-exchange-rates",
+   "who-takes-part-in-financial-markets",
+   "what-share-prices-tell-us",
+   "financial-crises",
+   "the-eu-single-market",
+   "one-currency-for-many-countries",
+   "how-europe-responds-to-a-crisis",
+   "measuring-development",
+   "trade-and-development",
+   "who-gains-and-who-loses-from-globalisation",
+   "climate-action-across-borders",
+   "what-companies-owe-society",
+   "responsibility-in-supply-chains"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 233,
+  "conversations": 44,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-gk/autopilot/walk-autopilot-transcript-233.json",
+   "finalSha256": "sha256:fc54e97b1c65a4f7d8ad7ef3edbafbc61f27ec3b3625c4d70881a98d1526c01c",
+   "sha256": "sha256:64b0ef92de05777f6052ae213e68f9f18bda705f2fd3dcff74f395f85a8dfa5e",
+   "bytes": 919822,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 82,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 197,
+   "firstGoalId": "4cd0c6d8-6485-51d0-883d-5d49ac46be70",
+   "chosenBy": "backend",
+   "startedInTurn": 196
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "4cd0c6d8-6485-51d0-883d-5d49ac46be70",
+     "completed": true,
+     "turn": 199,
+     "conversation": 39,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "13705b9f-9623-500b-80ba-4574b753a29c",
+     "completed": true,
+     "turn": 203,
+     "conversation": 40,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "d6c7d2ad-492a-5027-9d72-44117f621b92",
+     "completed": true,
+     "turn": 206,
+     "conversation": 40,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 200,
+   "conversation": 39,
+   "stoppedAtGoalId": "13705b9f-9623-500b-80ba-4574b753a29c",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 40,
+   "turn": 201,
+   "newLearningSession": true,
+   "resumedAtGoalId": "13705b9f-9623-500b-80ba-4574b753a29c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "37fee069-6268-5953-a0c1-784051ecd703",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1cc45b829ce6e3788c72c227227fe724be0cc30cd95b9adc980de1a45a5da8d5",
+    "rubricRevision": "sha256:b6b3a4c6dbf40d8337ba553c9b4d8c0925ea069a49cd25c0c6e6ad6acffa199a",
+    "fingerprint": "sha256:7296bc168e1fe8b8e489601d4b0dbf10ed41efeb10c5315d98d1a3352adcb9bf",
+    "passedAt": "2026-12-28T23:10:07.750572Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 207,
+   "taskCoverage": 1,
+   "handedInTurn": 208,
+   "evaluatedInTurn": 208,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 208,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 208,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1cc45b829ce6e3788c72c227227fe724be0cc30cd95b9adc980de1a45a5da8d5",
+    "rubricRevision": "sha256:b6b3a4c6dbf40d8337ba553c9b4d8c0925ea069a49cd25c0c6e6ad6acffa199a",
+    "fingerprint": "sha256:7296bc168e1fe8b8e489601d4b0dbf10ed41efeb10c5315d98d1a3352adcb9bf",
+    "passedAt": "2026-12-28T23:10:07.750572Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+   "toTitle": "Wirtschaftsethische Ansätze anwenden",
+   "to": {
+    "block": "what-companies-owe-society",
+    "unitId": "200289a7-b4c0-5a90-9b1c-60d5895be837"
+   },
+   "turn": 208,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 196,
+   "goalId": "4cd0c6d8-6485-51d0-883d-5d49ac46be70",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 199,
+   "goalId": "13705b9f-9623-500b-80ba-4574b753a29c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 203,
+   "goalId": "d6c7d2ad-492a-5027-9d72-44117f621b92",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 206,
+   "goalId": "37fee069-6268-5953-a0c1-784051ecd703",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 208,
+   "goalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 39,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:07:04.249Z",
+   "endedAt": "2026-12-28T23:07:48.614Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 40,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:07:49.378Z",
+   "endedAt": "2026-12-28T23:10:14.511Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "4cd0c6d8-6485-51d0-883d-5d49ac46be70": "Emissionen im Welthandel einordnen",
+  "13705b9f-9623-500b-80ba-4574b753a29c": "Weltweite Klima- und Nachhaltigkeitsabkommen bewerten",
+  "d6c7d2ad-492a-5027-9d72-44117f621b92": "Maßstäbe globaler Gerechtigkeit anwenden",
+  "37fee069-6268-5953-a0c1-784051ecd703": "Drei Länder verhandeln über das Klima",
+  "a56d5e8d-fd09-5961-ad88-34cfdef00baa": "Wirtschaftsethische Ansätze anwenden",
+  "4ee79e84-1b6e-509a-90bc-3818a0bb488c": "Schuhe aus Kesumi: Zwei Länder ziehen Bilanz"
+ },
+ "cost": {
+  "coachUsd": 0.6273,
+  "learnerUsd": 0.1776,
+  "totalUsd": 0.8049
+ },
+ "startedAt": "2026-12-28T23:07:04.249Z",
+ "finishedAt": "2026-12-28T23:10:14.511Z",
+ "transcript": [
+  {
+   "index": 196,
+   "conversation": 38,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Arbeitsplätze**\n\n- **Halden:** Gewonnen haben die Beschäftigten im Maschinenbau (200 000 → 240 000, +40 000). Verloren haben die in den Schuhfabriken (90 000 → 30 000, −60 000).\n- **Kesumi:** Gewonnen haben die Beschäftigten der Exportfabriken (20 000 → 170 000, +150 000). Verloren haben die in den kleinen Werkstätten (100 000 → 60 000, −40 000).\n- **Schuhfabriken Halden:** (1) Die Exportfabriken stellen ein Paar für 10 statt 30 Euro her und bieten es in Halden billiger an. (2) Die Kunden kaufen die Importe, die Fabriken in Halden verkaufen weniger und bauen Stellen ab.\n- **Werkstätten Kesumi:** (1) Die Exportfabriken produzieren für 10 statt 16 Euro und verkaufen auch in Kesumi günstiger. (2) Die Kunden wechseln, den Werkstätten fehlt Umsatz und damit Arbeit.\n- **Insgesamt:** Halden 290 000 → 270 000, also **−20 000** (etwa −7 %). Kesumi 120 000 → 230 000, also **+110 000** (etwa +92 %).\n\n**B. Kommentar**\n\n- Halden: 20 000 → 19 000, also −5 %. Hier ist die ärmere Hälfte wirklich ärmer geworden.\n- Kesumi: 1 000 → 1 400, also **+40 %**. Hier stimmt die Folgerung nicht.\n- Die Vielfachen zeigen nur den Abstand. In Kesumi wächst er, weil das reichste Zehntel stärker zulegt (+110 %) als die ärmere Hälfte (+40 %). In Halden sind es +33 % gegenüber −5 %.\n- Gewinne: Das reichste Zehntel besitzt fast alle Anteile an den Schuh- und Maschinenkonzernen. Wenn diese doppelt so viel ausschütten, landet fast das ganze Plus bei ihm.\n\n**C. Steuern**\n\n*Kesumi:*\n- Vorher: 200 − 150 − 10 = 40. Heute: 360 − 270 − 80 = 10.\n- Umsatz und Kosten sind beide um 80 % gestiegen. Die Markenzahlung stieg dagegen um 700 % (10 → 80). Diese Zeile erklärt den Rückgang.\n- Wäre sie nur mit dem Umsatz gewachsen (10 · 1,8 = 18), läge der Gewinn bei 360 − 270 − 18 = 72. Bei 25 % Steuer (10/40) wären das 18 Mio. statt 2,5 Mio. Euro.\n- Vorteil für Quorin: Der Gewinn wandert zur eigenen Tochter nach Zirr, wo die Steuern sehr niedrig sind. Der Konzern zahlt so insgesamt weniger, obwohl die Marke dieselbe ist.\n- Maßnahme: Kesumi erkennt Markenzahlungen an Tochterfirmen nur noch so weit als Kosten an, wie es zwischen fremden Firmen üblich wäre, oder begrenzt sie auf einen Anteil am Umsatz.\n\n*Halden:*\n- Der Steuersatz ist gleich (7,5/30 = 25 %, 5/20 = 25 %). Es werden also weniger Erträge gemeldet (30 → 20 Mrd.).\n- Mögliche Ursache: Privatpersonen verschweigen Erträge aus Guthaben in Zirr. Hinweis: Die Guthaben dort wuchsen von 50 auf 300 Mrd. Euro, und das, obwohl die Gewinnauszahlungen gestiegen sind. Bewiesen ist das damit aber nicht.\n- Maßnahme: Die Banken in Zirr melden Guthaben und Erträge von Kunden aus Halden automatisch an das Finanzamt in Halden.\n\n**D. Ansätze**\n\n*Einfuhrregel:*\n- Sie schützt recht gut, weil die 21 Länder 90 % der exportierten Schuhe kaufen. Die Fabriken können also schlecht ausweichen. Statt 60 wären höchstens 48 Stunden erlaubt, und die Gebäude müssten sicher sein.\n- Die Kosten steigen nur von 10 auf 11 Euro. Das ist immer noch viel billiger als 30 Euro in Halden und auch als 16 Euro in den Werkstätten, deshalb bleiben die Jobs wahrscheinlich größtenteils erhalten.\n- Grenzen: Sie gilt nicht für Betriebe, die nur für Kesumi oder andere Länder produzieren. Es muss wirklich kontrolliert werden, sonst wird getrickst, etwa über heimliche Subunternehmer. Die 5 000 Euro belasten kleine Betriebe stärker. Höhere Löhne schreibt die Regel nicht vor.\n\n*Umschulung:*\n- 60 statt 35 von 100 haben eine feste Stelle, also 25 zusätzlich. Pro zusätzlicher Stelle kostet das 100 · 20 000 / 25 = 80 000 Euro.\n- Grenzen: 40 von 100 haben trotz Kurs keine feste Stelle. Der Maschinenbau ist nur um 40 000 Stellen gewachsen, verloren gingen aber 60 000. Ein Versuch klappt außerdem nicht unbedingt genauso bei allen.\n\n*Entscheidung:* Zuerst die **Einfuhrregel**. Mein wichtigster Grund: Es geht um Gesundheit und Leben in unsicheren Gebäuden, bei potenziell sehr vielen Menschen (die Exportfabriken haben 170 000 Stellen). Dagegen spricht, dass den Arbeitslosen im eigenen Land damit nicht geholfen wird. Ich gewichte die Sicherheit trotzdem höher, weil ein Einsturz oder eine Verletzung nicht rückgängig zu machen ist. Eine Umschulung kann man noch nachholen, auch wenn das Warten für die Betroffenen hart ist.\n\n*Was keiner der beiden mildert:* die Gewinnverschiebung nach Zirr. Kesumi nimmt von Quorin weiter nur 2,5 statt 10 Mio. Euro ein und hat dadurch weniger Geld für öffentliche Aufgaben.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Aus meiner Sicht beherrschst du dieses Ziel, und es ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Arbeit | 3 / 3 | Gewinner und Verlierer in beiden Ländern, beide Stellenverluste in zwei Schritten erklärt, Summen −20 000 und +110 000 richtig |\n| **B** Kommentar | 3 / 3 | Folgerung für Halden bestätigt und für Kesumi widerlegt, Abstand und Einkommenshöhe klar getrennt, Gewinnausschüttung erklärt |\n| **C** Steuern | 3 / 3 | Markenzahlung rechnerisch als Ursache gezeigt, Vorteil über Zirr erklärt, Ursache für Halden gestützt, zwei passende Maßnahmen |\n| **D** Ansätze | 3 / 3 | Wirkung und Grenzen beider Ansätze, Entscheidung mit echter Abwägung, ungemilderte Folge genannt |\n\n**Besonders stark:**\n- In C hast du Wachstumsraten verglichen (80 % gegenüber 700 %). Die Musterlösung geht anders vor: Vor der Markenzahlung stieg der Gewinn um 40 Mio., die Zahlung aber um 70 Mio., daher bleiben 30 Mio. weniger. Beide Wege sind richtig.\n- Bei Halden hast du dazugeschrieben, dass die Vermutung nicht bewiesen ist.\n\n**Zum Vergleich mit der Musterlösung** (ohne Punktabzug):\n- **Mindeststeuer:** Sie wird dort als weitere Möglichkeit für Kesumi genannt. Die zusätzliche Steuer bekäme im Modell aber der Sitzstaat, nicht unbedingt Kesumi. Deine Begrenzung der Markenzahlung setzt direkter bei Kesumis Einnahmen an.\n- **Prüfgebühr:** Du hast richtig gesagt, dass sie kleine Betriebe stärker belastet. Wie viel sie je Paar ausmacht, lässt sich ohne die Jahresmenge nicht berechnen.\n- **Entscheidung:** Zuerst die Umschulung einzuführen wäre mit guter Abwägung genauso viel wert gewesen.\n\nAls Nächstes käme **„Emissionen im Welthandel einordnen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4ee79e84-1b6e-509a-90bc-3818a0bb488c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4ee79e84-1b6e-509a-90bc-3818a0bb488c",
+      "expectedStateVersion": 72,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4ee79e84-1b6e-509a-90bc-3818a0bb488c",
+      "savedMastery": 1,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4cd0c6d8-6485-51d0-883d-5d49ac46be70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cd0c6d8-6485-51d0-883d-5d49ac46be70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4,
+    "learner": 24.4
+   }
+  },
+  {
+   "index": 197,
+   "conversation": 39,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Emissionen im Welthandel einordnen\n\nEs geht darum, ob ein Land das Klima wirklich entlastet, wenn sein eigener Ausstoß sinkt, oder ob die Emissionen nur woanders entstehen.\n\n**Ein Fall mit Modelldaten:** Im Land Norda schließt das letzte Stahlwerk. Norda kauft seinen Stahl jetzt im Land Suda. Nordas Ausstoß sinkt von 100 auf 80 Millionen Tonnen CO₂ im Jahr. Der Minister sagt: „Wir haben der Welt 20 Millionen Tonnen erspart.“\n\n| | |\n|---|---|\n| Stahlbedarf von Norda, unverändert | 10 Millionen Tonnen im Jahr |\n| Nordas altes Werk | 2 Tonnen CO₂ je Tonne Stahl |\n| Werk in Suda (Kohlestrom) | 3 Tonnen CO₂ je Tonne Stahl |\n| Transport per Schiff | 0,1 Tonnen CO₂ je Tonne Stahl |\n\n**Was meinst du: Hat der Minister recht?** Schätze oder rechne, wie sich der Ausstoß der ganzen Welt verändert, und sag kurz, warum Nordas Zahl so gut aussieht.\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung möchtest, sag es einfach. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast. Dann knüpfe ich dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 73,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "4cd0c6d8-6485-51d0-883d-5d49ac46be70",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "13705b9f-9623-500b-80ba-4574b753a29c"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cd0c6d8-6485-51d0-883d-5d49ac46be70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.7
+   }
+  },
+  {
+   "index": 198,
+   "conversation": 39,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Nein, der Minister hat nicht recht. Für die 10 Mio. t Stahl entstehen jetzt in Suda samt Transport 10 · 3,1 = 31 Mio. t CO₂ statt vorher 10 · 2 = 20 Mio. t, also stößt die Welt 11 Mio. t mehr aus. Nordas Zahl sieht nur deshalb so gut aus, weil die Emissionen der Importe nicht bei Norda gezählt werden, sondern in Suda (und beim Transport).",
+   "coach": [
+    "**Richtig, und sauber gerechnet:** Der Ausstoß der Welt steigt um 31 − 20 = 11 Millionen Tonnen. Die Emissionen sind nur nach Suda und auf das Schiff gewandert. Das nennt man **Verlagerung**.\n\nDafür gibt es zwei Zählweisen:\n- **Nach Herstellungsland:** Was wird im Land selbst ausgestoßen?\n- **Nach Verbrauchsland:** Was wird für die Güter ausgestoßen, die das Land verbraucht, egal wo sie entstehen?\n\nJetzt ein neuer Fall, den du allein probierst.\n\n### Woher soll das Glas kommen?\n\nDas Modellland Hochland braucht jedes Jahr 5 Millionen Tonnen Glas. Bisher stellt es das Glas selbst her. Nun prüft es zwei Lieferländer. Kauft Hochland das Glas im Ausland, stellt es diese Menge nicht mehr selbst her. Sonst ändert sich nichts. Alle Zahlen sind Modelldaten.\n\n| Tonnen CO₂ je Tonne Glas | Herstellung | Transport |\n|---|---|---|\n| Hochland | 1,2 | 0 |\n| Sonnland | 0,7 | 0,2 |\n| Waldland | 1,1 | 0,2 |\n\nHochland stößt nach Herstellungsland 60 Millionen Tonnen CO₂ im Jahr aus. Die eigene Glasherstellung ist darin enthalten. Für Hochlands Exporte entstehen 8 Millionen Tonnen, für seine bisherigen Importe 12 Millionen Tonnen. Im Modell zählt der Transport nur bei der Rechnung für die Welt mit.\n\n**a)** Berechne für beide Lieferländer, um wie viel sich der Ausstoß der Welt ändert, wenn Hochland das ganze Glas dort kauft.\n\n**b)** Hochland kauft in Sonnland. Berechne Hochlands Ausstoß nach Herstellungsland und nach Verbrauchsland, jeweils vorher und nachher. Nenne außerdem eine örtliche Umweltbelastung, die das Land wechseln kann.\n\n**c)** Eine Zeitung schreibt: „Der Transport macht jeden Import klimaschädlicher als eigene Herstellung.“ Finde den Denkfehler mit deinen Ergebnissen.\n\n**d)** Jetzt rückwärts: In einem anderen Modellland sinkt der Ausstoß nach Herstellungsland von 50 auf 45 Millionen Tonnen. Nach Verbrauchsland steigt er von 52 auf 58 Millionen Tonnen. Erschließe, was geschehen sein kann. Erkläre, welche Angaben noch fehlen, um die Wirkung auf die Welt zu bestimmen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "4cd0c6d8-6485-51d0-883d-5d49ac46be70",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 199,
+   "conversation": 39,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Ausstoß der Welt** (5 Mio. t Glas)\n\n- Vorher stellt Hochland selbst her: 5 · 1,2 = 6 Mio. t CO₂\n- Sonnland: 5 · (0,7 + 0,2) = 4,5 Mio. t, also **1,5 Mio. t weniger**\n- Waldland: 5 · (1,1 + 0,2) = 6,5 Mio. t, also **0,5 Mio. t mehr**\n\n**b) Kauf in Sonnland** (ohne Transport)\n\nNach Herstellungsland:\n- vorher: 60 Mio. t\n- nachher: 60 − 6 = **54 Mio. t**\n\nNach Verbrauchsland (Herstellung − Exporte + Importe):\n- vorher: 60 − 8 + 12 = **64 Mio. t**\n- nachher: 54 − 8 + (12 + 5 · 0,7) = 54 − 8 + 15,5 = **61,5 Mio. t**\n\nProbe: Die 2,5 Mio. t weniger entsprechen 5 · (1,2 − 0,7).\n\nNach Herstellungsland sinkt der Ausstoß also um 6 Mio. t, nach Verbrauchsland nur um 2,5 Mio. t.\n\nEine örtliche Belastung, die mitwandern kann, sind Luftschadstoffe aus den Glasschmelzöfen (z. B. Stickoxide und Staub). Die treffen dann die Menschen in Sonnland.\n\n**c) Denkfehler der Zeitung**\n\nSie schaut nur auf den Transport und nicht auf die Herstellung. Bei Sonnland kommen zwar 5 · 0,2 = 1 Mio. t Transport dazu, aber bei der Herstellung werden 5 · 0,5 = 2,5 Mio. t gespart. Unterm Strich sind es 1,5 Mio. t weniger. Bei Waldland ist der Import dagegen schlechter, weil die Ersparnis bei der Herstellung (0,5 Mio. t) kleiner ist als der Transport (1 Mio. t). Es kommt also auf beides zusammen an.\n\n**d) Rückwärts**\n\nVorher lag der Verbrauchswert 52 − 50 = 2 Mio. t über dem Herstellungswert, nachher sind es 58 − 45 = 13 Mio. t. Die Emissionen in den Importen minus die in den Exporten sind also um 11 Mio. t gestiegen.\n\nMöglich ist zum Beispiel, dass das Land einen Teil seiner Produktion ins Ausland verlagert hat (−5 Mio. t im Inland) und jetzt Güter importiert, bei deren Herstellung mehr CO₂ entsteht. Außerdem könnte es insgesamt mehr verbrauchen. Auch weniger Exporte könnten eine Rolle spielen. Aus den zwei Zahlen lässt sich aber nicht sicher sagen, was davon passiert ist.\n\nFür die Wirkung auf die Welt fehlt:\n- welche Mengen jetzt importiert und exportiert werden und ob der Verbrauch gestiegen ist\n- wie viel CO₂ je Tonne im Lieferland im Vergleich zum Inland entsteht\n- wie hoch die Transportemissionen sind\n- ob die früheren Abnehmer der Exporte die Güter jetzt woanders herstellen (lassen)\n- ob sich im Lieferland sonst etwas ändert, etwa ob dort zusätzlich produziert wird oder nur Lieferungen umgelenkt werden\n\nDie +6 beim Verbrauch darf man also nicht einfach als Anstieg für die Welt lesen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig. „Emissionen im Welthandel einordnen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Beide Werte stimmen: Sonnland spart 1,5 Millionen Tonnen, Waldland bringt 0,5 Millionen Tonnen zusätzlich. Du hast Herstellung und Transport gemeinsam mit dem verglichen, was im Inland wegfällt.\n- **b)** Du hast beide Zählweisen korrekt getrennt: 60 → 54 nach Herstellungsland und 64 → 61,5 nach Verbrauchsland. Deine Probe mit 5 · (1,2 − 0,7) zeigt, dass du verstanden hast, woher der Unterschied kommt.\n- **c)** Du hast den Denkfehler mit Sonnland widerlegt und mit Waldland gezeigt, wann der Import tatsächlich schlechter ist.\n- **d)** Stark ist vor allem, dass du eine mögliche Erklärung nicht als sicher ausgibst und die +6 nicht mit einem Anstieg für die Welt verwechselst.\n\nAls Nächstes käme **„Weltweite Klima- und Nachhaltigkeitsabkommen bewerten“**. Wollen wir damit weitermachen, oder hast du noch Fragen zum Emissionsthema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4cd0c6d8-6485-51d0-883d-5d49ac46be70",
+      "expectedStateVersion": 73,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4cd0c6d8-6485-51d0-883d-5d49ac46be70",
+      "savedMastery": 1,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13705b9f-9623-500b-80ba-4574b753a29c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13705b9f-9623-500b-80ba-4574b753a29c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 11.6
+   }
+  },
+  {
+   "index": 200,
+   "conversation": 39,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dein Erfolg bei „Emissionen im Welthandel einordnen“ ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“, denn eine Lernsitzung gilt nur 24 Stunden. Bis dann!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13705b9f-9623-500b-80ba-4574b753a29c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.3
+   }
+  },
+  {
+   "index": 201,
+   "conversation": 40,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Weltweite Klima- und Nachhaltigkeitsabkommen bewerten\n\nEs geht um die Frage, ob Abkommen Staaten dazu bringen, **genug** für das Klima zu tun. Dazu ein Modell:\n\n- Zehn gleich große Länder verhandeln.\n- Jedes kann seinen CO₂-Ausstoß um dieselbe Menge senken. Das kostet das Land **6 Milliarden Euro**.\n- Jede solche Senkung erspart **jedem** der zehn Länder **1 Milliarde Euro** an Schäden durch Dürren und Fluten.\n\nNun unterschreiben alle ein Abkommen: Sie wollen das Klima schützen, berichten regelmäßig darüber, aber wie viel jedes Land senkt, bestimmt es selbst. Eine Strafe gibt es nicht.\n\n**Was meinst du: Wird ein Land, das nur auf seinen eigenen Vorteil achtet, seinen Ausstoß senken?** Begründe kurz mit den Zahlen. Vergleiche dabei, was für das einzelne Land gilt und was für alle zehn zusammen.\n\nEine erste Vermutung reicht. Wenn dir das Thema noch neu ist, sag es, dann erkläre ich es dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13705b9f-9623-500b-80ba-4574b753a29c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d6c7d2ad-492a-5027-9d72-44117f621b92"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 74,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "13705b9f-9623-500b-80ba-4574b753a29c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "d6c7d2ad-492a-5027-9d72-44117f621b92"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13705b9f-9623-500b-80ba-4574b753a29c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.8
+   }
+  },
+  {
+   "index": 202,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, ein Land, das nur auf sich achtet, senkt nicht, denn es zahlt 6 Milliarden, bekommt selbst aber nur 1 Milliarde Schadensersparnis zurück (−5 Milliarden), und das Abkommen zwingt es zu nichts.\n\nFür alle zusammen lohnt sich jede Senkung trotzdem (10 · 1 = 10 Milliarden Nutzen bei 6 Milliarden Kosten), und wenn alle senken, gewinnt jedes Land 10 − 6 = 4 Milliarden.",
+   "coach": [
+    "**Genau richtig.** Allein bringt die Senkung dem Land 1 − 6 = −5 Milliarden, allen zusammen aber 10 − 6 = +4 Milliarden. Und das Abkommen ändert an dieser Rechnung nichts.\n\nEs kommt sogar noch etwas dazu: Senken die anderen neun und dieses Land nicht, hat es 9 Milliarden Vorteil statt 4. Abwarten lohnt sich also, das ist **Trittbrettfahren**.\n\nJetzt wendest du das auf einen neuen Fall an, und zwar möglichst selbstständig.\n\n### Das Abkommen von Hafenstein\n\nDie Modellländer Arvon, Belmar und Corin schließen ein erfundenes Abkommen.\n\n- **Artikel 1:** Der gemeinsame Ausstoß soll bis 2040 von 1 000 auf 700 Millionen Tonnen CO₂ im Jahr sinken.\n- **Artikel 2:** Jeder Staat muss ein eigenes Ziel festlegen und alle zwei Jahre darüber berichten. Die Höhe bestimmt er selbst.\n- **Artikel 3:** Staaten mit niedrigem Einkommen erhalten aus einem Fonds (einem gemeinsamen Geldtopf) 40 Euro für jede Tonne, die sie zusätzlich vermeiden.\n\n| Millionen Tonnen im Jahr | Ausstoß heute | Zugesagte Senkung ohne Fonds |\n|---|---|---|\n| Arvon | 500 | 100 |\n| Belmar | 300 | 60 |\n| Corin | 200 | 20 |\n\nNur Corin hat ein niedriges Einkommen. Wegen Artikel 3 sagt es weitere 40 Millionen Tonnen zu. Jede dieser Tonnen zu vermeiden kostet Corin 35 Euro. Corin selbst hat davon 2 Euro Nutzen, alle drei Länder zusammen 50 Euro.\n\n**Zum Vergleich die Nachhaltigkeitsziele der Vereinten Nationen:** Seit 2015 gibt es 17 gemeinsame Ziele, darunter Klimaschutz. Sie sind rechtlich unverbindlich. Der Fortschritt wird gemessen und veröffentlicht.\n\n**a)** Erkläre an Arvon und Corin, warum ein stabiles Klima ein weltweites öffentliches Gut ist.\n\n**b)** Berechne, ob die Zusagen für Artikel 1 reichen, einmal ohne und einmal mit Fonds.\n\n**c)** Corin sagt die weiteren 40 Millionen Tonnen erst zu, seit es den Fonds gibt. Erkläre mit einer Rechnung je Tonne, warum.\n\n**d)** Arvons Ministerin sagt: „Die Nachhaltigkeitsziele der Vereinten Nationen sind rechtlich unverbindlich, also nutzlos. Unser Abkommen ist verbindlich, also genügt es.“ Finde beide Denkfehler. Beurteile dann mit einem Grund dafür und einem Grund dagegen, ob das Abkommen die drei Staaten zu genug Klimaschutz bewegen kann.\n\nDu kannst alles auf einmal oder Schritt für Schritt beantworten. Wenn du irgendwo hängst, frag einfach."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "13705b9f-9623-500b-80ba-4574b753a29c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.3,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 203,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Ein stabiles Klima ist ein öffentliches Gut, weil man niemanden davon ausschließen kann und der Nutzen für den einen den Nutzen für den anderen nicht schmälert. Senkt Arvon seinen Ausstoß, hat auch Corin weniger Dürren und Fluten, ohne dafür zu zahlen. Dass Corin davon profitiert, nimmt Arvon nichts weg. Weltweit ist es, weil CO₂ sich in der ganzen Atmosphäre verteilt, egal wo es ausgestoßen wird.\n\n**b)** Nötige Senkung: 1 000 − 700 = 300 Mio. t\n\n- Ohne Fonds: 100 + 60 + 20 = 180 Mio. t. Der Ausstoß wäre 1 000 − 180 = 820, es fehlen 120 Mio. t.\n- Mit Fonds: 180 + 40 = 220 Mio. t. Der Ausstoß wäre 780, es fehlen 80 Mio. t.\n\nDie Zusagen reichen also in beiden Fällen nicht.\n\n**c)** Je Tonne für Corin:\n\n- Ohne Fonds: 2 − 35 = −33 Euro, also lohnt es sich nicht.\n- Mit Fonds: 40 + 2 − 35 = +7 Euro, also lohnt es sich.\n\nFür alle drei zusammen war die Tonne schon vorher sinnvoll (50 − 35 = +15 Euro). Der Fonds sorgt dafür, dass es sich auch für Corin selbst rechnet.\n\n**d)** Denkfehler:\n\n1. „Unverbindlich, also nutzlos“ stimmt nicht. Die UN-Ziele geben eine gemeinsame Richtung vor, und weil der Fortschritt veröffentlicht wird, kann öffentlicher Druck entstehen. Ob das reicht, ist aber offen.\n2. „Verbindlich, also genügt es“ stimmt auch nicht. Verbindlich ist nur, ein Ziel festzulegen und zu berichten. Die Höhe bestimmt jeder Staat selbst, und die Zusagen ergeben nur 220 statt 300 Mio. t.\n\nUrteil:\n\n- **Dafür:** Der Fonds ändert den Anreiz, wie man an Corins zusätzlichen 40 Mio. t sieht. Durch die Berichte sieht man außerdem, wer wie viel tut.\n- **Dagegen:** Arvon und Belmar können niedrige Ziele wählen und von den Senkungen der anderen als Trittbrettfahrer profitieren. Im Text steht auch keine Strafe, wenn ein Ziel verfehlt wird.\n\nInsgesamt bewegt das Abkommen so, wie es ist, die Staaten nicht zu genug Klimaschutz, weil 80 Mio. t fehlen. Es ist aber besser als die Zusagen ohne Fonds.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst, alle vier Teile stimmen.** Nach meiner Einschätzung beherrschst du das Lernziel „Weltweite Klima- und Nachhaltigkeitsabkommen bewerten“, und es ist als gemeistert gespeichert.\n\n- **Öffentliches Gut:** Du hast Nicht-Ausschließbarkeit und Nicht-Rivalität am Beispiel von Arvon und Corin erklärt, nicht nur benannt.\n- **Zusagen:** 180 bzw. 220 statt 300 Millionen Tonnen, also fehlen 120 bzw. 80. Das ist richtig gerechnet.\n- **Anreiz:** Du hast klar getrennt, was sich für alle drei lohnt (+15 Euro) und was für Corin allein (−33 bzw. +7 Euro).\n- **Urteil:** Du hast unterschieden, was verbindlich ist (Ziel festlegen und berichten) und was nicht (die Höhe). Du hast auch beide Seiten abgewogen.\n\nEin kleiner Zusatz für ein noch schärferes Urteil: Der Text sagt nicht, wer den Fonds füllt. Ob er dauerhaft wirkt, hängt also davon ab, ob Arvon und Belmar tatsächlich einzahlen.\n\nAls Nächstes käme **„Maßstäbe globaler Gerechtigkeit anwenden“**: Wer soll wie viel der Lasten des Klimaschutzes tragen?\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zum Abkommen bleiben?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "13705b9f-9623-500b-80ba-4574b753a29c",
+      "expectedStateVersion": 74,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "13705b9f-9623-500b-80ba-4574b753a29c",
+      "savedMastery": 1,
+      "stateVersion": 75,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "d6c7d2ad-492a-5027-9d72-44117f621b92",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6c7d2ad-492a-5027-9d72-44117f621b92",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.8,
+    "learner": 10.5
+   }
+  },
+  {
+   "index": 204,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Maßstäbe globaler Gerechtigkeit anwenden\n\nBeim Abkommen ging es darum, ob genug getan wird. Jetzt geht es darum, **wer die Last tragen soll**.\n\nZwei Modellländer wollen zusammen **100 Milliarden Euro** für den Klimaschutz ausgeben:\n\n| | Industria | Savira |\n|---|---|---|\n| Einwohner | 50 Millionen | 50 Millionen |\n| Ausstoß seit 1900 | 18 Milliarden Tonnen | 2 Milliarden Tonnen |\n| Einkommen je Kopf im Jahr | 40 000 Euro | 10 000 Euro |\n| Menschen ohne Strom | 0 | 20 Millionen |\n\nGrundbedürfnisse wie Nahrung, Wohnung und Strom kosten in diesem Modell 10 000 Euro je Kopf im Jahr.\n\nSaviras Regierung sagt: „Industria soll den größten Teil zahlen.“ Industrias Regierung antwortet: „Fair ist halbe-halbe, jeder zahlt 50 Milliarden.“\n\n**Was meinst du: Wie sollte man die 100 Milliarden aufteilen, und warum?** Stütze dich auf mindestens eine Zahl aus der Tabelle.\n\nEine erste Idee reicht. Wenn du die Maßstäbe, nach denen man so etwas begründen kann, lieber zuerst erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6c7d2ad-492a-5027-9d72-44117f621b92",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 205,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich finde, Industria sollte deutlich mehr als die Hälfte zahlen, etwa 80 bis 90 Milliarden, weil es seit 1900 mit 18 von 20 Milliarden Tonnen 90 % des Ausstoßes verursacht hat und je Kopf viermal so viel Einkommen hat. Bei Savira fehlt außerdem 20 Millionen Menschen noch Strom, deshalb wäre halbe-halbe zwar gleich, aber nicht fair.",
+   "coach": [
+    "**Das ist ein gut begründetes Urteil.** Du nutzt schon alle drei Maßstäbe, nach denen man Lasten verteilen kann:\n\n- **Verursachung:** Wer mehr ausgestoßen hat, trägt mehr. Nach dieser Regel zahlt Industria 90 Milliarden.\n- **Leistungsfähigkeit:** Wer mehr hat, trägt mehr. Beide Länder sind gleich groß, Industria hat also 40 000 von zusammen 50 000 Euro je Kopf. Das sind 80 %, also 80 Milliarden.\n- **Grundbedürfnisse:** Wem das Nötigste fehlt, der soll nicht zahlen und darf Hilfe erwarten. Savira hat im Durchschnitt nach den Grundbedürfnissen nichts übrig. Nach dieser Regel zahlt Industria sogar alles.\n\nDein „halbe-halbe ist gleich, aber nicht fair“ trifft es: 50 Milliarden sind 1 000 Euro je Kopf. Das sind 2,5 % des Einkommens in Industria, aber 10 % in Savira.\n\nJetzt ein neuer Fall, bei dem die Länder **verschieden groß** sind.\n\n### Vierzig Milliarden Euro, zwei Länder\n\nWesland und Ostra wollen gemeinsam **40 Milliarden Euro** für den Klimaschutz aufbringen.\n\n| | Wesland | Ostra |\n|---|---|---|\n| Einwohner | 20 Millionen | 150 Millionen |\n| Ausstoß heute, im Jahr | 200 Millionen Tonnen | 600 Millionen Tonnen |\n| Ausstoß seit 1900 | 14 Milliarden Tonnen | 6 Milliarden Tonnen |\n| Einkommen je Kopf im Jahr | 45 000 Euro | 4 000 Euro |\n| Menschen ohne Strom | 0 | 60 Millionen |\n\nDie Grundbedürfnisse kosten in diesem Modell 5 000 Euro je Kopf im Jahr.\n\n**a)** Berechne, wie viel jedes Land trägt, wenn der Ausstoß seit 1900 zählt, und wie viel, wenn das gesamte Einkommen des Landes zählt. Gib an, was der Maßstab Grundbedürfnisse für Ostra bedeutet.\n\n**b)** Wesland verlangt, dass Ostra 30 Milliarden Euro trägt. Erschließe, welcher Maßstab und welche Zahlen dahinterstehen. Zeige dann mit dem Ausstoß je Kopf, was Ostra darauf antworten kann.\n\n**c)** Jemand sagt: „Klimagerecht heißt, dass Ostra gar nichts gegen seinen Ausstoß tun muss.“ Finde den Denkfehler. Unterscheide dabei, wer zahlt und wo der Ausstoß sinkt.\n\n**d)** Begründe, welchen Anteil Ostra tragen soll. Leite daraus einen klimagerechten Weg für Ostras Entwicklung ab: Was kommt zuerst, wer bezahlt es, und was trägt Ostra selbst bei?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "d6c7d2ad-492a-5027-9d72-44117f621b92",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 3.4
+   }
+  },
+  {
+   "index": 206,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Aufteilung der 40 Milliarden**\n\n- **Ausstoß seit 1900:** 14 + 6 = 20 Mrd. t. Wesland hat 14/20 = 70 %, also **28 Mrd. €**. Ostra hat 30 %, also **12 Mrd. €**.\n- **Gesamteinkommen:** Wesland 20 Mio. · 45 000 € = 900 Mrd. €, Ostra 150 Mio. · 4 000 € = 600 Mrd. €, zusammen 1 500 Mrd. €. Wesland hat 60 %, also **24 Mrd. €**, Ostra 40 %, also **16 Mrd. €**.\n- **Grundbedürfnisse:** Ostra hat je Kopf 4 000 €, nötig wären 5 000 €. Im Durchschnitt fehlen 1 000 €. Nach diesem Maßstab zahlt Ostra nichts und darf Hilfe erwarten.\n\n**b) Weslands Forderung**\n\n30 von 40 Mrd. € sind 75 %. Das passt zum heutigen Ausstoß: 600 von 800 Mio. t = 75 %. Wesland argumentiert also mit Verursachung, aber nur mit der von heute.\n\nJe Kopf sieht es anders aus: Wesland 200 : 20 = **10 t**, Ostra 600 : 150 = **4 t**. Ostra kann antworten: „Unser Ausstoß ist nur so groß, weil wir so viele Menschen sind. Jeder von euch stößt 2,5-mal so viel aus, und seit 1900 habt ihr den größeren Teil verursacht.“\n\n**c) Denkfehler**\n\nWer zahlt und wo gesenkt wird, sind zwei verschiedene Fragen. Ostra kann seinen Ausstoß senken oder langsamer wachsen lassen, während Wesland dafür bezahlt. Ostra verursacht heute 75 % des Ausstoßes beider Länder, ohne Ostra bringt der Klimaschutz also viel zu wenig.\n\n**d) Mein Urteil**\n\nOstra soll von den 40 Mrd. € zurzeit **nichts** tragen, weil das Durchschnittseinkommen nicht einmal die Grundbedürfnisse deckt und 60 Mio. Menschen keinen Strom haben. Wesland zahlt alles: 40 Mrd. : 20 Mio. = 2 000 € je Kopf, rund 4,4 % des Einkommens. Es bleiben 43 000 €, weit über 5 000 €. Dafür spricht auch sein Anteil am Ausstoß seit 1900. Steigt Ostras Einkommen deutlich über die Grundbedürfnisse, soll es einen wachsenden Anteil übernehmen.\n\nDer Weg für Ostra:\n\n1. **Zuerst** bekommen die 60 Mio. Menschen Strom, möglichst gleich aus Sonne, Wind oder Wasser. So wächst der Ausstoß dabei kaum.\n2. **Bezahlen** soll Wesland, vor allem die Anlagen und Leitungen und auch die Weitergabe der Technik.\n3. **Ostra trägt bei**, was kein großes Geld aus den Haushalten braucht: keine neuen Kohlekraftwerke bauen, wenn die saubere Alternative finanziert ist, Flächen bereitstellen, Personal ausbilden und offen über den Ausstoß berichten.\n\nEin Einwand dagegen: Auch in Ostra gibt es vielleicht Reiche, die zahlen könnten. Die Tabelle zeigt nur den Durchschnitt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Starke Abgabe, alles trägt.** Nach meiner Einschätzung beherrschst du das Lernziel „Maßstäbe globaler Gerechtigkeit anwenden“, und es ist als gemeistert gespeichert.\n\n- **Rechnung:** 28 : 12 nach dem Ausstoß seit 1900, 24 : 16 nach dem Gesamteinkommen und kein Beitrag nach den Grundbedürfnissen. Alles stimmt.\n- **Weslands Forderung:** Du hast den heutigen Ausstoß als versteckte Grundlage erkannt und mit 10 t gegen 4 t je Kopf gekontert.\n- **Denkfehler:** Du hast sauber getrennt, wer zahlt und wo gesenkt wird.\n- **Urteil und Weg:** Deine Entscheidung „zurzeit nichts“ ist begründet, der Weg passt dazu, und du nennst selbst die Grenze von Durchschnittswerten. Ein anderer Anteil wäre mit einer anderen Gewichtung auch vertretbar gewesen, denn das ist eine Wertfrage.\n\nAls Nächstes kommt die Prüfung **„Drei Länder verhandeln über das Klima“** mit maximal 12 Punkten. Sie funktioniert wie eine Klassenarbeit: Du siehst alle Aufgaben auf einmal, arbeitest allein ohne Hinweise und gibst einmal vollständig ab.\n\n**Möchtest du jetzt mit der Prüfung weitermachen, oder hast du vorher noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "d6c7d2ad-492a-5027-9d72-44117f621b92",
+      "expectedStateVersion": 75,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "d6c7d2ad-492a-5027-9d72-44117f621b92",
+      "savedMastery": 1,
+      "stateVersion": 76,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "37fee069-6268-5953-a0c1-784051ecd703",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37fee069-6268-5953-a0c1-784051ecd703",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.4,
+    "learner": 13.4
+   }
+  },
+  {
+   "index": 207,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Drei Länder verhandeln über das Klima\n\n**Prüfung, maximal 12 Punkte.** Bearbeite alle Aufgaben allein und gib einmal vollständig ab.\n\n---\n\nAlbora, Berunia und Cadira sind Modellländer. Sie handeln nur miteinander. Alle Angaben sind Modelldaten. Mit Ausstoß ist immer Kohlendioxid gemeint.\n\n**Material: Die Länder**\n\n| | Albora | Berunia | Cadira |\n|---|---|---|---|\n| Einwohner in Millionen | 50 | 200 | 100 |\n| Ausstoß nach Herstellungsland, Millionen Tonnen im Jahr | 400 | 1 000 | 100 |\n| davon für Exporte | 40 | 300 | 10 |\n| Ausstoß für Importe, Millionen Tonnen im Jahr | 240 | 50 | 60 |\n| Ausstoß seit 1900, Milliarden Tonnen | 30 | 18 | 2 |\n| Einkommen je Kopf im Jahr, Euro | 45 000 | 14 000 | 3 000 |\n| Menschen ohne zuverlässigen Strom, Millionen | 0 | 40 | 60 |\n\nBerunia erzeugt seinen Strom vor allem aus Kohle.\n\n**Material: Aluminium**\n\nAlbora kauft jedes Jahr 5 Millionen Tonnen Aluminium in Berunia. Dort entstehen je Tonne Aluminium 16 Tonnen Ausstoß. Der Transport nach Albora verursacht 0,2 Tonnen je Tonne Aluminium und zählt im Modell nur beim Weltausstoß mit. Nun will Albora diese Menge selbst herstellen, mit 4 Tonnen Ausstoß je Tonne Aluminium. Berunia stellt dann 5 Millionen Tonnen weniger her. Sonst ändert sich nichts. Bei der Herstellung fallen am Ort des Werks Staub und giftiger Schlamm an. Eine Zeitung titelt: „Alboras Ausstoß steigt. Das Vorhaben schadet dem Klima.“\n\n**Material: Ein Projekt in Berunia**\n\nBerunia könnte mehr tun, als es bisher zugesagt hat. Das Projekt kostet Berunia 5 Milliarden Euro im Jahr. Es verringert Klimaschäden. Der Nutzen im Jahr beträgt 2 Milliarden Euro für Albora, 2,5 Milliarden Euro für Berunia und 1,5 Milliarden Euro für Cadira. Berunia lehnt das Projekt ab.\n\n**Material: Das Abkommen**\n\n- **Artikel 1:** Der gemeinsame Ausstoß soll bis 2040 von 1 500 auf 900 Millionen Tonnen im Jahr sinken.\n- **Artikel 2:** Jeder Staat muss ein eigenes Ziel festlegen und alle zwei Jahre öffentlich darüber berichten. Die Höhe bestimmt er selbst.\n- **Artikel 3:** Jeder Staat kann austreten.\n- **Neuer Vorschlag, Artikel 4:** Wer sein eigenes Ziel verfehlt, zahlt eine hohe Strafe. Bevor Artikel 4 gilt, darf jeder Staat sein Ziel noch einmal ändern.\n\nBisher zugesagt sind Senkungen um 150 Millionen Tonnen in Albora, 200 in Berunia und 10 in Cadira. Alle drei Länder haben sich außerdem zu den Nachhaltigkeitszielen der Vereinten Nationen bekannt. Diese sind rechtlich unverbindlich. Der Fortschritt wird gemessen und veröffentlicht.\n\n---\n\n**Aufgaben**\n\n**A.** Berechne Alboras heutigen Ausstoß nach Verbrauchsland. Erkläre, wie du die Emissionen für Exporte und Importe in der Rechnung berücksichtigst und warum. Berechne dann, wie sich durch das Vorhaben beim Aluminium Alboras Ausstoß nach Herstellungsland und der Ausstoß der Welt ändern. Beurteile damit die Schlagzeile. Nenne außerdem eine örtliche Umweltbelastung, die das Land wechselt, und sag, welches Land sie danach trifft.\n\n**B.** Schließe von Berunias Ablehnung auf ihre Ursache: Erkläre, warum Berunia das Projekt ablehnt, obwohl es sich für alle drei Länder zusammen lohnt. Nutze dabei Nicht-Rivalität und Nicht-Ausschließbarkeit. Nimm an, dass für jedes Land nur der eigene Vorteil zählt. Berechne außerdem, wie viel die beiden anderen Länder zusammen im Jahr für das Projekt mindestens zahlen müssen, damit Berunia mit dem Projekt nicht schlechter dasteht als ohne, und wie viel sie zusammen höchstens zahlen würden.\n\n**C.** Eine Delegierte sagt: „Mit Artikel 4 wird das gemeinsame Ziel sicher erreicht.“ Prüfe diese Behauptung mit den Artikeln. Vergleiche dazu die Summe der bisherigen Zusagen mit der Senkung, die für Artikel 1 nötig ist, und gib den Unterschied an. Beurteile dann selbst, ob das Abkommen mit Artikel 4 die drei Staaten dazu bewegen kann, genug für das gemeinsame Ziel zu tun. Nenne dafür einen Grund, der dafür spricht, und einen, der dagegen spricht, und entscheide. Erkläre außerdem, wie die Nachhaltigkeitsziele das Verhalten der Staaten beeinflussen können, obwohl sie unverbindlich sind.\n\n**D.** Die drei Länder zahlen in einen gemeinsamen Geldtopf für den Klimaschutz ein. Entscheide, ob Berunia als Land insgesamt mehr, gleich viel oder weniger einzahlen soll als Albora. Wende dazu Verursachung, Leistungsfähigkeit und Grundbedürfnisse an, jeweils mit einer Angabe aus dem Material, und begründe, welcher Maßstab für dich am schwersten wiegt. Leite daraus einen klimagerechten Weg für Berunias Entwicklung ab: Nenne eine Maßnahme für die Grundbedürfnisse und eine gegen den Ausstoß und sag, wer sie bezahlt. Nenne zum Schluss einen Einwand gegen deine Entscheidung."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "37fee069-6268-5953-a0c1-784051ecd703",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 208,
+   "conversation": 40,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ausstoß und Aluminium**\n\n**Verbrauchsausstoß Albora:** 400 − 40 + 240 = **600 Mio. t**\n\nDie Exporte ziehe ich ab, weil diese Güter im Ausland verbraucht werden. Die Importe zähle ich dazu, weil Albora diese Güter selbst verbraucht, auch wenn der Ausstoß woanders entsteht.\n\n**Vorhaben:**\n- Albora, Herstellungsland: 5 · 4 = +20 Mio. t, also **420 statt 400**\n- Berunia: 5 · 16 = −80 Mio. t\n- Transport fällt weg: 5 · 0,2 = −1 Mio. t\n- Welt: 20 − 80 − 1 = **−61 Mio. t**\n\n**Schlagzeile:** Der erste Satz stimmt nur für die Zählung nach Herstellungsland. Nach Verbrauch sinkt Alboras Ausstoß sogar (600 − 80 + 20 = 540). Der zweite Satz ist falsch, weil für das Klima der Weltausstoß zählt, und der sinkt um 61 Mio. t.\n\n**Örtliche Belastung:** Staub (und giftiger Schlamm) wechseln von Berunia nach Albora und treffen dann die Menschen am Werk in Albora.\n\n**B. Das Projekt**\n\n- Berunia allein: 2,5 − 5 = **−2,5 Mrd. €**\n- Alle zusammen: 2 + 2,5 + 1,5 − 5 = **+1 Mrd. €**\n\nWeniger Klimaschäden sind nicht ausschließbar: Albora und Cadira profitieren, auch wenn sie nichts zahlen, und Berunia kann von ihnen nichts dafür verlangen. Sie sind auch nicht rival: Alboras Nutzen nimmt Berunia und Cadira nichts weg. Berunia trägt also alle Kosten, bekommt aber nur seinen Teil des Nutzens, und lehnt deshalb ab.\n\n- **Mindestens** müssen die anderen zusammen **2,5 Mrd. €** zahlen (5 − 2,5).\n- **Höchstens** würden sie **3,5 Mrd. €** zahlen (2 + 1,5), so viel ist ihr Nutzen.\n\n**C. Das Abkommen**\n\nNötige Senkung: 1 500 − 900 = 600 Mio. t. Zugesagt: 150 + 200 + 10 = 360 Mio. t. **Es fehlen 240 Mio. t.**\n\nDie Behauptung ist falsch. Artikel 4 bestraft nur das Verfehlen des *eigenen* Ziels, und das bestimmt jeder selbst (Artikel 2). Selbst wenn alle ihre Zusagen einhalten, bleiben 1 140 Mio. t. Außerdem darf jeder sein Ziel vorher ändern und nach Artikel 3 austreten.\n\n- **Dafür:** Die Strafe macht es teuer, ein Ziel zu verfehlen, die Zusagen werden also eher eingehalten.\n- **Dagegen:** Aus Angst vor der Strafe können die Staaten ihr Ziel vorher senken oder austreten.\n\n**Entscheidung:** Nein, mit Artikel 4 bewegt das Abkommen die Staaten nicht zu genug Klimaschutz, weil nichts sie zu höheren Zielen bringt.\n\n**Nachhaltigkeitsziele:** Sie geben eine gemeinsame Richtung vor. Weil der Fortschritt gemessen und veröffentlicht wird, kann man vergleichen, und wer zurückliegt, gerät durch Bürger und andere Staaten unter Druck und riskiert seinen Ruf. Sicher wirkt das aber nicht.\n\n**D. Der Geldtopf**\n\n**Entscheidung:** Berunia soll als Land **weniger** einzahlen als Albora.\n\n- **Verursachung:** Seit 1900 hat Albora 30 Mrd. t, Berunia 18 Mrd. t, je Kopf sind das 600 t gegen 90 t. Das spricht für weniger. (Heute nach Herstellung liegt Berunia mit 1 000 gegen 400 Mio. t vorne, nach Verbrauch je Kopf aber bei 750 : 200 = 3,75 t gegen 12 t.)\n- **Leistungsfähigkeit:** Je Kopf hat Berunia 14 000 €, Albora 45 000 €. Das Gesamteinkommen ist in Berunia aber größer (2 800 gegen 2 250 Mrd. €), danach müsste es mehr zahlen.\n- **Grundbedürfnisse:** In Berunia haben 40 Mio. Menschen keinen zuverlässigen Strom, in Albora niemand. Das spricht für weniger.\n\n**Am schwersten** wiegt für mich die Verursachung je Kopf, weil CO₂ lange in der Atmosphäre bleibt und Albora mit dem Ausstoß reich werden konnte.\n\n**Weg für Berunia:**\n- **Grundbedürfnisse:** Die 40 Mio. Menschen bekommen zuverlässigen Strom aus Wind und Sonne, bezahlt aus dem Geldtopf, also vor allem von Albora.\n- **Gegen den Ausstoß:** keine neuen Kohlekraftwerke und die alten schrittweise ersetzen. Das bezahlen Berunia und der Geldtopf gemeinsam, weil Berunia insgesamt durchaus Einkommen hat.\n\n**Einwand:** Berunia hat das größere Gesamteinkommen und stellt heute zwei Drittel des gemeinsamen Ausstoßes her (1 000 von 1 500). Man könnte deshalb sagen, es müsse mindestens gleich viel zahlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 12 von 12 Punkten, bestanden\n\nZum Bestehen waren 10 Punkte nötig. Nach meiner Einschätzung beherrschst du das Prüfungsziel „Drei Länder verhandeln über das Klima“, und es ist als gemeistert gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A. Ausstoß und Aluminium** | 3 / 3 | 600 Mio. t mit Begründung, +20 in Albora, −61 weltweit, Schlagzeile nach beiden Zählweisen geprüft, Staub und Schlamm treffen nun Albora |\n| **B. Das Projekt** | 3 / 3 | −2,5 Mrd. € für Berunia gegen +1 Mrd. € für alle, beide Merkmale des öffentlichen Gutes, Spanne 2,5 bis 3,5 Mrd. € |\n| **C. Das Abkommen** | 3 / 3 | Lücke von 240 Mio. t, Strafe gilt nur für das eigene Ziel, Grund dafür und dagegen, klare Entscheidung, Wirkung der UN-Ziele |\n| **D. Der Geldtopf** | 3 / 3 | alle drei Maßstäbe mit Zahlen, begründete Gewichtung, Maßnahmen mit Zahlern, Einwand |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **A:** Die Musterlösung nennt eine Voraussetzung, die bei dir fehlt, aber keinen Punkt kostet. Die −61 Mio. t gelten nur, wenn Berunia wirklich weniger herstellt und das Aluminium nicht an andere verkauft. Im Modell ist das vorgegeben, in der Wirklichkeit wäre es zu prüfen.\n- **C:** Du sagst, nichts bringe die Staaten zu höheren Zielen. Man kann auch anders urteilen: Die Strafe schafft Vertrauen, dass die anderen liefern, und das kann zu höheren Zusagen ermutigen. Auch der Druck durch die Berichte, den du selbst bei den UN-Zielen nennst, könnte dazu führen. Beide Urteile sind vertretbar.\n- **D:** Die Musterlösung gewichtet die Grundbedürfnisse am stärksten, du die Verursachung je Kopf. Beides zählt voll. Auch „Berunia zahlt mehr“ wäre mit passender Begründung möglich gewesen.\n\nAls Nächstes käme **„Wirtschaftsethische Ansätze anwenden“**: Eine wirtschaftliche Entscheidung wird nach Pflichten, nach Folgen und nach der Fairness von Regeln beurteilt.\n\n**Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung besprechen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "37fee069-6268-5953-a0c1-784051ecd703",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "37fee069-6268-5953-a0c1-784051ecd703",
+      "expectedStateVersion": 76,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "37fee069-6268-5953-a0c1-784051ecd703",
+      "savedMastery": 1,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 20.7
+   }
+  }
+ ]
+}

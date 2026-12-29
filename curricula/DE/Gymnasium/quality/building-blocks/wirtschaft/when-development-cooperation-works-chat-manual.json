@@ -1,0 +1,935 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "de439137-39a2-55fb-8dd9-608485878330",
+ "label": "when-development-cooperation-works",
+ "title": "Wann Entwicklungszusammenarbeit wirkt",
+ "taskId": "1584d9e3-f977-5405-86e6-31b00404eb40",
+ "contentSha256": "sha256:f8c594400123c9d1ce6e7bbc279adfe9edc227b4f4e5bff03d0c9a6a47cb44c8",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:0023833340b39230e3773c657ffea98f46c59f0378e58862e3acdb250dec2836"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q3-lk",
+  "focus": "the selected building blocks",
+  "blocks": 19,
+  "sequence": [
+   "what-a-state-can-still-decide-alone",
+   "common-rules-despite-mistrust",
+   "from-coal-and-steel-to-the-euro",
+   "eu-enlargement",
+   "support-for-weaker-regions",
+   "what-a-currency-area-needs",
+   "europe-and-global-competition",
+   "newer-theories-of-trade",
+   "persistent-current-account-surpluses-and-deficits",
+   "exchange-rate-regimes-and-the-trilemma",
+   "making-banks-more-resilient",
+   "who-assesses-credit-risk",
+   "rules-for-the-global-economy",
+   "having-a-say-without-being-elected",
+   "why-some-countries-catch-up",
+   "when-skilled-workers-emigrate",
+   "when-development-cooperation-works",
+   "the-transition-to-a-climate-neutral-economy",
+   "tomorrow-s-economy"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 216,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q3-lk/manual/walk-manual-transcript-216.json",
+   "finalSha256": "sha256:534e017523b041d3995198eb533574cea9d50e12b6ec4ffbd3d612a44fcf60ac",
+   "sha256": "sha256:43411c6b20e67120ae139f6e7681421c0262d7488b4db6c82990a5f60815153c",
+   "bytes": 915301,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 128,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 183,
+   "firstGoalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 182
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+     "completed": true,
+     "turn": 185,
+     "conversation": 33,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2",
+     "completed": true,
+     "turn": 190,
+     "conversation": 34,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 187,
+   "conversation": 33,
+   "stoppedAtGoalId": "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 34,
+   "turn": 188,
+   "newLearningSession": true,
+   "resumedAtGoalId": "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "1584d9e3-f977-5405-86e6-31b00404eb40",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:006ce543b4b3cf058d33fb8b73b9472e3064dbab68c3c4762c60136efbc55056",
+    "rubricRevision": "sha256:802b83dcd9b7c297eaa634ed8ba355e4466e5e9ba71c971da46ca8a9f4be4470",
+    "fingerprint": "sha256:8c96ce8c335f0bd58391e32cb5089dc20adaf0ed376d6f19093c8bc8d73e5d87",
+    "passedAt": "2026-12-28T23:16:39.797181Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 191,
+   "taskCoverage": 1,
+   "handedInTurn": 192,
+   "evaluatedInTurn": 192,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 192,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 192,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:006ce543b4b3cf058d33fb8b73b9472e3064dbab68c3c4762c60136efbc55056",
+    "rubricRevision": "sha256:802b83dcd9b7c297eaa634ed8ba355e4466e5e9ba71c971da46ca8a9f4be4470",
+    "fingerprint": "sha256:8c96ce8c335f0bd58391e32cb5089dc20adaf0ed376d6f19093c8bc8d73e5d87",
+    "passedAt": "2026-12-28T23:16:39.797181Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+   "toTitle": "Wirtschaftliche Folgen der ökologischen Transformation beurteilen",
+   "to": {
+    "block": "the-transition-to-a-climate-neutral-economy",
+    "unitId": "00a25db7-8109-5dae-9ef7-e30db81240d7"
+   },
+   "turn": 193,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 182,
+   "goalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 5,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 186,
+   "goalId": "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 191,
+   "goalId": "1584d9e3-f977-5405-86e6-31b00404eb40",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 4,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 193,
+   "goalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 3,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 33,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T23:14:10.205Z",
+   "endedAt": "2026-12-28T23:15:03.735Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 34,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T23:15:04.616Z",
+   "endedAt": "2026-12-28T23:17:03.434Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "b8c7458a-7642-53bf-b20e-d2a715ff6ed7": "Die Wirkung eines Entwicklungsprogramms beurteilen",
+  "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2": "Akteure der Entwicklungszusammenarbeit vergleichen",
+  "1584d9e3-f977-5405-86e6-31b00404eb40": "Kanäle am Miru: Was hat das Wasser gebracht?",
+  "03465f03-89c1-501e-ad7c-88c1bccccb0e": "Wirtschaftliche Folgen der ökologischen Transformation beurteilen",
+  "7d399b4d-d057-5284-8e2c-6778e023307d": "Aktuelle wirtschaftliche und rechtliche Entwicklungen bewerten"
+ },
+ "cost": {
+  "coachUsd": 0.6289,
+  "learnerUsd": 0.1145,
+  "totalUsd": 0.7434
+ },
+ "startedAt": "2026-12-28T23:14:10.205Z",
+ "finishedAt": "2026-12-28T23:17:03.434Z",
+ "transcript": [
+  {
+   "index": 182,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Die Wirkung eines Entwicklungsprogramms beurteilen\n\nHier geht es darum, wie sicher man sagen kann, dass eine Verbesserung wirklich **am Programm** liegt, und wem es genützt hat.\n\n**Ein Fall zum Einstieg** (Modellland, Modelldaten):\nIn Tamora gibt die Organisation Schultopf an einigen Schulen ein Jahr lang warmes Essen aus. Vorher kamen dort an einem gewöhnlichen Tag 60 von 100 Kindern zur Schule, danach sind es 78. Schultopf meldet:\n\n> „Wir haben 900 000 Essen ausgegeben. Der Schulbesuch stieg um 18 Prozentpunkte. So stark wirkt unser Programm.“\n\n**Was meinst du: Kann man das so sagen? Und was müsstest du wissen, um es zu prüfen?**\n\nEine erste Idee reicht. Wenn du lieber zuerst eine Erklärung am Beispiel möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+      "expectedStateVersion": 107,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 108
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 183,
+   "conversation": 33,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Wirkung eines Entwicklungsprogramms beurteilen\n\nEs geht darum, ob ein Programm wirklich etwas verändert hat oder ob es nur so aussieht.\n\n**Der Fall (Modelldaten):** Im Modellland Tamora gibt die Organisation Schultopf an einigen Schulen ein Jahr lang warmes Essen aus. Vorher kamen dort an einem gewöhnlichen Tag 60 von 100 Kindern zur Schule, danach sind es 78. Schultopf meldet:\n\n> „Wir haben 900 000 Essen ausgegeben. Der Schulbesuch stieg um 18 Prozentpunkte. So stark wirkt unser Programm.“\n\n**Deine erste Einschätzung:** Stimmt das? Was müsstest du noch wissen, um es beurteilen zu können?\n\nEine vorläufige Idee reicht. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst am Beispiel. Falls du an diesem Ziel schon gearbeitet hast, schreib mir kurz, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 108,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2
+   }
+  },
+  {
+   "index": 184,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Einschätzung: So einfach stimmt das nicht. Die 18 Punkte sind nur ein Vorher-Nachher-Vergleich, und der Anstieg könnte auch andere Gründe haben, zum Beispiel eine bessere Ernte oder dass weniger Kinder krank waren. Die 900 000 Essen zeigen nur, was ausgegeben wurde, nicht was es bewirkt hat.\n\nIch müsste wissen, wie sich der Schulbesuch im selben Jahr an ähnlichen Schulen ohne Essen entwickelt hat.",
+   "coach": [
+    "Deine Einschätzung trifft zwei wichtige Punkte:\n\n- **Leistung ist nicht Wirkung:** Die 900 000 Essen zeigen nur, was ausgegeben wurde.\n- **Vorher-nachher reicht nicht:** Ernte oder Krankheit könnten den Schulbesuch auch ohne Programm verändert haben. Deshalb braucht es ähnliche Schulen ohne Essen, und du vergleichst die *Veränderungen* beider Gruppen.\n\nWende das jetzt an einem neuen Fall selbst an.\n\n### Getreide im Speicher\n\nIm Modellland Belmora verlieren Höfe nach der Ernte einen Teil ihres Getreides an Mäuse und Schimmel. Die Organisation Kornschutz verschenkt in einigen Dörfern Speicher aus Metall. Den Transport zum Hof muss jeder Hof selbst bezahlen. Ähnliche Dörfer ohne solche Speicher dienen als Vergleich.\n\nDie Tabelle zeigt, wie viel Prozent ihrer Ernte die Höfe im Durchschnitt verlieren. In beiden Gruppen ist die Hälfte der Höfe klein und die andere Hälfte groß. Alle Zahlen sind Modelldaten.\n\n| Höfe | Programmdörfer vorher | Programmdörfer nachher | Vergleichsdörfer vorher | Vergleichsdörfer nachher |\n|---|---|---|---|---|\n| alle | 30 % | 18 % | 28 % | 24 % |\n| kleine | 34 % | 26 % | 32 % | 28 % |\n| große | 26 % | 10 % | 24 % | 20 % |\n\n**a)** Schätze für alle Höfe zusammen, um wie viele Prozentpunkte das Programm die Verluste gesenkt hat. Deute das Ergebnis in einem Satz.\n\n**b)** Kornschutz schreibt: „Wir haben 3 000 Speicher verteilt. Das beweist die Wirkung. Sie beträgt 12 Prozentpunkte, denn um so viel sanken die Verluste in unseren Dörfern.“ Finde die beiden Denkfehler.\n\n**c)** Schätze die Wirkung auf die Verluste getrennt für kleine und große Höfe. Für welche Höfe sprechen die Daten für den stärkeren Rückgang durch das Programm? Nenne mit dem Text einen möglichen Grund.\n\n**d)** Jetzt rückwärts: Später stellt sich heraus, dass das Programm in Wahrheit stärker wirkt, als du in a) berechnet hast. Erfinde ein Ereignis in den Vergleichsdörfern, das den Unterschied erklärt. Begründe, warum es die Schätzung in diese Richtung verschiebt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 3.1
+   }
+  },
+  {
+   "index": 185,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\nProgrammdörfer: 18 − 30 = −12 Punkte\nVergleichsdörfer: 24 − 28 = −4 Punkte\nWirkung: −12 − (−4) = **−8 Punkte**\n\nDas Programm hat die Verluste schätzungsweise um 8 Prozentpunkte gesenkt. Das gilt unter der Annahme, dass sich die Programmdörfer ohne Speicher genauso entwickelt hätten wie die Vergleichsdörfer.\n\n**b)**\n1. Die 3 000 Speicher sind nur die Leistung. Sie zeigen nicht, ob die Speicher benutzt werden und die Verluste dadurch sinken.\n2. Die 12 Punkte sind ein reiner Vorher-Nachher-Vergleich. 4 Punkte Rückgang gab es auch ohne Speicher, also bleiben nur etwa 8 Punkte.\n\n**c)**\nKleine Höfe: (26 − 34) − (28 − 32) = −8 − (−4) = **−4 Punkte**\nGroße Höfe: (10 − 26) − (20 − 24) = −16 − (−4) = **−12 Punkte**\nProbe: Beide Gruppen sind gleich groß, und (4 + 12) / 2 = 8. Das passt zu a).\n\nDie Daten sprechen für einen stärkeren Rückgang bei den großen Höfen. Ein möglicher Grund ist, dass jeder Hof den Transport selbst bezahlen muss. Kleine Höfe können sich das vielleicht seltener leisten, sodass bei ihnen weniger Speicher tatsächlich ankommen und genutzt werden.\n\n**d)**\nEreignis: Im selben Jahr führt eine andere Organisation nur in den Vergleichsdörfern eine Aktion gegen Mäuse durch.\n\nDadurch sinken die Verluste dort stärker, als sie es sonst getan hätten. Der Vergleich überschätzt dann, was in den Programmdörfern auch ohne Speicher passiert wäre. Ohne die Aktion wären die Verluste in den Vergleichsdörfern zum Beispiel nur um 1 Punkt statt um 4 gesunken. Die Wirkung wäre dann 12 − 1 = 11 Punkte statt 8, wir haben sie also unterschätzt.",
+   "coach": [
+    "**Alle vier Teile sind richtig. Das Lernziel „Die Wirkung eines Entwicklungsprogramms beurteilen“ ist damit gemeistert und gespeichert.**\n\n- **a)** Die 8 Prozentpunkte stimmen, und du hast die Annahme genannt, ohne die die Zahl nichts belegt.\n- **b)** Du hast beide Fehler erkannt: Leistung mit Wirkung verwechselt und den Vorher-Nachher-Vergleich als Beweis genommen.\n- **c)** −4 und −12 Punkte sind korrekt, die Probe ist eine gute Kontrolle. Der Transport ist eine plausible Erklärung, durch diese Daten aber noch nicht belegt. Auch für die kleinen Höfe zeigt sich ein Nutzen, nur ein geringerer.\n- **d)** Richtung und Begründung stimmen: Sinken die Verluste im Vergleich durch die Aktion stärker, wird die Wirkung der Speicher unterschätzt.\n\n**Als Ergänzung** kannst du die Annahme noch auf zwei Arten prüfen:\n- Haben sich beide Gruppen schon vor dem Programm ähnlich entwickelt?\n- Beeinflusst das Programm selbst die Vergleichsdörfer, etwa weil Mäuse von den dichten Speichern dorthin abwandern?\n\nAls nächstes Thema steht **„Akteure der Entwicklungszusammenarbeit vergleichen“** an. Sollen wir damit weitermachen, oder hast du noch Fragen zur Wirkungsschätzung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+      "expectedStateVersion": 108,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b8c7458a-7642-53bf-b20e-d2a715ff6ed7",
+      "savedMastery": 1,
+      "stateVersion": 109,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 8
+   }
+  },
+  {
+   "index": 186,
+   "conversation": 33,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Akteure der Entwicklungszusammenarbeit vergleichen\n\nAlle wollen helfen und streiten trotzdem. Wir schauen uns an, warum.\n\n**Der Fall:** Das Schulessen in Tamora soll weitergehen. Daran sind beteiligt:\n\n- der **Geberstaat Nordland**, der das Essen bezahlt, aber verlangt, dass der Reis aus Nordland kommt,\n- die **Weltbank**, die Tamora einen Kredit für die Schulküchen gibt,\n- die **NGO Schultopf** (eine Organisation, die keinem Staat gehört und keinen Gewinn machen will), die kocht,\n- die **Familien vor Ort**, von denen manche lieber ihre eigene Hirse an die Küchen verkaufen würden.\n\nZwei Begriffe helfen dabei: Die **Rolle** ist, was jemand beiträgt und entscheidet. Das **Interesse** ist, was er damit erreichen will.\n\n**Deine erste Idee:** Warum könnte Nordland auf dem eigenen Reis bestehen, obwohl die Familien lieber Hirse liefern würden? Und worauf achtet wohl die Weltbank besonders?\n\nEine Vermutung reicht. Wenn du erst eine Erklärung mit allen vier Akteuren möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2",
+      "expectedStateVersion": 109,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 110
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "03465f03-89c1-501e-ad7c-88c1bccccb0e"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 187,
+   "conversation": 33,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. **„Die Wirkung eines Entwicklungsprogramms beurteilen“** ist gemeistert und gespeichert. Bei den **Akteuren der Entwicklungszusammenarbeit** steigen wir beim nächsten Mal ein.\n\nWenn du weitermachen willst und deine Lernsitzung abgelaufen ist (sie gilt 24 Stunden), wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 188,
+   "conversation": 34,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Akteure der Entwicklungszusammenarbeit vergleichen\n\nDas gehört zur Frage, **wann Entwicklungszusammenarbeit wirkt**. Dafür musst du wissen, wer an einem Vorhaben mitwirkt und was die Beteiligten jeweils wollen.\n\n**Der Fall:** Im Land Tamora soll ein Schulessen weitergehen.\n- Der Geberstaat Nordland bezahlt es, verlangt aber, dass der Reis aus Nordland kommt.\n- Die Weltbank gibt Tamora einen Kredit für die Küchen.\n- Die NGO (Nichtregierungsorganisation) „Schultopf“ kocht und schult das Personal.\n- Die Bauernfamilien vor Ort würden lieber ihre eigene Hirse an die Schulküchen verkaufen.\n\nZwei Begriffe helfen dir:\n- **Rolle:** Was trägt jemand bei, und was entscheidet er?\n- **Interesse:** Was will er damit erreichen?\n\n**Deine erste Idee:** Alle wollen, dass die Kinder satt werden. Warum streiten Nordland und die Bauernfamilien trotzdem über den Reis?\n\nAntworte einfach in eigenen Worten, eine Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag Bescheid. Falls du an diesem Ziel schon gearbeitet hast, schreib kurz dazu, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 110,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "03465f03-89c1-501e-ad7c-88c1bccccb0e"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4
+   }
+  },
+  {
+   "index": 189,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Satte Kinder wollen zwar alle, aber jeder verfolgt daneben noch ein eigenes Ziel. Nordland will wahrscheinlich, dass seine eigenen Reisbauern oder Firmen am Geschäft verdienen, die Bauernfamilien in Tamora brauchen die Schulküchen als Abnehmer für ihre Hirse und damit als Einkommen. Und beim Reis kann nur einer von beiden liefern.",
+   "coach": [
+    "Deine Vermutung trifft den Kern. Du trennst das **gemeinsame Ziel** (satte Kinder) von den **eigenen Interessen** (Aufträge für Nordland, Einkommen für die Bauernfamilien). Du hast auch erkannt, wo der Konflikt entsteht: Beim Reis schließt das eine das andere aus. Eine Bedingung wie die von Nordland heißt **Lieferbindung**.\n\nEin Gedanke hilft dir, Interessen zu erklären: Frag, **wem ein Akteur Rechenschaft gibt**, also wem er sein Handeln erklären muss. Nordland gibt zum Beispiel Steuergeld aus und muss zu Hause zeigen, dass das nützt.\n\nJetzt probierst du es selbst an einem neuen Fall.\n\n**Ein Kühlhaus am Hafen**\n\nIm Modellland Orun soll am Hafen von Sela ein Kühlhaus für Fisch entstehen. Der Geberstaat Westmark schenkt dafür Geld. Die Weltbank gibt dem Staat Orun einen Kredit. Die NGO Frischfang bildet Menschen aus, die das Kühlhaus betreiben sollen. In Sela verdirbt frischer Fisch heute schnell. Deshalb verkaufen ihn die Fischerfamilien oft billig an die Räucherbetriebe im Ort.\n\nBei einem Treffen hat jemand vier Aussagen notiert, aber die Namen vergessen:\n\n- **Aussage 1:** „Der Kredit läuft 20 Jahre. Wir prüfen jedes Jahr die Abrechnung, damit wir früh merken, wenn die Rückzahlung in Gefahr ist.“\n- **Aussage 2:** „Unser Parlament fragt, was mit dem Steuergeld geschieht. Wir geben das Geld nur, wenn die Kühltechnik aus unseren Fabriken kommt.“\n- **Aussage 3:** „Unsere Kurse sollen denen helfen, die am wenigsten verdienen. Und wer uns Geld spendet, will bald Ergebnisse sehen.“\n- **Aussage 4:** „Wer bezahlt hier bei uns den Strom, wenn ihr alle wieder weg seid?“\n\na) Jetzt rückwärts: Ordne jede Aussage einem der vier Akteure zu. Nenne jeweils seine Rolle und ein Interesse, das aus der Aussage spricht.\n\nb) Erkläre, warum Fischerfamilien und Räucherbetriebe das Kühlhaus verschieden bewerten können, obwohl beide zu den Menschen vor Ort gehören.\n\nc) Jemand sagt: „Westmark verschenkt das Geld. Wer schenkt, hat keine eigenen Interessen. Also kann Westmark für alle neutral entscheiden.“ Finde den Denkfehler.\n\nd) Schlage eine Regel vor, durch die die Menschen in Sela mitentscheiden. Nenne einen Grund für deine Regel und einen Grund dagegen, der sich auf das Interesse eines anderen Akteurs stützt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 2.8
+   }
+  },
+  {
+   "index": 190,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n\n- **Aussage 1: Weltbank.** Rolle: Sie gibt Orun den Kredit und prüft die Abrechnungen. Interesse: Das Geld soll zurückgezahlt werden.\n- **Aussage 2: Westmark.** Rolle: Geber, der das Geld schenkt und eine Bedingung daran knüpft (Lieferbindung). Interesse: Aufträge für die eigenen Fabriken, damit es den Steuereinsatz vor dem Parlament rechtfertigen kann.\n- **Aussage 3: NGO Frischfang.** Rolle: Sie bildet das Personal aus. Interesse: den Ärmsten helfen und den Spendern bald Ergebnisse zeigen, damit weiter Geld kommt.\n- **Aussage 4: Menschen vor Ort in Sela**, vermutlich eine Fischerfamilie. Das ist der übrige Akteur, wenn man die Leute vor Ort als vierten zählt. Oben im Fall werden aber auch die Weltbank, Westmark und die NGO genannt, also passt es so. Rolle: Sie nutzen das Kühlhaus und müssen es später weiterführen. Interesse: Der Betrieb soll bezahlbar bleiben, auch wenn die Geldgeber weg sind.\n\n**b) Fischer und Räucherbetriebe**\n\nDie Fischerfamilien können ihren Fisch mit Kühlhaus länger aufbewahren. Sie müssen nicht mehr schnell und billig verkaufen und können wahrscheinlich bessere Preise erzielen. Für die Räucherbetriebe ist gerade der billige Fisch ein Vorteil. Wenn er nicht mehr so schnell verdirbt, müssen sie mehr zahlen oder bekommen weniger. „Die Menschen vor Ort“ haben also nicht ein einziges Interesse. Das gilt allerdings nur, wenn die Fischer die Kühlung auch bezahlen können.\n\n**c) Denkfehler**\n\nDass Westmark nichts zurückverlangt, heißt nicht, dass es nichts erreichen will. Aussage 2 zeigt das: Die Technik muss aus Westmark kommen, ein Teil des Geldes fließt also an die eigenen Fabriken zurück. Außerdem muss Westmark sich vor seinem Parlament rechtfertigen und nicht vor den Leuten in Sela. Deshalb ist es nicht neutral.\n\n**d) Regel**\n\nÜber Standort, Technik und Kühlgebühren entscheidet ein Ausschuss in Sela mit, in dem Fischerfamilien, Räucherbetriebe und die Stadt vertreten sind. Ohne seine Zustimmung wird nicht gebaut.\n\n- **Dafür:** Die Leute vor Ort müssen das Kühlhaus später betreiben und den Strom bezahlen. Wenn sie mitentscheiden, passt es eher zu dem, was sie sich leisten können.\n- **Dagegen:** Der Ausschuss könnte niedrige Gebühren durchsetzen, die die Kosten nicht decken. Dann gerät aus Sicht der Weltbank die Rückzahlung des Kredits in Gefahr.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Ziel „Akteure der Entwicklungszusammenarbeit vergleichen“ ist nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a)** Alle vier Zuordnungen stimmen, und du trennst bei jedem Akteur Rolle und Interesse.\n- **b)** Du zeigst, dass die Menschen vor Ort keine einheitliche Gruppe sind: Was den Fischern nützt, kann die Räucherbetriebe belasten. Deine Einschränkung, dass die Fischer die Kühlung bezahlen können müssen, ist stark.\n- **c)** Du hast den Denkfehler klar benannt und mit der Lieferbindung und der Rechenschaft vor dem Parlament belegt.\n- **d)** Deine Regel ist konkret, und der Gegengrund setzt richtig beim Rückzahlungsinteresse der Weltbank an.\n\n**Ein Tipp für die Prüfung:** Bei Mitsprache-Regeln kannst du auch fragen, wer sich *innerhalb* des Ausschusses durchsetzt. Einflussreiche Gruppen, hier vielleicht die Räucherbetriebe, könnten die Fischerfamilien überstimmen.\n\nAls Nächstes ist die Prüfungsaufgabe **„Kanäle am Miru: Was hat das Wasser gebracht?“** vorgeschlagen, die diese Einheit abschließt. Dort arbeitest du allein, und ich gebe erst nach deiner vollständigen Abgabe Rückmeldung.\n\nWollen wir damit weitermachen, oder hast du erst noch Fragen zum bisherigen Thema?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2",
+      "expectedStateVersion": 110,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2d8cc4f2-9ee2-5d9c-a019-7d3a1e9a1db2",
+      "savedMastery": 1,
+      "stateVersion": 111,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "1584d9e3-f977-5405-86e6-31b00404eb40"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 9.5
+   }
+  },
+  {
+   "index": 191,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Kanäle am Miru: Was hat das Wasser gebracht?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Du bearbeitest alle Teile allein und gibst **einmal vollständig** ab. Vorher gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\nAlle Angaben sind erfundene Modelldaten aus dem Modellland Savira.\n\n## Das Programm\n\nDie NGO Grünkanal hat in den Dörfern am Oberlauf des Flusses Miru Kanäle gebaut. Sie leiten Flusswasser auf die Felder. In der Trockenzeit nehmen sie dem Miru etwa ein Drittel seines Wassers. Der Miru fließt zuerst an den Dörfern am Oberlauf vorbei und danach an den Dörfern am Unterlauf. Der Talo ist ein anderer Fluss, der mit dem Miru nicht verbunden ist. Die Dörfer am Unterlauf und am Talo haben keine Kanäle.\n\nAlle Dörfer nutzen Flusswasser für ihre Felder. Böden und Anbau sind überall ähnlich. Vor dem Bau entwickelten sich die Einkommen in allen drei Gruppen gleich. Seit dem Bau regnet es in ganz Savira mehr als früher. Andere Programme gab es nicht.\n\nIn jeder Gruppe besitzen 60 von 100 Haushalten eigenes Land. Die übrigen 40 haben kein Land. Sie arbeiten gegen Lohn auf fremden Feldern. Oft tragen sie dort Wasser zu den Pflanzen.\n\n**Tabelle 1: Jahreseinkommen je Haushalt im Durchschnitt aller Haushalte, in Euro**\n\n| Dörfer | vor dem Bau | drei Jahre nach dem Bau |\n|---|---|---|\n| Oberlauf | 800 | 1 100 |\n| Unterlauf | 800 | 740 |\n| Talo | 790 | 950 |\n\n**Tabelle 2: Jahreseinkommen je Haushalt im Durchschnitt, getrennt nach Landbesitz, in Euro**\n\n| Dörfer | mit Land, vorher | mit Land, nachher | ohne Land, vorher | ohne Land, nachher |\n|---|---|---|---|---|\n| Oberlauf | 1 000 | 1 450 | 500 | 575 |\n| Unterlauf | 1 000 | 930 | 500 | 455 |\n| Talo | 990 | 1 190 | 490 | 590 |\n\n## Die Beteiligten\n\n- Der Geberstaat **Kalden** schenkte 4 Millionen Euro aus Steuern. Bedingung war, dass alle Pumpen von Firmen aus Kalden kommen. Werkstätten in Savira bieten gleichwertige Pumpen billiger an.\n- Die **Weltbank** gab dem Staat Savira einen Kredit über 6 Millionen Euro. Sie verlangt jedes Jahr eine geprüfte Abrechnung. Außerdem müssen die Haushalte, die Kanalwasser nutzen, eine Gebühr zahlen. Mit ihr zahlt der Staat den Kredit zurück.\n- **Grünkanal** plante und baute die Kanäle. In einem Werbebrief bittet die NGO mit dem Satz „Schon 40 Kilometer Kanal!“ um neue Spenden.\n- Von den **Menschen vor Ort** wurden bei der Planung nur Haushalte mit Land am Oberlauf gefragt. Sie halten die Kanäle heute sauber.\n\n## Aus dem Bericht von Grünkanal\n\n> „Bei uns am Oberlauf stieg das Einkommen je Haushalt um 300 Euro im Jahr. Am Unterlauf, wo es keine Kanäle gibt, sank es um 60 Euro. Unser Programm hat also 300 + 60 = 360 Euro je Haushalt gebracht.“\n\n## Zwei Vorschläge für weitere Kanäle am Miru\n\n- **Vorschlag 1** kommt von Kalden: „Unser Geld ist geschenkt. Außerdem wollen alle Beteiligten dasselbe, nämlich weniger Armut. Also soll Kalden allein entscheiden, wo gebaut und wie viel Wasser entnommen wird.“ Der Bau würde in drei Monaten beginnen.\n- **Vorschlag 2:** Ein gewählter Rat aus allen Dörfern am Miru entscheidet. In ihm sitzen Haushalte mit Land und ohne Land. Kalden prüft nur, wofür das Geld ausgegeben wird. Der Bau würde erst in einem Jahr beginnen.\n\n## Aufgaben\n\n**A.** Prüfe, ob die Rechnung im Bericht von Grünkanal rechnerisch stimmt und ob sie die Wirkung am Oberlauf verlässlich schätzt. Beurteile, wie gut sich die Dörfer am Unterlauf und am Talo jeweils eignen, um die Einkommensentwicklung am Oberlauf ohne Kanäle zu schätzen. Stütze dein Urteil auf das Material und benenne die Annahme, die auch beim besseren Vergleich bleibt. Schätze mit Tabelle 1 die Wirkung auf das Jahreseinkommen je Haushalt am Oberlauf.\n\n**B.** Schätze mit Tabelle 2 die Wirkung auf das Jahreseinkommen am Oberlauf getrennt für Haushalte mit und ohne Land. Nutze die Vergleichsgruppe aus A. Deute beide Ergebnisse und sage, was du für Haushalte derselben Art annehmen musst. Nenne mit dem Material einen möglichen Grund für den Unterschied.\n\n**C.** Vergleiche die Rollen von Kalden, der Weltbank, Grünkanal und einer betroffenen Gruppe vor Ort. Wer stellt Geld bereit und setzt Bedingungen, wer plant die Kanäle und wer trägt Folgen, ohne bei der Planung gefragt worden zu sein? Erschließe aus einer Bedingung oder einem Verhalten je ein mögliches Interesse von Kalden, der Weltbank und Grünkanal. Erkläre einen Konflikt mit einem Interesse vor Ort und belege ihn mit einer konkreten Angabe aus dem Material.\n\n**D.** Prüfe, ob das gemeinsame Ziel, Armut zu mindern, Kaldens Anspruch auf die alleinige Entscheidung rechtfertigt. Wäge einen Grund für Vorschlag 1 gegen einen Grund für Vorschlag 2 ab. Stütze beide auf das Material. Beziehe dabei einen möglichen Interessenkonflikt und die Einkommenswirkung ein, die du zuvor für eine betroffene Gruppe geschätzt hast. Entscheide, welcher Vorschlag besser ist, und begründe, welcher Grund schwerer wiegt. Die nächste Untersuchung soll die Einkommenswirkung in Dörfern mit neuen Kanälen und weiter flussabwärts erfassen. Gib an, welche Daten du dafür vor dem Bau in welchen Dörfern getrennt für Haushalte mit und ohne Land erheben würdest."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "1584d9e3-f977-5405-86e6-31b00404eb40",
+      "expectedStateVersion": 111,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 112
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 112,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1584d9e3-f977-5405-86e6-31b00404eb40",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "03465f03-89c1-501e-ad7c-88c1bccccb0e"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1584d9e3-f977-5405-86e6-31b00404eb40",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 18.1,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 192,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die Rechnung im Bericht**\n\n- Rechnerisch stimmt sie: Oberlauf 1 100 − 800 = +300, Unterlauf 740 − 800 = −60, und 300 − (−60) = 360.\n- Die Wirkung schätzt sie aber nicht verlässlich. Der Unterlauf ist selbst vom Programm betroffen, weil die Kanäle oben in der Trockenzeit etwa ein Drittel des Wassers entnehmen. Sein Minus zeigt also nicht, was ohne Kanäle passiert wäre. Die 360 Euro rechnen den Schaden unten als Gewinn oben mit.\n- Der Talo eignet sich besser. Er ist nicht mit dem Miru verbunden, hat keine Kanäle, ähnliche Böden und ähnlichen Anbau, eine gleiche Entwicklung vor dem Bau und ebenfalls mehr Regen. Andere Programme gab es nicht.\n- Die Annahme, die bleibt: Ohne Kanäle hätte sich das Einkommen am Oberlauf so verändert wie am Talo, zum Beispiel wirkt der zusätzliche Regen dort gleich. Beweisen lässt sich das nicht.\n\nSchätzung: Talo 950 − 790 = +160. Wirkung am Oberlauf: 300 − 160 = **+140 Euro je Haushalt und Jahr**.\n\n**B. Getrennt nach Landbesitz**\n\n- Mit Land: Oberlauf 1 450 − 1 000 = +450, Talo 1 190 − 990 = +200, Wirkung **+250 Euro**.\n- Ohne Land: Oberlauf 575 − 500 = +75, Talo 590 − 490 = +100, Wirkung **−25 Euro**.\n- Probe: 0,6 · 250 + 0,4 · (−25) = 150 − 10 = 140. Das passt zu A.\n\nDeutung: Die Haushalte mit Land gewinnen deutlich. Die Haushalte ohne Land haben zwar mehr als vorher, aber etwas weniger, als sie ohne Kanäle vermutlich hätten. Dafür muss ich annehmen, dass sie sich ohne Kanäle jeweils so entwickelt hätten wie die Haushalte derselben Art am Talo.\n\nMöglicher Grund: Landlose tragen oft gegen Lohn Wasser zu den Pflanzen. Die Kanäle ersetzen diese Arbeit, also gibt es weniger Lohn. Die Landbesitzer bekommen dagegen Wasser auf ihre Felder.\n\n**C. Rollen und Interessen**\n\n| Akteur | Rolle | mögliches Interesse (woran erkennbar) |\n|---|---|---|\n| Kalden | schenkt 4 Mio. und bindet das an Pumpen aus Kalden | Aufträge für eigene Firmen (Lieferbindung, obwohl es in Savira billigere Pumpen gibt) |\n| Weltbank | gibt 6 Mio. Kredit, verlangt Abrechnung und Gebühr | sichere Rückzahlung und richtige Verwendung |\n| Grünkanal | plant und baut | Spenden durch sichtbare Erfolge (Werbung mit „40 Kilometer Kanal“) |\n| Haushalte am Unterlauf | wurden nicht gefragt, tragen die Folgen | genug Wasser für ihre Felder |\n\nGeld und Bedingungen kommen also von Kalden und der Weltbank, die Planung von Grünkanal. Ohne gefragt worden zu sein, tragen die Haushalte am Unterlauf und die Landlosen am Oberlauf Folgen. Gefragt wurden nur die Landbesitzer oben, die die Kanäle heute sauber halten.\n\nKonflikt: Grünkanal hat ein Interesse an mehr Kanalkilometern, der Unterlauf an Wasser. Mehr Kanäle oben können bedeuten, dass unten noch weniger ankommt. Schon jetzt wird in der Trockenzeit etwa ein Drittel entnommen, und das Einkommen unten sank von 800 auf 740, während es am Talo stieg.\n\n**D. Die zwei Vorschläge**\n\nDas gemeinsame Ziel rechtfertigt Kaldens Alleinentscheidung nicht. „Weniger Armut“ sagt nicht, *wessen* Armut zuerst zählt und wer dafür Wasser oder Lohn verliert. Kalden hat außerdem ein eigenes Interesse (Pumpen): Teurere Pumpen bedeuten weniger Kanal für dasselbe Geld oder höhere Kosten. Dass das Geld geschenkt ist, macht Kalden nicht neutral. Dazu kommt der Kredit, den Savira zurückzahlen muss.\n\n- Für Vorschlag 1: Der Bau beginnt nach drei Monaten statt nach einem Jahr. Haushalte mit Land an neuen Kanälen könnten früher gewinnen (am Oberlauf geschätzt +250 Euro im Jahr).\n- Für Vorschlag 2: Die Betroffenen entscheiden mit, auch die Landlosen (geschätzt −25 Euro) und der Unterlauf. Gegenüber dem Talo steht der Unterlauf um −60 − 160 = −220 Euro schlechter da. Auch das beruht auf der Annahme, dass er sich sonst wie der Talo entwickelt hätte.\n\n**Ich halte Vorschlag 2 für besser.** Die Verzögerung kostet einmalig einige Monate Gewinn. Ein Kanal, der zu viel Wasser entnimmt, schadet dagegen jedes Jahr, und zwar Haushalten, die ohnehin wenig haben. Allerdings könnten im Rat die Landbesitzer oder die Oberlaufdörfer die anderen überstimmen. Deshalb sollte bei der Wasserentnahme der Unterlauf nicht überstimmt werden können.\n\n**Daten für die nächste Untersuchung**\n\n- Dörfer: die Dörfer, die neue Kanäle bekommen sollen, die Dörfer flussabwärts davon und ähnliche Vergleichsdörfer ohne Kanäle an einem nicht verbundenen Fluss wie dem Talo.\n- Erhoben wird vor dem Bau, getrennt nach mit und ohne Land: Jahreseinkommen, aufgeteilt in eigene Ernte und Lohn, Arbeitstage (auch Wassertragen), Gebühren und verfügbares Wasser in der Trockenzeit.\n- Möglichst für mehrere Jahre, um zu prüfen, ob sich die Gruppen vorher gleich entwickelt haben. Nach dem Bau werden dieselben Haushalte wieder befragt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "# Ergebnis: 12 von 12 Punkten, bestanden\n\n**Die Prüfung „Kanäle am Miru“ ist nach meiner Bewertung gemeistert und gespeichert.**\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Vergleich und Schätzung | 3 / 3 | Du erkennst, dass der Unterlauf wegen der Wasserentnahme selbst betroffen ist, und wählst den Talo. Du nennst die unbewiesene Annahme und kommst auf 360 € (Bericht) und +140 € (deine Schätzung). |\n| **B** Mit und ohne Land | 3 / 3 | +250 € und −25 € sind richtig. Du unterscheidest „mehr als vorher“ von „weniger als ohne Kanäle“, nennst die Annahme und erklärst den Unterschied mit dem Wassertragen. |\n| **C** Rollen und Interessen | 3 / 3 | Du trennst Rollen von Interessen, belegst jedes Interesse und erklärst den Konflikt um das Wasser mit konkreten Angaben. |\n| **D** Urteil | 3 / 3 | Du prüfst Kaldens Anspruch, wägst beide Vorschläge ab, entscheidest begründet und planst die Daten vollständig. |\n\n**Besonders stark:** Deine Probe (0,6 · 250 + 0,4 · (−25) = 140) zeigt, dass A und B zusammenpassen. Sie zeigt auch, dass der Durchschnitt den Nachteil der Landlosen verdeckt.\n\n## Vergleich mit der Musterlösung\n\n- **Konflikt in C:** Die Musterlösung nimmt Kaldens Lieferbindung gegen die Werkstätten in Savira, die ihre billigeren Pumpen verkaufen wollen. Dein Konflikt zwischen Grünkanal und Unterlauf ist ebenso gültig.\n- **Urteil in D:** Die Musterlösung entscheidet sich auch für Vorschlag 2, hält aber Vorschlag 1 bei anderer Gewichtung für vertretbar.\n\n## Zwei Feinschliffe (ohne Abzug)\n\n- Statt „einige Monate“ kannst du genau sagen: Vorschlag 1 beginnt **neun Monate** früher.\n- Dein Schutz für den Unterlauf ist gut. Für die Landlosen könntest du zusätzlich einen **Ausgleich** vorschlagen, denn ein Sitz im Rat allein sichert ihn noch nicht.\n\nAls Nächstes ist **„Wirtschaftliche Folgen der ökologischen Transformation beurteilen“** vorgeschlagen. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "1584d9e3-f977-5405-86e6-31b00404eb40",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "1584d9e3-f977-5405-86e6-31b00404eb40",
+      "expectedStateVersion": 112,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "1584d9e3-f977-5405-86e6-31b00404eb40",
+      "savedMastery": 1,
+      "stateVersion": 113,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "03465f03-89c1-501e-ad7c-88c1bccccb0e"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 24.7,
+    "learner": 21
+   }
+  },
+  {
+   "index": 193,
+   "conversation": 34,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftliche Folgen der ökologischen Transformation beurteilen\n\nJetzt geht es um den **ökologischen Umbau der Wirtschaft**: den Umbau zum Schutz von Umwelt und Klima. Er verändert vier Dinge, die du verfolgen sollst: **Investitionen, Branchen, Arbeitsplätze und Außenhandel**. Am Ende beurteilst du, wie man ihn bezahlen kann.\n\n**Der Fall (Modelldaten):** Modellland erzeugt Strom aus eingeführter Kohle. In zehn Jahren sollen Windparks den Strom liefern und neue Leitungen ihn verteilen.\n\n- Windparks und Leitungen kosten 60 Mrd. Euro. Neue Kohlekraftwerke hätten 20 Mrd. Euro gekostet.\n- In der Kohleregion fallen 10 000 Stellen weg. Es entstehen 12 000 neue, die meisten an der Küste.\n\n**Deine erste Idee:** Jemand sagt: „2 000 Stellen mehr, also gewinnen alle.“ Was übersieht diese Person?\n\nAntworte in eigenen Worten, eine Vermutung reicht. Wenn du lieber erst eine Erklärung zum Umbau und seiner Finanzierung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+      "expectedStateVersion": 113,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 114
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 114,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": true
+       },
+       "frontierGoalIds": [
+        "7d399b4d-d057-5284-8e2c-6778e023307d"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "03465f03-89c1-501e-ad7c-88c1bccccb0e",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 1.6
+   }
+  }
+ ]
+}

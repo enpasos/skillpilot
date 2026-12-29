@@ -1,0 +1,920 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "200289a7-b4c0-5a90-9b1c-60d5895be837",
+ "label": "what-companies-owe-society",
+ "title": "Was Unternehmen schulden",
+ "taskId": "f0725a8c-de6a-5e12-9962-5ee189aad005",
+ "contentSha256": "sha256:738da81d64ba7d8000f76d7bf12f655b21c95c52df170381a72c21b8f652b10f",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendBuild": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:9f5935d60d1a9f92131ac4c4e5c0c4d0e9a556e20969d02a4d2fe8661d1832b9"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-8b59fe73",
+  "focus": "the selected building blocks",
+  "blocks": 4,
+  "sequence": [
+   "investigating-your-own-question",
+   "disagreements-over-environmental-policy",
+   "measuring-development",
+   "what-companies-owe-society"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 60,
+  "conversations": 8,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-8b59fe73/autopilot/walk-autopilot-transcript-60.json",
+   "finalSha256": "sha256:512abb6b88210910355a8fa1a0934b01de1d5baf73c3eb97c63d02c16523086b",
+   "sha256": "sha256:fe171c7cfaf68136d21c259028c105d82744127ea34e5fe816a6b50314fd3717",
+   "bytes": 218384,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 47,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 47,
+   "firstGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+   "chosenBy": "backend",
+   "startedInTurn": 46
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+     "completed": true,
+     "turn": 50,
+     "conversation": 7,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+     "completed": true,
+     "turn": 55,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 51,
+   "conversation": 7,
+   "stoppedAtGoalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 52,
+   "newLearningSession": true,
+   "resumedAtGoalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "f0725a8c-de6a-5e12-9962-5ee189aad005",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d69e4d3e9c14e199e34c046f9d2d09d765d6a89a5954ed700bc547df91497622",
+    "rubricRevision": "sha256:223e3624b244319301a90c01e2220461897b8aac494910f3af9fc75cf0284720",
+    "fingerprint": "sha256:4b4c45f2d55aac601d0b784f61df2d9e9bf9dcce2cf6e21e02badbebf6733d97",
+    "passedAt": "2026-12-29T01:07:41.976718Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 56,
+   "taskCoverage": 1,
+   "handedInTurn": 57,
+   "evaluatedInTurn": 57,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 57,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 57,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:d69e4d3e9c14e199e34c046f9d2d09d765d6a89a5954ed700bc547df91497622",
+    "rubricRevision": "sha256:223e3624b244319301a90c01e2220461897b8aac494910f3af9fc75cf0284720",
+    "fingerprint": "sha256:4b4c45f2d55aac601d0b784f61df2d9e9bf9dcce2cf6e21e02badbebf6733d97",
+    "passedAt": "2026-12-29T01:07:41.976718Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+   "toTitle": "Abhängigkeiten im Handel mit Entwicklungsländern erklären",
+   "to": {
+    "outside": true
+   },
+   "turn": 59,
+   "by": "coachFocus",
+   "chosenBy": "area by the learner in chat, goal by the backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 46,
+   "goalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 50,
+   "goalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 55,
+   "goalId": "f0725a8c-de6a-5e12-9962-5ee189aad005",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 59,
+   "goalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+   "preparedStart": false,
+   "by": "coachFocus"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T01:04:43.062Z",
+   "endedAt": "2026-12-29T01:05:44.711Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "complete",
+   "startedAt": "2026-12-29T01:05:45.337Z",
+   "endedAt": "2026-12-29T01:08:13.811Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "a56d5e8d-fd09-5961-ad88-34cfdef00baa": "Wirtschaftsethische Ansätze anwenden",
+  "abb13ea9-615f-5d71-92f9-140ff8b4cbfa": "Selbstverpflichtungen von Unternehmen beurteilen",
+  "f0725a8c-de6a-5e12-9962-5ee189aad005": "Tuchwind und die sicheren Nähereien",
+  "ac76810e-3f06-570a-b770-8b57acb55d1c": "Abhängigkeiten im Handel mit Entwicklungsländern erklären",
+  "cc37b5f1-896b-5734-8e36-82d024665687": "Tamuro, Ferana und Nordal: drei Steckbriefe",
+  "4cd0c6d8-6485-51d0-883d-5d49ac46be70": "Emissionen im Welthandel einordnen"
+ },
+ "cost": {
+  "coachUsd": 0.6819,
+  "learnerUsd": 0.2078,
+  "totalUsd": 0.8897
+ },
+ "startedAt": "2026-12-29T01:04:43.062Z",
+ "finishedAt": "2026-12-29T01:08:13.811Z",
+ "transcript": [
+  {
+   "index": 46,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Armut in Tamuro**\n\nDie Armutslücke in der Tabelle ist auf die ganze Bevölkerung gerechnet. Was den Armen im Schnitt fehlt, ist also Lücke : Quote.\n- 2015: 10 % : 40 % = **25 %** der Grenze (0,75 Dollar am Tag)\n- 2025: 12 % : 30 % = **40 %** der Grenze (1,20 Dollar am Tag)\n\nEs gibt weniger Arme, aber die Summe dessen, was bis zur Grenze fehlt, ist gestiegen (von 10 auf 12). Hätte niemand weniger Einkommen als 2015, könnte bei keiner Person der Abstand zur Grenze größer geworden sein, und die Lücke könnte nicht steigen. Weil dieselben Personen befragt wurden, muss also mindestens ein Teil der Armen Einkommen verloren haben, während andere über die Grenze gekommen sind. **Der Schluss der Regierung ist falsch.**\n\nTrinkwasser: Ein Einkommen knapp über 3 Dollar bringt noch keine Wasserleitung. Dafür muss z. B. der Staat Leitungen und Brunnen bauen, und das ist vielleicht vor allem auf dem Land nicht passiert.\n\nNicht direkt vergleichbar, weil Ferana (1) eine niedrigere Grenze hat (2,50 statt 3 Dollar), wodurch weniger Menschen als arm zählen, und (2) nur Menschen in Städten befragt hat, sodass die Landbevölkerung fehlt. Außerdem ist das Jahr anders (2019).\n\n**B. Ferana und Nordal**\n\n- HDI: Nordal 0,93, Ferana 0,69. Nordal steht bei Gesundheit, Bildung und Einkommen zusammen deutlich besser da. Der HDI zeigt aber z. B. nicht die Umweltbelastung.\n- Gini: Ferana 0,34, Nordal 0,40. In Ferana sind die Einkommen gleicher verteilt. Der Gini zeigt aber nicht, wie hoch die Einkommen sind.\n\nDafür spricht: Nordal hat einen hohen HDI, und sein CO₂ je Einwohner ist von 10 auf 8 t gesunken (minus 20 %).\nDagegen spricht: 8 t sind immer noch mehr als dreimal so viel wie in Ferana (2,5 t).\n\nDas Dagegen wiegt für mich schwerer: Nachhaltig heißt, dass auch andere und spätere Generationen so leben können. Würde Ferana auf Nordals Niveau kommen, würde sein Ausstoß stark steigen. Ein sinkender Wert allein reicht also nicht. Nordal ist darum **kein nachhaltiges Vorbild**, auch wenn man beim HDI von ihm lernen kann.\n\nVerlagerung: Nordal hat sein Stahlwerk geschlossen, braucht aber weiter Stahl und kauft ihn in Ferana. Das CO₂ entsteht dann dort und wird dort gezählt. Nordals Wert kann also sinken, ohne dass weltweit weniger ausgestoßen wird. Ferana ist zugleich von 1,5 auf 2,5 t gestiegen. Bewiesen ist die Verlagerung damit nicht, denn man kennt die Stahlmengen und die anderen Ursachen nicht.\n\n**C. Sektoren in Ferana**\n\n| | 2015 | 2025 |\n|---|---|---|\n| Landwirtschaft | 24 : 60 = 0,40 | 18 : 45 = 0,40 |\n| Dienstleistungen | 45 : 30 = 1,50 | 54 : 45 = 1,20 |\n\nDas Verhältnis bei den Dienstleistungen ist gesunken, weil 8 von 10 neuen Stellen im Straßenverkauf entstanden sind. Dort schafft eine Person vermutlich wenig Wertschöpfung, das zieht den Durchschnitt nach unten.\n\nWachstumswege:\n1. **Bewässerung der Felder:** Die Ernten werden größer und sicherer, vielleicht sind auch mehr Ernten im Jahr möglich. Mit denselben Leuten entsteht mehr Wertschöpfung. Voraussetzung: genug Wasser und Geld bzw. Kredite für die Anlagen.\n2. **Kakao selbst verarbeiten** (z. B. zu Kakaobutter oder Schokolade) statt Bohnen zu exportieren: Dieser Verarbeitungsschritt und seine Wertschöpfung finden dann im Land statt, und es können produktivere Stellen entstehen.\n\n**D. Entwicklungsbank**\n\n| | Tamuro | Ferana |\n|---|---|---|\n| Kapital je Erwerbsperson | 400 Mrd. : 10 Mio. = 40 000 $ | 192 Mrd. : 12 Mio. = 16 000 $ |\n| Rohstoffe je Einwohner | 120 Mrd. : 20 Mio. = 6 000 $ | 12 Mrd. : 24 Mio. = 500 $ |\n| Erwerbspersonen | 10 Mio. | 12 Mio. |\n| Schuljahre | 6 | 9 |\n| Gerichtsverfahren | 5 Jahre | 1 Jahr |\n| Bestechung verlangt | 45 % | 10 % |\n\nTamuro hat viel mehr Kapital je Erwerbsperson und viel mehr Rohstoffe. Ferana hat etwas mehr Erwerbspersonen, mehr Bildung und die bessere Regierungsführung. **Die Aussage der Bank ist falsch:** Das gleiche Durchschnittseinkommen sagt nicht, dass Ausstattung und Regeln gleich sind, deshalb wirken die Kredite wahrscheinlich nicht gleich gut.\n\nDie Bank sollte **in Ferana** beginnen. Dort gibt es nur 16 000 $ Kapital je Erwerbsperson, eine zusätzliche Maschine bringt deshalb vermutlich mehr als dort, wo schon viel Kapital vorhanden ist. Die 9 Schuljahre helfen außerdem, die Maschinen zu bedienen.\n\nRegierungsführung in zwei Schritten:\n1. Weil Gerichte schnell entscheiden und selten Bestechung verlangt wird, können sich Betriebe und Bank eher auf Verträge verlassen, und vom Kredit geht weniger für Schmiergeld verloren.\n2. Deshalb fließt mehr Geld wirklich in Maschinen, die Betriebe trauen sich eher zu investieren, und die Kredite erhöhen die Produktion stärker.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht beherrschst du das geprüfte Ziel, und es ist als gemeistert gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Armut | 3 / 3 | Du berechnest 25 % und 40 %, widerlegst den Schluss der Regierung über die steigende Armutslücke, erklärst den Wassermangel und nennst sogar mehr als die zwei verlangten Vergleichsprobleme. |\n| **B** Vorbild Nordal | 3 / 3 | Du vergleichst beide Kennzahlen mit ihren Grenzen, gewichtest Für und Wider begründet und erklärst die mögliche Verlagerung, ohne sie als bewiesen auszugeben. |\n| **C** Sektoren | 3 / 3 | Alle Verhältnisse stimmen (0,4 und 0,4; 1,5 und 1,2). Du erklärst den Rückgang und begründest zwei Wachstumswege mit Voraussetzung. |\n| **D** Bank | 3 / 3 | Die Werte sind richtig, der Vergleich ist vollständig, und die Wahl Feranas ist in zwei Schritten begründet. |\n\n**Zum Vergleich mit der Musterlösung** (kein Abzug):\n- **A:** Streng genommen folgt nur, dass *mindestens eine* Person Einkommen verloren hat, die 2025 unter der Grenze liegt. Ob sie schon 2015 arm war, bleibt offen.\n- **C:** Bei der Bewässerung steigt die Wertschöpfung nur, wenn die zusätzliche Ernte mehr wert ist als die zusätzlichen Vorleistungen. Beim Kakao wären *Käufer* eine wichtige Voraussetzung.\n- **B und D:** Auch ein anderes Urteil wäre bei guter Begründung möglich. In Tamuro könnten Maschinen zum Beispiel helfen, die Rohstoffe im Land zu verarbeiten.\n\nAls Nächstes käme **„Wirtschaftsethische Ansätze anwenden“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "cc37b5f1-896b-5734-8e36-82d024665687",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "cc37b5f1-896b-5734-8e36-82d024665687",
+      "expectedStateVersion": 28,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "cc37b5f1-896b-5734-8e36-82d024665687",
+      "savedMastery": 1,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16,
+    "learner": 21
+   }
+  },
+  {
+   "index": 47,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftsethische Ansätze anwenden\n\nDu hast schon ethische Konflikte globaler Produktion analysiert. Jetzt geht es darum, wie man in so einem Konflikt zu einem begründeten Urteil kommt.\n\n**Ein erfundener Fall:** Das Unternehmen Hellrad lässt in einem Modellland Fahrradlampen löten. In der Fabrik arbeiten 200 Menschen. Beim Löten entsteht Rauch, der die Lunge reizt. Die Beschäftigten wissen das nicht, und kein Gesetz verlangt eine Warnung. Chefin Keller will noch ein Jahr schweigen.\n\nHellrad schätzt die Folgen so:\n\n| | schweigen | sofort warnen |\n|---|---|---|\n| erstes Jahr | etwa 10 Menschen werden krank und wieder gesund | die Arbeit steht still, weil ein Rauchabzug jetzt nicht bezahlbar ist: Die Fabrik schließt, 200 Stellen fallen weg |\n| danach | neue, saubere Fabrik mit 200 + 100 = 300 Stellen | keine neue Fabrik |\n\n**Darf Frau Keller schweigen? Was meinst du, und warum?**\n\nEin erster Gedanke reicht, er muss noch nicht „richtig“ sein. Danach schauen wir, wie sich der Fall nach **Pflichten**, nach **Folgen** und nach der **Fairness von Regeln** beurteilen lässt. Wenn du die drei Ansätze lieber zuerst erklärt haben möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 29,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "abb13ea9-615f-5d71-92f9-140ff8b4cbfa"
+       ],
+       "offered": 1
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.4
+   }
+  },
+  {
+   "index": 48,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein erster Gedanke: Nein, sie darf nicht schweigen, weil die Leute ein Recht darauf haben zu wissen, dass der Rauch ihnen schadet, auch wenn kein Gesetz eine Warnung verlangt. Schwierig finde ich aber, dass bei sofortiger Warnung 200 Stellen wegfallen, während Schweigen nur etwa 10 vorübergehend Kranke und später 300 Stellen bedeutet.",
+   "coach": [
+    "Das ist ein guter Start. Du hast zwei Sichtweisen erkannt, die hier aneinandergeraten:\n\n- **Nach Pflichten:** Du argumentierst mit dem Recht der Beschäftigten, von der Gefahr zu wissen, unabhängig vom Gesetz. Dieser Ansatz fragt: *Was schulden wir anderen, auch wenn es uns nichts bringt?* Ein solches Recht darf man nicht einfach gegen Nutzen verrechnen.\n- **Nach Folgen:** Deine Schwierigkeit mit den Stellen gehört hierher. Dieser Ansatz fragt: *Welcher Weg bringt allen Betroffenen zusammen am meisten Nutzen und am wenigsten Schaden?*\n\nDass dich beides in verschiedene Richtungen zieht, muss also kein Denkfehler sein. Die Ansätze stellen verschiedene Fragen.\n\nDer dritte Ansatz prüft die **Fairness der Regel**, die hinter einem Plan steckt: *Könnten alle dieser Regel zustimmen, wenn niemand wüsste, welche Rolle er selbst bekommt?*\n\n**Probier ihn selbst an Hellrad aus:**\n\n1. Welche allgemeine Regel steckt hinter Frau Kellers Plan? Formuliere sie so, dass sie für jedes Unternehmen gelten könnte.\n2. Könntest du ihr zustimmen, wenn du nicht wüsstest, ob du Chefin bist oder am Löttisch sitzt? Warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 49,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Die Regel wäre: „Ein Unternehmen darf seinen Beschäftigten eine Gesundheitsgefahr bei der Arbeit verschweigen, wenn dadurch Arbeitsplätze erhalten werden und später mehr entstehen.“\n\n2. Ich glaube, ich würde nicht zustimmen. Wenn ich am Löttisch sitze, könnte ich eine der etwa 10 kranken Personen sein (10 von 200, also 5 %) und hätte nicht selbst entscheiden können, ob ich das Risiko für meinen Job eingehe. Als Chefin würde mir die Regel zwar nützen, aber ich weiß ja vorher nicht, welche Rolle ich bekomme.\n\nUnsicher bin ich trotzdem: Am Löttisch könnte ich auch sagen, dass ich lieber ein Jahr Reizung riskiere, als sofort arbeitslos zu sein, weil man ja wieder gesund wird. Wäre die Regel dann doch fair? Oder macht es den Unterschied, dass mich beim Schweigen niemand fragt?",
+   "coach": [
+    "Deine Regel ist präzise, und deine Prüfung trifft den Kern: Du hast dich in beide Rollen versetzt, ohne zu wissen, welche du bekommst.\n\n**Zu deiner Frage:** Ja, dass dich niemand fragt, macht einen großen Unterschied. „Ich würde das Risiko eingehen“ ist eine Entscheidung, die du nur treffen kannst, wenn du von der Gefahr weißt. Deine Regel erlaubt aber, dass jemand anderes für dich entscheidet. Und am selben Tisch könnte jemand sitzen, der anders wählt, etwa wegen einer schwachen Lunge.\n\nFair wäre eher eine **andere** Regel, zum Beispiel: „Die Gefahr wird offengelegt, und die Betroffenen entscheiden mit.“ Im Hellrad-Fall gibt es allerdings einen Haken: Nach Hellrads Schätzung steht die Arbeit nach einer Warnung still. Ob sich das anders regeln ließe, etwa mit einer Übergangslösung, ist aus den Angaben nicht zu erkennen.\n\n**Jetzt ein neuer Fall für dich: Kaffeepreis oder Brunnen?**\n\nDie erfundene Kaffeerösterei Morgentau hat 40 Bauernfamilien in einem Modellland im Frühjahr zugesagt: „Im Herbst kaufen wir euch zusammen 20 000 Kilogramm Kaffee ab, für 5 Euro je Kilogramm.“ Die Familien haben sich darauf verlassen und keine anderen Käufer gesucht. Rechtlich bindend ist die Zusage im Modellland nicht.\n\nIm Herbst kostet Kaffee überall nur noch 3 Euro je Kilogramm. Morgentau plant nun, den Familien auch nur 3 Euro zu zahlen. Das gesparte Geld soll vollständig in einen Brunnen fließen. Er würde 900 Menschen in einem Nachbardorf erstmals sauberes Wasser geben. Alle Familien liefern gleich viel Kaffee.\n\na) Berechne, wie viel Geld Morgentau spart und wie viel jede Familie dadurch weniger bekommt.\n\nb) Beurteile den Plan einmal nach Pflichten und einmal nach Folgen.\n\nc) Ein Mitarbeiter sagt: „900 Menschen sind mehr als 40 Familien. Also ist der Plan nach jedem ethischen Ansatz richtig.“ Finde den Denkfehler. Formuliere dazu auch die Regel hinter dem Plan und prüfe, ob alle ihr zustimmen könnten.\n\nd) Jetzt rückwärts: Nach Folgen lautet das Urteil nun, dass der Plan falsch ist. Erfinde eine neue Tatsache, die dieses Urteil erklärt, und begründe es."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 5.5
+   }
+  },
+  {
+   "index": 50,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Gespart werden pro Kilogramm 5 € − 3 € = 2 €.\nInsgesamt: 20 000 kg · 2 €/kg = **40 000 €**.\nJede Familie liefert 20 000 kg : 40 = 500 kg und bekommt 500 · 2 € = **1 000 € weniger**.\nProbe: 40 · 1 000 € = 40 000 €.\n\n**b)** *Nach Pflichten:* Der Plan ist falsch. Morgentau hat 5 € zugesagt, und die Familien haben sich darauf verlassen und keine anderen Käufer gesucht. Ein Versprechen gilt auch ohne rechtliche Bindung. Der gute Zweck erlaubt nicht, ihn mit dem Geld anderer zu bezahlen.\n\n*Nach Folgen:* Der Plan ist eher richtig, wenn man nur die genannten Angaben nimmt. 900 Menschen bekommen erstmals sauberes Wasser, was Krankheiten verhindern kann. 40 Familien verlieren je 1 000 €. Das setzt aber voraus, dass sie den Verlust verkraften und der Brunnen wirklich funktioniert.\n\n**c)** Der Denkfehler: Köpfe und Nutzen zu vergleichen, gehört nur zum Folgen-Ansatz. Daraus folgt nichts für „jeden“ Ansatz. Und auch nach Folgen reicht die Anzahl allein nicht, weil es darauf ankommt, wie stark jede Person betroffen ist.\n\nRegel hinter dem Plan: „Ein Unternehmen darf eine Zusage brechen, wenn es mit dem gesparten Geld mehr Menschen helfen kann.“\nIch glaube nicht, dass alle zustimmen könnten. Wenn ich nicht weiß, ob ich im Nachbardorf oder in einer Bauernfamilie lebe, ist das Wasser zwar sehr verlockend. Aber bei dieser Regel könnte ich mich auf keine Zusage mehr verlassen und nicht planen. Außerdem zahlen nur die 40 Familien, ohne gefragt zu werden. Fairer wäre: Morgentau zahlt 5 € und finanziert den Brunnen aus eigenem Gewinn, oder fragt die Familien, ob sie freiwillig etwas beitragen.\n\n**d)** Neue Tatsache: Die Familien haben im Vertrauen auf die 5 € Kredite für Saatgut und Dünger aufgenommen. Mit 3 € können sie diese nicht zurückzahlen und verlieren ihr Land.\nBegründung: Dann verlieren 40 Familien nicht nur einmal 1 000 €, sondern auf Jahre ihre Lebensgrundlage. Außerdem würden auch andere Bauern Morgentaus Zusagen nicht mehr trauen. Wenn dieser Schaden größer ist als der Nutzen des Brunnens, ist der Plan nach Folgen falsch.",
+   "coach": [
+    "Sehr gut gelöst. **„Wirtschaftsethische Ansätze anwenden“ ist gemeistert und gespeichert.**\n\n- **a)** Alles richtig: 40 000 € Ersparnis und 1 000 € weniger je Familie.\n- **b)** Du hast beide Ansätze sauber getrennt. Nach Pflichten zählt die Zusage, nach Folgen Nutzen und Schaden. Du hast auch gesagt, wovon dein Folgenurteil abhängt. So wird sichtbar, warum beide zu verschiedenen Urteilen kommen.\n- **c)** Du hast den Denkfehler gefunden und die Regel fair geprüft. Stark ist dein Punkt, dass bei dieser Regel niemand mehr auf Zusagen bauen könnte.\n- **d)** Die Kredite und der Landverlust sind eine schlüssige Tatsache, weil sie die Größe des Schadens verändern und damit das Folgenurteil kippen können.\n\nAls Nächstes käme **„Selbstverpflichtungen von Unternehmen beurteilen“**: Wann ist ein freiwilliges Versprechen eines Unternehmens echte Verantwortung und wann nur Werbung?\n\nWollen wir damit weitermachen, oder hast du noch Fragen zu den Ansätzen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+      "expectedStateVersion": 29,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "a56d5e8d-fd09-5961-ad88-34cfdef00baa",
+      "savedMastery": 1,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 9.6
+   }
+  },
+  {
+   "index": 51,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann hören wir hier auf. Dein Erfolg bei den wirtschaftsethischen Ansätzen ist gespeichert.\n\nWenn du weitermachen möchtest, wähle auf [skillpilot.com](https://skillpilot.com/) wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 52,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Selbstverpflichtungen von Unternehmen beurteilen\n\nEs geht um die Frage, was Unternehmen schulden: Reicht es, die Gesetze zu halten? Und was ist ein freiwilliges Versprechen wert?\n\n**Ein erfundener Fall:** Der Möbelhersteller Astwerk hat seine Hauptverwaltung in Deutschland und beschäftigt dort dauerhaft 1 400 Menschen. Er wirbt:\n\n> „Bis Ende 2030 kommen 80 % unseres Holzes aus geprüften Wäldern. Ein unabhängiges Institut prüft, ob die Wälder nach dem Fällen der Bäume wieder aufgeforstet werden. Es kontrolliert anhand unserer Einkaufsbelege, woher das Holz kommt und wie groß der Anteil aus geprüften Wäldern ist. Den Anteil veröffentlichen wir jedes Jahr.“\n\n**Was ist dein erster Eindruck: Verantwortung oder nur Werbung?** Woran würdest du das festmachen?\n\nEine spontane Vermutung reicht. Wenn das Thema neu für dich ist, erkläre ich es dir zuerst an diesem Fall. Falls du schon an dem Ziel gearbeitet hast, sag mir, was du bereits gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 30,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.2
+   }
+  },
+  {
+   "index": 53,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Mein erster Eindruck ist, dass es mehr als nur Werbung sein könnte, weil es ein messbares Ziel mit Frist gibt (80 % bis 2030), ein unabhängiges Institut prüft und der Anteil jedes Jahr veröffentlicht wird. Unsicher bin ich, weil offen bleibt, wo Astwerk heute steht, was mit den übrigen 20 % ist und was passiert, wenn das Ziel verfehlt wird.",
+   "coach": [
+    "Ein guter erster Zugriff. Frist, Zahl, unabhängige Prüfung und jährliche Veröffentlichung sprechen dafür, dass **Außenstehende nachprüfen können**, ob Astwerk Wort hält. Auch deine Zweifel treffen wichtige Punkte: Ohne den heutigen Stand weiß man nicht, ob 80 % ehrgeizig oder fast schon erreicht sind.\n\nPrüfbar heißt aber noch nicht wirksam. Dazu bekommst du neue Angaben:\n\n- Astwerk braucht jedes Jahr 40 000 Kubikmeter Holz.\n- Vor dem Versprechen waren davon 10 000 Kubikmeter geprüft.\n- Ein Jahr danach sind es 14 000 Kubikmeter.\n- Ein Großkunde verlangt von Astwerk geprüftes Holz. Deshalb hätte Astwerk auch ohne das Versprechen 3 000 Kubikmeter mehr davon gekauft.\n\nAußerdem gilt für Astwerk das Lieferkettensorgfaltspflichtengesetz (Stand Ende 2026). Es verlangt regelmäßige Analysen von Risiken für Menschenrechte und bestimmten Umweltrisiken in der Lieferkette. Einen Anteil an geprüftem Holz schreibt diese Regel nicht vor.\n\n**Versuch es jetzt selbst:**\n\n1. Wie viel der Veränderung kann man dem Versprechen zurechnen? Was sagt das über seine Wirkung?\n2. Worin unterscheiden sich die Risikoanalyse und das 80-%-Ziel? Was folgt jeweils, wenn Astwerk es nicht einhält?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.1,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 54,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**1. Was kann man dem Versprechen zurechnen?**\n\n- Veränderung insgesamt: 14 000 − 10 000 = 4 000 m³\n- Davon auch ohne Versprechen (Großkunde): 3 000 m³\n- Dem Versprechen zurechenbar: 4 000 − 3 000 = **1 000 m³**\n\nIn Anteilen: Vorher waren es 10 000 / 40 000 = 25 %, jetzt sind es 35 %. Ohne Versprechen wären es 13 000 / 40 000 = 32,5 % gewesen. Von den 10 Prozentpunkten gehen also nur 2,5 auf das Versprechen zurück.\n\nProbe: 2,5 % von 40 000 = 1 000 m³, passt.\n\nDas Versprechen wirkt also, aber viel schwächer, als die Zahlen zuerst aussehen. Bis 80 % (32 000 m³) fehlen außerdem noch 18 000 m³.\n\n**2. Risikoanalyse und 80-%-Ziel**\n\n- **Risikoanalyse:** Sie ist gesetzlich vorgeschrieben (Astwerk liegt mit 1 400 Beschäftigten über der Schwelle von 1 000). Verlangt wird, Risiken für Menschenrechte und bestimmte Umweltrisiken zu untersuchen, aber kein bestimmter Anteil an geprüftem Holz. Wenn Astwerk das nicht macht, ist das ein Gesetzesverstoß, und soweit ich weiß, kann eine Behörde ein Bußgeld verhängen.\n- **80-%-Ziel:** Es ist freiwillig und nennt ein konkretes Ergebnis. Wird es verfehlt, gibt es nach diesem Gesetz keine Strafe. Folgen kann es trotzdem haben, zum Beispiel Imageschaden oder verlorene Kunden. Ob irreführende Werbung auch rechtlich Ärger machen könnte, da bin ich mir nicht sicher.\n\nMein Zwischenfazit: Das Gesetz zu halten und das Versprechen zu erfüllen sind zwei verschiedene Dinge. Astwerk könnte die Analyse korrekt machen und das 80-%-Ziel trotzdem verfehlen.",
+   "coach": [
+    "Deine Rechnung stimmt: Dem Versprechen kann man nur **1 000 m³** zurechnen, also 2,5 der 10 Prozentpunkte. Dabei nimmt man an, dass die Angabe zum Großkunden zutrifft, denn was ohne Versprechen passiert wäre, lässt sich nur schätzen.\n\nAuch deine Trennung ist richtig: Die Analyse ist eine gesetzliche Pflicht, die der Staat grundsätzlich durchsetzen kann, das 80-%-Ziel ist freiwillig. Zu deiner offenen Frage: Auch bei freiwilligen Versprechen darf Werbung nicht täuschen. Ein verfehltes Ziel und eine irreführende Aussage sind also zweierlei.\n\nJetzt ein neuer Fall, in dem du alles zusammen anwendest und zu einem eigenen Gesamturteil kommst.\n\n### Elektrowagen beim Paketdienst\n\nAlle Angaben sind erfunden. Der Paketdienst Eilbote hat 200 Lieferwagen. Davon fahren 50 in der Innenstadt von Modellstadt. So viele eigene Wagen braucht Eilbote dort auch 2027. Anfang 2025 sind erst 10 Wagen elektrisch. Diese 10 Wagen bleiben bis einschließlich 2027 in der Innenstadt im Einsatz.\n\nDie Stadt hat 2024 eine Vorschrift beschlossen: „Ab dem 1. Januar 2027 dürfen in der Innenstadt nur Elektrowagen Pakete ausliefern.“\n\nEilbote verspricht Anfang 2025: „Bis Ende 2026 sind 60 unserer 200 Lieferwagen elektrisch. Ein unabhängiges Büro zählt nach, und wir veröffentlichen das Ergebnis.“ Ende 2026 ist das Ziel genau erreicht. Ohne das Versprechen hätte Eilbote nur so viele Wagen ersetzt, wie es für den Innenstadtbetrieb ab 2027 braucht. Abgase der Lieferwagen sind das größte Umweltproblem des Unternehmens.\n\n**a)** Berechne, um wie viele Wagen der Elektrobestand insgesamt wächst. Wie viele Elektrowagen braucht Eilbote zusätzlich für die Innenstadt? Wie weit geht der Zuwachs darüber hinaus?\n\n**b)** Beurteile das Versprechen nach Ziel und Prüfbarkeit. Nutze zu jedem Kriterium eine Angabe aus dem Fall.\n\n**c)** Eilbote wirbt: „Der gesamte Zuwachs an Elektrowagen geht auf unser Versprechen zurück.“ Finde den Denkfehler. Entscheide danach, ob dich das Versprechen insgesamt überzeugt, und begründe deine Entscheidung.\n\n**d)** Jetzt rückwärts: Ein anderer Paketdienst hat versprochen, dass alle seine eigenen Lieferwagen in Modellstadt elektrisch fahren. Er hält das Versprechen. Die Luft in Modellstadt wird trotzdem nicht besser. Erschließe eine mögliche Ursache, die mit dem Verhalten dieses Paketdienstes zu tun hat."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 12.4,
+    "learner": 8.5
+   }
+  },
+  {
+   "index": 55,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuwachs**\n- Elektrowagen insgesamt: 60 − 10 = **50 Wagen mehr**\n- Für die Innenstadt zusätzlich nötig: 50 − 10 = **40 Wagen**\n- Darüber hinaus: 50 − 40 = **10 Wagen**\n\nProbe: 10 alte + 40 Pflichtwagen + 10 weitere = 60.\n\n**b) Ziel und Prüfbarkeit**\n- **Ziel:** Es ist konkret (60 von 200, also 30 %, bis Ende 2026) und setzt beim größten Umweltproblem an, den Abgasen. Ehrgeizig ist es aber nur begrenzt: 40 der 50 neuen Wagen braucht Eilbote wegen der Vorschrift der Stadt sowieso, und 140 Wagen (70 %) sind danach noch nicht elektrisch.\n- **Prüfbarkeit:** Sie ist gut, weil ein unabhängiges Büro nachzählt und das Ergebnis veröffentlicht wird. Gezählt werden aber nur die Wagen, nicht wie viel sie fahren oder wie stark die Abgase sinken.\n\n**c) Denkfehler und Urteil**\nDie Werbung setzt den ganzen Zuwachs mit der Wirkung des Versprechens gleich. Man muss aber damit vergleichen, was ohne Versprechen passiert wäre: Da wären auch 40 Elektrowagen dazugekommen. Dem Versprechen sind also nur **10 Wagen** zuzurechnen (60 statt 50, das sind 30 % statt 25 %).\n\nMein Urteil: Das Versprechen überzeugt mich **nur teilweise**. Dafür spricht, dass es 10 zusätzliche Elektrowagen beim größten Umweltproblem bringt, über das Gesetz hinausgeht, eingehalten wurde und nachprüfbar ist. Dagegen spricht, dass der Beitrag klein ist und die Werbung ihn fünfmal so groß darstellt. Die Maßnahme ist also echt, aber die Werbeaussage ist irreführend. Besser überzeugen würde mich ein höheres Ziel und eine offene Angabe, wie viele Wagen ohnehin Pflicht waren.\n\n**d) Mögliche Ursache**\nDas Versprechen gilt nur für die **eigenen** Lieferwagen. Der Paketdienst könnte einen Teil der Touren an Subunternehmen abgegeben haben, die weiter mit Verbrennern fahren. Dann hält er sein Wort, aber die Abgase sind nur verlagert. Das ist eine Vermutung. Prüfen könnte man sie, indem man schaut, wie viele Touren vorher und nachher an fremde Firmen gingen und mit welchen Fahrzeugen. Die Luft kann natürlich auch aus anderen Gründen schlecht bleiben, etwa durch den übrigen Verkehr.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Sehr gut gelöst. Das Lernziel „Selbstverpflichtungen von Unternehmen beurteilen“ sehe ich als erreicht an, und es ist gespeichert.**\n\n- **Wirkung:** Du hast die 10 zurechenbaren Wagen sauber von den 40 Pflichtwagen getrennt, auch in einem neuen Fall.\n- **Ziel und Prüfbarkeit:** Du hast beides am Fall belegt. Stark ist der Hinweis, dass gezählte Wagen noch nichts darüber sagen, wie weit die Abgase sinken.\n- **Urteil:** Du unterscheidest zwischen einer echten Maßnahme und einer irreführenden Werbeaussage und sagst, was dich mehr überzeugen würde.\n- **Rückwärtsfrage:** Die Verlagerung auf Subunternehmen ist eine plausible Ursache. Du hast sie richtig als Vermutung gekennzeichnet und gesagt, wie man sie prüft.\n\nAls Nächstes käme die Prüfungsaufgabe **„Tuchwind und die sicheren Nähereien“**. Du bearbeitest sie allein und gibst sie einmal vollständig ab, erst danach bekommst du Rückmeldung.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zu den Selbstverpflichtungen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+      "expectedStateVersion": 30,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "abb13ea9-615f-5d71-92f9-140ff8b4cbfa",
+      "savedMastery": 1,
+      "stateVersion": 31,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f0725a8c-de6a-5e12-9962-5ee189aad005",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0725a8c-de6a-5e12-9962-5ee189aad005",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 10.6
+   }
+  },
+  {
+   "index": 56,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Tuchwind und die sicheren Nähereien\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise und keine Rückmeldung.\n\n---\n\nAlle Angaben zu Unternehmen, Nähereien und Modellland sind erfunden.\n\nDas Textilunternehmen Tuchwind verkauft Jacken. Es hat seine Hauptverwaltung in Deutschland und beschäftigt dort dauerhaft 1 600 Menschen. Genäht wird in einem Modellland bei Zulieferern. Das sind Betriebe, die im Auftrag von Tuchwind herstellen. Alle Zulieferer stehen auf einer Liste.\n\n**Die Werbung (seit Anfang 2025)**\n\n| Name | Wortlaut |\n|---|---|\n| Satz Risiken | „Wir untersuchen unsere Lieferkette regelmäßig auf Risiken für Menschenrechte und auf die im Gesetz genannten Umweltrisiken.“ |\n| Satz Respekt | „Unsere Jacken entstehen mit Respekt vor Mensch und Natur.“ |\n| Satz Hallen | „Ende 2026 haben mindestens 80 % der Nähereien auf unserer Liste einen Sicherheitsnachweis. Ihn vergibt ein unabhängiges Prüfbüro nach einem Besuch. Liste und Ergebnisse veröffentlichen wir jedes Jahr.“ |\n\nDen Nachweis gibt es nur für Hallen mit 2 freien Notausgängen. Das Prüfbüro besucht nur Nähereien, die sich dafür anmelden.\n\n**Die Regel für Zulieferer**\n\n„Erfahren wir von einem schweren Sicherheitsmangel, streichen wir den Zulieferer sofort von der Liste und bestellen nichts mehr. Das gilt auch, wenn er den Mangel selbst meldet.“\n\n**Der Fall der Näherei Fluss**\n\nIm Frühjahr 2026 meldet die Näherei Fluss von sich aus: In ihrer Halle fehlt der zweite Notausgang. Bei einem Brand kämen nicht alle 240 Beschäftigten rechtzeitig hinaus. Tuchwind vergleicht zwei Wege und schätzt die Folgen.\n\n- **Weg Ende:** Tuchwind streicht die Näherei sofort. Sie muss schließen. 60 Beschäftigte finden Arbeit in einer sicheren Halle. 180 finden nur schlechter bezahlte Arbeit, und zwar auf Dauer in Hallen ohne zweiten Notausgang.\n- **Weg Umbau:** Tuchwind bestellt weiter und bezahlt einen zweiten Notausgang. Nach 6 Monaten ist die Halle für alle 240 sicher. Bis dahin nähen sie in der unsicheren Halle für Tuchwind. Ein Brand in dieser Zeit ist unwahrscheinlich, könnte aber Menschenleben kosten.\n\nTuchwind wählt den Weg Ende. Die Näherei Hafen steht ebenfalls auf der Liste und hat denselben Mangel. Tuchwind weiß davon nichts. Der Leiter der Näherei Hafen sagt zu einer Kollegin: „Nach dem Fall der Näherei Fluss melden wir unseren Mangel nicht.“\n\n**Die Liste**\n\n| | Ende 2024 | Ende 2026 |\n|---|---|---|\n| Nähereien auf der Liste | 20 | 10 |\n| davon mit Sicherheitsnachweis | 8 | 8 |\n\nDie 8 Nähereien mit Nachweis sind in beiden Jahren dieselben. Neue Nähereien kamen nicht dazu. Tuchwind hat 10 Nähereien ohne Nachweis gestrichen. Dazu gehört die Näherei Fluss. Die anderen 9 nähen jetzt in unveränderten Hallen für andere Unternehmen.\n\n**Gesetzesauszug (Lieferkettensorgfaltspflichtengesetz, Stand Ende 2026)**\n\n- § 1 Absatz 1: „Dieses Gesetz ist anzuwenden auf Unternehmen ungeachtet ihrer Rechtsform, die […] ihre Hauptverwaltung […] im Inland haben und […] in der Regel mindestens 3 000 Arbeitnehmer im Inland beschäftigen […]. Ab dem 1. Januar 2024 betragen die […] vorgesehenen Schwellenwerte jeweils 1 000 Arbeitnehmer.“\n- § 3 Absatz 1: „Unternehmen sind dazu verpflichtet, in ihren Lieferketten die […] menschenrechtlichen und umweltbezogenen Sorgfaltspflichten in angemessener Weise zu beachten […]. Die Sorgfaltspflichten enthalten: […] die Durchführung regelmäßiger Risikoanalysen […]“\n\nEine Risikoanalyse untersucht hier Risiken für Menschenrechte und bestimmte umweltbezogene Risiken. Ein Schwellenwert ist die Zahl, ab der das Gesetz gilt.\n\n---\n\n### Aufgaben\n\n**A.** Die Werbeabteilung sagt: „Die Sätze Risiken und Respekt belegen beide, dass wir mehr tun, als das Gesetz verlangt.“ Prüfe diese Behauptung für jeden der beiden Sätze. Prüfe beim Satz Risiken mit dem Gesetzesauszug, ob das Gesetz für Tuchwind gilt und was es verlangt. Nutze beim Satz Respekt seinen Wortlaut. Formuliere danach den Satz Respekt so um, dass daraus eine überprüfbare Selbstverpflichtung zum Wasserverbrauch wird. Gib darin Ziel, Frist und Prüfung an und erfinde passende Angaben.\n\n**B.** Beurteile die Entscheidung für den Weg Ende einmal nach Pflichten und einmal nach Folgen. Nenne beim ersten Urteil eine Pflicht, auf die du dich stützt. Vergleiche beim zweiten Urteil beide Wege mit Angaben aus dem Material. Erkläre, warum ein Urteil nach Pflichten und ein Urteil nach Folgen bei denselben Angaben auseinandergehen können. Ändere zum Schluss eine Angabe der Schätzung und erkläre, für welchen Weg das Urteil nach Folgen dann eher spricht.\n\n**C.** Schließe von der Wirkung auf die Ursache: Erkläre, was an der Regel für Zulieferer die Näherei Hafen zum Schweigen bringt. Beurteile dann, ob die Regel fair ist. Betrachte dazu zwei Rollen, die von der Regel verschieden betroffen sind, und begründe, ob du ihr zustimmen würdest, bevor du deine Rolle kennst. Formuliere zum Schluss eine geänderte Regel, bei der eine ehrliche Meldung keinen Nachteil gegenüber dem Schweigen bringt.\n\n**D.** Die Geschäftsleitung sagt: „Der Anteil der Nähereien mit Nachweis ist stark gestiegen. Das beweist: Unser Versprechen im Satz Hallen hat die Arbeit in Nähereien sicherer gemacht.“ Berechne den Anteil für Ende 2024 und für Ende 2026 und prüfe die Behauptung. Beurteile danach das Versprechen im Satz Hallen: Wie gut passt der Anteil auf der Liste als Ziel, wenn die Arbeit sicherer werden soll? Wie gut ist das Versprechen prüfbar? Nutze zu jeder der beiden Fragen eine Angabe aus dem Material. Entscheide, ob es dich insgesamt überzeugt, und begründe, ob Ziel, Prüfbarkeit oder Wirkung für dich am schwersten wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f0725a8c-de6a-5e12-9962-5ee189aad005",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.3,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 57,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die beiden Werbesätze**\n\n- **Satz Risiken:** Das Gesetz gilt für Tuchwind, weil die Hauptverwaltung in Deutschland ist und dort 1 600 Menschen arbeiten (Schwelle seit 2024: 1 000). Nach § 3 sind regelmäßige Risikoanalysen Pflicht. Der Satz beschreibt also nur, was Tuchwind ohnehin tun muss, und belegt kein „Mehr“.\n- **Satz Respekt:** „Mit Respekt vor Mensch und Natur“ nennt kein Ziel, keine Frist und keine Prüfung. Man kann nicht feststellen, ob es stimmt, also belegt auch dieser Satz nicht, dass Tuchwind mehr tut als verlangt.\n- **Neu formuliert:** „Bis Ende 2029 sinkt der Wasserverbrauch bei der Herstellung unserer Jacken in allen Zulieferbetrieben von 50 auf 40 Liter je Jacke (−20 % gegenüber 2026). Ein unabhängiges Institut prüft das jedes Jahr anhand der Wasserzähler und Stückzahlen. Wir veröffentlichen die Ergebnisse.“\n\n**B. Weg Ende**\n\n- **Nach Pflichten:** Ich stütze mich auf die Pflicht, Menschen nicht für den eigenen Auftrag wissentlich in Lebensgefahr arbeiten zu lassen. Beim Weg Umbau würden 240 Menschen noch 6 Monate in der unsicheren Halle für Tuchwind nähen. Nach dieser Pflicht ist der Weg Ende richtig.\n- **Nach Folgen:** Beim Weg Ende sind nur 60 Beschäftigte sicher. 180 verdienen schlechter und arbeiten dauerhaft ohne zweiten Notausgang. Beim Weg Umbau sind nach 6 Monaten alle 240 sicher, mit dem Risiko eines unwahrscheinlichen, aber möglicherweise tödlichen Brandes in der Zwischenzeit. Nach Folgen spricht für mich mehr für den Umbau.\n- **Warum die Urteile auseinandergehen:** Das Pflichturteil fragt, ob die Handlung selbst erlaubt ist, also ob Tuchwind weiter in der unsicheren Halle nähen lassen darf. Das Folgenurteil fragt, was am Ende für alle Betroffenen herauskommt, auch nachdem Tuchwind nicht mehr Auftraggeber ist.\n- **Geänderte Angabe:** Alle 240 finden sofort gleich gut bezahlte Arbeit in sicheren Hallen. Dann spricht auch das Folgenurteil für den Weg Ende, weil alle sofort sicher sind, niemand schlechter verdient und das Brandrisiko der 6 Monate wegfällt.\n\n**C. Die Regel für Zulieferer**\n\n- **Ursache des Schweigens:** Auch wer selbst meldet, wird sofort gestrichen. Die Meldung bringt also sicher den Verlust der Aufträge. Beim Schweigen passiert nur etwas, wenn Tuchwind davon erfährt.\n- **Zwei Rollen:** Tuchwind hat durch die Regel einen Vorteil, weil es sich schnell von unsicheren Betrieben trennen und nach außen streng wirken kann. Eine Näherin in der Näherei Hafen ist dagegen schlecht dran: Entweder wird geschwiegen und sie bleibt in Gefahr, oder es wird gemeldet und sie verliert vielleicht ihre Arbeit.\n- **Urteil:** Ohne zu wissen, welche Rolle ich habe, würde ich nicht zustimmen. Ich könnte die Näherin sein, und für sie geht es um das Leben oder den Arbeitsplatz. Die Regel ist deshalb aus meiner Sicht nicht fair.\n- **Neue Regel:** „Meldet ein Zulieferer einen Mangel selbst, bleibt er auf der Liste und behält seine Aufträge. Er behebt den Mangel innerhalb von 6 Monaten, Tuchwind hilft bei der Bezahlung. Bis dahin gibt es Schutzmaßnahmen, zum Beispiel weniger Menschen in der Halle und eine Brandwache. Gestrichen wird nur, wer einen Mangel verschweigt oder ihn trotz Hilfe nicht behebt.“\n\n**D. Der Anteil mit Nachweis**\n\n- Ende 2024: 8 / 20 = **40 %**\n- Ende 2026: 8 / 10 = **80 %**\n- Probe: 80 % von 10 = 8, passt. Der Anstieg beträgt 40 Prozentpunkte.\n\n**Prüfung der Behauptung:** Sie ist falsch. Es sind dieselben 8 Nähereien mit Nachweis, keine einzige Halle ist neu dazugekommen. Der Anteil steigt nur, weil 10 Betriebe ohne Nachweis gestrichen wurden. 9 davon nähen unverändert für andere, und von der Näherei Fluss arbeiten 180 Beschäftigte weiter in Hallen ohne zweiten Notausgang. Nur 60 haben eine sichere Halle gefunden.\n\n- **Ziel:** Der Anteil auf der Liste passt schlecht, weil man ihn allein durch Streichen erreichen kann. Das sieht man an den 10 gestrichenen Betrieben. Besser wäre zum Beispiel: Wie viele Beschäftigte, die für Tuchwind nähen oder genäht haben, arbeiten in sicheren Hallen?\n- **Prüfbarkeit:** Teilweise gut, weil ein unabhängiges Büro die Hallen besucht und Liste und Ergebnisse jährlich veröffentlicht werden. Es besucht aber nur Nähereien, die sich anmelden. Über die anderen weiß man nichts Genaues, und was aus den gestrichenen wird, zeigt die Liste nicht.\n- **Gesamturteil:** Das Versprechen überzeugt mich **nicht**, obwohl die 80 % formal erreicht sind. Am schwersten wiegt für mich das **Ziel**: Wenn es das Falsche misst, hilft auch eine gute Prüfung nicht. Sie bestätigt dann nur richtig eine Zahl, die wenig über die Sicherheit sagt, und das Ziel kann sogar dazu verleiten, Betriebe zu streichen, statt Notausgänge zu bauen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten** (nötig waren 10). Die Prüfungsaufgabe „Tuchwind und die sicheren Nähereien“ sehe ich als gemeistert an, und das ist gespeichert.\n\n| Teil | Punkte | Das hat überzeugt |\n|---|---|---|\n| **A** Werbesätze | 3 / 3 | Beide Sätze widerlegt, die Geltung des Gesetzes mit 1 600 über 1 000 belegt, neue Selbstverpflichtung mit Ziel, Frist und Prüfung |\n| **B** Pflichten und Folgen | 3 / 3 | Pflicht klar benannt, beide Wege verglichen, den Unterschied der Urteile erklärt, Angabe sinnvoll geändert |\n| **C** Zuliefererregel | 3 / 3 | Anreiz zum Schweigen erkannt, Fairness ohne Kenntnis der eigenen Rolle beurteilt, bessere Regel formuliert |\n| **D** Anteil mit Nachweis | 3 / 3 | 40 % und 80 % berechnet, den Trugschluss durchschaut, Ziel und Prüfbarkeit belegt und gewichtet |\n\n**Im Vergleich mit der Musterlösung**, ohne Punktabzug:\n\n- **B:** Man kann sich auch auf eine andere Pflicht stützen, nämlich Menschen nicht im Stich zu lassen, die für das Unternehmen gearbeitet haben. Dann ist der Weg Ende auch nach Pflichten falsch. Als geänderte Angabe geht auch eine kleinere Änderung, etwa ein viel wahrscheinlicherer Brand während des Umbaus.\n- **C:** Bei deiner Regel zahlt die ehrliche Näherei offenbar einen Teil des Umbaus selbst. Noch eindeutiger ohne Nachteil wäre sie, wenn Tuchwind den Umbau ganz bezahlt und bis dahin eine sichere Halle stellt.\n- **D:** Die 180 Beschäftigten aus der Näherei Fluss sind eine Schätzung von Tuchwind. Das sollte man so kennzeichnen. Die Musterlösung zeigt außerdem, dass auch das Gegenurteil möglich ist: Wer die Prüfbarkeit am stärksten gewichtet, kann das Versprechen trotz seiner Schwäche überzeugend finden.\n\nDamit hast du in deinem aktuellen Lernbereich alle 17 Ziele erreicht. Stark gemacht!\n\nMöchtest du einen neuen Lernbereich aussuchen, oder hast du vorher noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "f0725a8c-de6a-5e12-9962-5ee189aad005",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "f0725a8c-de6a-5e12-9962-5ee189aad005",
+      "expectedStateVersion": 31,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "f0725a8c-de6a-5e12-9962-5ee189aad005",
+      "savedMastery": 1,
+      "stateVersion": 32,
+      "offer": {
+       "requiredAction": "setScope",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 19.7,
+    "learner": 23.1
+   }
+  },
+  {
+   "index": 58,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Bewertung und die Hinweise, vor allem den, dass ich die 180 als Schätzung hätte kennzeichnen sollen. Ich habe heute noch Zeit und möchte gern weiterlernen, also such ich mir einen neuen Lernbereich aus. Welche stehen zur Wahl, und welchen empfiehlst du mir als Nächstes?",
+   "coach": [
+    "Diese Lernbereiche stehen zur Wahl:\n\n| Lernbereich | Umfang | Hinweis |\n|---|---|---|\n| **Verantwortung in der Weltwirtschaft** | 22 Ziele | 2 von 6 Pflichtprüfungen bestanden |\n| **Wirtschaften in ökologischen Grenzen** | 15 Ziele | 1 von 4 Pflichtprüfungen bestanden |\n| **E2 · Einführungsphase** | 47 Ziele | 2 von 15 Pflichtprüfungen bestanden |\n| **Halbjahr Q3** | 72 Ziele | 2 von 22 Pflichtprüfungen bestanden |\n| **Sekundarstufe II** bzw. **Wirtschaftswissenschaften** | 326 Ziele | der gesamte Stoff, ohne Eingrenzung |\n\nDie Zielzahlen geben den gesamten Umfang an, nicht nur das, was noch offen ist. Die Bereiche überschneiden sich teilweise.\n\n**Meine Empfehlung: Verantwortung in der Weltwirtschaft.** Deine letzten beiden Ziele gehören dazu, du kannst also direkt daran anknüpfen, wie du Pflichten, Folgen und Fairness abgewogen hast. Der Bereich ist außerdem deutlich überschaubarer als das ganze Halbjahr Q3.\n\nWenn dich Umweltfragen mehr reizen, ist **Wirtschaften in ökologischen Grenzen** eine gute, etwas kleinere Alternative.\n\nWelchen Bereich nimmst du?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_navigation_options",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 32
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 59,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich nehme deine Empfehlung: **Verantwortung in der Weltwirtschaft**. Da kann ich gut an das anknüpfen, was ich gerade zu Pflichten, Folgen und Fairness geübt habe. Lass uns mit dem nächsten Ziel anfangen.",
+   "coach": [
+    "Dein aktives Lernziel: Abhängigkeiten im Handel mit Entwicklungsländern erklären\n\n**Der Fall:** Enisa Duro will im Modellland Tamaro eine Schokoladenfabrik bauen. Kakao wächst direkt nebenan. Dann sinkt der Weltmarktpreis für Kakao, und ihr Plan scheitert.\n\nSo handelt Tamaro in einem Jahr mit dem Ausland (Modelldaten in Millionen Dollar):\n\n| Exporte | Wert | Importe | Wert |\n|---|---|---|---|\n| Kakaobohnen | 700 | Maschinen | 300 |\n| Holz | 200 | Kraftstoff | 250 |\n| übrige Güter | 100 | Schokolade und andere Lebensmittel | 200 |\n| | | übrige Güter | 250 |\n\n**Deine erste Vermutung:** Wie kann ein sinkender *Kakao*preis den Bau einer Fabrik verhindern? Nutze dafür sowohl die Exporte als auch die Importe.\n\nEine grobe Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Fall."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_focus",
+     "input": {
+      "goalIds": [
+       "composition:de-de-gym-sekii-economics-gk:structure:85ce2360-058e-5711-8b6c-a8798626936f",
+       "composition:de-de-gym-sekii-economics-gk:structure:5e7f83f3-c83b-5d5d-af70-54f0bb1afe85",
+       "composition:de-de-gym-sekii-economics-gk:structure:c12e1a3c-d715-5587-a1a2-e2432f51ab7f"
+      ],
+      "expectedStateVersion": 32,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 33
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 33,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "4cd0c6d8-6485-51d0-883d-5d49ac46be70"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+      "expectedStateVersion": 33,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "ac76810e-3f06-570a-b770-8b57acb55d1c",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 11.1,
+    "learner": 2.2
+   }
+  }
+ ]
+}

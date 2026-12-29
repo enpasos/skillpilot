@@ -1,0 +1,723 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "7f93159e-63f5-53f4-952e-e87ab80f425a",
+ "label": "when-demand-falls",
+ "title": "Wenn die Nachfrage einbricht",
+ "taskId": "22cff409-ffcc-5cd5-8504-ff7e99dc15df",
+ "contentSha256": "sha256:aacf14f6eb67220087e6203a2677514300ac942a6fad1e6a6dde968b7768ee70",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 193,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/autopilot/walk-autopilot-transcript-193.json",
+   "finalSha256": "sha256:f669563ac1913f9a163394bb11649842731e86d1fb2a89e547db7f09a7ffff06",
+   "sha256": "sha256:1528d4846120e82b0f8120fa63637c297beab68a10a1689421bb35831278ad20",
+   "bytes": 717857,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 20,
+   "firstGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+   "chosenBy": "backend",
+   "startedInTurn": 19
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+     "completed": true,
+     "turn": 27,
+     "conversation": 6,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 23,
+   "conversation": 5,
+   "stoppedAtGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 6,
+   "turn": 24,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "22cff409-ffcc-5cd5-8504-ff7e99dc15df",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:658943f39d22b7d1238193c9476341799a0c629fba339608c97400637a44ab2a",
+    "rubricRevision": "sha256:b72172dc81afb08118e4a5ea38e3ae0b13393e2096c72d8592af9a2b97b9242d",
+    "fingerprint": "sha256:37c1ebc64bea9d7449b8f60175e9a0e2ca1409fc8606c0efb9be77a9cec3e399",
+    "passedAt": "2026-12-28T22:01:44.910033Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 28,
+   "taskCoverage": 1,
+   "handedInTurn": 29,
+   "evaluatedInTurn": 29,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 29,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 29,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:658943f39d22b7d1238193c9476341799a0c629fba339608c97400637a44ab2a",
+    "rubricRevision": "sha256:b72172dc81afb08118e4a5ea38e3ae0b13393e2096c72d8592af9a2b97b9242d",
+    "fingerprint": "sha256:37c1ebc64bea9d7449b8f60175e9a0e2ca1409fc8606c0efb9be77a9cec3e399",
+    "passedAt": "2026-12-28T22:01:44.910033Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+   "toTitle": "Den Multiplikator berechnen und Verdrängung erklären",
+   "to": {
+    "block": "fiscal-policy-in-a-downturn",
+    "unitId": "6e6ad699-e9ec-5e2c-ac46-745de10ba850"
+   },
+   "turn": 29,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 19,
+   "goalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 27,
+   "goalId": "22cff409-ffcc-5cd5-8504-ff7e99dc15df",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 29,
+   "goalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 5,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:59:32.118Z",
+   "endedAt": "2026-12-28T22:00:10.338Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 6,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:00:10.957Z",
+   "endedAt": "2026-12-28T22:01:51.704Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bc3f895f-38d7-534b-998d-8d60fcbbb900": "Einen Nachfrageausfall im Modell berechnen",
+  "22cff409-ffcc-5cd5-8504-ff7e99dc15df": "Eine Sparwelle in Aurin",
+  "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c": "Den Multiplikator berechnen und Verdrängung erklären",
+  "31e6c35a-a397-5464-9e29-2254e6952c0f": "Ein Solarprogramm für zwei Lagen",
+  "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09": "Staatsverschuldung im europäischen Vergleich auswerten"
+ },
+ "cost": {
+  "coachUsd": 0.4643,
+  "learnerUsd": 0.1386,
+  "totalUsd": 0.6029
+ },
+ "startedAt": "2026-12-28T21:59:32.118Z",
+ "finishedAt": "2026-12-28T22:01:51.704Z",
+ "transcript": [
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ziele und Maßstäbe**\n\nPreise: stabiles Preisniveau. Arbeitslosenquote: hoher Beschäftigungsstand. Exporte minus Importe: außenwirtschaftliches Gleichgewicht. Reales BIP: stetiges und angemessenes Wirtschaftswachstum.\n\n*Lage 1*\n- Reales BIP: 807,84 / 1,02 = 792. Wachstum: (792 − 800) / 800 = **−1 %**, verfehlt.\n- Preise 2 %: erreicht.\n- Arbeitslosenquote 9 %: verfehlt.\n- Außenbeitrag: 250 − 240 = 10, und 10 / 807,84 = **1,24 %**, erreicht.\n\n*Lage 2*\n- Reales BIP: 977,85 / 1,06 = 922,5. Wachstum: 22,5 / 900 = **2,5 %**, erreicht.\n- Preise 6 %: verfehlt.\n- Arbeitslosenquote 3 %: erreicht.\n- Außenwirtschaft: 3 % von 977,85 sind rund 29,34. Die Importe dürften höchstens 290 + 29,34 = **319,34 Mrd. Euro** betragen (gerundet). Tatsächlich sind es 345, also rund 25,66 Mrd. zu viel: verfehlt. (Probe: −55 / 977,85 = −5,6 %.)\n\n**B. Bestellungen, Beschäftigung, Preise**\n\n- Lage 1: Frei sind 100 000 − 70 000 = 30 000. Alle **20 000** zusätzlichen Wünsche werden erfüllt, **0** bleiben offen. Gebaut werden 90 000 statt 70 000.\n- Lage 2: Frei sind 100 000 − 95 000 = 5 000. **5 000** werden erfüllt, **15 000** bleiben offen. Gebaut werden 100 000 statt 95 000.\n\nIn Lage 1 stellen die Betriebe für die 20 000 Anlagen zusätzliche Fachkräfte ein, die Beschäftigung im Solarbau steigt. Weil die Grenze nicht erreicht wird und Material da ist, gibt es wenig Grund für höhere Preise.\n\nIn Lage 2 steigt die Beschäftigung nur wenig, bis zur Grenze. Weil die Nachfrage größer ist als das, was gebaut werden kann, werden die Anlagen voraussichtlich teurer. Für das allgemeine Preisniveau folgt daraus nur ein *möglicher* Konflikt: Der Preis eines einzelnen Gutes ist nicht das Preisniveau. Wichtig wäre, wie groß der Anteil der Anlagen ist und ob höhere Löhne im Solarbau auf andere Branchen übergreifen. Bei schon 6 % Preisanstieg würde das aber in die falsche Richtung wirken.\n\n6 000 statt 4 000 Euro: Es gibt wahrscheinlich noch mehr Bestellwünsche (wie viele, steht nicht da), aber in diesem Jahr **nicht mehr Anlagen** als 100 000. Auch die Beschäftigung kann dadurch nicht weiter steigen. Die Preise können noch stärker steigen, dann landet ein Teil des Zuschusses bei den Betrieben. Die Ministerin hat also unrecht.\n\n**C. Nachbarland**\n\nIch vermute einen Fachkräftemangel. Die Bestellungen stiegen und Material war da, trotzdem blieb es bei 40 000 Anlagen. Die Löhne in den Solarberufen stiegen stark, was zeigt, dass die Betriebe um wenige passende Leute konkurrieren. Der Preis stieg von 18 000 auf 21 000 Euro (+16,7 %).\n\nDie 9 % Arbeitslosigkeit widersprechen dem nicht, weil sie für das ganze Land gelten. Die Arbeitslosen haben nicht unbedingt die passende Ausbildung oder wohnen vielleicht nicht dort, wo gebaut wird.\n\nMaßnahme: geförderte Umschulung von Arbeitslosen zu Solarfachkräften. Dadurch steigt die Jahresgrenze und mehr Bestellungen können ausgeführt werden. Das dauert aber eine Weile.\n\n**D. Behauptung und Entscheidung**\n\n*Umwelt:* In Lage 2 gibt es nur 5 000 zusätzliche Anlagen, also 5 000 · 2 = **10 000 Tonnen** weniger pro Jahr. Die Umwelt gewinnt, aber viel weniger als bei 20 000 Anlagen (40 000 Tonnen).\n\n*Verteilung:* Mieter zahlen über Steuern mit, können den Zuschuss aber nicht nutzen. Er geht an Eigentümer, die im Schnitt 5 000 statt 3 000 Euro im Monat haben. Der Maßstab ist verfehlt. Bekommen alle 100 000 Anlagen den Zuschuss, kostet das 400 Mio. Euro, davon 380 Mio. für Anlagen, die auch so bestellt worden wären.\n\nDie Behauptung ist also falsch: Klima und etwas Beschäftigung gewinnen, Verteilung und möglicherweise Preisstabilität leiden.\n\n*Sofort oder warten:* Für den sofortigen Beginn spricht, dass schon jetzt 10 000 Tonnen pro Jahr vermieden werden, in zwei Jahren zusammen etwa 20 000, wenn die Anlagen gleich laufen. Für das Warten spricht, dass fast keine freien Fachkräfte da sind: Für wenig zusätzliche Wirkung wird viel Geld ausgegeben und der Preisdruck steigt. **Ich würde zwei Jahre warten**, weil der Klimagewinn im Vergleich zu den Kosten und Nachteilen klein ist. Die Zeit sollte man aber für die Ausbildung von Fachkräften nutzen, denn vom Warten allein steigt die Grenze nicht.\n\n*Änderung:* Ein Teil des Geldes geht als Zuschuss an Mieterhaushalte für kleine Stecker-Solargeräte für den Balkon, die sie ohne Solarfachkraft anschließen können. Bedingung für mehr vermiedene Emissionen: Die Geräte müssen zusätzlich gekauft werden (nicht sowieso), lieferbar sein und zusammen mit den zusätzlichen Dachanlagen **mehr als 10 000 Tonnen** im Jahr vermeiden. Wird dafür der Dachzuschuss gekürzt, dürfen also nicht so viele Dachbestellungen wegfallen, dass dieser Verlust größer ist als der Gewinn durch die Balkongeräte.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** Die Prüfung „Ein Solarprogramm für zwei Lagen“ ist aus meiner Sicht gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Alle vier Ziele richtig zugeordnet und beide Lagen richtig beurteilt. Du hast mit dem realen BIP gerechnet (−1 % und 2,5 %), dazu kommen der Außenbeitrag von 1,24 % und die Importgrenze von rund 319 Mrd. Euro. |\n| **B** | 3 / 3 | Die Wirkung hast du aus den freien Kapazitäten erklärt (20 000 erfüllt und 0 offen, 5 000 erfüllt und 15 000 offen). Den Preis eines Gutes hast du klar vom Preisniveau getrennt und den Vorschlag der Ministerin richtig widerlegt. |\n| **C** | 3 / 3 | Den Fachkräftemangel hast du mit Anlagenzahl, Löhnen und Preis belegt, die landesweite Arbeitslosenquote richtig eingeordnet und eine passende Maßnahme erklärt. |\n| **D** | 3 / 3 | Du hast Klima und Verteilung geprüft, beide Gründe gegeneinander abgewogen und eine Änderung mit klarer Bedingung vorgeschlagen. |\n\n**Zum Vergleich mit der Musterlösung**\n- **Preisniveau (B):** Die Musterlösung schätzt das Gewicht der Anlagen ab. 100 000 · 18 000 Euro sind 1,8 Mrd. Euro, also nur rund 0,2 % des BIP. Teurere Anlagen allein heben das Preisniveau deshalb kaum. Du hattest diese Frage richtig gestellt, und mit der Zahl wäre dein Argument noch stärker.\n- **Sofort oder warten (D):** Auch die Musterlösung nennt als mögliches Urteil das Warten. „Sofort beginnen“ wäre gut begründet genauso richtig, weil Treibhausgase lange wirken und niemand weiß, ob später mehr Fachkräfte da sind.\n- **Stark von dir:** Du hast die Mitnahme berechnet (380 von 400 Mio. Euro für Anlagen, die ohnehin bestellt worden wären). Außerdem hast du erkannt, dass Warten allein die Jahresgrenze nicht erhöht.\n\nAls nächstes Ziel steht **„Einen Nachfrageausfall im Modell berechnen“** an. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "31e6c35a-a397-5464-9e29-2254e6952c0f",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 17,
+    "learner": 24
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 5,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Einen Nachfrageausfall im Modell berechnen**\n\nEs geht darum, was passiert, wenn plötzlich weniger gekauft wird. Dazu eine Frage:\n\n> In einem Modellland haben viele Haushalte Angst um ihre Arbeit. Sie wollen mehr sparen und geben deshalb auf einmal **4 Milliarden Euro weniger im Jahr** aus.\n> **Haben sie am Ende auch 4 Milliarden Euro mehr gespart?**\n\nFür deine Überlegung reichen zwei Annahmen:\n- Unternehmen stellen nur so viel her, wie auch gekauft wird.\n- Ihre Einnahmen werden als Löhne und Gewinne wieder zum Einkommen der Haushalte.\n\n**Was vermutest du, und warum?** Eine erste Idee genügt, sie muss nicht stimmen. Wenn dir das Thema neu ist, sag „erklär mal“, dann rechnen wir es zusammen an einem Beispiel durch.\n\nFalls du an diesem Ziel schon früher gearbeitet hast: Ich sehe das hier nicht. Schreib mir dann kurz, was du schon gelöst hast, und wir machen dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.3
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute ja: Wenn die Haushalte 4 Milliarden Euro weniger ausgeben, bleibt das Geld bei ihnen und wird gespart. Ich bin aber unsicher, weil dann die Unternehmen weniger einnehmen und dadurch vielleicht auch die Einkommen sinken.",
+   "coach": [
+    "Dein Zweifel trifft genau den Punkt. Beim ersten Gedanken ist vorausgesetzt, dass das Einkommen gleich bleibt. Für einen einzelnen Haushalt passt das meist, aber wenn alle gleichzeitig kürzen, nicht: **Die Ausgaben der einen sind die Einnahmen der anderen.**\n\n**Das Modell** (alles in Milliarden Euro im Jahr, ohne Staat und Ausland):\n- Konsum = 20 + 0,8 · Einkommen zu Beginn der Runde (20 ist ein fester Betrag, etwa für Essen)\n- Die Unternehmen investieren 20.\n- Neues Einkommen = Produktion = Konsum + Investitionen\n- Ersparnis = Einkommen − Konsum\n\n**Am Anfang:** Einkommen 200, Konsum 180, Ersparnis 20.\n\n**Runde 1:** Der feste Betrag sinkt dauerhaft von 20 auf 16.\n- Konsum: 16 + 0,8 · 200 = **176**\n- Die Haushalte *planen*, 200 − 176 = **24** zu sparen.\n- Die Unternehmen verkaufen aber nur noch 176 + 20 = **196**. Das ist das neue Einkommen.\n- *Tatsächlich* gespart werden 196 − 176 = **20**, also kein bisschen mehr als vorher.\n\nDamit ist es aber nicht vorbei, denn die Haushalte haben jetzt weniger Einkommen.\n\n**Jetzt du:**\n1. Rechne **Runde 2**: Wie hoch sind Konsum und neues Einkommen, wenn die Haushalte mit 196 starten?\n2. Was vermutest du: Wo kommt das Einkommen **am Ende** zur Ruhe, und wie könnte man das ohne viele Runden berechnen?\n\nBei der zweiten Frage reicht auch ein Ansatz."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 5,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Runde 2:**\n- Konsum: 16 + 0,8 · 196 = 16 + 156,8 = **172,8**\n- Neues Einkommen: 172,8 + 20 = **192,8**\n\n**Am Ende:** Ich vermute, das Einkommen kommt dort zur Ruhe, wo es sich von Runde zu Runde nicht mehr ändert. Dann muss das neue Einkommen gleich dem alten sein, also nenne ich beide Y:\n\n- Y = 16 + 0,8 · Y + 20\n- 0,2 · Y = 36\n- Y = **180**\n\nProbe: Konsum = 16 + 0,8 · 180 = 160, plus 20 Investitionen sind wieder 180. Passt.\n\nDie Ersparnis ist dann 180 − 160 = **20**, also genauso hoch wie am Anfang. Meine erste Vermutung war demnach falsch: Die Haushalte sparen insgesamt nicht mehr, obwohl sie es wollten. Stattdessen sinkt das Einkommen um 20, also um viel mehr als die 4, mit denen es angefangen hat. Liegt das daran, dass die Investitionen bei 20 bleiben und die Ersparnis am Ende dazu passen muss?",
+   "coach": [
+    "Alles richtig gerechnet, und deine Endwert-Überlegung hast du selbst sauber aufgestellt.\n\n**Zu deiner Frage: Ja.** Am Ende muss gelten: Ersparnis = Investitionen. Was die Haushalte nicht ausgeben, fehlt den Unternehmen als Nachfrage, sofern es nicht durch Investitionen ausgeglichen wird. Die Investitionen bleiben bei 20, also kann auch die Ersparnis am Ende nur 20 sein. Die Haushalte wollten bei jedem Einkommen 4 mehr sparen. Das geht mit diesem Ergebnis nur zusammen, wenn das Einkommen sinkt, und zwar so weit, bis der Sparwunsch wieder zu den 20 passt. Man nennt das **Sparparadoxon**.\n\n**Jetzt ein neuer Fall ohne Hilfe**\n\nIm Modellland Borin (ohne Staat und Ausland, Milliarden Euro im Jahr) geben die Haushalte einen festen Betrag von **30** aus, dazu **75 Cent** von jedem Euro Einkommen. Die Unternehmen investieren **30**, das Einkommen beträgt **240**. Nun erwarten die Unternehmen schlechte Geschäfte und investieren dauerhaft nur noch **24**. Die Haushalte ändern ihr Verhalten nicht.\n\n1. Berechne Einkommen, Konsum und Ersparnis **am Ende**. Deute in ein bis zwei Sätzen, was die Kürzung für Produktion, Einkommen und Ersparnis bedeutet.\n2. Jannis sagt: „Die Unternehmen kaufen für 6 Milliarden weniger ein, also sinkt auch das Einkommen um 6 Milliarden.“ Was übersieht er?\n3. Nenne **eine Grenze** dieses Modells: Was könnte in Wirklichkeit dazu führen, dass es anders kommt, und warum?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.1,
+    "learner": 4.7
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 5,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Das Lernziel ist noch offen, ich habe es also noch nicht als gemeistert gespeichert.\n\nWenn du weitermachst, starte auf skillpilot.com wieder mit „Lernen starten“. Da ich dieses Gespräch dann möglicherweise nicht sehe, sag mir kurz: „Den Konsumrückgang habe ich durchgerechnet, offen ist noch der Fall mit den Investitionen.“\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.2
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 6,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einen Nachfrageausfall im Modell berechnen\n\nEs gehört zum Abschnitt „Wenn die Nachfrage einbricht“. Die Ausgangsfrage:\n\n> In einem Modellland haben viele Haushalte Angst um ihre Arbeit. Sie wollen plötzlich mehr sparen und geben zusammen 4 Milliarden Euro im Jahr weniger aus. **Haben sie am Ende 4 Milliarden Euro mehr gespart?**\n\nWas vermutest du, und warum? Überlege dabei, was mit den Unternehmen passiert, die jetzt weniger verkaufen. Eine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir auch gern zuerst an einem Zahlenbeispiel.\n\nFalls du an diesem Ziel schon gearbeitet hast: Was hast du dabei bereits selbst gelöst? Dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b7e2d9a3-e3f6-5e6f-9df3-ad57bcee2a09"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: Nein, wahrscheinlich sparen sie am Ende weniger als 4 Milliarden mehr. Wenn die Haushalte weniger kaufen, nehmen die Unternehmen weniger ein, produzieren weniger und zahlen weniger Löhne. Dadurch sinken die Einkommen, und von weniger Einkommen kann man auch weniger sparen.",
+   "coach": [
+    "Deine Wirkungskette stimmt: **weniger Konsum → weniger Verkäufe → weniger Produktion → weniger Einkommen → weniger Ersparnis.** Im einfachen Modell geht es sogar noch weiter: Am Ende wird **gar nicht mehr** gespart als vorher.\n\n**Das Modell** (ohne Staat und Ausland, alle Beträge in Milliarden Euro pro Jahr):\n\n- Konsum = 20 + 0,8 · Einkommen zu Beginn der Runde\n- Neues Einkommen = Produktion = Konsum + Investitionen (hier 20)\n\nAm Anfang ist das Einkommen 200, der Konsum 180 und die Ersparnis 20. Dann sinkt der feste Konsumbetrag dauerhaft von 20 auf 16.\n\n| | Einkommen | Konsum | Ersparnis |\n|---|---|---|---|\n| vorher | 200 | 180 | 20 |\n| nach Runde 1 | 196 | 176 | 20 |\n| am Ende | 180 | 160 | **20** |\n\nIn Runde 1 ist die Ersparnis das neue Einkommen minus den Konsum: 196 − 176. Weil das Einkommen gesunken ist, wird auch in der nächsten Runde weniger konsumiert, und so geht es weiter. Das Ende findest du dort, wo sich das Einkommen nicht mehr ändert:\n\nY = 16 + 0,8 · Y + 20, also **Y = 180**\n\nAus 4 weniger Nachfrage werden so 20 weniger Einkommen. Der **Multiplikator** ist 1 / (1 − 0,8) = 5.\n\n**Jetzt du, mit neuen Zahlen und gekürzten Investitionen:**\n\nIm Modellland Borin (ohne Staat und Ausland) geben die Haushalte einen festen Betrag von 30 aus und dazu 75 Cent von jedem Euro Einkommen. Die Unternehmen investieren 30, das Einkommen beträgt 240. Nun erwarten die Unternehmen schlechte Geschäfte und investieren ab Runde 1 nur noch 24.\n\n1. Berechne das neue Einkommen nach den Runden 1, 2 und 3.\n2. Berechne Einkommen, Konsum und Ersparnis am Ende.\n3. Deute in einem Satz, was die Kürzung für Einkommen und Ersparnis bedeutet.\n\nSchreib deinen Rechenweg mit auf. Einen Taschenrechner darfst du benutzen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Start:** Konsum = 30 + 0,75 · 240 = 210, dazu Investitionen 30, zusammen 240. Das passt. Die Ersparnis ist 240 − 210 = 30.\n\n**1. Runden (Investitionen jetzt 24)**\n- Runde 1: Y = 30 + 0,75 · 240 + 24 = 210 + 24 = **234**\n- Runde 2: Y = 30 + 0,75 · 234 + 24 = 205,5 + 24 = **229,5**\n- Runde 3: Y = 30 + 0,75 · 229,5 + 24 = 202,125 + 24 = **226,125**\n\n**2. Am Ende**\nY = 30 + 0,75 · Y + 24\n0,25 · Y = 54, also **Y = 216**\nKonsum = 30 + 0,75 · 216 = **192**\nErsparnis = 216 − 192 = **24**\n\nProbe mit dem Multiplikator: 1 / (1 − 0,75) = 4, und 4 · (−6) = −24. Das ergibt 240 − 24 = 216, passt.\n\n**3. Deutung**\nDie Kürzung der Investitionen um 6 senkt das Einkommen um 24, also um das Vierfache, und die Ersparnis sinkt von 30 auf 24, obwohl die Haushalte ihr Sparverhalten gar nicht geändert haben, sondern nur weniger verdienen.",
+   "coach": [
+    "Alles richtig: die drei Runden, die Endwerte und die Probe mit dem Multiplikator. Auch deine Deutung trifft den Punkt: Die Haushalte sparen am Ende weniger, obwohl sich ihr Verhalten nicht geändert hat, nur ihr Einkommen.\n\nDen Fall gekürzter Investitionen hast du damit selbst gelöst. Es fehlen noch ein **Konsumrückgang** und eine **Grenze des Modells**.\n\n**Neue Aufgabe:** Im Modellland Talin (ohne Staat und Ausland, Milliarden Euro pro Jahr) gilt:\n\n- Die Haushalte geben einen festen Betrag von 40 aus und dazu 60 Cent von jedem Euro Einkommen.\n- Die Unternehmen investieren 40.\n- Das Einkommen beträgt 200.\n\nAus Sorge um ihre Jobs senken die Haushalte den festen Betrag dauerhaft von 40 auf 30. Sie wollen also 10 mehr sparen.\n\n1. Berechne Produktion, Konsum und Ersparnis am Ende.\n2. Vergleiche die Ersparnis mit dem, was die Haushalte vorhatten, und erkläre das Ergebnis.\n3. Nenne eine Grenze des Modells und erkläre, wie sie dein Ergebnis in der Wirklichkeit verändern könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.2,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 27,
+   "conversation": 6,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**Start:** C = 40 + 0,6 · 200 = 160, dazu I = 40, zusammen 200. Das passt. Die Ersparnis ist 200 − 160 = 40.\n\n**1. Am Ende** (fester Konsum jetzt 30)\nY = 30 + 0,6 · Y + 40\n0,4 · Y = 70, also **Y = 175** (Produktion)\nKonsum = 30 + 0,6 · 175 = **135**\nErsparnis = 175 − 135 = **40**\n\nProbe: Der Multiplikator ist 1 / (1 − 0,6) = 2,5, und 2,5 · (−10) = −25. 200 − 25 = 175, passt.\n\n**2. Vergleich**\nDie Haushalte wollten 10 mehr sparen, also 50 statt 40. Am Ende sparen sie aber weiter nur 40. Ihr Konsumverzicht senkt die Verkäufe der Unternehmen, damit sinken Produktion und Einkommen um 25. Von diesem Rückgang hätten sie 0,4 · 25 = 10 gespart, und das hebt die zusätzlichen 10 genau auf. Die Ersparnis muss am Ende den Investitionen entsprechen, und die sind bei 40 geblieben.\n\n**3. Grenze des Modells**\nIm Modell bleiben die Investitionen fest, und Zinsen kommen nicht vor. In Wirklichkeit könnte das größere Sparangebot die Zinsen senken, sodass Unternehmen mehr investieren. Dann würde das Einkommen weniger stark sinken, und die Ersparnis könnte steigen. Es kann aber auch umgekehrt kommen: Wenn die Unternehmen wegen der schwachen Nachfrage weniger investieren, sinken Einkommen und Ersparnis noch stärker.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Das Ziel „Einen Nachfrageausfall im Modell berechnen“ ist damit gemeistert und gespeichert.**\n\n- **Rechnung:** Produktion 175, Konsum 135, Ersparnis 40, alles richtig.\n- **Erklärung:** Du hast genau gezeigt, warum der Sparwunsch ins Leere läuft. Der Einkommensrückgang um 25 hebt die geplanten 10 zusätzlichen Ersparnisse auf.\n- **Grenze des Modells:** Feste Investitionen und fehlende Zinsen sind gut gewählt, und du hast beide Richtungen bedacht. Eine kleine Präzisierung: Im Modell steigt die Ersparnis am Ende nicht. Die Zinsen könnten eher deshalb sinken, weil die Haushalte mehr sparen **wollen**.\n\nAls Nächstes steht **„Eine Sparwelle in Aurin“** an. Das ist eine Prüfungsaufgabe mit 12 Punkten: Du bearbeitest alle Teile selbstständig und gibst sie einmal gesammelt ab, ohne Hinweise zwischendurch.\n\nMöchtest du damit weitermachen, oder hast du vorher noch Fragen zum Nachfrageausfall?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bc3f895f-38d7-534b-998d-8d60fcbbb900",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "22cff409-ffcc-5cd5-8504-ff7e99dc15df",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "22cff409-ffcc-5cd5-8504-ff7e99dc15df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.1,
+    "learner": 6.6
+   }
+  },
+  {
+   "index": 28,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine Sparwelle in Aurin\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile (A–D) selbstständig und gib sie gesammelt in einem Mal ab.\n\n---\n\nAurin ist ein erfundenes Modellland. Alle Zahlen sind Modelldaten. Alle Beträge sind Milliarden Euro im Jahr.\n\n**So ist das Modell gebaut**\n\n- Es gibt Haushalte, Unternehmen und Banken. Staat und Ausland kommen nicht vor.\n- Die Unternehmen stellen in jeder Runde genau so viel her, wie Haushalte und Unternehmen zusammen kaufen wollen. Der Wert der Produktion wird vollständig zum Einkommen der Haushalte.\n- Die Haushalte geben einen festen Betrag aus und dazu $60$ Cent von jedem Euro Einkommen. In jeder Runde richten sie sich nach dem Einkommen aus der Runde davor.\n- Preise und Zinsen bleiben gleich.\n\n**Vor der Sparwelle**\n\n| Größe | Betrag |\n|---|---|\n| fester Betrag der Haushalte | $24$ |\n| Konsum insgesamt | $114$ |\n| Investitionen | $36$ |\n| Einkommen | $150$ |\n| Ersparnis | $36$ |\n\n**Die Sparwelle**\n\nViele Haushalte machen sich Sorgen um die Zukunft. Sie wollen mehr zurücklegen. In Runde $1$ senken sie den festen Betrag zusammen von $24$ auf $16$. Weiterhin geben sie $60$ Cent von jedem Euro Einkommen aus. Eine Forschungsgruppe simuliert drei Durchläufe.\n\n- **Durchlauf $1$:** Der feste Betrag bleibt auch in allen späteren Runden bei $16$. Die Unternehmen investieren weiter $36$.\n- **Durchlauf $2$:** Der feste Betrag ist nur in Runde $1$ so niedrig. Ab Runde $2$ beträgt er wieder $24$. Die Unternehmen investieren weiter $36$.\n- **Durchlauf $3$:** Die Haushalte verhalten sich genau wie in Durchlauf $1$. Die Unternehmen ändern ihre Investitionen einmal und bleiben dann bei dem neuen Betrag. Am Ende beträgt das Einkommen $120$.\n\n„Am Ende“ meint den Wert, dem sich das Einkommen von Runde zu Runde nähert.\n\n---\n\n### Aufgaben\n\n**A.** Nach Runde $1$ ist das Einkommen in Durchlauf $1$ und in Durchlauf $2$ gleich hoch. Berechne es. Berechne dann für beide Durchläufe das Einkommen nach Runde $2$ und das Einkommen am Ende. Berechne für das Ende von Durchlauf $1$ auch Konsum und Ersparnis. Erkläre, warum das Einkommen am Ende in den beiden Durchläufen verschieden ist, obwohl es nach Runde $1$ gleich war.\n\n**B.** Ein Kommentator sagt: „Wer weniger ausgibt, hat mehr übrig. Kürzen alle Haushalte so wie in Durchlauf $1$, dann spart ganz Aurin am Ende auf jeden Fall $8$ Milliarden Euro mehr als vorher. Was die Unternehmen tun, spielt dafür keine Rolle.“ Vergleiche dazu Durchlauf $1$ mit einem weiteren Fall: Die Haushalte verhalten sich wie in Durchlauf $1$. Die Unternehmen kaufen aber zusätzliche Maschinen und investieren ab Runde $1$ dauerhaft $8$ Milliarden Euro mehr als vorher. Berechne für diesen weiteren Fall Einkommen und Ersparnis am Ende. Erkläre für beide Fälle, wie es nach der Kürzung mit Verkauf, Einkommen und Ersparnis weitergeht, und nenne bei jedem Schritt den Grund. Beurteile danach die Behauptung.\n\n**C.** Erschließe aus dem Ergebnis von Durchlauf $3$, wie viel die Unternehmen dort investieren und um wie viel sie ihre Investitionen geändert haben. Zeige deinen Rechenweg. Gib an, welcher Teil des gesamten Einkommensrückgangs auf die Haushalte und welcher auf die Unternehmen zurückgeht. Berechne außerdem die Ersparnis am Ende von Durchlauf $3$.\n\n**D.** Eine Beraterin sagt: „Die Simulation enthält keinen Rechenfehler. Also wissen wir auf die Milliarde genau, wie stark das Einkommen bei einer solchen Sparwelle in einem wirklichen Land sinkt.“ Beurteile diesen Schluss. Wähle dazu eine Annahme des Modells, aber nicht die, dass die Investitionen gleich bleiben. Beschreibe an einem konkreten Beispiel, was geschehen kann, wenn deine Annahme nicht zutrifft. Begründe Schritt für Schritt, ob das Einkommen in Euro in deinem Beispiel am Ende höher, niedriger oder genauso hoch ist wie in Durchlauf $1$. Sag zum Schluss, wofür das Modell trotzdem nützlich ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "22cff409-ffcc-5cd5-8504-ff7e99dc15df",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.9,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 29,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Durchlauf 1 und 2**\n\nRunde 1 (beide gleich): Y = 16 + 0,6 · 150 + 36 = 16 + 90 + 36 = **142**\n\nRunde 2:\n- Durchlauf 1: Y = 16 + 0,6 · 142 + 36 = **137,2**\n- Durchlauf 2: Y = 24 + 0,6 · 142 + 36 = **145,2**\n\nAm Ende:\n- Durchlauf 1: Y = 16 + 0,6 · Y + 36, also 0,4 · Y = 52 und **Y = 130**. Konsum = 16 + 0,6 · 130 = **94**, Ersparnis = 130 − 94 = **36**\n- Durchlauf 2: Y = 24 + 0,6 · Y + 36, also 0,4 · Y = 60 und **Y = 150**\n\nProbe für Durchlauf 1: Multiplikator 2,5 und 2,5 · (−8) = −20, das passt zu 150 − 20 = 130.\n\nErklärung: In Durchlauf 1 fehlen die 8 in **jeder** Runde. Der erste Ausfall zieht weitere nach sich, weil weniger Einkommen weniger Konsum bedeutet, und es kommt kein Ausgleich. In Durchlauf 2 fehlt die Nachfrage nur einmal. Ab Runde 2 geben die Haushalte wieder den alten festen Betrag aus. Das niedrigere Einkommen aus Runde 1 wirkt noch nach, aber jede Runde schwächer, und das Einkommen erholt sich wieder auf 150.\n\n**B. Der Kommentator**\n\nWeiterer Fall (I = 36 + 8 = 44): Y = 16 + 0,6 · Y + 44, also 0,4 · Y = 60 und **Y = 150**. Konsum = 16 + 90 = 106, **Ersparnis = 44**, also 8 mehr als vorher.\n\nDurchlauf 1:\n- Die Haushalte kaufen 8 weniger, deshalb verkaufen die Unternehmen 8 weniger.\n- Sie stellen nur her, was gekauft wird, deshalb sinkt die Produktion und damit das Einkommen auf 142.\n- Von den 8 weniger Einkommen konsumieren die Haushalte 4,8 weniger (60 %). Dadurch sinken Verkauf und Einkommen weiter, auf 137,2 und am Ende auf 130.\n- Die Ersparnis bleibt bei 36: Der Einkommensverlust von 20 kostet 0,4 · 20 = 8 an Ersparnis und hebt die geplanten 8 genau auf.\n\nWeiterer Fall:\n- Die Haushalte kaufen 8 weniger, die Unternehmen kaufen aber 8 mehr Maschinen. Der Verkauf insgesamt bleibt gleich.\n- Deshalb bleiben Produktion und Einkommen schon ab Runde 1 bei 150.\n- Bei gleichem Einkommen und 8 weniger Konsum steigt die Ersparnis von 36 auf 44.\n\nUrteil: Die Behauptung ist falsch. Für einen einzelnen Haushalt mit festem Einkommen stimmt „weniger ausgeben, mehr übrig“, aber für alle zusammen nicht unbedingt, weil die Ausgaben der einen die Einkommen der anderen sind. Ob Aurin 8 mehr spart, hängt gerade davon ab, was die Unternehmen tun.\n\n**C. Durchlauf 3**\n\nKonsum am Ende = 16 + 0,6 · 120 = 88\nInvestitionen = 120 − 88 = **32**, also **4 weniger** als vorher (36).\n\nGesamter Rückgang: 150 − 120 = 30\n- Haushalte: 2,5 · 8 = **20** (zwei Drittel)\n- Unternehmen: 2,5 · 4 = **10** (ein Drittel)\n\nErsparnis = 120 − 88 = **32**\n\n**D. Die Beraterin**\n\nDer Schluss ist nicht richtig. Ohne Rechenfehler heißt nur, dass das Ergebnis aus den Annahmen folgt, nicht dass die Annahmen auf ein wirkliches Land passen.\n\nMeine Annahme: Es gibt kein Ausland.\n\nBeispiel: In einem wirklichen Land sind manche gekauften Waren importiert, etwa Handys. Angenommen, von den 8 Kürzung entfallen 2 auf Importe, und von jedem Euro Einkommen gehen nur 50 Cent statt 60 an inländische Waren. Die Exporte und Investitionen sollen gleich bleiben.\n- Im Inland fehlen dann zuerst nur 6 an Verkäufen, denn die anderen 2 treffen Hersteller im Ausland.\n- Produktion und Einkommen sinken zuerst um 6.\n- In der nächsten Runde fehlen im Inland nur 0,5 · 6 = 3 und nicht 60 %, danach 1,5 und so weiter.\n- Insgesamt: 6 · 1 / (1 − 0,5) = 12.\n\nDas Einkommen ist am Ende also **höher** als in Durchlauf 1: Es sinkt um 12 statt um 20 (bei gleichem Start von 150 wären es 138 statt 130). Wenn aber das Ausland gleichzeitig auch spart und weniger aus Aurin kauft, könnte der Rückgang wieder größer werden.\n\nNützlich ist das Modell trotzdem, weil es den Zusammenhang klar zeigt: Eine Sparwelle kann sich über Verkäufe und Einkommen verstärken, und der Sparwunsch aller kann ins Leere laufen. Es zeigt die Richtung und den Mechanismus, aber keine Vorhersage auf die Milliarde genau.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** „Eine Sparwelle in Aurin“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Alle Werte stimmen (142; 137,2 und 145,2; 130 und 150; Konsum 94, Ersparnis 36). Du hast dauerhaften und einmaligen Ausfall klar unterschieden. |\n| **B** | 3 / 3 | Der Vergleichsfall stimmt (150 und 44). Du hast beide Fälle über Verkauf, Einkommen und Ersparnis erklärt und den Schluss vom Einzelnen auf alle widerlegt. |\n| **C** | 3 / 3 | Investitionen 32, also 4 weniger. Die Aufteilung in 20 (Haushalte) und 10 (Unternehmen) sowie die Ersparnis von 32 sind richtig. |\n| **D** | 3 / 3 | Du hast Rechnung und Vorhersage getrennt, mit den Importen eine durchgerechnete Wirkungskette gebracht und den Nutzen des Modells genannt. |\n\n**Zum Vergleich mit der Musterlösung**\n\n- **B:** Sie bringt das Argument knapper: Am Ende gilt Einkommen = Konsum + Investitionen. Die Ersparnis entspricht also immer den Investitionen, hier 36 oder 44. Das ist eine gute Abkürzung zur Kontrolle.\n- **C:** Die Pointe ist, dass die Haushalte mehr sparen wollten und am Ende mit 32 sogar weniger sparen als vorher (36).\n- **D:** Die Musterlösung nimmt zusätzliche Staatsausgaben als Beispiel, dein Weg über die Importe ist gleichwertig. Ganz streng genommen müsste in einem Modell mit Importen auch der Ausgangszustand neu bestimmt werden. Du hast den gleichen Start von 150 aber ausdrücklich als Annahme genannt.\n\nAls Nächstes käme **„Den Multiplikator berechnen und Verdrängung erklären“**. Dabei geht es darum, was passiert, wenn der Staat in der Flaute selbst Aufträge vergibt.\n\nMöchtest du damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "22cff409-ffcc-5cd5-8504-ff7e99dc15df",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "22cff409-ffcc-5cd5-8504-ff7e99dc15df",
+      "expectedStateVersion": 18,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "22cff409-ffcc-5cd5-8504-ff7e99dc15df",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b0bdd6e9-3b74-51dc-b85e-d35346a5e04c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.8,
+    "learner": 22
+   }
+  }
+ ]
+}

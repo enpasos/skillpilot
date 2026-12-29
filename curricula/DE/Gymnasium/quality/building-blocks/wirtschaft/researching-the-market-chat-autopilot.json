@@ -1,0 +1,742 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "4b795888-40c4-5f11-aa6d-a374324b4d5a",
+ "label": "researching-the-market",
+ "title": "Den Markt erkunden",
+ "taskId": "c5e9cdfa-17da-50e9-b813-c4177479d61b",
+ "contentSha256": "sha256:c29e674c3635da4152b9a4f2d3a98834a96f12d9ff15509d47be6f52e9a54344",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:608d9f4549397d9aeaae52745cdb1d047a3bc274c2070f11c61499e6eb248be1"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e1",
+  "focus": "E1 · Einführungsphase",
+  "blocks": 16,
+  "sequence": [
+   "asking-economic-questions",
+   "a-model-of-the-decision-maker",
+   "weighing-up-costs-and-benefits",
+   "when-choices-depart-from-the-model",
+   "what-prices-do",
+   "how-strongly-buyers-respond",
+   "when-the-government-sets-prices",
+   "how-firms-organise-production",
+   "pay-by-time-or-by-output",
+   "when-a-product-becomes-profitable",
+   "business-structures-and-liability",
+   "financing-a-business",
+   "researching-the-market",
+   "adapting-a-product",
+   "how-much-power-sellers-have",
+   "the-wider-effects-of-innovation"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 191,
+  "conversations": 32,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e1/autopilot/walk-autopilot-transcript-191.json",
+   "finalSha256": "sha256:0233e66bd5d6a60c6b80f3ff0550e22c6b3516a6ed5b20e9c8426af038566aa4",
+   "sha256": "sha256:6ab692b50bb2d96ed5bdf13e1dfad3bb682139888423da75b7e5928daeb08ffd",
+   "bytes": 704348,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 30,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 157,
+   "firstGoalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+   "chosenBy": "backend",
+   "startedInTurn": 156
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+     "completed": true,
+     "turn": 159,
+     "conversation": 26,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523",
+     "completed": true,
+     "turn": 163,
+     "conversation": 27,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 2,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 160,
+   "conversation": 26,
+   "stoppedAtGoalId": "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 27,
+   "turn": 161,
+   "newLearningSession": true,
+   "resumedAtGoalId": "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "c5e9cdfa-17da-50e9-b813-c4177479d61b",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:04a26fedf3c2e908158ba5288b67624bc2764e7c78e0f4153d5ed8eab7c9b6d7",
+    "rubricRevision": "sha256:3fe35a4c02d946284c7a789d593d76001fc5879b585389911494e47c04df9d7e",
+    "fingerprint": "sha256:abc1804d1be256deb358ad7642adb43077894c6cfb588f8674c3e4a4f57e1745",
+    "passedAt": "2026-12-28T22:14:13.942320Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 164,
+   "taskCoverage": 0.988,
+   "handedInTurn": 165,
+   "evaluatedInTurn": 165,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 165,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 165,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:04a26fedf3c2e908158ba5288b67624bc2764e7c78e0f4153d5ed8eab7c9b6d7",
+    "rubricRevision": "sha256:3fe35a4c02d946284c7a789d593d76001fc5879b585389911494e47c04df9d7e",
+    "fingerprint": "sha256:abc1804d1be256deb358ad7642adb43077894c6cfb588f8674c3e4a4f57e1745",
+    "passedAt": "2026-12-28T22:14:13.942320Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+   "toTitle": "Eine Anpassung des Angebots begründen",
+   "to": {
+    "block": "adapting-a-product",
+    "unitId": "f04a224e-279a-5c1c-90ca-c4bfa162134b"
+   },
+   "turn": 165,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 156,
+   "goalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 159,
+   "goalId": "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 163,
+   "goalId": "c5e9cdfa-17da-50e9-b813-c4177479d61b",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 165,
+   "goalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 26,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:12:08.658Z",
+   "endedAt": "2026-12-28T22:12:48.649Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 27,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:12:49.247Z",
+   "endedAt": "2026-12-28T22:14:19.996Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4": "Marktsituation und Marktpotenzial eines Produkts analysieren",
+  "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523": "Eine Marketingstrategie für eine Zielgruppe begründen",
+  "c5e9cdfa-17da-50e9-b813-c4177479d61b": "Eine neue Kletterhalle für Felsheim?",
+  "43a90b29-abf8-5430-99fa-b92f3768516b": "Eine Anpassung des Angebots begründen",
+  "251911c9-47cf-5162-bf9a-315441c8b16a": "Geld für das Spielestudio Pixelmoor",
+  "f41db3fe-e59f-58d4-bd7e-82ebb9241f79": "Die Inselfähre und die neue Brücke"
+ },
+ "cost": {
+  "coachUsd": 0.4706,
+  "learnerUsd": 0.1336,
+  "totalUsd": 0.6042
+ },
+ "startedAt": "2026-12-28T22:12:08.658Z",
+ "finishedAt": "2026-12-28T22:14:19.996Z",
+ "transcript": [
+  {
+   "index": 156,
+   "conversation": 25,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Zuordnung**\n\n| Betrag | Zuordnung |\n|---|---|\n| 40.000 € Einlage von Ayla | Eigenkapital |\n| 6.000 € von Ayla ohne Zins | Fremdkapital |\n| 90.000 € von der Bank | Fremdkapital |\n| 90.000 € von Lindgrau | Eigenkapital |\n\n- **40.000 € Einlage:** Sie haftet, denn bei Verlusten kann das Geld verloren gehen. Es gibt auch keinen festen Rückzahlungstermin.\n- **6.000 €:** Die GmbH muss sie fest am 30. Juni 2027 zurückzahlen, auch wenn es schlecht läuft. Das Geld ist als Darlehen gegeben und haftet nicht wie eine Einlage. Dass es von der Eigentümerin kommt, ändert daran nichts.\n- **Warum schon 2027:** Löhne, Rechner, Musik und die Zahlung an Ayla fallen 2027 an, Einnahmen kommen aber frühestens 2028.\n\n**B. Zuordnung von X und Y**\n\nEnde 2027 liegen noch 20.000 € Reserve in der Kasse, weil die neuen 90.000 € ausgegeben sind.\n\nBank 2028: 5 % von 90.000 = 4.500 € Zins, plus 18.000 € Rückzahlung, zusammen **22.500 €**.\n\n| | Planfall | Belastungsfall |\n|---|---|---|\n| Bank | 20.000 + 60.000 − 22.500 = 57.500 | 20.000 − 10.000 − 22.500 = −12.500 |\n| Lindgrau | 20.000 + 60.000 − 18.000 = 62.000 | 20.000 − 10.000 − 0 = 10.000 |\n\nAlso ist **X = Lindgrau** und **Y = Bank**.\n\n**Warum Y stärker sinkt:** Der Gewinn fällt bei beiden um 70.000 €. Die Bank bekommt in beiden Verläufen 22.500 €, deshalb sinkt die Kasse um die vollen 70.000 €. Lindgrau bekommt im Planfall 18.000 € (30 % von 60.000) und im Belastungsfall nichts. Diese wegfallende Zahlung federt den Rückgang ab: 70.000 − 18.000 = 52.000 €.\n\n**Mindestgewinn bei der Bank:** 20.000 + G − 22.500 ≥ 0, also **G ≥ 2.500 €**.\nProbe: 20.000 + 2.500 − 22.500 = 0.\n\n**C. Die Behauptung des Bekannten**\n\nSie ist so für beide Angebote falsch. Nach § 13 Absatz 2 GmbHG haftet für die Schulden der GmbH nur das Gesellschaftsvermögen. Ein Verlust muss also nicht privat ausgeglichen werden.\n\n- **Bank:** Der Bank stehen 90.000 € zu, die GmbH hat 25.000 €. Es fehlen 65.000 €. Ayla muss zahlen, aber nur wegen der Bürgschaft, die ein eigener Vertrag ist, und nicht weil sie Eigentümerin ist. Sie zahlt höchstens **30.000 €**, obwohl sie 80.000 € besitzt. Ihr bleiben 50.000 €.\n- **Die Bank verliert:** 90.000 − 25.000 − 30.000 = **35.000 €**.\n- **Lindgrau:** Es gibt keine Schulden und keine Bürgschaft. Weder Ayla noch Lindgrau zahlen privat nach. Verlieren können sie aber das Geld, das sie in die GmbH eingelegt haben.\n\n**D. Entscheidung**\n\n**Für die Bank spricht:**\n- Ayla entscheidet weiter allein über Erscheinungstermin und Rechte.\n- Der Kredit ist nach fünf Raten (5 × 18.000 €) getilgt, danach gehört ihr der Gewinn ganz. Der Zins sinkt mit der Restschuld, insgesamt sind es 4.500 + 3.600 + 2.700 + 1.800 + 900 = 13.500 €.\n\n**Für Lindgrau spricht:**\n- Im Planfall ist 2028 weniger fällig (18.000 statt 22.500 €), die Kasse steht bei 62.000 statt 57.500 €.\n- Im Belastungsfall bleiben 10.000 € in der Kasse, bei der Bank fehlen 12.500 €.\n- Ayla hat kein Bürgschaftsrisiko. Wird das Spiel aufgegeben, kostet sie die Bürgschaft bei der Bank bis zu 30.000 € privat.\n\n**Ich entscheide mich für Lindgrau.** Am schwersten wiegt für mich das Risiko in einem schlechten Verlauf. Das Studio nimmt bis 2028 nichts ein und hängt an einem einzigen Spiel. Schon wenn der Gewinn vor Zinsen unter 2.500 € liegt, reicht beim Kredit die Kasse nicht, und dazu kommt Aylas private Bürgschaft.\n\nDer Preis dafür ist hoch: Lindgrau bekommt dauerhaft 30 %, bei 60.000 € Gewinn also 18.000 € jedes Jahr. Das ist auf lange Sicht viel mehr als die 13.500 € Zins. Außerdem kann Ayla bei Termin und Rechten nicht mehr allein entscheiden.\n\n**Änderung, nach der ich die Bank wählen würde:** Die Bank verlangt die erste Rückzahlung erst 2029 statt 2028 und begrenzt die Bürgschaft auf 10.000 €. Dann wären 2028 nur 4.500 € Zins fällig, und im Belastungsfall blieben 20.000 − 10.000 − 4.500 = **5.500 €** in der Kasse. Ayla behielte ihre Mitsprache bei viel kleinerem Risiko. Die Rückzahlung wäre damit aber nur verschoben, das Spiel müsste also ab 2029 Geld bringen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Aus meiner Sicht hast du „Geld für das Spielestudio Pixelmoor“ sicher gemeistert, und das ist gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Zuordnung** | 3 / 3 | Alle vier Beträge richtig. Aylas zwei Beträge hast du über Haftung und Rückzahlung sauber unterschieden und den Geldbedarf 2027 begründet. |\n| **B. X und Y** | 3 / 3 | Zuordnung mit Rechnung belegt, den stärkeren Rückgang bei Y aus den Ansprüchen erklärt (22.500 € fest, 18.000 € oder nichts) und den Mindestgewinn von 2.500 € hergeleitet. |\n| **C. Haftung** | 3 / 3 | Verlust und persönliche Haftung klar getrennt, die Bürgschaft als eigenen Vertrag erkannt und den Verlust der Bank von 35.000 € berechnet. |\n| **D. Entscheidung** | 3 / 3 | Mitsprache, Zahlungen und Bürgschaftsrisiko für beide Verläufe abgewogen, klar gewichtet und eine passende Änderung genannt. |\n\n**Zum Vergleich mit der Musterlösung**\n- A bis C stimmen inhaltlich mit ihr überein.\n- Bei D ist auch die Entscheidung für die Bank möglich, wenn man den Planfall für wahrscheinlich hält und die Kontrolle über das Spiel höher gewichtet.\n- Als Änderung nennt die Musterlösung nur die spätere erste Rückzahlung. Du hast zusätzlich die Bürgschaft gesenkt und selbst gesehen, dass die Rückzahlung damit nur verschoben ist.\n- Stark war auch dein Vergleich der gesamten Zinsen (13.500 €) mit Lindgraus dauerhaftem Gewinnanteil.\n\nAls Nächstes käme **„Marktsituation und Marktpotenzial eines Produkts analysieren“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "251911c9-47cf-5162-bf9a-315441c8b16a",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "251911c9-47cf-5162-bf9a-315441c8b16a",
+      "expectedStateVersion": 76,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "251911c9-47cf-5162-bf9a-315441c8b16a",
+      "savedMastery": 1,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.6,
+    "learner": 22.2
+   }
+  },
+  {
+   "index": 157,
+   "conversation": 26,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "**Dein aktives Lernziel: Marktsituation und Marktpotenzial eines Produkts analysieren**\n\nEs geht um die Frage: **Würde das überhaupt jemand kaufen, und wie viel wäre höchstens drin?**\n\nEin Beispiel: Tarek will in der (erfundenen) Stadt Erlenau warme Suppe mit dem Lastenrad in Büros liefern, für 7 € pro Portion. Bevor er ein Rad kauft, will er wissen, ob sich das lohnen kann.\n\n**Deine erste Idee:** Was müsste Tarek herausfinden, um einschätzen zu können, wie viele Portionen pro Woche in diesem Markt höchstens verkauft werden könnten? Und warum wäre seine Schätzung trotzdem unsicher?\n\nEin paar Stichworte reichen, Fehler sind hier völlig in Ordnung. Wenn dir das Thema neu ist, erkläre ich es dir zuerst am Beispiel. Falls du an diesem Lernziel schon gearbeitet hast, sag mir kurz, was du bereits gelöst hast, dann machen wir dort weiter."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 77,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 2
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.8
+   }
+  },
+  {
+   "index": 158,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Er müsste herausfinden, wie viele Leute in den Büros in Erlenau mittags überhaupt Suppe für 7 € bestellen würden und wie oft pro Woche, also Anzahl der Personen mal Käufe pro Woche. Unsicher bleibt es, weil Leute in einer Befragung leicht „ja“ sagen und dann doch nicht kaufen, und weil es Konkurrenz wie Kantine oder Bäcker gibt.",
+   "coach": [
+    "Guter Start, der Kern stimmt: **Wie viele Menschen kommen infrage, und wie oft würden sie kaufen?** Auch dein Punkt zum billigen „Ja“ in Befragungen trifft genau.\n\nEine Sache solltest du trennen: Das **Marktpotenzial** ist die Obergrenze für **alle Anbieter zusammen**. Konkurrenz bestimmt vor allem, wie viel davon bei Tarek landet. Ersatzangebote wie Bäcker oder Kantine können aber auch die Nachfrage nach gelieferter Suppe drücken und so die Schätzung unsicher machen.\n\nJetzt probierst du es selbst an einem neuen Fall. Du kannst die Teile auch nacheinander schicken.\n\n### Wer gießt im Urlaub die Pflanzen?\n\nJuna plant in der Modellstadt Kiesfeld einen Gießdienst. Sie gießt die Pflanzen, während ein Haushalt verreist ist. Eine Gießwoche heißt: Ein Haushalt wird eine Woche lang versorgt. Alle Angaben sind erfunden.\n\n- In Kiesfeld haben 9 000 Haushalte einen Balkon oder Garten.\n- Juna hat 250 dieser Haushalte befragt. 50 davon würden einen Gießdienst für 30 Euro pro Woche nutzen, im Schnitt insgesamt 3 Wochen im Jahr.\n- Zwei unabhängige Gärtnereien bieten den Dienst schon zu diesem Preis an. Zusammen verkaufen sie 4 050 Gießwochen im Jahr.\n\n**a)** Beschreibe die Marktsituation in Kiesfeld. Gehe auf Zielgruppe, Bedarf, Konkurrenz und Marktform ein.\n\n**b)** Berechne das Marktpotenzial in Gießwochen pro Jahr und in Euro pro Jahr. Berechne auch, wie viel Prozent davon schon verkauft werden. Erkläre, was das für Juna bedeutet.\n\n**c)** Juna hat alle 250 Haushalte vor einem Reisebüro befragt. Erkläre, in welche Richtung das ihre Schätzung vermutlich verfälscht. Nenne einen weiteren Grund für Unsicherheit und schlage vor, wie Juna bessere Daten bekommt.\n\n**d)** Jetzt rückwärts: Junas Freund rechnet „ganz vorsichtig“ und kommt auf ein Potenzial von 2 700 Gießwochen. Er geht auch von 9 000 Haushalten und 3 Wochen aus. Berechne, welchen Anteil interessierter Haushalte er angenommen hat. Erkläre dann, warum sein Ergebnis nicht stimmen kann, wenn die Angabe zu den Gärtnereien richtig ist."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.7,
+    "learner": 2.5
+   }
+  },
+  {
+   "index": 159,
+   "conversation": 26,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Marktsituation**\n- **Zielgruppe:** Haushalte in Kiesfeld mit Balkon oder Garten (9 000), vor allem die, die verreisen.\n- **Bedarf:** Die Pflanzen sollen im Urlaub gegossen werden.\n- **Konkurrenz:** zwei Gärtnereien, die schon zu 30 € anbieten. Dazu kommen Ersatzlösungen wie Nachbarn, Freunde oder eine automatische Bewässerung.\n- **Marktform:** wenige Anbieter und viele Nachfrager, also ein Angebotsoligopol. Im Moment sind es zwei Anbieter (Duopol), mit Juna wären es drei.\n\n**b) Marktpotenzial**\n- Anteil Interessierter: 50 / 250 = 0,2 = 20 %\n- Haushalte: 9 000 · 0,2 = 1 800\n- Gießwochen: 1 800 · 3 = **5 400 pro Jahr**\n- In Euro: 5 400 · 30 € = **162 000 € pro Jahr**\n- Schon verkauft: 4 050 / 5 400 = 0,75 = **75 %**\n\nFür Juna heißt das: Es sind nur noch 25 % frei, also 1 350 Gießwochen oder 40 500 €. Die bekommt sie aber nicht automatisch. Sie könnte auch den Gärtnereien Kunden wegnehmen, und die könnten darauf reagieren, z. B. mit dem Preis.\n\n**c) Unsicherheit**\nWer vor einem Reisebüro steht, verreist wahrscheinlich öfter als der Durchschnitt. Deshalb sind der Anteil der Interessierten und die 3 Wochen vermutlich zu hoch, und das Potenzial wird **überschätzt**.\n\nEin weiterer Grund: Ein „Ja, würde ich nutzen“ kostet nichts. Am Ende fragen manche doch die Nachbarn.\n\nBesser wäre es, zufällig ausgewählte Haushalte aus verschiedenen Stadtteilen zu befragen und zu fragen, wer im letzten Jahr tatsächlich für das Gießen bezahlt hat. Außerdem könnte sie ein Testangebot mit verbindlicher Buchung machen.\n\n**d) Rückwärts**\n- 2 700 / 3 = 900 Haushalte\n- 900 / 9 000 = 0,1 = **10 %**\n- Probe: 9 000 · 0,1 · 3 = 2 700 ✓\n\nDas kann nicht stimmen, weil die Gärtnereien schon 4 050 Gießwochen verkaufen, also 1 350 mehr als sein Potenzial. Das Potenzial ist die Obergrenze für alle Anbieter zusammen, deshalb kann nicht mehr verkauft werden als das. Also hat er den Anteil oder die Wochenzahl zu niedrig angesetzt. Bei 3 Wochen müssten mindestens 4 050 / 3 = 1 350 Haushalte kaufen, das sind 15 %.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst, alle Teile stimmen. **Das Lernziel „Marktsituation und Marktpotenzial eines Produkts analysieren“ ist damit nach meiner Einschätzung erreicht und gespeichert.**\n\n- **a)** Die Marktsituation ist vollständig. Stark ist, dass du auch Ersatzlösungen wie Nachbarn nennst und zwischen dem heutigen Duopol und drei Anbietern mit Juna unterscheidest.\n- **b)** 5 400 Gießwochen, 162 000 € und 75 % sind richtig. Du hast auch erkannt, dass die freien 25 % Juna nicht automatisch zufallen.\n- **c)** Die Richtung (Überschätzung) ist gut begründet. Zufallsauswahl, Frage nach tatsächlich bezahltem Gießen und verbindliche Testbuchung sind passende Verbesserungen.\n- **d)** 10 % ist richtig, und dein Widerspruch sitzt: Es kann nicht mehr verkauft werden, als das Potenzial zulässt. Die Mindestquote von 15 % bei 3 Wochen ist eine schöne Ergänzung.\n\nAls Nächstes käme **„Eine Marketingstrategie für eine Zielgruppe begründen“**. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zum Marktpotenzial klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+      "expectedStateVersion": 77,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "59c95c87-bef0-57e1-8d9a-ad1d5a851fc4",
+      "savedMastery": 1,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.5,
+    "learner": 9.2
+   }
+  },
+  {
+   "index": 160,
+   "conversation": 26,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Erfolg beim Marktpotenzial ist gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) über **„Lernen starten“**, besonders wenn mehr als 24 Stunden vergangen sind. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.7
+   }
+  },
+  {
+   "index": 161,
+   "conversation": 27,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Eine Marketingstrategie für eine Zielgruppe begründen\n\nEs geht darum, wie ein Betrieb anhand von Marktdaten entscheidet, **wen** er gewinnen will und **womit**, und wie das die Kaufentscheidung beeinflussen kann.\n\nEin Beispiel zum Einstieg: Tarek schätzt, dass sich in Erlenau 2 400 Beschäftigte für seine Suppe interessieren. Er hängt ein Plakat auf: „Suppe für alle!“ Kaum jemand bestellt.\n\n**Was vermutest du: Warum wirkt das Plakat nicht?**\n\nEine erste Idee reicht. Wenn dir das Thema neu ist, erkläre ich es dir zuerst am Beispiel. Falls du schon an diesem Lernziel gearbeitet hast, schreib mir stattdessen kurz, was du bereits gelöst hast. Dann bekommst du eine neue Aufgabe, die daran anschließt."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 78,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f41db3fe-e59f-58d4-bd7e-82ebb9241f79"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4
+   }
+  },
+  {
+   "index": 162,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine Vermutung: „Suppe für alle!“ spricht niemanden richtig an, weil man nicht erkennt, für wen die Suppe gedacht ist und welchen Vorteil man davon hat, zum Beispiel ein schnelles, warmes Essen in der Mittagspause. Tarek müsste sich eine bestimmte Zielgruppe aussuchen und sein Angebot und seine Werbung darauf abstimmen.",
+   "coach": [
+    "Das trifft den Kern: Das Plakat nennt keinen Vorteil, bei dem sich jemand angesprochen fühlt. Dazu kommt, dass die Interessierten unterschiedlich leben. Die einen müssen sparen, die anderen haben nur eine kurze Pause. Solche Gruppen mit ähnlichen Lebensbedingungen und Werten heißen **soziale Milieus**, und das Aufteilen des Marktes in Gruppen heißt **Segmentierung**.\n\nJetzt bist du mit einem neuen Fall dran.\n\n## Ein Brot, das allen schmecken soll\n\nDie erfundene Backstube Mehlmond verkauft seit Jahren nur ein Mischbrot. Auf ihrem Plakat steht: „Brot, das allen schmeckt.“ Ihr Absatz sinkt, obwohl die Menschen in der Stadt so viel Brot kaufen wie früher. Mehlmond hat den Markt untersucht. Vereinfacht kostet die Herstellung jeder Brotsorte 4 Euro je Brot.\n\n| Gruppe | Personen | Brote je Person und Monat | zahlt höchstens je Brot | Lebensbedingungen und Bedürfnisse |\n|---|---|---|---|---|\n| Vertrautes Suchende | 2 000 | 3 | 5 Euro | kaufen seit Jahren im selben Laden, mögen bekannte Sorten |\n| Gesundheitsbewusste | 1 000 | 4 | 7 Euro | lesen Zutatenlisten, wollen Vollkorn und klare Angaben zur Herkunft |\n| Vielbeschäftigte | 1 500 | 2 | 6 Euro | kommen erst nach Ladenschluss heim, wollen wenig Aufwand |\n\nZwei andere Bäckereien in der Stadt werben vor allem um die Gruppe, die Vertrautes sucht.\n\n**a)** Berechne für jede Gruppe, wie viele Brote sie im Monat kauft. Erkläre in zwei Schritten, warum der Absatz des einen Brotes sinken kann, wenn sich die Milieus immer stärker unterscheiden. Mehlmond hat früher 500 Brote im Monat verkauft, jetzt sind es 450. Berechne die prozentuale Veränderung. Zieh dafür den früheren Absatz vom heutigen ab und teile die Änderung durch den früheren Absatz.\n\n**b)** Der Verkaufsleiter sagt: „Die erste Gruppe kauft die meisten Brote. Also muss sie unsere Zielgruppe sein.“ Erkläre, was er übersieht.\n\n**c)** Wähle selbst eine Zielgruppe und begründe sie mit zwei Angaben. Formuliere ein Versprechen und zwei Maßnahmen aus verschiedenen Bereichen (Produkt, Preis, Vertrieb, Kommunikation). Erkläre Schritt für Schritt, wie eine davon die Kaufentscheidung beeinflusst, und nenne eine Grenze dieser Wirkung.\n\n**d)** Jetzt rückwärts: Eine Bäckerei wirbt an einer Haltestelle mit dem Satz: „Nachts bestellt, morgens an deiner Tür.“ Erschließe, welche Gruppe sie meint und auf welche Lebensbedingung die Werbung zugeschnitten ist.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 2.4
+   }
+  },
+  {
+   "index": 163,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Brote pro Monat = Personen × Brote je Person:\n\n- Vertrautes Suchende: 2 000 × 3 = 6 000 Brote\n- Gesundheitsbewusste: 1 000 × 4 = 4 000 Brote\n- Vielbeschäftigte: 1 500 × 2 = 3 000 Brote\n\nWarum der Absatz sinken kann:\n1. Wenn sich die Milieus stärker unterscheiden, werden auch die Wünsche verschiedener (bekannte Sorte, Vollkorn, wenig Aufwand).\n2. Ein einziges Mischbrot passt dann zu immer weniger Leuten. Sie kaufen genauso viel Brot, aber woanders.\n\nVeränderung: (450 − 500) / 500 = −50 / 500 = −0,10, also **−10 %**. Probe: 10 % von 500 sind 50, und 500 − 50 = 450.\n\n**b)** Er schaut nur auf die Menge.\n- Um diese Gruppe werben schon zwei andere Bäckereien, Mehlmond bekäme also wahrscheinlich nur einen Teil der 6 000 Brote.\n- Pro Brot bleibt dort wenig übrig: 5 − 4 = 1 Euro, höchstens 6 000 Euro im Monat für die ganze Gruppe. Bei den Gesundheitsbewussten sind es 7 − 4 = 3 Euro, mal 4 000 = 12 000 Euro. (Bei den Vielbeschäftigten 2 × 3 000 = 6 000 Euro.)\n\nDas gilt nur, wenn alle bei Mehlmond zum Höchstpreis kaufen würden, und andere Kosten wie die Miete sind nicht abgezogen.\n\n**c)** Zielgruppe: **Gesundheitsbewusste**, weil sie bis zu 7 Euro zahlen (3 Euro über den Herstellungskosten) und mit 4 Broten je Person am häufigsten kaufen. Außerdem werben die anderen beiden Bäckereien vor allem um eine andere Gruppe.\n\nVersprechen: „Vollkornbrot, bei dem du genau weißt, was drin ist und woher es kommt.“\n\nMaßnahmen:\n- Produkt: ein Vollkornbrot für 6,50 Euro (Preis liegt unter ihrer Grenze)\n- Kommunikation: ein Schild an der Theke und ein Zettel mit Zutatenliste und Herkunft des Getreides\n\nWirkung des Zettels: Die Person liest sowieso Zutatenlisten → sie findet die Angaben sofort und kann vergleichen → sie vertraut dem Brot eher → sie probiert es, und wenn es schmeckt, kauft sie es wieder.\n\nGrenze: Der Zettel wirkt nur bei Leuten, die überhaupt in den Laden kommen oder ihn sehen. Und wenn das Brot nicht schmeckt oder sie schon eine feste Bäckerei haben, ändern die Angaben wenig.\n\n**d)** Gemeint sind die **Vielbeschäftigten**. Die Werbung ist darauf zugeschnitten, dass sie erst nach Ladenschluss heimkommen und wenig Aufwand wollen: Sie können abends oder nachts bestellen und müssen nicht in den Laden. Die Haltestelle passt auch, weil dort vermutlich viele Pendler vorbeikommen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Sehr gut gelöst. **Das Lernziel „Eine Marketingstrategie für eine Zielgruppe begründen“ ist gemeistert und gespeichert.**\n\n- **a)** Alle Kaufmengen und die −10 % stimmen. Deine zwei Schritte erklären auch, warum der Absatz sinken kann, obwohl insgesamt gleich viel Brot gekauft wird.\n- **b)** Du hast Konkurrenz und den Betrag pro Brot nach Herstellungskosten einbezogen. Stark ist dein Hinweis, dass die 6 000 und 12 000 Euro nur Obergrenzen sind.\n- **c)** Zielgruppe, Versprechen und Maßnahmen passen zusammen. Du hast die Wirkung Schritt für Schritt erklärt und ihre Grenzen genannt.\n- **d)** Du hast die Gruppe und die passende Lebensbedingung richtig erschlossen.\n\nAls Nächstes steht die Prüfungsaufgabe **„Eine neue Kletterhalle für Felsheim?“** an (12 Punkte). Du bearbeitest sie allein und gibst einmal alles ab, die Bewertung folgt danach.\n\n**Ist es okay, wenn wir damit weitermachen, oder hast du vorher noch Fragen zur Marketingstrategie?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523",
+      "expectedStateVersion": 78,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6d8f7ee8-e96c-5ece-b2d3-0f0c9a054523",
+      "savedMastery": 1,
+      "stateVersion": 79,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "c5e9cdfa-17da-50e9-b813-c4177479d61b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5e9cdfa-17da-50e9-b813-c4177479d61b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 11.2
+   }
+  },
+  {
+   "index": 164,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Eine neue Kletterhalle für Felsheim?\n\nDas ist eine Prüfungsaufgabe mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vor der Abgabe prüfe oder bespreche ich nichts.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\nDie Firma Seilschnecke plant eine Kletterhalle in der Modellstadt Felsheim. Es geht immer um das Klettern in Hallen in Felsheim. Betrachtet werden nur die drei Gruppen der Tabelle. Jede Person gehört zu höchstens einer Gruppe.\n\n### Material: Bevölkerung und Umfrage\n\n| Gruppe | Personen in Felsheim | Befragte | davon Ja | Besuche je Person und Jahr | Preisgrenze je Besuch |\n|---|---|---|---|---|---|\n| Jugendliche, die zur Schule gehen | 4 000 | 100 | 40 | 10 | 7 Euro |\n| Berufstätige ohne Kinder im Haushalt | 10 000 | 100 | 20 | 15 | 13 Euro |\n| Familien mit Kindern, jede Person einzeln gezählt | 8 000 | 100 | 30 | 4 | 10 Euro |\n\nSeilschnecke fragte: „Würdest du in eine Kletterhalle gehen, wenn Preis und Zeiten für dich passen?“ Wer Ja sagte, gab auch an, wie oft er im Jahr insgesamt in Kletterhallen gehen und wie viel er je Besuch höchstens zahlen würde. Die letzten beiden Spalten zeigen den Durchschnitt dieser Antworten. Einzelne Personen können darüber oder darunter liegen. Die Umfrage lief in einer einzigen Woche im Januar. Jugendliche und Familien wurden zufällig ausgewählt. Die Berufstätigen wurden vor einem Geschäft für Kletterausrüstung befragt.\n\n### Material: Lebensbedingungen und Bedürfnisse\n\n- Jugendliche haben meist nur nachmittags Zeit. Sie fahren mit dem Bus und entscheiden gemeinsam mit Freunden.\n- Berufstätige haben meist abends Zeit. Sie sitzen tagsüber viel und suchen Bewegung und Kontakte.\n- Familien haben meist am Wochenende vormittags Zeit. Viele haben keine Erfahrung im Klettern und sorgen sich um die Sicherheit der Kinder.\n\n### Material: Konkurrenz und Kosten\n\nIn Felsheim gibt es bisher nur die Hallen „Krallenwand Bahnhof“ und „Krallenwand Fluss“. Beide gehören Frau Okoro. Sie legt für beide die Preise fest. Ein Besuch kostet 12 Euro. Beide Hallen öffnen täglich um sechs Uhr abends und schließen um elf Uhr nachts. Kurse für Anfänger gibt es nicht.\n\nIm letzten Jahr hat Krallenwand viel mehr geworben als vorher. Auf allen Plakaten stand: „Klettern ist für alle da!“ Jede der drei Gruppen hat die Plakate etwa gleich oft gesehen. Preis, Zeiten und Angebot blieben gleich.\n\n| Besuche in beiden Hallen zusammen | im Jahr vor der Werbung | im letzten Jahr |\n|---|---|---|\n| Jugendliche | 2 000 | 2 000 |\n| Berufstätige | 9 500 | 11 400 |\n| Familien | 500 | 500 |\n\nSeilschnecke rechnet vereinfacht bei jeder Gruppe mit Kosten von 6 Euro je Besuch.\n\n## Aufgaben\n\n**A.** Berechne für jede Gruppe das Marktpotenzial in Besuchen pro Jahr und dann die Summe für alle drei Gruppen. Erkläre mit den Angaben zur Konkurrenz, warum Seilschnecke diese Summe nicht als eigene Besuchszahl einplanen darf. Bestimme außerdem die Marktform, die bisher besteht, und nenne dazu die Zahl der unabhängigen Anbieter.\n\n**B.** Die Gründerin von Seilschnecke sagt: „Die Leute haben uns selbst gesagt, dass sie kommen und wie oft. Unsere Schätzung ist also sicher.“ Beurteile diese Behauptung. Nenne dazu zwei verschiedene Gründe für Unsicherheit, die sich auf das Material stützen. Begründe bei jedem Grund, warum die Schätzung eher zu hoch oder eher zu niedrig sein kann oder warum beide Richtungen möglich sind. Nimm danach an, dass im nächsten Jahr 15 % aller Berufstätigen aus der Tabelle in Felsheim klettern gehen. Jede dieser Personen kommt im Schnitt 9-mal. Berechne die Gesamtzahl ihrer Besuche im nächsten Jahr.\n\n**C.** Nach der Werbung von Krallenwand entwickelten sich die Besuche in den drei Gruppen verschieden. Schließe von diesen Zahlen auf mögliche Ursachen: Nenne für die Jugendlichen und für die Familien je eine Angabe zu Zeit, Preisgrenze oder Bedürfnis, zu der das Angebot von Krallenwand nicht passt. Begründe jeweils, warum deshalb zusätzliche Besuche ausgeblieben sein können. Erkläre danach, warum zusätzliche Plakate die von dir genannten Hindernisse nicht beseitigen. Berechne außerdem, um wie viel Prozent die Besuche der Berufstätigen gestiegen sind.\n\n**D.** Seilschnecke hat einen ersten Plan mit vier Punkten:\n1. Die Halle öffnet täglich von sechs bis elf Uhr abends.\n2. Ein Besuch kostet 9 Euro.\n3. Alle klettern frei, eine Einführung gibt es nicht.\n4. In allen Bussen hängen Plakate mit dem Satz „Komm klettern!“.\n\nWähle eine der drei Gruppen als Zielgruppe und begründe die Wahl mit zwei Angaben aus dem Material. Formuliere das Versprechen deiner Marketingstrategie in einem Satz. Nenne dann einen Punkt des Plans, den du beibehältst, und einen, den du änderst. Begründe beides mit deiner Zielgruppe. Erkläre für die Änderung in zwei Schritten, wie sie die Kaufentscheidung der Zielgruppe beeinflusst. Nenne zum Schluss einen Umstand, unter dem deine Strategie trotzdem scheitern kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "c5e9cdfa-17da-50e9-b813-c4177479d61b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13,
+    "learner": 1.4
+   }
+  },
+  {
+   "index": 165,
+   "conversation": 27,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Marktpotenzial**\n\nRechenweg: Anteil Ja × Personen in Felsheim × Besuche je Person\n\n| Gruppe | Interessierte | Besuche pro Jahr |\n|---|---|---|\n| Jugendliche | 40 % von 4 000 = 1 600 | 1 600 × 10 = 16 000 |\n| Berufstätige | 20 % von 10 000 = 2 000 | 2 000 × 15 = 30 000 |\n| Familien | 30 % von 8 000 = 2 400 | 2 400 × 4 = 9 600 |\n| **Summe** | 6 000 | **55 600** |\n\nDie 55 600 sind das, was höchstens in allen Hallen zusammen möglich wäre, und auch nur, wenn Preis und Zeiten passen. Seilschnecke ist nicht allein: Krallenwand hat schon zwei Hallen und zuletzt 2 000 + 11 400 + 500 = 13 900 Besuche. Ein Teil der Leute wird dort bleiben.\n\nMarktform: **Monopol** auf der Anbieterseite, mit **einem** unabhängigen Anbieter. Es sind zwar zwei Hallen, aber beide gehören Frau Okoro, und sie legt die Preise fest.\n\n**B. Ist die Schätzung sicher?**\n\nNein, die Behauptung stimmt nicht.\n\n1. Die Berufstätigen wurden vor einem Geschäft für Kletterausrüstung befragt. Dort sind vermutlich mehr Kletterfans als im Durchschnitt. Die Schätzung ist deshalb eher **zu hoch**, beim Anteil Ja und wahrscheinlich auch bei den Besuchen je Person.\n2. Die Umfrage lief nur in einer Woche im Januar. **Beide Richtungen** sind möglich: Im Winter oder mit Neujahrsvorsätzen haben vielleicht mehr Lust auf die Halle als sonst (zu hoch). Es kann aber auch sein, dass in dieser Woche viele wegen Prüfungen, Krankheit oder wenig Geld nach Weihnachten Nein gesagt haben (zu niedrig).\n\nNächstes Jahr: 15 % von 10 000 = 1 500 Personen, 1 500 × 9 = **13 500 Besuche**.\nProbe: 10 % wären 1 000 und 5 % sind 500, zusammen 1 500.\n\n**C. Wirkung der Werbung**\n\n- **Jugendliche:** Sie haben meist nur nachmittags Zeit, die Hallen öffnen aber erst um 18 Uhr. Auch wenn sie durch die Plakate Lust bekommen, können viele dann nicht kommen. (Außerdem sind 12 Euro mehr als ihre Grenze von 7 Euro.)\n- **Familien:** Sie sorgen sich um die Sicherheit der Kinder und haben oft keine Erfahrung, es gibt aber keine Anfängerkurse. Deshalb trauen sich viele nicht. (Auch die Zeit am Wochenende vormittags passt nicht.)\n\nMehr Plakate ändern weder die Öffnungszeiten noch den Preis und bringen auch keinen Kurs. Sie machen die Halle nur bekannter, die Hindernisse bleiben.\n\nBerufstätige: (11 400 − 9 500) / 9 500 = 1 900 / 9 500 = 0,2, also **+20 %**.\n\n**D. Strategie**\n\nZielgruppe: **Familien mit Kindern**\n- Angabe 1: 9 600 Besuche Potenzial, aber bisher nur 500 bei Krallenwand. Da ist also viel noch nicht bedient.\n- Angabe 2: Ihre Preisgrenze ist 10 Euro, das liegt 4 Euro über den Kosten von 6 Euro.\n\nVersprechen: „Bei uns klettert eure Familie am Wochenende sicher und gut angeleitet, auch ganz ohne Erfahrung.“\n\n**Beibehalten:** Punkt 2, 9 Euro je Besuch. Das liegt unter der Grenze der Familien von 10 Euro und bringt noch 3 Euro über den Kosten.\n\n**Ändern:** Punkt 3. Statt frei zu klettern gibt es für neue Familien eine Einführung mit ausgebildeter Betreuung.\n1. Die Eltern erfahren, dass jemand das Sichern erklärt und auf die Kinder achtet. Dadurch wird ihre Sorge kleiner.\n2. Sie sehen weniger Risiko und entscheiden sich eher für einen ersten Besuch. Wenn er gut läuft, kommen sie wieder.\n\nDamit das klappt, müsste auch Punkt 1 geändert werden, also am Samstag und Sonntag schon vormittags öffnen.\n\n**Scheitern kann die Strategie**, wenn Frau Okoro reagiert, also auch Familienkurse am Vormittag anbietet und den Preis senkt. Dann bleiben viele vielleicht bei der bekannten Halle. Auch könnte es für eine Familie mit vier Personen mit 36 Euro pro Besuch trotzdem zu teuer sein, weil 10 Euro nur ein Durchschnitt ist.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung „Eine neue Kletterhalle für Felsheim?“ ist gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** Marktpotenzial | 3 / 3 | 16 000, 30 000 und 9 600, zusammen 55 600 Besuche. Du hast erklärt, dass die Summe für alle Anbieter gilt und Krallenwand schon Besuche hat. Das Monopol mit einem Anbieter stimmt. |\n| **B** Unsicherheit | 3 / 3 | Du hast die Behauptung zurückgewiesen und zwei Gründe mit Richtung genannt (Befragungsort, Januarwoche). 13 500 Besuche sind richtig. |\n| **C** Ursachen | 3 / 3 | Öffnungszeiten bei den Jugendlichen, fehlende Anfängerkurse bei den Familien, dazu die Begründung, warum Plakate daran nichts ändern. Der Anstieg von 20 % stimmt. |\n| **D** Strategie | 3 / 3 | Zielgruppe mit zwei Angaben, Versprechen, ein beibehaltener und ein geänderter Punkt, Wirkung in zwei Schritten und ein Risiko. |\n\n**Im Vergleich mit der Musterlösung**\n- **B:** Sie nennt noch einen weiteren starken Grund: Ein Ja in der Umfrage kostet nichts, ein Besuch kostet Geld und Zeit. Das spricht für eine zu hohe Schätzung.\n- **C:** Ob die Werbung die 20 % bei den Berufstätigen überhaupt verursacht hat, bleibt offen. Niemand weiß, wie sich die Besuche ohne Plakate entwickelt hätten.\n- **D:** Dein Versprechen nennt das Wochenende. Du hast richtig gesehen, dass dafür auch die Öffnungszeiten geändert werden müssen. Die Musterlösung wählt ebenfalls die Familien, sagt aber, dass auch die beiden anderen Gruppen begründbar wären.\n\nAls Nächstes kommt das Lernziel **„Eine Anpassung des Angebots begründen“**: Wie reagiert ein Betrieb, wenn sich Nachfrage, Technik oder Konkurrenz ändern?\n\n**Ist es okay, wenn wir damit weitermachen, oder möchtest du noch Fragen zur Prüfung stellen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "c5e9cdfa-17da-50e9-b813-c4177479d61b",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "c5e9cdfa-17da-50e9-b813-c4177479d61b",
+      "expectedStateVersion": 79,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "c5e9cdfa-17da-50e9-b813-c4177479d61b",
+      "savedMastery": 1,
+      "stateVersion": 80,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "43a90b29-abf8-5430-99fa-b92f3768516b",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.9,
+    "learner": 18.4
+   }
+  }
+ ]
+}

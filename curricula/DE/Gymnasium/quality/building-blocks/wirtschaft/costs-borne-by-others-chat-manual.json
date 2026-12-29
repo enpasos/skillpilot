@@ -1,0 +1,933 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "1d861b96-d84f-56be-a8e7-965e5ea33b6a",
+ "label": "costs-borne-by-others",
+ "title": "Kosten, die andere tragen",
+ "taskId": "7eb4344c-63f8-5398-9237-4240835e296e",
+ "contentSha256": "sha256:c733b3f3c6d27d0517d362436b3aecb82ae3d8cf3c59d4a7a9f157ee96638be4",
+ "autoPilot": false,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:99d03aa4aedb56bbeecc6828dcc38f0a4d635608029d2fa9bd2d8908b9f5164f"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "e2",
+  "focus": "E2 · Einführungsphase",
+  "blocks": 15,
+  "sequence": [
+   "when-everyone-spends-less",
+   "gross-domestic-product",
+   "measuring-prosperity",
+   "checking-figures-and-headlines",
+   "costs-borne-by-others",
+   "goods-that-benefit-everyone",
+   "when-anyone-can-use-a-resource",
+   "when-one-side-knows-more",
+   "when-firms-join-forces",
+   "choosing-the-right-rules",
+   "production-and-the-environment",
+   "routes-to-a-sustainable-economy",
+   "prices-and-rules-in-environmental-policy"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 190,
+  "conversations": 29,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-e2/manual/walk-manual-transcript-190.json",
+   "finalSha256": "sha256:95406be0b914050c874dfbe8febace8689fbe3350dc81fc05d01034d4fdc723c",
+   "sha256": "sha256:8315fd821764d2dc0ae9b89b68dfc176e91fdc5d63d787bc9d89055c72e0ec3e",
+   "bytes": 662389,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 35,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 59,
+   "firstGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+   "chosenBy": "learner in chat",
+   "startedInTurn": 64
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+     "completed": true,
+     "turn": 69,
+     "conversation": 11,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 66,
+   "conversation": 10,
+   "stoppedAtGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 11,
+   "turn": 67,
+   "newLearningSession": true,
+   "resumedAtGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "7eb4344c-63f8-5398-9237-4240835e296e",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1567f737cbfb61dc175cd4843a50f9c042380d54939f0e2b3781bf77ecb5a047",
+    "rubricRevision": "sha256:b88460f3c34d1cf58fa4d4629ac201c9539b22c6d8aa91ad13aab1b1c7c0b8d1",
+    "fingerprint": "sha256:cd79de214cd613c9d44d694dc920d0d4c2f876f9761b42bbb9b81a2524b6c1e0",
+    "passedAt": "2026-12-28T21:48:54.502959Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 71,
+   "taskCoverage": 1,
+   "handedInTurn": 72,
+   "evaluatedInTurn": 72,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 72,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 72,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:1567f737cbfb61dc175cd4843a50f9c042380d54939f0e2b3781bf77ecb5a047",
+    "rubricRevision": "sha256:b88460f3c34d1cf58fa4d4629ac201c9539b22c6d8aa91ad13aab1b1c7c0b8d1",
+    "fingerprint": "sha256:cd79de214cd613c9d44d694dc920d0d4c2f876f9761b42bbb9b81a2524b6c1e0",
+    "passedAt": "2026-12-28T21:48:54.502959Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+   "toTitle": "Finanzierungsprobleme öffentlicher Güter erklären",
+   "to": {
+    "block": "goods-that-benefit-everyone",
+    "unitId": "ecf4928f-4f54-53a4-97c1-e6531cdc7d5e"
+   },
+   "turn": 73,
+   "by": "coach",
+   "chosenBy": "learner in chat",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 64,
+   "goalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 8,
+   "offeredWithoutBackendChoice": true,
+   "askedByLearner": true
+  },
+  {
+   "turn": 71,
+   "goalId": "7eb4344c-63f8-5398-9237-4240835e296e",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 10,
+   "offeredWithoutBackendChoice": true
+  },
+  {
+   "turn": 73,
+   "goalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": false,
+   "offered": 9,
+   "offeredWithoutBackendChoice": true
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 10,
+   "reason": "resumption",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:45:58.771Z",
+   "endedAt": "2026-12-28T21:47:14.883Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 11,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:47:15.508Z",
+   "endedAt": "2026-12-28T21:49:13.601Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "bad728f2-e375-5f98-8f65-511a9e2e6751": "Externe Effekte erklären und internalisieren",
+  "7eb4344c-63f8-5398-9237-4240835e296e": "Leder, Honig und die Nachbarn",
+  "df17fd21-e9b7-598f-970e-8f541d059694": "Finanzierungsprobleme öffentlicher Güter erklären",
+  "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6": "Wirtschaftliche Informationen gezielt recherchieren",
+  "mem_de_gym_economics_market_order_policy": "Lernkarten - Märkte, Wirtschaftsordnung und Sozialstaat"
+ },
+ "cost": {
+  "coachUsd": 0.6001,
+  "learnerUsd": 0.0952,
+  "totalUsd": 0.6953
+ },
+ "startedAt": "2026-12-28T21:45:58.771Z",
+ "finishedAt": "2026-12-28T21:49:13.601Z",
+ "transcript": [
+  {
+   "index": 59,
+   "conversation": 10,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Wirtschaftliche Informationen gezielt recherchieren\n\nDu hast schon geübt, eine wirtschaftliche Untersuchungsfrage zu präzisieren. Jetzt geht es darum, wie du zu so einer Frage passende Belege findest und nachvollziehbar festhältst.\n\nDafür löst du eine Aufgabe mit einer echten Suche im Internet. Die Frage lautet:\n\n> **„Um wie viel Prozent änderte sich die Zahl der Übernachtungen von 2023 auf 2024 in Hamburg und in Berlin?“**\n\nWir gehen Schritt für Schritt vor:\n\n**a) Schreib vor der Suche auf, welche Zahlen du brauchst. Überlege, welche Stelle solche Zahlen für eine Stadt oder ein Bundesland sammelt.**\n\nDanach suchst du gezielt, prüfst einen zweifelhaften Treffer und fasst deine Ergebnisse auf drei Folien zusammen.\n\nSchick mir deine Ideen zu a). Wenn du lieber erst eine Erklärung mit Beispiel möchtest, sag das. Und falls du an diesem Ziel schon gearbeitet hast: Was hast du bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 42,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "bad728f2-e375-5f98-8f65-511a9e2e6751"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.8
+   }
+  },
+  {
+   "index": 64,
+   "conversation": 10,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Danke für die Rückmeldung! Die Suche hole ich nach, sobald ich online bin, und nehme den Entwurf dafür mit. Für Folie 2 ergänze ich die Überschrift: „In `[Stadt A]` änderten sich die Übernachtungen von 2023 auf 2024 prozentual stärker als in `[Stadt B]`.“\n\nIch möchte heute gern noch weiterlernen, und zwar mit **„Externe Effekte erklären und internalisieren“**.",
+   "coach": [
+    "Dein aktives Lernziel: Externe Effekte erklären und internalisieren\n\nDie Recherche ist damit geparkt, nicht abgeschlossen. Deine neue Überschrift für Folie 2 passt und gehört mit in deinen Entwurf.\n\nMarktgleichgewicht und Gesamtwohlfahrt kennst du schon. Daran knüpfen wir an: Was passiert, wenn jemand die Folgen eines Handels spürt, der weder kauft noch verkauft?\n\n**Dein Einstieg (erfundener Fall):** Nachts fahren Lkw an Modelldorf vorbei. Kunden bezahlen Speditionen für die Fahrten. Die Anwohner liegen wegen des Lärms wach und bekommen nichts.\n\n1. Wer trägt hier Kosten, die im Preis einer Fahrt nicht vorkommen?\n2. Würden deiner Vermutung nach zu viele, zu wenige oder genau richtig viele Fahrten stattfinden, wenn man die Anwohner mitzählt? Warum?\n\nAntworte ruhig mit einer ersten Idee. Wenn dir das Thema neu ist, erkläre ich es dir auch zuerst mit einem Zahlenbeispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+      "redirect": true,
+      "expectedStateVersion": 42,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 43
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.4,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 65,
+   "conversation": 10,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee:\n\n1. Die Anwohner tragen Kosten (Schlafmangel, vielleicht Gesundheitsschäden), die im Preis der Fahrt nicht vorkommen, weil Spedition und Kunde sie nicht bezahlen müssen.\n2. Ich vermute, es finden zu viele Fahrten statt. Spedition und Kunde rechnen nur ihre eigenen Kosten, also lohnen sich auch Fahrten, deren Nutzen kleiner ist als die eigenen Kosten plus der Lärmschaden.",
+   "coach": [
+    "Genau. Die Anwohner sind **Dritte**, also weder Käufer noch Verkäufer, und tragen ohne Ausgleich Kosten: **externe Kosten**. Auch deine Begründung für die zu vielen Fahrten stimmt. Solche Fahrten lohnen sich für Spedition und Kunde, kosten aber insgesamt mehr, als sie nützen.\n\nJetzt wendest du die Idee auf neue Fälle an. Alle Zahlen sind erfunden.\n\n**a) Entscheide für jeden Fall: externe Kosten, externer Nutzen oder kein externer Effekt? Begründe mit der Person, die betroffen ist.**\n\n- Eine Bäckerei bläst heiße Abluft in den Hof. Die Nachbarin kann ihr Fenster nicht mehr öffnen und bekommt keinen Ausgleich.\n- Ein Fahrgast bezahlt 40 Euro für ein Taxi und ärgert sich über den hohen Preis.\n- Ben lässt sich gegen Grippe impfen. Dadurch steckt er andere Menschen im Bus seltener an.\n\nIn Modellstadt bieten viele Betriebe an, Dächer zu begrünen. Viele Hausbesitzer fragen das nach. Ein grünes Dach kühlt auch die Straße. Das ist den Nachbarn 30 Euro je Quadratmeter wert. Sie bezahlen dafür nichts.\n\n| Begrünte Fläche in m² | Zahlungsbereitschaft der Hausbesitzer je zusätzlichem m² in Euro | Kosten der Betriebe je zusätzlichem m² in Euro |\n|---|---|---|\n| 400 | 110 | 80 |\n| 600 | 100 | 100 |\n| 800 | 90 | 120 |\n| 1.000 | 80 | 140 |\n\nDie Fläche ist im Modell stufenlos teilbar. Zwischen den Tabellenpunkten verlaufen die Kurven gerade.\n\n**b) Bestimme die Marktmenge und die Menge mit der größten Gesamtwohlfahrt, wenn die Nachbarn mitzählen. Erkläre, warum beide Mengen verschieden sind.**\n\nDanach geht es darum, wie die Stadt eingreifen kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.3,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 66,
+   "conversation": 10,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Bis zum nächsten Mal! Wenn du weitermachen möchtest, starte über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/)."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.6
+   }
+  },
+  {
+   "index": 67,
+   "conversation": 11,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Externe Effekte erklären und internalisieren\n\nNachts fahren Lkw an Modelldorf vorbei. Die Kunden bezahlen die Speditionen dafür. Die Anwohner liegen wach und bekommen nichts: **Jede Fahrt schadet ihnen im Wert von 60 Euro.** Alle Zahlen sind erfunden und gelten pro Nacht.\n\n| Fahrten pro Nacht | Zahlungsbereitschaft je zusätzlicher Fahrt | Kosten der Spedition je zusätzlicher Fahrt |\n|---|---|---|\n| 100 | 300 € | 200 € |\n| 120 | 280 € | 220 € |\n| 150 | 250 € | 250 € |\n\nZwischen den Tabellenpunkten verlaufen die Kurven gerade, und es herrscht vollständige Konkurrenz.\n\n**Deine erste Idee:**\n1. Wie viele Fahrten ergeben sich am Markt, wenn niemand an die Anwohner denkt?\n2. Ist das auch die beste Menge für alle zusammen, also einschließlich der Anwohner? Begründe kurz.\n\nDu darfst ruhig raten. Wenn dir das Thema neu ist oder du schon Aufgaben dazu gelöst hast, sag es mir: Dann erkläre ich es dir zuerst oder wir knüpfen dort an."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 43,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.7
+   }
+  },
+  {
+   "index": 68,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "1. Am Markt ergeben sich 150 Fahrten, weil dort Zahlungsbereitschaft und Kosten der Spedition gleich sind (250 € = 250 €).\n\n2. Ich glaube, das ist nicht die beste Menge, weil jede Fahrt den Anwohnern 60 € schadet. Bei der 150. Fahrt ist der Nutzen 250 €, die Kosten mit Schaden sind aber 250 € + 60 € = 310 €. Besser wären wohl 120 Fahrten, denn dort gilt 280 € = 220 € + 60 € = 280 €.",
+   "coach": [
+    "**Beides stimmt.** Du hast den Schaden der Anwohner zu den Kosten der Spedition addiert und so die 120 Fahrten begründet. Jede Fahrt darüber hinaus kostet alle zusammen mehr, als sie den Kunden wert ist. Diesen Schaden, den Dritte ohne Ausgleich tragen, nennt man **externe Kosten**.\n\nJetzt ein neuer Fall, in dem du das selbst weiterführst. Alle Zahlen sind erfunden.\n\n### Grüne Dächer kühlen auch die Nachbarn\n\n**a)** Entscheide für jeden Fall: externe Kosten, externer Nutzen oder kein externer Effekt? Begründe mit der Person, die betroffen ist.\n- Eine Bäckerei bläst heiße Abluft in den Hof. Die Nachbarin kann ihr Fenster nicht mehr öffnen und bekommt keinen Ausgleich.\n- Ein Fahrgast bezahlt 40 € für ein Taxi und ärgert sich über den hohen Preis.\n- Ben lässt sich gegen Grippe impfen. Dadurch steckt er andere Menschen im Bus seltener an.\n\nIn Modellstadt bieten viele Betriebe an, Dächer zu begrünen, und viele Hausbesitzer fragen das nach. Ein grünes Dach kühlt auch die Straße. Das ist den Nachbarn **30 € je Quadratmeter** wert. Sie bezahlen dafür nichts.\n\n| Begrünte Fläche in m² | Zahlungsbereitschaft der Hausbesitzer je zusätzlichem m² | Kosten der Betriebe je zusätzlichem m² |\n|---|---|---|\n| 400 | 110 € | 80 € |\n| 600 | 100 € | 100 € |\n| 800 | 90 € | 120 € |\n| 1 000 | 80 € | 140 € |\n\nDie Fläche ist stufenlos teilbar, und zwischen den Tabellenpunkten verlaufen die Kurven gerade.\n\n**b)** Bestimme die Marktmenge und die Menge mit der größten Gesamtwohlfahrt, wenn die Nachbarn mitzählen. Erkläre, warum beide Mengen verschieden sind.\n\n**c)** Die Stadt will den Hausbesitzern eine Förderung je Quadratmeter zahlen. Nenne den passenden Betrag. Erkläre Schritt für Schritt, wie er die Entscheidung der Hausbesitzer und die Menge verändert. Gib an, was ein Betrieb je Quadratmeter bekommt und was der Hausbesitzer davon selbst trägt.\n\n**d)** Jemand sagt: „Jedes grüne Dach nützt den Nachbarn. Also sind 1 000 m² besser als jede kleinere Menge.“ Prüfe das mit den Werten je zusätzlichem Quadratmeter bei 1 000 m² und erkläre den Denkfehler."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 69,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Welcher externe Effekt?**\n- **Bäckerei:** externe Kosten. Die Nachbarin ist eine Dritte, sie wird durch die Abluft geschädigt und bekommt keinen Ausgleich.\n- **Taxi:** kein externer Effekt. Der Fahrgast ist selbst Teil des Geschäfts und entscheidet, ob er die 40 € bezahlt. Dass er sich ärgert, trifft keinen unbeteiligten Dritten.\n- **Impfung:** externer Nutzen. Die anderen im Bus haben einen Vorteil (weniger Ansteckung), ohne dafür zu bezahlen.\n\n**b) Mengen**\n- **Markt:** Zahlungsbereitschaft = Kosten bei **600 m²** (100 € = 100 €).\n- **Mit Nachbarn:** Zahlungsbereitschaft + 30 € = Kosten. Bei 600 m² ist 130 € > 100 €, also lohnt sich mehr. Bei **800 m²** ist 90 € + 30 € = 120 € = 120 €.\n\nDie Mengen sind verschieden, weil die Hausbesitzer nur ihren eigenen Nutzen beachten. Die 30 € für die Nachbarn zählen bei ihrer Entscheidung nicht mit, deshalb wird am Markt zu wenig begrünt.\n\n**c) Förderung: 30 € je m²** (so hoch wie der externe Nutzen)\n1. Die Hausbesitzer bekommen 30 € dazu, ihre Bereitschaft, den Betrieben etwas zu zahlen, steigt also um 30 € je m².\n2. Bei 600 m² sind das 130 € gegenüber Kosten von 100 €, also wird mehr nachgefragt.\n3. Die Menge steigt, bis 90 € + 30 € = 120 € ist, also auf **800 m²**.\n\nDer Betrieb bekommt **120 € je m²**. Davon zahlt die Stadt 30 €, der Hausbesitzer trägt selbst **90 €**.\nProbe: 90 € + 30 € = 120 € ✓\n\n**d) 1 000 m²**\nBeim letzten m² ist der Nutzen für alle 80 € + 30 € = 110 €, die Kosten sind aber 140 €. Dieser m² bringt also 30 € Verlust, und 1 000 m² sind nicht besser als 800 m².\n\nDer Denkfehler: Die Person sieht nur den Nutzen für die Nachbarn und vergisst die Kosten. Ein zusätzlicher m² lohnt sich nur, solange der gesamte Nutzen mindestens so hoch ist wie die Kosten.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Alles richtig, und zwar selbstständig gelöst.** Nach meiner Einschätzung beherrschst du das Lernziel „Externe Effekte erklären und internalisieren“, und das ist gespeichert.\n\n- **a)** Du hast bei allen drei Fällen geprüft, ob ein unbeteiligter Dritter betroffen ist. Beim Taxi ist der hohe Preis eben kein externer Effekt.\n- **b)** 600 m² am Markt und 800 m² mit den Nachbarn stimmen, ebenso deine Begründung.\n- **c)** Die Kette von der Förderung bis zur neuen Menge ist vollständig, auch die Aufteilung in 120 € = 90 € + 30 €.\n- **d)** Du hast Nutzen und Kosten des letzten Quadratmeters verglichen: 110 € gegenüber 140 €.\n\nAls Nächstes sind **2 Lernkarten dieser Einheit fällig**. Danach käme die Prüfungsaufgabe „Leder, Honig und die Nachbarn“.\n\nSollen wir mit den Karten weitermachen, oder möchtest du noch bei diesem Thema bleiben und Fragen klären?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Read",
+     "input": {
+      "file": "skills/skillpilot-coach/references/task-closure.md"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+      "expectedStateVersion": 43,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "bad728f2-e375-5f98-8f65-511a9e2e6751",
+      "savedMastery": 1,
+      "stateVersion": 44,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 2,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 10
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 8.9
+   }
+  },
+  {
+   "index": 70,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Deine 2 fälligen Lernkarten sind bereit. Bearbeite sie direkt in der Kartenansicht. Wenn du fertig bist, schreib „weiter“, dann geht es mit der Prüfungsaufgabe „Leder, Honig und die Nachbarn“ weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_market_order_policy",
+      "practiceScopeId": "economics-e2",
+      "expectedStateVersion": 44,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 44,
+      "dueCards": 2
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 2,
+    "storedRatings": 2,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 71,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Leder, Honig und die Nachbarn\n\nDas ist eine Prüfungsaufgabe mit maximal **12 Punkten**. Bearbeite alle Teile selbstständig und gib sie gesammelt in einem Mal ab. Bis dahin gebe ich keine Hinweise und prüfe nichts vorab.\n\n---\n\nAlle Angaben sind erfundene Modelldaten.\n\n### Material: Fünf Folgen\nAn einem Fluss im Modellland machen viele kleine Gerbereien aus Tierhäuten Leder. Weiter oben im Tal hält die Imkerin Yara Bienenvölker.\n\n| Folge | Beschreibung |\n|---|---|\n| 1 | Abwasser der Gerbereien tötet Fische. Die Fischzuchten am Fluss verlieren dadurch 7 Euro je Haut und bekommen keinen Ersatz. |\n| 2 | Das Flussbad muss sein Wasser wegen des Abwassers stärker reinigen. Das kostet das Bad 5 Euro je Haut. Niemand erstattet ihm das Geld. |\n| 3 | Die Arbeit in den Gerbereien ist anstrengend. Die Beschäftigten bekommen dafür einen Zuschlag zum Lohn von 4 Euro je Haut. Er gleicht die Belastung ganz aus. |\n| 4 | Yaras Bienen bestäuben die Bäume der Obstbauern. Diese ernten mehr und zahlen Yara dafür nichts. |\n| 5 | Vielen Familien schmeckt Yaras Honig. Sie bezahlen dafür den Marktpreis. |\n\n### Material: Yaras Bienenvölker\nDie Tabelle zeigt, was jedes weitere Volk im Jahr zusätzlich kostet und bringt. Yara hält ein weiteres Volk nur, wenn es ihr selbst mehr bringt, als es sie kostet.\n\n| Volk Nummer | Kosten für Yara in Euro | Einnahmen aus Honig in Euro | Vorteil der Obstbauern in Euro |\n|---|---|---|---|\n| 1 | 100 | 150 | 90 |\n| 2 | 120 | 150 | 80 |\n| 3 | 140 | 150 | 60 |\n| 4 | 160 | 150 | 50 |\n| 5 | 180 | 150 | 40 |\n| 6 | 200 | 150 | 20 |\n\n### Material: Der Markt für Leder\nAuf dem Markt herrscht vollständige Konkurrenz. Die Zahlen gelten für eine Woche. Die Kosten enthalten alles, was die Gerbereien selbst bezahlen. Das Modell behandelt die Menge an Häuten als stufenlos. Zwischen den Tabellenpunkten verlaufen die Kurven gerade.\n\n| Häute pro Woche | Zahlungsbereitschaft je zusätzlicher Haut in Euro | Kosten der Gerbereien je zusätzlicher Haut in Euro |\n|---|---|---|\n| 280 | 56 | 38 |\n| 320 | 54 | 42 |\n| 360 | 52 | 46 |\n| 400 | 50 | 50 |\n| 440 | 48 | 54 |\n\nDann führt die Regierung eine Maßnahme ein. Danach werden 360 Häute in der Woche verkauft. Die Kunden zahlen 52 Euro je Haut. Den Gerbereien bleiben davon 46 Euro, den Rest bekommt der Staat. Der Schaden je Haut bleibt gleich, und auch sonst ändert sich nichts.\n\n### Aufgaben\n**A.** Entscheide für jede der fünf Folgen, ob sie externe Kosten, externer Nutzen oder kein externer Effekt ist. Begründe jede Entscheidung kurz. Berechne dann die gesamten externen Kosten je Haut.\n\n**B.** Bestimme, wie viele Völker Yara von sich aus hält und welche Zahl für Yara und die Obstbauern zusammen am besten ist. Erkläre, warum beide Zahlen verschieden sind. Gib außerdem an, für welche Völker Yara wie viel Geld bekommen könnte, damit sie von sich aus die beste Zahl wählt.\n\n**C.** Erschließe aus den Angaben nach dem Eingriff, welche Maßnahme die Regierung eingeführt hat und wie hoch der Betrag je Haut ist. Begründe, ob die neue Menge für alle zusammen die beste, zu groß oder zu klein ist. Bestimme die beste Menge.\n\n**D.** Ein Ratsmitglied schlägt statt der Maßnahme der Regierung etwas anderes vor: „Jede Gerberei zahlt jede Woche denselben festen Betrag an den Staat, egal wie viele Häute sie verarbeitet. Alle Beträge zusammen sind so hoch wie der Schaden, der ohne Maßnahme entsteht. Damit ist der Schaden bezahlt und der externe Effekt internalisiert.“ Nimm an, dass alle Gerbereien trotz der Zahlung weiterarbeiten. Beurteile die Behauptung. Erkläre dazu, wie der feste Betrag auf die Entscheidung über eine weitere Haut und auf die Menge im Markt wirkt. Ändere dann den Vorschlag in einem Punkt so, dass der Schaden in die Entscheidung der Gerbereien eingeht, und erkläre, warum die Änderung wirkt."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 10
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "7eb4344c-63f8-5398-9237-4240835e296e",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 47
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "7eb4344c-63f8-5398-9237-4240835e296e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "7eb4344c-63f8-5398-9237-4240835e296e",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 16.9,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 72,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Die fünf Folgen**\n\n1. **Externe Kosten (7 €):** Die Fischzuchten sind unbeteiligte Dritte, werden geschädigt und bekommen keinen Ersatz.\n2. **Externe Kosten (5 €):** Das Flussbad ist am Ledergeschäft nicht beteiligt, trägt die Reinigungskosten und bekommt sie nicht erstattet.\n3. **Kein externer Effekt:** Die Beschäftigten sind Vertragspartner, und der Zuschlag von 4 € gleicht die Belastung ganz aus. Er steckt schon in den Kosten der Gerbereien.\n4. **Externer Nutzen:** Die Obstbauern ernten durch die Bestäubung mehr und zahlen nichts dafür.\n5. **Kein externer Effekt:** Die Familien bezahlen den Honig zum Marktpreis. Ihr Nutzen ist Teil des Geschäfts.\n\n**Externe Kosten je Haut:** 7 € + 5 € = **12 €**\n\n**B. Bienenvölker**\n\n*Yara allein* (Einnahmen 150 € gegen Kosten):\nVolk 3: 150 > 140, ja. Volk 4: 150 < 160, nein. Sie hält also **3 Völker**.\n\n*Für alle zusammen* (Einnahmen + Vorteil gegen Kosten):\n\n| Volk | Nutzen gesamt | Kosten | lohnt sich? |\n|---|---|---|---|\n| 4 | 200 € | 160 € | ja |\n| 5 | 190 € | 180 € | ja |\n| 6 | 170 € | 200 € | nein |\n\nAm besten sind also **5 Völker**.\n\nDie Zahlen sind verschieden, weil Yara nur ihre eigenen Einnahmen beachtet. Der Vorteil der Obstbauern geht nicht in ihre Entscheidung ein.\n\n**Zahlung an Yara** (z. B. von den Obstbauern):\n- Für Volk 4 mehr als 10 € (160 − 150), höchstens 50 € (Vorteil der Bauern).\n- Für Volk 5 mehr als 30 € (180 − 150), höchstens 40 €.\n- Für Volk 6 nichts.\n\nZum Beispiel je 35 € für Volk 4 und Volk 5. Dann bringt Volk 4 ihr 185 € > 160 € und Volk 5 185 € > 180 €. Volk 6 hält sie nicht (auch mit 35 € wären es nur 185 € < 200 €).\n\n**C. Maßnahme der Regierung**\n\nDie Kunden zahlen 52 €, die Gerbereien behalten 46 €, die Differenz geht an den Staat. Das ist eine **Mengensteuer von 6 € je Haut**. Probe: Bei 360 Häuten ist die Zahlungsbereitschaft 52 € und die Kosten sind 46 €.\n\nVorher waren es am Markt 400 Häute (50 € = 50 €).\n\nDie neue Menge von 360 ist **zu groß**: Bei der 360. Haut ist der Nutzen 52 €, die Kosten für alle sind aber 46 € + 12 € = 58 €. Die Steuer von 6 € erfasst nur die Hälfte des Schadens.\n\n**Beste Menge:** Zahlungsbereitschaft = Kosten + 12 €. Bei **320 Häuten** gilt 54 € = 42 € + 12 €.\n\n**D. Der feste Betrag**\n\nDie Behauptung ist **falsch**. Der Betrag ist jede Woche gleich, egal wie viele Häute verarbeitet werden. Eine weitere Haut kostet die Gerberei also nicht mehr als vorher. Die Kostenspalte je zusätzlicher Haut bleibt gleich, und wenn alle weiterarbeiten, bleibt es bei **400 Häuten**.\n\nDer Schaden ohne Maßnahme ist 400 · 12 € = 4 800 € pro Woche. Auch wenn der Staat diese Summe bekommt, bleibt die Menge zu groß: Bei der 400. Haut stehen 50 € Nutzen den Kosten von 50 € + 12 € = 62 € gegenüber. Bezahlen ist hier nicht dasselbe wie internalisieren. Außerdem geht das Geld an den Staat, nicht automatisch an die Fischzuchten und das Bad.\n\n**Änderung:** Die Gerbereien zahlen **12 € je verarbeiteter Haut** statt eines festen Betrags.\n\nDann kostet jede weitere Haut die Gerberei 12 € mehr, der Schaden gehört also zu ihrer Entscheidung. Sie stellt eine Haut nur her, wenn die Kunden die eigenen Kosten und den Schaden decken. Die Menge sinkt auf **320 Häute**. Die Kunden zahlen 54 €, den Gerbereien bleiben 42 €. Der Staat nimmt 320 · 12 € = 3 840 € ein, so viel wie der Schaden bei dieser Menge.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nNach meiner Bewertung beherrschst du „Leder, Honig und die Nachbarn“, und das ist gespeichert.\n\n| Aufgabe | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Externe Effekte | 3/3 | Alle fünf Folgen sind richtig zugeordnet und mit der Betroffenheit Dritter begründet. Die 12 € stimmen, ohne den bereits ausgeglichenen Lohnzuschlag. |\n| **B** Bienenvölker | 3/3 | 3 gegenüber 5 Völkern, erklärt aus Yaras eigener Entscheidung. Deine Zahlung von je 35 € führt genau zu 5 Völkern. |\n| **C** Maßnahme | 3/3 | Du hast die Abgabe von 6 € erschlossen, die Menge als noch zu groß begründet und 320 Häute bestimmt. |\n| **D** Fester Betrag | 3/3 | Der Festbetrag ändert die Kosten einer weiteren Haut nicht, die Menge bleibt bei 400. Die Abgabe von 12 € je Haut behebt das. |\n\n**Zwei Ergänzungen aus der Musterlösung:**\n- **Zu B:** Bei einer einheitlichen Förderung für jedes Volk, etwa 40 €, klappt jeder Betrag über 30 € bis einschließlich 50 €. Deine Obergrenze von 40 € für Volk 5 passt, wenn die Obstbauern zahlen, denn mehr ist ihnen dieses Volk nicht wert.\n- **Zu D:** Auch eine Abgabe, die mit der Menge des schädlichen Abwassers steigt, wäre richtig. Sie würde sich sogar dann lohnend vermeiden lassen, wenn eine Gerberei bei gleicher Häutezahl sauberer arbeitet.\n\nAls Nächstes käme „Finanzierungsprobleme öffentlicher Güter erklären“. Ist es okay, damit weiterzumachen, oder möchtest du noch Fragen zur Prüfung klären?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "7eb4344c-63f8-5398-9237-4240835e296e",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "7eb4344c-63f8-5398-9237-4240835e296e",
+      "expectedStateVersion": 47,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "7eb4344c-63f8-5398-9237-4240835e296e",
+      "savedMastery": 1,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 9
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.5,
+    "learner": 16.7
+   }
+  },
+  {
+   "index": 73,
+   "conversation": 11,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Finanzierungsprobleme öffentlicher Güter erklären\n\nEin Dorf am Fluss hat 100 Haushalte und braucht einen Deich. Jeder Haushalt soll **300 Euro spenden**. Jede Spende macht den ganzen Deich einen Zentimeter höher, und jeder Zentimeter ist **jedem** Haushalt 5 Euro wert. Alle Zahlen sind erfunden.\n\n**Deine erste Idee:** Stell dir Familie Brandt vor, der es nur um den eigenen Vorteil geht.\n\n1. Spendet sie? Begründe kurz mit den Zahlen.\n2. Was heißt das für den Deich, wenn alle so denken wie sie?\n\nDu darfst ruhig vermuten. Wenn du lieber zuerst eine Erklärung möchtest, sag es einfach."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+      "expectedStateVersion": 48,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 49
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "b1d7f1ab-371b-5e02-acb3-49f3938b2ba6"
+       ],
+       "offered": 8
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+      "expectedStateVersion": 49,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "df17fd21-e9b7-598f-970e-8f541d059694",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 9.6,
+    "learner": 1.6
+   }
+  }
+ ]
+}

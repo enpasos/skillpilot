@@ -1,0 +1,881 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "b0680b5d-f719-5fd5-a263-54c7435227e8",
+ "label": "rights-and-responsibilities-at-work",
+ "title": "Rechte und Pflichten im Betrieb",
+ "taskId": "6255719d-1733-5238-9d2c-a6f1dfda3902",
+ "contentSha256": "sha256:475c2169eda38d904082990b370da2f65a2159e6e7cd717ea372e06fdf877595",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6ed18f3b1b974c82559bf42e93b63b915dd9d7b045074df982c3e458f4198669"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "9",
+  "focus": "Klasse 9",
+  "blocks": 20,
+  "sequence": [
+   "why-we-trade",
+   "how-market-prices-are-set",
+   "many-sellers-or-just-one",
+   "market-models-and-online-markets",
+   "inside-a-business",
+   "who-a-business-answers-to",
+   "how-a-business-presents-itself",
+   "choosing-a-business-location",
+   "how-a-product-reaches-its-customers",
+   "revenue-and-profit",
+   "self-employment-or-employment",
+   "planning-a-business",
+   "a-changing-regional-economy",
+   "how-work-is-changing",
+   "when-work-becomes-insecure",
+   "rights-and-responsibilities-at-work",
+   "negotiating-pay"
+  ],
+  "leftOpen": [],
+  "status": "stalled",
+  "turns": 205,
+  "conversations": 36,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-9/autopilot/walk-autopilot-transcript-205.json",
+   "finalSha256": "sha256:5d170597e5eb3f148351a9b0d1d712b6d73464e38a9ca74b427333f94e7f6a76",
+   "sha256": "sha256:1e1533f23d843219b3c5c4cd4c1e22b74f517dae6ce2ee5a7f959c4a1fea6080",
+   "bytes": 716528,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 14,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 144,
+   "firstGoalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+   "chosenBy": "backend",
+   "startedInTurn": 143
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+     "completed": true,
+     "turn": 146,
+     "conversation": 31,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "71319337-18ad-5774-8347-4e1a078fc29a",
+     "completed": true,
+     "turn": 150,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "776457c2-8bb3-53b9-838b-a028319175fb",
+     "completed": true,
+     "turn": 154,
+     "conversation": 32,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 3,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 147,
+   "conversation": 31,
+   "stoppedAtGoalId": "71319337-18ad-5774-8347-4e1a078fc29a",
+   "masteredBlockGoals": 1,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 32,
+   "turn": 148,
+   "newLearningSession": true,
+   "resumedAtGoalId": "71319337-18ad-5774-8347-4e1a078fc29a",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "6255719d-1733-5238-9d2c-a6f1dfda3902",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:264a008434dc73420b7e80201db2788021c261000c98a0f279fdb16856c7f52b",
+    "rubricRevision": "sha256:c62c03a09cf104920ce7250676dd213ba40f4c71e7437022b1a23412b5173b6b",
+    "fingerprint": "sha256:c41af8962a348671d03677511504cd34f3365de761a08650515b68811276e312",
+    "passedAt": "2026-12-28T21:52:40.973545Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 155,
+   "taskCoverage": 1,
+   "handedInTurn": 156,
+   "evaluatedInTurn": 156,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 156,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 156,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:264a008434dc73420b7e80201db2788021c261000c98a0f279fdb16856c7f52b",
+    "rubricRevision": "sha256:c62c03a09cf104920ce7250676dd213ba40f4c71e7437022b1a23412b5173b6b",
+    "fingerprint": "sha256:c41af8962a348671d03677511504cd34f3365de761a08650515b68811276e312",
+    "passedAt": "2026-12-28T21:52:40.973545Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+   "toTitle": "Tarifverhandlungen und Tarifautonomie erklären",
+   "to": {
+    "block": "negotiating-pay",
+    "unitId": "4c2f00da-5aa2-5f50-a187-2ecb2a484ebe"
+   },
+   "turn": 156,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 143,
+   "goalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 146,
+   "goalId": "71319337-18ad-5774-8347-4e1a078fc29a",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 150,
+   "goalId": "776457c2-8bb3-53b9-838b-a028319175fb",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 154,
+   "goalId": "6255719d-1733-5238-9d2c-a6f1dfda3902",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 156,
+   "goalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 31,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T21:49:35.553Z",
+   "endedAt": "2026-12-28T21:50:20.963Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 32,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T21:50:21.570Z",
+   "endedAt": "2026-12-28T21:52:46.773Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0": "Interessen, Arbeitsorganisation und Arbeitsrecht im Betrieb untersuchen",
+  "71319337-18ad-5774-8347-4e1a078fc29a": "Die Beschäftigung Minderjähriger rechtlich prüfen",
+  "776457c2-8bb3-53b9-838b-a028319175fb": "Betriebliche Mitbestimmung erklären und beurteilen",
+  "6255719d-1733-5238-9d2c-a6f1dfda3902": "Neuer Dienstplan im Hotel Wellenruh",
+  "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3": "Tarifverhandlungen und Tarifautonomie erklären",
+  "4bd1f05f-dd78-54c7-9bcf-816ca2a27774": "Erlenau: Eishalle, Fahrradwerk und eine leere Halle"
+ },
+ "cost": {
+  "coachUsd": 0.5946,
+  "learnerUsd": 0.1752,
+  "totalUsd": 0.7698
+ },
+ "startedAt": "2026-12-28T21:49:35.553Z",
+ "finishedAt": "2026-12-28T21:52:46.773Z",
+ "transcript": [
+  {
+   "index": 143,
+   "conversation": 30,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.** Februar: 30 · 15 € = 450 €. 850 € − 450 € = **400 € fehlen** Nuria.\n\nPrekär ist ihre Arbeit, weil Stunden und damit Lohn stark schwanken und nicht zugesagt sind: Januar 1.200 €, Februar 450 €, März 1.050 €. Rücklagen hat sie kaum, um das Loch zu stopfen. Ihre Zeiten erfährt sie immer erst für die nächste Woche, also kann sie schlecht planen. Ablehnen darf sie zwar, aber dann fehlt ihr Geld, das sie dringend braucht.\n\nFrau Voss hat im Februar 1.500 € + 450 € = 1.950 €. Nach 1.200 € bleiben 750 €. Sogar ohne Schichten würde ihre Rente reichen. Die späte Bekanntgabe stört sie auch, aber sie kann eher eine Schicht ablehnen, wenn sie etwas anderes vorhat.\n\n**B.** Herr Albers: 1.500 € − 1.400 € = 100 €. Frau Reimann: 1.500 € − 1.400 € = 100 €. Er hat also **nicht weniger** übrig, am Geld nach den nötigen Ausgaben liegt der Unterschied demnach nicht.\n\nMögliche Ursache: Frau Reimann hat durch die Werkstatt weiter einen **festen Tagesablauf** (vier Vormittage) und **Kontakt und Anerkennung**, weil sie Jugendlichen etwas beibringt und gebraucht wird. Herr Albers ist meist allein, ihm fehlt beides vermutlich. Sicher ist das nicht, weil es nur zwei Personen sind und auch anderes dahinterstecken kann.\n\nFrau Reimann ist vielleicht etwas unzufriedener, weil sie 900 € im Monat weniger hat als früher (2.400 € − 1.500 €) und sich Sorgen um die Zukunft macht.\n\n**C.** Die Aussage stimmt nicht. Die Unterstützung gleicht nur einen Teil aus: Jeder Person fehlen 900 €.\n\nWirtschaft: Werk schließt → Einkommen sinkt, weil die Unterstützung niedriger ist als der Lohn → die Leute geben in den Läden weniger aus: 200 · 300 € = **60.000 € im Monat** weniger → die Läden nehmen weniger ein, während z. B. die Miete gleich bleibt → sie kürzen Stunden oder entlassen Leute.\n\nGesellschaft: Werk schließt → die 200 verdienen keinen Lohn und das Werk macht nichts mehr → es kommen weniger Steuern und Beiträge rein, gleichzeitig kostet die Unterstützung Geld → es fehlt Geld für anderes, oder die Beiträge steigen.\n\nDie Umfrage zeigt nur den Durchschnitt der Befragten, nicht, was jede einzelne Person macht.\n\n**D.** Ich vermiete an die **Möbelwerkstatt**.\n\nGrund für das Paketlager (Wirtschaft/Gesellschaft): 120 statt 50 Stellen. 70 Menschen mehr hätten Arbeit, es müsste wohl weniger Unterstützung gezahlt werden und mehr Leute wären wieder im Betrieb unter Kollegen.\n\nGrund für die Möbelwerkstatt (einzelne Menschen): immer 140 Stunden ohne Enddatum, also 140 · 15 € = 2.100 € sicher. Das sind 700 € über 1.400 € (Ausgaben wie bei Reimann und Albers). Im Lager wären es 60 · 15 € = 900 € bis 140 · 15 € = 2.100 €. Im schlechten Monat fehlen 500 €, und 900 € sind sogar weniger als die 1.500 € Unterstützung.\n\nAbwägung: Für mich wiegt die Sicherheit schwerer. Die Lagerstellen sind zwar mehr, aber die Leute könnten davon nicht verlässlich leben, und nach einem Jahr ist unklar, ob es weitergeht. Dann geben sie wahrscheinlich auch in den Läden vorsichtiger Geld aus. Der Nachteil ist, dass 70 Menschen weniger eine Stelle bekommen.\n\nAnders würde ich entscheiden, wenn das Paketlager mindestens 100 Stunden im Monat garantiert (1.500 €, also über den nötigen Ausgaben von 1.400 €) und längere Verträge anbietet. Dann würde ich wegen der 120 Stellen das Lager nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Du hast bestanden, mit **12 von 12 Punkten**. Die Abschlussaufgabe ist damit nach meiner Bewertung gemeistert und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3/3 | Die 400 € Lücke stimmen. Du erklärst den Unterschied über Lohn, Rente und die Möglichkeit, eine Schicht abzulehnen. |\n| **B** | 3/3 | Du zeigst zuerst, dass beiden 100 € bleiben. Dann erklärst du den Unterschied mit Tagesablauf, Kontakt und Anerkennung und nennst auch einen Grund für Frau Reimann. |\n| **C** | 3/3 | Beide Wirkungsketten sind vollständig, und die 60.000 € stimmen. |\n| **D** | 3/3 | Du stellst zwei Gründe aus der Tabelle gegenüber, gewichtest sie, nennst den Nachteil deiner Wahl und eine Bedingung für ein anderes Urteil. |\n\n**Zum Vergleich mit der Musterlösung:**\n- **C:** Für die Gesellschaft wäre auch eine Kette ohne Geld möglich: Die Kontakte im Werk fallen weg, manche ziehen sich zurück, und im Verein fehlen Gespräche und gegenseitige Hilfe.\n- **D:** Die Musterlösung kommt ebenfalls auf die Möbelwerkstatt, lässt aber das Paketlager genauso gelten, wenn man die 120 Stellen begründet höher gewichtet.\n\nAls Nächstes käme das Lernziel **„Interessen, Arbeitsorganisation und Arbeitsrecht im Betrieb untersuchen“**. Ist es für dich in Ordnung, damit weiterzumachen, oder hast du noch Fragen zur Aufgabe?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "4bd1f05f-dd78-54c7-9bcf-816ca2a27774",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "4bd1f05f-dd78-54c7-9bcf-816ca2a27774",
+      "expectedStateVersion": 58,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "4bd1f05f-dd78-54c7-9bcf-816ca2a27774",
+      "savedMastery": 1,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14,
+    "learner": 15.3
+   }
+  },
+  {
+   "index": 144,
+   "conversation": 31,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Interessen, Arbeitsorganisation und Arbeitsrecht im Betrieb untersuchen\n\nEs geht um die Frage, was deine Chefin eigentlich anweisen darf und wozu du erst Ja sagen musst.\n\n**Der Fall**\n\nSamira (24) arbeitet in der Kletterhalle Gipfelzeit an der Theke und Kasse, Timo prüft die Seile. Ein Dienstplan teilt den Tag in Schichten.\n\nIn Samiras Arbeitsvertrag steht:\n- Tätigkeit: Theke und Kasse\n- Arbeitszeit: 30 Stunden pro Woche, Uhrzeiten nach Dienstplan\n- Lohn: 15 Euro je Stunde\n\nIhre Chefin kündigt zwei Änderungen für den nächsten Monat an:\n1. Samira soll dienstags von 14 bis 22 Uhr statt vormittags arbeiten.\n2. Sie soll 35 statt 30 Stunden pro Woche arbeiten.\n\n**Das Gesetz**\n\n§ 106 Gewerbeordnung: „Der Arbeitgeber kann Inhalt, Ort und Zeit der Arbeitsleistung nach billigem Ermessen näher bestimmen, soweit diese Arbeitsbedingungen nicht durch den Arbeitsvertrag, Bestimmungen einer Betriebsvereinbarung, eines anwendbaren Tarifvertrages oder gesetzliche Vorschriften festgelegt sind.“\n\n„Nach billigem Ermessen“ heißt, dass der Arbeitgeber die Interessen beider Seiten fair abwägen muss. In der Kletterhalle gibt es weder einen Tarifvertrag noch eine Betriebsvereinbarung.\n\n**Dein erster Versuch:** Muss Samira die späte Schicht übernehmen, und muss sie die zusätzlichen Stunden leisten? Begründe beides kurz mit dem Vertrag oder dem Gesetzestext. Es muss noch nicht perfekt sein.\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid. Falls du zu diesem Ziel schon früher etwas gelöst hast, schreib mir auch das, denn frühere Gespräche sehe ich nicht."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 59,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "71319337-18ad-5774-8347-4e1a078fc29a"
+       ],
+       "offered": 3
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8
+   }
+  },
+  {
+   "index": 145,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich versuche es mal:\n\n**1. Späte Schicht:** Ja, grundsätzlich muss sie die übernehmen. Im Vertrag steht „Uhrzeiten nach Dienstplan“, die Uhrzeit ist also nicht festgelegt, und nach § 106 darf die Chefin die Zeit dann bestimmen. Sie muss aber nach billigem Ermessen abwägen. Wenn Samira dienstagabends zum Beispiel ein Kind betreuen oder einen festen Kurs besuchen muss und jemand anders die Schicht übernehmen könnte, wäre die Anweisung vielleicht nicht fair.\n\n**2. Zusätzliche Stunden:** Nein, die muss sie nicht einfach leisten. Die 30 Stunden pro Woche stehen im Vertrag, und § 106 erlaubt Anweisungen nur, soweit etwas nicht schon dort festgelegt ist. Für 35 Stunden müsste Samira zustimmen, also der Vertrag geändert werden.\n\nKurz geprüft: Entscheidend ist bei beiden, ob der Vertrag den Punkt schon regelt. Die Uhrzeit ist offen, die Stundenzahl nicht.",
+   "coach": [
+    "Das ist richtig, beides ist sauber begründet. Du hast genau die entscheidende Frage gestellt: Was regelt der Vertrag schon, und was lässt er offen? Gut ist auch, dass du beim billigen Ermessen an Samiras persönliche Lage denkst.\n\nEine Ergänzung zur späten Schicht: Auch das Gesetz muss passen. § 3 Arbeitszeitgesetz erlaubt grundsätzlich 8 Stunden je Werktag, und von 14 bis 22 Uhr sind es höchstens 8. Die Schicht ist also auch insoweit zulässig.\n\nJetzt fehlt noch, wie die Arbeit organisiert ist und welche Interessen dahinterstehen. Dafür kommt ein neuer Fall.\n\n**Gärtnerei Grünspecht**\n\nEmre (26) pflegt und verkauft Pflanzen. Lea macht die Buchhaltung, schreibt also alle Einnahmen und Ausgaben auf. Es gibt weder einen Tarifvertrag noch eine gewählte Vertretung der Beschäftigten.\n\n**Emres Arbeitsvertrag (Auszug)**\n- Tätigkeit: Pflege und Verkauf von Pflanzen\n- Arbeitszeit: 24 Stunden pro Woche an 3 Tagen, die Tage legt der Betrieb fest\n- Lohn: 16 Euro je Stunde\n\n**Der Inhaber, Herr Lindner, gibt drei Anweisungen**\n- **Samstag:** Ab April soll Emre samstags statt mittwochs arbeiten, weil dann die meisten Menschen einkaufen. Er sagt es ihm schon im Februar. Emre hat samstags keinen festen Termin.\n- **Buchhaltung:** Lea ist für einige Wochen weg. Emre soll so lange die Buchhaltung machen.\n- **Frühlingsmarkt:** An diesem Tag soll Emre 11 Stunden arbeiten, an den anderen Tagen dafür weniger. Emre ist einverstanden.\n\n**Gesetze**\n- § 106 Gewerbeordnung: wie oben.\n- § 3 Arbeitszeitgesetz (vereinfacht): Je Werktag sind grundsätzlich höchstens 8 Stunden erlaubt. Bis zu 10 Stunden gehen nur, wenn der Durchschnitt über 6 Kalendermonate oder 24 Wochen höchstens 8 Stunden je Werktag beträgt.\n\n**Deine Aufgaben**\n\na) Beschreibe, wie die Arbeit zwischen Emre und Lea aufgeteilt ist. Berechne Emres Lohn für eine Woche.\n\nb) Vergleiche die Interessen beim Samstag: Nenne eines von Herrn Lindner, eines von Emre und eines, das beide teilen.\n\nc) Prüfe alle drei Anweisungen mit Vertrag und Gesetz. Erkläre beim Frühlingsmarkt, ob Emres Einverständnis etwas ändert.\n\nd) Im Herbst weist Herr Lindner Lea an, auch Pflanzen zu verkaufen. Lea möchte das nicht, muss es aber tun. Was könnte in ihrem Arbeitsvertrag zur Tätigkeit stehen? Schreib den Satz auf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.7,
+    "learner": 5
+   }
+  },
+  {
+   "index": 146,
+   "conversation": 31,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Arbeitsteilung und Lohn**\nDie Arbeit ist nach Aufgaben aufgeteilt: Emre pflegt und verkauft die Pflanzen, Lea macht die Buchhaltung, also Einnahmen und Ausgaben.\nLohn pro Woche: 24 Stunden · 16 €/Stunde = **384 €**\nProbe: 384 : 24 = 16 ✓\n\n**b) Interessen beim Samstag**\n- Herr Lindner: Er will genug Personal haben, wenn viele Leute einkaufen, damit er mehr verkauft.\n- Emre: Er will am Wochenende frei haben, z. B. für Freunde und Familie.\n- Beide: Die Gärtnerei soll gut laufen, damit der Betrieb und Emres Arbeitsplatz erhalten bleiben.\n\n**c) Die drei Anweisungen**\n- **Samstag: zulässig.** Im Vertrag steht, dass der Betrieb die Tage festlegt, und auch nach § 106 darf er die Zeit bestimmen. Die Abwägung wirkt fair: Es gibt einen betrieblichen Grund, Emre erfährt es schon im Februar und hat samstags keinen festen Termin. Die Zahl der Tage und Stunden bleibt gleich.\n- **Buchhaltung: nicht zulässig ohne seine Zustimmung.** Im Vertrag ist die Tätigkeit als „Pflege und Verkauf von Pflanzen“ festgelegt. Buchhaltung gehört nicht dazu, und § 106 erlaubt Anweisungen nur innerhalb dessen, was der Vertrag offen lässt.\n- **Frühlingsmarkt: nicht zulässig.** Nach § 3 sind grundsätzlich 8 Stunden erlaubt, mit Ausgleich höchstens 10. 11 Stunden liegen darüber, auch wenn er an anderen Tagen weniger arbeitet. Emres Einverständnis ändert nichts, weil das Gesetz ihn schützen soll und man es nicht einfach durch Absprache abändern kann. Möglich wären höchstens 10 Stunden mit Ausgleich.\n\n**d) Satz in Leas Vertrag**\n„Tätigkeit: Buchhaltung und Verkauf von Pflanzen.“\n\nDann gehört der Verkauf von Anfang an zu ihrer Arbeit, und Herr Lindner darf ihn nach § 106 anweisen, solange er dabei fair abwägt, auch wenn sie das nicht möchte.",
+   "coach": [
+    "Alle vier Aufgaben sind richtig gelöst. **Das Lernziel ist damit geschafft und gespeichert.**\n\n- **a) und b):** Aufgabenteilung und Wochenlohn von 384 € stimmen. Beim Samstag hast du beide Seiten und auch das gemeinsame Interesse getroffen.\n- **c):** Du hast bei jeder Anweisung das Richtige geprüft: beim Samstag, was der Vertrag offen lässt, bei der Buchhaltung die vereinbarte Tätigkeit und beim Frühlingsmarkt die gesetzliche Grenze. Stark ist, dass Emres Einverständnis an dieser Grenze nichts ändert.\n- **d):** Dein Satz passt, weil er den Verkauf zu Leas vereinbarter Tätigkeit macht.\n\nAls Nächstes käme **„Die Beschäftigung Minderjähriger rechtlich prüfen“**: Welche Jobs sind in welchem Alter erlaubt, und wie lange?\n\nWollen wir damit weitermachen, oder hast du noch eine Frage zum Arbeitsrecht im Betrieb?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+      "expectedStateVersion": 59,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "85f0b64f-c385-5a4a-82d2-fcfdf61f48a0",
+      "savedMastery": 1,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71319337-18ad-5774-8347-4e1a078fc29a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71319337-18ad-5774-8347-4e1a078fc29a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.8,
+    "learner": 9.8
+   }
+  },
+  {
+   "index": 147,
+   "conversation": 31,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Dein Lernziel zum Arbeitsrecht im Betrieb ist gespeichert.\n\nWenn du weitermachen möchtest, starte am besten über „Lernen starten“ auf [skillpilot.com](https://skillpilot.com/), denn die aktuelle Sitzung gilt höchstens 24 Stunden. Bis zum nächsten Mal!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71319337-18ad-5774-8347-4e1a078fc29a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.8
+   }
+  },
+  {
+   "index": 148,
+   "conversation": 32,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Die Beschäftigung Minderjähriger rechtlich prüfen\n\nDu kennst schon die Prüfung, ob ein Kauf von Minderjährigen wirksam ist. Jetzt geht es um Jobs: **Wer darf wann, wie lange und was arbeiten?** Junge Menschen wachsen noch und sollen lernen. Deshalb setzt das Jugendarbeitsschutzgesetz (JArbSchG) dafür Grenzen.\n\n**Ein Fall zum Einstieg:**\nNele ist 14 Jahre alt. Dienstags endet ihr Unterricht vor 16:00 Uhr. An diesem Tag will sie von 16:00 bis 18:00 Uhr für eine Buchhandlung leichte Werbeprospekte austragen. Ihre Eltern sind einverstanden.\n\n**Darf die Buchhandlung sie beschäftigen?** Was denkst du, und worauf würdest du dabei achten?\n\nEine erste Vermutung reicht völlig. Wenn dir das Thema neu ist, erkläre ich dir zuerst, wie man so einen Fall Schritt für Schritt prüft."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 60,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "71319337-18ad-5774-8347-4e1a078fc29a",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "776457c2-8bb3-53b9-838b-a028319175fb"
+       ],
+       "offered": 4
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71319337-18ad-5774-8347-4e1a078fc29a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.1
+   }
+  },
+  {
+   "index": 149,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, sie darf das, weil Prospekte austragen eine leichte Arbeit ist, die Eltern zustimmen und es nur zwei Stunden nach der Schule sind. Achten würde ich auf ihr Alter, die Uhrzeit und wie lange sie arbeitet, aber die genauen Grenzen für 14-Jährige kenne ich nicht sicher.",
+   "coach": [
+    "Deine Vermutung stimmt: **Nele darf den Job machen.** Du hast auch auf die richtigen Punkte geachtet. Hier sind die Grenzen dazu:\n\n- **Alter:** Wer noch nicht 15 ist, gilt als Kind (§ 2). Kinderarbeit ist grundsätzlich verboten, ab 13 Jahren gibt es aber Ausnahmen (§ 5).\n- **Art der Arbeit:** Sie muss leicht, für Kinder geeignet und erlaubt sein. Prospekte austragen gehört dazu, Regale im Laden einräumen nicht.\n- **Zeit:** höchstens 2 Stunden täglich, zwischen 08:00 und 18:00 Uhr, nicht vor oder während des Unterrichts.\n- **Eltern:** Sie müssen zustimmen. Das ist aber nur *eine* der Bedingungen.\n\nWichtig ist außerdem die **Vollzeitschulpflicht**, also die Pflicht, je nach Bundesland 9 oder 10 Schuljahre lang eine allgemeinbildende Schule zu besuchen. Probier jetzt selbst aus, was sie bewirkt.\n\n---\n\n### Zwei Angebote vom Fahrradverleih\n\nTarik ist 15 Jahre alt und noch vollzeitschulpflichtig. Ein erfundener Fahrradverleih macht ihm zwei Angebote. Beide Arbeiten sind leicht. Prospekte austragen gehört zu den Tätigkeiten, die auch in der Schulzeit erlaubt sind. Seine Eltern sind mit beiden Angeboten einverstanden. In diesem Jahr hat Tarik noch nicht gearbeitet.\n\n- **Angebot Ferien:** Räder putzen und Helme ausgeben, 3 Wochen in den Sommerferien, montags bis freitags von 09:00 bis 18:00 Uhr, Pause von 13:00 bis 14:00 Uhr\n- **Angebot Schulzeit:** Werbeprospekte austragen, jeden Mittwoch von 15:00 bis 18:00 Uhr, nach dem Unterricht\n\n**Gesetzesauszug (JArbSchG)**\n- **§ 2 Absatz 3:** „Auf Jugendliche, die der Vollzeitschulpflicht unterliegen, finden die für Kinder geltenden Vorschriften Anwendung.“\n- **§ 5 Absatz 3:** „Die Kinder dürfen nicht mehr als zwei Stunden täglich, […] nicht vor dem Schulunterricht und nicht während des Schulunterrichts beschäftigt werden.“ Die Arbeit muss zwischen 08:00 und 18:00 Uhr liegen.\n- **§ 5 Absatz 4** über Ferienjobs vollzeitschulpflichtiger Jugendlicher: „Das Verbot […] gilt ferner nicht für die Beschäftigung von Jugendlichen […] während der Schulferien für höchstens vier Wochen im Kalenderjahr.“\n- **§ 8 Absatz 1:** „Jugendliche dürfen nicht mehr als acht Stunden täglich und nicht mehr als 40 Stunden wöchentlich beschäftigt werden.“\n- **§ 11 Absatz 1:** „Die Ruhepausen müssen mindestens betragen […] 60 Minuten bei einer Arbeitszeit von mehr als sechs Stunden.“\n- **§ 14 Absatz 1** (vereinfacht): Jugendliche dürfen nur zwischen 06:00 und 20:00 Uhr arbeiten.\n\n**a)** Ordne Tarik nach Alter und Schulpflicht ein. Sag, welche Regeln für ihn in der Schulzeit gelten.\n\n**b)** Prüfe das Angebot Ferien. Gehe auf Wochenzahl, tägliche und wöchentliche Arbeitszeit, Uhrzeit und Pause ein.\n\n**c)** Die Verleiherin sagt: „Tarik ist 15 und damit Jugendlicher. Seine Eltern sind auch dafür. Also darf er mittwochs 3 Stunden arbeiten.“ Finde zwei Denkfehler. Ändere dann das Angebot Schulzeit so, dass es zulässig ist.\n\n**d)** Jetzt rückwärts: Tariks Schwester Mina ist 17. Sie arbeitet im selben Verleih das ganze Jahr über 8 Stunden am Tag, und das ist zulässig. Erschließe, was bei ihr anders sein muss als bei Tarik. Erkläre, warum ihr Alter allein nicht genügt.\n\nSchreib deine Antworten in eigenen Worten. Du kannst auch erst einmal mit a) und b) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "71319337-18ad-5774-8347-4e1a078fc29a",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.4,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 150,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Tarik ist 15, vom Alter her also Jugendlicher. Weil er noch vollzeitschulpflichtig ist, gelten für ihn aber nach § 2 Abs. 3 die Regeln für Kinder. In der Schulzeit heißt das: nur leichte, erlaubte Arbeit mit Zustimmung der Eltern, höchstens 2 Stunden täglich, zwischen 08:00 und 18:00 Uhr, nicht vor oder während des Unterrichts.\n\n**b)** Das Angebot Ferien ist zulässig, weil für Ferienjobs die Ausnahme in § 5 Abs. 4 gilt und dann die Grenzen für Jugendliche zählen:\n- Wochenzahl: 3 Wochen, erlaubt sind höchstens 4 im Jahr, und er hat noch nicht gearbeitet.\n- Täglich: 09:00 bis 18:00 sind 9 Stunden, minus 1 Stunde Pause sind 8 Stunden. Höchstens 8 sind erlaubt.\n- Wöchentlich: 5 × 8 = 40 Stunden. Höchstens 40 sind erlaubt.\n- Uhrzeit: liegt zwischen 06:00 und 20:00 Uhr.\n- Pause: Bei mehr als 6 Stunden braucht er 60 Minuten, die hat er.\n\n**c)** Denkfehler 1: \"15, also Jugendlicher\" reicht nicht, denn wegen der Vollzeitschulpflicht wird er wie ein Kind behandelt. Denkfehler 2: Die Zustimmung der Eltern hebt die gesetzliche Grenze nicht auf. Sie ist nur eine Bedingung zusätzlich.\nZulässig wäre: jeden Mittwoch von 15:00 bis **17:00** Uhr Prospekte austragen, nach dem Unterricht. Das sind 2 Stunden und vor 18:00 Uhr.\n\n**d)** Mina darf nicht mehr vollzeitschulpflichtig sein, sie hat also ihre 9 oder 10 Schuljahre schon hinter sich. Dann gelten für sie das ganze Jahr die Regeln für Jugendliche (8 Stunden täglich, 40 pro Woche, mit Pausen). Das Alter allein genügt nicht, weil auch jemand, der älter als 15 ist, noch vollzeitschulpflichtig sein kann. Dann würde in der Schulzeit trotzdem die 2-Stunden-Grenze gelten.",
+   "coach": [
+    "**Sehr gut gelöst, a) bis d) stimmen.** Nach meiner Einschätzung beherrschst du das Lernziel „Die Beschäftigung Minderjähriger rechtlich prüfen“, und es ist als gemeistert gespeichert.\n\n- **a)** Du hast Alter und Schulpflicht sauber getrennt: Tarik ist Jugendlicher, für ihn gelten aber die Regeln für Kinder.\n- **b)** Die Prüfung ist vollständig. Du hast die Pause richtig abgezogen und die 8 und 40 Stunden als gerade noch erlaubt erkannt.\n- **c)** Du hast beide Denkfehler gefunden, und dein neues Angebot von 15:00 bis 17:00 Uhr ist zulässig.\n- **d)** Du hast richtig rückwärts geschlossen und begründet, warum das Alter allein nicht reicht.\n\nAls Nächstes käme **„Betriebliche Mitbestimmung erklären und beurteilen“**: Wann darf der Betriebsrat mitentscheiden? Wollen wir damit weitermachen, oder hast du noch Fragen zum Jugendarbeitsschutz?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "71319337-18ad-5774-8347-4e1a078fc29a",
+      "expectedStateVersion": 60,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "71319337-18ad-5774-8347-4e1a078fc29a",
+      "savedMastery": 1,
+      "stateVersion": 61,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "776457c2-8bb3-53b9-838b-a028319175fb",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "776457c2-8bb3-53b9-838b-a028319175fb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 151,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Betriebliche Mitbestimmung erklären und beurteilen\n\nEin **Betriebsrat** ist eine von den Beschäftigten gewählte Vertretung ihrer Interessen. Bei manchen Entscheidungen darf die Chefin nicht allein bestimmen, bei anderen schon.\n\n**Ein Fall zum Einstieg:**\nFrau Demir leitet ein Lager für Sportschuhe mit 30 Beschäftigten und einem Betriebsrat. Am Freitag hängt sie einen Zettel auf: *„Ab Montag beginnen wir um 06:00 statt um 08:00 Uhr.“* So kommen mehr Pakete am selben Tag weg. Arbeitsverträge, Gesetz und Tarifvertrag schreiben hier keine Anfangszeit vor.\n\n**§ 87 Absatz 1 BetrVG (Auszug):**\n„Der Betriebsrat hat, soweit eine gesetzliche oder tarifliche Regelung nicht besteht, in folgenden Angelegenheiten mitzubestimmen“, zum Beispiel:\n- **Nr. 2:** „Beginn und Ende der täglichen Arbeitszeit einschließlich der Pausen sowie Verteilung der Arbeitszeit auf die einzelnen Wochentage“\n\n**Darf Frau Demir das allein bestimmen?** Begründe mit dem Text. Was, glaubst du, bedeutet „mitbestimmen“: Reicht es, den Betriebsrat zu informieren?"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "776457c2-8bb3-53b9-838b-a028319175fb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.8,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 152,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, ich glaube, das darf sie nicht allein bestimmen. Nach § 87 Abs. 1 Nr. 2 hat der Betriebsrat beim Beginn der täglichen Arbeitszeit mitzubestimmen, und hier regeln weder Gesetz noch Tarifvertrag die Anfangszeit. Nur informieren reicht wohl nicht, denn „mitbestimmen“ heißt, dass der Betriebsrat zustimmen muss, bevor die neue Zeit gelten kann.",
+   "coach": [
+    "**Genau richtig.** Die Anfangszeit fällt unter Nr. 2, und Informieren reicht nicht: Beide Seiten müssen sich einigen. Wie es weitergeht, wenn das nicht klappt, findest du jetzt selbst heraus.\n\n---\n\n### Neue Pausen im Kino\n\nDas erfundene Kino Mondlicht hat 20 Beschäftigte und einen Betriebsrat. Ein Tarifvertrag gilt nicht. Herr Novak leitet das Kino. Er trifft zwei Entscheidungen.\n\n- **Pausen:** Bisher wählte jede Person ihre Pause selbst. Ab morgen machen alle um 15:00 Uhr Pause, weil danach die meisten Gäste kommen. Herr Novak schreibt dem Betriebsrat: „Zur Information: Das gilt ab morgen.“\n- **Filme:** Das Kino zeigt künftig mehr alte Filme. Der Betriebsrat erfährt das aus dem Programmheft.\n\n8 der 20 Beschäftigten beginnen erst um 14:00 Uhr. Ihnen nützt eine Pause um 15:00 Uhr wenig. Eine Verhandlung würde etwa 3 Wochen dauern. Bis dahin bleiben die Schlangen an der Theke lang. Dadurch entgehen dem Kino 300 Euro Gewinn je Woche.\n\n**Gesetzesauszug (§ 87 BetrVG)**\n- **Absatz 1:** „Der Betriebsrat hat, soweit eine gesetzliche oder tarifliche Regelung nicht besteht, in folgenden Angelegenheiten mitzubestimmen: […]“\n- **Nr. 2:** „Beginn und Ende der täglichen Arbeitszeit einschließlich der Pausen sowie Verteilung der Arbeitszeit auf die einzelnen Wochentage;“\n- **Nr. 6:** „Einführung und Anwendung von technischen Einrichtungen, die dazu bestimmt sind, das Verhalten oder die Leistung der Arbeitnehmer zu überwachen;“\n- **Absatz 2:** „Kommt eine Einigung über eine Angelegenheit nach Absatz 1 nicht zustande, so entscheidet die Einigungsstelle.“\n\n**a)** Prüfe für beide Entscheidungen mit dem Auszug, ob der Betriebsrat mitbestimmt.\n\n**b)** Herr Novak sagt: „Der Betriebsrat weiß Bescheid. Also habe ich sein Recht beachtet.“ Finde den Denkfehler. Erkläre, wie es weitergeht, wenn sich beide nicht einigen.\n\n**c)** Jetzt rückwärts: Herr Novak kauft neue Kassen. Der Betriebsrat hat dabei zuerst kein Recht nach dem Auszug. Dann bestellt Herr Novak eine Zusatzfunktion, und nun bestimmt der Betriebsrat mit. Erschließe, was die Kassen jetzt können.\n\n**d)** Lohnt sich die Mitbestimmung bei den Pausen? Nenne einen Vorteil für die Beschäftigten, einen möglichen Vorteil und einen Nachteil für das Kino. Begründe dann, was für dich schwerer wiegt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "776457c2-8bb3-53b9-838b-a028319175fb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 153,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Pausen:** Ja, der Betriebsrat bestimmt mit. Nr. 2 nennt ausdrücklich die Pausen, und ein Tarifvertrag gilt nicht. Ich gehe davon aus, dass auch kein Gesetz die Uhrzeit der Pause festlegt.\n- **Filme:** Nein. Die Filmauswahl steht weder in Nr. 2 noch in Nr. 6. Nach dem Auszug darf Herr Novak das allein entscheiden.\n\n**b)** Der Denkfehler ist, dass Bescheidwissen nicht dasselbe ist wie Mitbestimmen. Herr Novak braucht vor der Änderung eine Einigung mit dem Betriebsrat. Klappt das nicht, entscheidet nach Abs. 2 die Einigungsstelle. Bis dahin darf er die neue Pause nicht einfach einführen.\n\n**c)** Die Kassen können mit der Zusatzfunktion das Verhalten oder die Leistung der Beschäftigten überwachen (Nr. 6). Zum Beispiel speichern sie, wer wie viele Kunden pro Stunde bedient oder wie oft jemand storniert. Ohne die Funktion haben sie nur kassiert.\n\n**d)**\n- **Vorteil für die Beschäftigten:** Ihre Interessen zählen, vor allem die der 8 Personen, die erst um 14:00 Uhr anfangen und um 15:00 Uhr kaum eine Pause brauchen.\n- **Möglicher Vorteil für das Kino:** Eine gemeinsam gefundene Lösung wird eher akzeptiert, und das Team ist zufriedener, zum Beispiel mit versetzten Pausen.\n- **Nachteil für das Kino:** Die Verhandlung dauert, bei 3 Wochen entgehen ihm 3 × 300 = 900 Euro Gewinn.\n\nFür mich wiegt die Mitbestimmung schwerer. Die 900 Euro fallen nur einmal an, die Pausenregel betrifft die Leute aber jeden Arbeitstag. Anders sähe ich es vielleicht, wenn das Kino durch die Wartezeit in ernste Geldprobleme käme.",
+   "coach": [
+    "**Das ist stark gelöst.** Du hast beide Entscheidungen richtig am Text geprüft, Informieren von Mitbestimmen getrennt und bei den Kassen korrekt auf die Überwachung geschlossen. Dein Urteil ist mit den Zahlen begründet, und du sagst auch, wann es anders ausfallen könnte.\n\nEin Teil fehlt noch für die vollständige Abwägung, nach ihm hatte die Aufgabe nicht gefragt:\n\n**Welchen Nachteil könnte die Mitbestimmung bei der Pausenregel für die Beschäftigten selbst haben?** Nenne einen und erkläre ihn kurz am Kino-Fall."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "776457c2-8bb3-53b9-838b-a028319175fb",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6,
+    "learner": 9.1
+   }
+  },
+  {
+   "index": 154,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ein Nachteil für die Beschäftigten: Eine Einigung zwischen Betriebsrat und Herrn Novak **gilt für alle**, auch für die, denen sie nicht passt. Der Betriebsrat vertritt die Belegschaft als Ganzes, aber nicht jeder Einzelne hat dieselben Wünsche.\n\nIm Kino könnte er sich zum Beispiel auf zwei feste Pausenzeiten einigen, etwa vor und nach dem großen Andrang. Dann kann niemand mehr selbst wählen, wann er Pause macht, wie es bisher ging. Wer lieber zu einer anderen Zeit isst oder telefoniert, hat Pech, obwohl \"seine\" Vertretung zugestimmt hat. Die 12 Personen, die früher anfangen, und die 8, die erst um 14:00 Uhr kommen, wollen vermutlich Verschiedenes, und ein Kompromiss macht dann vielleicht keine Gruppe ganz zufrieden.",
+   "coach": [
+    "**Gut erklärt.** Du hast den Nachteil am Fall gezeigt: Eine Einigung gilt für alle, und wer bisher selbst wählen konnte, verliert diese Freiheit, obwohl der Betriebsrat ihn vertritt.\n\nNach meiner Einschätzung beherrschst du das Lernziel „Betriebliche Mitbestimmung erklären und beurteilen“, und es ist als gemeistert gespeichert.\n\nAls Nächstes kommt die Prüfung **„Neuer Dienstplan im Hotel Wellenruh“** mit maximal 12 Punkten. Sie verbindet Arbeitsanweisungen, Jugendarbeitsschutz und Mitbestimmung. Anders als beim Üben arbeitest du dabei allein, ohne Hinweise, und gibst alles einmal vollständig ab.\n\nWollen wir mit der Prüfung weitermachen, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "776457c2-8bb3-53b9-838b-a028319175fb",
+      "expectedStateVersion": 61,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "776457c2-8bb3-53b9-838b-a028319175fb",
+      "savedMastery": 1,
+      "stateVersion": 62,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "6255719d-1733-5238-9d2c-a6f1dfda3902",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6255719d-1733-5238-9d2c-a6f1dfda3902",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 4.6
+   }
+  },
+  {
+   "index": 155,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Neuer Dienstplan im Hotel Wellenruh\n\nDas ist eine Prüfung mit **maximal 12 Punkten**. Bearbeite alle Teile allein und gib sie **einmal vollständig** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nDas Hotel Wellenruh hat 45 Beschäftigte und einen Betriebsrat. Ein Tarifvertrag gilt nicht. Frau Brandt leitet das Hotel. Alle Angaben zum Hotel sind erfunden.\n\n## Der geteilte Dienst\n\n| Uhrzeit | Gäste im Restaurant im Durchschnitt |\n|---|---|\n| 07:00 bis 11:00 Uhr | 80 |\n| 11:00 bis 17:00 Uhr | 10 |\n| 17:00 bis 21:00 Uhr | 90 |\n\nBis zum 7. Juni arbeiteten alle im Service an einem Stück. Seit dem 8. Juni gibt es den geteilten Dienst. Wer ihn hat, arbeitet von 07:00 bis 11:00 Uhr und am selben Tag noch einmal von 17:00 bis 21:00 Uhr. Die Zeit dazwischen ist frei und wird nicht bezahlt. Jede Person hat den geteilten Dienst höchstens einmal in der Woche und erfährt den Tag 4 Wochen vorher. Am Tag danach hat sie frei.\n\n## Darias Arbeitsvertrag (Auszug)\n\nDaria ist 31 Jahre alt.\n- Tätigkeit: Service im Restaurant\n- Arbeitszeit: 32 Stunden in der Woche; Tage und Uhrzeiten legt das Hotel im Dienstplan fest\n- Vergütung: 17 Euro je Stunde\n\nFrau Brandt gibt Daria zwei Anweisungen. Erstens soll Daria mittwochs den geteilten Dienst übernehmen. Zweitens soll sie ab Juli für 15 Euro je Stunde arbeiten, weil das Hotel sparen will. Daria hat keiner der beiden Anweisungen zugestimmt.\n\n## Jules Dienstplan (Entwurf)\n\nJule ist 17 Jahre alt und macht im Hotel eine Ausbildung. Ihre Vollzeitschulpflicht ist erfüllt. Sie arbeitet im Restaurant. Es gehört zum Gaststättengewerbe.\n\n| Tag | Einsatz | Pausen |\n|---|---|---|\n| Montag | 12:00 bis 21:00 Uhr | 16:00 bis 17:00 Uhr |\n| Dienstag | 10:00 bis 20:00 Uhr | 13:00 bis 13:30 Uhr und 16:30 bis 17:00 Uhr |\n| Mittwoch | 13:00 bis 21:30 Uhr | 17:00 bis 18:00 Uhr |\n| Donnerstag | kein Einsatz, Berufsschule ab 08:00 Uhr | |\n| Freitag | frei | |\n\nDer Ausbilder, Herr Petersen, sagt: „In Gaststätten darf man mit 17 bis 22:00 Uhr arbeiten. Jule und ihre Eltern sind einverstanden. Also ist der ganze Plan erlaubt.“\n\n## Der Betriebsrat\n\n- **Geteilter Dienst:** Der Betriebsrat lehnte ihn ab. Frau Brandt führte ihn am 8. Juni trotzdem ein. Sie sagt: „Die meisten im Service finden ihn gut. Deshalb durfte ich ihn einführen.“\n- **Speisekarte:** Seit Juni gibt es mehr vegetarische Gerichte. Der Betriebsrat wurde nicht gefragt.\n\n## Ein Rückblick\n\nVor 2 Jahren wollte Frau Brandt den Frühdienst schon um 05:00 Uhr beginnen lassen. Die Verhandlung mit dem Betriebsrat dauerte 6 Wochen. In dieser Zeit konnte das Hotel einer Reisegruppe kein frühes Frühstück anbieten. Dadurch entging ihm ein Gewinn von 4 000 Euro. Dann einigten sich beide: Niemand beginnt öfter als zweimal in der Woche um 05:00 Uhr, und die Beschäftigten dürfen Dienste tauschen. Einige hätten gern öfter so früh begonnen, weil sie dann früher frei haben. Im Jahr vor der Einigung kündigten 7 Beschäftigte, im Jahr danach 4. Für jede Kündigung muss das Hotel eine neue Person suchen und einarbeiten. Das kostet jeweils etwa 1 500 Euro. Ob die Einigung der Grund für den Rückgang war, wurde nicht untersucht.\n\n## Gesetzesauszüge\n\nFür die drei Entscheidungen in Teil C ist aus der Liste in § 87 Absatz 1 BetrVG nur Nr. 2 zu prüfen.\n\n- **§ 106 Gewerbeordnung:** „Der Arbeitgeber kann Inhalt, Ort und Zeit der Arbeitsleistung nach billigem Ermessen näher bestimmen, soweit diese Arbeitsbedingungen nicht durch den Arbeitsvertrag, Bestimmungen einer Betriebsvereinbarung, eines anwendbaren Tarifvertrages oder gesetzliche Vorschriften festgelegt sind.“\n- **§ 3 Arbeitszeitgesetz** (vereinfacht): Je Werktag sind grundsätzlich höchstens 8 Stunden Arbeit erlaubt. Bis zu 10 Stunden gehen nur, wenn der Durchschnitt über 6 Kalendermonate oder 24 Wochen höchstens 8 Stunden je Werktag beträgt.\n- **§ 2 JArbSchG:** „Jugendlicher im Sinne dieses Gesetzes ist, wer 15, aber noch nicht 18 Jahre alt ist.“ „Auf Jugendliche, die der Vollzeitschulpflicht unterliegen, finden die für Kinder geltenden Vorschriften Anwendung.“\n- **§ 8 Absatz 1 JArbSchG:** „Jugendliche dürfen nicht mehr als acht Stunden täglich und nicht mehr als 40 Stunden wöchentlich beschäftigt werden.“ **Absatz 2a** (vereinfacht): Arbeitet eine jugendliche Person an einem Werktag weniger als 8 Stunden, sind an den übrigen Werktagen derselben Woche bis zu 8,5 Stunden erlaubt.\n- **§ 11 Absatz 1 JArbSchG:** „Die Ruhepausen müssen mindestens betragen […] 60 Minuten bei einer Arbeitszeit von mehr als sechs Stunden.“\n- **§ 14 Absatz 1 JArbSchG** (vereinfacht): Jugendliche dürfen nur zwischen 06:00 und 20:00 Uhr arbeiten. **Absatz 2** (vereinfacht): Im Gaststättengewerbe dürfen Jugendliche ab 16 Jahren bis 22:00 Uhr arbeiten. **Absatz 4** (vereinfacht): Beginnt die Berufsschule vor 09:00 Uhr, dürfen sie am Tag davor auch im Gaststättengewerbe nicht nach 20:00 Uhr arbeiten.\n- **§ 87 Absatz 1 BetrVG:** „Der Betriebsrat hat, soweit eine gesetzliche oder tarifliche Regelung nicht besteht, in folgenden Angelegenheiten mitzubestimmen: […]“ Nr. 2 nennt „Beginn und Ende der täglichen Arbeitszeit einschließlich der Pausen sowie Verteilung der Arbeitszeit auf die einzelnen Wochentage“.\n- **§ 87 Absatz 2 BetrVG:** „Kommt eine Einigung über eine Angelegenheit nach Absatz 1 nicht zustande, so entscheidet die Einigungsstelle. Der Spruch der Einigungsstelle ersetzt die Einigung zwischen Arbeitgeber und Betriebsrat.“\n\n---\n\n## Aufgaben\n\n**A.** Erkläre mit den Gästezahlen, warum das Hotel die Arbeit in zwei Abschnitte teilt. Nenne dazu ein Interesse des Hotels und ein Interesse von Daria, das dagegensteht. Prüfe dann mit § 106 Gewerbeordnung, ob das Hotel die beiden Anweisungen an Daria geben darf: Lässt ihr Arbeitsvertrag den Punkt offen, oder legt er ihn fest? Wo er offen ist, begründe mit einer Angabe aus dem Material, ob das Hotel die Interessen fair abwägt. Berechne außerdem die Arbeitszeit an einem Tag mit geteiltem Dienst und vergleiche sie mit § 3 Arbeitszeitgesetz. Den Betriebsrat lässt du in diesem Teil weg.\n\n**B.** Begründe zuerst mit § 2 JArbSchG, ob für Jule die Regeln für Kinder oder die für Jugendliche gelten. Prüfe dann ihre Einsätze am Montag, am Dienstag und am Mittwoch. Berechne für jeden Tag die Arbeitszeit ohne Pausen, gib an, ob der Einsatz zulässig ist, und nenne den Grund. Beurteile danach die Aussage von Herrn Petersen. Gehe dabei auch auf das Einverständnis von Jule und ihren Eltern ein.\n\n**C.** Prüfe mit § 87 BetrVG für den geteilten Dienst, die Speisekarte und den früheren Beginn des Frühdienstes aus dem Rückblick, ob der Betriebsrat ein Mitbestimmungsrecht hat. Gib dort, wo er eines hat, an, ob das Hotel es beachtet hat. Beurteile dabei die Aussage von Frau Brandt zum geteilten Dienst. Nun rückwärts: Ab dem 1. August gilt derselbe geteilte Dienst weiter. Der Betriebsrat lehnt ihn noch immer ab, doch jetzt ist sein Mitbestimmungsrecht gewahrt. Erschließe, was vorher geschehen sein muss.\n\n**D.** Frau Brandt sagt: „Mitbestimmung kostet nur Zeit und Geld. Einen Nutzen hat sie nicht.“ Beurteile diese Aussage mit dem Rückblick. Stelle mindestens einen Vorteil und einen Nachteil der Mitbestimmung gegenüber. Dabei müssen das Hotel und die Beschäftigten beide vorkommen. Entscheide, ob der Vorteil oder der Nachteil schwerer wiegt, und begründe das. Nenne zum Schluss einen Einwand gegen dein Urteil."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "6255719d-1733-5238-9d2c-a6f1dfda3902",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 19.3,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 156,
+   "conversation": 32,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Geteilter Dienst und Anweisungen an Daria**\n\n**Warum zwei Abschnitte:** Morgens (80 Gäste) und abends (90 Gäste) ist viel los, von 11 bis 17 Uhr kaum (10 Gäste). Das Hotel will das Personal dann einsetzen, wenn es gebraucht wird.\n- **Interesse des Hotels:** keine Löhne für ruhige Stunden zahlen und trotzdem in den Stoßzeiten guten Service bieten.\n- **Interesse von Daria:** ein zusammenhängender Arbeitstag mit mehr nutzbarer Freizeit. Beim geteilten Dienst ist sie von 07:00 bis 21:00 Uhr gebunden und hat vielleicht doppelte Fahrtwege.\n\n**Anweisung 1 (mittwochs geteilter Dienst):** Der Vertrag lässt Tage und Uhrzeiten offen, das Hotel legt sie im Dienstplan fest. Also darf es das nach § 106 GewO nach billigem Ermessen bestimmen. Ich halte die Abwägung für fair: Die Gästezahlen begründen den Bedarf, und Daria wird geschont (höchstens einmal pro Woche, 4 Wochen vorher bekannt, am Tag danach frei).\n\n**Anweisung 2 (15 statt 17 Euro):** Nicht erlaubt. Der Lohn ist im Vertrag mit 17 Euro festgelegt, und § 106 betrifft nur Inhalt, Ort und Zeit der Arbeit, nicht die Bezahlung. Dafür müsste Daria einer Vertragsänderung zustimmen. Dass das Hotel sparen will, ändert daran nichts.\n\n**Arbeitszeit:** 07–11 Uhr sind 4 Stunden, 17–21 Uhr sind 4 Stunden, zusammen **8 Stunden**. Die freie Zeit zählt nicht. Das hält die Grenze von 8 Stunden nach § 3 ArbZG gerade ein.\n\n**B. Jules Dienstplan**\n\nJule ist 17, also nach § 2 JArbSchG Jugendliche (15, aber noch nicht 18). Ihre Vollzeitschulpflicht ist erfüllt, deshalb gelten die Regeln für **Jugendliche**, nicht die für Kinder.\n\n- **Montag:** 12–21 Uhr = 9 h, minus 1 h Pause = **8 h**. **Zulässig:** 8 Stunden sind erlaubt, 60 Minuten Pause reichen, und bis 22 Uhr darf sie in der Gaststätte arbeiten.\n- **Dienstag:** 10–20 Uhr = 10 h, minus 2 × 30 min = **9 h**. **Nicht zulässig:** Es sind mehr als 8 Stunden. Auch die Ausnahme nach § 8 Abs. 2a hilft nicht: Weil sie am Mittwoch weniger als 8 h arbeitet, wären höchstens 8,5 h möglich. Pause und Uhrzeit sind in Ordnung.\n- **Mittwoch:** 13:00–21:30 Uhr = 8,5 h, minus 1 h = **7,5 h**. **Nicht zulässig:** Am Donnerstag beginnt die Berufsschule um 08:00 Uhr, also vor 09:00. Deshalb darf sie am Mittwoch nicht nach 20:00 Uhr arbeiten (§ 14 Abs. 4).\n\n**Herr Petersen** hat nicht recht. Die 22 Uhr gibt es zwar, aber mit der Ausnahme vor einem Berufsschultag. Außerdem sagt die Uhrzeit nichts darüber, wie viele Stunden erlaubt sind. Das Einverständnis von Jule und ihren Eltern hebt das Gesetz nicht auf, denn es soll Jugendliche gerade schützen. Der Plan ist so nicht erlaubt.\n\n**C. Betriebsrat**\n\n- **Geteilter Dienst:** **Mitbestimmung ja** (Nr. 2: Beginn, Ende, Pausen, Verteilung). Ein Tarifvertrag gilt nicht, und das Gesetz regelt diese Zeiten nicht fest, sondern setzt nur Grenzen. Das Recht wurde **nicht beachtet**, weil das Hotel den Dienst trotz Ablehnung eingeführt hat. Frau Brandts Begründung trägt nicht: Dass die meisten im Service ihn gut finden, ersetzt die Einigung mit dem Betriebsrat nicht.\n- **Speisekarte:** **Kein Mitbestimmungsrecht** nach Nr. 2, denn es geht nicht um die Arbeitszeit.\n- **Früherer Frühdienst:** **Mitbestimmung ja** (Nr. 2: Beginn der täglichen Arbeitszeit). Das Recht wurde **beachtet**: Es wurde verhandelt und eine Einigung gefunden.\n- **Rückwärts:** Da der Betriebsrat noch immer ablehnt, gab es keine Einigung. Also muss vor dem 1. August die **Einigungsstelle** angerufen worden sein und zugunsten des geteilten Dienstes entschieden haben. Ihr Spruch ersetzt die Einigung (§ 87 Abs. 2).\n\n**D. Urteil zur Aussage von Frau Brandt**\n\n**Vorteile**\n- Beschäftigte: höchstens zweimal pro Woche Beginn um 05:00 Uhr, und sie dürfen Dienste tauschen. Das schützt vor zu vielen frühen Tagen.\n- Hotel: Die Kündigungen gingen von 7 auf 4 zurück. Das wären 3 × 1 500 = 4 500 Euro weniger Kosten, **falls** die Einigung der Grund war.\n\n**Nachteile**\n- Hotel: 6 Wochen Verhandlung und 4 000 Euro entgangener Gewinn.\n- Beschäftigte: Wer gern öfter früh beginnt, um früher frei zu haben, darf das nicht mehr.\n\n**Mein Urteil:** Die Aussage stimmt so nicht, und für mich **wiegt der Vorteil schwerer**. Die 4 000 Euro sind einmal angefallen, der Schutz durch die Regel wirkt dagegen dauerhaft, und durch das Tauschen bleibt etwas Spielraum. Die 4 500 Euro zähle ich nicht als sicheren Gewinn, weil der Zusammenhang nicht untersucht wurde.\n\n**Einwand gegen mein Urteil:** Vielleicht gab es aus ganz anderen Gründen weniger Kündigungen. Dann stünden den sicheren 4 000 Euro Verlust kein nachgewiesener Geldvorteil gegenüber, und die Beschäftigten, die gern früh beginnen, wären sogar schlechter gestellt.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## 12 von 12 Punkten: bestanden\n\nNach meiner Einschätzung beherrschst du „Neuer Dienstplan im Hotel Wellenruh“, und es ist als gemeistert gespeichert. Zum Bestehen waren 10 Punkte nötig.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Geteilter Dienst und Daria | 3 / 3 | Bedarf mit den Gästezahlen erklärt, Interessen gegenübergestellt, offene Uhrzeit und festen Lohn sauber getrennt, fair abgewogen, 8 Stunden richtig berechnet |\n| **B** Jules Dienstplan | 3 / 3 | Als Jugendliche eingeordnet, alle drei Tage richtig beurteilt, Berufsschulregel und wirkungsloses Einverständnis erkannt |\n| **C** Betriebsrat | 3 / 3 | Alle drei Entscheidungen richtig eingeordnet, Frau Brandts Begründung widerlegt, rückwärts auf die Einigungsstelle geschlossen |\n| **D** Urteil | 3 / 3 | Vor- und Nachteile für beide Seiten, begründete Gewichtung, passender Einwand |\n\n**Vergleich mit der Musterlösung:**\n- **A:** Sie nennt als Belastung, dass zwischen Beginn und Ende 14 Stunden liegen und der Abend weg ist. Das entspricht deinem Gedanken, dass Daria von 07:00 bis 21:00 Uhr gebunden ist.\n- **B:** Sie sagt, Herr Petersen habe „nur zum Teil“ recht, weil es die 22-Uhr-Grenze wirklich gibt. Du hast dasselbe erklärt.\n- **D:** Sie lässt auch das gegenteilige Urteil gelten: Der entgangene Gewinn ist sicher, die Ersparnis nicht. Entscheidend ist die Begründung.\n\nBesonders gut war, dass du die 4 500 Euro nicht als sicheren Gewinn gezählt hast, weil die Ursache nie untersucht wurde.\n\nAls Nächstes käme **„Tarifverhandlungen und Tarifautonomie erklären“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6255719d-1733-5238-9d2c-a6f1dfda3902",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6255719d-1733-5238-9d2c-a6f1dfda3902",
+      "expectedStateVersion": 62,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6255719d-1733-5238-9d2c-a6f1dfda3902",
+      "savedMastery": 1,
+      "stateVersion": 63,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "1b70502e-ef7a-5bbb-9bb2-2a7a296d5db3",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.7,
+    "learner": 25.2
+   }
+  }
+ ]
+}

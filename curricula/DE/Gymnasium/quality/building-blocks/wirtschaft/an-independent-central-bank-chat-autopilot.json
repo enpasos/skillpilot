@@ -1,0 +1,863 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "6f5ab6d9-9981-523a-a556-e71ca94440bb",
+ "label": "an-independent-central-bank",
+ "title": "Eine unabhängige Zentralbank",
+ "taskId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+ "contentSha256": "sha256:9395cd236683f9cbfc69a498387da2c9a1ae8bfb1f5c3bd16959ca337f6524a0",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendBuild": "1f312e22b0a40629286829e90509084721ebce1e",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:5d8e8f2bd7f642b5abe23e7612ad35891d12a2e7b6b586de247302e38093cda4"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "q2-gk",
+  "focus": "Halbjahr Q2",
+  "blocks": 19,
+  "sequence": [
+   "reading-the-business-cycle",
+   "how-economic-policy-objectives-interact",
+   "when-demand-falls",
+   "fiscal-policy-in-a-downturn",
+   "rules-on-government-borrowing",
+   "what-sustains-long-term-growth",
+   "targeted-support-for-industries",
+   "demand-side-or-supply-side-policy",
+   "measuring-inflation",
+   "why-prices-rise-or-fall",
+   "an-independent-central-bank",
+   "how-the-central-bank-steers",
+   "who-gains-and-who-loses-from-interest-rate-changes",
+   "monetary-and-fiscal-policy-together",
+   "changing-patterns-of-work",
+   "understanding-unemployment",
+   "wages-as-costs-and-income",
+   "skilled-workers-and-demographic-change",
+   "what-works-against-unemployment"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 193,
+  "conversations": 38,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-q2-gk/autopilot/walk-autopilot-transcript-193.json",
+   "finalSha256": "sha256:f669563ac1913f9a163394bb11649842731e86d1fb2a89e547db7f09a7ffff06",
+   "sha256": "sha256:1528d4846120e82b0f8120fa63637c297beab68a10a1689421bb35831278ad20",
+   "bytes": 717857,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 54,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 107,
+   "firstGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+   "chosenBy": "backend",
+   "startedInTurn": 106
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+     "completed": true,
+     "turn": 113,
+     "conversation": 22,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 109,
+   "conversation": 21,
+   "stoppedAtGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 22,
+   "turn": 110,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:30fa4059b21b148caa938533f5a6b07a92ca3405a0a21e0a4e511e79d3d5c487",
+    "rubricRevision": "sha256:5be2d299cd8a70be6d60abecf673f3884052752d2521881ad8e6f83df03e52af",
+    "fingerprint": "sha256:389cc37365435c93c5ef66b2055f1b78704051787f55285b64680d2a81f55e32",
+    "passedAt": "2026-12-28T22:22:51.397709Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 115,
+   "taskCoverage": 1,
+   "handedInTurn": 116,
+   "evaluatedInTurn": 116,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 116,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 116,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:30fa4059b21b148caa938533f5a6b07a92ca3405a0a21e0a4e511e79d3d5c487",
+    "rubricRevision": "sha256:5be2d299cd8a70be6d60abecf673f3884052752d2521881ad8e6f83df03e52af",
+    "fingerprint": "sha256:389cc37365435c93c5ef66b2055f1b78704051787f55285b64680d2a81f55e32",
+    "passedAt": "2026-12-28T22:22:51.397709Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+   "toTitle": "Leitzins und andere Instrumente der Zentralbank erklären",
+   "to": {
+    "block": "how-the-central-bank-steers",
+    "unitId": "1f0db766-6dec-5ac5-9886-3b29816b0e8c"
+   },
+   "turn": 116,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 106,
+   "goalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 115,
+   "goalId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+   "preparedStart": false,
+   "by": "coach",
+   "backendChoice": true,
+   "offered": 6
+  },
+  {
+   "turn": 116,
+   "goalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 21,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-28T22:20:30.105Z",
+   "endedAt": "2026-12-28T22:20:49.914Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 22,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-28T22:20:50.547Z",
+   "endedAt": "2026-12-28T22:22:56.702Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9f190f81-e103-5afd-8ab3-d29c73f51a13": "Mandat und Unabhängigkeit der Europäischen Zentralbank erklären",
+  "89aae954-d9cf-5040-8a6c-7f8960d9d96c": "Streit um die Zentralbank",
+  "f9132615-8166-5e42-ad04-d8b2b75d719d": "Leitzins und andere Instrumente der Zentralbank erklären",
+  "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6": "Teures Öl und fallende Preise",
+  "mem_de_gym_economics_macro_money_policy": "Lernkarten - Konjunktur, Geld und Wirtschaftspolitik"
+ },
+ "cost": {
+  "coachUsd": 0.546,
+  "learnerUsd": 0.1288,
+  "totalUsd": 0.6748
+ },
+ "startedAt": "2026-12-28T22:20:30.105Z",
+ "finishedAt": "2026-12-28T22:22:56.702Z",
+ "transcript": [
+  {
+   "index": 106,
+   "conversation": 20,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Ölpreisschock 1973 bis 1974**\n\n- Ölpreis: (10,97 − 2,81) / 2,81 ≈ **+290,4 %**\n- Preisniveau: (51,4 − 48,1) / 48,1 ≈ **+6,9 %**\n\nWirkungskette:\n1. Teureres Öl erhöht die Kosten der Betriebe, die damit heizen, transportieren oder es als Rohstoff nutzen.\n2. Die Betriebe geben diese Kosten zumindest teilweise über höhere Preise weiter.\n3. Das trifft auch Güter, in denen man das Öl nicht sieht. Lebensmittel müssen zum Beispiel transportiert werden. Wenn ein Betrieb Vorprodukte teurer einkauft, verlangt er selbst wieder mehr.\n\nDas Preisniveau stieg viel weniger, weil Öl nur ein Teil der Kosten und der Ausgaben der Haushalte ist. Löhne, Mieten, Maschinen usw. haben sich nicht annähernd vervierfacht. Außerdem können manche Betriebe die Kosten nicht voll weitergeben.\n\n**B. 1975**\n\nInflationsrate: (54,5 − 51,4) / 51,4 ≈ **+6,0 %**\n\nDie Behauptung ist **falsch**. Die Rate ist zwar von 6,9 % auf 6,0 % gesunken, sie ist aber weiter positiv. Das Preisniveau ist also von 51,4 auf 54,5 gestiegen, nur langsamer. Öl wurde etwas billiger (10,43 / 10,97 − 1 ≈ −4,9 %), blieb aber fast viermal so teuer wie 1973. Außerdem ist es nur ein Kostenfaktor.\n\nLöhne: Die 1974 vereinbarten höheren Löhne erhöhen die Kosten der Betriebe auch noch 1975. Die Betriebe können deshalb ihre Preise anheben. Zusätzlich haben die Beschäftigten mehr Geld und könnten mehr nachfragen. Weil der Index ein Jahresdurchschnitt ist, zählen auch Preiserhöhungen, die erst im Lauf von 1974 kamen, im Mittel von 1975 voll mit. Das ist eine mögliche Erklärung, die Daten beweisen sie nicht.\n\n**C. USA**\n\n| Zeitraum | Preisindex | Industrieproduktion |\n|---|---|---|\n| 1929 bis 1932 | 13,7 / 17,1 − 1 ≈ −19,9 % | 4,05 / 7,51 − 1 ≈ −46,1 % |\n| 1932 bis 1933 | 13,0 / 13,7 − 1 ≈ −5,1 % | 4,77 / 4,05 − 1 ≈ +17,8 % |\n\nZum frühen Verlauf passt ein **Einbruch der Nachfrage**: Preise und Produktion sinken gemeinsam, weil die Betriebe weniger verkaufen, weniger herstellen und die Preise senken. Bei bloß sinkenden Kosten würde man eher eine steigende Produktion erwarten.\n\nDer Schluss ist **nicht haltbar**. Von 1932 auf 1933 sinken die Preise und die Produktion steigt. Das sieht zwar wie ein Kosteneffekt aus, beweist ihn aber nicht. Und selbst wenn die Kosten 1933 eine Rolle spielten, erklärt das nicht den ganzen Rückgang seit 1929, der zum größten Teil bei fallender Produktion passierte.\n\nInflationsrate 1933: **≈ −5,1 %**, 1932 waren es (13,7 − 15,2) / 15,2 ≈ −9,9 %. Die Deflation ging also weiter, aber nur noch etwa halb so schnell. Offen bleibt, was innerhalb von 1933 geschah. Preise oder Produktion könnten im Lauf des Jahres schon wieder gestiegen oder erst gefallen sein, das verdeckt der Jahresdurchschnitt.\n\n**D. Berland**\n\nEinkommen in Preisen von Jahr 1: 2 300 · 100 / 92 = **2 500 Euro**\nVergleich: 2 500 / 2 600 − 1 ≈ −3,8 %\n\nDie Aussage ist **falsch**. Die Preise sind im Durchschnitt um 8 % gesunken (nicht unbedingt „alles“), das Einkommen aber um etwa 11,5 %. Die Haushalte können im Schnitt also **weniger** kaufen.\n\nSo kann es weitergehen:\n1. 55 von 100 Haushalten erwarten sinkende Preise und verschieben große Käufe. Auch das geringere Einkommen bremst die Ausgaben. Die Nachfrage sinkt.\n2. Die Betriebe verkaufen weniger, senken die Preise und drosseln die Produktion (schon von 100 auf 86).\n3. Sie kürzen Arbeitszeit, Löhne oder Stellen, sodass die Einkommen weiter sinken.\n4. Dadurch geht die Nachfrage noch mehr zurück und die Preise fallen weiter. Der Kreislauf verstärkt sich selbst.\n\nDass der Preisrückgang von −6,0 % (Jahr 2) auf −2,1 % (Jahr 3) langsamer wurde, heißt noch nicht, dass er endet. Sicher ist die Fortsetzung aber auch nicht: Die Umfrage zeigt nur, was Haushalte sagen, und die Nachfrage könnte sich wieder erholen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden: 12 von 12 Punkten** (zum Bestehen waren 10 nötig). Die Prüfungsaufgabe „Teures Öl und fallende Preise“ ist damit geschafft und gespeichert.\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** | 3 / 3 | Beide Anstiege stimmen (290 % und 6,9 %). Du führst die Kette über die Kosten der Betriebe bis zu den Preisen anderer Güter und erklärst, dass Öl nur ein Teil der Kosten und Ausgaben ist. |\n| **B** | 3 / 3 | Mit 6,0 % und dem Indexanstieg widerlegst du die Behauptung. Auch der Weg von den Löhnen über Kosten und Preise zum Jahresmittel 1975 ist erklärt. |\n| **C** | 3 / 3 | Du vergleichst beide Phasen und begründest den Nachfrageeinbruch. Du erkennst, dass das Muster von 1933 die Ursache am Anfang nicht belegt, und lässt den Verlauf innerhalb des Jahres offen. |\n| **D** | 3 / 3 | Die 2 500 Euro stimmen. Du zeigst die gesunkene Kaufkraft und erklärst den sich verstärkenden Kreislauf, ohne ihn als sicher darzustellen. |\n\n**Vergleich mit der Musterlösung:** Inhaltlich kommst du zu denselben Ergebnissen. Ein Punkt zur Schärfung in B: Höhere Löhne erhöhen die Kosten **je Stück** nur, wenn nicht gleichzeitig entsprechend mehr je Arbeitsstunde hergestellt wird. Die Musterlösung nennt diese Bedingung ausdrücklich. Punkte kostet das nicht.\n\nAls Nächstes käme **„Mandat und Unabhängigkeit der Europäischen Zentralbank erklären“**. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6",
+      "expectedStateVersion": 44,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "82fe4f4d-5e42-5a6a-b9c8-a6d9ed66f8f6",
+      "savedMastery": 1,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 15.4
+   }
+  },
+  {
+   "index": 107,
+   "conversation": 21,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mandat und Unabhängigkeit der Europäischen Zentralbank erklären\n\nStell dir diesen erfundenen Fall vor: Im Euroraum steigen die Preise schnell. Eine Finanzministerin steht kurz vor der Wahl und verlangt von der Europäischen Zentralbank (EZB): **„Senkt den Leitzins!“**\n\nDer Leitzins ist der Zins, den die Zentralbank festlegt, zum Beispiel für Geld, das sich Banken bei ihr leihen. Sinkt er, werden meist auch Kredite billiger.\n\n**Was meinst du: Muss die EZB der Ministerin folgen? Und warum könnte ihr Wunsch bei schnell steigenden Preisen problematisch sein?**\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, sag einfach „Erklär es mir“, dann gehen wir den Fall gemeinsam durch. Falls du an diesem Ziel schon einmal gearbeitet hast: Was hast du dabei bereits gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f9132615-8166-5e42-ad04-d8b2b75d719d"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 108,
+   "conversation": 21,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich vermute, die EZB muss der Ministerin nicht folgen, weil sie unabhängig ist und keine Weisungen von Regierungen annehmen darf. Problematisch wäre eine Zinssenkung, weil billigere Kredite die Nachfrage anheizen und die Preise dann wohl noch schneller steigen würden.",
+   "coach": [
+    "**Das stimmt, und beide Schritte sind gut begründet.** Die EZB darf von Regierungen keine Weisungen annehmen (Artikel 130 AEUV, Vertrag über die Arbeitsweise der EU). Und billigere Kredite können die Nachfrage erhöhen, was den Preisdruck verstärken kann, vor allem wenn die Betriebe schon ausgelastet sind.\n\nZwei Bausteine kommen noch dazu:\n\n**Aufbau:** Den Leitzins beschließt der **EZB-Rat**. Er besteht aus den sechs Mitgliedern des **Direktoriums** und den Präsidenten der nationalen Zentralbanken der Euroländer. Das Direktorium führt die Beschlüsse aus.\n\n**Auftrag:** Vorrang hat die **Preisstabilität** (Artikel 127), mittelfristig angestrebt sind 2 % Inflation (Stand Ende 2026). Die allgemeine Wirtschaftspolitik, etwa für mehr Arbeitsplätze, unterstützt die EZB nur, soweit die Preisstabilität nicht darunter leidet.\n\nJetzt ein neuer Fall (erfunden):\n\n> Im Euroraum liegt die Inflation bei 6 %, gleichzeitig steigt die Arbeitslosigkeit. Ein Abgeordneter fordert: „Ändert den Vertrag! Arbeitsplätze sollen für die EZB genauso wichtig sein wie stabile Preise.“\n\n**Würdest du dem zustimmen?** Nenne einen Grund dafür und einen dagegen. Entscheide dann, welcher schwerer wiegt und warum, und unter welcher Bedingung du anders urteilen würdest."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 109,
+   "conversation": 21,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Schluss. Dieses Lernziel ist noch nicht als beherrscht gespeichert.\n\nWenn du weitermachen möchtest, starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“. Sag mir dann kurz, was du zu diesem Ziel schon beantwortet hast, weil ich das in einem neuen Gespräch nicht sehe.\n\nBis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 2.2
+   }
+  },
+  {
+   "index": 110,
+   "conversation": 22,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Mandat und Unabhängigkeit der Europäischen Zentralbank erklären\n\nStarten wir mit einem erfundenen Fall:\n\n> Im Euroraum steigen die Preise schnell. Kurz vor der Wahl verlangt eine Finanzministerin von der Europäischen Zentralbank (EZB): **„Senkt den Leitzins!“**\n\n**Was meinst du: Muss die EZB folgen? Und warum könnte es gut oder schlecht sein, dass eine Regierung darüber (nicht) bestimmen darf?**\n\nEine erste Vermutung reicht. Wenn das Thema neu für dich ist, sag einfach „erklär es mir“, dann gehe ich es mit dir an diesem Fall durch. Falls du zu diesem Ziel früher schon etwas bearbeitet hast, kann ich das hier nicht sehen. Schreib mir dann kurz, was du schon gelöst hast."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 45,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f9132615-8166-5e42-ad04-d8b2b75d719d"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3
+   }
+  },
+  {
+   "index": 111,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube, die EZB muss nicht folgen, weil sie unabhängig ist und vor allem für stabile Preise sorgen soll. Eine Regierung würde vor der Wahl vielleicht niedrige Zinsen wollen, damit die Wirtschaft kurz gut läuft, auch wenn dadurch die Inflation noch weiter steigt.",
+   "coach": [
+    "**Ja, genau.** Du hast die Entscheidung richtig begründet und auch den Konflikt erkannt: Vor der Wahl lockt der kurze Aufschwung, der Preisdruck kommt oft erst später.\n\nDahinter stehen diese Regeln:\n\n- **Aufbau:** Den Leitzins beschließt der **EZB-Rat**. Er besteht aus den sechs Mitgliedern des **Direktoriums** und den Präsidenten der nationalen Zentralbanken der Euroländer. Das Direktorium führt die Beschlüsse aus.\n- **Auftrag:** Vorrang hat die **Preisstabilität**, mittelfristig 2 % Inflation. Die allgemeine Wirtschaftspolitik, etwa für mehr Arbeitsplätze, unterstützt die EZB nur, soweit die Preisstabilität nicht leidet (Art. 127 AEUV).\n- **Unabhängigkeit:** Sie darf keine Weisungen von Regierungen einholen oder entgegennehmen (Art. 130 AEUV). Direktoriumsmitglieder amtieren acht Jahre ohne Wiederernennung.\n- **Kontrolle:** Unabhängig heißt nicht unkontrolliert. Die EZB berichtet dem Europäischen Parlament, und der Europäische Gerichtshof kann prüfen, ob sie den Vertrag einhält.\n\nJetzt wendest du das auf einen neuen Fall an.\n\n### Eine neue Zentralbank für Luria\n\nDas Modellland Luria gründet eine Zentralbank. Land und Zahlen sind erfunden.\n\n- **Regel Leitzins:** Ein Rat aus neun Fachleuten beschließt den Leitzins. Drei von ihnen arbeiten in der Hauptstadt und führen die Beschlüsse aus. Die anderen sechs leiten die Zentralbanken der Regionen.\n- **Regel Auftrag:** „Die Zentralbank sorgt für stabile Preise und für viele Arbeitsplätze. Beide Ziele sind gleich wichtig.“\n- **Regel Amtszeit:** Die Regierung ernennt die neun Fachleute auf Lebenszeit. Niemand kann sie abberufen.\n- **Regel Weisung:** Niemand darf dem Rat Weisungen geben.\n\nDie Preise gelten in Luria als stabil, wenn sie um etwa 2 % im Jahr steigen. Zurzeit beträgt die Inflationsrate 7 %, und viele Menschen haben keine Arbeit.\n\n**a)** Ordne dem Rat und den drei Fachleuten in der Hauptstadt je ein Gremium der EZB zu. Nenne dann zwei Unterschiede zwischen den Regeln von Luria und den Regeln der EZB.\n\n**b)** Erkläre für jedes der beiden Ziele, ob es zurzeit für einen höheren oder für einen niedrigeren Leitzins spricht. Begründe Schritt für Schritt.\n\n**c)** Jetzt rückwärts: Der Rat senkt den Leitzins. Ein Jahr später beträgt die Inflationsrate 9 %, und mehr Menschen haben Arbeit. Eine Abgeordnete sagt: „Der Rat hat gegen seinen Auftrag verstoßen.“ Erkläre, warum das nach der Regel Auftrag nicht eindeutig ist. Schreib die Regel dann so um, dass die Abgeordnete recht hätte.\n\n**d)** Soll es bei der Ernennung auf Lebenszeit bleiben? Nenne einen Grund dafür und einen Grund dagegen. Entscheide, welcher schwerer wiegt, und nenne eine Bedingung, unter der du anders urteilen würdest.\n\nDu kannst alles auf einmal oder Teil für Teil beantworten. Stichpunkte mit kurzer Begründung reichen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.7,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 112,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)** Der Rat mit den neun Fachleuten entspricht dem **EZB-Rat**, die drei in der Hauptstadt entsprechen dem **Direktorium**.\nZwei Unterschiede:\n1. In Luria sind stabile Preise und Arbeitsplätze gleich wichtig, bei der EZB hat die Preisstabilität Vorrang.\n2. In Luria wird man auf Lebenszeit ernannt, im EZB-Direktorium für acht Jahre ohne Wiederernennung.\n\n**b)**\n- **Stabile Preise:** 7 % liegt 5 Prozentpunkte über den 2 %, das spricht für einen **höheren** Leitzins. Kredite werden teurer → Haushalte und Firmen leihen und kaufen weniger → die Nachfrage sinkt → die Preise steigen langsamer.\n- **Arbeitsplätze:** Das spricht für einen **niedrigeren** Leitzins. Kredite werden billiger → mehr Investitionen und Konsum → Firmen produzieren mehr und stellen Leute ein.\n\nDie beiden Ziele widersprechen sich hier also.\n\n**c)** Die Inflation ist von 7 auf 9 % gestiegen, also weiter weg von den 2 %. Dafür haben mehr Menschen Arbeit. Weil beide Ziele gleich wichtig sind und die Regel nicht sagt, was bei einem Konflikt gilt, kann der Rat sagen, er habe seinen Auftrag beim Ziel Arbeit erfüllt. Außerdem weiß man nicht sicher, ob die 9 % nur an der Zinssenkung liegen, es könnten z. B. auch teurere Energiepreise sein.\n\nNeue Regel: „Vorrang haben stabile Preise. Die Zentralbank darf Arbeitsplätze nur fördern, soweit das die Preisstabilität nicht gefährdet. Liegt die Inflation deutlich über 2 %, darf sie den Leitzins nicht senken.“ Dann hätte die Abgeordnete recht, weil bei 7 % gesenkt wurde.\n\n**d)**\n- **Dafür:** Die Fachleute müssen niemandem gefallen, weil sie weder wiedergewählt noch abberufen werden können. So können sie auch unbeliebte Zinserhöhungen beschließen.\n- **Dagegen:** Wenn jemand dauerhaft schlecht entscheidet, wird man ihn kaum los, und eine neue gewählte Regierung kann über Jahrzehnte niemanden neu besetzen. Das ist demokratisch problematisch.\n\nFür mich wiegt das Dagegen schwerer, weil man den Schutz vor Druck auch mit einer langen Amtszeit ohne Wiederernennung bekommt, so wie bei der EZB. Anders würde ich urteilen, wenn in Luria Regierungen Leute nach Ablauf der Amtszeit mit Posten belohnen oder bestrafen könnten und es dafür keine andere Schutzregel gäbe. Dann wäre die Ernennung auf Lebenszeit vielleicht besser.",
+   "coach": [
+    "**Das ist sehr gut gelöst.**\n\n- **a)** Beide Zuordnungen und beide Unterschiede stimmen.\n- **b)** Beide Wirkungsketten sind vollständig, und du hast den Zielkonflikt erkannt.\n- **c)** Du trennst sauber zwischen den zwei Zielen, und auch der Hinweis auf die Energiepreise ist stark: Eine höhere Inflation beweist noch nicht, dass die Zinssenkung sie verursacht hat. Deine neue Regel verbietet genau die Senkung bei 7 %.\n- **d)** Du wägst ab, entscheidest dich und nennst eine Bedingung.\n\nEin Punkt fehlt mir noch. Du hast beurteilt, wie **unabhängig** die Bank sein soll, aber noch nicht, wie **weit ihr Auftrag** reichen soll.\n\n**Dazu eine letzte Aufgabe:**\nEine Europaabgeordnete schlägt vor, den Vertrag zu ändern: *„Die EZB soll Arbeitsplätze genauso wichtig nehmen wie stabile Preise.“* Die Unabhängigkeit der EZB soll dabei unverändert bleiben.\n\nWürdest du zustimmen? Nenne einen Grund dafür und einen dagegen, sag, welcher für dich schwerer wiegt und warum, und unter welcher Bedingung du anders urteilen würdest. Berücksichtige dabei auch, was ein breiterer Auftrag für eine Bank bedeutet, der keine Regierung Weisungen geben darf."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.1,
+    "learner": 11.1
+   }
+  },
+  {
+   "index": 113,
+   "conversation": 22,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Ich würde eher **nicht zustimmen**.\n\n**Dafür:** Arbeitslosigkeit trifft viele Menschen hart. Wenn Arbeitsplätze genauso zählen, müsste die EZB bei Zinserhöhungen stärker darauf achten, dass nicht zu viele ihre Stelle verlieren, gerade in einer Krise.\n\n**Dagegen:** Bei Konflikten wie in Luria (hohe Inflation und gleichzeitig viele Arbeitslose) müsste die EZB selbst entscheiden, welches Ziel gerade wichtiger ist. Das ist eine politische Abwägung darüber, wer die Kosten trägt: eher die Menschen, deren Geld weniger wert wird, oder die, die keine Arbeit haben. Weil keine Regierung ihr Weisungen geben darf, würden Leute, die niemand gewählt hat, diese Abwägung treffen. Außerdem kann man sie schwerer kontrollieren, weil sie fast jede Entscheidung mit einem der beiden Ziele begründen kann.\n\n**Abwägung:** Für mich wiegt das Dagegen schwerer. Die Unabhängigkeit lässt sich besser rechtfertigen, wenn der Auftrag eng und klar ist und man prüfen kann, ob er erfüllt wurde. Für Arbeitsplätze sind außerdem eher die Regierungen zuständig, die gewählt werden. Die EZB darf das ja jetzt schon unterstützen, solange die Preise stabil bleiben.\n\n**Anders urteilen** würde ich, wenn die Inflation über lange Zeit niedrig wäre, die Arbeitslosigkeit sehr hoch und die Regierungen selbst kaum etwas dagegen tun könnten, z. B. wegen hoher Schulden. Dann müsste der Vertrag aber auch festlegen, was bei einem Konflikt der Ziele gilt, etwa eine Obergrenze für die Inflation, und die EZB müsste dem Parlament genauer erklären, wie sie abgewogen hat.",
+   "coach": [
+    "**Du hast dieses Lernziel erreicht, und es ist gespeichert.** 🎉\n\nDein Urteil zum Auftrag ist überzeugend: Du verbindest seine Breite mit der demokratischen Kontrolle. Je mehr eine unabhängige Bank selbst abwägen muss, desto schwerer lässt sich ihre Unabhängigkeit rechtfertigen. Stark ist auch deine Bedingung, weil du gleich Sicherungen mitlieferst: eine Inflationsobergrenze und eine genauere Begründung vor dem Parlament.\n\nEin Gedanke zum Weiterdenken: Auch heute hat die EZB etwas Abwägungsspielraum, weil ihr 2-%-Ziel nur *mittelfristig* gilt. Sie muss also nicht jeden Preisanstieg sofort mit aller Härte bekämpfen.\n\nAls Nächstes ist **1 Lernkarte** aus dieser Einheit fällig. Danach kannst du zum Beispiel mit „Leitzins und andere Instrumente der Zentralbank erklären“ weitermachen oder die Prüfung „Streit um die Zentralbank“ angehen.\n\n**Wollen wir mit der Lernkarte weitermachen, oder hast du noch Fragen zur EZB?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+      "expectedStateVersion": 45,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9f190f81-e103-5afd-8ab3-d29c73f51a13",
+      "savedMastery": 1,
+      "stateVersion": 46,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [
+        "89aae954-d9cf-5040-8a6c-7f8960d9d96c"
+       ],
+       "offered": 6
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.4,
+    "learner": 5.7
+   }
+  },
+  {
+   "index": 114,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Bearbeite sie in der Kartenansicht. Wenn du fertig bist, schreib einfach „weiter“, dann geht es mit dem nächsten Lernziel weiter."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_macro_money_policy",
+      "practiceScopeId": "economics-q2",
+      "expectedStateVersion": 46,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 46,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": null,
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": null,
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 3.5,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 115,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Ich habe den nächsten Schritt geladen. Es ist eine Prüfung, hier kommt sie vollständig.\n\nDein aktives Lernziel: Streit um die Zentralbank\n\n**So läuft es:** Maximal **12 Punkte**. Du arbeitest allein und gibst alle Teile (A–D) **einmal zusammen** ab. Vorher gebe ich keine Hinweise oder Rückmeldungen.\n\n---\n\nLänder, Personen, Betriebe, Zahlen und Reformpaket sind erfunden. Echt sind die Vertragstexte und das Ziel der EZB: Sie strebt mittelfristig eine Inflationsrate von 2 % an (Stand Ende 2026).\n\n### Material: Die Lage im Euroraum\n\nDie Inflationsrate beträgt 5 %. Die Betriebe sind ausgelastet. Die EZB erhöht den Leitzins. Dadurch können Arbeitsplätze verloren gehen. Die Finanzministerin eines Eurolandes sagt: „Der Präsident unserer nationalen Zentralbank stimmt über den Leitzins mit ab. Unsere Regierung ist gewählt, er nicht. Also darf sie ihm vorschreiben, gegen die Erhöhung zu stimmen. Sonst kontrolliert die EZB niemand.“\n\nDie Tischlerei Falk will eine neue Säge kaufen und braucht dafür einen neuen Kredit. Die Tischlerei Oster hat die gleiche Säge schon im letzten Jahr gekauft. Den Kredit dafür zahlt sie noch ab. Der Zinssatz dieses Kredits ist bis zum Ende fest.\n\n### Material: Vertragstexte\n\n- **Artikel 127 Absatz 1 AEUV:** „Das vorrangige Ziel des Europäischen Systems der Zentralbanken […] ist es, die Preisstabilität zu gewährleisten. Soweit dies ohne Beeinträchtigung des Zieles der Preisstabilität möglich ist, unterstützt das ESZB die allgemeine Wirtschaftspolitik in der Union, um zur Verwirklichung der in Artikel 3 des Vertrags über die Europäische Union festgelegten Ziele der Union beizutragen.“\n- **Artikel 130 AEUV:** „[…] darf weder die Europäische Zentralbank noch eine nationale Zentralbank noch ein Mitglied ihrer Beschlussorgane Weisungen von […] Regierungen der Mitgliedstaaten oder anderen Stellen einholen oder entgegennehmen. […] die Regierungen der Mitgliedstaaten verpflichten sich, diesen Grundsatz zu beachten und nicht zu versuchen, die Mitglieder der Beschlussorgane der Europäischen Zentralbank oder der nationalen Zentralbanken bei der Wahrnehmung ihrer Aufgaben zu beeinflussen.“\n- **Artikel 3 Absatz 3 EUV** (Vertrag über die Europäische Union) über die Ziele der Union: „Sie wirkt auf […] ein hohes Maß an Umweltschutz und Verbesserung der Umweltqualität hin.“\n\nDas Europäische System der Zentralbanken (ESZB) umfasst die EZB und die nationalen Zentralbanken aller EU-Mitgliedstaaten. Beschlussorgane sind die Gremien, die für eine Zentralbank entscheiden.\n\n### Material: Die Zentralbank von Taral\n\nDas Modellland Taral hat eine eigene Währung. Über den Leitzins entscheidet allein die Chefin der Zentralbank. Sie soll eine Inflationsrate von etwa 2 % erreichen. Weisungen der Regierung sind verboten, und es gab auch keine. Die Betriebe waren in allen Jahren ausgelastet. Energie und Waren aus dem Ausland wurden nicht teurer.\n\n| Jahr | Ereignis | Leitzins | Inflationsrate |\n|---|---|---|---|\n| 1 | | 4 % | 2 % |\n| 2 | Wahl am Jahresende | 1 % | 2 % |\n| 3 | | 4 % | 6 % |\n| 4 | | 4 % | 2 % |\n| 5 | | 4 % | 2 % |\n| 6 | Wahl am Jahresende | 1 % | 2 % |\n| 7 | | 4 % | 6 % |\n\n### Material: Ein Reformpaket für die EZB\n\n- **Regel Klima:** Klimaschutz wird für die EZB ebenso wichtig wie Preisstabilität. Sie leiht Banken billiger Geld, wenn diese damit klimafreundliche Projekte bezahlen.\n- **Regel Parlament:** Das Europäische Parlament darf jeden Zinsbeschluss der EZB mit Mehrheit aufheben. Die Menschen in der EU wählen dieses Parlament alle fünf Jahre.\n\nIm Modell können Projekte, die den Ausstoß von Treibhausgasen senken, langfristig das Risiko klimabedingter Dürren verringern. Fallen durch Dürren Teile der Ernte aus, können Lebensmittel teurer werden. Viele klimafreundliche Projekte sind Bauprojekte. Auch die Baubetriebe sind zurzeit ausgelastet.\n\n---\n\n### Aufgaben\n\n**A.** Nenne das Gremium, das bei der EZB den Leitzins beschließt, und die beiden Gruppen, aus denen es besteht. Erkläre, bei welcher der beiden Tischlereien der höhere Leitzins den Kauf der Säge noch bremsen kann und bei welcher nicht. Erkläre dann, warum die Preise langsamer steigen können, wenn der Leitzins viele solche Käufe bremst. Begründe zum Schluss mit Artikel 127, warum die EZB den Leitzins erhöhen darf, obwohl dadurch Arbeitsplätze verloren gehen können.\n\n**B.** Beurteile die Aussage der Finanzministerin. Prüfe mit Artikel 130, ob die Regierung dem Präsidenten der nationalen Zentralbank seine Stimme vorschreiben darf. Gehe dabei auf den Präsidenten, auf die Regierung und auf das Argument mit der Wahl ein. Widerlege danach den letzten Satz der Ministerin mit einem konkreten Beispiel für die Kontrolle der EZB durch das Europäische Parlament oder durch ein Gericht.\n\n**C.** Erschließe aus den Daten, welche Regel über Ernennung oder Amtszeit der Chefin das Muster in Taral erklären könnte. Warum liefert die für das jeweilige Vorjahr gemeldete Inflationsrate allein keinen Grund für die Senkung? Warum könnte deine vermutete Regel die Chefin dazu bringen, gerade im Wahljahr zu senken? Wie könnte die Senkung dazu beigetragen haben, dass die Preise erst im Jahr danach schneller stiegen? Nenne zum Schluss eine Regel zur Amtszeit der Mitglieder des EZB-Direktoriums.\n\n**D.** Beurteile beide Regeln des Reformpakets. Nenne zu jeder Regel einen Grund dafür und einen Grund dagegen. Stütze jeden Grund auf das Material oder auf einen Zusammenhang, den du gelernt hast. Entscheide für jede Regel, ob sie gelten soll, und begründe, welcher Grund schwerer wiegt. Nenne zum Schluss für eine der beiden Regeln eine Bedingung, unter der du anders entscheiden würdest.\n\n---\n\nSchick mir deine Antworten, wenn alles fertig ist. Du kannst jederzeit auch ohne Wertung aussteigen."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "89aae954-d9cf-5040-8a6c-7f8960d9d96c"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "confirm_skillpilot_completion_contract",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "confirmed": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 47,
+      "offer": {
+       "requiredAction": "setActiveGoal",
+       "guidance": "autopilotChoice",
+       "activeGoalId": null,
+       "autopilotChoiceGoalId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "89aae954-d9cf-5040-8a6c-7f8960d9d96c"
+       ],
+       "offered": 6
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_active_goal",
+     "input": {
+      "goalId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+      "expectedStateVersion": 47,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "stateVersion": 48
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 48,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "f9132615-8166-5e42-ad04-d8b2b75d719d"
+       ],
+       "offered": 5
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 28,
+    "learner": 1.9
+   }
+  },
+  {
+   "index": 116,
+   "conversation": 22,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A.**\nDen Leitzins beschließt der **EZB-Rat**. Er besteht aus den sechs Mitgliedern des **Direktoriums** und den **Präsidenten der nationalen Zentralbanken der Euroländer**.\n\n- **Falk** braucht einen neuen Kredit. Der wird durch den höheren Leitzins wahrscheinlich teurer, weil die Banken das an die Kunden weitergeben. Dann lohnt sich die Säge vielleicht nicht mehr, und Falk verschiebt den Kauf.\n- **Oster** hat schon gekauft, und der Zins ist fest. Der Kauf dieser Säge lässt sich nicht mehr bremsen, und auch die Rate bleibt gleich.\n\nWenn viele Käufe wie bei Falk ausbleiben, sinkt die Nachfrage. Die ausgelasteten Betriebe bekommen weniger Aufträge und können Preiserhöhungen schwerer durchsetzen. Die Preise steigen dann langsamer, meist aber erst mit Verzögerung.\n\n**Art. 127:** Vorrangiges Ziel ist die Preisstabilität, und bei 5 % ist sie klar verfehlt (Ziel 2 %). Die allgemeine Wirtschaftspolitik, also auch Beschäftigung, unterstützt die EZB nur, soweit das die Preisstabilität nicht beeinträchtigt. Deshalb darf sie erhöhen, auch wenn Arbeitsplätze verloren gehen können.\n\n**B.**\nDie Regierung darf die Stimme **nicht** vorschreiben.\n- **Präsident:** Er ist Mitglied eines Beschlussorgans und darf nach Art. 130 Weisungen weder einholen noch entgegennehmen. Im EZB-Rat stimmt er nicht als Vertreter seiner Regierung ab.\n- **Regierung:** Sie hat sich verpflichtet, das zu beachten und nicht einmal zu versuchen, ihn zu beeinflussen.\n- **Wahl:** Dass die Regierung gewählt ist, ändert daran nichts. Die gewählten Regierungen haben den Vertrag selbst so vereinbart. Ändern könnte man die Regel nur durch eine Vertragsänderung, nicht durch eine einzelne Regierung.\n\nDer letzte Satz stimmt nicht. Unabhängig heißt nicht unkontrolliert: Die Präsidentin der EZB muss sich im Europäischen Parlament regelmäßig den Fragen der Abgeordneten stellen, und die EZB legt einen Jahresbericht vor. Außerdem kann der Europäische Gerichtshof prüfen, ob sie den Vertrag einhält, was er z. B. bei Programmen zum Kauf von Staatsanleihen getan hat.\n\n**C.**\n**Muster:** Gesenkt wird nur in den Jahren 2 und 6, also in den Wahljahren. Im Jahr danach liegt die Inflation jeweils bei 6 %.\n\n**Vermutete Regel:** Die Chefin wird für vier Jahre ernannt, ihre Amtszeit endet kurz nach der Wahl, und die (neu gewählte) Regierung kann sie **wiederernennen**.\n\n**Vorjahresinflation:** In den Jahren 1 und 5 lag sie bei 2 %, also genau am Ziel. Die Betriebe waren ausgelastet und Importe nicht teurer. Es gab also keinen Grund, die Nachfrage anzuschieben.\n\n**Warum im Wahljahr:** Sie will wiederernannt werden. Ein niedriger Zins sorgt vor der Wahl für gute Stimmung und hilft der Regierung. Dafür braucht es keine Weisung, sie kann das in vorauseilendem Gehorsam tun.\n\n**Verzögerung:** Niedriger Zins → Kredite billiger → mehr Käufe und Investitionen. Weil die Betriebe schon ausgelastet sind, können sie kaum mehr herstellen, und die Preise steigen. Bis Kredite aufgenommen, Aufträge erteilt und Preise angepasst sind, vergeht Zeit, deshalb zeigt sich das erst im Jahr danach.\n\nDie Daten beweisen die Regel nicht, sie ist nur eine mögliche Erklärung.\n\n**EZB-Direktorium:** Die Amtszeit beträgt acht Jahre, eine Wiederernennung ist nicht möglich.\n\n**D.**\n**Regel Klima**\n- **Dafür:** Weniger Treibhausgase können langfristig das Dürrerisiko senken. Dann fallen seltener Ernten aus, und Lebensmittel werden seltener teurer. Das hilft auch der Preisstabilität, und Umweltschutz ist ein Ziel der Union (Art. 3 EUV).\n- **Dagegen:** Billiges Geld für Bauprojekte erhöht die Nachfrage, obwohl die Baubetriebe ausgelastet sind und die Inflation bei 5 % liegt. Das kann die Preise weiter treiben und der Zinserhöhung entgegenwirken.\n\n**Entscheidung: nein.** Das Dagegen wiegt schwerer, weil der Preisdruck jetzt wirkt, der Nutzen gegen Dürren erst langfristig und unsicher ist. Außerdem müssten bei Gleichrang nicht gewählte Leute zwischen Klima und Preisen abwägen. Klimaförderung können gewählte Regierungen und Parlamente selbst beschließen.\n\n**Regel Parlament**\n- **Dafür:** Das Parlament ist gewählt. Zinsbeschlüsse treffen viele Menschen, etwa durch verlorene Arbeitsplätze, und so gäbe es mehr demokratische Kontrolle.\n- **Dagegen:** Abgeordnete wollen wiedergewählt werden. Vor Wahlen könnten sie Zinserhöhungen aufheben, mit ähnlichen Folgen wie in Taral: kurz gute Stimmung, später höhere Inflation.\n\n**Entscheidung: nein.** Das Dagegen wiegt schwerer, weil die Unabhängigkeit dann bei jedem Beschluss nur noch auf Abruf gelten würde. Kontrolle gibt es auch ohne Aufhebungsrecht, durch Berichte, Anhörungen und das Gericht.\n\n**Bedingung zur Regel Klima:** Ich wäre dafür, wenn Klimaschutz nicht gleichrangig wäre, sondern die billigen Kredite nur erlaubt wären, solange die Preisstabilität nicht gefährdet ist, also z. B. bei Inflation um 2 % und freien Kapazitäten am Bau.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Volle Punktzahl: 12 von 12. Bestanden** (ab 10 Punkten). Die Prüfung ist als gemeistert gespeichert. 🎉\n\n| Teil | Punkte | Was überzeugt |\n|---|---|---|\n| **A** Leitzins und Auftrag | 3/3 | Gremium und Zusammensetzung stimmen. Du unterscheidest klar zwischen Falks neuem Kredit und Osters Festzins und begründest die Erhöhung mit dem Vorrang aus Art. 127. |\n| **B** Weisungsverbot | 3/3 | Du prüfst Präsident, Regierung und Wahlargument einzeln am Vertrag und nennst konkrete Kontrollen. |\n| **C** Taral | 3/3 | Die Regel zur Wiederernennung erklärt das Muster plausibel. Vorjahresinflation, Anreiz, Verzögerung und die Amtszeit im Direktorium stimmen. |\n| **D** Reformpaket | 3/3 | Zu beiden Regeln gibt es Pro, Contra, eine Entscheidung mit Gewichtung und eine Bedingung. |\n\n**Besonders stark:** In C sagst du selbst, dass die Daten deine Vermutung nicht beweisen. In D überträgst du das Muster aus Taral auf das Parlament.\n\n**Zum Vergleich mit der Musterlösung:** Sie kommt im Kern zum selben Ergebnis. Sie betont, dass auch die Gegenurteile vertretbar sind, wenn man sie begründet, etwa die Klimaregel anzunehmen und dafür eine Zeit lang höhere Preise hinzunehmen.\n\n**Ein Tipp zur Bedingung in D:** Du hast darin auch die Regel selbst geändert (nicht mehr gleichrangig). Am klarsten ist es, die Regel unverändert zu lassen und nur die Umstände zu nennen, unter denen du anders entscheiden würdest.\n\nAls Nächstes käme „Leitzins und andere Instrumente der Zentralbank erklären“. **Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+      "expectedStateVersion": 48,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "89aae954-d9cf-5040-8a6c-7f8960d9d96c",
+      "savedMastery": 1,
+      "stateVersion": 49,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "f9132615-8166-5e42-ad04-d8b2b75d719d",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 13.3,
+    "learner": 19.1
+   }
+  }
+ ]
+}
