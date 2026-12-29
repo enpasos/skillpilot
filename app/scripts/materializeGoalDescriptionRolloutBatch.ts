@@ -88,6 +88,11 @@ export const DEFAULT_GOAL_DESCRIPTION_ROLLOUT_IN_FLIGHT_LEDGER_PATH = (
 
 type Digest = `sha256:${string}`
 
+/** The key of a subject in configurations and file names: `Politik und Wirtschaft` becomes `politik-und-wirtschaft`. */
+export const goalDescriptionSubjectKey = (label: unknown) => (
+  String(label).toLocaleLowerCase('de-DE').replace(/\s+/g, '-')
+)
+
 export type GoalDescriptionRolloutBatchConfig = {
   $schema: 'https://skillpilot.com/schemas/goal-description-review/v1/goal-description-rollout-batch-config.schema.json'
   schemaVersion: 1
@@ -673,7 +678,7 @@ export const prepareGoalDescriptionRolloutBatch = async (configuredPath: string)
   const landscape = parseJson<Record<string, unknown>>(await readFile(landscapePath), landscapePath)
   if (
     landscape.subject !== loaded.config.subjectLabel
-    || String(landscape.subject).toLocaleLowerCase('de-DE') !== loaded.config.subject
+    || goalDescriptionSubjectKey(landscape.subject) !== loaded.config.subject
   ) {
     throw new Error(
       `Batch subject ${loaded.config.subject}/${loaded.config.subjectLabel} does not match canonical ${String(landscape.subject)}`,
@@ -1426,7 +1431,7 @@ export const selectGoalDescriptionRolloutBatch = async ({
   )
   if (
     landscape.subject !== subjectReport.label
-    || String(landscape.subject).toLocaleLowerCase('de-DE') !== subject
+    || goalDescriptionSubjectKey(landscape.subject) !== subject
     || !Array.isArray(landscape.goals)
   ) {
     throw new Error('Selection landscape identity or goals array disagrees with the rollout subject')

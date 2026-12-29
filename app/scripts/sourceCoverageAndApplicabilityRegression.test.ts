@@ -18,6 +18,7 @@ import {
   type SourceCoverageGoalLike,
 } from './sourceCoverageEvidence'
 import { collectAuthoritativeTargetAtomicGoalIds } from './compositionViewSourceCoverage'
+import { withSharedBlocks, type SchoolCourse } from './lib/schoolBuildingBlocks'
 import type { LearningGoal, SkillLandscape } from '../src/landscapeTypes'
 
 const LANDSCAPE = 'landscape'
@@ -225,30 +226,51 @@ const bindBasis = (goal: LearningGoal, refs: string[]) => {
 test('a Land takes whole building blocks where the course says so, without any new official evidence', () => {
   const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
   const read = <T>(path: string) => JSON.parse(readFileSync(resolve(repoRoot, path), 'utf8')) as T
-  const course = read<{ landsTakeWholeBlocks?: boolean; blocks: Array<{ id: string; goalIds: string[] }> }>(
-    'scripts/config/canonical-course-wirtschaft.json')
-  assert.equal(course.landsTakeWholeBlocks, true)
-  const file = resolve(repoRoot, 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_WIRTSCHAFT.de.json')
-  const { landscapeId, goals } = buildApplicabilityCompilation([{ file, landscape: read<SkillLandscape>(file) }]).reports[0]
-  const goalById = new Map(goals.map(goal => [goal.goalId, goal]))
-  let prepared = 0
-  for (const block of course.blocks) {
-    const rows = block.goalIds.map(id => goalById.get(id)!)
-    for (const goal of rows) for (const evidence of goal.evidence.filter(entry => entry.kind === 'course-block')) {
-      const named = rows.find(row => evidence.source === `block ${block.id} with ${row.goalId}`)
-      assert(named?.evidence.some(entry => entry.kind === 'mapping' && entry.value === evidence.value),
-        `${goal.goalId} is prepared in ${evidence.value} without a goal of its block that the curriculum names`)
-      for (const row of rows) assert(row.compiledApplicability.jurisdiction?.includes(evidence.value),
-        `${evidence.value} does not get ${row.goalId} of block ${block.id}`)
-      if (goal.evidence.some(entry => entry.value === evidence.value && entry.kind !== 'course-block')) continue
-      prepared += 1
-      assert.equal(createReviewedRequiresClosureCoverageChecker({
-        landscapeId, jurisdiction: evidence.value, goals, canonicalGoalById: new Map(), surrogateEntriesByKey: new Map(),
-        isEligibleCanonicalGoal: () => true,
-      }).hasCoverageBackedJurisdictionEvidence(goal), false, 'A prepared goal must not count as demanded by the curriculum')
+  type WholeBlockCourse = SchoolCourse & { landsTakeWholeBlocks?: boolean }
+  const course = (subject: string) => read<WholeBlockCourse>(`scripts/config/canonical-course-${subject}.json`)
+  const inputs = ['WIRTSCHAFT', 'POLITIKWIRTSCHAFT'].map((name) => {
+    const file = resolve(repoRoot, `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_${name}.de.json`)
+    return { file, landscape: read<SkillLandscape>(file) }
+  })
+  const { reports } = buildApplicabilityCompilation(inputs)
+  const [economics, politics] = inputs.map(({ landscape }) => reports.find(({ landscapeId }) => landscapeId === landscape.landscapeId)!)
+  for (const [report, subject] of [[economics, 'wirtschaft'], [politics, 'politik-und-wirtschaft']] as const) {
+    assert.equal(course(subject).landsTakeWholeBlocks, true)
+    const { landscapeId } = report
+    const goals = [...report.goals, ...report.sharedGoals]
+    const goalById = new Map(goals.map(goal => [goal.goalId, goal]))
+    let prepared = 0
+    for (const block of withSharedBlocks(course(subject), course).blocks) {
+      const rows = block.goalIds.map(id => goalById.get(id)!)
+      for (const goal of rows) for (const evidence of goal.evidence.filter(entry => entry.kind === 'course-block')) {
+        const named = rows.find(row => evidence.source === `block ${block.id} with ${row.goalId}`)
+        assert(named?.evidence.some(entry => entry.kind === 'mapping' && entry.value === evidence.value),
+          `${goal.goalId} is prepared in ${evidence.value} without a goal of its block that the curriculum names`)
+        for (const row of rows) assert(row.compiledApplicability.jurisdiction?.includes(evidence.value),
+          `${evidence.value} does not get ${row.goalId} of block ${block.id}`)
+        if (goal.evidence.some(entry => entry.value === evidence.value && entry.kind !== 'course-block')) continue
+        prepared += 1
+        assert.equal(createReviewedRequiresClosureCoverageChecker({
+          landscapeId, jurisdiction: evidence.value, goals, canonicalGoalById: new Map(), surrogateEntriesByKey: new Map(),
+          isEligibleCanonicalGoal: () => true,
+        }).hasCoverageBackedJurisdictionEvidence(goal), false, 'A prepared goal must not count as demanded by the curriculum')
+      }
     }
+    assert(prepared > 0, `The course of ${subject} must exercise goals that a Land only prepares`)
   }
-  assert(prepared > 0, 'The course must exercise goals that a Land only prepares')
+
+  // A block that a second course borrows: its own catalog keeps its own Länder, the second course reports its own.
+  assert.deepEqual(economics.sharedGoals, [], 'Economics borrows no block')
+  const borrowed = course('politik-und-wirtschaft').blocks.filter(({ from }) => from).map(({ id }) => id)
+  const lent = course('wirtschaft').blocks.filter(({ id }) => borrowed.includes(id)).flatMap(({ goalIds }) => goalIds)
+  assert.deepEqual(politics.sharedGoals.map(({ goalId }) => goalId).sort(), [...lent].sort())
+  const economicsRows = new Set(economics.goals.flatMap(({ evidence }) => evidence.map(({ source }) => source)))
+  for (const { goalId, evidence } of politics.sharedGoals) for (const { kind, source } of evidence) {
+    assert(kind === 'course-block' || !economicsRows.has(source),
+      `A row of Politics and Economics (${source}) must not say where Economics teaches ${goalId}`)
+  }
+  assert.deepEqual(buildApplicabilityCompilation(inputs.slice(0, 1)).reports[0].goals, economics.goals,
+    'The second course changes nothing in the Länder of the first')
 })
 
 test('live assessment basis preserves the literal cluster predicate while learning demand is normalized', () => {

@@ -5,6 +5,7 @@ import type { ApplicabilityMap, LearningGoal, SkillLandscape } from '../src/land
 import { normalizeJurisdictionCode, type KnownJurisdiction } from '../src/utils/jurisdictionMetadata'
 import { discoverActiveMemoryCardReviewConfigs } from './memoryCardReviewConfigDiscovery'
 import { applyMappingReplacements } from './lib/goalMappingReplacement'
+import { withSharedBlocks, type SchoolBlock, type SchoolCourse } from './lib/schoolBuildingBlocks'
 import { liveVerificationInputs, withVerificationInputSnapshot, type VerificationInputReader } from './lib/verificationInputSnapshot'
 
 const scriptDir = dirname(fileURLToPath(import.meta.url))
@@ -190,6 +191,11 @@ export interface LandscapeApplicabilityReport {
     diagnostics: number
   }
   goals: GoalApplicabilityReport[]
+  /**
+   * Goals of another subject that the course of this subject teaches with whole blocks. Their own catalog says where
+   * their own subject teaches them. Here stand the Länder whose curriculum of this subject demands the block.
+   */
+  sharedGoals: GoalApplicabilityReport[]
   projections: ProjectionReport[]
   findings: ApplicabilityFinding[]
 }
@@ -603,18 +609,19 @@ function loadMappingFiles(inputs: VerificationInputReader = liveVerificationInpu
     })
 }
 
-interface CourseBlock { id: string; goalIds: string[] }
+interface WholeBlockCourse extends SchoolCourse { landsTakeWholeBlocks?: boolean }
 
-/** The building blocks of the courses of which every Land takes whole blocks (`landsTakeWholeBlocks`). */
-function loadWholeBlocks(inputs: VerificationInputReader = liveVerificationInputs): CourseBlock[] {
+/** The courses of which every Land takes whole blocks (`landsTakeWholeBlocks`), with the blocks they share. */
+function loadWholeBlockCourses(inputs: VerificationInputReader = liveVerificationInputs): WholeBlockCourse[] {
   if (!inputs.exists(courseConfigDir)) return []
+  const course = (name: string) => JSON.parse(inputs.readText(join(courseConfigDir, name))) as WholeBlockCourse
   return [...inputs.readDirectory(courseConfigDir)]
     .map((entry) => entry.name)
     .filter((name) => /^canonical-course-[a-z-]+\.json$/u.test(name))
     .sort()
-    .map((name) => JSON.parse(inputs.readText(join(courseConfigDir, name))) as { landsTakeWholeBlocks?: boolean; blocks: CourseBlock[] })
-    .filter((course) => course.landsTakeWholeBlocks === true)
-    .flatMap((course) => course.blocks)
+    .map(course)
+    .filter((entry) => entry.landsTakeWholeBlocks === true)
+    .map((entry) => withSharedBlocks(entry, (subject) => course(`canonical-course-${subject}.json`)))
 }
 
 function getProvenanceLandscapeIds(
@@ -864,7 +871,7 @@ function loadApplicabilityInputs(inputs: VerificationInputReader, bindGeneration
     throw new Error('Applicability overview changed; start a fresh process')
   return {
     mappingFiles: loadMappingFiles(inputs), landscapePathById: loadLandscapePathIndex(inputs),
-    wholeBlocks: loadWholeBlocks(inputs),
+    wholeBlockCourses: loadWholeBlockCourses(inputs),
     sourceLandscapeRegistry: loadSourceLandscapeRegistry(inputs),
     canonicalGoalProvenanceRegistry: loadCanonicalGoalProvenanceRegistry(inputs),
     canonicalGoalApplicabilityOverrideRegistry: loadCanonicalGoalApplicabilityOverrideRegistry(inputs),
@@ -960,7 +967,7 @@ export function buildApplicabilityCompilation(
     validateBasisReference({ landscapeId, goalId })
   }
 
-  const { mappingFiles, wholeBlocks, landscapePathById, sourceLandscapeRegistry, canonicalGoalProvenanceRegistry,
+  const { mappingFiles, wholeBlockCourses, landscapePathById, sourceLandscapeRegistry, canonicalGoalProvenanceRegistry,
     canonicalGoalApplicabilityOverrideRegistry, memoryReviewOriginReferencesByMemoryGoalKey } = captured
     ? captured.loaded ??= loadApplicabilityInputs(inputs, true) : loadApplicabilityInputs(inputs)
 
@@ -1555,18 +1562,48 @@ export function buildApplicabilityCompilation(
 
     // A Land chooses whole building blocks. Where its curriculum names one goal of a block, the other goals of the
     // block are prepared there, and the block ends with its own closing task.
-    for (const block of wholeBlocks) {
-      const goalIds = block.goalIds.filter((goalId) => canonical.goalById.has(goalId))
+    const landscapeId = canonical.landscape.landscapeId
+    const courses = wholeBlockCourses.filter(({ blocks }) => blocks.some((block) =>
+      !block.from && block.goalIds.some((goalId) => canonical.goalById.has(goalId))))
+    const takeWholeBlock = (
+      block: SchoolBlock, goalIds: string[], add: (goalId: string, value: SupportedJurisdiction, entry: ApplicabilityEvidence) => void,
+    ) => {
       for (const namedGoalId of goalIds) {
-        for (const value of namedByGoalKey.get(goalKey(canonical.landscape.landscapeId, namedGoalId)) ?? []) {
+        for (const value of namedByGoalKey.get(goalKey(landscapeId, namedGoalId)) ?? []) {
           for (const goalId of goalIds) {
-            if (goalId === namedGoalId || isApplicabilityProjectionExcluded(canonical.goalById.get(goalId)!)) continue
-            addJurisdictionApplicability(canonical.landscape.landscapeId, goalId, value, {
+            if (goalId === namedGoalId) continue
+            add(goalId, value, {
               dimension: SUPPORTED_DIMENSION, value, kind: 'course-block', source: `block ${block.id} with ${namedGoalId}`,
             })
           }
         }
       }
+    }
+    const sharedGoals = new Map<string, GoalApplicabilityReport>()
+    for (const block of courses.flatMap((course) => course.blocks)) {
+      if (!block.from) {
+        takeWholeBlock(block, block.goalIds.filter((goalId) => canonical.goalById.has(goalId)
+          && !isApplicabilityProjectionExcluded(canonical.goalById.get(goalId)!)),
+        (goalId, value, entry) => addJurisdictionApplicability(landscapeId, goalId, value, entry))
+        continue
+      }
+      for (const goalId of block.goalIds) {
+        const owner = canonicalLandscapeById.get(canonicalGoalToLandscapeId.get(goalId) ?? '')
+        const evidence = (mappingEvidenceByTarget.get(landscapeId)?.get(goalId) ?? []).flatMap((mappingFile) =>
+          isSupportedJurisdiction(mappingFile.jurisdiction) ? [{
+            dimension: SUPPORTED_DIMENSION, value: mappingFile.jurisdiction, kind: 'mapping' as const, source: repoRelative(mappingFile.file),
+            mappingStrength: mappingFile.mappings.some((entry) => entry.canonicalGoalId === goalId && entry.matchType !== 'partial')
+              ? 'exact' as const : 'partial' as const,
+          }] : [])
+        sharedGoals.set(goalId, {
+          goalId, title: owner?.goalById.get(goalId)?.title ?? goalId, goalType: 'atomic', compiledApplicability: {}, evidence,
+        })
+      }
+      takeWholeBlock(block, block.goalIds, (goalId, _value, entry) => sharedGoals.get(goalId)!.evidence.push(entry))
+    }
+    for (const goal of sharedGoals.values()) {
+      goal.compiledApplicability = normalizeCompiledApplicability(new Set(goal.evidence.map(({ value }) => value)))
+      sortEvidence(goal.evidence)
     }
 
     let applicabilityChanged = true
@@ -1736,6 +1773,7 @@ export function buildApplicabilityCompilation(
         diagnostics: sortedFindings.filter((finding) => finding.severity === 'diagnostic').length,
       },
       goals: reportGoals,
+      sharedGoals: [...sharedGoals.values()],
       projections,
       findings: sortedFindings,
     })

@@ -15,10 +15,22 @@ const normalizedTags = (goal) => (
     : []
 )
 
+const hasPrimaryVisualization = (goal) => Array.isArray(goal.resourceLinks) && goal.resourceLinks.some((link) => (
+  link
+  && typeof link === 'object'
+  && !Array.isArray(link)
+  && link.type === 'goal-visualization'
+  && (!link.role || link.role === 'primary')
+  && typeof link.url === 'string'
+  && link.url.trim().length > 0
+))
+
 /**
  * Canonical goal-visualization coverage applies to ordinary atomic learning
  * goals. Motivation/orientation, assessment, memory and tool/runtime nodes
  * have their own presentation or QA lanes and must not inflate this scope.
+ * A resting goal keeps its ID for stored results and stands in no view, so it
+ * needs no picture. A picture that it already has stays in the register.
  */
 export function isOrdinaryAtomicGoalForVisualization(goal) {
   if (!goal || typeof goal !== 'object' || Array.isArray(goal)) return false
@@ -32,7 +44,7 @@ export function isOrdinaryAtomicGoalForVisualization(goal) {
   const tags = normalizedTags(goal)
   if (tags.some((tag) => EXCLUDED_TAGS.has(tag))) return false
   if (tags.some((tag) => tag.startsWith('srs-deck:'))) return false
-  return true
+  return goal.extendedData?.applicabilityProjection !== 'excluded' || hasPrimaryVisualization(goal)
 }
 
 /**
@@ -53,15 +65,7 @@ export function isActiveClusterOverviewForVisualization(goal) {
   if (tags.some((tag) => EXCLUDED_TAGS.has(tag))) return false
   if (tags.some((tag) => tag.startsWith('srs-deck:'))) return false
 
-  return Array.isArray(goal.resourceLinks) && goal.resourceLinks.some((link) => (
-    link
-    && typeof link === 'object'
-    && !Array.isArray(link)
-    && link.type === 'goal-visualization'
-    && (!link.role || link.role === 'primary')
-    && typeof link.url === 'string'
-    && link.url.trim().length > 0
-  ))
+  return hasPrimaryVisualization(goal)
 }
 
 export function normalizeGoalVisualizationSubject(value) {

@@ -1,0 +1,1076 @@
+{
+  "schemaVersion": 1,
+  "extractionId": "de-th-politisches-fach-seki-rows-20261229",
+  "title": "Politik und Wirtschaft Sekundarstufe I (Thüringen, Zeilen des politischen Fachs)",
+  "sourceLandscapeId": "0e38166c-9ea7-5426-b12a-1e2841949628",
+  "targetLandscapeId": "51b60137-46e8-5498-973e-ea38bb32f327",
+  "jurisdiction": "DE-TH",
+  "subject": "Politik und Wirtschaft",
+  "stage": "SekI",
+  "sourceDocument": {
+    "key": "TH-SOZIALKUNDE-SEKI-2012",
+    "title": "Lehrplan Sozialkunde Gymnasium Thueringen 2012",
+    "path": "curricula/DE/Gymnasium/input/TH/LP_GY_Sozialkunde_2012.pdf",
+    "url": "https://www.schulportal-thueringen.de/tip/resources/medien/15753?dateiname=LP_GY_SK_Endfassung_21_06_13.pdf",
+    "official": true,
+    "available": true
+  },
+  "sourceDocuments": [
+    {
+      "key": "TH-SOZIALKUNDE-SEKI-2012",
+      "title": "Lehrplan Sozialkunde Gymnasium Thueringen 2012",
+      "path": "curricula/DE/Gymnasium/input/TH/LP_GY_Sozialkunde_2012.pdf",
+      "url": "https://www.schulportal-thueringen.de/tip/resources/medien/15753?dateiname=LP_GY_SK_Endfassung_21_06_13.pdf",
+      "official": true,
+      "available": true
+    }
+  ],
+  "method": {
+    "passageExtraction": "Taken unchanged from DE_TH_SOZIALKUNDE_WIRTSCHAFT_RECHT_SEKI_FULL.source-extraction.json: every passage of the political subject of this Land.",
+    "sourceGoalExtraction": "Every row of these passages keeps its ID and text. The rows of the separate economics subject of this Land belong to the course Wirtschaftswissenschaften and are mapped there."
+  },
+  "expectedTopicCodes": [
+    "TH-SEKI-KOMPETENZEN",
+    "TH-910-DEMOKRATIE-BRD",
+    "TH-910-GESELLSCHAFT-WANDEL",
+    "TH-910-GLOBALISIERUNG",
+    "TH-910-FRIEDEN"
+  ],
+  "qualityReview": {
+    "sourceGoalCountPeerBaseline": {
+      "accepted": true,
+      "details": "36 rows: every row of the political subject. The other 73 rows of the earlier extraction come from the curriculum of the separate economics subject."
+    }
+  },
+  "pipelineStatus": {
+    "version": 1,
+    "currentStep": "",
+    "steps": [
+      {
+        "id": "MAPPING-1",
+        "label": "Original-Lehrplanpassagen extrahiert",
+        "status": "complete",
+        "dependsOn": [],
+        "checks": [
+          {
+            "id": "official-source-extraction",
+            "label": "Der Auszug beruht auf dem amtlichen Text",
+            "passed": true,
+            "details": "Lehrplan Sozialkunde Gymnasium Thueringen 2012"
+          },
+          {
+            "id": "expected-topic-coverage",
+            "label": "Alle Themenfelder sind vorhanden",
+            "passed": true,
+            "details": "5/5 Themenfelder"
+          }
+        ]
+      },
+      {
+        "id": "MAPPING-2",
+        "label": "Source-Ziele aus Lehrplanpassagen erstellt",
+        "status": "complete",
+        "dependsOn": [
+          "MAPPING-1"
+        ],
+        "checks": [
+          {
+            "id": "source-goals-created",
+            "label": "Je inhaltliche Zeile ein Source-Ziel",
+            "passed": true,
+            "details": "36 Source-Ziele"
+          },
+          {
+            "id": "source-goal-ids-unique",
+            "label": "Source-Ziel-IDs sind eindeutig",
+            "passed": true,
+            "details": "Doppelte IDs: -"
+          },
+          {
+            "id": "source-goals-reference-passages",
+            "label": "Jedes Source-Ziel referenziert eine vorhandene Originalpassage",
+            "passed": true,
+            "details": "Ohne Passage: -"
+          }
+        ]
+      },
+      {
+        "id": "MAPPING-3",
+        "label": "Source-Ziele auf SkillPilot-Ziele gemappt",
+        "status": "complete",
+        "dependsOn": [
+          "MAPPING-1",
+          "MAPPING-2"
+        ],
+        "checks": [
+          {
+            "id": "m3-review-file-present",
+            "label": "M3-Review-Datei ist vorhanden",
+            "passed": true,
+            "details": "curricula/DE/Gymnasium/mapping/DE-TH/lower-secondary/th_sozialkunde_wirtschaft_recht_lower_secondary_full_source_extraction_to_canonical_politics_economics.row-reading-20261229.review.json"
+          },
+          {
+            "id": "m3-all-source-goals-reviewed",
+            "label": "Alle Source-Ziele haben eine fachliche Entscheidung",
+            "passed": true,
+            "details": "36/36; davon 17 mit offener Anforderung"
+          }
+        ]
+      }
+    ]
+  },
+  "passages": [
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-seki-kompetenzen",
+      "topicCode": "TH-SEKI-KOMPETENZEN",
+      "title": "Sek I Sozialkunde: fachspezifische Kompetenzen",
+      "text": "(1) Politische Sachverhalte, Konflikte und Entscheidungsprozesse mit Kategorien wie Macht, Interesse, Recht, Demokratie und Gemeinwohl analysieren.\n(2) Politische Urteile zwischen Sach- und Werturteil unterscheiden und kriteriengeleitet begründen.\n(3) Kontroverse politische Positionen perspektivisch rekonstruieren und sachlich vertreten.\n(4) Quellen, Gesetzestexte, Statistiken, Karikaturen, Medienbeiträge, Rollenspiele und Planspiele methodisch nutzen.\n(5) Eigene Handlungsmöglichkeiten in Schule, Gemeinde, Land, Bund, Europa und internationaler Politik reflektieren.\n(6) Fachbegriffe der Sozialkunde sicher verwenden und auf aktuelle politische Probleme anwenden.",
+      "sourcePath": "curricula/DE/Gymnasium/input/TH/LP_GY_Sozialkunde_2012.pdf",
+      "rawText": "Politische Sachverhalte, Konflikte und Entscheidungsprozesse mit Kategorien wie Macht, Interesse, Recht, Demokratie und Gemeinwohl analysieren.\nPolitische Urteile zwischen Sach- und Werturteil unterscheiden und kriteriengeleitet begründen.\nKontroverse politische Positionen perspektivisch rekonstruieren und sachlich vertreten.\nQuellen, Gesetzestexte, Statistiken, Karikaturen, Medienbeiträge, Rollenspiele und Planspiele methodisch nutzen.\nEigene Handlungsmöglichkeiten in Schule, Gemeinde, Land, Bund, Europa und internationaler Politik reflektieren.\nFachbegriffe der Sozialkunde sicher verwenden und auf aktuelle politische Probleme anwenden.",
+      "sourceGoalIds": [
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-seki-kompetenzen-g01-13d453e8",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-seki-kompetenzen-g02-b8400e70",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-seki-kompetenzen-g03-160fbff8",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-seki-kompetenzen-g04-a411316b",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-seki-kompetenzen-g05-3b80fd76",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-seki-kompetenzen-g06-4f530c20"
+      ]
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-demokratie-brd",
+      "topicCode": "TH-910-DEMOKRATIE-BRD",
+      "title": "Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland",
+      "text": "(1) Politikbegriffe und Merkmale demokratischer Herrschaft von anderen Herrschaftsformen unterscheiden.\n(2) Grundrechte und Menschenrechte als normative Grundlage demokratischer Ordnung erklären.\n(3) Staatsstrukturprinzipien des Grundgesetzes wie Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat und Republik anwenden.\n(4) Politische Systeme Thüringens und der Bundesrepublik Deutschland mit Parlament, Regierung, Opposition und Verfassungsorganen beschreiben.\n(5) Wahlen, Parteien, Interessenverbände, Medien und Bürgerbeteiligung im politischen Willensbildungsprozess analysieren.\n(6) Gesetzgebungsprozesse und demokratische Entscheidungsverfahren fallbezogen rekonstruieren.\n(7) Ideologische Grundorientierungen von Parteien und Grenzen der Verfassungsmäßigkeit beurteilen.\n(8) Demokratische Beteiligungsmöglichkeiten in Schule, Kommune, Land und Bund vergleichen.\n(9) Aktuelle demokratische Kontroversen nach Interessen, Legitimität, Grundrechten und Gemeinwohl bewerten.",
+      "sourcePath": "curricula/DE/Gymnasium/input/TH/LP_GY_Sozialkunde_2012.pdf",
+      "rawText": "Politikbegriffe und Merkmale demokratischer Herrschaft von anderen Herrschaftsformen unterscheiden.\nGrundrechte und Menschenrechte als normative Grundlage demokratischer Ordnung erklären.\nStaatsstrukturprinzipien des Grundgesetzes wie Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat und Republik anwenden.\nPolitische Systeme Thüringens und der Bundesrepublik Deutschland mit Parlament, Regierung, Opposition und Verfassungsorganen beschreiben.\nWahlen, Parteien, Interessenverbände, Medien und Bürgerbeteiligung im politischen Willensbildungsprozess analysieren.\nGesetzgebungsprozesse und demokratische Entscheidungsverfahren fallbezogen rekonstruieren.\nIdeologische Grundorientierungen von Parteien und Grenzen der Verfassungsmäßigkeit beurteilen.\nDemokratische Beteiligungsmöglichkeiten in Schule, Kommune, Land und Bund vergleichen.\nAktuelle demokratische Kontroversen nach Interessen, Legitimität, Grundrechten und Gemeinwohl bewerten.",
+      "sourceGoalIds": [
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g01-b6ad910d",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g02-37c5d4b6",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g03-a17ac919",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g04-544d575e",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g05-5dbb1474",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g06-abeb18c4",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g07-78e59af7",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g08-c8d7b2de",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g09-e60ad73e"
+      ]
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-gesellschaft-wandel",
+      "topicCode": "TH-910-GESELLSCHAFT-WANDEL",
+      "title": "Klassenstufen 9/10: Gesellschaft und Politik im Wandel",
+      "text": "(1) Soziale Ungleichheit, Sozialstaatsprinzip und soziale Sicherung als politische Gestaltungsfelder erklären.\n(2) Sozialen Wandel und gesellschaftliche Modernisierung anhand von Interessen, Konflikten und Teilhabechancen analysieren.\n(3) Interessengruppen, Verbände und zivilgesellschaftliche Akteure im politischen Prozess einordnen.\n(4) Europäische Staaten nach Gemeinsamkeiten, Unterschieden und Integrationsinteressen vergleichen.\n(5) Europäische Integration, EU-Institutionen und Wirkungen europäischer Entscheidungen auf den Alltag beschreiben.\n(6) Statistiken, Grafiken und sozialwissenschaftliche Texte zu gesellschaftlichem Wandel auswerten.\n(7) Zukunftsfragen der Europäischen Union und des Sozialstaats kontrovers beurteilen.",
+      "sourcePath": "curricula/DE/Gymnasium/input/TH/LP_GY_Sozialkunde_2012.pdf",
+      "rawText": "Soziale Ungleichheit, Sozialstaatsprinzip und soziale Sicherung als politische Gestaltungsfelder erklären.\nSozialen Wandel und gesellschaftliche Modernisierung anhand von Interessen, Konflikten und Teilhabechancen analysieren.\nInteressengruppen, Verbände und zivilgesellschaftliche Akteure im politischen Prozess einordnen.\nEuropäische Staaten nach Gemeinsamkeiten, Unterschieden und Integrationsinteressen vergleichen.\nEuropäische Integration, EU-Institutionen und Wirkungen europäischer Entscheidungen auf den Alltag beschreiben.\nStatistiken, Grafiken und sozialwissenschaftliche Texte zu gesellschaftlichem Wandel auswerten.\nZukunftsfragen der Europäischen Union und des Sozialstaats kontrovers beurteilen.",
+      "sourceGoalIds": [
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g01-fed15af4",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g02-a86d827f",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g03-1efe29d7",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g04-f787ae0a",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g05-b617392f",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g06-f2b679ff",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g07-f381a098"
+      ]
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-globalisierung",
+      "topicCode": "TH-910-GLOBALISIERUNG",
+      "title": "Klassenstufen 9/10: Leben in einer globalisierten Welt",
+      "text": "(1) Globalisierung nach wirtschaftlichen, politischen, ökologischen, kulturellen und kommunikativen Dimensionen erklären.\n(2) Globale Entwicklungsunterschiede, Armut und ungleiche Teilhabe anhand von Indikatoren analysieren.\n(3) Staatliche und nichtstaatliche Akteure in Entwicklungs-, Migrations- und Globalisierungspolitik einordnen.\n(4) Ökonomische und ökologische Folgen globaler Vernetzung sowie Nachhaltigkeitskonflikte beurteilen.\n(5) Migration, Fluchtursachen, Ressourcenknappheit und Entwicklungszusammenarbeit in globale Politik einordnen.\n(6) Politische Lösungsansätze zu globalen Risiken nach Interessen, Wirksamkeit und Nebenfolgen bewerten.\n(7) Szenarien nachhaltiger Entwicklung und globaler Verantwortung begründet entwickeln.",
+      "sourcePath": "curricula/DE/Gymnasium/input/TH/LP_GY_Sozialkunde_2012.pdf",
+      "rawText": "Globalisierung nach wirtschaftlichen, politischen, ökologischen, kulturellen und kommunikativen Dimensionen erklären.\nGlobale Entwicklungsunterschiede, Armut und ungleiche Teilhabe anhand von Indikatoren analysieren.\nStaatliche und nichtstaatliche Akteure in Entwicklungs-, Migrations- und Globalisierungspolitik einordnen.\nÖkonomische und ökologische Folgen globaler Vernetzung sowie Nachhaltigkeitskonflikte beurteilen.\nMigration, Fluchtursachen, Ressourcenknappheit und Entwicklungszusammenarbeit in globale Politik einordnen.\nPolitische Lösungsansätze zu globalen Risiken nach Interessen, Wirksamkeit und Nebenfolgen bewerten.\nSzenarien nachhaltiger Entwicklung und globaler Verantwortung begründet entwickeln.",
+      "sourceGoalIds": [
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g01-d97d801d",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g02-21ed8321",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g03-29a2199e",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g04-1241443f",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g05-d81bf31e",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g06-6604f17e",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g07-690b23d4"
+      ]
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-frieden",
+      "topicCode": "TH-910-FRIEDEN",
+      "title": "Klassenstufen 9/10: Wege zum Frieden",
+      "text": "(1) Frieden, Krieg, Krise, Konflikt und Sicherheit fachsprachlich unterscheiden.\n(2) Ursachen, Interessen, Akteure, Verlauf und Folgen internationaler Konflikte analysieren.\n(3) Gefährdungen des internationalen Friedens durch Menschenrechtsverletzungen, Ressourcen, Terrorismus oder fragile Staatlichkeit erklären.\n(4) Internationale Organisationen wie UNO, NATO, EU und NGOs als Akteure der Friedenssicherung einordnen.\n(5) Deutschlands Rolle in internationaler Verantwortung, Friedenssicherung und Entwicklungspolitik beurteilen.\n(6) Konfliktanalysen und Simulationen zur Bewertung von Handlungsoptionen nutzen.\n(7) Mediale Darstellungen von Krieg und Konflikt kritisch untersuchen.",
+      "sourcePath": "curricula/DE/Gymnasium/input/TH/LP_GY_Sozialkunde_2012.pdf",
+      "rawText": "Frieden, Krieg, Krise, Konflikt und Sicherheit fachsprachlich unterscheiden.\nUrsachen, Interessen, Akteure, Verlauf und Folgen internationaler Konflikte analysieren.\nGefährdungen des internationalen Friedens durch Menschenrechtsverletzungen, Ressourcen, Terrorismus oder fragile Staatlichkeit erklären.\nInternationale Organisationen wie UNO, NATO, EU und NGOs als Akteure der Friedenssicherung einordnen.\nDeutschlands Rolle in internationaler Verantwortung, Friedenssicherung und Entwicklungspolitik beurteilen.\nKonfliktanalysen und Simulationen zur Bewertung von Handlungsoptionen nutzen.\nMediale Darstellungen von Krieg und Konflikt kritisch untersuchen.",
+      "sourceGoalIds": [
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g01-20d050e2",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g02-47b57421",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g03-9979b0b6",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g04-e353da82",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g05-285d1a38",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g06-bd4518e8",
+        "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g07-d61be69d"
+      ]
+    }
+  ],
+  "sourceGoals": [
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-seki-kompetenzen-g01-13d453e8",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-seki-kompetenzen",
+      "topicCode": "TH-SEKI-KOMPETENZEN",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "TH TH-SEKI-KOMPETENZEN (1): Politische Sachverhalte, Konflikte und Entscheidungsprozesse mit Kategorien wie Macht, Interesse, Recht, Demokratie und Gemeinwohl analysieren.",
+      "description": "Source-Ziel aus Sek I Sozialkunde: fachspezifische Kompetenzen: Politische Sachverhalte, Konflikte und Entscheidungsprozesse mit Kategorien wie Macht, Interesse, Recht, Demokratie und Gemeinwohl analysieren.",
+      "sourceText": "Politische Sachverhalte, Konflikte und Entscheidungsprozesse mit Kategorien wie Macht, Interesse, Recht, Demokratie und Gemeinwohl analysieren.",
+      "sourceSpan": "TH-SEKI-KOMPETENZEN (1)",
+      "parentBulletText": "Politische Sachverhalte, Konflikte und Entscheidungsprozesse mit Kategorien wie Macht, Interesse, Recht, Demokratie und Gemeinwohl analysieren.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Sek I Sozialkunde: fachspezifische Kompetenzen.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-SEKI-KOMPETENZEN"
+      ],
+      "rawSourceText": "Politische Sachverhalte, Konflikte und Entscheidungsprozesse mit Kategorien wie Macht, Interesse, Recht, Demokratie und Gemeinwohl analysieren.",
+      "rawSourceSpan": "TH-SEKI-KOMPETENZEN (1)",
+      "rawParentBulletText": "Politische Sachverhalte, Konflikte und Entscheidungsprozesse mit Kategorien wie Macht, Interesse, Recht, Demokratie und Gemeinwohl analysieren."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-seki-kompetenzen-g02-b8400e70",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-seki-kompetenzen",
+      "topicCode": "TH-SEKI-KOMPETENZEN",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "TH TH-SEKI-KOMPETENZEN (2): Politische Urteile zwischen Sach- und Werturteil unterscheiden und kriteriengeleitet begründen.",
+      "description": "Source-Ziel aus Sek I Sozialkunde: fachspezifische Kompetenzen: Politische Urteile zwischen Sach- und Werturteil unterscheiden und kriteriengeleitet begründen.",
+      "sourceText": "Politische Urteile zwischen Sach- und Werturteil unterscheiden und kriteriengeleitet begründen.",
+      "sourceSpan": "TH-SEKI-KOMPETENZEN (2)",
+      "parentBulletText": "Politische Urteile zwischen Sach- und Werturteil unterscheiden und kriteriengeleitet begründen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Sek I Sozialkunde: fachspezifische Kompetenzen.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-SEKI-KOMPETENZEN"
+      ],
+      "rawSourceText": "Politische Urteile zwischen Sach- und Werturteil unterscheiden und kriteriengeleitet begründen.",
+      "rawSourceSpan": "TH-SEKI-KOMPETENZEN (2)",
+      "rawParentBulletText": "Politische Urteile zwischen Sach- und Werturteil unterscheiden und kriteriengeleitet begründen."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-seki-kompetenzen-g03-160fbff8",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-seki-kompetenzen",
+      "topicCode": "TH-SEKI-KOMPETENZEN",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "TH TH-SEKI-KOMPETENZEN (3): Kontroverse politische Positionen perspektivisch rekonstruieren und sachlich vertreten.",
+      "description": "Source-Ziel aus Sek I Sozialkunde: fachspezifische Kompetenzen: Kontroverse politische Positionen perspektivisch rekonstruieren und sachlich vertreten.",
+      "sourceText": "Kontroverse politische Positionen perspektivisch rekonstruieren und sachlich vertreten.",
+      "sourceSpan": "TH-SEKI-KOMPETENZEN (3)",
+      "parentBulletText": "Kontroverse politische Positionen perspektivisch rekonstruieren und sachlich vertreten.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Sek I Sozialkunde: fachspezifische Kompetenzen.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-SEKI-KOMPETENZEN"
+      ],
+      "rawSourceText": "Kontroverse politische Positionen perspektivisch rekonstruieren und sachlich vertreten.",
+      "rawSourceSpan": "TH-SEKI-KOMPETENZEN (3)",
+      "rawParentBulletText": "Kontroverse politische Positionen perspektivisch rekonstruieren und sachlich vertreten."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-seki-kompetenzen-g04-a411316b",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-seki-kompetenzen",
+      "topicCode": "TH-SEKI-KOMPETENZEN",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "TH TH-SEKI-KOMPETENZEN (4): Quellen, Gesetzestexte, Statistiken, Karikaturen, Medienbeiträge, Rollenspiele und Planspiele methodisch nutzen.",
+      "description": "Source-Ziel aus Sek I Sozialkunde: fachspezifische Kompetenzen: Quellen, Gesetzestexte, Statistiken, Karikaturen, Medienbeiträge, Rollenspiele und Planspiele methodisch nutzen.",
+      "sourceText": "Quellen, Gesetzestexte, Statistiken, Karikaturen, Medienbeiträge, Rollenspiele und Planspiele methodisch nutzen.",
+      "sourceSpan": "TH-SEKI-KOMPETENZEN (4)",
+      "parentBulletText": "Quellen, Gesetzestexte, Statistiken, Karikaturen, Medienbeiträge, Rollenspiele und Planspiele methodisch nutzen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Sek I Sozialkunde: fachspezifische Kompetenzen.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-SEKI-KOMPETENZEN"
+      ],
+      "rawSourceText": "Quellen, Gesetzestexte, Statistiken, Karikaturen, Medienbeiträge, Rollenspiele und Planspiele methodisch nutzen.",
+      "rawSourceSpan": "TH-SEKI-KOMPETENZEN (4)",
+      "rawParentBulletText": "Quellen, Gesetzestexte, Statistiken, Karikaturen, Medienbeiträge, Rollenspiele und Planspiele methodisch nutzen."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-seki-kompetenzen-g05-3b80fd76",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-seki-kompetenzen",
+      "topicCode": "TH-SEKI-KOMPETENZEN",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "TH TH-SEKI-KOMPETENZEN (5): Eigene Handlungsmöglichkeiten in Schule, Gemeinde, Land, Bund, Europa und internationaler Politik reflektieren.",
+      "description": "Source-Ziel aus Sek I Sozialkunde: fachspezifische Kompetenzen: Eigene Handlungsmöglichkeiten in Schule, Gemeinde, Land, Bund, Europa und internationaler Politik reflektieren.",
+      "sourceText": "Eigene Handlungsmöglichkeiten in Schule, Gemeinde, Land, Bund, Europa und internationaler Politik reflektieren.",
+      "sourceSpan": "TH-SEKI-KOMPETENZEN (5)",
+      "parentBulletText": "Eigene Handlungsmöglichkeiten in Schule, Gemeinde, Land, Bund, Europa und internationaler Politik reflektieren.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Sek I Sozialkunde: fachspezifische Kompetenzen.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-SEKI-KOMPETENZEN"
+      ],
+      "rawSourceText": "Eigene Handlungsmöglichkeiten in Schule, Gemeinde, Land, Bund, Europa und internationaler Politik reflektieren.",
+      "rawSourceSpan": "TH-SEKI-KOMPETENZEN (5)",
+      "rawParentBulletText": "Eigene Handlungsmöglichkeiten in Schule, Gemeinde, Land, Bund, Europa und internationaler Politik reflektieren."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-seki-kompetenzen-g06-4f530c20",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-seki-kompetenzen",
+      "topicCode": "TH-SEKI-KOMPETENZEN",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "TH TH-SEKI-KOMPETENZEN (6): Fachbegriffe der Sozialkunde sicher verwenden und auf aktuelle politische Probleme anwenden.",
+      "description": "Source-Ziel aus Sek I Sozialkunde: fachspezifische Kompetenzen: Fachbegriffe der Sozialkunde sicher verwenden und auf aktuelle politische Probleme anwenden.",
+      "sourceText": "Fachbegriffe der Sozialkunde sicher verwenden und auf aktuelle politische Probleme anwenden.",
+      "sourceSpan": "TH-SEKI-KOMPETENZEN (6)",
+      "parentBulletText": "Fachbegriffe der Sozialkunde sicher verwenden und auf aktuelle politische Probleme anwenden.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Sek I Sozialkunde: fachspezifische Kompetenzen.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-SEKI-KOMPETENZEN"
+      ],
+      "rawSourceText": "Fachbegriffe der Sozialkunde sicher verwenden und auf aktuelle politische Probleme anwenden.",
+      "rawSourceSpan": "TH-SEKI-KOMPETENZEN (6)",
+      "rawParentBulletText": "Fachbegriffe der Sozialkunde sicher verwenden und auf aktuelle politische Probleme anwenden."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g01-b6ad910d",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-demokratie-brd",
+      "topicCode": "TH-910-DEMOKRATIE-BRD",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "TH TH-910-DEMOKRATIE-BRD (1): Politikbegriffe und Merkmale demokratischer Herrschaft von anderen Herrschaftsformen unterscheiden.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland: Politikbegriffe und Merkmale demokratischer Herrschaft von anderen Herrschaftsformen unterscheiden.",
+      "sourceText": "Politikbegriffe und Merkmale demokratischer Herrschaft von anderen Herrschaftsformen unterscheiden.",
+      "sourceSpan": "TH-910-DEMOKRATIE-BRD (1)",
+      "parentBulletText": "Politikbegriffe und Merkmale demokratischer Herrschaft von anderen Herrschaftsformen unterscheiden.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-DEMOKRATIE-BRD"
+      ],
+      "rawSourceText": "Politikbegriffe und Merkmale demokratischer Herrschaft von anderen Herrschaftsformen unterscheiden.",
+      "rawSourceSpan": "TH-910-DEMOKRATIE-BRD (1)",
+      "rawParentBulletText": "Politikbegriffe und Merkmale demokratischer Herrschaft von anderen Herrschaftsformen unterscheiden."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g02-37c5d4b6",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-demokratie-brd",
+      "topicCode": "TH-910-DEMOKRATIE-BRD",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "TH TH-910-DEMOKRATIE-BRD (2): Grundrechte und Menschenrechte als normative Grundlage demokratischer Ordnung erklären.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland: Grundrechte und Menschenrechte als normative Grundlage demokratischer Ordnung erklären.",
+      "sourceText": "Grundrechte und Menschenrechte als normative Grundlage demokratischer Ordnung erklären.",
+      "sourceSpan": "TH-910-DEMOKRATIE-BRD (2)",
+      "parentBulletText": "Grundrechte und Menschenrechte als normative Grundlage demokratischer Ordnung erklären.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-DEMOKRATIE-BRD"
+      ],
+      "rawSourceText": "Grundrechte und Menschenrechte als normative Grundlage demokratischer Ordnung erklären.",
+      "rawSourceSpan": "TH-910-DEMOKRATIE-BRD (2)",
+      "rawParentBulletText": "Grundrechte und Menschenrechte als normative Grundlage demokratischer Ordnung erklären."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g03-a17ac919",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-demokratie-brd",
+      "topicCode": "TH-910-DEMOKRATIE-BRD",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "TH TH-910-DEMOKRATIE-BRD (3): Staatsstrukturprinzipien des Grundgesetzes wie Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat und Republik anwenden.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland: Staatsstrukturprinzipien des Grundgesetzes wie Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat und Republik anwenden.",
+      "sourceText": "Staatsstrukturprinzipien des Grundgesetzes wie Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat und Republik anwenden.",
+      "sourceSpan": "TH-910-DEMOKRATIE-BRD (3)",
+      "parentBulletText": "Staatsstrukturprinzipien des Grundgesetzes wie Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat und Republik anwenden.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-DEMOKRATIE-BRD"
+      ],
+      "rawSourceText": "Staatsstrukturprinzipien des Grundgesetzes wie Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat und Republik anwenden.",
+      "rawSourceSpan": "TH-910-DEMOKRATIE-BRD (3)",
+      "rawParentBulletText": "Staatsstrukturprinzipien des Grundgesetzes wie Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat und Republik anwenden."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g04-544d575e",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-demokratie-brd",
+      "topicCode": "TH-910-DEMOKRATIE-BRD",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "TH TH-910-DEMOKRATIE-BRD (4): Politische Systeme Thüringens und der Bundesrepublik Deutschland mit Parlament, Regierung, Opposition und Verfassungsorganen beschreiben.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland: Politische Systeme Thüringens und der Bundesrepublik Deutschland mit Parlament, Regierung, Opposition und Verfassungsorganen beschreiben.",
+      "sourceText": "Politische Systeme Thüringens und der Bundesrepublik Deutschland mit Parlament, Regierung, Opposition und Verfassungsorganen beschreiben.",
+      "sourceSpan": "TH-910-DEMOKRATIE-BRD (4)",
+      "parentBulletText": "Politische Systeme Thüringens und der Bundesrepublik Deutschland mit Parlament, Regierung, Opposition und Verfassungsorganen beschreiben.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-DEMOKRATIE-BRD"
+      ],
+      "rawSourceText": "Politische Systeme Thüringens und der Bundesrepublik Deutschland mit Parlament, Regierung, Opposition und Verfassungsorganen beschreiben.",
+      "rawSourceSpan": "TH-910-DEMOKRATIE-BRD (4)",
+      "rawParentBulletText": "Politische Systeme Thüringens und der Bundesrepublik Deutschland mit Parlament, Regierung, Opposition und Verfassungsorganen beschreiben."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g05-5dbb1474",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-demokratie-brd",
+      "topicCode": "TH-910-DEMOKRATIE-BRD",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "TH TH-910-DEMOKRATIE-BRD (5): Wahlen, Parteien, Interessenverbände, Medien und Bürgerbeteiligung im politischen Willensbildungsprozess analysieren.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland: Wahlen, Parteien, Interessenverbände, Medien und Bürgerbeteiligung im politischen Willensbildungsprozess analysieren.",
+      "sourceText": "Wahlen, Parteien, Interessenverbände, Medien und Bürgerbeteiligung im politischen Willensbildungsprozess analysieren.",
+      "sourceSpan": "TH-910-DEMOKRATIE-BRD (5)",
+      "parentBulletText": "Wahlen, Parteien, Interessenverbände, Medien und Bürgerbeteiligung im politischen Willensbildungsprozess analysieren.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-DEMOKRATIE-BRD"
+      ],
+      "rawSourceText": "Wahlen, Parteien, Interessenverbände, Medien und Bürgerbeteiligung im politischen Willensbildungsprozess analysieren.",
+      "rawSourceSpan": "TH-910-DEMOKRATIE-BRD (5)",
+      "rawParentBulletText": "Wahlen, Parteien, Interessenverbände, Medien und Bürgerbeteiligung im politischen Willensbildungsprozess analysieren."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g06-abeb18c4",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-demokratie-brd",
+      "topicCode": "TH-910-DEMOKRATIE-BRD",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "TH TH-910-DEMOKRATIE-BRD (6): Gesetzgebungsprozesse und demokratische Entscheidungsverfahren fallbezogen rekonstruieren.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland: Gesetzgebungsprozesse und demokratische Entscheidungsverfahren fallbezogen rekonstruieren.",
+      "sourceText": "Gesetzgebungsprozesse und demokratische Entscheidungsverfahren fallbezogen rekonstruieren.",
+      "sourceSpan": "TH-910-DEMOKRATIE-BRD (6)",
+      "parentBulletText": "Gesetzgebungsprozesse und demokratische Entscheidungsverfahren fallbezogen rekonstruieren.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-DEMOKRATIE-BRD"
+      ],
+      "rawSourceText": "Gesetzgebungsprozesse und demokratische Entscheidungsverfahren fallbezogen rekonstruieren.",
+      "rawSourceSpan": "TH-910-DEMOKRATIE-BRD (6)",
+      "rawParentBulletText": "Gesetzgebungsprozesse und demokratische Entscheidungsverfahren fallbezogen rekonstruieren."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g07-78e59af7",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-demokratie-brd",
+      "topicCode": "TH-910-DEMOKRATIE-BRD",
+      "bulletIndex": 7,
+      "aspectIndex": 1,
+      "title": "TH TH-910-DEMOKRATIE-BRD (7): Ideologische Grundorientierungen von Parteien und Grenzen der Verfassungsmäßigkeit beurteilen.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland: Ideologische Grundorientierungen von Parteien und Grenzen der Verfassungsmäßigkeit beurteilen.",
+      "sourceText": "Ideologische Grundorientierungen von Parteien und Grenzen der Verfassungsmäßigkeit beurteilen.",
+      "sourceSpan": "TH-910-DEMOKRATIE-BRD (7)",
+      "parentBulletText": "Ideologische Grundorientierungen von Parteien und Grenzen der Verfassungsmäßigkeit beurteilen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-DEMOKRATIE-BRD"
+      ],
+      "rawSourceText": "Ideologische Grundorientierungen von Parteien und Grenzen der Verfassungsmäßigkeit beurteilen.",
+      "rawSourceSpan": "TH-910-DEMOKRATIE-BRD (7)",
+      "rawParentBulletText": "Ideologische Grundorientierungen von Parteien und Grenzen der Verfassungsmäßigkeit beurteilen."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g08-c8d7b2de",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-demokratie-brd",
+      "topicCode": "TH-910-DEMOKRATIE-BRD",
+      "bulletIndex": 8,
+      "aspectIndex": 1,
+      "title": "TH TH-910-DEMOKRATIE-BRD (8): Demokratische Beteiligungsmöglichkeiten in Schule, Kommune, Land und Bund vergleichen.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland: Demokratische Beteiligungsmöglichkeiten in Schule, Kommune, Land und Bund vergleichen.",
+      "sourceText": "Demokratische Beteiligungsmöglichkeiten in Schule, Kommune, Land und Bund vergleichen.",
+      "sourceSpan": "TH-910-DEMOKRATIE-BRD (8)",
+      "parentBulletText": "Demokratische Beteiligungsmöglichkeiten in Schule, Kommune, Land und Bund vergleichen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-DEMOKRATIE-BRD"
+      ],
+      "rawSourceText": "Demokratische Beteiligungsmöglichkeiten in Schule, Kommune, Land und Bund vergleichen.",
+      "rawSourceSpan": "TH-910-DEMOKRATIE-BRD (8)",
+      "rawParentBulletText": "Demokratische Beteiligungsmöglichkeiten in Schule, Kommune, Land und Bund vergleichen."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-demokratie-brd-g09-e60ad73e",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-demokratie-brd",
+      "topicCode": "TH-910-DEMOKRATIE-BRD",
+      "bulletIndex": 9,
+      "aspectIndex": 1,
+      "title": "TH TH-910-DEMOKRATIE-BRD (9): Aktuelle demokratische Kontroversen nach Interessen, Legitimität, Grundrechten und Gemeinwohl bewerten.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland: Aktuelle demokratische Kontroversen nach Interessen, Legitimität, Grundrechten und Gemeinwohl bewerten.",
+      "sourceText": "Aktuelle demokratische Kontroversen nach Interessen, Legitimität, Grundrechten und Gemeinwohl bewerten.",
+      "sourceSpan": "TH-910-DEMOKRATIE-BRD (9)",
+      "parentBulletText": "Aktuelle demokratische Kontroversen nach Interessen, Legitimität, Grundrechten und Gemeinwohl bewerten.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Demokratie in der Bundesrepublik Deutschland.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-DEMOKRATIE-BRD"
+      ],
+      "rawSourceText": "Aktuelle demokratische Kontroversen nach Interessen, Legitimität, Grundrechten und Gemeinwohl bewerten.",
+      "rawSourceSpan": "TH-910-DEMOKRATIE-BRD (9)",
+      "rawParentBulletText": "Aktuelle demokratische Kontroversen nach Interessen, Legitimität, Grundrechten und Gemeinwohl bewerten."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g01-fed15af4",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-gesellschaft-wandel",
+      "topicCode": "TH-910-GESELLSCHAFT-WANDEL",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GESELLSCHAFT-WANDEL (1): Soziale Ungleichheit, Sozialstaatsprinzip und soziale Sicherung als politische Gestaltungsfelder erklären.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Gesellschaft und Politik im Wandel: Soziale Ungleichheit, Sozialstaatsprinzip und soziale Sicherung als politische Gestaltungsfelder erklären.",
+      "sourceText": "Soziale Ungleichheit, Sozialstaatsprinzip und soziale Sicherung als politische Gestaltungsfelder erklären.",
+      "sourceSpan": "TH-910-GESELLSCHAFT-WANDEL (1)",
+      "parentBulletText": "Soziale Ungleichheit, Sozialstaatsprinzip und soziale Sicherung als politische Gestaltungsfelder erklären.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Gesellschaft und Politik im Wandel.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GESELLSCHAFT-WANDEL"
+      ],
+      "rawSourceText": "Soziale Ungleichheit, Sozialstaatsprinzip und soziale Sicherung als politische Gestaltungsfelder erklären.",
+      "rawSourceSpan": "TH-910-GESELLSCHAFT-WANDEL (1)",
+      "rawParentBulletText": "Soziale Ungleichheit, Sozialstaatsprinzip und soziale Sicherung als politische Gestaltungsfelder erklären."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g02-a86d827f",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-gesellschaft-wandel",
+      "topicCode": "TH-910-GESELLSCHAFT-WANDEL",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GESELLSCHAFT-WANDEL (2): Sozialen Wandel und gesellschaftliche Modernisierung anhand von Interessen, Konflikten und Teilhabechancen analysieren.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Gesellschaft und Politik im Wandel: Sozialen Wandel und gesellschaftliche Modernisierung anhand von Interessen, Konflikten und Teilhabechancen analysieren.",
+      "sourceText": "Sozialen Wandel und gesellschaftliche Modernisierung anhand von Interessen, Konflikten und Teilhabechancen analysieren.",
+      "sourceSpan": "TH-910-GESELLSCHAFT-WANDEL (2)",
+      "parentBulletText": "Sozialen Wandel und gesellschaftliche Modernisierung anhand von Interessen, Konflikten und Teilhabechancen analysieren.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Gesellschaft und Politik im Wandel.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GESELLSCHAFT-WANDEL"
+      ],
+      "rawSourceText": "Sozialen Wandel und gesellschaftliche Modernisierung anhand von Interessen, Konflikten und Teilhabechancen analysieren.",
+      "rawSourceSpan": "TH-910-GESELLSCHAFT-WANDEL (2)",
+      "rawParentBulletText": "Sozialen Wandel und gesellschaftliche Modernisierung anhand von Interessen, Konflikten und Teilhabechancen analysieren."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g03-1efe29d7",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-gesellschaft-wandel",
+      "topicCode": "TH-910-GESELLSCHAFT-WANDEL",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GESELLSCHAFT-WANDEL (3): Interessengruppen, Verbände und zivilgesellschaftliche Akteure im politischen Prozess einordnen.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Gesellschaft und Politik im Wandel: Interessengruppen, Verbände und zivilgesellschaftliche Akteure im politischen Prozess einordnen.",
+      "sourceText": "Interessengruppen, Verbände und zivilgesellschaftliche Akteure im politischen Prozess einordnen.",
+      "sourceSpan": "TH-910-GESELLSCHAFT-WANDEL (3)",
+      "parentBulletText": "Interessengruppen, Verbände und zivilgesellschaftliche Akteure im politischen Prozess einordnen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Gesellschaft und Politik im Wandel.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GESELLSCHAFT-WANDEL"
+      ],
+      "rawSourceText": "Interessengruppen, Verbände und zivilgesellschaftliche Akteure im politischen Prozess einordnen.",
+      "rawSourceSpan": "TH-910-GESELLSCHAFT-WANDEL (3)",
+      "rawParentBulletText": "Interessengruppen, Verbände und zivilgesellschaftliche Akteure im politischen Prozess einordnen."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g04-f787ae0a",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-gesellschaft-wandel",
+      "topicCode": "TH-910-GESELLSCHAFT-WANDEL",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GESELLSCHAFT-WANDEL (4): Europäische Staaten nach Gemeinsamkeiten, Unterschieden und Integrationsinteressen vergleichen.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Gesellschaft und Politik im Wandel: Europäische Staaten nach Gemeinsamkeiten, Unterschieden und Integrationsinteressen vergleichen.",
+      "sourceText": "Europäische Staaten nach Gemeinsamkeiten, Unterschieden und Integrationsinteressen vergleichen.",
+      "sourceSpan": "TH-910-GESELLSCHAFT-WANDEL (4)",
+      "parentBulletText": "Europäische Staaten nach Gemeinsamkeiten, Unterschieden und Integrationsinteressen vergleichen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Gesellschaft und Politik im Wandel.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GESELLSCHAFT-WANDEL"
+      ],
+      "rawSourceText": "Europäische Staaten nach Gemeinsamkeiten, Unterschieden und Integrationsinteressen vergleichen.",
+      "rawSourceSpan": "TH-910-GESELLSCHAFT-WANDEL (4)",
+      "rawParentBulletText": "Europäische Staaten nach Gemeinsamkeiten, Unterschieden und Integrationsinteressen vergleichen."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g05-b617392f",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-gesellschaft-wandel",
+      "topicCode": "TH-910-GESELLSCHAFT-WANDEL",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GESELLSCHAFT-WANDEL (5): Europäische Integration, EU-Institutionen und Wirkungen europäischer Entscheidungen auf den Alltag beschreiben.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Gesellschaft und Politik im Wandel: Europäische Integration, EU-Institutionen und Wirkungen europäischer Entscheidungen auf den Alltag beschreiben.",
+      "sourceText": "Europäische Integration, EU-Institutionen und Wirkungen europäischer Entscheidungen auf den Alltag beschreiben.",
+      "sourceSpan": "TH-910-GESELLSCHAFT-WANDEL (5)",
+      "parentBulletText": "Europäische Integration, EU-Institutionen und Wirkungen europäischer Entscheidungen auf den Alltag beschreiben.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Gesellschaft und Politik im Wandel.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GESELLSCHAFT-WANDEL"
+      ],
+      "rawSourceText": "Europäische Integration, EU-Institutionen und Wirkungen europäischer Entscheidungen auf den Alltag beschreiben.",
+      "rawSourceSpan": "TH-910-GESELLSCHAFT-WANDEL (5)",
+      "rawParentBulletText": "Europäische Integration, EU-Institutionen und Wirkungen europäischer Entscheidungen auf den Alltag beschreiben."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g06-f2b679ff",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-gesellschaft-wandel",
+      "topicCode": "TH-910-GESELLSCHAFT-WANDEL",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GESELLSCHAFT-WANDEL (6): Statistiken, Grafiken und sozialwissenschaftliche Texte zu gesellschaftlichem Wandel auswerten.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Gesellschaft und Politik im Wandel: Statistiken, Grafiken und sozialwissenschaftliche Texte zu gesellschaftlichem Wandel auswerten.",
+      "sourceText": "Statistiken, Grafiken und sozialwissenschaftliche Texte zu gesellschaftlichem Wandel auswerten.",
+      "sourceSpan": "TH-910-GESELLSCHAFT-WANDEL (6)",
+      "parentBulletText": "Statistiken, Grafiken und sozialwissenschaftliche Texte zu gesellschaftlichem Wandel auswerten.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Gesellschaft und Politik im Wandel.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GESELLSCHAFT-WANDEL"
+      ],
+      "rawSourceText": "Statistiken, Grafiken und sozialwissenschaftliche Texte zu gesellschaftlichem Wandel auswerten.",
+      "rawSourceSpan": "TH-910-GESELLSCHAFT-WANDEL (6)",
+      "rawParentBulletText": "Statistiken, Grafiken und sozialwissenschaftliche Texte zu gesellschaftlichem Wandel auswerten."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-gesellschaft-wandel-g07-f381a098",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-gesellschaft-wandel",
+      "topicCode": "TH-910-GESELLSCHAFT-WANDEL",
+      "bulletIndex": 7,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GESELLSCHAFT-WANDEL (7): Zukunftsfragen der Europäischen Union und des Sozialstaats kontrovers beurteilen.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Gesellschaft und Politik im Wandel: Zukunftsfragen der Europäischen Union und des Sozialstaats kontrovers beurteilen.",
+      "sourceText": "Zukunftsfragen der Europäischen Union und des Sozialstaats kontrovers beurteilen.",
+      "sourceSpan": "TH-910-GESELLSCHAFT-WANDEL (7)",
+      "parentBulletText": "Zukunftsfragen der Europäischen Union und des Sozialstaats kontrovers beurteilen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Gesellschaft und Politik im Wandel.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GESELLSCHAFT-WANDEL"
+      ],
+      "rawSourceText": "Zukunftsfragen der Europäischen Union und des Sozialstaats kontrovers beurteilen.",
+      "rawSourceSpan": "TH-910-GESELLSCHAFT-WANDEL (7)",
+      "rawParentBulletText": "Zukunftsfragen der Europäischen Union und des Sozialstaats kontrovers beurteilen."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g01-d97d801d",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-globalisierung",
+      "topicCode": "TH-910-GLOBALISIERUNG",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GLOBALISIERUNG (1): Globalisierung nach wirtschaftlichen, politischen, ökologischen, kulturellen und kommunikativen Dimensionen erklären.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Leben in einer globalisierten Welt: Globalisierung nach wirtschaftlichen, politischen, ökologischen, kulturellen und kommunikativen Dimensionen erklären.",
+      "sourceText": "Globalisierung nach wirtschaftlichen, politischen, ökologischen, kulturellen und kommunikativen Dimensionen erklären.",
+      "sourceSpan": "TH-910-GLOBALISIERUNG (1)",
+      "parentBulletText": "Globalisierung nach wirtschaftlichen, politischen, ökologischen, kulturellen und kommunikativen Dimensionen erklären.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Leben in einer globalisierten Welt.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GLOBALISIERUNG"
+      ],
+      "rawSourceText": "Globalisierung nach wirtschaftlichen, politischen, ökologischen, kulturellen und kommunikativen Dimensionen erklären.",
+      "rawSourceSpan": "TH-910-GLOBALISIERUNG (1)",
+      "rawParentBulletText": "Globalisierung nach wirtschaftlichen, politischen, ökologischen, kulturellen und kommunikativen Dimensionen erklären."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g02-21ed8321",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-globalisierung",
+      "topicCode": "TH-910-GLOBALISIERUNG",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GLOBALISIERUNG (2): Globale Entwicklungsunterschiede, Armut und ungleiche Teilhabe anhand von Indikatoren analysieren.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Leben in einer globalisierten Welt: Globale Entwicklungsunterschiede, Armut und ungleiche Teilhabe anhand von Indikatoren analysieren.",
+      "sourceText": "Globale Entwicklungsunterschiede, Armut und ungleiche Teilhabe anhand von Indikatoren analysieren.",
+      "sourceSpan": "TH-910-GLOBALISIERUNG (2)",
+      "parentBulletText": "Globale Entwicklungsunterschiede, Armut und ungleiche Teilhabe anhand von Indikatoren analysieren.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Leben in einer globalisierten Welt.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GLOBALISIERUNG"
+      ],
+      "rawSourceText": "Globale Entwicklungsunterschiede, Armut und ungleiche Teilhabe anhand von Indikatoren analysieren.",
+      "rawSourceSpan": "TH-910-GLOBALISIERUNG (2)",
+      "rawParentBulletText": "Globale Entwicklungsunterschiede, Armut und ungleiche Teilhabe anhand von Indikatoren analysieren."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g03-29a2199e",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-globalisierung",
+      "topicCode": "TH-910-GLOBALISIERUNG",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GLOBALISIERUNG (3): Staatliche und nichtstaatliche Akteure in Entwicklungs-, Migrations- und Globalisierungspolitik einordnen.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Leben in einer globalisierten Welt: Staatliche und nichtstaatliche Akteure in Entwicklungs-, Migrations- und Globalisierungspolitik einordnen.",
+      "sourceText": "Staatliche und nichtstaatliche Akteure in Entwicklungs-, Migrations- und Globalisierungspolitik einordnen.",
+      "sourceSpan": "TH-910-GLOBALISIERUNG (3)",
+      "parentBulletText": "Staatliche und nichtstaatliche Akteure in Entwicklungs-, Migrations- und Globalisierungspolitik einordnen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Leben in einer globalisierten Welt.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GLOBALISIERUNG"
+      ],
+      "rawSourceText": "Staatliche und nichtstaatliche Akteure in Entwicklungs-, Migrations- und Globalisierungspolitik einordnen.",
+      "rawSourceSpan": "TH-910-GLOBALISIERUNG (3)",
+      "rawParentBulletText": "Staatliche und nichtstaatliche Akteure in Entwicklungs-, Migrations- und Globalisierungspolitik einordnen."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g04-1241443f",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-globalisierung",
+      "topicCode": "TH-910-GLOBALISIERUNG",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GLOBALISIERUNG (4): Ökonomische und ökologische Folgen globaler Vernetzung sowie Nachhaltigkeitskonflikte beurteilen.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Leben in einer globalisierten Welt: Ökonomische und ökologische Folgen globaler Vernetzung sowie Nachhaltigkeitskonflikte beurteilen.",
+      "sourceText": "Ökonomische und ökologische Folgen globaler Vernetzung sowie Nachhaltigkeitskonflikte beurteilen.",
+      "sourceSpan": "TH-910-GLOBALISIERUNG (4)",
+      "parentBulletText": "Ökonomische und ökologische Folgen globaler Vernetzung sowie Nachhaltigkeitskonflikte beurteilen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Leben in einer globalisierten Welt.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GLOBALISIERUNG"
+      ],
+      "rawSourceText": "Ökonomische und ökologische Folgen globaler Vernetzung sowie Nachhaltigkeitskonflikte beurteilen.",
+      "rawSourceSpan": "TH-910-GLOBALISIERUNG (4)",
+      "rawParentBulletText": "Ökonomische und ökologische Folgen globaler Vernetzung sowie Nachhaltigkeitskonflikte beurteilen."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g05-d81bf31e",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-globalisierung",
+      "topicCode": "TH-910-GLOBALISIERUNG",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GLOBALISIERUNG (5): Migration, Fluchtursachen, Ressourcenknappheit und Entwicklungszusammenarbeit in globale Politik einordnen.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Leben in einer globalisierten Welt: Migration, Fluchtursachen, Ressourcenknappheit und Entwicklungszusammenarbeit in globale Politik einordnen.",
+      "sourceText": "Migration, Fluchtursachen, Ressourcenknappheit und Entwicklungszusammenarbeit in globale Politik einordnen.",
+      "sourceSpan": "TH-910-GLOBALISIERUNG (5)",
+      "parentBulletText": "Migration, Fluchtursachen, Ressourcenknappheit und Entwicklungszusammenarbeit in globale Politik einordnen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Leben in einer globalisierten Welt.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GLOBALISIERUNG"
+      ],
+      "rawSourceText": "Migration, Fluchtursachen, Ressourcenknappheit und Entwicklungszusammenarbeit in globale Politik einordnen.",
+      "rawSourceSpan": "TH-910-GLOBALISIERUNG (5)",
+      "rawParentBulletText": "Migration, Fluchtursachen, Ressourcenknappheit und Entwicklungszusammenarbeit in globale Politik einordnen."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g06-6604f17e",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-globalisierung",
+      "topicCode": "TH-910-GLOBALISIERUNG",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GLOBALISIERUNG (6): Politische Lösungsansätze zu globalen Risiken nach Interessen, Wirksamkeit und Nebenfolgen bewerten.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Leben in einer globalisierten Welt: Politische Lösungsansätze zu globalen Risiken nach Interessen, Wirksamkeit und Nebenfolgen bewerten.",
+      "sourceText": "Politische Lösungsansätze zu globalen Risiken nach Interessen, Wirksamkeit und Nebenfolgen bewerten.",
+      "sourceSpan": "TH-910-GLOBALISIERUNG (6)",
+      "parentBulletText": "Politische Lösungsansätze zu globalen Risiken nach Interessen, Wirksamkeit und Nebenfolgen bewerten.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Leben in einer globalisierten Welt.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GLOBALISIERUNG"
+      ],
+      "rawSourceText": "Politische Lösungsansätze zu globalen Risiken nach Interessen, Wirksamkeit und Nebenfolgen bewerten.",
+      "rawSourceSpan": "TH-910-GLOBALISIERUNG (6)",
+      "rawParentBulletText": "Politische Lösungsansätze zu globalen Risiken nach Interessen, Wirksamkeit und Nebenfolgen bewerten."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-globalisierung-g07-690b23d4",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-globalisierung",
+      "topicCode": "TH-910-GLOBALISIERUNG",
+      "bulletIndex": 7,
+      "aspectIndex": 1,
+      "title": "TH TH-910-GLOBALISIERUNG (7): Szenarien nachhaltiger Entwicklung und globaler Verantwortung begründet entwickeln.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Leben in einer globalisierten Welt: Szenarien nachhaltiger Entwicklung und globaler Verantwortung begründet entwickeln.",
+      "sourceText": "Szenarien nachhaltiger Entwicklung und globaler Verantwortung begründet entwickeln.",
+      "sourceSpan": "TH-910-GLOBALISIERUNG (7)",
+      "parentBulletText": "Szenarien nachhaltiger Entwicklung und globaler Verantwortung begründet entwickeln.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Leben in einer globalisierten Welt.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-GLOBALISIERUNG"
+      ],
+      "rawSourceText": "Szenarien nachhaltiger Entwicklung und globaler Verantwortung begründet entwickeln.",
+      "rawSourceSpan": "TH-910-GLOBALISIERUNG (7)",
+      "rawParentBulletText": "Szenarien nachhaltiger Entwicklung und globaler Verantwortung begründet entwickeln."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g01-20d050e2",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-frieden",
+      "topicCode": "TH-910-FRIEDEN",
+      "bulletIndex": 1,
+      "aspectIndex": 1,
+      "title": "TH TH-910-FRIEDEN (1): Frieden, Krieg, Krise, Konflikt und Sicherheit fachsprachlich unterscheiden.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Wege zum Frieden: Frieden, Krieg, Krise, Konflikt und Sicherheit fachsprachlich unterscheiden.",
+      "sourceText": "Frieden, Krieg, Krise, Konflikt und Sicherheit fachsprachlich unterscheiden.",
+      "sourceSpan": "TH-910-FRIEDEN (1)",
+      "parentBulletText": "Frieden, Krieg, Krise, Konflikt und Sicherheit fachsprachlich unterscheiden.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Wege zum Frieden.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-FRIEDEN"
+      ],
+      "rawSourceText": "Frieden, Krieg, Krise, Konflikt und Sicherheit fachsprachlich unterscheiden.",
+      "rawSourceSpan": "TH-910-FRIEDEN (1)",
+      "rawParentBulletText": "Frieden, Krieg, Krise, Konflikt und Sicherheit fachsprachlich unterscheiden."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g02-47b57421",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-frieden",
+      "topicCode": "TH-910-FRIEDEN",
+      "bulletIndex": 2,
+      "aspectIndex": 1,
+      "title": "TH TH-910-FRIEDEN (2): Ursachen, Interessen, Akteure, Verlauf und Folgen internationaler Konflikte analysieren.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Wege zum Frieden: Ursachen, Interessen, Akteure, Verlauf und Folgen internationaler Konflikte analysieren.",
+      "sourceText": "Ursachen, Interessen, Akteure, Verlauf und Folgen internationaler Konflikte analysieren.",
+      "sourceSpan": "TH-910-FRIEDEN (2)",
+      "parentBulletText": "Ursachen, Interessen, Akteure, Verlauf und Folgen internationaler Konflikte analysieren.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Wege zum Frieden.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-FRIEDEN"
+      ],
+      "rawSourceText": "Ursachen, Interessen, Akteure, Verlauf und Folgen internationaler Konflikte analysieren.",
+      "rawSourceSpan": "TH-910-FRIEDEN (2)",
+      "rawParentBulletText": "Ursachen, Interessen, Akteure, Verlauf und Folgen internationaler Konflikte analysieren."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g03-9979b0b6",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-frieden",
+      "topicCode": "TH-910-FRIEDEN",
+      "bulletIndex": 3,
+      "aspectIndex": 1,
+      "title": "TH TH-910-FRIEDEN (3): Gefährdungen des internationalen Friedens durch Menschenrechtsverletzungen, Ressourcen, Terrorismus oder fragile Staatlichkeit erklären.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Wege zum Frieden: Gefährdungen des internationalen Friedens durch Menschenrechtsverletzungen, Ressourcen, Terrorismus oder fragile Staatlichkeit erklären.",
+      "sourceText": "Gefährdungen des internationalen Friedens durch Menschenrechtsverletzungen, Ressourcen, Terrorismus oder fragile Staatlichkeit erklären.",
+      "sourceSpan": "TH-910-FRIEDEN (3)",
+      "parentBulletText": "Gefährdungen des internationalen Friedens durch Menschenrechtsverletzungen, Ressourcen, Terrorismus oder fragile Staatlichkeit erklären.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Wege zum Frieden.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-FRIEDEN"
+      ],
+      "rawSourceText": "Gefährdungen des internationalen Friedens durch Menschenrechtsverletzungen, Ressourcen, Terrorismus oder fragile Staatlichkeit erklären.",
+      "rawSourceSpan": "TH-910-FRIEDEN (3)",
+      "rawParentBulletText": "Gefährdungen des internationalen Friedens durch Menschenrechtsverletzungen, Ressourcen, Terrorismus oder fragile Staatlichkeit erklären."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g04-e353da82",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-frieden",
+      "topicCode": "TH-910-FRIEDEN",
+      "bulletIndex": 4,
+      "aspectIndex": 1,
+      "title": "TH TH-910-FRIEDEN (4): Internationale Organisationen wie UNO, NATO, EU und NGOs als Akteure der Friedenssicherung einordnen.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Wege zum Frieden: Internationale Organisationen wie UNO, NATO, EU und NGOs als Akteure der Friedenssicherung einordnen.",
+      "sourceText": "Internationale Organisationen wie UNO, NATO, EU und NGOs als Akteure der Friedenssicherung einordnen.",
+      "sourceSpan": "TH-910-FRIEDEN (4)",
+      "parentBulletText": "Internationale Organisationen wie UNO, NATO, EU und NGOs als Akteure der Friedenssicherung einordnen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Wege zum Frieden.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-FRIEDEN"
+      ],
+      "rawSourceText": "Internationale Organisationen wie UNO, NATO, EU und NGOs als Akteure der Friedenssicherung einordnen.",
+      "rawSourceSpan": "TH-910-FRIEDEN (4)",
+      "rawParentBulletText": "Internationale Organisationen wie UNO, NATO, EU und NGOs als Akteure der Friedenssicherung einordnen."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g05-285d1a38",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-frieden",
+      "topicCode": "TH-910-FRIEDEN",
+      "bulletIndex": 5,
+      "aspectIndex": 1,
+      "title": "TH TH-910-FRIEDEN (5): Deutschlands Rolle in internationaler Verantwortung, Friedenssicherung und Entwicklungspolitik beurteilen.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Wege zum Frieden: Deutschlands Rolle in internationaler Verantwortung, Friedenssicherung und Entwicklungspolitik beurteilen.",
+      "sourceText": "Deutschlands Rolle in internationaler Verantwortung, Friedenssicherung und Entwicklungspolitik beurteilen.",
+      "sourceSpan": "TH-910-FRIEDEN (5)",
+      "parentBulletText": "Deutschlands Rolle in internationaler Verantwortung, Friedenssicherung und Entwicklungspolitik beurteilen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Wege zum Frieden.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-FRIEDEN"
+      ],
+      "rawSourceText": "Deutschlands Rolle in internationaler Verantwortung, Friedenssicherung und Entwicklungspolitik beurteilen.",
+      "rawSourceSpan": "TH-910-FRIEDEN (5)",
+      "rawParentBulletText": "Deutschlands Rolle in internationaler Verantwortung, Friedenssicherung und Entwicklungspolitik beurteilen."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g06-bd4518e8",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-frieden",
+      "topicCode": "TH-910-FRIEDEN",
+      "bulletIndex": 6,
+      "aspectIndex": 1,
+      "title": "TH TH-910-FRIEDEN (6): Konfliktanalysen und Simulationen zur Bewertung von Handlungsoptionen nutzen.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Wege zum Frieden: Konfliktanalysen und Simulationen zur Bewertung von Handlungsoptionen nutzen.",
+      "sourceText": "Konfliktanalysen und Simulationen zur Bewertung von Handlungsoptionen nutzen.",
+      "sourceSpan": "TH-910-FRIEDEN (6)",
+      "parentBulletText": "Konfliktanalysen und Simulationen zur Bewertung von Handlungsoptionen nutzen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Wege zum Frieden.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-FRIEDEN"
+      ],
+      "rawSourceText": "Konfliktanalysen und Simulationen zur Bewertung von Handlungsoptionen nutzen.",
+      "rawSourceSpan": "TH-910-FRIEDEN (6)",
+      "rawParentBulletText": "Konfliktanalysen und Simulationen zur Bewertung von Handlungsoptionen nutzen."
+    },
+    {
+      "id": "de-th-sozialkunde-wirtschaft-recht-seki-full-th-910-frieden-g07-d61be69d",
+      "passageId": "de-th-sozialkunde-wirtschaft-recht-seki-full:th-910-frieden",
+      "topicCode": "TH-910-FRIEDEN",
+      "bulletIndex": 7,
+      "aspectIndex": 1,
+      "title": "TH TH-910-FRIEDEN (7): Mediale Darstellungen von Krieg und Konflikt kritisch untersuchen.",
+      "description": "Source-Ziel aus Klassenstufen 9/10: Wege zum Frieden: Mediale Darstellungen von Krieg und Konflikt kritisch untersuchen.",
+      "sourceText": "Mediale Darstellungen von Krieg und Konflikt kritisch untersuchen.",
+      "sourceSpan": "TH-910-FRIEDEN (7)",
+      "parentBulletText": "Mediale Darstellungen von Krieg und Konflikt kritisch untersuchen.",
+      "sourceRef": "Lehrplan Sozialkunde Gymnasium Thueringen 2012, Klassenstufen 9/10: Wege zum Frieden.",
+      "courseLevel": "both",
+      "granularity": "sourceExtractionCompetency",
+      "tags": [
+        "jurisdiction:DE-TH",
+        "subject:Politik und Wirtschaft",
+        "stage:SekI",
+        "topic:TH-910-FRIEDEN"
+      ],
+      "rawSourceText": "Mediale Darstellungen von Krieg und Konflikt kritisch untersuchen.",
+      "rawSourceSpan": "TH-910-FRIEDEN (7)",
+      "rawParentBulletText": "Mediale Darstellungen von Krieg und Konflikt kritisch untersuchen."
+    }
+  ]
+}
