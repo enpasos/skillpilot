@@ -809,6 +809,28 @@ class CompositionViewServiceTest {
         }
     }
 
+    /**
+     * A learner without a profile gets both courses of Politics and Economics together. That answer must not claim the
+     * duration it was asked for: the setup would otherwise ask every learner without a Land for G8 or G9.
+     */
+    @SuppressWarnings("unchecked")
+    @Test
+    void politicsWithoutAProfileOffersNoDuration() {
+        var service = createService();
+        for (String stage : List.of("CrossStage", "SekII")) {
+            for (String duration : List.of("G8", "G9")) {
+                for (Map<String, String> land : List.of(Map.<String, String>of(), Map.of("jurisdiction", "DE-HE"))) {
+                    var scope = new LinkedHashMap<>(Map.of("schoolForm", "Gymnasium", "stage", stage, "durationModel", duration));
+                    scope.putAll(land);
+                    var view = service.findLearnerScopeView(CANONICAL_POLITICS_ID, scope);
+                    assertThat((String) view.get("viewId")).as(scope.toString()).startsWith("merged:");
+                    assertThat((Map<String, Object>) view.get("scope")).as(scope.toString())
+                            .containsEntry("courseProfile", "GK+LK").doesNotContainKey("durationModel");
+                }
+            }
+        }
+    }
+
     /** A combined course merges its trees against the catalog. A changed catalog renews what is read from them as well. */
     @Test
     void theEarlierSectionsOfACombinedCourseAreReadAgainAfterAChangeOfTheCatalog() throws IOException {

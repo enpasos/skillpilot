@@ -1132,8 +1132,11 @@ public class CompositionViewService {
         if (packageState == null) {
             // The former CrossStage view also served learners who never chose a profile.
             if (POLITICS_ECONOMICS.equals(landscapeId)
-                    && Set.of(STAGE_CROSS, "SEKII").contains(normalizeValue(normalizedRequestedScope.get(STAGE_KEY)))) {
-                normalizedRequestedScope.putIfAbsent(COURSE_PROFILE_KEY, COURSE_PROFILE_COMBINED);
+                    && Set.of(STAGE_CROSS, "SEKII").contains(normalizeValue(normalizedRequestedScope.get(STAGE_KEY)))
+                    && normalizedRequestedScope.putIfAbsent(COURSE_PROFILE_KEY, COURSE_PROFILE_COMBINED) == null) {
+                // A joint course repeats the scope it was asked for. No course of this subject depends on the duration,
+                // so the answer must not read as if G8 and G9 were on offer.
+                normalizedRequestedScope.remove("durationModel");
             }
             return findRepositoryMatchingView(
                     landscapeId,
