@@ -1,0 +1,1064 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "40647027-2168-507e-b43a-8dca3dc88710",
+ "label": "exploring-careers",
+ "title": "Berufe erkunden",
+ "taskId": "5185e6cc-6036-58c2-b055-2d87305f8651",
+ "contentSha256": "sha256:051163d52f595007ca03de57aacb2e4fca21bead16bc684c3d89c23e03855de2",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendBuild": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6619939eecbad9286d2153f171f103b4d667afdddd28eb63aed0f07522592334"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-26cb648e",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "choosing-a-business-location",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 63,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-26cb648e/autopilot/walk-autopilot-transcript-63.json",
+   "finalSha256": "sha256:f2a327e2df0320617e7c44d1b81fe2e47a7624c3ec637fcf1d347b7cc1deba83",
+   "sha256": "sha256:4c53f26f5b4342caa2c9fb3fcf21c3827b373f56856baf7fce4e1654bddad3ac",
+   "bytes": 228451,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 23,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 10,
+   "firstGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+   "chosenBy": "backend",
+   "startedInTurn": 9
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+     "completed": true,
+     "turn": 13,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "980a3f45-b0ad-500d-8d5b-975948362b68",
+     "completed": true,
+     "turn": 16,
+     "conversation": 3,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+     "completed": true,
+     "turn": 21,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    },
+    {
+     "goalId": "44080e8d-f414-54e6-8c63-cd2042fbb40e",
+     "completed": true,
+     "turn": 24,
+     "conversation": 4,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 4,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 17,
+   "conversation": 3,
+   "stoppedAtGoalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+   "masteredBlockGoals": 2,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 4,
+   "turn": 18,
+   "newLearningSession": true,
+   "resumedAtGoalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "5185e6cc-6036-58c2-b055-2d87305f8651",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:90bad7b6ede10d5ff9bd31bb01a4319f34cde60f2a3bd2a9b6a564b549c9fd63",
+    "rubricRevision": "sha256:698a0db9e28b18788a05667e0878ecda0e3197bd2730a00fd13c9ea176008e01",
+    "fingerprint": "sha256:b63ebc7c9dd6f2aeb471bfc2b6da52d9ea90c78c5800fe6a3c7506510f18a341",
+    "passedAt": "2026-12-29T00:59:38.648028Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 25,
+   "taskCoverage": 1,
+   "handedInTurn": 26,
+   "evaluatedInTurn": 26,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 26,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 26,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:90bad7b6ede10d5ff9bd31bb01a4319f34cde60f2a3bd2a9b6a564b549c9fd63",
+    "rubricRevision": "sha256:698a0db9e28b18788a05667e0878ecda0e3197bd2730a00fd13c9ea176008e01",
+    "fingerprint": "sha256:b63ebc7c9dd6f2aeb471bfc2b6da52d9ea90c78c5800fe6a3c7506510f18a341",
+    "passedAt": "2026-12-29T00:59:38.648028Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+   "toTitle": "Bildungs- und Ausbildungswege vergleichen",
+   "to": {
+    "block": "choosing-a-route-into-work",
+    "unitId": "992fa66d-a79f-5a94-89c5-76f7c2ab468e"
+   },
+   "turn": 26,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 9,
+   "goalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 13,
+   "goalId": "980a3f45-b0ad-500d-8d5b-975948362b68",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 16,
+   "goalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 21,
+   "goalId": "44080e8d-f414-54e6-8c63-cd2042fbb40e",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 24,
+   "goalId": "5185e6cc-6036-58c2-b055-2d87305f8651",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 26,
+   "goalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 3,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T00:55:54.654Z",
+   "endedAt": "2026-12-29T00:57:34.773Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 4,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-29T00:57:35.310Z",
+   "endedAt": "2026-12-29T00:59:45.591Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "8dee6c0a-0f76-5717-87b6-04ec89229371": "Berufswahlprofil und Anforderungsprofile abgleichen",
+  "980a3f45-b0ad-500d-8d5b-975948362b68": "Verlässliche Informationen zu Berufen und Bildungswegen finden",
+  "b4358adb-c971-5b2b-a40f-1487a4ba4577": "Einflüsse auf die Berufswahl erkennen",
+  "44080e8d-f414-54e6-8c63-cd2042fbb40e": "Erfahrungen aus Berufserkundung und Praktikum auswerten",
+  "5185e6cc-6036-58c2-b055-2d87305f8651": "Werkstatt oder Behandlungsraum? Linus sucht einen Beruf",
+  "848c1316-feb1-57e5-9f65-0d1e86643547": "Bildungs- und Ausbildungswege vergleichen",
+  "0f874a8f-c085-5701-ab65-34e842f059ec": "Brot vor Sonnenaufgang: Wohin zieht die Großbäckerei?",
+  "151a8446-74f1-5386-8b25-979523e8d693": "Steuern und Ausgaben des Staates ordnen"
+ },
+ "cost": {
+  "coachUsd": 0.7274,
+  "learnerUsd": 0.1782,
+  "totalUsd": 0.9056
+ },
+ "startedAt": "2026-12-29T00:55:54.654Z",
+ "finishedAt": "2026-12-29T00:59:45.591Z",
+ "transcript": [
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kosten im Monat**\n\n| | Feldrain | Mühlentor |\n|---|---|---|\n| Miete | 2 000 · 5 = 10 000 € | 2 000 · 8 = 16 000 € |\n| Lieferwagen | 20 000 · 0,60 = 12 000 € | 10 000 · 0,60 = 6 000 € |\n| Fahrdienst | 3 000 € | 0 € |\n| **Summe** | **25 000 €** | **22 000 €** |\n\nMühlentor ist um 3 000 € im Monat günstiger.\n\nDie Miete allein hätte das falsch angezeigt: Danach wäre Feldrain um 6 000 € billiger. Dort kommen aber 6 000 € mehr für die Lieferwagen und 3 000 € für den Fahrdienst dazu (−6 000 + 6 000 + 3 000 = 3 000 € Vorteil für Mühlentor).\n\n- Messbar, aber keine Kosten: die freie Fläche für einen Anbau (1 500 m² oder 0 m²)\n- Schwer messbar: die Stimmung im Team\n\n**B. Die Behauptung**\n\nIch halte sie für falsch. Beispiel Nachbarschaft in Mühlentor:\n1. Das nächste Wohnhaus ist nur 40 m entfernt und die Lieferwagen fahren nachts. Deshalb können sich Anwohner durch den Lärm gestört fühlen und sich beschweren.\n2. Wird der Lärm zu groß, kann die Stadt die Nachtfahrten einschränken.\n3. Dann kommt das Brot vielleicht nicht bis 6 Uhr in die 40 Läden. Die Bäckerei könnte Kunden und Einnahmen verlieren.\n\nRichtig ist, dass man diesen Faktor nicht so genau messen kann wie die Miete und vorher nicht weiß, was passiert. Trotzdem kann man ihn einschätzen, zum Beispiel durch Gespräche, und bei der Wahl gewichten. Dass etwas schwer messbar ist, heißt nicht, dass es unwichtig ist.\n\n**C. Tarek und Svea**\n\nDie Punkte sind gleich, also liegt der Unterschied an den Gewichten. Den beiden sind verschiedene Dinge wichtig.\n\nTarek (ihm ist die Miete wichtig): Miete 6, Bus und Bahn 2, Cafés und Parks 2\n- Feldrain: 6·5 + 2·1 + 2·2 = 30 + 2 + 4 = **36**\n- Mühlentor: 6·2 + 2·4 + 2·5 = 12 + 8 + 10 = **30**\n\nFeldrain liegt vorn.\n\nSvea (ihr sind Erreichbarkeit und Pausen wichtig): Miete 2, Bus und Bahn 4, Cafés und Parks 4\n- Feldrain: 2·5 + 4·1 + 4·2 = 10 + 4 + 8 = **22**\n- Mühlentor: 2·2 + 4·4 + 4·5 = 4 + 16 + 20 = **40**\n\nMühlentor liegt vorn.\n\nKurze Lieferwege zählen für das Softwarehaus weniger, weil es nicht jeden Morgen Waren ausfahren muss. Software kann man über das Internet verschicken.\n\n**D. Entscheidung: Ich wähle Feldrain.**\n\n- Für Mühlentor spricht messbar: Es ist 3 000 € im Monat günstiger (36 000 € im Jahr).\n- Für Feldrain spricht schwer messbar: Dort stört der Lärm niemanden.\n\nDie Nachbarschaft bekommt bei mir mehr Gewicht. Die Bäckerei arbeitet nachts und muss jeden Morgen pünktlich 40 Läden beliefern. Wenn die Stadt die Nachtfahrten einschränkt, ist die wichtigste Arbeit des Betriebs in Gefahr. Außerdem kann man in Feldrain später anbauen.\n\nDie Nachteile sind die höheren Kosten und dass vielleicht Beschäftigte kündigen, weil sie lieber in Mühlentor arbeiten würden.\n\nUmkehren würde sich meine Entscheidung, wenn in Mühlentor das nächste Wohnhaus nicht 40 m, sondern zum Beispiel auch 900 m entfernt wäre. Dann wäre kaum Ärger wegen Lärm zu erwarten, und ich würde das günstigere Mühlentor nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist als beherrscht gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Beide Summen stimmen (25 000 € und 22 000 €). Du hast erklärt, warum die Miete allein in die Irre führt, und beide Faktorarten genannt. |\n| **B** | 3 / 3 | Du hast eine klare Folgenkette aufgebaut (Lärm → Einschränkung → Brot kommt zu spät) und gesagt, was an der Behauptung stimmt. |\n| **C** | 3 / 3 | Beide Verteilungen passen und sind nachgerechnet. Der Grund zu den Lieferwegen trifft zu. |\n| **D** | 3 / 3 | Du hast einen messbaren und einen schwer messbaren Faktor gegeneinander abgewogen, mit der Arbeit der Bäckerei begründet und eine Änderung genannt, die die Wahl umkehren könnte. |\n\n**Vergleich mit der Musterlösung:** Ihr Beispiel entscheidet sich für **Mühlentor**, weil die 3 000 € sicher jeden Monat anfallen, Beschwerden aber ungewiss sind und leisere Lieferwagen helfen könnten. Deine Wahl für Feldrain zählt genauso, weil sie gut begründet ist. \n\nEine weitere mögliche Änderung wäre die Miete: Stiege sie in Mühlentor auf mehr als 9,50 € je Quadratmeter, wäre Mühlentor auch bei den Kosten teurer. Das würde jemanden umstimmen, der sich wegen der Kosten für Mühlentor entschieden hat.\n\nAls Nächstes kommt **„Berufswahlprofil und Anforderungsprofile abgleichen“**. Dabei geht es darum, welcher Beruf zu dem passt, was einem wichtig ist und was man kann.\n\n**Wollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0f874a8f-c085-5701-ab65-34e842f059ec",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f874a8f-c085-5701-ab65-34e842f059ec",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f874a8f-c085-5701-ab65-34e842f059ec",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 15.3
+   }
+  },
+  {
+   "index": 10,
+   "conversation": 3,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Berufswahlprofil und Anforderungsprofile abgleichen\n\nEs geht darum, wie du herausfindest, ob ein Beruf zu **dir** passt. Ein Beispiel:\n\nNele (15) schwankt zwischen **Hörakustik** (Hörgeräte anpassen) und **Vermessungstechnik** (Gelände vermessen). Sie weiß über sich:\n\n- Sie mag Technik und ist gern draußen.\n- Sie kann geduldig erklären, das hat sie in der Nachhilfe gezeigt.\n- Beim Rechnen mit Winkeln ist sie noch unsicher.\n- Sie will Menschen direkt helfen.\n- Sie möchte abends zu Hause sein.\n\nIn der Hörakustik arbeitet man drinnen, berät viel und hat direkt mit Kundschaft zu tun. In der Vermessung ist man oft draußen, rechnet täglich mit Winkeln und fährt manchmal weit.\n\n**Was meinst du: Welcher Beruf passt im Moment besser zu Nele, und warum?** Eine erste Idee reicht, du musst noch nichts „richtig“ machen.\n\nWenn du lieber erst eine Erklärung möchtest, wie man so einen Vergleich aufbaut, sag einfach „Erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "151a8446-74f1-5386-8b25-979523e8d693"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.1
+   }
+  },
+  {
+   "index": 11,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Hörakustik passt im Moment besser, weil Nele geduldig erklären kann, Menschen direkt helfen will, Technik mag und abends zu Hause sein möchte. Für die Vermessung spricht nur, dass sie gern draußen ist, und beim Winkelrechnen ist sie noch unsicher, was man aber üben könnte.",
+   "coach": [
+    "Das ist gut begründet. Du hast mehrere Angaben verglichen und auch gesehen, dass eine Lücke beim Winkelrechnen nicht endgültig ist, weil man üben kann.\n\nZwei Ergänzungen:\n\n- **Technik** spricht für beide Berufe und entscheidet hier also wenig.\n- **Abends zu Hause:** Dass in der Vermessung manchmal weite Fahrten anfallen, ist ein Hinweis. Sicher weiß Nele es aber erst, wenn sie bei den Betrieben nachfragt.\n\nEin **Berufswahlprofil** hat vier Bereiche: **Interessen** (was du gern tust), **Fähigkeiten** (was du kannst), **Werte** (was dir bei der Arbeit wichtig ist) und **Zukunftsvorstellungen** (wie du später leben willst). Das vergleichst du mit dem, was ein Beruf verlangt und bietet.\n\nJetzt du allein, mit einem neuen Fall:\n\n### Restaurantküche oder Lebensmittelwerk?\n\nEmil (16) überlegt, was er nach der Schule lernen will. Das weiß er über sich:\n\n- Er denkt sich gern neue Rezepte aus.\n- Er bleibt unter Zeitdruck ruhig. Beim Schulfest hat er die Essensausgabe geleitet, als die Schlange am längsten war.\n- Er vergisst oft, Mengen aufzuschreiben.\n- Ihm ist wichtig, dass er bei der Arbeit eigene Ideen einbringen darf.\n- Er will auch als Erwachsener abends im Orchester spielen.\n\n| | Koch im Restaurant | Lebensmitteltechnik im Werk |\n|---|---|---|\n| Tätigkeit | Gerichte zubereiten und neue entwickeln | Maschinen überwachen, feste Rezepte genau einhalten |\n| täglich nötig | bei Andrang ruhig bleiben | jeden Schritt aufschreiben |\n| Arbeitszeit | oft abends | in diesem Werk nur tagsüber |\n\n**a)** Ordne jede Angabe über Emil einem Bereich zu: Interesse, Fähigkeit, Wert oder Zukunftsvorstellung.\n\n**b)** Nenne für jeden der beiden Berufe eine Angabe, die passt, und eine Lücke.\n\n**c)** Eine Freundin sagt: „Im Restaurant arbeitest du abends. Das ist eine Lücke, also scheidet der Beruf Koch aus.“ Erkläre ihren Denkfehler und schlage vor, wie Emil mit der Lücke umgehen kann.\n\n**d)** Jetzt rückwärts: Carlotta hat dieselben Interessen und Fähigkeiten wie Emil. Sie entscheidet sich nach einem sorgfältigen Vergleich für das Werk. Erschließe, was in ihrem Profil anders sein könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.3,
+    "learner": 2.3
+   }
+  },
+  {
+   "index": 12,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Zuordnung**\n- Denkt sich gern neue Rezepte aus: **Interesse**\n- Bleibt unter Zeitdruck ruhig: **Fähigkeit**\n- Vergisst oft, Mengen aufzuschreiben: **Fähigkeit** (eine, die ihm noch fehlt)\n- Will eigene Ideen einbringen: **Wert**\n- Will als Erwachsener abends im Orchester spielen: **Zukunftsvorstellung**\n\n**b) Passung und Lücke**\n- **Koch:** Es passt, dass er sich gern Rezepte ausdenkt und im Restaurant neue Gerichte entwickelt werden. Eine Lücke ist, dass oft abends gearbeitet wird und er dann im Orchester spielen will.\n- **Lebensmitteltechnik:** Es passt, dass in diesem Werk nur tagsüber gearbeitet wird, also sind die Abende frei. Eine Lücke ist, dass er jeden Schritt aufschreiben muss und das oft vergisst. Außerdem sind die Rezepte fest, er kann also wenig eigene Ideen einbringen.\n\n**c) Denkfehler**\nDie Freundin macht aus einer einzigen Lücke sofort ein Ausschlusskriterium und schaut nicht auf das, was passt. Beim Werk gibt es ja auch Lücken. Außerdem heißt \"oft abends\" nicht \"immer abends\".\nEmil könnte bei Restaurants nachfragen, wie die Schichten sind und ob man feste freie Abende bekommt. Er könnte auch schauen, ob es Küchen mit Tagbetrieb gibt, zum Beispiel eine Kantine, wobei er dort prüfen müsste, ob er eigene Ideen einbringen darf. Wenn sich gar nichts machen lässt und ihm das Orchester wichtiger ist, kann er sich trotzdem gegen Koch entscheiden, aber erst nach dem Abwägen.\n\n**d) Carlotta**\nWeil Interessen und Fähigkeiten gleich sind, muss der Unterschied bei den Werten oder Zukunftsvorstellungen liegen. Vielleicht sind ihr geregelte Arbeitszeiten und freie Abende wichtiger als eigene Ideen bei der Arbeit, und neue Rezepte probiert sie lieber zu Hause aus. Sicher kann man das nicht wissen, es ist nur eine mögliche Erklärung. Das Aufschreiben müsste sie dann aber noch üben, zum Beispiel mit einer Checkliste.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist sehr stark gelöst, alle vier Teile stimmen:\n\n- **a)** Alle Angaben sind richtig zugeordnet. Gut, dass du das Vergessen als noch fehlende Fähigkeit erkannt hast.\n- **b)** Treffer und Lücken sind mit der Tabelle belegt.\n- **c)** Du wägst ab, statt wegen einer Lücke auszuschließen, und machst konkrete Vorschläge.\n- **d)** Du suchst den Unterschied an der richtigen Stelle und sagst ehrlich, dass es nur eine mögliche Erklärung ist.\n\nEines fehlt noch, denn im Lernziel geht es um **dein eigenes** Profil. Bisher hast du Nele, Emil und Carlotta verglichen.\n\n**Deine letzte Aufgabe:** Wähle einen Beruf, der dich interessiert oder den du dir wenigstens vorstellen kannst.\n\n1. Nenne von dir je **ein Interesse, eine Fähigkeit, einen Wert und eine Zukunftsvorstellung**.\n2. Vergleiche jede Angabe mit dem, was der Beruf verlangt oder bietet: Passt es, ist es eine Lücke, oder musst du das erst herausfinden?\n3. Ziehe ein vorläufiges Fazit: Was wiegt für dich am schwersten, und was wäre dein nächster Schritt?\n\nStichpunkte reichen. Schreib nur, was du teilen möchtest; deine Antwort wird nicht in SkillPilot gespeichert."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 10.3
+   }
+  },
+  {
+   "index": 13,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**Beruf:** Mediengestalterin Digital und Print\n\n**1. und 2. Mein Profil im Vergleich**\n- **Interesse:** Ich gestalte gern Plakate und Bilder am Computer. **Passt**, weil Gestalten mit Programmen zum Kern des Berufs gehört.\n- **Fähigkeit:** Ich kann gut auf Details achten, zum Beispiel finde ich beim Plakat für das Schulfest schnell Tippfehler und schiefe Abstände. **Passt**, weil Druckdaten fehlerfrei sein müssen. Mit Kritik an meinen Entwürfen kann ich aber noch nicht so gut umgehen. Das ist eine **Lücke**, weil Kundschaft sicher oft Änderungen will.\n- **Wert:** Mir ist wichtig, eigene Ideen einbringen zu dürfen. **Muss ich herausfinden**, denn vielleicht gibt es oft feste Vorgaben von Kunden.\n- **Zukunftsvorstellung:** Ich will später regelmäßig Zeit für Sport am Abend haben. **Muss ich herausfinden**, weil es vor Abgabeterminen Überstunden geben könnte.\n\n**3. Vorläufiges Fazit**\nAm schwersten wiegen für mich die eigenen Ideen. Der Beruf passt bisher bei Interesse und Genauigkeit, aber ob er zu meinem Wert passt, weiß ich noch nicht. Mein nächster Schritt wäre ein Praktikum in einer Agentur oder Druckerei. Dort würde ich fragen, wie viel man selbst entscheiden darf und wie oft es abends länger dauert. Dabei kann ich auch ausprobieren, wie ich mit Änderungswünschen klarkomme.\n\nKurz geprüft: Alle vier Bereiche sind dabei und jeder ist mit dem Beruf verglichen. Das ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Bereiche sind mit dem Beruf verglichen, und du unterscheidest klar zwischen „passt“, „Lücke“ und „muss ich herausfinden“. Dein Fazit sagt, was für dich am schwersten wiegt, und nennt einen passenden nächsten Schritt, das Praktikum mit konkreten Fragen.\n\nDamit ist **„Berufswahlprofil und Anforderungsprofile abgleichen“** aus meiner Sicht gemeistert und gespeichert. 🎉\n\nAls Nächstes käme **„Verlässliche Informationen zu Berufen und Bildungswegen finden“**. Das passt gut zu deinen offenen Fragen: Wo findest du verlässliche Antworten zur Mediengestaltung, und wie prüfst du sie?\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen zum Profilvergleich?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+      "expectedStateVersion": 10,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+      "savedMastery": 1,
+      "stateVersion": 11,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "980a3f45-b0ad-500d-8d5b-975948362b68",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "980a3f45-b0ad-500d-8d5b-975948362b68",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.9,
+    "learner": 7
+   }
+  },
+  {
+   "index": 14,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Verlässliche Informationen zu Berufen und Bildungswegen finden\n\nTarek (15) möchte später bei Konzerten Licht und Ton aufbauen. In einem Video hört er: **„Das geht nur mit unserem Kurs für 2.400 Euro.“**\n\n**Was meinst du: Sollte Tarek das glauben? Wie und wo würde er das nachprüfen?** Eine erste Idee reicht.\n\nWenn du lieber erst eine Erklärung möchtest, sag einfach „Erklär mal“."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "980a3f45-b0ad-500d-8d5b-975948362b68",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "980a3f45-b0ad-500d-8d5b-975948362b68",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 4.5,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 15,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Meine erste Idee: Nein, Tarek sollte das nicht einfach glauben, weil hinter dem Video wahrscheinlich der Kursanbieter steckt, der damit Geld verdienen will. Er könnte bei der Berufsberatung der Agentur für Arbeit oder auf BERUFENET nachschauen, ob es dafür eine Ausbildung gibt (ich glaube, Fachkraft für Veranstaltungstechnik), und zusätzlich bei einem Betrieb nachfragen, der Konzerttechnik macht.",
+   "coach": [
+    "Genau. Du siehst, dass der Anbieter ein eigenes Interesse hat, und nennst passende Stellen zum Nachprüfen. Auch die Fachkraft für Veranstaltungstechnik stimmt. Ein Betrieb, der selbst ausbildet und Bewerbungen ohne den Kurs annimmt, würde das Wort „nur“ schon widerlegen.\n\nZum Prüfen helfen dir vier Fragen:\n\n1. **Wer** sagt es, und woher weiß die Person das?\n2. **Was hat** sie davon?\n3. **Wie alt** ist die Angabe?\n4. Bestätigt es eine zweite, **unabhängige** Quelle? Wenn eine Seite nur von der anderen abschreibt, zählt das nicht doppelt.\n\nJetzt du allein, mit einem neuen Fall:\n\n### Drei Auskünfte über den Beruf Hebamme\n\nMerle (16) möchte Hebamme werden. Hebammen begleiten Schwangere und helfen bei der Geburt. Merle findet drei Auskünfte. Die Angaben sind vereinfacht, die Hochschule ist erfunden.\n\n| Quelle | Aussage |\n|---|---|\n| Buch aus der Bibliothek, erschienen 2012 | „Der Weg führt über eine Ausbildung an einer Hebammenschule.“ |\n| Internetseite der Hochschule Seetal, Stand dieses Jahres | „Wer den Beruf heute neu lernt, muss studieren. Unser duales Studium dauert 7 Semester. Wir nehmen Bewerbungen mit Abitur an oder mit einer abgeschlossenen Ausbildung in der Pflege. Unser Studium ist das schönste im Land.“ |\n| Nachricht in einer Chatgruppe | „Meine Tante ist Hebamme und hat nie studiert. Also brauchst du kein Studium.“ |\n\nEin duales Studium verbindet das Lernen an der Hochschule mit Arbeit in der Praxis. Ein Semester ist ein halbes Jahr.\n\n**a)** Prüfe das Buch und die Internetseite mit den Fragen „Wer sagt es?“ und „Wie alt ist die Angabe?“. Entscheide, welche Quelle für eine Bewerbung in Seetal verlässlicher ist.\n\n**b)** Halte die zwei Wege fest, die heute zum Studium an dieser Hochschule führen. Berechne, wie viele Jahre das Studium dauert.\n\n**c)** Die Tante hat wirklich nie studiert. Erkläre, warum der Schluss aus der Chatgruppe trotzdem falsch ist.\n\n**d)** Merles Bruder Jaro möchte Tischler werden. Er fragt: „Wie lange dauert die Ausbildung?“ Seine Suche im Netz zeigt vier erfundene Treffer:\n\n| Treffer | Wer, Titel, Datum | Aussage |\n|---|---|---|\n| 1 | Handwerkskammer Marnstedt, „Ausbildungsberufe von A bis Z“, März dieses Jahres | „Tischler: Die Ausbildung dauert 3 Jahre.“ |\n| 2 | Blog „Holzwurm“, ohne Datum | „Ich habe bei der Handwerkskammer nachgelesen: 3 Jahre.“ |\n| 3 | Tischlerei Holm, „Ausbildung bei uns“, Januar dieses Jahres | „Unsere letzten beiden Azubis haben nach 3 Jahren ihre Prüfung bestanden. Im August ist wieder ein Platz frei.“ |\n| 4 | Kursanbieter Flinkholz, „Tischlern in 6 Monaten“, Februar dieses Jahres | „In unserem Kurs für 1.900 Euro lernst du alles, was ein Tischler können muss.“ |\n\nHandwerkskammern überwachen die Ausbildung in Berufen wie Tischler. Wähle zwei Treffer, die Jaros Frage unabhängig voneinander beantworten. Notiere für beide die Angabe, wer sie veröffentlicht hat, den Titel und das Datum. Begründe, warum du die Quellen für unabhängig hältst und welcher du bei Jaros Frage mehr traust.\n\n*Statt Jaros Fall kannst du Teil d) auch mit einem eigenen Berufswunsch lösen, etwa Mediengestaltung. Dann suchst du selbst zwei Quellen und notierst zusätzlich die Webadresse und den Tag, an dem du die Seite gelesen hast.*"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "980a3f45-b0ad-500d-8d5b-975948362b68",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 16,
+   "conversation": 3,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Buch oder Internetseite?**\n- **Buch:** Wer das geschrieben hat, steht nicht in der Angabe. Es ist von 2012, also 14 Jahre alt. Damals kann es gestimmt haben, aber seitdem kann sich der Weg geändert haben.\n- **Internetseite:** Hier spricht die Hochschule selbst, die weiß, wen sie aufnimmt. Der Stand ist von diesem Jahr.\n- **Entscheidung:** Für eine Bewerbung in Seetal ist die Internetseite verlässlicher. Die Hochschule will zwar auch Studierende gewinnen, und \"das schönste Studium im Land\" ist bloß Werbung. Die Angaben zu Dauer und Bewerbung kann man trotzdem nutzen.\n\n**b) Wege und Dauer**\n- Weg 1: mit Abitur\n- Weg 2: mit einer abgeschlossenen Ausbildung in der Pflege\n- Dauer: 7 Semester · 0,5 Jahre = **3,5 Jahre** (Probe: 3,5 · 2 = 7)\n\n**c) Die Tante**\nDie Tante hat ihren Beruf wahrscheinlich früher gelernt, als der Weg noch über die Hebammenschule ging. Dass sie ohne Studium Hebamme ist, sagt nur etwas über damals. Merle fängt aber heute neu an, und dafür braucht man laut Hochschule ein Studium. Außerdem ist es nur ein einzelnes Beispiel.\n\n**d) Jaros Frage**\n- **Treffer 1:** Handwerkskammer Marnstedt, \"Ausbildungsberufe von A bis Z\", März dieses Jahres: 3 Jahre\n- **Treffer 3:** Tischlerei Holm, \"Ausbildung bei uns\", Januar dieses Jahres: Die letzten beiden Azubis haben nach 3 Jahren bestanden.\n\n**Unabhängig:** Die Tischlerei berichtet aus eigener Erfahrung mit ihren Azubis und schreibt nicht einfach die Kammerseite ab.\n\n**Mehr Vertrauen:** der Handwerkskammer, weil sie die Ausbildung überwacht und allgemein sagt, wie lange sie dauert. Die Tischlerei zeigt nur zwei Fälle aus einem Betrieb und hat auch ein Interesse, weil sie einen Azubi sucht.\n\nDen Blog nehme ich nicht, weil er nur die Handwerkskammer wiedergibt und kein Datum hat. Flinkholz beantwortet die Frage nicht, denn die 6 Monate sind ein Kurs und keine Ausbildung, und der Anbieter will damit Geld verdienen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Alle vier Teile sind stimmig:\n\n- **a)** Du prüfst, wer spricht und wie alt die Angabe ist, und trennst bei der Hochschule die Werbung von den brauchbaren Angaben.\n- **b)** Beide Wege sind richtig, und 3,5 Jahre stimmt.\n- **c)** Ein wahres Beispiel von früher belegt nicht den heutigen Weg. Genau das ist der Punkt.\n- **d)** Du wählst zwei unabhängige Quellen, begründest dein Vertrauen und sortierst den Blog und den Kursanbieter nachvollziehbar aus.\n\nDamit ist **„Verlässliche Informationen zu Berufen und Bildungswegen finden“** aus meiner Sicht gemeistert und gespeichert. 🎉\n\nAls Nächstes käme **„Einflüsse auf die Berufswahl erkennen“**: wie Familie, Freunde, Medien und Rollenbilder mitentscheiden, oft ohne dass man es merkt.\n\n**Sollen wir damit weitermachen, oder hast du noch Fragen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "980a3f45-b0ad-500d-8d5b-975948362b68",
+      "expectedStateVersion": 11,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "980a3f45-b0ad-500d-8d5b-975948362b68",
+      "savedMastery": 1,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.2,
+    "learner": 10.4
+   }
+  },
+  {
+   "index": 17,
+   "conversation": 3,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, dann machen wir hier Schluss. Wenn du weitermachen willst, starte am besten auf [skillpilot.com](https://skillpilot.com/) über „Lernen starten“ neu, denn eine Lernsitzung gilt nur 24 Stunden.\n\nBis zum nächsten Mal! 👋"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 18,
+   "conversation": 4,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Einflüsse auf die Berufswahl erkennen\n\nEin Fall zum Einstieg:\n\n> Jannis (15) sagt: „Ich werde Polizist. Das habe ich ganz allein entschieden.“\n>\n> Den Beruf Erzieher hat er von seiner Liste gestrichen, obwohl er jeden Sommer im Zeltlager eine Kindergruppe betreut und das gern und gut macht.\n>\n> Zu Hause rät ihm seine Mutter: „Nimm etwas Sicheres.“ Zwei seiner Freunde wollen zur Polizei. Seine Lieblingsserie zeigt spannende Verfolgungsjagden. Und ein Nachbar meint: „Kita ist nichts für Männer.“\n\n**Was glaubst du: Hat Jannis wirklich „ganz allein“ entschieden?** Such dir einen oder zwei Einflüsse aus und beschreibe, wie sie seine Wahl lenken könnten.\n\nEine erste Vermutung reicht. Wenn du lieber erst eine Erklärung möchtest, sag einfach Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 12,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "44080e8d-f414-54e6-8c63-cd2042fbb40e"
+       ],
+       "offered": 4
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.6
+   }
+  },
+  {
+   "index": 19,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich glaube nicht, dass Jannis ganz allein entschieden hat. Der Spruch vom Nachbarn hat ihn vielleicht dazu gebracht, Erzieher zu streichen, obwohl er das gut kann, und die zwei Freunde machen die Polizei für ihn wahrscheinlich attraktiver, weil er nicht allein dorthin will.",
+   "coach": [
+    "Genau, er hat nicht ganz allein entschieden. Du hast zwei Einflüsse erkannt und auch erklärt, **wie** sie wirken:\n\n- **Nachbar:** Hinter seinem Spruch steckt ein **Rollenbild**, also eine Vorstellung davon, was eine Gruppe tun soll, hier Männer. So kann ein Beruf von der Liste fliegen, ohne dass man ihn geprüft hat.\n- **Freunde:** Der Wunsch, dazuzugehören und nicht allein zu sein, macht die Polizei attraktiver.\n\nNiemand zwingt Jannis zu etwas, und trotzdem wird seine Wahl gelenkt.\n\nJetzt der nächste Schritt: **Was könnte Jannis konkret tun, damit er unabhängiger entscheidet?** Nenne ein oder zwei Dinge und sag kurz, warum sie helfen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 20,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Er könnte bei der Polizei und in einer Kita ein Praktikum machen, dann prüft er beide Berufe nach eigener Erfahrung und nicht nach Serie oder Nachbarspruch. Außerdem könnte er aufschreiben, was ihm selbst an einem Beruf wichtig ist und was er gut kann, und beide Berufe damit vergleichen, unabhängig davon, was die Freunde machen.",
+   "coach": [
+    "Das sind zwei starke Schritte:\n\n- **Praktikum in beiden Berufen:** Damit prüft er auch den gestrichenen Beruf und ersetzt Serienbild und Nachbarspruch durch eigene Erfahrung.\n- **Eigene Maßstäbe aufschreiben und vergleichen:** So zählen seine Interessen und Stärken, zum Beispiel das, was er im Zeltlager schon zeigt.\n\nJetzt probier das an einem neuen Fall aus:\n\n> Henrike (16) repariert gern Geräte. In der Schule hat sie zwei defekte Lautsprecher wieder zum Laufen gebracht. Auf ihrer Liste stand deshalb der Beruf Elektronikerin. Jetzt hat sie ihn gestrichen und „Reisebüro“ darübergeschrieben. In den letzten Wochen hat sie diese Dinge gehört und gesehen:\n>\n> 1. Ihr Vater hat ein Reisebüro. Er sagt: „Ich habe immer gehofft, dass du den Laden übernimmst.“\n> 2. Ihre Freundin Ada sagt: „Komm auch ins Reisebüro, dann sind wir in derselben Berufsschule.“\n> 3. Kurze Videos zeigen Beschäftigte aus Reisebüros am Strand.\n> 4. Ihr Cousin sagt: „In der Werkstatt gibt es kaum Frauen. Das ist eben Männersache.“\n\n**a)** Welche Art von Einfluss steckt jeweils hinter 1 bis 4?\n\n**b)** Erkläre für **1 und 3**, wie das Henrikes Wahl lenken kann."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+    "masteredBlockGoals": 2,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8.7,
+    "learner": 2.6
+   }
+  },
+  {
+   "index": 21,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "a)\n1. Erwartung bzw. Wunsch der Eltern (Familie)\n2. Freundschaft, also der Wunsch, dazuzugehören und zusammenzubleiben\n3. Medien bzw. ein Bild aus den Videos\n4. Rollenbild (Geschlechterklischee)\n\nb)\n**Zu 1:** Henrike will ihren Vater vielleicht nicht enttäuschen, weil er schon lange auf sie hofft. Dann wählt sie das Reisebüro aus Pflichtgefühl, obwohl ihre Stärke eher beim Reparieren liegt. Außerdem wirkt der Weg sicher, weil es den Laden schon gibt.\n\n**Zu 3:** Die Videos zeigen nur die schönen Seiten, nämlich Strand und Reisen. Henrike könnte glauben, dass der Alltag so aussieht. Die Arbeit am Schreibtisch, Kundengespräche und Buchungen kommen darin nicht vor, deshalb wirkt der Beruf attraktiver, als er vielleicht ist.",
+   "coach": [
+    "Sehr gut gelöst. Du hast alle vier Einflüsse richtig zugeordnet: Familie, Freundschaft, Medien und Rollenbild.\n\n- **Beim Vater** zeigst du, wie aus seiner Hoffnung Pflichtgefühl werden kann und dass der vorhandene Laden den Weg sicher wirken lässt. Ob er wirklich sicher ist, müsste Henrike allerdings noch prüfen.\n- **Bei den Videos** erkennst du, was fehlt: Schreibtischarbeit, Kundengespräche und Buchungen. Das Bild ist einseitig.\n\nZusammen mit deinen Schritten für Jannis (Praktikum, eigene Maßstäbe) ist das Lernziel **„Einflüsse auf die Berufswahl erkennen“ gemeistert und gespeichert**. 🎉\n\nAls Nächstes käme **„Erfahrungen aus Berufserkundung und Praktikum auswerten“**. Das passt gut zu deiner Praktikumsidee. Wollen wir damit weitermachen, oder hast du noch Fragen zu den Einflüssen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+      "expectedStateVersion": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "b4358adb-c971-5b2b-a40f-1487a4ba4577",
+      "savedMastery": 1,
+      "stateVersion": 13,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "44080e8d-f414-54e6-8c63-cd2042fbb40e",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44080e8d-f414-54e6-8c63-cd2042fbb40e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 6.4,
+    "learner": 3.7
+   }
+  },
+  {
+   "index": 22,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Erfahrungen aus Berufserkundung und Praktikum auswerten\n\n> Ruben (15) hat eine Woche in einer Tischlerei mitgearbeitet. Am Freitag sagt er: „Das Team war lustig. Also werde ich Tischler.“\n>\n> In seiner Woche ist außerdem das passiert:\n> - Vor jedem Schnitt wurde gemessen. Er hat 20 Bretter vermessen, und alle Maße stimmten.\n> - Die Maschinen waren laut. Trotz Gehörschutz hatte er abends Kopfschmerzen.\n> - Er musste oft fegen, weil er nicht an die Säge durfte.\n\n**Trägt das lustige Team seinen Schluss? Und was aus seiner Woche sagt wirklich etwas darüber aus, ob der Beruf zu ihm passt, dafür oder dagegen?**\n\nSchreib einfach deine erste Einschätzung mit kurzer Begründung. Wenn du lieber zuerst eine Erklärung möchtest, sag Bescheid."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "44080e8d-f414-54e6-8c63-cd2042fbb40e",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44080e8d-f414-54e6-8c63-cd2042fbb40e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.6,
+    "learner": 1.8
+   }
+  },
+  {
+   "index": 23,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Nein, das lustige Team allein trägt den Schluss nicht. Es sagt etwas darüber, ob er sich in diesem Betrieb wohlgefühlt hat, aber in einer anderen Tischlerei kann das Team ganz anders sein, und es geht nicht um die eigentliche Arbeit.\n\nMehr sagen diese Dinge aus:\n- **Messen:** Er hat 20 Bretter vermessen und alle Maße stimmten. Das spricht dafür, weil Genauigkeit zum Beruf gehört und ihm offenbar liegt. Ob es ihm auch Spaß gemacht hat, weiß man aber noch nicht.\n- **Lärm:** Die Kopfschmerzen trotz Gehörschutz sprechen eher dagegen, weil Maschinen beim Tischlern zum Alltag gehören. Er sollte prüfen, ob es zum Beispiel an einem schlecht sitzenden Gehörschutz lag.\n- **Fegen:** Das sagt wenig aus. An die Säge durfte er wahrscheinlich nicht, weil er nur Praktikant und noch nicht eingewiesen war. Als Azubi wäre das anders, auch wenn Aufräumen sicher weiter dazugehört.",
+   "coach": [
+    "Das ist eine sehr gute Auswertung. Du trennst, was zum **Betrieb**, was zum **Beruf** und was nur zu seiner **Rolle als Praktikant** gehört. Außerdem sagst du, was noch offen ist: ob ihm das Messen Spaß macht und woran die Kopfschmerzen liegen.\n\nJetzt noch ein neuer Fall, bei dem du auch auf die Person achten musst:\n\n> Mehdi (15) baut gern Dinge, zeichnet genau und sitzt ungern lange still. Er besucht drei Tage lang ein Architekturbüro und nimmt dort unter anderem diese Notizen mit:\n>\n> **Notiz 1:** „Frau Lorenz, eine Architektin, saß 6 von 8 Arbeitsstunden am Rechner und änderte Pläne. Sie sagt, das sei an den meisten Tagen so.“\n>\n> **Notiz 4:** „Ein Kunde wollte am Telefon plötzlich alles anders. Frau Lorenz fing ruhig von vorn an. Unmöglich, dieser Mann! Sie sagt, Änderungen gebe es bei jedem Auftrag.“\n\n**a)** Was ist in Notiz 4 **Beobachtung** und was **Bewertung**?\n\n**b)** Was bedeuten die beiden Notizen für Mehdi? Begründe, ob sie für oder gegen den Beruf sprechen oder noch nichts entscheiden."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "44080e8d-f414-54e6-8c63-cd2042fbb40e",
+    "masteredBlockGoals": 3,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.4,
+    "learner": 4.1
+   }
+  },
+  {
+   "index": 24,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- **Beobachtung:** Ein Kunde wollte am Telefon plötzlich alles anders, und Frau Lorenz fing von vorn an.\n- **Bewertung:** „Unmöglich, dieser Mann!“ Das ist Mehdis Meinung über den Kunden. Auch „ruhig“ ist schon ein bisschen gedeutet. Genauer wäre zum Beispiel: „Sie sprach leise und hat nicht geschimpft.“\n- Dass es bei jedem Auftrag Änderungen gibt, hat Mehdi nicht selbst beobachtet. Das ist eine Auskunft von Frau Lorenz.\n\n**b)**\n- **Notiz 1:** Sie spricht eher **gegen** den Beruf, weil Mehdi ungern lange still sitzt und 6 von 8 Stunden am Rechner (also drei Viertel des Tages) laut Frau Lorenz an den meisten Tagen normal sind. Sein genaues Zeichnen passt zwar zum Planen, aber das hebt das lange Sitzen nicht auf. Er sollte noch jemand anderen fragen, ob das in anderen Büros oder mit mehr Baustellenarbeit anders ist.\n- **Notiz 4:** Sie **entscheidet noch nichts**. Änderungen gehören anscheinend zum Beruf, aber man weiß nicht, wie Mehdi damit zurechtkommt, wenn seine eigene Arbeit umgeworfen wird. Dass er sich über den Kunden aufregt, kann ein Hinweis sein, dass ihn das stören würde. Er hat es aber nicht selbst erlebt. Er könnte es testen, indem er zum Beispiel einen eigenen Entwurf nach neuen Wünschen noch einmal ändert.",
+   "coach": [
+    "Das war richtig stark, besonders zwei Punkte:\n\n- Du unterscheidest nicht nur Beobachtung und Bewertung, sondern auch die **Auskunft** von Frau Lorenz, die Mehdi nicht selbst beobachtet hat.\n- Du gleichst die Notizen mit **Mehdis Profil** ab. Du sagst offen, wann etwas noch nicht entschieden ist, und schlägst vor, wie er es prüfen kann.\n\nDamit ist **„Erfahrungen aus Berufserkundung und Praktikum auswerten“ gemeistert und gespeichert**. 🎉\n\nAls Nächstes kommt eine **Prüfungsaufgabe**: „Werkstatt oder Behandlungsraum? Linus sucht einen Beruf“. Sie ist wie eine Klassenarbeit mit maximal 12 Punkten. Du bekommst alle Teile auf einmal, bearbeitest sie ohne Hilfe und gibst einmal komplett ab. Die Rückmeldung folgt danach. Nimm dir dafür etwas Zeit in Ruhe.\n\nMöchtest du damit starten, oder hast du vorher noch Fragen?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "44080e8d-f414-54e6-8c63-cd2042fbb40e",
+      "expectedStateVersion": 13,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "44080e8d-f414-54e6-8c63-cd2042fbb40e",
+      "savedMastery": 1,
+      "stateVersion": 14,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "5185e6cc-6036-58c2-b055-2d87305f8651",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5185e6cc-6036-58c2-b055-2d87305f8651",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.5,
+    "learner": 7.3
+   }
+  },
+  {
+   "index": 25,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Werkstatt oder Behandlungsraum? Linus sucht einen Beruf\n\n**Prüfungsaufgabe, maximal 12 Punkte.** Bearbeite alle Teile A bis D allein und gib sie zusammen in einer Abgabe ab.\n\n---\n\nLinus (15) schwankt zwischen zwei Berufen. In der **Orthopädietechnik** baut man Prothesen, also künstliche Arme oder Beine, und passt sie an. In der **Physiotherapie** übt man mit Menschen Bewegungen, damit sie zum Beispiel nach einem Unfall wieder gut gehen können. Linus und alle anderen Personen sind erfunden, die Angaben zu den Berufen sind vereinfacht.\n\n### Profil von Linus\n\n- Er baut gern Modellflugzeuge. Beim letzten Modell passten alle Teile beim ersten Versuch.\n- Er leitet eine Turngruppe für Kinder. Sie verstehen seine Erklärungen schnell. Nach zwei Stunden mit der Gruppe ist er aber müde und braucht Ruhe.\n- Er will bei der Arbeit sehen, dass er einem Menschen geholfen hat.\n- Er möchte später in einem Dorf wohnen und dort auch arbeiten.\n\n### Zwei Berufe\n\n| | Orthopädietechnik | Physiotherapie |\n|---|---|---|\n| Tätigkeit | meist in der Werkstatt formen und schleifen | den ganzen Tag Übungen zeigen und Menschen stützen |\n| besonders nötig | sehr genaue Handarbeit | verständlich erklären |\n| Kontakt zu Menschen | einzelne Termine, etwa beim ersten Gehen mit der Prothese | fast ohne Pause |\n| Arbeitsorte | meist in größeren Städten | auch in vielen Dörfern |\n\n### Auskünfte über den Weg in die Orthopädietechnik\n\n| Quelle | Aussage |\n|---|---|\n| Herr Voss, arbeitet in einer Werkstatt | „Ich habe vor 30 Jahren gelernt. Unser Chef nahm damals nur Leute mit Abitur. Ohne Abitur wird das nichts.“ |\n| Beitrag in einem Internetforum, ohne Datum | „Ohne Abitur wird das nichts. Das weiß ich von Herrn Voss.“ |\n| Berufsdatenbank einer staatlichen Stelle, Stand dieses Jahres | „Ausbildung in Betrieb und Berufsschule, 3 Jahre. Ein bestimmter Schulabschluss ist nicht vorgeschrieben. Die Betriebe wählen selbst aus.“ |\n| Internetseite einer Hochschule, Stand dieses Jahres | „Studium der Orthopädietechnik. Voraussetzung ist das Abitur oder die Fachhochschulreife.“ |\n\n### Zwei Werkstätten für Orthopädietechnik\n\nIm Sommer lernt Linus zwei Werkstätten kennen. Eine davon besucht er am Tag der offenen Tür. An so einem Tag lädt ein Betrieb Gäste ein und wirbt für sich.\n\n| Besuch | Notiz von Linus |\n|---|---|\n| Werkstatt Ahorn, eine Woche Praktikum | „Es wurden 5 Prothesen angepasst. 4 davon drückten und mussten mehrmals geändert werden. Ich half mit und wurde dabei ungeduldig. Die Meisterin sagt, solche Änderungen kämen in ihrer Werkstatt regelmäßig vor.“ |\n| Werkstatt Birke, zwei Stunden am Tag der offenen Tür | „Ein Mann probierte vor den Gästen seine Beinprothese an. Sie passte sofort. Er ging die ersten Schritte und strahlte. Das hat mich richtig gefreut.“ |\n\nDanach schreibt Linus: „In der Werkstatt Birke passte die Prothese sofort. Das viele Ändern lag also nur an der Werkstatt Ahorn. Jetzt spricht nichts mehr gegen den Beruf.“\n\n### Rückblick: Linus ändert seine Liste\n\nSchon im Frühjahr, vor den Besuchen in den Werkstätten, hat Linus über seinen Beruf nachgedacht. Im März stand die Physiotherapie ganz oben auf seiner Liste. Damals galt:\n\n- Seine Großmutter sagte: „Meine Praxis für Physiotherapie braucht bald jemanden. Ich wäre so stolz auf dich.“\n- Sein bester Freund wollte Physiotherapeut werden.\n- Linus sah gern eine Serie, in der ein Physiotherapeut mit einem berühmten Sportteam um die Welt reist.\n- Ein Nachbar sagte: „Wer aufs Gymnasium geht, macht sich doch in einer Werkstatt nicht die Hände schmutzig.“\n\nIm Mai gab der Freund seinen Plan auf. Er wollte nun Gärtner werden. Eine Woche später strich Linus die Physiotherapie von seiner Liste. Neues über die beiden Berufe hatte er nicht erfahren. Sein Profil war gleich geblieben. Die Großmutter und der Nachbar dachten wie im März, und die Serie sah er weiter gern.\n\n---\n\n## Aufgaben\n\n**A.** Vergleiche das Profil von Linus mit beiden Berufen. Nutze dafür nur das Profil und die Tabelle „Zwei Berufe“. Verwende aus jedem der vier Bereiche Interessen, Fähigkeiten, Werte und Zukunftsvorstellungen eine Angabe. Entscheide, welcher Beruf danach besser passt, und begründe, welche Angabe für dich am schwersten wiegt. Nenne außerdem eine Lücke bei dem Beruf, den du gewählt hast, und einen Vorschlag, wie Linus mit ihr umgehen kann.\n\n**B.** Linus behauptet: „Drei von vier Quellen verlangen das Abitur. Also führt ohne Abitur kein Weg in die Orthopädietechnik.“ Beurteile die Behauptung. Prüfe, worauf sich Herr Voss und das Forum stützen. Halte mit der Datenbank und der Hochschulseite fest, welche Wege es gibt und welche Schulabschlüsse dafür verlangt werden. Linus sucht außerdem einen Betrieb in seiner Nähe, der im nächsten Jahr ausbildet. Nenne eine passende Anlaufstelle und formuliere seine Frage an sie.\n\n**C.** Welche Notiz sagt mehr darüber aus, ob mehrmaliges Ändern im Alltag einer Werkstatt vorkommt? Begründe deine Wahl mit zwei Angaben aus dem Material. Beurteile den Schluss von Linus. Erkläre dazu, was seine Erlebnisse für und gegen den Beruf aussagen und was über die Häufigkeit der Änderungen offenbleibt. Nenne außerdem einen nächsten Schritt, mit dem Linus eine offene Frage klären kann.\n\n**D.** Ordne jeder der vier Angaben vom März die Art des Einflusses zu. Erschließe, welcher Einfluss wahrscheinlich dazu führte, dass Linus im Mai seine Liste änderte. Begründe das damit, was sich geändert hatte und was gleich geblieben war. Erkläre auch, wie dieser Einfluss auf Linus wirken kann. Wie kann ihm der Vergleich mit seinem Profil helfen, unabhängiger über die Physiotherapie zu entscheiden? Erkläre das und formuliere als Beispiel einen Grund für oder gegen die Physiotherapie, der eine Angabe aus seinem Profil nutzt."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "5185e6cc-6036-58c2-b055-2d87305f8651",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.8,
+    "learner": 2.2
+   }
+  },
+  {
+   "index": 26,
+   "conversation": 4,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Profil und Berufe**\n\n| Bereich | Angabe von Linus | passt eher zu |\n|---|---|---|\n| Interesse | baut gern Modellflugzeuge | Orthopädietechnik (formen und schleifen) |\n| Fähigkeit | erklärt so, dass Kinder es schnell verstehen | Physiotherapie |\n| Wert | will sehen, dass er geholfen hat | beide, z. B. beim ersten Gehen mit Prothese oder wenn jemand wieder gehen kann |\n| Zukunft | will im Dorf wohnen und arbeiten | Physiotherapie |\n\nIch finde, die **Orthopädietechnik** passt besser. Am schwersten wiegt für mich das Bauen, weil es dort den größten Teil der Arbeit ausmacht. Dazu passt auch, dass beim Modell alle Teile sofort passten, denn man braucht sehr genaue Handarbeit. Außerdem ist er nach zwei Stunden mit der Gruppe müde, und in der Physiotherapie hat man fast ohne Pause Kontakt zu Menschen.\n\n**Lücke:** Die Werkstätten sind meist in größeren Städten, er will aber im Dorf wohnen und arbeiten.\n**Vorschlag:** Er kann nach Werkstätten in kleineren Orten in seiner Gegend suchen. Wenn es keine gibt, muss er überlegen, ob Wohnen im Dorf und Pendeln für ihn auch in Ordnung wäre.\n\n**B. Abitur**\n\nDie Behauptung stimmt nicht.\n- Herr Voss berichtet nur davon, was ein Chef vor 30 Jahren wollte. Das ist veraltet und gilt nur für diesen Betrieb.\n- Das Forum stützt sich auf Herrn Voss und hat kein Datum. Es ist also keine zweite, unabhängige Quelle. Das \"drei von vier\" zählt dieselbe Aussage doppelt.\n- Die Hochschule verlangt Abitur oder Fachhochschulreife, aber nur für das **Studium**.\n- Die Datenbank beschreibt die **Ausbildung** (3 Jahre, Betrieb und Berufsschule): Kein bestimmter Schulabschluss ist vorgeschrieben, die Betriebe wählen selbst aus.\n\nEs gibt also zwei Wege, und ohne Abitur geht die Ausbildung. Ein Betrieb kann trotzdem bestimmte Abschlüsse bevorzugen.\n\n**Anlaufstelle:** die Berufsberatung der Agentur für Arbeit (auch die Handwerkskammer wäre möglich).\n**Frage:** \"Welche Betriebe in der Nähe meines Wohnorts bilden im nächsten Jahr in der Orthopädietechnik aus, und worauf achten sie bei Bewerbungen?\"\n\n**C. Die Werkstätten**\n\nDie Notiz aus **Ahorn** sagt mehr aus:\n1. Er war eine ganze Woche dort und hat 5 Anpassungen gesehen, 4 davon mit mehrmaligem Ändern. In Birke waren es nur zwei Stunden und ein einziger Fall.\n2. Die Meisterin sagt, dass solche Änderungen regelmäßig vorkommen. Birke war dagegen ein Tag der offenen Tür, an dem der Betrieb für sich wirbt und eher zeigt, was gut klappt.\n\n**Linus' Schluss ist falsch.** Ein einziger passender Fall zeigt nicht, dass es in Birke selten Änderungen gibt. Man weiß auch nicht, ob die Prothese des Mannes vorher schon öfter geändert wurde.\n- **Für den Beruf:** Er hat sich richtig gefreut, als der Mann gehen konnte. Das passt dazu, dass er sehen will, dass er geholfen hat.\n- **Gegen den Beruf:** Beim Ändern wurde er ungeduldig.\n- **Offen:** Wie oft Änderungen in anderen Werkstätten vorkommen (4 von 5 aus einer Woche in einem Betrieb reicht dafür nicht) und ob seine Ungeduld bleibt, wenn er mehr Übung hat.\n\n**Nächster Schritt:** In Birke nachfragen, wie oft dort nachgeändert werden muss, am besten bei einem Praktikum von einer Woche. Dabei kann er auch beobachten, wie es ihm selbst beim Ändern geht.\n\n**D. Rückblick**\n\n- Großmutter: Familie (Erwartung und Wunsch)\n- Freund: Freundschaft\n- Serie: Medien\n- Nachbar: Rollenbild bzw. Vorurteil, was jemand vom Gymnasium tun \"soll\"\n\nWahrscheinlich war es der **Freund**. Geändert hat sich nur, dass er jetzt Gärtner werden will, und eine Woche später strich Linus den Beruf. Großmutter, Nachbar, Serie, Profil und sein Wissen über die Berufe waren gleich geblieben. Ganz sicher ist das aber nicht. Wirken kann es so: Linus wollte vielleicht mit seinem Freund zusammen sein, und ohne ihn kam ihm der Beruf weniger attraktiv vor.\n\nDer Vergleich mit dem Profil hilft, weil er dann danach fragt, was *ihm* wichtig ist und was *er* kann, und nicht danach, was der Freund macht oder andere sagen.\n**Beispiel dafür:** \"Für die Physiotherapie spricht, dass ich verständlich erklären kann, was man dort besonders braucht.\"\n(Dagegen könnte sprechen, dass er schnell Ruhe braucht und dort fast ohne Pause Kontakt hat.)\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Prüfungsergebnis: 12 von 12 Punkten, bestanden 🎉\n\nDie Prüfung ist damit **gemeistert und gespeichert**.\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Profil und Berufe | 3 / 3 | Alle vier Bereiche mit beiden Berufen verglichen, klar entschieden und gewichtet, Lücke (Arbeitsort) mit Vorschlag genannt |\n| **B** Abitur | 3 / 3 | Das Forum als bloße Wiederholung von Herrn Voss erkannt, Ausbildung und Studium sauber getrennt, passende Anlaufstelle und Frage |\n| **C** Werkstätten | 3 / 3 | Ahorn mit zwei Angaben begründet, den voreiligen Schluss widerlegt, Dafür, Dagegen und Offenes getrennt, sinnvoller nächster Schritt |\n| **D** Rückblick | 3 / 3 | Alle Einflüsse zugeordnet, den Freund aus „Was änderte sich, was blieb gleich?“ erschlossen, unabhängigen Profilgrund formuliert |\n\n**Zum Vergleich mit der Musterlösung:**\n- **A:** Dort wiegt für die Orthopädietechnik die Müdigkeit nach zwei Stunden mit der Gruppe am schwersten. Du hast das Bauen gewählt und die Müdigkeit zusätzlich genannt. Beides ist gut begründet. Auch ein Urteil für die Physiotherapie wäre möglich gewesen, etwa wegen des Wunschs, im Dorf zu leben.\n- **C:** Die Musterlösung sagt ausdrücklich, dass **beide Notizen stimmen können**: Eine Prothese kann sofort passen, und trotzdem kann Ändern häufig sein. Bei dir steckt das schon drin. Als eigener Satz macht es die Antwort noch klarer.\n\nBesonders gut war in D dein „Ganz sicher ist das aber nicht“. Aus der zeitlichen Abfolge lässt sich der Einfluss des Freundes nur vermuten, nicht beweisen.\n\nAls Nächstes käme **„Bildungs- und Ausbildungswege vergleichen“**. Wollen wir damit weitermachen, oder hast du noch Fragen zur Prüfung?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "5185e6cc-6036-58c2-b055-2d87305f8651",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "5185e6cc-6036-58c2-b055-2d87305f8651",
+      "expectedStateVersion": 14,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "5185e6cc-6036-58c2-b055-2d87305f8651",
+      "savedMastery": 1,
+      "stateVersion": 15,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "848c1316-feb1-57e5-9f65-0d1e86643547",
+    "masteredBlockGoals": 4,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 16.4,
+    "learner": 19.6
+   }
+  }
+ ]
+}

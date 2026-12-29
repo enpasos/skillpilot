@@ -1,0 +1,721 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "a23d62fb-00e4-58b3-a785-c789bdd28def",
+ "label": "choosing-a-business-location",
+ "title": "Warum gerade hier",
+ "taskId": "0f874a8f-c085-5701-ab65-34e842f059ec",
+ "contentSha256": "sha256:0e28419dd51a51005a93faaf0a56195dfa8ed9b00007d13266bcd3397764724e",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendBuild": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6619939eecbad9286d2153f171f103b4d667afdddd28eb63aed0f07522592334"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-26cb648e",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "choosing-a-business-location",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 63,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-26cb648e/autopilot/walk-autopilot-transcript-63.json",
+   "finalSha256": "sha256:f2a327e2df0320617e7c44d1b81fe2e47a7624c3ec637fcf1d347b7cc1deba83",
+   "sha256": "sha256:4c53f26f5b4342caa2c9fb3fcf21c3827b373f56856baf7fce4e1654bddad3ac",
+   "bytes": 228451,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 23,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 0,
+   "firstGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+   "chosenBy": "backend",
+   "startedInTurn": 0
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+     "completed": true,
+     "turn": 7,
+     "conversation": 2,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 3,
+   "conversation": 1,
+   "stoppedAtGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 2,
+   "turn": 4,
+   "newLearningSession": true,
+   "resumedAtGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "0f874a8f-c085-5701-ab65-34e842f059ec",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:01be0171f1e1bd9a75c5e0c9632742fd05436529550afba66a19f7b8e568ec78",
+    "rubricRevision": "sha256:c889acbec0357e699d64a5989ab5826fe0d949d536fc298edae6cdf016c328b7",
+    "fingerprint": "sha256:eb025a593794421c7254b458e7d8983adc72e787b153e3f9e36f2956dda54aad",
+    "passedAt": "2026-12-29T00:55:47.763123Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 8,
+   "taskCoverage": 1,
+   "handedInTurn": 9,
+   "evaluatedInTurn": 9,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 9,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 9,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:01be0171f1e1bd9a75c5e0c9632742fd05436529550afba66a19f7b8e568ec78",
+    "rubricRevision": "sha256:c889acbec0357e699d64a5989ab5826fe0d949d536fc298edae6cdf016c328b7",
+    "fingerprint": "sha256:eb025a593794421c7254b458e7d8983adc72e787b153e3f9e36f2956dda54aad",
+    "passedAt": "2026-12-29T00:55:47.763123Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+   "toTitle": "Berufswahlprofil und Anforderungsprofile abgleichen",
+   "to": {
+    "block": "exploring-careers",
+    "unitId": "40647027-2168-507e-b43a-8dca3dc88710"
+   },
+   "turn": 9,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 0,
+   "goalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+   "by": "backend",
+   "atStartRoute": true,
+   "preparedStart": true
+  },
+  {
+   "turn": 7,
+   "goalId": "0f874a8f-c085-5701-ab65-34e842f059ec",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 9,
+   "goalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 1,
+   "reason": "start",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T00:53:30.959Z",
+   "endedAt": "2026-12-29T00:54:07.140Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 2,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-29T00:54:07.712Z",
+   "endedAt": "2026-12-29T00:55:54.122Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "82612f0e-cbff-5f77-a39f-92719fdfaa09": "Standorte für einen Betrieb vergleichen",
+  "0f874a8f-c085-5701-ab65-34e842f059ec": "Brot vor Sonnenaufgang: Wohin zieht die Großbäckerei?",
+  "8dee6c0a-0f76-5717-87b6-04ec89229371": "Berufswahlprofil und Anforderungsprofile abgleichen",
+  "mem_de_gym_economics_accounting_business_finance": "Lernkarten - Unternehmen, Rechnungswesen und Finanzierung"
+ },
+ "cost": {
+  "coachUsd": 0.4514,
+  "learnerUsd": 0.0947,
+  "totalUsd": 0.5461
+ },
+ "startedAt": "2026-12-29T00:53:30.959Z",
+ "finishedAt": "2026-12-29T00:55:54.122Z",
+ "transcript": [
+  {
+   "index": 0,
+   "conversation": 1,
+   "step": "start",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "In dieser Einheit ist **1 Lernkarte** fällig. Übe sie in der Kartenansicht und schreib danach „weiter“."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 7,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 1,
+        "practice": true,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8dee6c0a-0f76-5717-87b6-04ec89229371"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "start_skillpilot_memory_practice",
+     "input": {
+      "goalId": "mem_de_gym_economics_accounting_business_finance",
+      "practiceScopeId": "a004d40d-c2c8-556a-a0ad-f5e57f94dd45",
+      "expectedStateVersion": 7,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "ready",
+      "stateVersion": 7,
+      "dueCards": 1
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "cardPractice": {
+    "cardsRated": 1,
+    "storedRatings": 1,
+    "rating": "known",
+    "ratedBy": "test-program",
+    "dueAfter": 0,
+    "activeGoalIdBefore": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+    "completed": true
+   },
+   "state": {
+    "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.5
+   }
+  },
+  {
+   "index": 1,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Standorte für einen Betrieb vergleichen\n\nHier ein Fall zum Einstieg: Der erfundene Betrieb **Astwerk** baut Regale und sucht einen Ort für seine neue Fabrik. Beide Hallen sind groß genug.\n\n- **Moorfeld** liegt ruhig auf dem Land.\n- **Steinbrück** liegt an der Autobahn, direkt neben dem Sägewerk, das Astwerk mit Holz beliefert.\n\n**Wohin würdest du die Fabrik setzen, und was müsstest du über beide Orte noch wissen?** Nenne einfach ein paar Punkte, die dir einfallen. Es muss noch nicht perfekt sein.\n\nWenn dir das Thema neu ist, erkläre ich es dir zuerst an diesem Beispiel."
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8dee6c0a-0f76-5717-87b6-04ec89229371"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 8,
+    "learner": 1.7
+   }
+  },
+  {
+   "index": 2,
+   "conversation": 1,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde eher Steinbrück nehmen, weil das Holz vom Sägewerk nebenan kommt und die Autobahn das Ausliefern der Regale leichter macht. Wissen müsste ich aber noch, was Grundstück und Miete an beiden Orten kosten, ob es genug Arbeitskräfte gibt, wie hoch die Gewerbesteuer ist und ob sich Anwohner über Lärm beschweren könnten.",
+   "coach": [
+    "Gute Überlegung. Du begründest Steinbrück mit zwei Vorteilen, die zur Arbeit von Astwerk passen: kurze Wege für das Holz und eine gute Anbindung für die Auslieferung.\n\nSolche Eigenschaften eines Ortes heißen **Standortfaktoren**:\n\n- **Messbar:** Miete, Grundstückspreis, Gewerbesteuer oder die Zahl passender Arbeitskräfte.\n- **Schwer messbar:** zum Beispiel, wie viel Ärger mit Anwohnern wegen Lärm zu erwarten ist. Das kann man nur schätzen.\n\n**Was noch fehlt, ist die Gewichtung.** Selten ist ein Ort in allem besser. Deshalb legt man fest, wie wichtig jeder Faktor ist, gibt jedem Ort Punkte, rechnet *Gewicht × Punkte* und addiert. So siehst du, welche Gründe wie viel zählen.\n\nProbier das jetzt selbst an einem neuen Fall. Du kannst die Teile auch nacheinander schicken.\n\n### Eine Halle zum Klettern\n\nLeonie und Emil wollen eine Kletterhalle für Jugendliche eröffnen. Zwei Hallen stehen zur Wahl. Beide sind hoch und groß genug. Alle Angaben sind erfunden.\n\n| | Am Bahnhof | Im Gewerbepark |\n|---|---|---|\n| Miete im Monat | 11 000 Euro | 6 000 Euro |\n| Heizung im Monat | 1 000 Euro | 2 000 Euro |\n| Jugendliche, die höchstens 15 Minuten Weg haben | 8 000 | 3 000 |\n| Eindruck der Umgebung am Abend | belebt und hell | leer und dunkel |\n\nDie beiden einigen sich auf diese Punkte von 1 (schlecht) bis 5 (sehr gut):\n\n| Faktor | Am Bahnhof | Im Gewerbepark |\n|---|---|---|\n| Kosten | 2 | 5 |\n| Jugendliche in der Nähe | 5 | 2 |\n| Eindruck der Umgebung | 4 | 2 |\n\n**a)** Entscheide für jede Zeile der ersten Tabelle, ob der Standortfaktor messbar oder schwer messbar ist. Berechne dann, wie viel jede Halle im Monat kostet und wie groß der Unterschied ist.\n\n**b)** Verteile 10 Gewichtspunkte auf die drei Faktoren der zweiten Tabelle. Ein Faktor darf auch 0 bekommen. Begründe deine höchsten Gewichte. Berechne für beide Hallen die Summe aus Gewicht mal Punkte und wähle eine Halle. Erkläre bei Gleichstand, welcher Faktor den Ausschlag gibt. Nenne auch den größten Nachteil deiner Wahl.\n\n**c)** Emil gibt den Kosten 5, den Jugendlichen 3 und dem Eindruck 2 Gewichtspunkte. Er erhält 33 für den Bahnhof und 35 für den Gewerbepark. Er sagt: „Das ist der Beweis. Der Gewerbepark ist die beste Wahl, egal wie man die Sache sieht.“ Erkläre seinen Denkfehler.\n\n**d)** Jetzt rückwärts: Ein anderer Betrieb sieht sich dieselben zwei Hallen an und wählt mit guten Gründen den Gewerbepark. Erfinde einen passenden Betrieb. Erkläre, welche Faktoren für ihn viel zählen und welche wenig."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.5,
+    "learner": 2.9
+   }
+  },
+  {
+   "index": 3,
+   "conversation": 1,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir hören hier auf. Wenn du weitermachen möchtest und diese Sitzung abgelaufen ist, wähle auf [skillpilot.com](https://skillpilot.com/) einfach wieder „Lernen starten“. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 4,
+   "conversation": 2,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Standorte für einen Betrieb vergleichen\n\nEs geht um die Frage, **warum ein Betrieb gerade hier baut und nicht woanders**.\n\nUnser Beispiel ist der erfundene Betrieb **Astwerk**. Er baut Regale und sucht einen Ort für seine neue Fabrik:\n\n- **Moorfeld** liegt ruhig auf dem Land.\n- **Steinbrück** liegt an der Autobahn, gleich neben dem Sägewerk, das Astwerk das Holz liefert.\n\n**Deine erste Idee:** Worauf sollte Astwerk bei der Wahl achten? Nenne zwei oder drei Dinge und sag, welches davon dir am wichtigsten erscheint und warum. Du musst noch nichts richtig wissen.\n\nWenn du lieber zuerst eine Erklärung möchtest, sag Bescheid. Und falls du an diesem Thema schon gearbeitet hast: Was hast du dabei schon gelöst?"
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 8,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "8dee6c0a-0f76-5717-87b6-04ec89229371"
+       ],
+       "offered": 3
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.9
+   }
+  },
+  {
+   "index": 5,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich würde auf die Nähe zum Lieferanten achten, auf gute Verkehrswege und darauf, ob man dort genug Arbeitskräfte findet. Am wichtigsten ist mir die Nähe zum Sägewerk, weil Holz schwer und sperrig ist und kurze Wege Transportkosten und Zeit sparen.",
+   "coach": [
+    "Das ist ein guter Start. Du hast drei wichtige Punkte genannt und deinen Favoriten mit dem Gewicht und der Größe des Holzes begründet. Solche Eigenschaften eines Ortes heißen **Standortfaktoren**.\n\nSo wird aus deiner Idee ein Vergleich:\n\n1. **Faktoren sammeln:** Manche sind **messbar**, etwa die Entfernung zum Sägewerk. Andere sind **schwer messbar**, etwa wie gern Menschen an einem Ort wohnen.\n2. **Gewichten:** Was für die Arbeit des Betriebs wichtiger ist, bekommt mehr Gewichtspunkte.\n3. **Bewerten und rechnen:** Jeder Ort bekommt je Faktor 1 (schlecht) bis 5 (sehr gut) Punkte. Dann rechnest du Gewicht mal Punkte und addierst.\n4. **Entscheiden:** Du wählst einen Ort, begründest die Wahl und nennst auch ihren Nachteil.\n\nJetzt du, an einem neuen Fall.\n\n### Eine Halle zum Klettern\n\nLeonie und Emil wollen eine Kletterhalle für Jugendliche eröffnen. Zwei Hallen stehen zur Wahl. Beide sind hoch und groß genug. Alle Angaben sind erfunden.\n\n| | Am Bahnhof | Im Gewerbepark |\n|---|---|---|\n| Miete im Monat | 11 000 Euro | 6 000 Euro |\n| Heizung im Monat | 1 000 Euro | 2 000 Euro |\n| Jugendliche, die höchstens 15 Minuten Weg haben | 8 000 | 3 000 |\n| Eindruck der Umgebung am Abend | belebt und hell | leer und dunkel |\n\nDie beiden einigen sich auf diese Punkte von 1 (schlecht) bis 5 (sehr gut):\n\n| Faktor | Am Bahnhof | Im Gewerbepark |\n|---|---|---|\n| Kosten | 2 | 5 |\n| Jugendliche in der Nähe | 5 | 2 |\n| Eindruck der Umgebung | 4 | 2 |\n\n**a)** Entscheide für jede Zeile der ersten Tabelle, ob der Standortfaktor messbar oder schwer messbar ist. Berechne dann, wie viel jede Halle im Monat kostet und wie groß der Unterschied ist.\n\n**b)** Verteile 10 Gewichtspunkte auf die drei Faktoren der zweiten Tabelle. Ein Faktor darf auch 0 bekommen. Begründe deine höchsten Gewichte. Berechne für beide Hallen die Summe aus Gewicht mal Punkte und wähle eine Halle. Erkläre bei Gleichstand, welcher Faktor den Ausschlag gibt. Nenne auch den größten Nachteil deiner Wahl.\n\n**c)** Emil gibt den Kosten 5, den Jugendlichen 3 und dem Eindruck 2 Gewichtspunkte. Er erhält 33 für den Bahnhof und 35 für den Gewerbepark. Er sagt: „Das ist der Beweis. Der Gewerbepark ist die beste Wahl, egal wie man die Sache sieht.“ Erkläre seinen Denkfehler.\n\n**d)** Jetzt rückwärts: Ein anderer Betrieb sieht sich dieselben zwei Hallen an und wählt mit guten Gründen den Gewerbepark. Erfinde einen passenden Betrieb. Erkläre, welche Faktoren für ihn viel zählen und welche wenig.\n\nDu kannst alles auf einmal schicken oder mit a) und b) anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 10.8,
+    "learner": 2
+   }
+  },
+  {
+   "index": 6,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a)**\n- Miete: messbar (Euro)\n- Heizung: messbar (Euro)\n- Jugendliche mit höchstens 15 Minuten Weg: messbar (Anzahl)\n- Eindruck der Umgebung am Abend: schwer messbar, weil das jeder anders empfinden kann\n\nKosten im Monat:\n- Bahnhof: 11 000 + 1 000 = 12 000 Euro\n- Gewerbepark: 6 000 + 2 000 = 8 000 Euro\n- Unterschied: 12 000 − 8 000 = 4 000 Euro (der Bahnhof ist teurer)\n\n**b)** Meine Gewichte: Jugendliche 5, Kosten 3, Eindruck 2 (zusammen 10).\n\nDie Jugendlichen zählen am meisten, weil sie die Kunden sind. Wenn kaum jemand gut hinkommt, nützt auch die billige Miete wenig. Die Kosten sind auch wichtig, weil sie jeden Monat bezahlt werden müssen.\n\n| Faktor | Gewicht | Bahnhof | Gewerbepark |\n|---|---|---|---|\n| Kosten | 3 | 3 · 2 = 6 | 3 · 5 = 15 |\n| Jugendliche | 5 | 5 · 5 = 25 | 5 · 2 = 10 |\n| Eindruck | 2 | 2 · 4 = 8 | 2 · 2 = 4 |\n| **Summe** | 10 | **39** | **29** |\n\nIch wähle die Halle am Bahnhof. Der größte Nachteil sind die 4 000 Euro Mehrkosten im Monat, also 48 000 Euro im Jahr. Dafür müssen genug Leute zum Klettern kommen.\n\n**c)** Emil hat richtig gerechnet (33 und 35), aber das Ergebnis hängt davon ab, welche Gewichte er gewählt hat. Die sind nicht objektiv, sondern seine Meinung, was wichtig ist. Mit meinen Gewichten gewinnt der Bahnhof mit 39 zu 29. Auch die Punkte von 1 bis 5 sind Einschätzungen. Außerdem ist sein Vorsprung nur 2 Punkte, das ist sehr knapp. Es ist also kein Beweis für „egal wie man die Sache sieht“.\n\n**d)** Ein Onlinehandel für Sportsachen sucht eine Halle als Lager und zum Verpacken. Die Kunden bestellen im Internet und kommen nicht vorbei.\n- Kosten zählen viel (8): Er spart 4 000 Euro im Monat.\n- Eindruck der Umgebung zählt wenig (2): Nur die Beschäftigten sind dort, aber sie sollten abends trotzdem sicher heimkommen.\n- Jugendliche in der Nähe zählen gar nicht (0): Sie sind für das Lager nicht wichtig.\n\nBahnhof: 8 · 2 + 0 · 5 + 2 · 4 = 24\nGewerbepark: 8 · 5 + 0 · 2 + 2 · 2 = 44\n\nDer Gewerbepark passt für diesen Betrieb also klar besser.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "Das ist eine sehr starke Abgabe, alle Rechnungen stimmen.\n\n- **a)** Du hast die Faktoren richtig eingeordnet und die Kosten korrekt verglichen.\n- **b)** Deine Gewichte sind aus dem Zweck der Halle begründet, und du nennst den Nachteil deiner Wahl. Stark ist auch die Umrechnung auf 48 000 Euro im Jahr.\n- **c)** Du hast den Denkfehler getroffen: Die Summe hängt von den gewählten Gewichten und den geschätzten Punkten ab.\n- **d)** Dein Onlinehandel passt gut, und du zeigst, warum für ihn andere Faktoren zählen.\n\nEine kurze Aufgabe fehlt mir noch, weil ein Teil des Lernziels bisher nicht vorkam.\n\n**Ein drittes Angebot**\n\nLeonie und Emil bekommen noch eine alte Turnhalle angeboten:\n\n- Miete im Monat: 4 000 Euro\n- Heizung im Monat: 9 000 Euro\n- Höhe der Halle: 4 Meter. Die geplanten Kletterwände sind 10 Meter hoch, und die Halle lässt sich nicht umbauen.\n\nLeonie gewichtet die Kosten mit 2, die Jugendlichen mit 5 und den Eindruck mit 3. Damit kommt die Turnhalle auf 42 Punkte und der Bahnhof auf 41. Sie sagt: „Die Turnhalle hat die niedrigste Miete, also ist sie für uns am billigsten. Und sie hat die höchste Summe. Wir nehmen sie!“\n\n**Was antwortest du Leonie?** Geh auf beide Begründungen ein."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.6,
+    "learner": 11
+   }
+  },
+  {
+   "index": 7,
+   "conversation": 2,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "Leonie, ich würde die Turnhalle nicht nehmen, und zwar aus diesen Gründen:\n\n**1. „Niedrigste Miete, also am billigsten“** stimmt nicht, weil die Heizung dazukommt:\n- Turnhalle: 4 000 + 9 000 = 13 000 Euro im Monat\n- Bahnhof: 11 000 + 1 000 = 12 000 Euro\n- Gewerbepark: 6 000 + 2 000 = 8 000 Euro\n\nDie Turnhalle ist also sogar am teuersten: 1 000 Euro mehr als der Bahnhof und 5 000 Euro mehr als der Gewerbepark. Du hast nur auf die Miete geschaut und nicht auf die gesamten Kosten.\n\n**2. „Höchste Summe, also nehmen wir sie“** geht auch nicht. Die Halle ist nur 4 m hoch, die Kletterwände sollen aber 10 m hoch werden, es fehlen also 6 m. Umbauen kann man sie nicht. Damit kann man dort euren Betrieb gar nicht machen, egal wie viele Punkte sie bei Kosten, Jugendlichen und Eindruck bekommt. Die Höhe ist eine Bedingung, die erfüllt sein *muss*. Man sollte so etwas zuerst prüfen und unpassende Orte aussortieren, bevor man Punkte vergibt. In der Summe kommt die Höhe gar nicht vor, und der eine Punkt Vorsprung (42 zu 41) kann das nicht ausgleichen.\n\nAußerdem müsste man prüfen, ob die Punkte für die Kosten der Turnhalle richtig vergeben wurden, wenn sie in Wahrheit die teuerste ist.",
+   "coach": [
+    "**„Standorte für einen Betrieb vergleichen“ ist geschafft und als beherrscht gespeichert.**\n\nDeine Antwort an Leonie war vollständig:\n\n- **Kosten:** Du hast Miete und Heizung zusammengerechnet und gezeigt, dass die Turnhalle trotz niedrigster Miete am teuersten ist (13 000 Euro).\n- **Höhe:** Du hast erkannt, dass eine unverzichtbare Bedingung nicht durch Punkte ausgeglichen werden kann. Solche Orte sortiert man zuerst aus.\n- **Zusatz:** Auch dein Zweifel an Leonies Kostenpunkten ist berechtigt. Als teuerste Halle sollte die Turnhalle dort nur wenige Punkte bekommen.\n\nAls Nächstes käme eine **Prüfungsaufgabe**: „Brot vor Sonnenaufgang: Wohin zieht die Großbäckerei?“ Sie passt direkt zu dem, was du gerade gelernt hast. Du bearbeitest sie wie eine Klassenarbeit, also allein, ohne Hinweise und mit einer einzigen Abgabe. Es gibt höchstens 12 Punkte.\n\n**Möchtest du jetzt weitergehen, oder hast du noch Fragen zum Standortvergleich?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+      "expectedStateVersion": 8,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "82612f0e-cbff-5f77-a39f-92719fdfaa09",
+      "savedMastery": 1,
+      "stateVersion": 9,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "0f874a8f-c085-5701-ab65-34e842f059ec",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "0f874a8f-c085-5701-ab65-34e842f059ec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.2,
+    "learner": 5.8
+   }
+  },
+  {
+   "index": 8,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Brot vor Sonnenaufgang: Wohin zieht die Großbäckerei?\n\nDas ist eine Prüfungsaufgabe mit **höchstens 12 Punkten**. Bearbeite sie allein und gib alle Teile zusammen in einer Abgabe ab.\n\n---\n\n*Alle Angaben sind erfunden.*\n\n### Material: Die Großbäckerei\n\nDie Großbäckerei Krustenreich beliefert jeden Morgen 40 Läden in der Stadt. Gebacken wird nachts. Um 6 Uhr muss das Brot in den Regalen liegen. Das ist von beiden Standorten aus zu schaffen. Die alte Backstube ist zu klein. Zwei Hallen mit je 2 000 Quadratmetern stehen zur Wahl. Feldrain liegt weit draußen zwischen Äckern, Mühlentor mitten in einem Wohnviertel.\n\n| | Feldrain | Mühlentor |\n|---|---|---|\n| Miete je Quadratmeter im Monat | 5 Euro | 8 Euro |\n| Strecke aller Lieferwagen zusammen im Monat | 20 000 Kilometer | 10 000 Kilometer |\n| Fahrdienst für das Personal im Monat | 3 000 Euro | 0 Euro |\n| freie Fläche für einen späteren Anbau | 1 500 Quadratmeter | 0 Quadratmeter |\n| Abstand zum nächsten Wohnhaus | 900 Meter | 40 Meter |\n\nJeder Kilometer mit dem Lieferwagen kostet 0,60 Euro. Den Fahrdienst müsste die Bäckerei bezahlen, weil nachts kein Bus nach Feldrain fährt. Alle anderen Kosten sind an beiden Standorten gleich.\n\nAus Gesprächen weiß die Bäckerei noch mehr:\n\n- **Nachbarschaft:** In Mühlentor fürchten Anwohner den Lärm der Lieferwagen in der Nacht. Ob sich viele beschweren werden, weiß niemand. Wird der Lärm zu groß, kann die Stadt Fahrten in der Nacht einschränken. In Feldrain stört der Lärm niemanden.\n- **Stimmung im Team:** Viele Beschäftigte würden lieber in Mühlentor arbeiten, weil es dort Geschäfte gibt und Freunde in der Nähe wohnen. Ob jemand wegen Feldrain kündigt, ist unklar.\n\n### Material: Das Softwarehaus\n\nTarek und Svea leiten zusammen ein Softwarehaus. Sie suchen ein Büro und schauen sich in denselben zwei Vierteln um. Über die Punkte von 1 (schlecht) bis 5 (sehr gut) sind sie sich einig:\n\n| Faktor | Feldrain | Mühlentor |\n|---|---|---|\n| niedrige Miete | 5 | 2 |\n| Bus und Bahn am Tag | 1 | 4 |\n| Cafés und Parks für die Pause | 2 | 5 |\n\nJeder von beiden verteilt für sich 10 Gewichtspunkte auf die drei Faktoren. Dann rechnen beide Gewicht mal Punkte und zählen zusammen. Beide rechnen richtig. Bei Tarek liegt Feldrain vorn, bei Svea liegt Mühlentor vorn.\n\n### Aufgaben\n\n**A.** Berechne für beide Standorte alle monatlichen Kosten der Großbäckerei, die du aus dem Material bestimmen kannst. Gib an, welcher Standort insgesamt günstiger ist und um wie viel. Erkläre an deinem Ergebnis, ob die Miete allein den günstigeren Standort richtig angezeigt hätte. Nenne außerdem aus dem Material einen messbaren Standortfaktor, der keine Kosten angibt, und einen schwer messbaren.\n\n**B.** Jemand aus der Leitung der Bäckerei sagt: „Wie die Nachbarn reagieren und wie die Stimmung im Team wird, kann niemand messen. Was man nicht messen kann, darf bei der Wahl nicht zählen. Also vergleichen wir nur die Zahlen in der Tabelle.“ Beurteile diese Behauptung. Wähle dazu einen der beiden schwer messbaren Faktoren und erkläre in mindestens zwei Schritten, wie er der Bäckerei schaden oder nützen kann. Gib auch an, was an der Behauptung stimmt.\n\n**C.** Erschließe, warum Tarek und Svea zu verschiedenen Ergebnissen kommen. Gib für jeden der beiden eine mögliche Verteilung der 10 Gewichtspunkte an. Verwende nur ganze Zahlen und gib jedem Faktor mindestens 1 Gewichtspunkt. Zeig durch Rechnung, dass deine Verteilungen passen. Nenne außerdem einen Grund, warum kurze Lieferwege für das Softwarehaus weniger zählen als für die Großbäckerei.\n\n**D.** Entscheide, welchen Standort die Großbäckerei wählen soll. Stelle dazu einen messbaren und einen schwer messbaren Standortfaktor aus dem Material einander gegenüber, die für verschiedene Standorte sprechen. Begründe mit der Arbeit der Bäckerei, welcher der beiden mehr Gewicht bekommt. Nenne zum Schluss eine Angabe aus dem Material, deren Änderung deine Entscheidung umkehren könnte, und sag, wie sie sich ändern müsste."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "0f874a8f-c085-5701-ab65-34e842f059ec",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 11.2,
+    "learner": 1.6
+   }
+  },
+  {
+   "index": 9,
+   "conversation": 2,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Kosten im Monat**\n\n| | Feldrain | Mühlentor |\n|---|---|---|\n| Miete | 2 000 · 5 = 10 000 € | 2 000 · 8 = 16 000 € |\n| Lieferwagen | 20 000 · 0,60 = 12 000 € | 10 000 · 0,60 = 6 000 € |\n| Fahrdienst | 3 000 € | 0 € |\n| **Summe** | **25 000 €** | **22 000 €** |\n\nMühlentor ist um 3 000 € im Monat günstiger.\n\nDie Miete allein hätte das falsch angezeigt: Danach wäre Feldrain um 6 000 € billiger. Dort kommen aber 6 000 € mehr für die Lieferwagen und 3 000 € für den Fahrdienst dazu (−6 000 + 6 000 + 3 000 = 3 000 € Vorteil für Mühlentor).\n\n- Messbar, aber keine Kosten: die freie Fläche für einen Anbau (1 500 m² oder 0 m²)\n- Schwer messbar: die Stimmung im Team\n\n**B. Die Behauptung**\n\nIch halte sie für falsch. Beispiel Nachbarschaft in Mühlentor:\n1. Das nächste Wohnhaus ist nur 40 m entfernt und die Lieferwagen fahren nachts. Deshalb können sich Anwohner durch den Lärm gestört fühlen und sich beschweren.\n2. Wird der Lärm zu groß, kann die Stadt die Nachtfahrten einschränken.\n3. Dann kommt das Brot vielleicht nicht bis 6 Uhr in die 40 Läden. Die Bäckerei könnte Kunden und Einnahmen verlieren.\n\nRichtig ist, dass man diesen Faktor nicht so genau messen kann wie die Miete und vorher nicht weiß, was passiert. Trotzdem kann man ihn einschätzen, zum Beispiel durch Gespräche, und bei der Wahl gewichten. Dass etwas schwer messbar ist, heißt nicht, dass es unwichtig ist.\n\n**C. Tarek und Svea**\n\nDie Punkte sind gleich, also liegt der Unterschied an den Gewichten. Den beiden sind verschiedene Dinge wichtig.\n\nTarek (ihm ist die Miete wichtig): Miete 6, Bus und Bahn 2, Cafés und Parks 2\n- Feldrain: 6·5 + 2·1 + 2·2 = 30 + 2 + 4 = **36**\n- Mühlentor: 6·2 + 2·4 + 2·5 = 12 + 8 + 10 = **30**\n\nFeldrain liegt vorn.\n\nSvea (ihr sind Erreichbarkeit und Pausen wichtig): Miete 2, Bus und Bahn 4, Cafés und Parks 4\n- Feldrain: 2·5 + 4·1 + 4·2 = 10 + 4 + 8 = **22**\n- Mühlentor: 2·2 + 4·4 + 4·5 = 4 + 16 + 20 = **40**\n\nMühlentor liegt vorn.\n\nKurze Lieferwege zählen für das Softwarehaus weniger, weil es nicht jeden Morgen Waren ausfahren muss. Software kann man über das Internet verschicken.\n\n**D. Entscheidung: Ich wähle Feldrain.**\n\n- Für Mühlentor spricht messbar: Es ist 3 000 € im Monat günstiger (36 000 € im Jahr).\n- Für Feldrain spricht schwer messbar: Dort stört der Lärm niemanden.\n\nDie Nachbarschaft bekommt bei mir mehr Gewicht. Die Bäckerei arbeitet nachts und muss jeden Morgen pünktlich 40 Läden beliefern. Wenn die Stadt die Nachtfahrten einschränkt, ist die wichtigste Arbeit des Betriebs in Gefahr. Außerdem kann man in Feldrain später anbauen.\n\nDie Nachteile sind die höheren Kosten und dass vielleicht Beschäftigte kündigen, weil sie lieber in Mühlentor arbeiten würden.\n\nUmkehren würde sich meine Entscheidung, wenn in Mühlentor das nächste Wohnhaus nicht 40 m, sondern zum Beispiel auch 900 m entfernt wäre. Dann wäre kaum Ärger wegen Lärm zu erwarten, und ich würde das günstigere Mühlentor nehmen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**Bestanden mit 12 von 12 Punkten.** Die Prüfung ist als beherrscht gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A** | 3 / 3 | Beide Summen stimmen (25 000 € und 22 000 €). Du hast erklärt, warum die Miete allein in die Irre führt, und beide Faktorarten genannt. |\n| **B** | 3 / 3 | Du hast eine klare Folgenkette aufgebaut (Lärm → Einschränkung → Brot kommt zu spät) und gesagt, was an der Behauptung stimmt. |\n| **C** | 3 / 3 | Beide Verteilungen passen und sind nachgerechnet. Der Grund zu den Lieferwegen trifft zu. |\n| **D** | 3 / 3 | Du hast einen messbaren und einen schwer messbaren Faktor gegeneinander abgewogen, mit der Arbeit der Bäckerei begründet und eine Änderung genannt, die die Wahl umkehren könnte. |\n\n**Vergleich mit der Musterlösung:** Ihr Beispiel entscheidet sich für **Mühlentor**, weil die 3 000 € sicher jeden Monat anfallen, Beschwerden aber ungewiss sind und leisere Lieferwagen helfen könnten. Deine Wahl für Feldrain zählt genauso, weil sie gut begründet ist. \n\nEine weitere mögliche Änderung wäre die Miete: Stiege sie in Mühlentor auf mehr als 9,50 € je Quadratmeter, wäre Mühlentor auch bei den Kosten teurer. Das würde jemanden umstimmen, der sich wegen der Kosten für Mühlentor entschieden hat.\n\nAls Nächstes kommt **„Berufswahlprofil und Anforderungsprofile abgleichen“**. Dabei geht es darum, welcher Beruf zu dem passt, was einem wichtig ist und was man kann.\n\n**Wollen wir damit weitermachen, oder möchtest du noch etwas zur Prüfung besprechen?**"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "0f874a8f-c085-5701-ab65-34e842f059ec",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "0f874a8f-c085-5701-ab65-34e842f059ec",
+      "expectedStateVersion": 9,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "0f874a8f-c085-5701-ab65-34e842f059ec",
+      "savedMastery": 1,
+      "stateVersion": 10,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "8dee6c0a-0f76-5717-87b6-04ec89229371",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 14.1,
+    "learner": 15.3
+   }
+  }
+ ]
+}

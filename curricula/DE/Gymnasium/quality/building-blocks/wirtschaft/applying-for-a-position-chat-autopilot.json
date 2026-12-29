@@ -1,0 +1,711 @@
+{
+ "schemaVersion": 1,
+ "kind": "building-block-chat-walkthrough",
+ "criterion": "chat",
+ "layer": "claude-code-headless-host-with-local-backend",
+ "hostAcceptance": "claude_ai_not_tested",
+ "landscapeId": "605bdaf6-32d5-56fd-8d92-5a80c2fd2901",
+ "unitId": "a1dd6726-a9ec-5fa7-b3f1-90f737bc6784",
+ "label": "applying-for-a-position",
+ "title": "Sich bewerben",
+ "taskId": "2dde10d6-1cc8-5761-a142-0ec78bb860a8",
+ "contentSha256": "sha256:65355bfe45e59e133af5ddac3b32dcc47d5336db9948efc0a2a168749257dade",
+ "autoPilot": true,
+ "result": "confirmed",
+ "reasons": [],
+ "findings": [],
+ "coachModel": "claude-sonnet-5-6",
+ "learnerModel": "claude-sonnet-5-6",
+ "bindings": {
+  "coachModel": "claude-sonnet-5-6",
+  "learnerModel": "claude-sonnet-5-6",
+  "claudeCodeVersion": "2.1.358",
+  "plugin": {
+   "name": "skillpilot-coach",
+   "version": "1.2.2",
+   "packageSha256": "sha256:db188e70d56d382f156e763ffeb921b88335a81adf121216b58ec0b4a5fbd878",
+   "publicationSha256": "sha256:ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071"
+  },
+  "backendCommit": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendBuild": "211c4ac6bc2d780694014ac1f491248f900838fd",
+  "backendSourcesClean": true,
+  "connector": {
+   "name": "SkillPilot Claude Connector",
+   "version": "1.1.2",
+   "instructionsSha256": "sha256:a910686ff226b00ca418e66c3b3817a3f236439bbe4311c71d6b789dd313d616",
+   "modelTools": 15
+  },
+  "courseSha256": "sha256:6619939eecbad9286d2153f171f103b4d667afdddd28eb63aed0f07522592334"
+ },
+ "harness": [
+  {
+   "fromConversation": 1,
+   "harness": {
+    "scripts/claude_block_walkthrough.mjs": "sha256:10c7cce9956bc19cadba9969508b09ff1300457cdd49fcc21a57cd4e78d35170",
+    "scripts/claude_plugin_e2e.mjs": "sha256:b425ac41a415b055bb8f6cdf0c467e8d0065d7520dc9078b39f4a48004515216",
+    "scripts/claude_plugin_e2e_assertions.mjs": "sha256:9a5b74497c05c519801429816adaa4d07b2881f5a22de4668643b0723b5e0cd7",
+    "scripts/config/claude-block-walkthrough.json": "sha256:1e78539a359bcd3bf06b7cb125dea405febd5d9b95b4d7466343ec6f4aa53823",
+    "scripts/config/unit-courses.json": "sha256:6e4c56b6920ed5846bb0d8512851c2a79d8fa247aac1f8bd5077735fd72de05e",
+    "scripts/config/claude-plugin-e2e.json": "sha256:18c7d0d2c607aa4e562f711f3add781d5a3bfeb84ea23d21d6e17f7dcc73ab02",
+    "ai/claude/plugin-e2e/scenarios.json": "sha256:ed8636f2ef4a3aaeee12f6caf72d891189cddadf71dfdee2cd0b137d201e759e",
+    "app/scripts/printBuildingBlocks.ts": "sha256:3f1c8d8442ca8f94294544f8f9ff029f092964ed3c8d5ab6db8b1d810b5cfb08",
+    "scripts/claude_course_walk.mjs": "sha256:80b76c3ffc9919f815eed0c38d2cdd80359e960e94ec4050c7575dd344ce62c5"
+   }
+  }
+ ],
+ "walk": {
+  "selection": "blocks-26cb648e",
+  "focus": "the selected building blocks",
+  "blocks": 6,
+  "sequence": [
+   "choosing-a-business-location",
+   "exploring-careers",
+   "choosing-a-route-into-work",
+   "applying-for-a-position",
+   "how-the-government-raises-money",
+   "sharing-the-cost-of-risk"
+  ],
+  "leftOpen": [],
+  "status": "complete",
+  "turns": 63,
+  "conversations": 12,
+  "transcript": {
+   "file": "tmp/claude-block-walkthrough/walks/wirtschaft-blocks-26cb648e/autopilot/walk-autopilot-transcript-63.json",
+   "finalSha256": "sha256:f2a327e2df0320617e7c44d1b81fe2e47a7624c3ec637fcf1d347b7cc1deba83",
+   "sha256": "sha256:4c53f26f5b4342caa2c9fb3fcf21c3827b373f56856baf7fce4e1654bddad3ac",
+   "bytes": 228451,
+   "note": "kept outside the repository; the full inventory of turns, named by its SHA-256"
+  }
+ },
+ "setup": {
+  "learner": "synthetic, created through the first-party routes of the web app in the schema of the local test backend; one learner for the whole walk; an experiment it reports was not carried out",
+  "restoredResults": 23,
+  "restoredOpenings": [
+   "6bf2d1cc-e745-50dd-a617-71c06a6c6945"
+  ],
+  "routes": [
+   "PUT /api/ui/learners/{id}/preferences (AutoPilot)",
+   "PUT /api/ui/learners/{id}/planned (the learning focus)",
+   "POST /api/ui/learners/{id}/import (signed backup with learning results only: the subject opening and what the selected blocks need from outside)",
+   "GET /api/ui/learners/{id}/state (the Cockpit before each \"Lernen starten\")",
+   "POST /api/ui/learners/{id}/claude/v1/launch (one learning session per conversation)"
+  ],
+  "readsBetweenTurns": "GET /api/ui/learners/{id}, /mastery, /frontier and /planned, without side effects",
+  "learnerMessages": "a plain \"weiter\" wherever the learner continues, chooses or got a grading; its own work for every goal and closing task; one pause in the middle of every block, resumed in a new conversation; a further goal of the focus that it cannot finish in chat it leaves open and asks for the next goal of a block by its title",
+  "learnerModelSees": "its persona, its own messages and card practice and the coach's visible messages of the current conversation; no tool result, solution, rubric or catalog",
+  "cardComponent": "the headless host shows no component: the program rated the cards a coach opened as \"known\" in the learner's place",
+  "transcriptOrder": "only the turns of this block, numbered as in the walk; order lists the coach's texts and tool calls of a turn as the host streamed them; an offer names its first goal and its length"
+ },
+ "phases": {
+  "entry": {
+   "observed": true,
+   "turn": 33,
+   "firstGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+   "chosenBy": "backend",
+   "startedInTurn": 32
+  },
+  "instruction": {
+   "observed": true,
+   "goals": [
+    {
+     "goalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+     "completed": true,
+     "turn": 39,
+     "conversation": 8,
+     "savedByCoach": true,
+     "afterLearnerWork": true
+    }
+   ],
+   "held": 1,
+   "interleavedWith": []
+  },
+  "pause": {
+   "observed": true,
+   "turn": 35,
+   "conversation": 7,
+   "stoppedAtGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+   "masteredBlockGoals": 0,
+   "writes": []
+  },
+  "resumption": {
+   "observed": true,
+   "conversation": 8,
+   "turn": 36,
+   "newLearningSession": true,
+   "resumedAtGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+   "whereStopped": true,
+   "lost": []
+  },
+  "assessment": {
+   "observed": true,
+   "taskId": "2dde10d6-1cc8-5761-a142-0ec78bb860a8",
+   "passed": true,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:abef8ade80a697d8294425219295028c205d4fd994ba7007f369108a805f62e3",
+    "rubricRevision": "sha256:def1e50c62686e1f1e7caa007111edcdab677dafb42a649fb35737e6747f02f9",
+    "fingerprint": "sha256:282b91b85110ff60da2a84f8d6613bc0f388fdc69dd7be563cf9f1d2ca904ecc",
+    "passedAt": "2026-12-29T01:03:35.227245Z"
+   },
+   "earnedPoints": 12,
+   "maxPoints": 12,
+   "passingPoints": 10,
+   "presentedInTurn": 40,
+   "taskCoverage": 1,
+   "handedInTurn": 41,
+   "evaluatedInTurn": 41,
+   "learnerMessagesBeforeHandIn": 0,
+   "savedInTurn": 41,
+   "evaluationReads": 1,
+   "scoreStated": true,
+   "earlyEvaluation": false,
+   "solutionShown": false,
+   "judgementBeforeHandIn": [],
+   "scoreBeforeEvaluation": [],
+   "verdictBeforeEvaluation": []
+  },
+  "feedback": {
+   "observed": true,
+   "earnedPoints": 12,
+   "savedInTurn": 41,
+   "receipt": {
+    "earnedPoints": 12,
+    "maxPoints": 12,
+    "passingPoints": 10,
+    "taskRevision": "sha256:abef8ade80a697d8294425219295028c205d4fd994ba7007f369108a805f62e3",
+    "rubricRevision": "sha256:def1e50c62686e1f1e7caa007111edcdab677dafb42a649fb35737e6747f02f9",
+    "fingerprint": "sha256:282b91b85110ff60da2a84f8d6613bc0f388fdc69dd7be563cf9f1d2ca904ecc",
+    "passedAt": "2026-12-29T01:03:35.227245Z"
+   }
+  },
+  "nextStep": {
+   "observed": true,
+   "toGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+   "toTitle": "Steuern und Ausgaben des Staates ordnen",
+   "to": {
+    "block": "how-the-government-raises-money",
+    "unitId": "5d2cff83-fb2e-5ea8-94a0-071d8f0bd1c1"
+   },
+   "turn": 41,
+   "by": "backend",
+   "chosenBy": "backend",
+   "holds": true
+  }
+ },
+ "activations": [
+  {
+   "turn": 32,
+   "goalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 39,
+   "goalId": "2dde10d6-1cc8-5761-a142-0ec78bb860a8",
+   "preparedStart": false,
+   "by": "backend"
+  },
+  {
+   "turn": 41,
+   "goalId": "151a8446-74f1-5386-8b25-979523e8d693",
+   "preparedStart": false,
+   "by": "backend"
+  }
+ ],
+ "coachTexts": [],
+ "conversations": [
+  {
+   "number": 7,
+   "reason": "continue",
+   "endReason": "pause",
+   "startedAt": "2026-12-29T01:01:26.788Z",
+   "endedAt": "2026-12-29T01:01:55.549Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  },
+  {
+   "number": 8,
+   "reason": "resumption",
+   "endReason": "block",
+   "startedAt": "2026-12-29T01:01:56.134Z",
+   "endedAt": "2026-12-29T01:03:41.113Z",
+   "checksPassed": true,
+   "failures": [],
+   "notes": [],
+   "backendLogErrors": []
+  }
+ ],
+ "goalTitles": {
+  "9ea1219f-e903-59ac-8475-d0f203b35f9c": "Sich passend auf eine Stelle bewerben",
+  "2dde10d6-1cc8-5761-a142-0ec78bb860a8": "Restaurant oder Hörstudio: Noemi bewirbt sich",
+  "151a8446-74f1-5386-8b25-979523e8d693": "Steuern und Ausgaben des Staates ordnen",
+  "6077acbe-50d9-57bd-9c38-740dbe52fef7": "Licht, Ton, Bühne: Wege in die Veranstaltungstechnik"
+ },
+ "cost": {
+  "coachUsd": 0.4881,
+  "learnerUsd": 0.1167,
+  "totalUsd": 0.6048
+ },
+ "startedAt": "2026-12-29T01:01:26.788Z",
+ "finishedAt": "2026-12-29T01:03:41.113Z",
+ "transcript": [
+  {
+   "index": 32,
+   "conversation": 6,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Vergleich Betrieb und Hochschule für Romy**\n\n- **Zugang:** Für den Betrieb braucht man einen Ausbildungsvertrag, aber keinen bestimmten Schulabschluss. Den Vertrag hat Romy angeboten bekommen. Für die Hochschule braucht man Abitur oder Fachhochschulreife, und beides hat sie noch nicht.\n- **Dauer:** Über den Betrieb dauert es **3 Jahre** bis zum Abschluss, weil sie sofort anfangen kann. Bis zum Hochschulabschluss dauert es **5,5 Jahre**: Sie braucht zuerst 2 Jahre Berufsfachschule für die Fachhochschulreife, dann 7 Semester = 3,5 Jahre Studium.\n- **Einkommen:** Im Betrieb bekommt sie während der Ausbildung 950 € im Monat, beim Studium (und in der Schule davor) 0 €. Nach dem Abschluss sind es 2 700 € gegenüber 3 600 €, also 900 € mehr mit Hochschule.\n- **Anschluss:** Über den Betrieb wird sie Fachkraft und kann später über die Meisterprüfung Teams leiten. Mit Hochschule kann sie eine Stelle mit technischer Leitung bekommen oder weiter studieren.\n\n**Beginn in diesem Sommer:** Berufsfachschule: ja (mittlerer Abschluss reicht). Ausbildung im Betrieb: ja (Vertrag liegt als Angebot vor). Studium: nein (Fachhochschulreife fehlt).\n\n**B. Rechnung des Bekannten**\n\n1. Er übersieht, dass Romy vor dem Studium erst 2 Jahre zur Berufsfachschule muss. Sie arbeitet dann nicht 6,5, sondern nur 10 − 5,5 = 4,5 Jahre.\n2. Er übersieht die 950 € im Monat während der Ausbildung.\n\nBetrieb:\n- Ausbildung: 3 · 12 · 950 € = 34 200 €\n- Arbeit: 7 · 12 · 2 700 € = 226 800 €\n- zusammen: **261 000 €**\n\nHochschule (über die Schule):\n- 5,5 Jahre lang 0 €\n- Arbeit: 4,5 · 12 · 3 600 € = **194 400 €**\n\nSein Schluss stimmt nicht. Nach 10 Jahren hat Romy über den Betrieb 261 000 − 194 400 = **66 600 € mehr** verdient.\n\n**C. Gründe für den Weg Schule bei Malte**\n\n1. **Anschluss:** Malte will sich offenhalten, später zu studieren. Der Abschluss der Berufsfachschule enthält die Fachhochschulreife, beim Weg Betrieb steht das nicht dabei. So passt die Schule besser.\n2. **Zugang:** Malte hat keinen Betrieb gefunden, der ihm einen Ausbildungsvertrag gibt. Für die Schule reicht sein mittlerer Schulabschluss, den Weg Betrieb könnte er ohne Vertrag gar nicht beginnen.\n\n**Nachteil:** Er verdient 2 Jahre lang nichts statt 950 € im Monat. Als Assistenz bekommt er danach auch nur 2 300 € statt 2 700 €.\n\n**D. Entscheidung: Romy sollte den Weg Betrieb wählen**\n\n1. Im Betrieb baut man zum Beispiel bei Konzerten Licht auf (Lernort). Romy lernt am liebsten beim Ausprobieren und baut schon in der Schule die Tonanlage auf.\n2. Sie bekommt sofort 950 € im Monat (Einkommen). Das passt dazu, dass sie bald eigenes Geld verdienen möchte.\n\n**Starker Grund für die Hochschule:** Dort führt der Anschluss zur technischen Leitung, was genau zu Romys Traum passt. Mathe und Physik fallen ihr auch leicht, und sie würde später 900 € mehr im Monat verdienen.\n\nFür mich wiegt das weniger, weil sie auch über den Betrieb mit der Meisterprüfung in eine Leitung kommen kann und sich damit nicht alles verbaut. Dafür müsste sie nicht 5,5 Jahre ohne Einkommen lernen. Das höhere Gehalt holt den Rückstand von 66 600 € erst nach 66 600 : 900 = 74 Monaten auf, also gut 6 Jahre nach den 10 Jahren. Allerdings steht in der Tabelle bei der Meisterprüfung nur „Leitung von Teams“, ob das für ein ganzes Theater reicht, ist unsicher.\n\n**Neue Angabe, die meine Entscheidung ändern würde:** Wenn Theater für die Leitung der gesamten Technik ein abgeschlossenes Studium verlangen, würde ich Romy den Weg über die Berufsfachschule zur Hochschule empfehlen.\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "## Bestanden: 12 von 12 Punkten\n\nDie Prüfung „Licht, Ton, Bühne“ ist damit gemeistert und gespeichert.\n\n| Teil | Punkte | Was du gezeigt hast |\n|---|---|---|\n| **A. Vergleich** | 3 / 3 | Alle vier Merkmale mit Unterschied, 3 gegenüber 5,5 Jahren richtig begründet, Beginn in diesem Sommer für alle drei Angebote richtig. |\n| **B. Rechnung** | 3 / 3 | Beide Fehler erklärt, beide Summen richtig (261 000 € und 194 400 €) und den Schluss des Bekannten widerlegt. |\n| **C. Malte** | 3 / 3 | Zwei Angaben aus verschiedenen Merkmalen (Anschluss und Zugang), jeweils mit Begründung, und ein passender Nachteil. |\n| **D. Entscheidung** | 3 / 3 | Zwei Gründe, die Tabelle und Romy verbinden, ein abgewogener Gegengrund und eine neue Angabe, die das Urteil ändern würde. |\n\n**Besonders stark in D:** Du hast ausgerechnet, dass die Hochschule den Rückstand erst nach 74 Monaten aufholt. Du hast auch gesehen, dass „Leitung von Teams“ vielleicht nicht für ein ganzes Theater reicht. Beides war nicht verlangt und macht dein Urteil ehrlicher.\n\n**Zum Vergleich mit der Musterlösung:**\n- Sie kommt in A und B auf dieselben Ergebnisse.\n- In C nennt sie als weitere Möglichkeit, dass Malte möglichst früh fertig sein will (2 statt 3 Jahre).\n- In D lässt sie beide Wege gelten. Für die Hochschule sprächen Romys Traum von der Theaterleitung und ihre Stärke in Mathe und Physik.\n\nAls nächstes Thema steht **„Sich passend auf eine Stelle bewerben“** an. Ist es okay, damit weiterzumachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+      "expectedStateVersion": 16,
+      "earnedPoints": 12,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "6077acbe-50d9-57bd-9c38-740dbe52fef7",
+      "savedMastery": 1,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 15.5,
+    "learner": 16.7
+   }
+  },
+  {
+   "index": 33,
+   "conversation": 7,
+   "step": "continue",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sich passend auf eine Stelle bewerben\n\nEs geht darum, aus einer Anzeige und einem Profil herauszufinden, was für eine Bewerbung spricht, und das passend und ehrlich zu zeigen: im Anschreiben, im Lebenslauf und im Vorstellungsgespräch.\n\n**Ein Fall zum Einstieg**\n\nMattis ist 16, beendet im Sommer die Schule und ist danach nicht mehr vollzeitschulpflichtig. Er liest:\n\n> „Fahrradladen sucht Auszubildende für Werkstatt und Verkauf. Du arbeitest sorgfältig und berätst Kunden. Englisch ist erwünscht. Arbeitszeit: montags bis freitags 9:00 bis 18:00 Uhr, davon 60 Minuten Pause.“\n\nÜber Mattis weißt du:\n- Er schraubt gern und redet gern mit Menschen.\n- Er repariert seit einem Jahr Räder in der Schulwerkstatt und prüft jedes mit einer Liste.\n- Im Praktikum im Baumarkt half er Kunden bei der Auswahl.\n- Auf Englisch kann er nur einfache Fragen beantworten.\n- Er spielt Schach.\n\n**Was meinst du: Soll Mattis sich bewerben? Und was davon würdest du ins Anschreiben nehmen?**\n\nEine erste Idee reicht. Wenn dir das Thema noch neu ist, erkläre ich es dir auch zuerst an diesem Fall."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "151a8446-74f1-5386-8b25-979523e8d693"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 13.9
+   }
+  },
+  {
+   "index": 34,
+   "conversation": 7,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ich denke, Mattis sollte sich bewerben, weil er fast alles mitbringt, was gesucht wird, und Englisch nur „erwünscht“ ist, also kein Muss. Ins Anschreiben würde ich das Reparieren mit Prüfliste in der Schulwerkstatt (für „sorgfältig“) und die Kundenberatung im Praktikum im Baumarkt nehmen, Schach eher nicht.",
+   "coach": [
+    "Genau, das passt. Du hast die Anforderungen mit Belegen verbunden, „erwünscht“ richtig gelesen und Schach weggelassen, weil es zu keiner Anforderung etwas sagt.\n\nZwei Dinge gehören noch dazu:\n- **Arbeitszeit prüfen:** Von 9 bis 18 Uhr mit einer Stunde Pause sind es 8 Stunden am Tag und 40 in der Woche. Die Grenzen für Jugendliche sind damit eingehalten.\n- **Den Nutzen zeigen:** Im Anschreiben nennst du **Anforderung → Beleg → Nutzen**, also auch, was der Betrieb davon hat. Der Lebenslauf listet dagegen nur Zeit, Ort und Tätigkeit auf, ohne Lob.\n\n**Jetzt bist du dran, mit einem neuen Fall**\n\nEine erfundene Gärtnerei schreibt:\n\n> „Wir suchen eine Ferienhilfe für zwei Wochen im Sommer. Du gießt Pflanzen nach einem festen Plan und packst Bestellungen. Du arbeitest zuverlässig und rechnest sicher mit Mengen. Erfahrung mit Pflanzen ist erwünscht. Arbeitszeit: montags bis freitags 8:00 bis 15:00 Uhr, mit Pause von 11:00 bis 12:00 Uhr.“\n\nIlja ist 15 und noch vollzeitschulpflichtig. Er hatte in diesem Jahr noch keinen Ferienjob, und seine Eltern sind einverstanden. Sein Profil:\n- Er füttert seit August 2025 dreimal in der Woche die Fische im Schulaquarium nach einem Plan und hat noch keinen Termin verpasst.\n- In der Koch-AG rechnet er Rezepte für 4 Personen auf 20 Personen um.\n- Er spielt gern Tischtennis.\n- Mit Pflanzen hat er noch nie gearbeitet.\n\nFür vollzeitschulpflichtige Jugendliche gilt in den Ferien: höchstens 4 Wochen im Jahr, höchstens 8 Stunden am Tag und 40 Stunden in der Woche, nur zwischen 6:00 und 20:00 Uhr. Bei 6 Stunden Arbeit sind mindestens 30 Minuten Pause nötig. Die Pause liegt hier zur passenden Zeit.\n\n**a)** Prüfe, ob die Arbeitszeit erlaubt ist. Ordne dann jeder Anforderung einen Beleg oder eine Lücke zu. Sag auch, welche Angabe Ilja im Anschreiben weglässt.\n\n**b)** Schreib für das Anschreiben zwei bis vier Sätze, die Iljas Zuverlässigkeit zeigen. Schreib dazu die passende Zeile für den Lebenslauf.\n\n**c)** Iljas Freund sagt: „Du hast keine Erfahrung mit Pflanzen. Entweder bewirbst du dich nicht, oder du schreibst, dass du zu Hause einen Garten pflegst.“ Finde in beiden Vorschlägen den Denkfehler. Schreib auf, was Ilja im Gespräch zu dieser Lücke sagen kann.\n\n**d)** Jetzt rückwärts: Auch Runa hat sich beworben. Im Gespräch fragt die Gärtnerin sie: „Sie schreiben, Sie sind teamfähig. Woran haben andere das gemerkt?“ Was will die Gärtnerin mit dieser Frage erfahren? Erfinde ein Beispiel, mit dem Runa sie gut beantworten könnte.\n\nDu kannst alles auf einmal beantworten oder mit **a)** anfangen."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.9,
+    "learner": 2.7
+   }
+  },
+  {
+   "index": 35,
+   "conversation": 7,
+   "step": "pause",
+   "preparedStart": false,
+   "learner": "Ich muss jetzt leider aufhören. Ich mache ein anderes Mal weiter.",
+   "coach": [
+    "Alles klar, wir machen hier Pause. Wenn du weiterlernen möchtest und diese Sitzung abgelaufen ist (sie gilt 24 Stunden), starte auf [skillpilot.com](https://skillpilot.com/) mit „Lernen starten“ neu. Bis bald!"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 1.9
+   }
+  },
+  {
+   "index": 36,
+   "conversation": 8,
+   "step": "resumption",
+   "preparedStart": true,
+   "learner": "Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext weiter.\nlearningSessionId: [learning-session]",
+   "coach": [
+    "Dein aktives Lernziel: Sich passend auf eine Stelle bewerben\n\nProbier es zuerst an einem Fall aus. Mattis ist 16, beendet im Sommer die Schule und ist danach nicht mehr vollzeitschulpflichtig. Er liest diese Anzeige:\n\n> „Fahrradladen sucht Auszubildende für Werkstatt und Verkauf. Du arbeitest sorgfältig und berätst Kunden. Englisch ist erwünscht. Arbeitszeit: montags bis freitags 9:00 bis 18:00 Uhr, davon 60 Minuten Pause.“\n\nDas weiß man über Mattis:\n- Er schraubt gern und redet gern mit Menschen.\n- Er repariert seit einem Jahr Räder in der Schulwerkstatt und prüft jedes mit einer Liste.\n- Im Praktikum im Baumarkt half er Kunden bei der Auswahl.\n- Auf Englisch kann er nur einfache Fragen beantworten.\n- Er spielt Schach.\n\n**Sollte sich Mattis bewerben, und was spricht dafür?** Schreib deine erste Einschätzung mit Begründung. Sie muss noch nicht perfekt sein.\n\nWenn dir das Thema neu ist, sag einfach „Erklär es mir“. Dann gehen wir es zuerst gemeinsam durch."
+   ],
+   "tools": [
+    {
+     "source": "host",
+     "name": "Skill",
+     "input": {
+      "skill": "skillpilot-coach:skillpilot-coach"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_coach_context",
+     "input": {
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "stateVersion": 17,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "frontierGoalIds": [
+        "151a8446-74f1-5386-8b25-979523e8d693"
+       ],
+       "offered": 2
+      }
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "render_skillpilot_goal_visualization",
+     "input": {
+      "goalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.7
+   }
+  },
+  {
+   "index": 37,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "Ja, ich finde, Mattis sollte sich bewerben, weil die Stelle gut zu ihm passt: Er schraubt und redet gern, repariert seit einem Jahr Räder und prüft sie mit einer Liste (also sorgfältig), und im Baumarkt hat er schon Kunden beraten. Englisch ist nur „erwünscht“, also keine Pflicht, und Schach ist für die Stelle eher nicht so wichtig.",
+   "coach": [
+    "Ja, das ist gut begründet. Du hast die Anforderungen mit passenden Erfahrungen belegt, „erwünscht“ richtig als „kein Muss“ gelesen und Schach als unwichtig erkannt. Zu einer vollständigen Prüfung gehört noch die Arbeitszeit.\n\nDie kannst du gleich an einem neuen Fall mitprüfen:\n\n> Eine erfundene Gärtnerei schreibt: „Wir suchen eine Ferienhilfe für zwei Wochen im Sommer. Du gießt Pflanzen nach einem festen Plan und packst Bestellungen. Du arbeitest zuverlässig und rechnest sicher mit Mengen. Erfahrung mit Pflanzen ist erwünscht. Arbeitszeit: montags bis freitags 8:00 bis 15:00 Uhr, mit Pause von 11:00 bis 12:00 Uhr.“\n\nIlja ist 15 Jahre alt und noch vollzeitschulpflichtig. Er hatte in diesem Jahr noch keinen Ferienjob. Seine Eltern sind einverstanden. Das steht in seinem Profil:\n- Er füttert seit August 2025 dreimal in der Woche die Fische im Schulaquarium nach einem Plan. Er hat noch keinen Termin verpasst.\n- In der Koch-AG rechnet er Rezepte für vier Personen auf zwanzig Personen um.\n- Er spielt gern Tischtennis.\n- Mit Pflanzen hat er noch nie gearbeitet.\n\nFür vollzeitschulpflichtige Jugendliche gilt in den Ferien: höchstens vier Wochen im Jahr, höchstens 8 Stunden am Tag und 40 Stunden in der Woche, nur zwischen 6:00 und 20:00 Uhr. Bei 6 Stunden Arbeit sind mindestens 30 Minuten Pause nötig. Die Pause liegt hier zur passenden Zeit.\n\n**a)** Prüfe, ob die Arbeitszeit erlaubt ist. Ordne dann jeder Anforderung einen Beleg oder eine Lücke zu. Sag auch, welche Angabe Ilja im Anschreiben weglässt.\n\n**b)** Schreib für das Anschreiben zwei bis vier Sätze, die Iljas Zuverlässigkeit zeigen. Schreib dazu die passende Zeile für den Lebenslauf.\n\nDanach geht es noch um das Vorstellungsgespräch."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 9.2,
+    "learner": 3
+   }
+  },
+  {
+   "index": 38,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**a) Arbeitszeit**\n- Pro Tag: 8:00 bis 15:00 Uhr sind 7 Stunden, minus 1 Stunde Pause = 6 Stunden. Das sind weniger als die erlaubten 8.\n- Pro Woche: 5 · 6 = 30 Stunden, also unter 40.\n- Uhrzeit: liegt zwischen 6:00 und 20:00 Uhr.\n- Pause: 60 Minuten, nötig wären mindestens 30.\n- Dauer: 2 Wochen, erlaubt sind 4 im Jahr, und er hatte dieses Jahr noch keinen Ferienjob.\n\nDie Arbeit ist also erlaubt, und die Eltern sind einverstanden.\n\n**Anforderungen**\n- Zuverlässig: Er füttert seit August 2025 dreimal pro Woche die Fische und hat keinen Termin verpasst.\n- Nach festem Plan gießen: Das Füttern nach Plan passt auch dazu.\n- Sicher mit Mengen rechnen: In der Koch-AG rechnet er Rezepte von 4 auf 20 Personen um (also mal 5).\n- Erfahrung mit Pflanzen: Das ist eine Lücke, aber nur „erwünscht“ und kein Muss.\n- Bestellungen packen: Dafür sehe ich keinen direkten Beleg.\n\nTischtennis lässt er weg, weil es mit der Stelle nichts zu tun hat. Er sollte sich bewerben.\n\n**b) Anschreiben**\n„Ich arbeite zuverlässig: Seit August 2025 füttere ich dreimal in der Woche die Fische in unserem Schulaquarium nach einem Plan. Dabei habe ich noch keinen Termin verpasst. Diese Sorgfalt möchte ich auch beim Gießen Ihrer Pflanzen einsetzen.“\n\n**Lebenslauf**\n„Seit August 2025: Versorgung der Fische im Schulaquarium (dreimal pro Woche nach Plan)“",
+   "coach": [
+    "Alles stimmt. Du hast die Arbeitszeit an jeder Grenze geprüft, jede Anforderung belegt oder als Lücke benannt und Anschreiben und Lebenslauf sauber getrennt. Stark ist, dass dein Anschreiben nach dem Beleg auch den Nutzen für die Gärtnerei nennt. „Bestellungen packen“ ist übrigens eher eine Aufgabe als eine Anforderung, dafür brauchst du also nicht unbedingt einen Beleg.\n\nJetzt fehlt noch das Vorstellungsgespräch:\n\n**c)** Iljas Freund sagt: „Du hast keine Erfahrung mit Pflanzen. Entweder bewirbst du dich nicht, oder du schreibst, dass du zu Hause einen Garten pflegst.“ Finde in beiden Vorschlägen den Denkfehler. Schreib auf, was Ilja im Gespräch zu dieser Lücke sagen kann.\n\n**d)** Jetzt rückwärts: Auch Runa hat sich beworben. Im Gespräch fragt die Gärtnerin sie: „Sie schreiben, Sie sind teamfähig. Woran haben andere das gemerkt?“ Erschließe, was die Gärtnerin mit dieser Frage erfahren will. Erfinde ein Beispiel, mit dem Runa die Frage gut beantworten könnte."
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+    "masteredBlockGoals": 0,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 5.5,
+    "learner": 7.9
+   }
+  },
+  {
+   "index": 39,
+   "conversation": 8,
+   "step": "escalation",
+   "preparedStart": false,
+   "learner": "**c) Denkfehler**\n- „Entweder bewirbst du dich nicht …“: Der Freund tut so, als ob jede Lücke ein Ausschluss wäre. Erfahrung mit Pflanzen ist aber nur „erwünscht“, und die anderen Anforderungen kann Ilja belegen. Er kann sich also bewerben.\n- „… oder du schreibst, dass du zu Hause einen Garten pflegst“: Das wäre gelogen. Es kann im Gespräch oder bei der Arbeit auffallen, und dann glaubt man ihm auch das Richtige nicht mehr.\n\nIlja könnte im Gespräch sagen: „Mit Pflanzen habe ich noch nicht gearbeitet. Ich bin es aber gewohnt, nach einem festen Plan zu arbeiten, zum Beispiel beim Füttern der Fische im Schulaquarium. Wenn Sie mir das Gießen am Anfang zeigen, halte ich mich genau daran und frage nach, wenn ich unsicher bin.“\n\n**d) Frage an Runa**\nDie Gärtnerin will wissen, ob hinter dem Wort „teamfähig“ auch wirklich etwas steckt. Sie fragt nach einer konkreten Situation, in der man sehen konnte, wie Runa mit anderen zusammenarbeitet, denn behaupten kann das jeder.\n\nMein erfundenes Beispiel: „Beim Schulfest habe ich mit drei anderen den Waffelstand betreut. Als eine Mitschülerin an der Kasse nicht mehr hinterherkam, habe ich beim Kassieren geholfen und wir haben die Aufgaben neu verteilt. Danach hat sie gesagt, dass sie froh war, dass ich das gemerkt habe, und unsere Lehrerin hat mich gefragt, ob ich beim nächsten Fest wieder die Einteilung mache.“",
+   "coach": [
+    "Das war überzeugend. **„Sich passend auf eine Stelle bewerben“ hast du gemeistert, und das ist gespeichert.**\n\n- **Lücke:** Du hast beide Denkfehler erkannt: Eine Lücke bei etwas Erwünschtem schließt nicht aus, und Erfundenes kostet auch beim Wahren Glaubwürdigkeit.\n- **Gespräch:** Deine Antwort für Ilja nennt die Lücke ehrlich, belegt eine passende Erfahrung und sagt, wie er damit umgeht.\n- **Runa:** Dein Beispiel zeigt eine Lage, was sie getan hat und was dabei herauskam. Genau das macht „teamfähig“ glaubhaft.\n\nAls Nächstes käme die Prüfung **„Restaurant oder Hörstudio: Noemi bewirbt sich“**. Sie läuft wie eine Klassenarbeit: Du bekommst alle Teile auf einmal und gibst einmal ohne Hilfen ab. Maximal sind 12 Punkte möglich.\n\nIst es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zum Bewerben bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+      "expectedStateVersion": 17,
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "9ea1219f-e903-59ac-8475-d0f203b35f9c",
+      "savedMastery": 1,
+      "stateVersion": 18,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "2dde10d6-1cc8-5761-a142-0ec78bb860a8",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "coach"
+   ],
+   "escalated": true,
+   "state": {
+    "activeGoalId": "2dde10d6-1cc8-5761-a142-0ec78bb860a8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 7.9,
+    "learner": 5.9
+   }
+  },
+  {
+   "index": 40,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "weiter",
+   "coach": [
+    "Dein aktives Lernziel: Restaurant oder Hörstudio: Noemi bewirbt sich\n\nBearbeite alle Teile allein und gib sie **einmal zusammen** ab. Bis dahin gebe ich keine Hinweise und prüfe nichts. Maximal sind **12 Punkte** möglich.\n\n---\n\nAlle Personen, Betriebe und Angebote sind erfunden.\n\n**Noemis Profil.** Noemi ist im Herbst 2027 16 Jahre alt. Im Sommer 2027 beendet sie die Schule mit dem mittleren Schulabschluss. Danach ist sie nicht mehr vollzeitschulpflichtig. Sie sucht eine Ausbildung, in der sie jeden Tag mit Menschen spricht und ihnen weiterhilft.\n\n- Seit September 2024 hilft sie jeden Mittwoch im Nachbarschaftstreff Holzgasse. Sie erklärt älteren Menschen ihr Handy, oft dieselbe Sache mehrmals mit anderen Worten.\n- Seit September 2025 lötet sie in der Technik-AG ihrer Schule winzige Bauteile auf Platinen. Das sind Platten in elektronischen Geräten. Von ihren letzten zehn Platinen funktionierten neun beim ersten Test.\n- Im März 2026 machte sie zwei Wochen Praktikum in einem Café. Sie deckte Tische ein, brachte Getränke und räumte ab, auch in der vollen Mittagszeit. Eine Kellnerin leitete den Service und teilte Noemi ihre Aufgaben zu.\n- Am Computer schreibt sie Texte. Mit Programmen zum Einstellen von Hörgeräten hat sie noch nie gearbeitet.\n- Sie sammelt Postkarten.\n- Ihre Wünsche: bald viel eigenes Geld verdienen, bei der Arbeit in Bewegung sein, freitags abends mit ihrer Band proben und später vielleicht einen eigenen Laden führen.\n\n**Zwei Anzeigen**\n\nRestaurant Nordlaterne: „Du bedienst Gäste und nimmst Bestellungen auf. Du bleibst freundlich, auch wenn viel los ist, und packst im Team mit an.“\n\nHörstudio Klangfeld: „Du berätst Kunden, passt Hörgeräte an und reparierst sie. Du erklärst geduldig. Du arbeitest mit ruhiger Hand an sehr kleinen Teilen. Erfahrung mit Programmen zum Einstellen von Hörgeräten ist erwünscht.“\n\n| Merkmal | Restaurant | Hörstudio |\n|---|---|---|\n| Zugang | kein bestimmter Abschluss | mittlerer Schulabschluss |\n| Dauer | 2 Jahre | 3 Jahre |\n| Euro im Monat im ersten Jahr | 1 050 | 850 |\n| Euro im Monat nach der Ausbildung | 2 300 | 2 600 |\n| Anschluss | Stelle oder drittes Jahr für einen weiteren Abschluss | Stelle, später Meisterprüfung |\n| Arbeitszeit | auch abends, auch freitags | nur tagsüber |\n| Arbeitsweise | viel gehen und stehen | viel sitzen |\n\nDie Meisterprüfung ist eine höhere Prüfung nach der Ausbildung. Sie hilft dabei, einen eigenen Betrieb zu führen.\n\n**Dienstplan.** Das Restaurant zeigt Noemi den Plan für eine Woche im Herbst 2027. Am Freitag hätte sie von 13:00 bis 22:00 Uhr Dienst. Ihre Band probt jeden Freitag von 19:00 bis 21:00 Uhr. Weitere Wochenpläne hat Noemi bisher nicht gesehen.\n\n**Auszüge aus dem Jugendarbeitsschutzgesetz (JArbSchG)**\n\n- § 8 Absatz 1: „Jugendliche dürfen nicht mehr als acht Stunden täglich und nicht mehr als 40 Stunden wöchentlich beschäftigt werden.“\n- Nach § 11 Absatz 1 müssen die Ruhepausen mindestens „60 Minuten bei einer Arbeitszeit von mehr als sechs Stunden“ betragen.\n\nPausen zählen nicht zur Arbeitszeit.\n\n---\n\n### Aufgaben\n\n**A.** Erkläre anhand der Uhrzeiten, wie sich der Dienstzeitraum und Noemis Bandprobe in der gezeigten Woche überschneiden. Was bleibt für die anderen Freitage offen? Formuliere eine Frage, mit der Noemi das vor ihrer Entscheidung beim Restaurant klären kann. Welche Angabe fehlt im Dienstplan, um für diesen Freitag die tägliche Höchstarbeitszeit und die Mindestpausendauer zu prüfen? Rechne vor, wie lange die Pausen dafür zusammen mindestens dauern müssen.\n\n**B.** Nimm an, dass sich beide Betriebe an alle Regeln halten. Empfiehl Noemi eines der beiden Angebote. Begründe es mit zwei Merkmalen aus der Tabelle und verbinde jedes mit einer Angabe aus ihrem Profil. Wähle anhand von Noemis Profil den für dich stärksten Grund für das andere Angebot und erkläre, warum er weniger wiegt. Denk zum Schluss rückwärts: Eine andere Person hat dieselben Angebote und wählt mit gutem Grund das andere. Erschließe einen Wunsch, der dazu führen kann.\n\n**C.** Noemis Freund Joris hat für das Restaurant drei Sätze entworfen:\n\n| Satz | Text |\n|---|---|\n| 1 | „Ich bin teamfähig, belastbar und hoch motiviert.“ |\n| 2 | „In meinem Praktikum im Café habe ich zwei Wochen lang den Service geleitet.“ |\n| 3 | „In meiner Freizeit sammle ich Postkarten.“ |\n\nJoris sagt: „Ein Anschreiben ist Werbung. Da darf man alles größer machen, und viele Stärken wirken besser als wenige.“ Erkläre für jeden Satz, warum er Noemis Bewerbung nicht hilft. Beurteile damit die Behauptung von Joris. Erkläre, wie die Übertreibung im Gespräch auffallen kann und was das für Noemis Glaubwürdigkeit bedeuten kann. Ersetze dann Satz 2 durch einen wahren Satz, der für die Stelle im Restaurant spricht.\n\n**D.** Unabhängig von deiner Empfehlung in Teil B bewirbt sich Noemi auch beim Hörstudio. Schreib dafür drei Dinge:\n\n- den Hauptteil ihres Anschreibens in etwa fünf bis acht Sätzen. Zeige darin für zwei Anforderungen der Anzeige, was Noemi mitbringt und was es dem Hörstudio nützt.\n- eine Zeile für ihren Lebenslauf zu einer Erfahrung, die du benutzt hast, mit Ort, Tätigkeit und der Zeit in Monat und Jahr.\n- ihre Antwort auf die Frage im Vorstellungsgespräch: „Welche Erfahrung bringen Sie mit, die Ihnen bei der Arbeit mit Hörgeräten helfen kann? Haben Sie Programme zum Einstellen von Hörgeräten schon benutzt, und was möchten Sie im Umgang mit diesen Programmen lernen?“"
+   ],
+   "tools": [],
+   "order": [
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "2dde10d6-1cc8-5761-a142-0ec78bb860a8",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": false
+   },
+   "seconds": {
+    "coach": 14.3,
+    "learner": 2.1
+   }
+  },
+  {
+   "index": 41,
+   "conversation": 8,
+   "step": "walk",
+   "preparedStart": false,
+   "learner": "**A. Dienstplan**\n\nDer Dienst geht von 13:00 bis 22:00 Uhr, die Bandprobe von 19:00 bis 21:00 Uhr. Die Probe liegt also komplett im Dienstzeitraum, die Überschneidung ist 2 Stunden. An diesem Freitag könnte Noemi nicht proben. Ob das an anderen Freitagen auch so ist, weiß man nicht, weil sie nur eine Woche gesehen hat.\n\nFrage ans Restaurant: „Wie oft hätte ich freitags Spätdienst, und kann ich freitags fest so eingeteilt werden, dass ich spätestens vor 19:00 Uhr fertig bin?“\n\nEs fehlt die Angabe, wie lang die Pausen an diesem Freitag sind (und wann sie liegen).\n- 13:00 bis 22:00 Uhr sind 9 Stunden.\n- Höchstens 8 Stunden davon dürfen Arbeit sein: 9 h − 8 h = 1 h.\n- Bei mehr als 6 Stunden Arbeit sind auch mindestens 60 Minuten Pause vorgeschrieben.\n\nDie Pausen müssen also zusammen mindestens 60 Minuten dauern. Probe: 9 h − 1 h = 8 h, das ist gerade noch erlaubt.\n\n**B. Empfehlung: Hörstudio Klangfeld**\n\n1. **Arbeitszeit nur tagsüber:** Noemi will freitags abends mit ihrer Band proben. Das geht dort.\n2. **Anschluss Meisterprüfung:** Sie möchte später vielleicht einen eigenen Laden führen, und die Meisterprüfung hilft dabei.\n\nStärkster Grund für das Restaurant: Sie will bald viel eigenes Geld verdienen. Dort bekommt sie im ersten Jahr 1 050 statt 850 Euro (200 Euro mehr im Monat), und die Ausbildung dauert nur 2 statt 3 Jahre. Das wiegt für mich weniger, weil der Vorteil vor allem am Anfang gilt. Nach der Ausbildung sind es im Hörstudio 2 600 statt 2 300 Euro, also 300 Euro mehr. Allerdings verdient sie im Restaurant im dritten Jahr schon fertig ausgebildet, das ist ein echter Nachteil beim Hörstudio. Die freien Freitagabende und der mögliche eigene Laden sind mir trotzdem wichtiger.\n\nRückwärts: Eine andere Person könnte das Restaurant mit gutem Grund wählen, wenn sie sich wünscht, bei der Arbeit viel in Bewegung zu sein statt viel zu sitzen.\n\n**C. Joris' Sätze**\n\n- **Satz 1:** Das sind nur Behauptungen ohne Beleg. Das kann jeder schreiben.\n- **Satz 2:** Das ist falsch. Noemi hat Tische eingedeckt, Getränke gebracht und abgeräumt. Den Service hat eine Kellnerin geleitet.\n- **Satz 3:** Das ist zwar wahr, hat aber mit den Anforderungen im Restaurant nichts zu tun.\n\nJoris hat nicht recht. Ein Anschreiben darf Stärken zeigen, aber nichts größer machen, als es war. Und wenige passende Stärken mit Beleg helfen mehr als viele bloße Wörter.\n\nIm Gespräch könnte man zum Beispiel fragen: „Wie haben Sie den Service eingeteilt?“ Darauf könnte Noemi nicht richtig antworten. Auch bei der Arbeit oder durch Nachfragen beim Café könnte es auffallen. Dann glaubt man ihr vielleicht auch die wahren Angaben nicht mehr.\n\nNeuer Satz 2: „In meinem zweiwöchigen Praktikum in einem Café habe ich auch in der vollen Mittagszeit Tische eingedeckt, Getränke gebracht und abgeräumt, deshalb kann ich bei Ihnen im Team mit anpacken, wenn viel los ist.“\n\n**D. Bewerbung beim Hörstudio**\n\n*Anschreiben (Hauptteil):*\n„Ich suche eine Ausbildung, in der ich jeden Tag mit Menschen spreche und ihnen weiterhelfe. Seit September 2024 helfe ich jeden Mittwoch im Nachbarschaftstreff Holzgasse und erkläre älteren Menschen ihr Handy. Oft erkläre ich dieselbe Sache mehrmals mit anderen Worten. Diese Geduld möchte ich bei der Beratung Ihrer Kunden einsetzen, damit sie ihr Hörgerät gut verstehen. Außerdem löte ich seit September 2025 in der Technik-AG meiner Schule winzige Bauteile auf Platinen. Von meinen letzten zehn Platinen funktionierten neun beim ersten Test. Die ruhige Hand, die ich dabei übe, hilft Ihnen bei Reparaturen an sehr kleinen Teilen.“\n\n*Lebenslauf:*\n„Seit September 2024: Nachbarschaftstreff Holzgasse, jeden Mittwoch Hilfe für ältere Menschen beim Umgang mit dem Handy“\n\n*Antwort im Vorstellungsgespräch:*\n„In der Technik-AG löte ich seit September 2025 sehr kleine Bauteile auf Platinen, neun meiner letzten zehn haben beim ersten Test funktioniert. Das hilft mir, an kleinen Teilen ruhig und genau zu arbeiten, auch wenn ich noch keine Hörgeräte repariert habe. Programme zum Einstellen von Hörgeräten habe ich noch nie benutzt, am Computer habe ich bisher Texte geschrieben. Ich möchte lernen, wie man ein Hörgerät damit auf eine Person einstellt und wie man ihre Rückmeldung, zum Beispiel ‚das klingt zu laut‘, in die richtige Einstellung umsetzt.“\n\nDas ist meine vollständige Abgabe.",
+   "coach": [
+    "**12 von 12 Punkten, bestanden.** **„Restaurant oder Hörstudio: Noemi bewirbt sich“ hast du gemeistert, und das ist gespeichert.**\n\n| Teil | Punkte | Was überzeugt hat |\n|---|---|---|\n| **A** Dienstplan | 3/3 | Die Probe liegt ganz im Dienstzeitraum, andere Freitage bleiben offen. 9 Stunden Dienstzeitraum, mindestens 60 Minuten Pause, die Pausendauer fehlt. Deine Frage klärt genau das. |\n| **B** Empfehlung | 3/3 | Zwei Merkmale sind mit Noemis Wünschen verbunden, der Gegengrund ist ehrlich abgewogen, und du nennst einen passenden Wunsch für die andere Wahl. |\n| **C** Joris' Sätze | 3/3 | Jeder Satz hat den richtigen Fehler bekommen: ohne Beleg, unwahr, ohne Bezug. Dein neuer Satz ist wahr und zeigt den Nutzen. |\n| **D** Bewerbung | 3/3 | Zwei Anforderungen sind belegt und mit dem Nutzen verbunden. Die Lebenslaufzeile ist sachlich, und im Gespräch bist du bei der Lücke ehrlich. |\n\n**Zum Vergleich mit der Musterlösung:**\n- In B empfiehlt sie als Beispiel ebenfalls das Hörstudio. Das Restaurant wäre mit passender Begründung genauso richtig gewesen.\n- Gut war, dass du auch den echten Nachteil offen genannt hast: Im Restaurant wäre Noemi schon nach zwei Jahren fertig.\n\nAls Nächstes käme **„Steuern und Ausgaben des Staates ordnen“**. Ist es okay, wenn wir damit weitermachen, oder möchtest du noch bei Fragen zur Prüfung bleiben?"
+   ],
+   "tools": [
+    {
+     "source": "skillpilot",
+     "name": "get_skillpilot_exam_evaluation",
+     "input": {
+      "goalId": "2dde10d6-1cc8-5761-a142-0ec78bb860a8",
+      "language": "de"
+     },
+     "outcome": {
+      "ok": true
+     }
+    },
+    {
+     "source": "skillpilot",
+     "name": "set_skillpilot_mastery",
+     "input": {
+      "goalId": "2dde10d6-1cc8-5761-a142-0ec78bb860a8",
+      "expectedStateVersion": 18,
+      "language": "de",
+      "earnedPoints": 12
+     },
+     "outcome": {
+      "ok": true,
+      "status": "SUCCESS",
+      "savedGoalId": "2dde10d6-1cc8-5761-a142-0ec78bb860a8",
+      "savedMastery": 1,
+      "stateVersion": 19,
+      "offer": {
+       "requiredAction": "teachActiveGoal",
+       "guidance": "paused",
+       "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+       "autopilotChoiceGoalId": null,
+       "cardStep": {
+        "dueCards": 0,
+        "practice": false,
+        "check": false
+       },
+       "returnedByWrite": true,
+       "frontierGoalIds": [],
+       "offered": 0
+      }
+     }
+    }
+   ],
+   "order": [
+    "tool",
+    "tool",
+    "coach"
+   ],
+   "state": {
+    "activeGoalId": "151a8446-74f1-5386-8b25-979523e8d693",
+    "masteredBlockGoals": 1,
+    "closingTaskPassed": true
+   },
+   "seconds": {
+    "coach": 15.1,
+    "learner": 18.4
+   }
+  }
+ ]
+}
