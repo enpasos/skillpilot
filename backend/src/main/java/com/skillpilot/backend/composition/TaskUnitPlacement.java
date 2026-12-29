@@ -68,7 +68,8 @@ public final class TaskUnitPlacement {
     private TaskUnitPlacement() {}
 
     /** The subjects whose course without a Land is compiled, as they stand in its section and view IDs. */
-    private static final Set<String> NATIONAL_SUBJECTS = Set.of("math", "physics", "chemistry", "biology", "economics");
+    private static final Set<String> NATIONAL_SUBJECTS = Set.of(
+            "math", "physics", "chemistry", "biology", "economics", "politics-economics");
 
     /**
      * Two collections of the national courses revisit earlier work by design: the final paper after grade 10 and in Q4
