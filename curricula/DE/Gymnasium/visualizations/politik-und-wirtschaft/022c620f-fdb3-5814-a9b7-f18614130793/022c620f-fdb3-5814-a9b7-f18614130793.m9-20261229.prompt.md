@@ -1,0 +1,47 @@
+# Lernzielvisualisierung: Wege der Beteiligung vor Ort vergleichen
+
+## SkillPilot-Ziel
+
+- SkillPilot-ID: `022c620f-fdb3-5814-a9b7-f18614130793`
+- Titel: Wege der Beteiligung vor Ort vergleichen
+- Beschreibung: Die lernende Person kann Jugendparlament, Bürgerinitiative, Bürgerbegehren und weitere örtliche Beteiligungswege anhand der geltenden Regeln danach vergleichen, wer mitwirken darf und ob und wozu der jeweilige Schritt die Gemeinde verpflichtet.
+
+## Generator
+
+- Provider: OpenAI Codex image_gen
+- Status: approved_ai
+- Quellbild: `022c620f-fdb3-5814-a9b7-f18614130793.m9-20261229.jpg`
+- Public Asset: `/assets/goal-visualizations/politik-und-wirtschaft/022c620f-fdb3-5814-a9b7-f18614130793/022c620f-fdb3-5814-a9b7-f18614130793.m9-20261229.jpg`
+
+## Prompt
+
+```text
+Male das Bild zu einem Lernziel im Fach Politik und Wirtschaft am Gymnasium. Benutze dafür dein eingebautes Bildwerkzeug (image_gen), keine selbst gezeichneten Grafiken und keinen Programmcode. Die beigefügten Bilder zeigen den Stil der vorhandenen Bilder: flache, warme Illustration mit dunklen Umrissen, Petrol, Koralle, Senfgelb und Creme, freundliche Menschen, viel Ruhe. Übernimm den Stil, aber keinen ihrer Inhalte.
+
+# Lernziel
+Wege der Beteiligung vor Ort vergleichen (Klasse 8 bis 10)
+Die lernende Person kann Jugendparlament, Bürgerinitiative, Bürgerbegehren und weitere örtliche Beteiligungswege anhand der geltenden Regeln danach vergleichen, wer mitwirken darf und ob und wozu der jeweilige Schritt die Gemeinde verpflichtet.
+Der Baustein stellt die Frage: Wie wird aus einer Idee für den Ort ein Beschluss?
+Im selben Baustein stehen weitere Lernziele mit eigenen Bildern. Zeig nicht ihren Gedanken, sondern den Gedanken des Lernziels oben:
+- Für ein Anliegen vor Ort einen Weg begründen: Die lernende Person kann für ein örtliches Anliegen Jugendlicher klären, was die Schülervertretung erreichen kann und wer in der Gemeinde entscheidet, und einen Weg zum Beschluss planen und mit den Interessen der Beteiligten, möglichen Mehrheiten im Rat und dem Haushalt begründen.
+
+# Was das Bild leisten soll
+- Es zeigt den Gedanken des Lernziels so, dass man ihn in wenigen Sekunden erkennt. Eine klare Szene oder ein klarer Vergleich in zwei oder drei Teilen, kein Wimmelbild.
+- Es ist fachlich richtig. Wer entscheidet, wer kontrolliert und wer betroffen ist, stimmt mit der Lektion überein. Pfeile zeigen die wirkliche Richtung, Mengen und Größen passen zueinander, ein Diagramm hat beschriftete Achsen und den richtigen Verlauf. Zeig nichts, was eine falsche Regel nahelegt.
+- **Es nimmt kein Urteil vorweg.** Wo Menschen über Politik streiten, stehen beide Seiten gleich groß, gleich freundlich und gleich ernst im Bild. Keine Seite sieht lächerlich, böse oder dumm aus. Kein Haken und kein Kreuz an einer strittigen Meinung.
+- Höchstens sechs kurze deutsche Beschriftungen, je ein bis drei Wörter, groß, gut lesbar und richtig geschrieben. Keine ganzen Sätze, kein Titel über dem Bild. Zahlen nur, wenn das Lernziel sie braucht, und dann richtig gerechnet.
+- Menschen verschiedenen Alters und Aussehens ohne Klischees bei Beruf, Herkunft, Religion, Geschlecht oder Armut. Niemand wirkt als Vertreter einer Gruppe herabgesetzt. Keine echten Personen, auch nicht erkennbar gezeichnet.
+- Keine echten Parteien, Parteifarben als Gegensatz, Marken, Logos, Wappen, Bundesadler und keine Symbole verbotener Organisationen. Flaggen nur, wenn das Lernziel sie braucht (zum Beispiel die Europaflagge). Erfundene Staaten bekommen schlichte erfundene Farben ohne Bezug zu einem wirklichen Staat. Eine Weltkarte zeigt keine Staatsgrenzen.
+- Krieg, Gewalt und Verfolgung bleiben ruhig und ohne Grausamkeit: keine Verletzten, keine Leichen, kein Blut, keine Waffe, die auf jemanden zeigt. Zeig stattdessen Verhandlung, Schutz, eine Karte oder einen verlassenen Ort.
+- Querformat 16:9.
+
+# So gehst du vor
+1. Überlege dir das eine Bild, das den Gedanken trägt. 2. Male es. 3. Sieh es dir genau an: Stimmt jede Beschriftung Buchstabe für Buchstabe, jeder Pfeil, jede Achse, jede Zuständigkeit? Passt es zum Lernziel? Sonst male es neu, höchstens viermal. 4. Kopiere das beste Bild als `bild.png` in das aktuelle Verzeichnis. 5. Schreib `angaben.json` in das aktuelle Verzeichnis:
+{"titel": "kurzer Bildtitel", "titelEn": "…", "beschreibung": "ein Satz, was das Bild zum Lernziel zeigt", "beschreibungEn": "…", "alternativtext": "zwei bis drei Sätze: was genau zu sehen ist, mit allen Beschriftungen in „…“", "alternativtextEn": "dasselbe in natürlichem britischem Englisch, deutsche Beschriftungen in Klammern übersetzt", "beschriftungen": ["jede Beschriftung wörtlich"], "zweifel": "was am fertigen Bild nicht ganz stimmt, sonst leer"}
+Ändere sonst keine Dateien und antworte zum Schluss mit einem Satz.
+```
+
+## Herkunft
+
+- Werkzeug: eingebautes Bildwerkzeug von Codex, danach JPEG mit Güte 92
+- Bild: `sha256:b4bec773b6229825cfd5fbab96fcfb322c7f33980d72db4b8c2038bf64308288`

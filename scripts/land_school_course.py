@@ -19,7 +19,9 @@ the block is a target.
   takes it, and a deck of the other subject comes along where one of its cards belongs to a goal of the view.
 """
 import json
+import re
 import sys
+from graphlib import CycleError, TopologicalSorter
 
 from canonical_school_course import (CATALOG, LOWER, SUBJECTS, UPPER, card_origins, catalog_path, course, course_file, deck_container,
                                      decks_together, members, ordered, read, section, target, term_names)
@@ -284,6 +286,31 @@ class LandCourses:
         return {'viewId': name, 'landscapeId': view['landscapeId'], 'scope': scope, **FIELDS, 'rootNodes': [top]}
 
 
+def joint_order(basic, advanced):
+    """The server joins both courses of a Land for a learner without a fixed one. That fails where the two views put
+    the same sections in opposite orders (CourseProfileCompositionViewMerger.java)."""
+    needs = {}
+
+    def read_node(node):
+        parent = re.sub(r'(?<=-)(gk|lk)(?=-|$)', '*', node['id'])
+        for edge in node.get('childOrder', {}).get('after', ()):
+            unit, after = (re.sub(r'(?<=-)(gk|lk)(?=-|$)', '*', edge[key]) for key in ('unit', 'after'))
+            needs.setdefault(parent, {}).setdefault(unit, set()).add(after)
+        for child in node['children']:
+            if child['kind'] == 'structure':
+                read_node(child)
+
+    for view in (basic, advanced):
+        for node in view['rootNodes']:
+            read_node(node)
+    for parent, edges in needs.items():
+        try:
+            tuple(TopologicalSorter(edges).static_order())
+        except CycleError as error:
+            raise ValueError(f"{basic['viewId']} and {advanced['viewId']} order the sections of {parent} "
+                             f'against each other: {error.args[1]}') from None
+
+
 def views(subject):
     """All views of the Länder, new ones included, as (path, view)."""
     catalog = read(catalog_path(subject))
@@ -291,12 +318,16 @@ def views(subject):
     folder, slug = GYMNASIUM / 'composition-views' / subject, SUBJECTS[subject]
     for land in sorted(courses.rows):
         for stage, middle, tracks in (('SekI', 'seki-', ('',)), ('CrossStage', '', ('GK', 'LK')), ('SekII', 'sekii-', ('GK', 'LK'))):
+            compiled = []
             for track in tracks:
                 name = f"{land.lower()}-gym-{middle}{slug}{'-' + track.lower() if track else ''}"
                 path = folder / f'{name}.view.json'
                 scope = {'schoolForm': 'Gymnasium', 'jurisdiction': land, 'stage': stage, **({'courseProfile': track} if track else {})}
                 view = read(path) if path.exists() else {'viewId': name, 'landscapeId': catalog['landscapeId'], 'scope': scope}
-                yield path, courses.compile(view)
+                compiled.append(courses.compile(view))
+                if len(compiled) == 2:
+                    joint_order(*compiled)
+                yield path, compiled[-1]
 
 
 def main(subject):

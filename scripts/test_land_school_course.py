@@ -5,7 +5,7 @@ import unittest
 from functools import cache
 
 from canonical_school_course import CATALOG, SUBJECTS, catalog_path, course_file, read, subject_of
-from land_school_course import BOTH_COURSES, LandCourses, views
+from land_school_course import BOTH_COURSES, LandCourses, joint_order, views
 
 COMPILED = [s for s in SUBJECTS if course_file(s).get('landsTakeWholeBlocks') is True]
 
@@ -53,6 +53,17 @@ class LandSchoolCourseTest(unittest.TestCase):
             self.assertEqual(read(path), view)
 
         self.each_view(check)
+
+    def test_both_courses_of_a_land_can_be_joined(self):
+        def course(track, order):
+            sections = [{'kind': 'structure', 'id': key, 'children': []} for key in order]
+            return {'viewId': f'de-xx-gym-subject-{track}', 'rootNodes': [
+                {'kind': 'structure', 'id': f'subject-sekii-{track}', 'children': sections,
+                 'childOrder': {'after': [{'unit': order[1], 'after': order[0]}]}}]}
+
+        joint_order(course('gk', ('trade', 'money')), course('lk', ('trade', 'money')))
+        with self.assertRaisesRegex(ValueError, 'against each other'):
+            joint_order(course('gk', ('trade', 'money')), course('lk', ('money', 'trade')))
 
     def test_every_official_row_with_a_goal_has_a_target(self):
         def check(source, path, view, rows):

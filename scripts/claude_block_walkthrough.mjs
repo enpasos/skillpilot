@@ -150,7 +150,7 @@ export function forCourse(config, subject, level = null) {
   const { levels = {}, learnerModel = config.learnerModel, personaAddition, researchGoalIds = [], linkedDocuments = [], experimentGoalIds = [], ...base } = entry
   assert.ok(!level || levels[level], `The course ${subject} has no view and learner for ${level}; add levels.${level} in ${WALKTHROUGH_CONFIG}`)
   const { personaAddition: levelAddition, ...own } = levels[level] ?? {}
-  const course = { ...base, ...own }
+  const course = { key: subject, ...base, ...own }
   const named = persona => {
     assert.ok(persona.includes('Lineare Algebra'), 'A persona does not name its course')
     return [persona.replaceAll('Lineare Algebra', course.subject), personaAddition, levelAddition].filter(Boolean).join(' ')
@@ -203,18 +203,49 @@ export function courseFrom(catalog, report) {
   return { landscapeId: catalog.landscapeId, courseSha256: report.courseSha256, goals, parents, rootUnitId: roots[0].id, blocks }
 }
 
-/** A goal may need goals of another subject (Physics needs Mathematics): they come from the catalogs beside the course's own. */
-export function withForeignGoals(goals, catalogFile) {
-  const complete = () => [...goals.values()].every(goal => (goal.requires ?? []).every(id => goals.has(id)))
-  const others = complete() ? [] : readdirSync(dirname(catalogFile)).filter(name => name.endsWith('.json') && name !== basename(catalogFile)).sort()
-  for (const name of others) {
-    if (complete()) break
-    for (const goal of readJson(join(dirname(catalogFile), name)).goals ?? []) if (!goals.has(goal.id)) goals.set(goal.id, goal)
+/** As in schoolBuildingBlocks.ts: only the place of a shared block belongs to the second course. */
+export function withSharedBlocks(course, other) {
+  return { ...course, blocks: course.blocks.map(block => {
+    if (!block.from) return block
+    assert.deepEqual(Object.keys(block).sort(), ['from', 'id', 'level', 'term'], `${block.id}: a shared block has only a place of its own`)
+    const owned = other(block.from).blocks.find(item => item.id === block.id)
+    assert.ok(owned && !owned.from, `${block.id}: ${block.from} does not own this block`)
+    return { ...owned, ...block }
+  }) }
+}
+
+export function readSchoolCourse(subject, repositoryRoot = root) {
+  const files = new Map()
+  const read = key => {
+    if (!files.has(key)) files.set(key, readJson(resolve(repositoryRoot, `scripts/config/canonical-course-${key}.json`)))
+    return files.get(key)
+  }
+  return withSharedBlocks(read(subject), read)
+}
+
+/** Bring in the whole catalog of each shared block and of each prerequisite, including its tasks and decks. */
+export function withForeignGoals(goals, catalogFile, sharedIds = []) {
+  const missing = () => new Set([...sharedIds, ...[...goals.values()].flatMap(goal => goal.requires ?? [])].filter(id => !goals.has(id)))
+  let needed = missing()
+  if (!needed.size) return goals
+  const others = readdirSync(dirname(catalogFile)).filter(name => name.endsWith('.json') && name !== basename(catalogFile)).sort()
+  // A prerequisite of a newly included subject may come from a catalog earlier in the alphabet.
+  while (needed.size) {
+    let found = false
+    for (const name of others) {
+      const entries = readJson(join(dirname(catalogFile), name)).goals ?? []
+      if (!entries.some(goal => needed.has(goal.id))) continue
+      for (const goal of entries) if (!goals.has(goal.id)) goals.set(goal.id, goal)
+      found = true
+      needed = missing()
+      if (!needed.size) break
+    }
+    assert.ok(found, `Missing goals in the school catalogs: ${[...needed].join(', ')}`)
   }
   return goals
 }
 
-export function readCourse(config, repositoryRoot = root) {
+export function readCourse(config, repositoryRoot = root, file) {
   const catalogFile = resolve(repositoryRoot, config.course.directory, config.course.catalog)
   const catalog = readJson(catalogFile)
   const school = Boolean(config.course.viewId)
@@ -222,13 +253,27 @@ export function readCourse(config, repositoryRoot = root) {
   const report = readBlocks(repositoryRoot, school, catalog.landscapeId).find(entry => entry.landscapeId === catalog.landscapeId)
   assert.ok(report, `The central report computes no building blocks for ${catalog.landscapeId}`)
   // A school block is a section of the learner's view, not a cluster of the catalog, and the course has no root unit.
-  if (school) return { school, landscapeId: catalog.landscapeId, courseSha256: report.courseSha256, goals: withForeignGoals(new Map(catalog.goals.map(goal => [goal.id, goal])), catalogFile), parents: new Map(), rootUnitId: null, wholeCourses: report.wholeCourses ?? [], blocks: report.buildingBlocks.map(block => ({ ...block, label: schoolLabel(block.titleEn), focusId: `composition:${config.course.viewId}:structure:${block.unitId}` })) }
-  return courseFrom(catalog, report)
+  if (!school) return courseFrom(catalog, report)
+  const { blocks } = file ?? readSchoolCourse(config.course.key, repositoryRoot)
+  const shared = blocks.filter(block => block.from)
+  const places = new Map(blocks.map(block => [block.id, block]))
+  const goals = withForeignGoals(new Map(catalog.goals.map(goal => [goal.id, goal])), catalogFile, shared.flatMap(block => block.goalIds))
+  // The report already binds shared blocks to the material and digests of their home course.
+  return { school, landscapeId: catalog.landscapeId, courseSha256: report.courseSha256, goals, parents: new Map(), rootUnitId: null,
+    wholeCourses: report.wholeCourses ?? [], blocks: report.buildingBlocks.map(block => {
+      const { from, term, level } = places.get(block.unitId)
+      return { ...block, from, term, level, label: schoolLabel(block.titleEn), focusId: `composition:${config.course.viewId}:structure:${block.unitId}` }
+    }) }
+}
+
+export function assertOwnBlock(block) {
+  assert.ok(!block.from, `Building block ${block.label} is walked in ${block.from}`)
 }
 
 export function selectBlock(blocks, wanted) {
   const block = blocks.find(entry => entry.unitId === wanted || entry.label === wanted)
   assert.ok(block, `Unknown building block ${wanted}; known labels: ${blocks.map(entry => entry.label).join(', ')}`)
+  assertOwnBlock(block)
   assert.ok(block.taskId && block.goalIds.length, `Building block ${block.label} has no closing task or no goals`)
   return block
 }
@@ -1591,8 +1636,18 @@ export function examSnippets(course, taskId, locale) {
   }
 }
 
+/** A batch of a mixed course can span all three views. The block's place decides its learner and focus. */
+export function blockTarget(walkthrough, course, block) {
+  assertOwnBlock(block)
+  const variant = block.level === 'I' ? 'SekI' : ['L', 'X'].includes(block.level) ? 'LK' : null
+  if (!variant || !course.blocks.some(entry => entry.from)) return { walkthrough, block }
+  const config = forCourse(readJson(resolve(root, WALKTHROUGH_CONFIG)), walkthrough.course.key, variant)
+  return { walkthrough: config, block: { ...block, focusId: `composition:${config.course.viewId}:structure:${block.unitId}` } }
+}
+
 /** One walkthrough of a block in one mode: two conversations with a pause between them. */
-export async function runWalkthrough({ mode, block, course, sources, walkthrough, cli, backend, connector, model, learnerModel, log = () => {}, usage }) {
+export async function runWalkthrough({ mode, block: selected, course, sources, walkthrough: base, cli, backend, connector, model, learnerModel, log = () => {}, usage }) {
+  const { walkthrough, block } = blockTarget(base, course, selected)
   const autoPilot = MODES[mode]
   const { suite } = sources
   const startedAt = new Date()
@@ -1795,6 +1850,7 @@ export function registeredFiles(walkthrough) {
 
 /** Writes the evidence of one block and mode and returns the record that would go into review.json. */
 export function writeBlockEvidence({ block, mode, course, outcome, bindings, walkthrough, out, evidence, model, learnerModel, sources }) {
+  assertOwnBlock(block)
   const document = evidenceDocument({ block, mode, course, outcome, bindings })
   const bytes = `${JSON.stringify(document, null, 2)}\n`
   assert.ok(Buffer.byteLength(bytes) < 1024 * 1024, 'The evidence file would exceed 1 MB')
@@ -1921,7 +1977,7 @@ async function runBatch(rest, subject) {
   const sources = checkedSources()
   const walkthrough = forCourse(validateWalkthroughConfig(readJson(resolve(root, WALKTHROUGH_CONFIG))), subject)
   const course = readCourse(walkthrough)
-  const blocks = options.blocks === 'all' ? course.blocks : options.blocks.split(',').map(label => selectBlock(course.blocks, label))
+  const blocks = options.blocks === 'all' ? course.blocks.filter(block => !block.from) : options.blocks.split(',').map(label => selectBlock(course.blocks, label))
   const model = options.model ?? sources.config.model
   const learnerModel = options.learnerModel ?? walkthrough.learnerModel
   for (const value of [model, learnerModel]) assert.match(value, /^claude-[a-z0-9-]{3,60}$/u, 'Invalid model')
@@ -2047,7 +2103,7 @@ export async function main(argv = process.argv.slice(2)) {
   const course = readCourse(walkthrough)
   const options = parseRunArguments(rest)
   if (command === 'check') {
-    const blocks = options.block ? [selectBlock(course.blocks, options.block)] : course.blocks
+    const blocks = options.block ? [selectBlock(course.blocks, options.block)] : course.blocks.filter(block => !block.from)
     for (const block of blocks) console.log(`${block.label}: ${block.goalIds.length} goal(s), closing task ${block.taskId}, ${seededGoalIds(course, block).length} restored result(s) (${openingGoalIds(course, block).length} opening(s)); ${evidenceFileName(block.label, false)}, ${evidenceFileName(block.label, true)}`)
     console.log(`Block walkthrough configuration checked for ${blocks.length} building block(s); NO MODEL TESTS EXECUTED.`)
     return null

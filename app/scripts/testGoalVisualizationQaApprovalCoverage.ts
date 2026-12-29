@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 
 import {
+  approvedButHiddenGoalVisualizations,
   hasCurrentGoalVisualizationApproval,
   isExplicitOwnerPilotDisplayException,
   unapprovedActiveGoalVisualizations,
@@ -63,6 +64,15 @@ assert.deepEqual(unapprovedActiveGoalVisualizations([
   humanApproved: 'no',
   humanIssueIdentified: 'no',
 }], 'missing/deferred goals are outside the active-image approval gate')
+
+const approved = { ...baseRecord, aiApproved: 'yes', aiApprovedAssetSha256: HASH_A }
+const statuses: Record<string, unknown> = { 'goal-a': 'ai_candidate', 'goal-b': 'pilot' }
+assert.deepEqual(approvedButHiddenGoalVisualizations([
+  approved,
+  { ...approved, goalId: 'goal-b' },
+  { ...approved, goalId: 'goal-c', aiApprovedAssetSha256: HASH_B },
+  { ...approved, goalId: 'goal-d', visualizationState: 'missing' as const },
+], goalId => statuses[goalId]).map(record => record.goalId), ['goal-a'], 'an approved image needs a status the coach shows')
 
 const ownerPilot = {
   ...baseRecord,

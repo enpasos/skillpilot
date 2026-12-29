@@ -3162,6 +3162,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-06-stehende-wellen.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "6270e558-d657-5363-a6b2-e49a032a453b",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Mitte weiß, innen violett? Interferenz am Doppelspalt",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/doppelspalt-interferenz",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-01-doppelspalt-interferenz.de.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-01-doppelspalt-interferenz.de.thumb.webp"
+      },
+      "en": {
+        "title": "White Center, Violet Inside? Double-Slit Interference",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/doppelspalt-interferenz/en",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-01-doppelspalt-interferenz.en.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-01-doppelspalt-interferenz.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Ohne Masse trotzdem Impuls! Energie und Impuls von Photonen",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/photonen-energie-impuls",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-02-photonen-energie-impuls.de.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-02-photonen-energie-impuls.de.thumb.webp"
+      },
+      "en": {
+        "title": "Momentum Without Mass! Photon Energy and Momentum",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/photonen-energie-impuls/en",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-02-photonen-energie-impuls.en.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-02-photonen-energie-impuls.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Flutlicht rot: null Elektronen! Fotoeffekt und Einstein-Deutung",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/fotoeffekt-einstein",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-03-fotoeffekt-einstein.de.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-03-fotoeffekt-einstein.de.thumb.webp"
+      },
+      "en": {
+        "title": "Blazing Red, Zero Electrons! Photoelectric Effect and Einstein",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/fotoeffekt-einstein/en",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-03-fotoeffekt-einstein.en.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-03-fotoeffekt-einstein.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "dfa53498-34f5-5326-9d94-87e7b528caf3",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Elektronen bilden Beugungsringe! De-Broglie-Wellen",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/de-broglie-wellen",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-04-de-broglie-wellen.de.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-04-de-broglie-wellen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Electrons Form Diffraction Rings! De Broglie Waves",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/de-broglie-wellen/en",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-04-de-broglie-wellen.en.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-04-de-broglie-wellen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Weg gespeichert, Streifen weg! Komplementarität am Doppelspalt",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/komplementaritaet-weg",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-05-komplementaritaet-welcher-weg.de.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-05-komplementaritaet-welcher-weg.de.thumb.webp"
+      },
+      "en": {
+        "title": "Path Stored, Fringes Gone! Complementarity at the Double Slit",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/komplementaritaet-weg/en",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-05-komplementaritaet-welcher-weg.en.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-05-komplementaritaet-welcher-weg.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Im zweiten Niveau schon geviertelt! Energieniveaus des Wasserstoffatoms",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/wasserstoff-niveaus",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-06-wasserstoff-energieniveaus.de.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-06-wasserstoff-energieniveaus.de.thumb.webp"
+      },
+      "en": {
+        "title": "Quartered Already on Level Two! Hydrogen Energy Levels",
+        "path": "/comics/physik/q3-quanten-und-atomphysik/wasserstoff-niveaus/en",
+        "pdfPath": "/comics/physik/q3-quanten-und-atomphysik/q3-06-wasserstoff-energieniveaus.en.oer.pdf",
+        "thumbPath": "/comics/physik/q3-quanten-und-atomphysik/q3-06-wasserstoff-energieniveaus.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -3552,6 +3660,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/physik/q2-induktion-schwingung-wellen",
       "en": "/comics/physik/q2-induktion-schwingung-wellen/en"
+    },
+    "coursePaths": {
+      "de": "/comics/physik",
+      "en": "/comics/physik/en"
+    }
+  },
+  {
+    "unitId": "physics-q3",
+    "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/physik/q3-quanten-und-atomphysik",
+      "en": "/comics/physik/q3-quanten-und-atomphysik/en"
     },
     "coursePaths": {
       "de": "/comics/physik",
