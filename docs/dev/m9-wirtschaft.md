@@ -8,7 +8,9 @@ Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleib
 
 **Der Kurs ist gebaut.** Er hat 217 Bausteine mit 380 Lernzielen. Jeder Baustein hat eine Lektion, eine Übung und eine Abschlussaufgabe, alles auf Deutsch und Englisch. Dazu kommen eine Arbeit nach Klasse 10, je eine Abiturarbeit für Grundkurs und Leistungskurs und elf Kartenstapel mit 130 Karten.
 
-**Jeder Baustein ist unabhängig gelesen und gelöst.** Zwei Leser, die nicht mitgeschrieben haben, prüften Lektion, Übung und Abschlussaufgabe in beiden Sprachen (Abschnitt 5). Auch die Anforderungsliste, die Lernkarten, die drei Arbeiten und die drei Kurse als Ganzes sind unabhängig gelesen. Bis M9 fehlt noch zweierlei: der Durchlauf im Chat, mit und ohne AutoPilot, und ein Platz für die 29 Lernziele, die nach Politik und Wirtschaft wechseln. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-wirtschaft.json`.
+**Jeder Baustein ist unabhängig gelesen und gelöst.** Zwei Leser, die nicht mitgeschrieben haben, prüften Lektion, Übung und Abschlussaufgabe in beiden Sprachen (Abschnitt 5). Auch die Anforderungsliste, die Lernkarten, die drei Arbeiten und die drei Kurse als Ganzes sind unabhängig gelesen.
+
+**Jeder Baustein ist im Chat durchlaufen,** mit und ohne AutoPilot, ebenso jeder Übergang zwischen zwei Halbjahren und die drei Arbeiten. Damit haben alle 217 Bausteine M9. Das Fach als Ganzes bekommt M8 und M9, sobald die 29 Lernziele, die nach Politik und Wirtschaft wechseln, dort ihren Platz haben. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-wirtschaft.json`.
 
 | Kursteil | Bausteine | Lernziele | davon neu |
 | --- | ---: | ---: | ---: |
@@ -187,7 +189,7 @@ Ein Modell hat jeder der 2164 amtlichen Zeilen aus 16 Ländern ihre Themen zugeo
 
 ### Was die Länder darüber hinaus verlangen
 
-Zwei Leser haben unabhängig voneinander jede amtliche Zeile den Lernzielen zugeordnet, und wo sie sich unterschieden, hat ein dritter entschieden. 1235 Zeilen deckt der Kurs ganz, bei 929 bleibt ein Teil offen. Meist ist das eine Einzelheit, die nur ein oder zwei Länder nennen, oder es gehört in ein anderes Fach. Diese Themen verlangen je drei Länder in der Oberstufe, und noch behandelt sie kein Lernziel:
+Zwei Leser haben unabhängig voneinander jede amtliche Zeile den Lernzielen zugeordnet, und wo sie sich unterschieden, hat ein dritter entschieden. 1217 Zeilen deckt der Kurs ganz, bei 947 bleibt ein Teil offen. Meist ist das eine Einzelheit, die nur ein oder zwei Länder nennen, oder es gehört in ein anderes Fach. Diese Themen verlangen je drei Länder in der Oberstufe, und noch behandelt sie kein Lernziel:
 
 | Bereich | Thema | Länder |
 | --- | --- | --- |
@@ -209,7 +211,7 @@ Zwei Leser haben unabhängig voneinander jede amtliche Zeile den Lernzielen zuge
 | | eine betriebliche Entscheidung vorbereiten | BB BE SH |
 | | Nachhaltigkeit als Geschäftsstrategie | HH NW ST |
 
-**Ein Auszug war lückenhaft.** Für die Oberstufe in Brandenburg umschrieb unser älterer Auszug das amtliche Dokument nur und ließ verbindliche Inhalte aus. Er ist Wort für Wort neu gelesen und hat jetzt 157 statt 100 Zeilen. Ob die Auszüge der anderen Länder vollständig sind, prüfen wir in Schritt 4.
+**Ein Auszug war lückenhaft.** Für die Oberstufe in Brandenburg umschrieb unser älterer Auszug das amtliche Dokument nur und ließ verbindliche Inhalte aus. Er ist Wort für Wort neu gelesen und hat jetzt 157 statt 100 Zeilen. Ob die Auszüge der anderen Länder vollständig sind, prüfen wir in Schritt 6.
 
 ## 3. Was sich an den Lernzielen geändert hat
 
@@ -282,11 +284,11 @@ Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte 
 ## 4. Reihenfolge
 
 1. **Der Zuschnitt.** Fertig seit dem 28. Dezember 2026: Bausteine, Ordner, Anforderungsliste und Bericht.
-2. **Das Fundament.** Dieses Paket: Lernziele, Lektionen, Übungen und Abschlussaufgaben für alle Bausteine, die drei Arbeiten, Karten, Bilder und die Ansichten mit und ohne Land, dazu die zwei unabhängigen Lesungen jedes Bausteins. Es ist so groß, weil nichts davon allein bestehen kann. Ein neues Lernziel ohne Abschlussaufgabe hätte keinen Nachweis, und das Fach fiele unter M7.
-3. **Der Durchlauf im Chat** für jeden Baustein, mit und ohne AutoPilot: zuerst die 83 Bausteine der Klassen 8 bis 10 und der Einführungsphase, dann die 95 von Grundkurs und Leistungskurs, dann die 39 Erweiterungen.
-4. **Die Lehrpläne der Länder.** Die amtlichen Auszüge werden mit den Dokumenten verglichen, und offene Themen bekommen ein Lernziel oder einen Grund.
-5. **Die drei Kurse als Ganzes** mit je einer vollständigen Arbeit. Was dafür nötig ist, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
-6. **Politik und Wirtschaft** nach demselben Muster. Der Kurs nutzt die Bausteine zur Wirtschaft mit und ergänzt Politik und Gesellschaft.
+2. **Das Fundament.** Fertig: Lernziele, Lektionen, Übungen und Abschlussaufgaben für alle Bausteine, die drei Arbeiten, Karten, Bilder und die Ansichten mit und ohne Land, dazu die zwei unabhängigen Lesungen jedes Bausteins.
+3. **Der Durchlauf im Chat.** Fertig: jeder Baustein mit und ohne AutoPilot, dazu die Übergänge zwischen den Halbjahren und die drei Arbeiten.
+4. **Die drei Kurse als Ganzes.** Alle Belege liegen vor. Offen ist nur der Platz für die 29 Lernziele aus Politik und Gesellschaft. Was sonst dazugehört, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
+5. **Politik und Wirtschaft** nach demselben Muster. Der Kurs nutzt die Bausteine zur Wirtschaft mit und ergänzt Politik und Gesellschaft. Sein Zuschnitt gibt den 29 Lernzielen ihren Platz.
+6. **Die Lehrpläne der Länder.** Die amtlichen Auszüge werden mit den Dokumenten verglichen, und offene Themen bekommen ein Lernziel oder einen Grund.
 
 Die älteren Aufgaben stehen nicht im Kurs ohne Land. Im Katalog, in den Ländern und als gespeicherte Ergebnisse bleiben sie.
 

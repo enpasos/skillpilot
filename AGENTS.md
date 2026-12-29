@@ -151,22 +151,24 @@ goals or tasks run `npx tsx scripts/renewChemistryCourseBindings.ts --subject bi
 ## Work order of 28 December 2026 · Economics up to M9, then Politics and Economics
 
 The Product Owner wants Wirtschaftswissenschaften and Politik und Wirtschaft on M9 next. Economics takes the same way as
-Chemistry and is led by its own [working plan](docs/dev/m9-wirtschaft.md). The canonical course is cut in
-`scripts/config/canonical-course-wirtschaft.json`: 210 blocks with 371 goals, of which 73 are planned
-(`plannedGoalIds`) and not in the catalog yet. There are no KMK education standards for this subject. The KMK
-examination requirements (EPA) of 2006, the two KMK documents on economic and consumer education, the basic level of the
-Hessian core curriculum of 2024 and every topic that more than half of the Länder require decide grades 8 to 10 and the
-GK. The elevated level of the Hessian core curriculum and what at least four Länder expressly require decide the LK core.
-Everything else is an extension. Every requirement names its goals in
-`scripts/config/canonical-course-wirtschaft.requirements.json`. The views, the learning map and the plans follow the cut
-only with the package that brings the new goals, texts and prerequisites; until then `cutWithoutViews` in
-`generateSchoolBuildingBlockStatus.ts` gives the report an empty map. 19 goals will rest because another goal says the
-same or no curriculum asks for them, and 29 goals on politics and society belong to the course Politik und Wirtschaft,
-which shares the blocks on the economy.
+Chemistry and is led by its own [working plan](docs/dev/m9-wirtschaft.md). Its canonical course in
+`scripts/config/canonical-course-wirtschaft.json` has 217 blocks with 380 goals. Every block has a lesson, an exercise
+and a closing task in German and English, two independent readings and a walk in the chat with and without AutoPilot, so
+all blocks have M9 (29 December 2026). The subject gets M8 and M9 as soon as the 29 goals on politics and society of its
+catalog have their place in the course Politik und Wirtschaft, which shares the blocks on the economy. After a change of
+a title, question, order or prerequisite the readings of the whole course and the free run are renewed before the merge.
+
+There are no KMK education standards for this subject. The KMK examination requirements (EPA) of 2006, the two KMK
+documents on economic and consumer education, the basic level of the Hessian core curriculum of 2024 and every topic
+that more than half of the Länder require decide grades 8 to 10 and the GK. The elevated level of the Hessian core
+curriculum and what at least four Länder expressly require decide the LK core. Everything else is an extension. Every
+requirement names its goals in `scripts/config/canonical-course-wirtschaft.requirements.json`. 18 goals rest because
+another goal says the same or no curriculum asks for them.
 
 In this subject a judgement is scored by its reasons and criteria, never by the position. Real figures name source and
 date, invented ones are called Modelldaten, law and policy name their date. A task never asks about the learner's own
-money, family or employer, and no lesson recommends a real product.
+money, family or employer, and no lesson recommends a real product. Every exercise brings its own material and can be
+solved completely in the chat, without a search on the internet, an interview or a visit.
 
 ## Work order of 28 December 2026 · A course on Planck's radiation law, up to M9
 
