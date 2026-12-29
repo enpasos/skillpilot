@@ -2946,6 +2946,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/physik/e2-energie-impuls-waerme/e2-06-erster-hauptsatz-pumpe.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "f3de5922-dd45-4fb6-87c1-525d1952dd89",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Drinnen null, außen gebündelt! Feldlinien, Faraday-Käfig und Spitzenwirkung",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/feldlinien-und-faraday",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-01-feldlinien-faraday-spitzen.de.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-01-feldlinien-faraday-spitzen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Zero Inside, Focused at Tips! Field Lines, Faraday Cage, and Sharp Points",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/feldlinien-und-faraday/en",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-01-feldlinien-faraday-spitzen.en.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-01-feldlinien-faraday-spitzen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "1730c01d-8c85-57df-b031-c11e2a0511b1",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Schräger Umweg, gleiche Energie! Spannung $U$ und $|U| = E \\cdot d$ im Plattenfeld",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/arbeit-und-spannung",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-02-arbeit-spannung-plattenfeld.de.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-02-arbeit-spannung-plattenfeld.de.thumb.webp"
+      },
+      "en": {
+        "title": "Diagonal Detour, Same Energy! Voltage $U$ and $|U| = E \\cdot d$ Between Parallel Plates",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/arbeit-und-spannung/en",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-02-arbeit-spannung-plattenfeld.en.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-02-arbeit-spannung-plattenfeld.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Warum der Faktor $\\frac{1}{2}$? Feldenergie $E_{\\mathrm{el}} = \\frac{1}{2} C U^2$ im Kondensator",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/energie-im-kondensator",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-03-energie-plattenkondensator.de.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-03-energie-plattenkondensator.de.thumb.webp"
+      },
+      "en": {
+        "title": "Why the Factor $\\frac{1}{2}$? Field Energy $E_{\\mathrm{el}} = \\frac{1}{2} C U^2$ in a Capacitor",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/energie-im-kondensator/en",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-03-energie-plattenkondensator.en.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-03-energie-plattenkondensator.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kleiner Strom, fast voller Kondensator! Laden, Entladen und $\\tau = R \\cdot C$",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/kondensator-rc-kreis",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-04-kondensator-auf-entladen.de.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-04-kondensator-auf-entladen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Tiny Current, Nearly Full Capacitor! RC Charging, Discharging, and $\\tau = R \\cdot C$",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/kondensator-rc-kreis/en",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-04-kondensator-auf-entladen.en.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-04-kondensator-auf-entladen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Gegen das Feld auf Parabelbahn! Geladene Teilchen im homogenen E-Feld",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/teilchen-im-querfeld",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-05-elektronenstrahl-querfeld.de.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-05-elektronenstrahl-querfeld.de.thumb.webp"
+      },
+      "en": {
+        "title": "Against the Field Along a Parabola! Charged Particles in a Uniform E-Field",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/teilchen-im-querfeld/en",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-05-elektronenstrahl-querfeld.en.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-05-elektronenstrahl-querfeld.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "9854589c-5feb-4942-b90f-311ddf36eb78",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Kreisbahn ohne Tempoverlust! Teilchenspuren und Lorentzkraft im Magnetfeld",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/kreisbahn-magnetfeld",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-06-teilchenbahnen-magnetfeld.de.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-06-teilchenbahnen-magnetfeld.de.thumb.webp"
+      },
+      "en": {
+        "title": "Circular Track, Constant Speed! Charged-Particle Orbits in a Magnetic Field",
+        "path": "/comics/physik/q1-elektrische-und-magnetfelder/kreisbahn-magnetfeld/en",
+        "pdfPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-06-teilchenbahnen-magnetfeld.en.oer.pdf",
+        "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-06-teilchenbahnen-magnetfeld.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -3308,6 +3416,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/physik/e2-energie-impuls-waerme",
       "en": "/comics/physik/e2-energie-impuls-waerme/en"
+    },
+    "coursePaths": {
+      "de": "/comics/physik",
+      "en": "/comics/physik/en"
+    }
+  },
+  {
+    "unitId": "physics-q1",
+    "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/physik/q1-elektrische-und-magnetfelder",
+      "en": "/comics/physik/q1-elektrische-und-magnetfelder/en"
     },
     "coursePaths": {
       "de": "/comics/physik",
