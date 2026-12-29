@@ -8,6 +8,7 @@ import com.skillpilot.backend.api.LearnerLearningPlanApi.EarlierSelection;
 import com.skillpilot.backend.domain.LearnerLearningPlan;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,6 +20,8 @@ import java.util.Set;
  * Use the plan's focus sets so that splitting or renaming a block preserves its selection.
  */
 final class NationalPlanHistory {
+    private static final String ECONOMICS = "605bdaf6-32d5-56fd-8d92-5a80c2fd2901";
+
     private NationalPlanHistory() { }
 
     static boolean tracks(String landscapeId) {
@@ -26,7 +29,7 @@ final class NationalPlanHistory {
                 || "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a".equals(landscapeId)
                 || "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0".equals(landscapeId)
                 || "08a43a1b-d97e-522c-9dfa-c950a493364e".equals(landscapeId)
-                || "605bdaf6-32d5-56fd-8d92-5a80c2fd2901".equals(landscapeId);
+                || ECONOMICS.equals(landscapeId);
     }
 
     /** A view can mention inactive prerequisites. Keep only the previously plannable goals lost in this profile. */
@@ -66,11 +69,14 @@ final class NationalPlanHistory {
         return landscapeId == null ? Set.of() : WithdrawnTasks.BY_SUBJECT.getOrDefault(landscapeId, Set.of());
     }
 
+    /** Every learner reads the same sets, so nobody can change them. */
     private static Map<String, Set<String>> readGoalIds(String name) {
         String path = "/curriculum-compatibility/" + name + ".json";
         try (var stream = NationalPlanHistory.class.getResourceAsStream(path)) {
             if (stream == null) throw new IllegalStateException("Missing " + path);
-            return new ObjectMapper().readValue(stream, new TypeReference<>() {});
+            Map<String, Set<String>> ids = new ObjectMapper().readValue(stream, new TypeReference<>() {});
+            ids.replaceAll((owner, goals) -> Set.copyOf(goals));
+            return Collections.unmodifiableMap(ids);
         } catch (IOException e) {
             throw new IllegalStateException("Cannot read " + path, e);
         }
@@ -103,9 +109,13 @@ final class NationalPlanHistory {
     static void update(LearnerLearningPlan plan, List<Block> previous, List<Block> edited,
             LearnerService learners, ObjectMapper json) {
         var held = earlierBlocks(previous, read(plan, json));
-        // An edit starts from the plan as it reads today, without the sections and tasks that have left the course.
-        var earlier = LearnerService.learningPlanCapturedSelections(LearnerLearningPlanService.runtimePlanBlocks(
-                learners, plan.getLearner(), plan.getLandscapeId(), held));
+        // In Economics an edit starts from the plan as it reads today, without the sections and tasks that have left the
+        // course. The other subjects still compare the stored foci, so there an edit gives up the earlier goals of a
+        // block that has lost one of its topics.
+        var current = ECONOMICS.equals(plan.getLandscapeId())
+                ? LearnerLearningPlanService.runtimePlanBlocks(learners, plan.getLearner(), plan.getLandscapeId(), held)
+                : learners.withCurrentSectionFoci(plan.getLearner(), plan.getLandscapeId(), held);
+        var earlier = LearnerService.learningPlanCapturedSelections(current);
         var retained = new ArrayList<EarlierSelection>();
         LearnerService.learningPlanCapturedSelections(edited).forEach((focus, goals) -> {
             var allowed = earlier.get(focus);

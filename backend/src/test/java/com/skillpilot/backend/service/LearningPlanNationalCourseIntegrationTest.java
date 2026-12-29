@@ -2,6 +2,7 @@ package com.skillpilot.backend.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -740,7 +741,8 @@ class LearningPlanNationalCourseIntegrationTest {
             assertThat(retired).contains(example.task());
             assertThat(retired.contains(example.other())).isNotEqualTo(offered.contains(example.other()));
         } else {
-            assertThat(retired).doesNotContain(example.section(example.collection()));
+            assertThat(offered).contains(example.other());
+            assertThat(retired).doesNotContain(example.task(), example.other(), example.section(example.collection()));
         }
     }
 
@@ -1173,9 +1175,13 @@ class LearningPlanNationalCourseIntegrationTest {
     }
 
     private void storeRow(String id, List<LearnerLearningPlanApi.Block> blocks) {
+        storeRow(id, ECONOMICS, blocks);
+    }
+
+    private void storeRow(String id, String subject, List<LearnerLearningPlanApi.Block> blocks) {
         var row = new LearnerLearningPlan();
         row.setLearner(owners.findById(id).orElseThrow());
-        row.setLandscapeId(ECONOMICS);
+        row.setLandscapeId(subject);
         row.setCurriculumId(ROOT);
         row.setRevision(1);
         row.setPlanLabel("Plan");
@@ -1224,6 +1230,72 @@ class LearningPlanNationalCourseIntegrationTest {
         learners.importLearner(other, backupRoundTrip(id, false));
         assertThat(plans.getPlan(other, ECONOMICS, day).stale()).isFalse();
         assertThat(plans.getPlan(other, ECONOMICS, day).blocks()).containsExactly(block);
+    }
+
+    static Stream<Arguments> goalsThatRequireMoreThanTodaysCourse() {
+        return Stream.of(
+                // A geometric series needs sequences and their limits. All three have left the basic course.
+                Arguments.of(null, "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "CrossStage",
+                        "74b5a01b-c086-51d0-bc66-046029c92ef7"),
+                // Length contraction needs the postulates of relativity.
+                Arguments.of(null, "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "CrossStage",
+                        "0c305cf9-3923-51cf-a9ae-5849edc99c9f"),
+                // The molar mass needs the mole.
+                Arguments.of(null, CHEMISTRY, "SekI", "8a2ad724-df5e-5986-8de9-560ba43caac2"),
+                // The expression of a foreign protein needs the change of the DNA.
+                Arguments.of(null, BIOLOGY, "CrossStage", "374e6de5-0747-57cb-99e3-e50ccb371124"),
+                // A balance sheet needs equity and debt.
+                Arguments.of(null, ECONOMICS, "SekI", "04c17efe-4451-52bd-8116-1042d1501c41"),
+                Arguments.of("DE-HE", ECONOMICS, "SekI", "04c17efe-4451-52bd-8116-1042d1501c41"));
+    }
+
+    /**
+     * What a target requires belongs to learning, progress and completion (Product Owner, 10 November 2026). So the goal
+     * of an earlier plan counts together with the requirements that have left the course as well, in every subject and in
+     * a Land as without one. The plan itself still counts its own goal only, and nobody else gets either of them.
+     */
+    @ParameterizedTest
+    @MethodSource("goalsThatRequireMoreThanTodaysCourse")
+    void aKeptGoalCountsWithWhatItRequiresInEverySubject(String land, String subject, String stage, String goal)
+            throws Exception {
+        String id = createLearner(subject, false);
+        String other = createLearner(subject, false);
+        for (String learner : List.of(id, other)) selectCourse(learner, config(land, subject, stage, "GK"));
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        storeRow(id, subject, List.of(new LearnerLearningPlanApi.Block("lernen", "learning", goal, "Lernen",
+                day.minusDays(6), day, null, List.of(goal), List.of(goal), true)));
+        var course = learners.getPlanningScope(other, subject);
+        var scope = learners.getPlanningScope(id, subject);
+        var added = new LinkedHashSet<>(scope.scopeAtomicGoalIds());
+        course.scopeAtomicGoalIds().forEach(added::remove);
+        assertThat(added).contains(goal).hasSizeGreaterThan(1);
+        assertThat(scope.totalAtomicGoalCount()).isEqualTo(course.totalAtomicGoalCount() + added.size());
+        assertThat(scope.openAtomicGoalIds()).containsAll(added);
+        var plan = plans.getPlan(id, subject, day);
+        assertThat(plan.stale()).isFalse();
+        assertThat(plan.learningScope().goalIds()).containsExactly(goal);
+        assertThat(plan.learningScope().targetGoalCount()).isEqualTo(1);
+
+        // With one of these requirements open the coach offers it, and then the goal of the plan.
+        var required = creditPrerequisites(id, goal);
+        assertThat(required).containsAll(added.stream().filter(atom -> !atom.equals(goal)).toList());
+        String open = catalog.getGoalDefinition(goal).getRequires().stream().filter(added::contains).findFirst().orElseThrow();
+        var learner = owners.findById(id).orElseThrow();
+        masteries.saveAndFlush(new Mastery(learner, open, 0.0));
+        assertThat(offeredNext(id, subject, day)).contains(open).doesNotContain(goal);
+        masteries.saveAndFlush(new Mastery(learner, open, 1.0));
+        assertThat(offeredNext(id, subject, day)).contains(goal);
+        assertThat(learners.getPlanningScope(id, subject).masteredAtomicGoalCount()).isEqualTo(
+                scope.scopeAtomicGoalIds().stream().filter(required::contains).count());
+    }
+
+    /** What the learner can start now: the offer of the coach and the next step of the plan. */
+    private Set<String> offeredNext(String id, String subject, LocalDate day) {
+        var offered = new LinkedHashSet<String>();
+        learners.getLearnerState(id).frontier().forEach(offer -> offered.add(offer.id()));
+        var next = plans.getPlan(id, subject, day).nextEligibleGoal();
+        if (next != null) offered.add(next.goalId());
+        return offered;
     }
 
     /** The basic course of a Land lost goals that its advanced course still has. A new plan never brings them back. */
@@ -1352,6 +1424,19 @@ class LearningPlanNationalCourseIntegrationTest {
         assertThat(learners.getPlannedGoals(other)).noneMatch(address -> address.endsWith(":economics-seki"));
     }
 
+    /** Every other Land had a lower stage of its own before, so a focus on the course without a Land goes there as ever. */
+    @ParameterizedTest
+    @ValueSource(strings = {"DE-HE", "DE-NW"})
+    void aStoredFocusOnTheCourseWithoutALandGoesInALandThatHadItsOwn(String land) throws Exception {
+        String id = createLearner(ECONOMICS, false);
+        selectCourse(id, config(land, ECONOMICS, "SekI", "GK"));
+        assertThat(views.resolveStructureReference(
+                "composition:" + economicsView(views, land, "SekI", "GK") + ":structure:economics-seki")).isNotNull();
+        focus.saveAndFlush(new PlannedGoal(owners.findById(id).orElseThrow(),
+                "composition:de-de-gym-seki-economics:structure:economics-seki"));
+        assertThat(learners.getPlannedGoals(id)).isNotEmpty().noneMatch(address -> address.endsWith(":economics-seki"));
+    }
+
     /** The first of these sections in which today's course has a learning goal, with the first goal there. */
     private Map.Entry<String, String> taughtSection(String learner, Set<String> sections) {
         var offered = learners.getPlanningScope(learner, ECONOMICS).scopeAtomicGoalIds();
@@ -1453,6 +1538,46 @@ class LearningPlanNationalCourseIntegrationTest {
         var packaged = new CompositionViewService(state);
         assertThat(packaged.resolveStructureReference(move.section(move.firstUnit()))).isNotNull();
         assertThat(packaged.resolveStructureReference(move.section(move.formerSection()))).isNull();
+    }
+
+    /**
+     * A package brings the course of a Land without its history. A plan from before the common course of Economics then
+     * reads as it is stored, with its older tasks and its earlier section, and is outdated as a whole.
+     */
+    @Test
+    void aPackageReadsAnEarlierPlanOfALandAsStored() throws Exception {
+        String id = createLearner(ECONOMICS, false);
+        selectCourse(id, config("DE-HE", ECONOMICS, "CrossStage", "GK"));
+        String view = economicsView(views, "DE-HE", "CrossStage", "GK");
+        String section = "composition:" + view + ":structure:economics-e-phase-he-gk";
+        String goal = "a60e0541-80e1-5f94-86fd-073f5a00bee8";
+        String task = "64276b0c-cc52-5482-bbf8-2412a3f6cde3";
+        LocalDate day = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        Function<List<String>, LearnerLearningPlanApi.Block> block = atoms -> new LearnerLearningPlanApi.Block("lernen",
+                "learning", section, "Lernen", day.minusDays(6), day, null, atoms, List.of(section), true);
+        storeRow(id, List.of(block.apply(List.of(goal, task))));
+
+        var state = mock(PackageCompositionViewState.class);
+        var offering = new PackageCompositionViewState.Offering("paket", "hessen-gk", ECONOMICS,
+                Map.of("schoolForm", "Gymnasium", "jurisdiction", "DE-HE", "stage", "CrossStage", "courseProfile", "GK"),
+                "single", null, List.of(view));
+        when(state.isManagedLandscape(anyString())).thenReturn(true);
+        when(state.offeringsByLandscapeId()).thenReturn(Map.of(ECONOMICS, List.of(offering)));
+        when(state.resolveOfferingDocument("hessen-gk")).thenReturn(views.findViewById(view));
+        when(state.findViewDocumentById(view)).thenReturn(views.findViewById(view));
+        var packaged = new LearnerService(owners, clientState, masteries, focus, catalog, mapping, decks,
+                new CompositionViewService(state), json, event -> {}, transactions, storedPlans);
+        var packagedPlans = new LearnerLearningPlanService(storedPlans, packaged, json, event -> {}, catalog);
+        new TransactionTemplate(transactions).executeWithoutResult(status -> {
+            assertThat(packaged.getPlanningScope(id, ECONOMICS).scopeAtomicGoalIds()).contains(goal).doesNotContain(task);
+            var stored = packagedPlans.getPlan(id, ECONOMICS, day);
+            assertThat(stored.stale()).isTrue();
+            assertThat(stored.blocks()).containsExactly(block.apply(List.of(goal, task)));
+        });
+        // The repository has the history: the section still names its goals, and the task has left the plan.
+        var read = plans.getPlan(id, ECONOMICS, day);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).containsExactly(block.apply(List.of(goal)));
     }
 
     // Before the cut the statistics deck required elementary derivatives and thereby the mean rate.

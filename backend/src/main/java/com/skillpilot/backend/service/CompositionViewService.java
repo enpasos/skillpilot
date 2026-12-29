@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -70,11 +71,11 @@ public class CompositionViewService {
     private volatile RepositoryViewIndex repositoryViewIndex;
     private volatile StagePlanRuntimeIndex stagePlanRuntimeIndex;
     private final Map<String, Map<String, Map<String, Object>>> previousCourses = new ConcurrentHashMap<>();
-    private final Map<String, Map<String, List<String>>> formerLandSections = new ConcurrentHashMap<>();
     private final Object mergedViewCacheLock = new Object();
     private final Map<List<Map<String, Object>>, List<Map<String, Object>>> mergedViewRoots =
             new LinkedHashMap<>(16, 0.75f, true);
     private Map<String, List<String>> mergedViewGraph;
+    private final Map<String, Map<String, List<String>>> formerLandSections = new HashMap<>();
 
     public CompositionViewService(LandscapeProperties properties, ObjectMapper objectMapper) {
         this(properties, objectMapper, null);
@@ -330,11 +331,12 @@ public class CompositionViewService {
 
     /**
      * Whether the older tasks have left this view ({@link NationalPlanHistory#withdrawnTasks}): the course without a Land,
-     * and every view of a Land that took over the common course. Like the course itself, a package may supply it.
+     * which a package may supply, and every view of a Land that took over the common course. A package has no history of
+     * a Land, so the plan there keeps the tasks as long as its earlier sections cannot be read.
      */
     boolean leftOlderTasks(String viewId, String landscapeId) {
         return isNationalCourse(viewId, () -> landscapeId)
-                || ECONOMICS.equals(landscapeId) && PREVIOUS_LAND_COURSES.contains(viewId);
+                || ECONOMICS.equals(landscapeId) && hasLandCourseHistory(viewId);
     }
 
     /** A goal the view of a Land planned before the common course and plans no more. */
@@ -345,14 +347,21 @@ public class CompositionViewService {
     /**
      * The sections a Land's view had before the common course and has no more, by their address, with the goals they
      * named. Every other view has none here: the emptied sections of the course without a Land are listed one by one.
+     * A combined course merges both of its trees against the catalog, so a change of the catalog clears this cache
+     * together with the merged trees.
      */
     Map<String, List<String>> formerLandSections(String viewId) {
-        return !hasLandCourseHistory(viewId) ? Map.of() : formerLandSections.computeIfAbsent(viewId, id -> {
-            var current = findViewById(id);
+        if (!hasLandCourseHistory(viewId)) return Map.of();
+        synchronized (mergedViewCacheLock) {
+            var known = formerLandSections.get(viewId);
+            if (known != null) return known;
+            var current = findViewById(viewId);
             var sections = new LinkedHashMap<String, List<String>>();
             if (current != null) collectFormerSections(previousCourseRoots(current), current, sections);
-            return Collections.unmodifiableMap(sections);
-        });
+            known = Collections.unmodifiableMap(sections);
+            formerLandSections.put(viewId, known);
+            return known;
+        }
     }
 
     private static void collectFormerSections(Object former, Map<String, Object> current, Map<String, List<String>> sections) {
@@ -415,7 +424,8 @@ public class CompositionViewService {
 
     /**
      * Direct and unfocused selections carry no section. Check the old course of the active subject and profile: what its
-     * tree named and what it lost. A required preparation could be planned there without a place in the tree.
+     * tree named. In Economics a goal could also be planned as a requirement without a place in the tree, so there the
+     * goals the course lost count as well. The other subjects read their earlier plans by the tree alone.
      */
     List<String> formerCourseGoals(Set<String> viewIds, String landscapeId) {
         var ids = new LinkedHashSet<String>();
@@ -424,7 +434,7 @@ public class CompositionViewService {
             var roots = formerCourseRoots(viewId, landscapeId);
             if (roots == null) continue;
             for (var node : asNodeList(roots)) collectReferencedGoalIds(node, ids);
-            ids.addAll(NationalPlanHistory.formerTargets(viewId));
+            if (ECONOMICS.equals(landscapeId)) ids.addAll(NationalPlanHistory.formerTargets(viewId));
         }
         return List.copyOf(ids);
     }
@@ -1713,6 +1723,7 @@ public class CompositionViewService {
                         mergedViewGraph = Collections.unmodifiableMap(snapshot);
                     }
                     mergedViewRoots.clear();
+                    formerLandSections.clear();
                 } else if (immutableCopy) {
                     // Equal content in a new immutable copy: keep the trees and
                     // recognise this instance from now on.
