@@ -3054,6 +3054,114 @@ export const COMICS: readonly ComicIndexEntry[] = [
         "thumbPath": "/comics/physik/q1-elektrische-und-magnetfelder/q1-06-teilchenbahnen-magnetfeld.en.thumb.webp"
       }
     }
+  },
+  {
+    "goalId": "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Starkes Feld, trotzdem 0 Volt? Induktionsgesetz und Lenz’sche Regel",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/induktion-und-lenz",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-01-induktion-lenz-regel.de.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-01-induktion-lenz-regel.de.thumb.webp"
+      },
+      "en": {
+        "title": "Strong Field, Yet Zero Volts? Faraday's Law and Lenz's Law",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/induktion-und-lenz/en",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-01-induktion-lenz-regel.en.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-01-induktion-lenz-regel.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Halber Weg, erst ein Viertel Spannenergie! Energiebilanz bei Schwingungen",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/energie-in-schwingungen",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-02-energie-federpendel.de.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-02-energie-federpendel.de.thumb.webp"
+      },
+      "en": {
+        "title": "Halfway Out, Only One-Quarter Spring Energy! Energy in Oscillations",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/energie-in-schwingungen/en",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-02-energie-federpendel.en.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-02-energie-federpendel.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Spannung null, Strom auf Maximum! Energiewechsel im LC-Schwingkreis",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/lc-schwingkreis",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-03-lc-schwingkreis.de.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-03-lc-schwingkreis.de.thumb.webp"
+      },
+      "en": {
+        "title": "Zero Voltage, Peak Current! Field Energy Exchange in an LC Circuit",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/lc-schwingkreis/en",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-03-lc-schwingkreis.en.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-03-lc-schwingkreis.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Der Berg reist, das Bändchen bleibt! Wellenlänge, Frequenz und $v = \\lambda \\cdot f$",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/laufende-wellen",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-04-wellen-kenngroessen.de.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-04-wellen-kenngroessen.de.thumb.webp"
+      },
+      "en": {
+        "title": "The Crest Travels, the Ribbon Stays! Wavelength, Frequency, and $v = \\lambda \\cdot f$",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/laufende-wellen/en",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-04-wellen-kenngroessen.en.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-04-wellen-kenngroessen.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d716a35e-e422-5aba-b39a-f2e22f1e1e74",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Spiegeln, Knicken, Auffächern! Reflexion, Brechung und Beugung nach Huygens",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/huygens-und-wellen",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-05-huygens-brechung-beugung.de.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-05-huygens-brechung-beugung.de.thumb.webp"
+      },
+      "en": {
+        "title": "Mirror, Bend, Fan Out! Reflection, Refraction, and Diffraction via Huygens",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/huygens-und-wellen/en",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-05-huygens-brechung-beugung.en.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-05-huygens-brechung-beugung.en.thumb.webp"
+      }
+    }
+  },
+  {
+    "goalId": "d5772db3-120c-5c37-ab46-2336d02236b0",
+    "firstLanguage": "de",
+    "pages": {
+      "de": {
+        "title": "Knotenabstand ist nur $\\frac{1}{2}\\,\\lambda$! Stehende Wellen und Wellenlängenmessung",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/stehende-wellen",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-06-stehende-wellen.de.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-06-stehende-wellen.de.thumb.webp"
+      },
+      "en": {
+        "title": "Node Spacing Is Half a Wavelength! Standing Waves and Measuring $\\lambda$",
+        "path": "/comics/physik/q2-induktion-schwingung-wellen/stehende-wellen/en",
+        "pdfPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-06-stehende-wellen.en.oer.pdf",
+        "thumbPath": "/comics/physik/q2-induktion-schwingung-wellen/q2-06-stehende-wellen.en.thumb.webp"
+      }
+    }
   }
 ]
 
@@ -3430,6 +3538,20 @@ export const COMIC_UNITS: readonly ComicUnitIndexEntry[] = [
     "paths": {
       "de": "/comics/physik/q1-elektrische-und-magnetfelder",
       "en": "/comics/physik/q1-elektrische-und-magnetfelder/en"
+    },
+    "coursePaths": {
+      "de": "/comics/physik",
+      "en": "/comics/physik/en"
+    }
+  },
+  {
+    "unitId": "physics-q2",
+    "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+    "firstLanguage": "de",
+    "comicCount": 6,
+    "paths": {
+      "de": "/comics/physik/q2-induktion-schwingung-wellen",
+      "en": "/comics/physik/q2-induktion-schwingung-wellen/en"
     },
     "coursePaths": {
       "de": "/comics/physik",
