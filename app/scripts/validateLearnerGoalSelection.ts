@@ -1024,6 +1024,11 @@ const subjectRootCases = [
     // Biology currently uses the nationwide view for Hesse too.
     views: ['de-de-gym-biology-gk'],
   },
+  {
+    directory: 'wirtschaft',
+    landscape: JSON.parse(readFileSync('../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_WIRTSCHAFT.de.json', 'utf8')),
+    views: ['de-de-gym-economics-gk', 'de-de-gym-economics-lk'],
+  },
 ]
 const subjectRootEntries = prepareLandscapeEntries(subjectRootCases.map(({ landscape }) => landscape))
 
