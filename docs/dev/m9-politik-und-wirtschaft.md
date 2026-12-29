@@ -1,0 +1,313 @@
+# Politik und Wirtschaft bis M9
+
+*Arbeitsplan von Claude, 29. Dezember 2026. Das Ziel ist M9 für Politik und Wirtschaft in den Klassen 8 bis 10, im Grundkurs und im Leistungskurs, jeweils ohne Land.*
+
+Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleibt, steht im [Plan für Mathematik und Physik](m9-mathematik-physik.md) und gilt hier ebenso. Aufbau und Kursgrenzen folgen dem [kanonischen Kurs](kanonischer-kurs-konzept.md), die Bedingungen für M9 dem [QS-Konzept](../concept/curriculum-quality-and-human-trial.md#sec-qa-learning-quality-m9). Den Weg hat [Wirtschaftswissenschaften](m9-wirtschaft.md) vorgemacht. Dieser Plan nennt nur, was für Politik und Wirtschaft eigen ist.
+
+## 1. Wo wir stehen
+
+**Der Zuschnitt steht:** 271 Bausteine mit 519 Lernzielen.
+
+| Kursteil | Bausteine | davon gemeinsam mit Wirtschaft | Lernziele | davon neu |
+| --- | ---: | ---: | ---: | ---: |
+| Klassen 8 bis 10 | 93 | 47 | 168 | 25 |
+| E1 und E2 | 35 | 23 | 71 | 6 |
+| Grundkurs, Q1 bis Q3 | 80 | 47 | 165 | 10 |
+| Leistungskurs-Kern, Q1 bis Q3 | 42 | 20 | 68 | 11 |
+| Erweiterungen | 21 | 0 | 47 | 0 |
+| **Summe** | **271** | **137** | **519** | **52** |
+
+**Gut die Hälfte ist fertig.** 137 Bausteine zur Wirtschaft teilt der Kurs mit Wirtschaftswissenschaften, und alle haben M9. Den 134 eigenen Bausteinen zu Politik und Gesellschaft fehlen Lektion, Übung, Abschlussaufgabe und Bild. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-politik-und-wirtschaft.json`.
+
+**Für Lernende ändert der Zuschnitt noch nichts.** Lernkarte, Lernpläne und Aufgaben des Fachs folgen ihm erst, wenn die eigenen Bausteine geschrieben und geprüft sind. Bis dahin meldet der Bericht für dieses Fach viele offene Punkte, zum Beispiel fehlende Aufgaben und Lernziele ohne Platz auf der Karte.
+
+**Wirtschaftswissenschaften erreicht damit M8 und M9.** Dem Fach fehlte nur noch der Platz für 29 Lernziele zu Politik und Gesellschaft. Dieser Kurs lehrt sie mit eigenen Lernzielen, und das [Verzeichnis](m9-politik-und-wirtschaft-lernziele-2026-12-29.md#29-lernziele-aus-wirtschaftswissenschaften) nennt für jedes den Baustein.
+
+## 2. Wie der Kurs aufgebaut ist
+
+Das Fach beginnt in Klasse 8. Die Klassen 8 bis 10 und die Einführungsphase sind für alle gleich. Ab Q1 wählt man Grundkurs oder Leistungskurs. Neuer Stoff endet in Q3, Q4 gehört der Wiederholung und den Abituraufgaben. Ein Ordner hat eine größere Frage, und sein letzter Baustein führt die anderen zusammen.
+
+### Gemeinsame Bausteine mit Wirtschaftswissenschaften
+
+Ein gemeinsamer Baustein ist nur einmal da: eine Lektion, eine Übung, eine Abschlussaufgabe und ein gespeichertes Ergebnis. Der Zuschnitt dieses Kurses verweist auf ihn und legt nur Zeit und Niveau fest. Geteilt werden immer ganze Bausteine. Geprüft wird ein Baustein dort, wo er gebaut ist, und sein Ergebnis gilt in beiden Kursen.
+
+80 Bausteine stehen nur in Wirtschaftswissenschaften, 38 davon als Erweiterung. Sie zeigen vor allem das Unternehmen von innen, zum Beispiel Gründung, Marketing, Bilanz, Investition und Personal, oder vertiefen Geldpolitik und Währung.
+
+### Klassen 8 bis 10
+
+| Zeit | Ordner | Frage | Bausteine | davon gemeinsam |
+| --- | --- | --- | ---: | ---: |
+| Klasse 8 | Aufwachsen und zusammenleben | Was prägt Menschen, und wie kommen sie miteinander zurecht? | 6 | 0 |
+| Klasse 8 | Mitreden in Schule und Gemeinde | Wo können Jugendliche heute schon mitentscheiden? | 4 | 0 |
+| Klasse 8 | Sich eine Meinung bilden | Wie bilde ich mir eine Meinung, auf die ich mich verlassen kann? | 6 | 0 |
+| Klasse 8 | Mit Geld auskommen | Was kann sich ein Haushalt heute leisten, und was bedeutet das für die nächsten Monate? | 6 | 6 |
+| Klasse 8 | Klug und sicher einkaufen | Wie trifft man gute Kaufentscheidungen, und was hilft, wenn etwas schiefgeht? | 6 | 6 |
+| Klasse 9 | Märkte und Preise | Wer bestimmt, was ein Döner kostet? | 4 | 4 |
+| Klasse 9 | Menschen und Unternehmen | Wer hat in einem Unternehmen welche Interessen? | 5 | 5 |
+| Klasse 9 | Arbeiten und Beruf | Welche Arbeit passt zu einem Menschen, und welche Regeln gelten dort? | 8 | 8 |
+| Klasse 9 | Recht im Alltag | Wie hilft das Recht, wenn etwas Unrechtes geschehen ist? | 4 | 4 |
+| Klasse 9 | Vor Willkür geschützt | Was schützt Menschen vor der Macht des Staates und der Mehrheit? | 4 | 0 |
+| Klasse 9 | Wählen und regieren | Wer entscheidet in Deutschland, und wer hat sie dazu beauftragt? | 7 | 0 |
+| Klasse 10 | Demokratie braucht Mitmachen | Wie verschaffen sich Menschen zwischen zwei Wahlen Gehör? | 5 | 0 |
+| Klasse 10 | Die Wirtschaft als Ganzes | Wie hängen Haushalte, Unternehmen und Staat zusammen, und wann soll der Staat eingreifen? | 7 | 7 |
+| Klasse 10 | Zusammenhalt in der Vielfalt | Was hält eine Gesellschaft zusammen, in der Menschen verschieden leben und verschieden viel haben? | 4 | 0 |
+| Klasse 10 | Eine Welt | Welche Aufgaben kann kein Land allein lösen? | 5 | 3 |
+| Klasse 10 | Europa gemeinsam | Was entscheiden die Europäer gemeinsam, und warum? | 6 | 2 |
+| Klasse 10 | Frieden und Sicherheit | Wie lässt sich ein Krieg verhindern oder beenden? | 4 | 0 |
+
+Einzelne Bausteine: Klasse 8: „Wünsche und knappe Mittel“, „Was eine Entscheidung kostet“
+
+### Einführungsphase und Grundkurs
+
+| Zeit | Ordner | Frage | Bausteine | davon gemeinsam |
+| --- | --- | --- | ---: | ---: |
+| E1 | Aufwachsen und dazugehören | Wie prägt eine Gesellschaft die Menschen, und wie viel Gleichheit lässt sie zu? | 3 | 0 |
+| E1 | Eine Gesellschaft verändert sich | Wohin verändert sich unsere Gesellschaft, und woran lässt sich das belegen? | 6 | 0 |
+| E1 | Oben und unten | Wie ungleich ist die Gesellschaft, und wie durchlässig ist sie? | 5 | 3 |
+| E2 | Wie Menschen entscheiden | Kann man vorhersagen, was Menschen tun, die sich frei entscheiden? | 3 | 3 |
+| E2 | Wie Märkte arbeiten | Was leisten Märkte, und wann darf der Staat in den Preis eingreifen? | 5 | 5 |
+| E2 | Wachstum und Wohlstand | Geht es einer Gesellschaft besser, wenn ihre Wirtschaft wächst? | 3 | 3 |
+| E2 | Umwelt als gemeinsames Gut | Warum schädigt vernünftiges Handeln der Einzelnen die Umwelt, und was kann Politik dagegen tun? | 8 | 7 |
+| Q1 | Verfassung und Rechtsstaat | Wie begrenzt das Grundgesetz die Macht des Staates? | 7 | 0 |
+| Q1 | Wählen und mitbestimmen | Wie kommt der Wille der Bevölkerung in die Politik? | 5 | 0 |
+| Q1 | Medien und Öffentlichkeit | Wer bestimmt, worüber ein Land spricht? | 3 | 0 |
+| Q1 | Interessen und Gemeinwohl | Wie wird aus vielen Interessen eine Politik für alle? | 3 | 0 |
+| Q1 | Europäische Union | Wer entscheidet in Europa, und wie demokratisch ist das? | 4 | 0 |
+| Q2 | Eine Ordnung für die Wirtschaft | Wie viel Freiheit und wie viele Regeln braucht eine Marktwirtschaft? | 3 | 3 |
+| Q2 | Der Staat nimmt ein und gibt aus | Wer soll wie viel zahlen, und wofür? | 3 | 3 |
+| Q2 | Ungleichheit und Sozialstaat | Wie viel Ungleichheit verträgt eine Gesellschaft, und was soll der Staat tun? | 3 | 3 |
+| Q2 | Auf und Ab der Wirtschaft | Was kann der Staat gegen eine Wirtschaftskrise tun? | 7 | 7 |
+| Q2 | Arbeit für alle | Warum finden nicht alle Arbeit, und was lässt sich dagegen tun? | 4 | 4 |
+| Q2 | Stabiles Geld | Wer sorgt dafür, dass Geld seinen Wert behält? | 5 | 5 |
+| Q3 | Krieg und Frieden | Was hilft gegen Krieg, und wer kann etwas tun? | 8 | 0 |
+| Q3 | Handel über Grenzen | Wem nützt der Welthandel? | 6 | 6 |
+| Q3 | Europa als Wirtschaftsraum | Was gewinnt ein Land, wenn es Markt und Währung mit anderen teilt? | 5 | 5 |
+| Q3 | Verantwortung in der Weltwirtschaft | Wie lässt sich Wohlstand weltweit fair und verträglich erreichen? | 7 | 6 |
+| Q3 | Regieren ohne Weltregierung | Wie entstehen Regeln für die Welt, und wer darf sie bestimmen? | 3 | 1 |
+
+Einzelne Bausteine: E2: „Ökonomisch fragen“, „Eine eigene Frage untersuchen“ · Q2: „Wie ein Betrieb herstellt“, „Wie sich Arbeit verschiebt“, „Grenzen des Wachstums“ · Q3: „Wenn das Ausland weniger bestellt“
+
+### Zusätzlich im Leistungskurs
+
+| Zeit | Ordner | Frage | Bausteine | davon gemeinsam |
+| --- | --- | --- | ---: | ---: |
+| Q1 | Staat und Demokratie in der Theorie | Welche Ideen von Staat und Demokratie stecken in unseren Institutionen? | 4 | 0 |
+| Q1 | Politische Systeme im Vergleich | Was unterscheidet Demokratien von Diktaturen, und was hält sie am Leben? | 3 | 0 |
+| Q1 | Parteien, Wahlen und Medien vertieft | Was bewegt Menschen, wenn sie wählen und sich eine Meinung bilden? | 4 | 0 |
+| Q2 | Wettbewerb braucht Regeln | Wie schützt der Staat den Wettbewerb, ohne Unternehmen unnötig zu bremsen? | 4 | 4 |
+| Q3 | Macht, Recht und Weltordnung | Gilt zwischen Staaten das Recht oder die Macht? | 5 | 1 |
+| Q3 | Gemeinsame Aufgaben der Welt | Warum kommt gemeinsames Handeln weltweit so schwer voran? | 4 | 3 |
+| Q3 | Geld über Grenzen | Wie verbinden Währungen und Finanzmärkte die Länder, und warum brechen Krisen aus? | 5 | 5 |
+| Q3 | Europa weiterdenken | Wie weit soll die Einigung Europas gehen? | 5 | 2 |
+
+Einzelne Bausteine: Q2: „Rechtsform und Haftung“, „Geld für das Unternehmen“, „Erklärungen der Konjunktur“, „Regeln für Staatsschulden“, „Erklärungen der Inflation“, „Zwei Zentralbanken im Vergleich“, „Der Arbeitsmarkt im Modell“, „Sozialstaaten im Vergleich“, „Konjunkturprogramme im Rückblick“ · Q3: „Neuere Erklärungen des Handels“
+
+„Geld über Grenzen“ enthält zwei Bausteine, die im Grundkurs zu „Europa als Wirtschaftsraum“ gehören. Die übrigen drei Bausteine dieses Ordners stehen auch im Leistungskurs.
+
+### Erweiterungen
+
+21 Bausteine verlangen in der Oberstufe nur einzelne Länder: „Kindheit und Jugend früher und heute“, „Wem Jugendliche folgen“, „Jugendkulturen“, „Was Heimat bedeutet“, „Gesundheit als Aufgabe der Politik“, „Nachbarn über die Grenze“, „Jugendschutz in Medien“, „Politik vor Ort erkunden“, „Recht und Gerechtigkeit“, „Mittel des Protests“, „Utopien und Prognosen“, „Berechnen und beherrschen“, „Politik für die Arbeit von morgen“, „Digital mitbestimmen“, „Krieg ohne Kriegserklärung“, „Waffenlieferungen und private Militärfirmen“, „Regeln im Krieg“, „Frieden von unten aufbauen“, „Demokratie fördern“, „Die Vereinten Nationen erneuern“, „Bilder vom Krieg“.
+
+### Was über Grundkurs und Leistungskurs entscheidet
+
+**Für Politik und Wirtschaft gibt es keine Bildungsstandards.** Mehrere Quellen ersetzen sie:
+
+- Die [Prüfungsanforderungen der Kultusministerkonferenz](https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/1989/1989_12_01-EPA-Sozialk-Politik.pdf) für Sozialkunde und Politik (EPA, Fassung von 2005) nennen Kompetenzen und Inhaltsfelder und sagen, worin sich Grundkurs und Leistungskurs unterscheiden.
+- Für die Klassen 8 bis 10 kommen vier Beschlüsse der Kultusministerkonferenz dazu: zur [Demokratiebildung](https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2009/2009_03_06-Staerkung_Demokratieerziehung.pdf), zur [Menschenrechtsbildung](https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/1980/1980_12_04-Menschenrechtserziehung.pdf), zur [Europabildung](https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2020/2020-10-15-Europabildung-in-der-Schule-m-Anl_01.pdf) und zur [Bildung in der digitalen Welt](https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2016/2016_12_08-Bildung-in-der-digitalen-Welt.pdf). Für die Wirtschaft gelten dieselben zwei Dokumente wie in [Wirtschaftswissenschaften](m9-wirtschaft.md#was-uber-grundkurs-und-leistungskurs-entscheidet).
+- Das [hessische Kerncurriculum von 2024](https://github.com/enpasos/skillpilot/blob/main/curricula/DE/Gymnasium/input/HE/upper-secondary/kernkurriculum_gymnasiale_oberstufe-politik_und_wirtschaft.pdf) sagt bei jedem Themenfeld, was zum grundlegenden und was nur zum erhöhten Niveau gehört.
+- Die Lehrpläne aller Länder zeigen, was gemeinsam verlangt wird. Diese Zählung steht [weiter unten](#was-die-lander-gemeinsam-verlangen).
+
+| Kursteil | enthält |
+| --- | --- |
+| Klassen 8 bis 10 | die Themen der KMK-Dokumente und alles, was mindestens acht Länder verlangen |
+| Grundkurs | die EPA, das grundlegende Niveau des Kerncurriculums und jedes politische Thema, das mindestens neun Länder ausdrücklich auch auf grundlegendem Niveau verlangen |
+| Leistungskurs-Kern | das erhöhte Niveau von EPA und Kerncurriculum und alles, was mindestens vier Länder ausdrücklich verlangen |
+| Erweiterungen | was in der Oberstufe nur einzelne Länder verlangen |
+
+**Bei vier Themen hat die Zählung entschieden.** Theorien der Demokratie und Theorien der internationalen Politik verlangen je zehn Länder auch auf grundlegendem Niveau. Beide stehen deshalb im Grundkurs. Den Vergleich politischer Systeme verlangen acht Länder, den Internationalen Strafgerichtshof drei. Beide stehen im Leistungskurs. Demokratie und Diktatur unterscheiden alle schon in Klasse 9.
+
+**Der Grundkurs ist der größte aller Fächer.** Mit der Einführungsphase hat er 115 Bausteine, in Mathematik sind es 92 und in Wirtschaftswissenschaften 89. Das Kerncurriculum nennt für jedes Halbjahr von Q1 bis Q3 fünf Themenfelder. Im Unterricht sind davon zwei verbindlich, und in zwei der drei Halbjahre legt ein Erlass ein drittes fest. Der Kurs ohne Land enthält alle fünf, so wie der von Wirtschaftswissenschaften. Ein Land wählt daraus aus.
+
+**Fünf gemeinsame Bausteine nennt keine gemeinsame Anforderung:** „Warum wir tauschen“, „Warum gerade hier“, „Wie sich eine Region wandelt“, „Sich bewerben“ und „Aufschwung und Abschwung“. Sie gehören zu Ordnern, die der Kurs ganz aus Wirtschaftswissenschaften übernimmt.
+
+### Abgleich mit den Vorgaben
+
+Jede einzelne Anforderung mit ihren Lernzielen steht in der [Anforderungsliste](https://github.com/enpasos/skillpilot/blob/main/scripts/config/canonical-course-politik-und-wirtschaft.requirements.json): 126 für die Klassen 8 bis 10, 206 auf grundlegendem und 63 auf erhöhtem Niveau. Drei davon lehrt der Kurs nicht: eine gesunde Lebensführung, die Auswahl der eigenen Medien und die Berufswahl in der Oberstufe. Bei 88 weiteren sagt die Liste, was eine Lektion ergänzen muss, was in einem anderen Kursteil steht oder was sich im Chat nicht prüfen lässt, zum Beispiel eine Umfrage mit echten Befragten.
+
+Ein unbeteiligtes Modell hat die ganze Liste mit den Dokumenten verglichen. Danach hat es die 160 neuen und geänderten Zeilen noch einmal verglichen. Über jeden seiner Hinweise ist entschieden. Für M8 wird die Liste noch einmal verglichen, sobald die Lektionen geschrieben sind.
+
+### Was die Länder gemeinsam verlangen
+
+Ein Modell hat 4.136 amtliche Zeilen aus 16 Ländern gelesen und jeder ihre Themen zugeordnet. Ein Thema zählt für ein Land, wenn mindestens eine Zeile es verlangt. Die Überschrift nennt das ganze Themenfeld, nicht jedes Land verlangt jeden Teil davon. Die Nummern sind in der Anforderungsliste die „Seite“ des Dokuments `laender-2026-powi`.
+
+**Klassen 8 bis 10.** Gemeinsam ist, was mindestens acht Länder verlangen.
+
+| Nr. | Thema | Länder |
+| ---: | --- | --- |
+| 1 | Jugend, Identität, Peergroup, Sozialisation | 15: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST |
+| 2 | Familie, Rollen, Lebensformen, Geschlecht | 14: BB BE BW BY HB HE HH MV NW RP SH SL SN ST |
+| 3 | Schule, Mitbestimmung in der Schule, Klassenrat | 15: BB BE BW BY HB HE HH MV NW RP SH SL SN ST TH |
+| 4 | Medien: Nutzung, Funktionen, Nachrichten, soziale Medien | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 5 | Desinformation, Meinungsbildung, Datenschutz, Cybermobbing | 13: BB BE BW BY HE HH MV NW RP SH SL SN ST |
+| 6 | Gemeinde, Kommunalpolitik, Beteiligung vor Ort | 14: BB BE BW BY HE HH MV NI NW RP SH SL SN TH |
+| 7 | Demokratie: Grundgedanken, Regeln, Konflikte, Kompromiss | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 8 | Grundrechte, Menschenrechte, Kinderrechte | 15: BB BE BW BY HB HE HH MV NW RP SH SL SN ST TH |
+| 9 | Grundgesetz, Rechtsstaat, Gewaltenteilung, Föderalismus | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 10 | Verfassungsorgane, Gesetzgebung, Politikzyklus | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 11 | Wahlen, Wahlsystem, Parteien | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 12 | Interessengruppen, Bürgerinitiativen, Protest | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 13 | Extremismus, Populismus, wehrhafte Demokratie | 12: BB BE BW HE HH MV NW RP SH SN ST TH |
+| 14 | Recht: Funktionen, Rechtsgebiete, Gerichte, Verfahren | 15: BB BE BW BY HE HH MV NI NW RP SH SL SN ST TH |
+| 15 | Jugendrecht, Geschäftsfähigkeit, Jugendstrafrecht | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 16 | Gesellschaft: sozialer Wandel, Demografie, Pluralität | 15: BB BE BW BY HB HE HH MV NW RP SH SL SN ST TH |
+| 17 | Soziale Ungleichheit, Armut, Gerechtigkeit, Sozialstaat | 15: BB BE BW BY HB HE HH MV NI NW RP SH SN ST TH |
+| 18 | Migration, Integration, Asyl | 12: BB BE BW HB HE HH MV NW RP SH ST TH |
+| 19 | Europäische Union: Institutionen, Bürger, Politikfelder | 15: BB BE BW HB HE HH MV NI NW RP SH SL SN ST TH |
+| 20 | Internationale Politik, Frieden, Sicherheit, Vereinte Nationen | 14: BB BE BW BY HB HE HH MV NI NW RP SH SN TH |
+| 21 | Globalisierung, Entwicklung, Welthandel | 15: BB BE BW BY HB HE HH MV NI NW RP SH SN ST TH |
+| 22 | Umwelt, Klima, Nachhaltigkeit | 14: BB BE BW HB HE HH MV NI NW RP SH SN ST TH |
+| 23 | Konsum, Haushalt, Geld, Verbraucherschutz | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 24 | Markt, Preis, Wettbewerb, Wirtschaftskreislauf | 15: BB BE BW HB HE HH MV NI NW RP SH SL SN ST TH |
+| 25 | Unternehmen, Arbeit, Tarif, Beruf | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 26 | Wirtschaftsordnung, Soziale Marktwirtschaft, Staat in der Wirtschaft | 14: BB BE BW HB HE HH MV NI NW RP SH SN ST TH |
+| 27 | Methoden: Recherche, Umfrage, Debatte, Projekt, Urteil | 15: BB BE BW BY HB HE HH MV NI RP SH SL SN ST TH |
+
+**Oberstufe.** Gemeinsam ist, was mindestens neun der 16 Länder verlangen.
+
+| Nr. | Thema | Länder |
+| ---: | --- | --- |
+| 28 | Gesellschaftlicher Wandel, Demografie, Wertewandel, Modernisierung | 15: BB BE BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 29 | Soziale Ungleichheit, Sozialstruktur, Milieus, Mobilität | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 30 | Sozialisation, Identität, Rollen | 9: BB BE BY HB HE MV NW SH TH |
+| 31 | Familie, Geschlecht, Lebensformen, Familien- und Gleichstellungspolitik | 9: BB BE BY HB HE HH MV SH SN |
+| 32 | Soziologische Theorien und Gesellschaftsdiagnosen | 12: BW BY HB HE HH NI NW RP SH SN ST TH |
+| 33 | Grundgesetz, Grundrechte, Rechtsstaat | 14: BB BE BW BY HB HE HH MV NI NW SH SL SN TH |
+| 34 | Verfassungsorgane, Gesetzgebung, Regierungssystem | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 35 | Parteien, Parteiensystem, innerparteiliche Demokratie | 11: BB BE BY HB HE HH NI NW SH SL SN |
+| 36 | Politische Beteiligung, direkte Demokratie, Zivilgesellschaft | 15: BB BE BW BY HB HE HH MV NI NW RP SH SL ST TH |
+| 37 | Demokratietheorien, Staatstheorien, politische Ideen | 13: BB BE BY HB HH MV NI NW RP SH SN ST TH |
+| 38 | Extremismus, Populismus, Gefährdungen der Demokratie | 12: BB BE BY HE HH MV NI NW SH SL ST TH |
+| 39 | Medien, Öffentlichkeit, digitale Kommunikation | 15: BB BE BW BY HE HH MV NI NW RP SH SL SN ST TH |
+| 40 | Interessenverbände, Lobbyismus, Gemeinwohl | 13: BB BE BY HB HE HH MV NI NW SH SN ST TH |
+| 41 | Politische Systeme im Vergleich, Demokratie und Diktatur, Transformation | 9: BB BE BW BY HB HH MV SH TH |
+| 42 | Europäische Union: Institutionen, Rechtsetzung, Legitimation | 14: BB BE BW BY HB HE HH NI NW SH SL SN ST TH |
+| 43 | Europäische Integration, Erweiterung, Zukunft | 11: BW BY HB HE MV NW RP SH SL SN TH |
+| 44 | Wirtschaftskreislauf, Markt, Preisbildung, Konsum | 15: BB BE BW HB HE HH MV NI NW RP SH SL SN ST TH |
+| 45 | Bruttoinlandsprodukt, Wachstum, Wohlstand, Lebensqualität | 13: BB BE BW HB HE HH MV NI NW SH SL SN TH |
+| 46 | Wirtschaftsordnungen, Soziale Marktwirtschaft, Wettbewerb | 15: BB BE BW HB HE HH MV NI NW RP SH SL SN ST TH |
+| 47 | Konjunktur, Fiskalpolitik, Nachfrage- und Angebotspolitik | 14: BB BE BW HB HE HH MV NI NW SH SL SN ST TH |
+| 48 | Geldpolitik, Inflation, Euro, Zentralbank | 11: BW HB HE HH MV NW SH SL SN ST TH |
+| 49 | Arbeitsmarkt, Tarif, Arbeitswelt | 14: BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 50 | Einkommens- und Vermögensverteilung, Gerechtigkeit | 14: BB BE BY HB HE HH MV NI NW SH SL SN ST TH |
+| 51 | Sozialstaat, Sozialpolitik, soziale Sicherung | 13: BB BE BW BY HE HH MV NI NW SH SL SN TH |
+| 52 | Umweltpolitik national, externe Effekte, Instrumente | 15: BB BE BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 53 | Globalisierung der Wirtschaft, Welthandel, Standort | 15: BB BE BW BY HB HE HH MV NI NW SH SL SN ST TH |
+| 54 | Internationale Klima- und Umweltpolitik, Ressourcen | 13: BB BE BW HB HE HH MV NW SH SL SN ST TH |
+| 55 | Internationale Konflikte, Krieg und Frieden, Friedenssicherung | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 56 | Vereinte Nationen, Bündnisse, internationale Organisationen | 14: BB BE BW BY HB HE HH MV NI SH SL SN ST TH |
+| 57 | Theorien der internationalen Politik, Weltordnung | 13: BB BE BW HB HE HH MV RP SH SL SN ST TH |
+| 58 | Menschenrechte, Völkerrecht, internationale Strafgerichtsbarkeit | 12: BB BE BW BY HH MV NI NW SH SN ST TH |
+| 59 | Entwicklung, Entwicklungspolitik, fragile Staaten | 11: BB BE BW BY HB HE NI SH SL ST TH |
+| 60 | Global Governance, transnationale Demokratie | 16: BB BE BW BY HB HE HH MV NI NW RP SH SL SN ST TH |
+| 61 | Methoden: Umfrage, Statistik, Quellen, Urteil, Debatte, Projekt | 15: BB BE BW BY HB HE HH MV NI NW RP SH SL ST TH |
+| 62 | Digitalisierung, künstliche Intelligenz, Arbeit der Zukunft | 12: BB BE BW BY MV NI NW RP SL SN ST TH |
+| 63 | Unternehmen, Betriebswirtschaft | 14: BB BE BW HB HE HH MV NI NW SH SL SN ST TH |
+
+**Zusätzlich im Leistungskurs.** Diese Punkte verlangen mindestens vier Länder ausdrücklich.
+
+| Nr. | Was sie verlangen | Länder |
+| ---: | --- | --- |
+| 64 | Klassische Theorien des Staates am Text untersuchen und vergleichen. | 6: BW BY HB MV SN TH |
+| 65 | Regierungssysteme vergleichen und begründen, welches zu einem Land passt. | 9: BB BE BW BY HB HH SH SN TH |
+| 66 | Politische Systeme nach Merkmalen der Herrschaft ordnen und erklären, wie Mischformen und Übergänge entstehen. | 4: BW BY MV SN |
+| 67 | Erkennen, wodurch eine Demokratie gefährdet ist, und beurteilen, was sie schützt. | 6: BB BE BY MV RP TH |
+| 68 | Untersuchen, wie Deutungen und Sprache eine politische Auseinandersetzung prägen. | 5: BB BE HE SH ST |
+| 69 | Mit Daten untersuchen, wie Menschen wählen und warum manche nicht wählen. | 5: BW MV RP SN ST |
+| 70 | Verschiedene Modelle des Sozialstaats vergleichen. | 9: BW BY HH MV RP SH SL SN TH |
+| 71 | Rechtsformen von Unternehmen unterscheiden und eine Wahl begründen. | 6: BW HH SH SL ST TH |
+| 72 | Untersuchen, woher das Kapital eines Unternehmens stammt und was es für seinen Erfolg bedeutet. | 5: BB BE BW HH TH |
+| 73 | Begründen, wie Kartellrecht und Fusionskontrolle den Wettbewerb schützen, und die Wettbewerbspolitik beurteilen. | 7: BB BE HB HE RP SL SN |
+| 74 | Internationalen Handel mit älteren und neueren Theorien erklären. | 4: BW MV NW ST |
+| 75 | Mit Kriterien beurteilen, was Entwicklungszusammenarbeit bewirkt. | 4: MV NI SL TH |
+| 76 | Die Rolle und den Einfluss nichtstaatlicher Akteure in der internationalen Politik beurteilen. | 12: BB BE BW BY HE HH MV NW RP SH SN ST |
+| 77 | Untersuchen, wer auf Finanzmärkten handelt, was Finanzmärkte leisten und wie Krisen entstehen. | 9: BW HB HE HH MV RP SH SL SN |
+| 78 | Grenzen und Schwierigkeiten des europäischen Binnenmarkts untersuchen und Lösungen beurteilen. | 4: BW NW RP SL |
+| 79 | Die Idee der internationalen Schutzverantwortung erklären und ihre Anwendung beurteilen. | 4: BW RP SH SN |
+| 80 | Den Text einer Verfassung mit der politischen Wirklichkeit vergleichen. | 6: BB BE BY MV RP TH |
+| 81 | Beschreiben, wie sich die Weltordnung verändert, und Vorstellungen von ihr beurteilen. | 5: BW HB RP SH SN |
+| 82 | Die Europäische Union als Gemeinschaft des Rechts und der Werte beurteilen. | 4: BY HB RP SH |
+| 83 | Untersuchen, wie wirtschaftliche Macht in den internationalen Beziehungen wirkt. | 4: NI NW SH ST |
+| 84 | Regeln für Finanzmärkte untersuchen und beurteilen. | 5: BW HE MV SH SL |
+| 85 | Untersuchen, wie Entwicklungen auf Finanzmärkten auf die übrige Wirtschaft wirken. | 4: BW HB HH SH |
+
+## 3. Was sich an den Lernzielen ändert
+
+Diese Änderungen kommen mit dem Fundament (Abschnitt 4). Bis dahin steht der Katalog unverändert. Das [Verzeichnis](m9-politik-und-wirtschaft-lernziele-2026-12-29.md) nennt jedes Lernziel, das ruht, neu ist oder eines aus Wirtschaftswissenschaften ersetzt.
+
+- **198 Lernziele ruhen.** Die meisten sagen dasselbe wie ein anderes. Bei 105 davon ist der Ersatz ein schon geprüftes Lernziel aus Wirtschaftswissenschaften.
+- **215 Lernziele bleiben** und werden neu formuliert. Viele waren schwer zu verstehen oder nicht prüfbar. 90 bekommen erstmals einen englischen Titel.
+- **52 neue Lernziele** schließen Lücken, zum Beispiel: eine Meldung auf ihre Belege prüfen, Extremismus an Merkmalen erkennen, Regeln für Zuwanderung und Asyl unterscheiden, Wahlverhalten mit Modellen erklären.
+- **Voraussetzungen.** Ein Lernziel verlangt künftig nur, was der nächste Schritt wirklich braucht. Bisher bauten 157 der 215 Lernziele nur auf dem Einstieg des Fachs auf. 35 eigene Lernziele setzen ein gemeinsames Lernziel aus der Wirtschaft voraus, das im Kurs vorher steht.
+
+Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte Ergebnisse und Lernpläne bleiben gültig.
+
+## 4. Reihenfolge
+
+1. **Der Zuschnitt.** Dieses Paket: Bausteine, Ordner, Anforderungsliste und Bericht.
+2. **Das Programm für gemeinsame Bausteine.** Nennt eine Lernkarte heute Lernziele eines anderen Fachs, lässt der Server sie in Lernplan und Coach ohne Hinweis weg. Künftig darf ein Kurs ganze Bausteine eines anderen Fachs lehren. Ein solches Lernziel zählt in jedem gewählten Fach, dessen Lernkarte es nennt, und sein Ergebnis wird einmal gespeichert.
+3. **Das Fundament.** Lernziele, Texte und Voraussetzungen kommen in den Katalog, jeweils mit geprüfter Erklärung und mit Bild auf Deutsch und Englisch. Dazu kommen Lektionen, Übungen und Abschlussaufgaben für die 134 eigenen Bausteine. Die Ansichten ohne Land und die der Länder folgen dem Zuschnitt, und gespeicherte Lernpläne bleiben gültig. Das geht nur zusammen: Ein neues Lernziel ohne Abschlussaufgabe hätte keinen Nachweis, und das Fach fiele unter M6.
+4. **Lesungen und Durchlauf im Chat** für jeden eigenen Baustein.
+5. **Die Lehrpläne der Länder.** Jede amtliche Zeile wird ein zweites Mal gelesen und den neuen Lernzielen zugeordnet. Danach ruhen die 29 Lernziele in Wirtschaftswissenschaften, und die Wege der Länder dort übernehmen die Bausteine dieses Kurses.
+6. **Die drei Kurse als Ganzes** mit je einer vollständigen Arbeit. Was dafür nötig ist, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
+
+### Regeln für die Texte
+
+Zu den Regeln aus [Chemie](m9-chemie.md#was-wir-beim-schreiben-gelernt-haben) und [Wirtschaftswissenschaften](m9-wirtschaft.md#regeln-fur-die-texte) kommen diese dazu:
+
+- **Was umstritten ist, bleibt umstritten.** Eine Lektion zeigt zu einer strittigen Frage mehrere Positionen mit ihren besten Gründen. Das verlangen die EPA und der KMK-Beschluss zur Demokratiebildung, jeweils auf Seite 4.
+- **Menschenwürde, Demokratie und Rechtsstaat stehen nicht zur Wahl.** Eine Position, die sie ablehnt, wird so benannt und erscheint nicht als eine Meinung unter anderen.
+- **Ein Urteil wird nach seinen Gründen bewertet, nie nach der Position.** Wer eine Maßnahme ablehnt, kann dieselbe Punktzahl erreichen wie jemand, der ihr zustimmt.
+- **Keine Fragen nach der Person.** Aufgaben fragen nie nach politischer Überzeugung, Religion, Herkunft, Gesundheit, Familie oder Geld der Lernenden.
+- **Parteien, Gemeinden und Personen sind meist erfunden.** Wo ein echter Fall nötig ist, ist er abgeschlossen, mit Quelle und Stand belegt und aus mehreren Sichtweisen dargestellt.
+- **Alles ist im Chat lösbar.** Keine Übung verlangt eine Suche im Netz, eine Befragung, einen Besuch oder ein Rollenspiel mit anderen. Karikaturen und Diagramme werden beschrieben, denn der Coach sieht keine Zeichnung.
+- **Krieg und Gewalt werden sachlich beschrieben.** Bilder zeigen keine Opfer.
+
+### Was vor dem Schreiben am Original geprüft wird
+
+| Baustein | Quelle |
+| --- | --- |
+| Reden im Netz | Recht am eigenen Bild (§ 22 Kunsturhebergesetz) und Urheberrecht |
+| Woran man Demokratie erkennt | Artikel 79 Absatz 3 Grundgesetz |
+| Aus Stimmen werden Sitze | Bundeswahlgesetz nach der Reform von 2023 und das Urteil des Bundesverfassungsgerichts vom 30. Juli 2024 |
+| Bund, Land und Gemeinde | welche Landesverfassungen eigene Grundrechte enthalten |
+| Deutschland und seine Partner | Aufgaben des Europarats, Artikel 34 und 35 der Europäischen Menschenrechtskonvention |
+| Eine Demokratie wehrt sich | Urteil des Bundesverfassungsgerichts vom 17. Januar 2017 (2 BvB 1/13) zu Parteiverboten |
+| Parteien heute | Artikel 21 Grundgesetz |
+| Politik auf der Bühne | Pressekodex |
+| Verbände und Lobbys | Lobbyregistergesetz, § 2 |
+| Was das Gemeinwohl ist | Fraenkel und Rousseau zum Gemeinwohl, am Text |
+| Was das Völkerrecht leistet | Artikel 27 Absatz 3 der Charta der Vereinten Nationen |
+| Was Deutschland in einem Konflikt tun kann | Parlamentsbeteiligungsgesetz und Urteil des Bundesverfassungsgerichts vom 23. September 2015 (2 BvE 6/11) |
+| Europas Beitrag zum Klimaschutz | Klimaschutzinstrumente der EU, Übereinkommen von Paris (Artikel 4 Absatz 16 bis 18) |
+| Wenn sich die Verfassung ändert | Artikel 3 Absatz 2 Satz 2 Grundgesetz, eingefügt 1994 |
+| Medien als Geschäft | EU-Gesetz über digitale Dienste, Artikel 19 und 27 |
+| Recht und Werte in der EU | Artikel 2, 5 und 7 des EU-Vertrags, Artikel 51 der Grundrechtecharta, Verordnung (EU, Euratom) 2020/2092 |
+| Konjunkturprogramme im Rückblick | Sparpolitik ab 1930, Konjunkturprogramme von 1967 und 2009 |
+| Zwei Zentralbanken im Vergleich | Aufträge der Europäischen Zentralbank und der US-Zentralbank |
+| Waffenlieferungen und private Militärfirmen | Kriegswaffenkontrollgesetz |
+| Regeln im Krieg | Genfer Abkommen mit Zusatzprotokollen und § 8 Völkerstrafgesetzbuch |
+
+### Ein Paket einbauen
+
+Die Schritte stehen im [Plan für Mathematik und Physik](m9-mathematik-physik.md#ein-paket-einbauen). Ein gemeinsamer Baustein steht im Zuschnitt nur mit `id`, `from`, `term` und `level`. Titel, Frage, Lernziele und Abschlussaufgabe kommen immer aus Wirtschaftswissenschaften.
+
+Bis die Ansichten dem Zuschnitt folgen, prüft ihn ein eigener Test: `python3 -m unittest test_canonical_school_course` in `scripts/`. Er stellt auch sicher, dass das Verzeichnis jedes Lernziel ohne Platz nennt.
+
+## 5. Womit wir das Niveau vergleichen
+
+Kriterium 3 verlangt den Vergleich mit echten Abituraufgaben. Wir verweisen auf diese Quellen und übernehmen keine Texte:
+
+- Die [EPA](https://www.kmk.org/fileadmin/veroeffentlichungen_beschluesse/1989/1989_12_01-EPA-Sozialk-Politik.pdf#page=29) enthalten ab Seite 29 fünf schriftliche Prüfungsaufgaben für den Grundkurs und ab Seite 54 fünf für den Leistungskurs, jeweils mit erwarteten Leistungen. Ab Seite 94 folgen vier mündliche. Wann eine Leistung „gut“ und wann sie „ausreichend“ ist, steht auf Seite 25.
+- Der hessische [Abiturerlass für 2027](https://kultus.hessen.de/sites/kultus.hessen.de/files/2026-08/abiturerlass_la_2027.pdf#page=79) legt ab Seite 79 der Datei fest, welche Themenfelder geprüft werden und was dabei auf welchem Niveau verlangt wird.
+
+**Wer geschrieben und wer gelesen hat.** Den Zuschnitt und die deutschen Texte schrieb Claude Opus 5.6, die englischen Titel und Fragen GPT-6.2 Astra. Auch die erste Fassung der Voraussetzungen und der Anforderungsliste stammt von GPT-6.2 Astra. Den Entwurf lasen nacheinander GPT-6.2 Astra und GPT-6.3 Astra, und GPT-6.3 Astra verglich die Anforderungsliste mit den Dokumenten. Die gemeinsamen Bausteine sind schon in Wirtschaftswissenschaften gelesen.

@@ -7,8 +7,8 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 
-from canonical_school_course import (CATALOG, CONFIG, LOWER, UPPER, Course, card_origins, course, deck_container, ordered, project,
-                                     read, selected_cards)
+from canonical_school_course import (CATALOG, CONFIG, LOWER, UPPER, Course, card_origins, catalog_path, course, course_file, deck_container,
+                                     ordered, project, read, selected_cards, with_shared_blocks)
 
 SUBJECTS = ('mathematik', 'physik', 'chemie', 'biologie', 'wirtschaft')
 DISSOLVED = CATALOG.parents[3] / 'backend/src/main/resources/curriculum-compatibility/dissolved-national-folders.json'
@@ -20,6 +20,11 @@ def leaves(node, path=()):
             yield from leaves(child, (*path, node['id']))
     else:
         yield node, path
+
+
+def taught_elsewhere():
+    """The goals of Economics that a block of Politics and Economics teaches by goals of its own."""
+    return [g for b in course_file('politik-und-wirtschaft')['blocks'] for g in b.get('replacesGoalIds', [])]
 
 
 def structures(nodes):
@@ -244,9 +249,10 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
             current = {row['goalId'] for row in ledger['decisions'] if row['semanticKind'] == 'curricularAtomic'
                        and source.goals[row['goalId']].get('extendedData', {}).get('applicabilityProjection') != 'excluded'}
             if subject == 'wirtschaft':
-                # The goals of the coming course Politics and Economics. The working plan names each of them.
-                plan = (CATALOG.parents[3] / 'docs/dev/m9-wirtschaft.md').read_text(encoding='utf-8')
-                current = {g for g in current if g in placed or f'`{g[:8]}`' not in plan}
+                replaced = taught_elsewhere()
+                self.assertEqual(len(replaced), len(set(replaced)))
+                self.assertFalse(placed & set(replaced))
+                placed |= set(replaced)
             self.assertEqual(placed, current)
             for name, folders in source.data['folders'].items():
                 for folder in folders:
@@ -254,12 +260,34 @@ class CanonicalSchoolCourseTest(unittest.TestCase):
                         self.assertIn(folder['closingBlockId'], folder['children'])
                         self.assertGreaterEqual(len(folder['children']), 2)
 
+    def test_the_politics_cut_names_every_goal_it_leaves_out(self):
+        """This cut stands before its new goals, its tasks and its views. Until they follow, it is checked by itself,
+        and a dated record names every goal of the subject that has no place in it."""
+        subject = 'politik-und-wirtschaft'
+        data, catalog = course_file(subject), read(catalog_path(subject))['goals']
+        goals = {g['id']: {**g, 'requires': []} for g in [*catalog, *read(catalog_path('wirtschaft'))['goals']]}
+        source = Course(with_shared_blocks(data, course_file), goals)
+        placed = {g for b in data['blocks'] for g in b.get('goalIds', [])}
+        planned = {g for b in data['blocks'] for g in b.get('plannedGoalIds', [])}
+        ordinary = {g['id'] for g in catalog if not g.get('contains') and not g.get('examData') and 'memorization' not in g['tags']
+                    and g['id'] not in data['openingIds'].values()}
+        self.assertLessEqual(placed - planned, ordinary)
+        record = (CATALOG.parents[3] / 'docs/dev/m9-politik-und-wirtschaft-lernziele-2026-12-29.md').read_text(encoding='utf-8')
+        self.assertEqual([goals[g]['title'] for g in sorted(ordinary - placed) if f'`{g[:8]}`' not in record], [])
+        for name, folders in data['folders'].items():
+            for folder in folders:
+                with self.subTest(profile=name, folder=folder['title']):
+                    self.assertIn(folder['closingBlockId'], folder['children'])
+                    self.assertGreaterEqual(len(folder['children']), 2)
+                    self.assertLessEqual(set(folder['children']), source.blocks.keys() | {f['id'] for f in folders})
+
     def test_a_requirement_names_goals_of_the_course_or_a_reason(self):
-        placed = {g for b in course('wirtschaft').blocks.values() for g in b['goalIds']}
-        for row in read(CONFIG / 'canonical-course-wirtschaft.requirements.json')['requirements']:
-            with self.subTest(requirement=row['id']):
-                self.assertTrue(row['goalIds'] or row.get('reason'))
-                self.assertLessEqual(set(row['goalIds']), placed)
+        for subject in ('wirtschaft', 'politik-und-wirtschaft'):
+            placed = {g for b in with_shared_blocks(course_file(subject), course_file)['blocks'] for g in b['goalIds']}
+            for row in read(CONFIG / f'canonical-course-{subject}.requirements.json')['requirements']:
+                with self.subTest(subject=subject, requirement=row['id']):
+                    self.assertTrue(row['goalIds'] or row.get('reason'))
+                    self.assertLessEqual(set(row['goalIds']), placed)
 
     def test_a_task_needs_goals_of_other_blocks_only_where_it_closes_their_folder(self):
         source = course('mathematik')
