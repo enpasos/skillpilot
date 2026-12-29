@@ -57,6 +57,7 @@ import java.util.PriorityQueue;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.io.InputStream;
@@ -16301,6 +16302,16 @@ public class LearnerService {
         Map<String, CompositionProjectionAssignment> projectionAssignments = new LinkedHashMap<>();
         Set<String> independentlyPresentedRootGoalIds = new LinkedHashSet<>();
         var teaching = new TeachingSubjects(landscapeService::getLandscapeIdForGoal);
+        Set<String> chosenSubjects = defaultCurriculumViewRequested ? Set.of(curriculumId) : courses.keySet();
+        Map<String, Set<String>> placedAtHome = new LinkedHashMap<>();
+        // A Land can leave a block out of its own subject and teach it only in the second one.
+        BiPredicate<String, String> taughtAtHome = (home, id) -> chosenSubjects.contains(home)
+                && (referencesByView.stream().noneMatch(view -> home.equals(view.subject()))
+                || placedAtHome.computeIfAbsent(home, subject -> referencesByView.stream()
+                        .filter(view -> subject.equals(view.subject()))
+                        .flatMap(view -> resolveCompositionProjectionAssignments(view.goals(), compositionStructuralGoals)
+                                .keySet().stream())
+                        .collect(Collectors.toSet())).contains(id));
         for (var view : referencesByView) {
             // Specificity resolves roles inside one subject view. Independently
             // selected views then join their targets without removing enrollment.
@@ -16320,8 +16331,7 @@ public class LearnerService {
                 }
                 viewTargetAncestors.removeAll(refused);
             }
-            teaching.addView(view.subject(), viewTargetAncestors, imported,
-                    defaultCurriculumViewRequested ? Set.of(curriculumId) : courses.keySet());
+            teaching.addView(view.subject(), viewTargetAncestors, imported, taughtAtHome);
             viewTargetAncestors.retainAll(allGoals.keySet());
             addCompositionAncestors(compositionStructuralGoals, viewTargetAncestors);
             for (String rootGoalId : presentationRootGoalIds) {

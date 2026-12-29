@@ -172,7 +172,8 @@ question, goals and closing task always come from the course that owns it and ar
 it was built, and its result counts in both courses. Only whole blocks are shared. `replacesGoalIds` in a block names the
 goals of another subject that this block teaches by goals of its own, so they need no second place. Backend and Cockpit
 know shared blocks since 29 December 2026: a goal belongs to every subject whose course names it as a target, so the
-block stands in both trees and both plans and counts once. The views of Politics and Economics follow with the lessons.
+block stands in both trees and both plans and counts once. Where the view of a Land leaves the block out of its own
+subject, its goals count only in the second course. The views of Politics and Economics follow with the lessons.
 A view names a goal of another subject as a target only as part of a whole shared block; every other one is a
 preparation (`prerequisiteOnly`, rule `CPV-219`).
 

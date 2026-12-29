@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.BiPredicate;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -30,12 +31,13 @@ final class TeachingSubjects {
         return imported;
     }
 
-    void addView(String subject, Set<String> targets, Set<String> imported, Set<String> chosen) {
+    /** A borrowed goal also counts in its own subject where {@code taughtAtHome} says that this course holds it. */
+    void addView(String subject, Set<String> targets, Set<String> imported, BiPredicate<String, String> taughtAtHome) {
         targetsBySubject.put(subject, new LinkedHashSet<>(targets));
         for (String id : imported) {
             String catalog = owner.apply(id);
             var subjects = shared.computeIfAbsent(id, ignored -> new LinkedHashSet<>());
-            if (chosen.contains(catalog)) subjects.add(catalog);
+            if (taughtAtHome.test(catalog, id)) subjects.add(catalog);
             subjects.add(subject);
         }
     }

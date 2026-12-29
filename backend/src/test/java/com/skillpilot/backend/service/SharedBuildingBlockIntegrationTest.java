@@ -66,6 +66,7 @@ class SharedBuildingBlockIntegrationTest {
     @Autowired private MasteryRepository results;
     @Autowired private PlatformTransactionManager transactions;
     @TempDir Path directory;
+    private boolean ownerTeachesTheBlock = true;
 
     private final LandscapeService catalog = mock(LandscapeService.class);
     private final DeckResourceService decks = mock(DeckResourceService.class);
@@ -127,6 +128,19 @@ class SharedBuildingBlockIntegrationTest {
             assertThat(read.stale()).isFalse();
             assertThat(read.learningScope().achievedGoalCount()).isOne();
         }
+    }
+
+    @Test
+    void aBlockMissingFromItsOwnSubjectsViewCountsOnlyInTheBorrowingCourse() throws Exception {
+        ownerTeachesTheBlock = false;
+        prepare(true, true, false);
+        var bySubject = service.getPersonalCurriculumAtomicTargetsByLandscape(ID);
+        assertThat(bySubject.get(SECOND)).containsExactly("second-entry", "supply", "demand", "closing");
+        assertThat(bySubject.get(FIRST)).containsExactlyInAnyOrder("first-entry", "foundation", "other");
+        assertThat(service.getPlanningScope(ID, FIRST).totalAtomicGoalCount()).isEqualTo(3);
+        pass("first-entry", "second-entry", "foundation");
+        schedule(SECOND, SECTION);
+        assertThat(plans.getPlan(ID, SECOND, MONDAY).learningScope().goalIds()).isEqualTo(BLOCK);
     }
 
     @Test
@@ -224,7 +238,7 @@ class SharedBuildingBlockIntegrationTest {
         var path = Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views"));
         // The owner currently places supply only as a preparation.
         writeView(path, FIRST, "first-lk", "LK", List.of(entry("first-entry"), entry("other"), entry("foundation")),
-                List.of(entry("demand"), support("supply"), entry("closing")));
+                ownerTeachesTheBlock ? List.of(entry("demand"), support("supply"), entry("closing")) : List.of());
         var children = new ArrayList<>(List.of(support("foundation")));
         if (shared) BLOCK.forEach(id -> children.add(entry(id)));
         else children.add(entry("local"));
