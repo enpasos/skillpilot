@@ -176,8 +176,10 @@ export function evaluateWholeCourse(key: WholeCourseKey, input: {
   view: CompositionView
   /** The evaluated blocks of the subject. */
   results: SchoolBlockResult[]
-  /** Every goal and closing task of the canonical courses. */
+  /** Every goal and closing task of the canonical courses. A block that this course shares has its place here. */
   places: Map<string, GoalPlace>
+  /** Goals that a block of another course teaches by goals of its own (`replacesGoalIds`). */
+  taughtElsewhere?: ReadonlySet<string>
   /** Goals of any landscape that need no place, such as the opening of a subject. */
   needsNoPlace: (goalId: string) => boolean
   requirements: CourseRequirements | null
@@ -188,7 +190,9 @@ export function evaluateWholeCourse(key: WholeCourseKey, input: {
   const ownGoals = input.catalog.goals as Goal[]
   const blocks = course.blocks.filter(block => wholeCourseLevels[key].includes(block.level))
   const byId = new Map(course.blocks.map(block => [block.id, block]))
-  const tasks = new Map(blocks.map(block => [block.id, closingTask(block, ownGoals)]))
+  // The closing task of a shared block stands in the catalog of the subject that owns it.
+  const sharedTask = (id: string) => goals.get(input.results.find(result => result.unitId === id)?.taskId ?? '')
+  const tasks = new Map(blocks.map(block => [block.id, block.from ? sharedTask(block.id) : closingTask(block, ownGoals)]))
   const own = new Set(blocks.flatMap(block => block.goalIds))
   const results = input.results.filter(result => wholeCourseLevels[key].includes(result.level))
   const title = (id: string) => goals.get(id)?.title ?? id
@@ -205,7 +209,8 @@ export function evaluateWholeCourse(key: WholeCourseKey, input: {
   const counted = new Map<string, number>()
   for (const id of course.blocks.flatMap(block => block.goalIds)) counted.set(id, (counted.get(id) ?? 0) + 1)
   names(map.complete, 'twoPlaces', [...own].filter(id => counted.get(id)! > 1).map(title))
-  names(map.complete, 'withoutPlace', ownGoals.map(goal => goal.id).filter(id => !places.has(id) && !input.needsNoPlace(id)).map(title))
+  names(map.complete, 'withoutPlace', ownGoals.map(goal => goal.id)
+    .filter(id => !places.has(id) && !input.taughtElsewhere?.has(id) && !input.needsNoPlace(id)).map(title))
 
   // 2. A building block has one idea, one to eight goals and a closing task of its own that examines exactly these.
   const failing = (test: (block: SchoolBlock) => boolean) => blocks.filter(test).map(block => block.title)

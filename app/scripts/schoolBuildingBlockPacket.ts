@@ -25,7 +25,7 @@ import { checkTwoLanguages, compareTexts } from './lib/twoLanguageCheck'
 
 type Language = 'de' | 'en'
 const courseNames: Record<string, string> = { mathematik: 'Mathematics', physik: 'Physics', chemie: 'Chemistry', biologie: 'Biology',
-  wirtschaft: 'Economics' }
+  wirtschaft: 'Economics', 'politik-und-wirtschaft': 'Politics and Economics' }
 type Goal = LearningGoal & { titleEn?: string; descriptionEn?: string; semanticKind?: string; resourceLinks?: ResourceLink[]
   examData?: { taskContent?: string; taskContentEn?: string; solutionContent?: string; solutionContentEn?: string
     scoring?: { maxPoints: number; passingPoints: number; steps: { id: string; points: number; description?: string; descriptionEn?: string }[] } } }
@@ -36,7 +36,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 /** A school goal asks for its own lesson; an earlier goal is read with its lesson where it has one. */
 export function schoolPackets(prefixes: string[], language: Language) {
   const packets = readSchoolCourses().flatMap(({ course, catalog, input }) => {
-    const wanted = course.blocks.filter(block => prefixes.some(prefix => block.id.startsWith(prefix)))
+    // A shared block is read once, in the course that owns it.
+    const wanted = course.blocks.filter(block => !block.from && prefixes.some(prefix => block.id.startsWith(prefix)))
     if (!wanted.length) return []
     const results = evaluateSchoolCourse({ ...course, blocks: wanted }, catalog, input).buildingBlocks
     const text = (goal: { [key: string]: unknown } | undefined, field: string) =>

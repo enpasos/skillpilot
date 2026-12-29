@@ -37,6 +37,9 @@ type SchoolCourse = { landscapeId: string; course: keyof typeof SCHOOL_COURSES }
 
 /** The school courses whose map has M8. `testPublicSchoolMapUi.ts` compares the list with the published levels. */
 export const FINISHED_SCHOOL_COURSES: readonly SchoolCourse[] = import.meta.env?.MODE === 'package-consumer' ? [] : [
+  { landscapeId: '605bdaf6-32d5-56fd-8d92-5a80c2fd2901', course: 'seki' },
+  { landscapeId: '605bdaf6-32d5-56fd-8d92-5a80c2fd2901', course: 'gk' },
+  { landscapeId: '605bdaf6-32d5-56fd-8d92-5a80c2fd2901', course: 'lk' },
   { landscapeId: '08a43a1b-d97e-522c-9dfa-c950a493364e', course: 'seki' },
   { landscapeId: '08a43a1b-d97e-522c-9dfa-c950a493364e', course: 'gk' },
   { landscapeId: '08a43a1b-d97e-522c-9dfa-c950a493364e', course: 'lk' },

@@ -1,6 +1,6 @@
 # Wirtschaftswissenschaften bis M9
 
-*Arbeitsplan von Claude, 28. Dezember 2026. Das Ziel ist M9 für Wirtschaftswissenschaften und danach für Politik und Wirtschaft, wie in Mathematik, Physik, Chemie und Biologie.*
+*Arbeitsplan von Claude, 28. Dezember 2026, ergänzt am 29. Dezember. Das Ziel M9 ist in allen drei Kursen erreicht. Die Arbeit geht mit [Politik und Wirtschaft](m9-politik-und-wirtschaft.md) weiter.*
 
 Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleibt, steht im [Plan für Mathematik und Physik](m9-mathematik-physik.md) und gilt hier ebenso. Aufbau und Kursgrenzen folgen dem [kanonischen Kurs](kanonischer-kurs-konzept.md), die Bedingungen für M9 dem [QS-Konzept](../concept/curriculum-quality-and-human-trial.md#sec-qa-learning-quality-m9). Den Weg haben [Chemie](m9-chemie.md) und [Biologie](m9-biologie.md) vorgemacht. Dieser Plan nennt nur, was für Wirtschaft eigen ist.
 
@@ -10,7 +10,7 @@ Was zu einem Baustein gehört, wie geprüft wird und wie der Aufwand klein bleib
 
 **Jeder Baustein ist unabhängig gelesen und gelöst.** Zwei Leser, die nicht mitgeschrieben haben, prüften Lektion, Übung und Abschlussaufgabe in beiden Sprachen (Abschnitt 5). Auch die Anforderungsliste, die Lernkarten, die drei Arbeiten und die drei Kurse als Ganzes sind unabhängig gelesen.
 
-**Jeder Baustein ist im Chat durchlaufen,** mit und ohne AutoPilot, ebenso jeder Übergang zwischen zwei Halbjahren und die drei Arbeiten. Damit haben alle 217 Bausteine M9. Das Fach als Ganzes bekommt M8 und M9, sobald die 29 Lernziele, die nach Politik und Wirtschaft wechseln, dort ihren Platz haben. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-wirtschaft.json`.
+**Jeder Baustein ist im Chat durchlaufen,** mit und ohne AutoPilot, ebenso jeder Übergang zwischen zwei Halbjahren und die drei Arbeiten. Damit haben alle 217 Bausteine M9. Auch die drei Kurse als Ganzes haben M8 und M9, seit die letzten 29 Lernziele des Katalogs ihren Platz im Kurs [Politik und Wirtschaft](m9-politik-und-wirtschaft.md) haben. Den Stand je Baustein berechnet der [Bericht](https://github.com/enpasos/skillpilot/blob/main/docs/qa-ci/status/school-building-block-quality-status.json), der Zuschnitt steht in `scripts/config/canonical-course-wirtschaft.json`.
 
 | Kursteil | Bausteine | Lernziele | davon neu |
 | --- | ---: | ---: | ---: |
@@ -219,7 +219,7 @@ Zwei Leser haben unabhängig voneinander jede amtliche Zeile den Lernzielen zuge
 - **Voraussetzungen.** Ein Lernziel verlangt nur, was der nächste Schritt wirklich braucht, im Mittel 1,5 andere. Zuvor bauten 81 Lernziele nur auf dem Einstieg des Fachs auf. 256 der 299 schon vorhandenen haben jetzt andere Voraussetzungen. Aus einem anderen Fach wird nichts vorausgesetzt. Die Mathematik, die man braucht, wiederholt die Lektion.
 - **Texte.** Viele Lernziele waren schwer zu verstehen oder nicht prüfbar. 295 der 299 sind neu formuliert, und die englischen Fassungen sind neu. Jeden Text haben zwei unabhängige Leser geprüft.
 - **18 Lernziele ruhen.** Die meisten sagen dasselbe wie ein anderes.
-- **29 Lernziele zu Politik und Gesellschaft** bekommen ihren Platz im Kurs Politik und Wirtschaft. Sie behalten ihre Kennung und ihr Bild. 23 davon sind klarer formuliert und wurden dafür neu gelesen. In Hessen verlangt das Kerncurriculum einen Teil davon auch in diesem Fach, dort bleiben sie im Lernweg.
+- **29 Lernziele zu Politik und Gesellschaft** haben ihren Platz im Kurs [Politik und Wirtschaft](m9-politik-und-wirtschaft.md). Er behandelt dieselben Inhalte mit eigenen Lernzielen. Zu welchem Baustein sie gehören, sagt das [Verzeichnis](m9-politik-und-wirtschaft-lernziele-2026-12-29.md#29-lernziele-aus-wirtschaftswissenschaften). Bis diese Bausteine fertig sind, bleiben die 29 Lernziele in den Wegen der Länder, die sie verlangen. Danach ruhen sie.
 - **25 ältere Aufgaben ruhen,** weil sie ein ruhendes Lernziel prüfen.
 
 Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte Ergebnisse und Lernpläne bleiben gültig.
@@ -286,8 +286,8 @@ Ein ruhendes Lernziel verschwindet aus Lernkarte und Vorschlägen. Gespeicherte 
 1. **Der Zuschnitt.** Fertig seit dem 28. Dezember 2026: Bausteine, Ordner, Anforderungsliste und Bericht.
 2. **Das Fundament.** Fertig: Lernziele, Lektionen, Übungen und Abschlussaufgaben für alle Bausteine, die drei Arbeiten, Karten, Bilder und die Ansichten mit und ohne Land, dazu die zwei unabhängigen Lesungen jedes Bausteins.
 3. **Der Durchlauf im Chat.** Fertig: jeder Baustein mit und ohne AutoPilot, dazu die Übergänge zwischen den Halbjahren und die drei Arbeiten.
-4. **Die drei Kurse als Ganzes.** Alle Belege liegen vor. Offen ist nur der Platz für die 29 Lernziele aus Politik und Gesellschaft. Was sonst dazugehört, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
-5. **Politik und Wirtschaft** nach demselben Muster. Der Kurs nutzt die Bausteine zur Wirtschaft mit und ergänzt Politik und Gesellschaft. Sein Zuschnitt gibt den 29 Lernzielen ihren Platz.
+4. **Die drei Kurse als Ganzes.** Fertig seit dem 29. Dezember 2026. Was nach einer Änderung zu erneuern ist, steht unter [Den ganzen Kurs belegen](m9-mathematik-physik.md#den-ganzen-kurs-belegen).
+5. **Politik und Wirtschaft** nach demselben Muster. Der Kurs übernimmt 137 dieser Bausteine und ergänzt Politik und Gesellschaft. Sein [Arbeitsplan](m9-politik-und-wirtschaft.md) führt die Arbeit weiter.
 6. **Die Lehrpläne der Länder.** Die amtlichen Auszüge werden mit den Dokumenten verglichen, und offene Themen bekommen ein Lernziel oder einen Grund.
 
 Die älteren Aufgaben stehen nicht im Kurs ohne Land. Im Katalog, in den Ländern und als gespeicherte Ergebnisse bleiben sie.

@@ -65,7 +65,8 @@ Course coverage is still being established. M8 remains open.
 | Chemie | M9 | M9 | M9 |
 | Mathematik | M9 | M9 | M9 |
 | Physik | M9 | M9 | M9 |
-| Wirtschaftswissenschaften | M7 | M7 | M7 |
+| Politik und Wirtschaft | M6 | M6 | M6 |
+| Wirtschaftswissenschaften | M9 | M9 | M9 |
 
 ## Mapping Pipeline
 

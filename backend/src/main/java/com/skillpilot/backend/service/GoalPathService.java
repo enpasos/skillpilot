@@ -34,7 +34,8 @@ public class GoalPathService {
     /** The subjects whose courses „Lernkarte erkunden“ opens by address (app/src/utils/publicLearningMap.ts). */
     private static final List<String> SCHOOL_SUBJECTS = List.of(
             "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
-            "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0", "08a43a1b-d97e-522c-9dfa-c950a493364e");
+            "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0", "08a43a1b-d97e-522c-9dfa-c950a493364e",
+            "605bdaf6-32d5-56fd-8d92-5a80c2fd2901");
     /** The end of a section ID in a national view says which year or semester it is, in this order. */
     private static final Pattern STAGE_ID = Pattern.compile("(?:^|-)(j\\d+|[eq]\\d|extensions)$");
     private static final List<String> STAGES = List.of("j5", "j6", "j7", "j8", "j9", "j10", "e1", "e2", "q1", "q2", "q3", "q4", "extensions");

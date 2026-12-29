@@ -210,8 +210,9 @@ function courseTarget(wanted: string | undefined): CourseTarget {
   const schools = wanted && !standalone ? evaluateSchoolCourses() : []
   const school = schools.findIndex(row => row.landscapeId === wanted)
   if (school >= 0) {
-    // The walk of a school course belongs to its lower stage, GK or LK and is recorded there, part by part.
-    const row = schools[school]
+    // The walk of a school course belongs to its lower stage, GK or LK and is recorded there, part by part. The evidence
+    // of a shared block belongs to the course that owns it.
+    const row = { ...schools[school], buildingBlocks: schools[school].buildingBlocks.filter(block => !block.from) }
     return { directory: schoolCourses[school].directory, rootUnitId: '',
       row: { ...row, rootUnitId: '', courseSha256: '', walk: { met: false, findings: [] } } }
   }

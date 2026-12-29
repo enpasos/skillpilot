@@ -9,7 +9,7 @@ import { evaluateSchoolCourses, schoolCourses, schoolStatus } from './generateSc
 import type { EvidenceRecord, EvidenceRegister } from './lib/buildingBlockQuality'
 import type { BlockComics } from './lib/buildingBlockResources'
 import { KnowledgeContextIndex, type ContextLandscape } from './lib/knowledgeContext'
-import { evaluateSchoolCourse, type SchoolCourse } from './lib/schoolBuildingBlocks'
+import { evaluateSchoolCourse, withSharedBlocks, type SchoolBlock, type SchoolCourse } from './lib/schoolBuildingBlocks'
 
 const goal = (id: string, extra: object = {}) => ({ id, title: id, titleEn: id, description: 'Text', descriptionEn: 'Text',
   type: 'atomic', contains: [], requires: [] as string[], ...extra })
@@ -128,6 +128,19 @@ const two = missing(data => { (data.catalog.goals as object[]).push(exam('second
 assert.equal(two.taskId, null, 'two candidates need a decision')
 // A register of another subject proves nothing.
 assert.equal(missing(data => { data.register!.landscapeId = 'physics' }).awardedM9, false)
+
+// A course can take a whole block of another subject. It gives the block a place, and the result is the one of its owner.
+const owner = registered()
+const taker = (change: object = {}) => withSharedBlocks({ schemaVersion: 1, subject: 'physik',
+  blocks: [{ id: 'block', from: 'mathematik', term: 'E1', level: 'E', ...change } as SchoolBlock] }, () => owner.course)
+const own = { ...fixture(), catalog: { landscapeId: 'physics', goals: [] } as unknown as SkillLandscape }
+const taken = (shared: boolean) => evaluateSchoolCourse(taker(), own.catalog, { ...own, readEvidence: () => null,
+  knowledge: new KnowledgeContextIndex([owner.catalog as unknown as ContextLandscape]), ...(shared && { shared: () => evaluate(owner) }) })
+assert.deepEqual(taken(true).buildingBlocks, [{ ...evaluate(owner), from: 'mathematik', term: 'E1', level: 'E' }])
+assert.equal(taken(true).awardedBlocks, 1)
+assert.throws(() => taken(false), /no result from mathematik/)
+assert.throws(() => taker({ id: 'nobody' }), /does not own this block/)
+assert.throws(() => taker({ question: 'Eigene Frage?' }), /only a place of its own/)
 
 // The real courses: every block once, with its own digest, and a report that agrees with itself.
 const real = evaluateSchoolCourses()

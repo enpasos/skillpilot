@@ -167,6 +167,21 @@ class Outlook(unittest.TestCase):
                          {"physik": 1, "chemie": 1, "lineare-algebra": 2})
 
 
+    def test_a_shared_block_counts_where_it_is_built(self):
+        """Chemistry takes one block from Physics and builds five of its own. The shared one is no work of the last days there."""
+        files, earlier = fixture(), fixture()
+        chemistry = files[progress.SCHOOL]["courses"][1]
+        chemistry["buildingBlocks"] = [row("p1", ALL, awarded=True) | {"from": "physik"}, *(row(f"c{i}", ALL, awarded=i < 5) for i in range(6))]
+        chemistry["awardedBlocks"] = 6
+        files["scripts/config/canonical-course-chemie.json"]["blocks"] = [
+            {"id": "p1", "from": "physik", "term": "8", "level": "I"},
+            *({"id": f"c{i}", "term": "Q1", "level": "G", "question": "Wer?"} for i in range(6))]
+        earlier[progress.SCHOOL]["courses"][1]["awardedBlocks"] = 0
+        subject = report(files, earlier)["chemie"]
+        self.assertEqual([(b["owner"], b["part"], b["question"]) for b in subject["blocks"][:2]], [("physik", "Klasse 8", "Wie?"), (None, "Q1", "Wer?")])
+        self.assertEqual((subject["recent"], subject["eta"]), (5, "2026-12-28"))
+
+
 class CurrentReports(unittest.TestCase):
     """The reports of this checkout. Their numbers change with every delivery, so none is written down here."""
 
@@ -179,7 +194,7 @@ class CurrentReports(unittest.TestCase):
         levels = {s["name"]: s["level"] for s in subjects if s["school"]}
         self.assertEqual(levels, {c["subject"]: c.get("level", c["maturity"]) for c in read(progress.SUBJECTS)["curricula"] if c["atomicGoals"]})
         self.assertTrue(all(level in {f"M{i}" for i in range(10)} for level in [s["level"] for s in subjects]))
-        done = {s["key"]: sum(b["state"] == M9 for b in s["blocks"]) for s in subjects if s["blocks"]}
+        done = {s["key"]: sum(b["state"] == M9 and not b["owner"] for b in s["blocks"]) for s in subjects if s["blocks"]}
         self.assertEqual(done, progress.awarded(read))
         for subject in subjects:
             self.assertEqual(len(subject["courses"]), 0 if not subject["blocks"] else 3 if subject["school"] else 1)

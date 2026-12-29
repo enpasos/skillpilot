@@ -14,8 +14,8 @@ import type { ExamData, SkillLandscape } from '../src/landscapeTypes'
 import { fingerprintCurrentCurriculumDocument as digest } from './currentCurriculumCatalog'
 import { generateBuildingBlockQualityStatus, reviewCourseBuildingBlocks } from './generateBuildingBlockQualityStatus'
 import { unitCourse } from './lib/unitCourses'
-import { courseView, evaluateSchoolCourses, schoolCourses } from './generateSchoolBuildingBlockStatus'
-import { wholeCourseLevels, type SchoolCourseMap } from './lib/schoolCourseQuality'
+import { courseView, evaluateSchoolCourses, readSchoolCourse, schoolCourses } from './generateSchoolBuildingBlockStatus'
+import { wholeCourseLevels } from './lib/schoolCourseQuality'
 
 // The same three revisions as AssessmentMaterialRevision.of in the backend, including both languages.
 // The Linear Algebra course scores in quarters, which are exact in both serializers.
@@ -33,18 +33,19 @@ const read = <T>(path: string) => JSON.parse(readFileSync(resolve(root, path), '
 const readLandscape = (path: string) => read<SkillLandscape>(path)
 
 function schoolBlocks() {
+  const landscapes = new Map(schoolCourses.map(({ subject, catalog }) => [subject, readLandscape(`curricula/DE/Gymnasium/canonical/${catalog}`)]))
   return evaluateSchoolCourses().map((course, index) => {
-    const landscape = readLandscape(`curricula/DE/Gymnasium/canonical/${schoolCourses[index].catalog}`)
+    const { subject } = schoolCourses[index]
+    const landscape = landscapes.get(subject)!
     // A block that still lacks a goal or its closing task cannot be walked.
     const buildingBlocks = course.buildingBlocks.filter(block => block.taskId && !block.missing.includes('goal') && !block.missing.includes('closingTask')).map(block => {
-      const exam = landscape.goals.find(goal => goal.id === block.taskId)?.examData
+      const exam = landscapes.get(block.from ?? subject)!.goals.find(goal => goal.id === block.taskId)?.examData
       assert(exam, 'Missing exam for ' + block.unitId)
       return { unitId: block.unitId, title: block.title, titleEn: block.titleEn, partId: null, taskId: block.taskId, goalIds: block.goalIds,
         maxPoints: exam.scoring?.maxPoints, passingPoints: exam.scoring?.passingPoints, material: materialOf(exam),
         contentSha256: block.contentSha256, priorKnowledgeSha256: block.priorKnowledgeSha256 }
     })
-    const { subject } = schoolCourses[index]
-    const { blocks, papers = [] } = read<SchoolCourseMap>(`scripts/config/canonical-course-${subject}.json`)
+    const { blocks, papers = [] } = readSchoolCourse(subject)
     const examTask = (id: string) => {
       const goal = landscape.goals.find(entry => entry.id === id)
       assert(goal?.examData, 'Missing exam for ' + id)

@@ -1,12 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * M9 for the building blocks of the canonical Mathematics and Physics courses.
+ * M9 for the building blocks of the canonical school courses.
  *
  * Their blocks are cut once in `scripts/config/canonical-course-<subject>.json`, which also generates the views
  * without a Land. The rules are those of every course (buildingBlockQuality.ts). Here stands only where a school
  * block keeps its parts: its goals and closing task in the subject's catalog, its cards in the common decks and its
  * exercises in the learning materials.
+ *
+ * A course may teach whole blocks of another subject: Politics and Economics takes many from Economics. Its file names
+ * such a block and gives it a place. Everything else stays with the course that owns the block, so a shared block has
+ * one text, one closing task and one result.
  */
+import assert from 'node:assert/strict'
 import type { SkillLandscape } from '../../src/landscapeTypes'
 import {
   blockCards, buildingBlockCriteria, evaluateBuildingBlock,
@@ -25,6 +30,10 @@ export interface SchoolBlock {
   goalIds: string[]
   plannedGoalIds?: string[]
   taskId?: string
+  /** The course that owns the block, where this course takes it from another subject. */
+  from?: string
+  /** Goals of another subject that this block teaches by goals of its own. They need no further place. */
+  replacesGoalIds?: string[]
 }
 export interface SchoolCourse { schemaVersion: 1; subject: string; blocks: SchoolBlock[] }
 export interface GoalExercise { goalId: string; [field: string]: unknown }
@@ -32,9 +41,20 @@ export interface GoalLesson { goalId: string; de: string; en: string }
 
 /** What a block still needs before anybody can read it. The recorded criteria come after that. */
 export type MissingPart = 'goal' | 'closingTask' | 'lesson' | 'exercise'
-export interface SchoolBlockResult extends BuildingBlockResult { term: string; level: string; missing: MissingPart[] }
+export interface SchoolBlockResult extends BuildingBlockResult { term: string; level: string; from?: string; missing: MissingPart[] }
 
 type ExamGoal = BlockGoal & { extendedData?: { applicabilityProjection?: string } }
+
+/** The course with the blocks it shares with others, each at its place in this course. */
+export function withSharedBlocks<T extends SchoolCourse>(course: T, other: (subject: string) => SchoolCourse): T {
+  return { ...course, blocks: course.blocks.map(block => {
+    if (!block.from) return block
+    assert.deepEqual(Object.keys(block).sort(), ['from', 'id', 'level', 'term'], `${block.id}: a shared block has only a place of its own`)
+    const owned = other(block.from).blocks.find(item => item.id === block.id)
+    assert(owned && !owned.from, `${block.id}: ${block.from} does not own this block`)
+    return { ...owned, ...block }
+  }) }
+}
 
 /** The released task that covers exactly the goals of the block. A named task has to be that one. */
 export function closingTask(block: SchoolBlock, goals: ExamGoal[]): ExamGoal | undefined {
@@ -64,6 +84,8 @@ export function evaluateSchoolCourse(course: SchoolCourse, catalog: SkillLandsca
   lessons: GoalLesson[]
   comics: BlockComics
   readEvidence: (file: string) => Buffer | null
+  /** The result of a block in the course that owns it. */
+  shared?: (subject: string, unitId: string) => SchoolBlockResult | undefined
   /** Instead of the registers of the repository, in a test. */
   formerEnglishTexts?: FormerEnglishTexts
 }) {
@@ -74,6 +96,11 @@ export function evaluateSchoolCourse(course: SchoolCourse, catalog: SkillLandsca
   const named = own(input.performances)?.assessments ?? {}
   const records = own(input.register)?.records ?? []
   const buildingBlocks = course.blocks.map((block): SchoolBlockResult => {
+    if (block.from) {
+      const result = input.shared?.(block.from, block.id)
+      assert(result, `${block.id}: no result from ${block.from}`)
+      return { ...result, from: block.from, term: block.term, level: block.level }
+    }
     const understanding = block.goalIds.map(id => goals.get(id)).filter(goal => !!goal)
       .map(goal => withLesson(goal, input.lessons))
     const task = closingTask(block, [...goals.values()])
