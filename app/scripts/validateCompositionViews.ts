@@ -1001,8 +1001,9 @@ const courseBySubject = new Map(schoolCourses.map(({ subject }) => [subject, rea
 normalizedViews.forEach((view, index) => {
   const subject = subjectByLandscapeId.get(view.landscapeId)
   if (!subject) return
-  const { targetGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, goalUniverseById)
+  const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, goalUniverseById)
   foreignTargetProblems(subject, courseBySubject.get(subject), [...targetGoalIds].filter((id) => !goalUniverseById.get(id)?.contains.length), {
+    preparations: prerequisiteOnlyGoalIds,
     subjectOf: (id) => subjectByLandscapeId.get(canonicalGoalOwnerById.get(id) ?? ''),
     isDeck: (id) => goalUniverseById.get(id)?.tags?.includes('memorization') ?? false,
   }).forEach(({ goalId, message }) => findings.push({

@@ -58,20 +58,23 @@ export function withSharedBlocks<T extends SchoolCourse>(course: T, other: (subj
 
 /**
  * What a view gets wrong about goals of other subjects. It teaches them only as whole blocks that its own course takes
- * from there, with the closing task. Anything else it needs from another subject is a preparation (`prerequisiteOnly`)
- * and stays in the plan of that subject. `targets` are the atomic targets the view names, `subjectOf` tells which
- * catalog defines a goal, `isDeck` a deck of cards, which shows only cards of the shared goals.
+ * from there, with the closing task. Inside such a block a Land can need one goal only as a preparation. Anything else a
+ * view needs from another subject is a preparation (`prerequisiteOnly`) and stays in the plan of that subject.
+ * `targets` and `preparations` are the atomic goals the view names, `subjectOf` tells which catalog defines a goal,
+ * `isDeck` a deck of cards, which shows only cards of the shared goals.
  */
 export function foreignTargetProblems(subject: string, course: SchoolCourse | undefined, targets: Iterable<string>, input: {
-  subjectOf: (goalId: string) => string | undefined; isDeck: (goalId: string) => boolean }): Array<{ goalId: string; message: string }> {
+  preparations?: Iterable<string>; subjectOf: (goalId: string) => string | undefined; isDeck: (goalId: string) => boolean
+}): Array<{ goalId: string; message: string }> {
   const named = new Set(targets)
+  const taught = new Set([...named, ...(input.preparations ?? [])])
   const parts = new Map((course?.blocks ?? []).filter(block => block.from).flatMap(block =>
     [...block.goalIds, ...(block.taskId ? [block.taskId] : [])].map((id): [string, SchoolBlock] => [id, block])))
   const problems: Array<{ goalId: string; message: string }> = []
   for (const goalId of named) {
     const block = parts.get(goalId)
     if (block) {
-      const left = [...block.goalIds, ...(block.taskId ? [block.taskId] : [])].filter(id => !named.has(id))
+      const left = [...block.goalIds.filter(id => !taught.has(id)), ...(block.taskId && !named.has(block.taskId) ? [block.taskId] : [])]
       if (left.length) problems.push({ goalId, message: `takes only a part of the block "${block.title}" (${block.from}); missing: ${left.join(', ')}` })
       continue
     }

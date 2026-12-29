@@ -143,13 +143,16 @@ assert.throws(() => taker({ id: 'nobody' }), /does not own this block/)
 assert.throws(() => taker({ question: 'Eigene Frage?' }), /only a place of its own/)
 
 // A view of that course names the whole block with its closing task as targets, and no other goal of the subject.
-const foreign = (targets: string[], course: SchoolCourse | undefined = taker()) => foreignTargetProblems('physik', course, targets, {
-  subjectOf: id => id === 'own' ? 'physik' : 'mathematik', isDeck: id => id === 'deck' }).map(problem => [problem.goalId, problem.message.split(' ', 4).join(' ')])
-const whole = [...owner.course.blocks[0].goalIds, ...(taker().blocks[0].taskId ? [taker().blocks[0].taskId!] : [])]
-assert.deepEqual(foreign(['own', 'deck', ...whole]), [])
-assert.deepEqual(foreign(whole.slice(1)).map(([id]) => id), whole.slice(1))
+const lent: SchoolCourse = { schemaVersion: 1, subject: 'physik', blocks: [{ ...taker().blocks[0], goalIds: ['a', 'b'], taskId: 'task' }] }
+const foreign = (targets: string[], preparations: string[] = [], course = lent) => foreignTargetProblems('physik', course, targets, {
+  preparations, subjectOf: id => id === 'own' ? 'physik' : 'mathematik', isDeck: id => id === 'deck' }).map(problem => [problem.goalId, problem.message.split(' ', 4).join(' ')])
+assert.deepEqual(foreign(['own', 'deck', 'a', 'b', 'task']), [])
+assert.deepEqual(foreign(['a', 'task']).map(([id]) => id), ['a', 'task'])
+// A Land that demands one goal of the block may prepare the others there, but the block keeps its closing task.
+assert.deepEqual(foreign(['a', 'task'], ['b']), [])
+assert.deepEqual(foreign(['a', 'b'], ['task']).map(([id]) => id), ['a', 'b'])
 assert.deepEqual(foreign(['own', 'stray']), [['stray', 'names a goal of']])
-assert.deepEqual(foreign(['own', 'deck'], { schemaVersion: 1, subject: 'physik', blocks: [] }), [['deck', 'names a goal of']],
+assert.deepEqual(foreign(['own', 'deck'], [], { ...lent, blocks: [] }), [['deck', 'names a goal of']],
   'a course without shared blocks takes no deck either')
 
 // The real courses: every block once, with its own digest, and a report that agrees with itself.

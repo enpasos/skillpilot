@@ -86,5 +86,5 @@ The retired identifiers `GVR-004`, `GVR-005`, `GVR-006`, and `GVR-013` remain re
 | **`CPV-216`** | `error` | Learner-facing composition label exposes internal authoring terms such as `Source-Extraction`. |
 | **`CPV-217`** | `error` | The same section holds several sections for one phase. |
 | **`CPV-218`** | `error` | A released exam task of canonical Mathematics Sek-I is not in its year folder, or its reviewed prerequisite is missing. |
-| **`CPV-219`** | `error` | A view names a goal of another subject with the role `target` that belongs to no shared block of its course, or it names only a part of a shared block. Preparations carry `prerequisiteOnly`. |
+| **`CPV-219`** | `error` | A view names a goal of another subject with the role `target` that belongs to no shared block of its course, or it leaves out a goal or the closing task of a shared block. Preparations carry `prerequisiteOnly`; a Land can also prepare a single goal inside a shared block this way. |
 :::

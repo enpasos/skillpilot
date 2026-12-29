@@ -86,5 +86,5 @@ Die ausgemusterten Kennungen `GVR-004`, `GVR-005`, `GVR-006` und `GVR-013` bleib
 | **`CPV-216`** | `error` | Learner-facing View-Label enthält interne Autorenbegriffe wie `Source-Extraction`. |
 | **`CPV-217`** | `error` | Derselbe Abschnitt enthält mehrere Abschnitte für dieselbe Phase. |
 | **`CPV-218`** | `error` | Eine freigegebene Prüfungsaufgabe der kanonischen Mathe-Sek-I liegt nicht in ihrem Jahrgangsordner, oder ihre geprüfte Voraussetzung fehlt. |
-| **`CPV-219`** | `error` | Eine View nennt ein Ziel eines anderen Fachs mit der Rolle `target`, das nicht zu einem geteilten Baustein ihres Kurses gehört, oder sie nennt einen geteilten Baustein nur teilweise. Vorbereitungen tragen `prerequisiteOnly`. |
+| **`CPV-219`** | `error` | Eine View nennt ein Ziel eines anderen Fachs mit der Rolle `target`, das nicht zu einem geteilten Baustein ihres Kurses gehört, oder sie lässt ein Ziel oder die Abschlussaufgabe eines geteilten Bausteins weg. Vorbereitungen tragen `prerequisiteOnly`; so kann ein Land auch ein einzelnes Ziel innerhalb eines geteilten Bausteins vorbereiten. |
 :::
